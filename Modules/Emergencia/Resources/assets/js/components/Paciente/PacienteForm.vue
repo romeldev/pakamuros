@@ -527,10 +527,18 @@ export default {
                 }
 
                 const {data} = await this.form.get('/emergencia/pacientes/buscar/reniec-local', {params})
-                console.log('res paciente', data)
 
-                if(!data.status) {
-                    this.$toast('warning', 'No se encontraron resultados')
+                if(data.source == 'NINGUNO'){
+                    this.$toast('warning', data.message)
+                    return 
+                }
+
+                if(!data.success) {
+                    if(data.message == 'Error: 5114'){
+                        this.$toast('warning', 'No se encontraron resultados')
+                        return
+                    }
+                    this.$toast('warning', data.message)
                     return
                 }
 
@@ -543,10 +551,10 @@ export default {
 
 
                 const persona = data.data
-                let nombres = persona.Nombres.split(" ");
+                /*let nombres = persona.Nombres.split(" ");
                 let PrimerNombre = nombres[0]?? null;
                 let SegundoNombre = nombres[1]?? null;
-                let TercerNombre = nombres[2]?? null;
+                let TercerNombre = nombres[2]?? null;*/
                 // if(nombres.length>1){
                 //     PrimerNombre = nombres[0]
                 //     nombres.splice(0, 1)

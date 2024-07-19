@@ -12,6 +12,7 @@ class DocIdentidad extends ModelSIGH {
     protected $primaryKey = 'IdDocIdentidad';
 
     const DNI = 1;
+    const CARNET_EXT = 2;
 
     protected $fillable = [
         'Descripcion',

@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\Classes\MIGRATIONS;
 use App\Exports\ExportExcel;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -12,6 +13,7 @@ use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
 use Modules\Common\Models\Empleado;
 use App\Services\JReport;
 use App\Services\Reniec;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
 
@@ -101,7 +103,7 @@ class EmpleadoController extends Controller
 
         if($validator->fails()) return response()->json($validator->errors(), 422);
 
-        if($request->IdTipoDocumento == 1) { //consulta reniec
+        if($request->IdTipoDocumento == DocIdentidad::DNI) { //consulta reniec
             $result = Reniec::consulta($request->NroDocumento);
     
             if($result['success'] == true){
@@ -130,12 +132,14 @@ class EmpleadoController extends Controller
             }
         }
 
-        if($request->IdTipoDocumento == 2) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Servicio de consulta no disponible',
-            ]);
+        if($request->IdTipoDocumento == DocIdentidad::CARNET_EXT) {
+            return MIGRATIONS::consulta($request->NroDocumento);
         }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Servicio de consulta no disponible',
+        ]);
     }
 
     public function reporteGeneral(Request $request)

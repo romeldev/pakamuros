@@ -632,8 +632,17 @@ export default {
 
                 const {data} = await this.form.get('/emergencia/pacientes/buscar/reniec-local', {params})
 
-                if(!data.status) {
-                    this.$toast('warning', 'No se encontraron resultados')
+                if(data.source == 'NINGUNO'){
+                    this.$toast('warning', data.message)
+                    return 
+                }
+
+                if(!data.success) {
+                    if(data.message == 'Error: 5114'){
+                        this.$toast('warning', 'No se encontraron resultados')
+                        return
+                    }
+                    this.$toast('warning', data.message)
                     return
                 }
 

@@ -180,7 +180,7 @@
             </v-btn-->
 
             <v-btn
-                v-if="form.GeneraEnfermedadActual"
+                v-if="form.GeneraNuevoIngreso"
                 @click="printEnfermedadActual()"
                 title="Formato enfermedad actual"
                 class="warning"

@@ -143,6 +143,15 @@ class Sistema extends ModelSIGH {
         $this->updateValue('ARFSIS.PKOC_URL', $request->PkocUrl);
     }
 
+    public function saveMigraciones($request)
+    {
+        $this->updateValue('MIGRACIONES.URL', $request->Url);
+        $this->updateValue('MIGRACIONES.USERNAME', $request->Username);
+        $this->updateValue('MIGRACIONES.PASSWORD', $request->Password);
+        $this->updateValue('MIGRACIONES.IP', $request->Ip);
+        $this->updateValue('MIGRACIONES.NIVELACCESO', $request->NivelAcceso);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -229,6 +238,17 @@ class Sistema extends ModelSIGH {
             'Activo' => $this->getValue('ARFSIS.ACTIVO'),
             'PkocActivo' => $this->getValue('ARFSIS.PKOC_ACTIVO'),
             'PkocUrl' => $this->getValue('ARFSIS.PKOC_URL'),
+        ];
+    }
+
+    public function getMigracionesAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('MIGRACIONES.URL'),
+            'Username' => $this->getValue('MIGRACIONES.USERNAME'),
+            'Password' => $this->getValue('MIGRACIONES.PASSWORD'),
+            'Ip' => $this->getValue('MIGRACIONES.IP'),
+            'NivelAcceso' => $this->getValue('MIGRACIONES.NIVELACCESO'),
         ];
     }
 

@@ -38,38 +38,31 @@
                         </v-btn>
                     </v-col>
 
-                    <v-col cols="12" v-if="data.success">
+                    <v-col cols="12" v-if="success">
                         <v-card class="mx-auto" max-width="500"
                             style="background-color: #f3f3f3; margin-bottom: 12px; margin-top: 5px;">
                             <v-list-item three-line>
                                 <v-list-item-avatar tile size="120" height="160" color="grey">
-                                    <v-img :src="`data:image/jpeg;base64,${data.data.imagen}`"></v-img>
+                                    <v-img :src="`data:image/jpeg;base64,${data.Imagen}`"></v-img>
                                 </v-list-item-avatar>
                                 <v-list-item-content>
-                                    <div><strong class="color">CUI:</strong> {{ data.data.numero_dni }} - {{
-        data.data.digito_verificacion }}</div>
-                                    <div><strong class="color">Apellido Paterno:</strong> {{ data.data.apellido_paterno
-        | capitalize }}</div>
-                                    <div><strong class="color">Apellido Materno:</strong> {{ data.data.apellido_materno
-        | capitalize }}</div>
-                                    <div><strong class="color"> Nombres:</strong> {{ data.data.nombres | capitalize }}
+                                    <div><strong class="color">CUI:</strong> {{ data.NroDocumento }} - {{ data.DigitoVerificacion }}</div>
+                                    <div><strong class="color">Apellido Paterno:</strong> {{ data.ApellidoPaterno | capitalize }}</div>
+                                    <div><strong class="color">Apellido Materno:</strong> {{ data.ApellidoMaterno | capitalize }}</div>
+                                    <div><strong class="color"> Nombres:</strong> {{ data.Nombres | capitalize }}
                                     </div>
-                                    <div><strong class="color">Sexo:</strong> {{ data.data.sexo == '1' ? 'Masculino' :
-        'Femenino' }}</div>
-                                    <div><strong class="color">Fecha Nacimiento:</strong> {{ data.data.fecha_naci }}
+                                    <div><strong class="color">Sexo:</strong> {{ data.Sexo == '1' ? 'Masculino' : (data.Sexo == '1' ? 'Femenino': '') }}</div>
+                                    <div><strong class="color">Fecha Nacimiento:</strong> {{ data.FechaNacimiento ? $moment(data.FechaNacimiento).format('YYYY-MM-DD') : '' }}
                                     </div>
-                                    <div v-if="data.data.estado_civil == '1' | data.data.estado_civil == '2'"><strong
-                                            class="color">Estado Civil:</strong> {{ data.data.estado_civil == '1' ?
-        'Soltero(a)' : 'Casado(a)' }}</div>
+                                    <div v-if="data.EstadoCivil == '1' | data.EstadoCivil == '2'"><strong
+                                            class="color">Estado Civil:</strong> {{ data.EstadoCivil == '1' ? 'Soltero(a)' : 'Casado(a)' }}</div>
                                 </v-list-item-content>
                             </v-list-item>
                             <v-row style="padding-left: 12px;">
                                 <v-col>
-                                    <strong class="color">Nombre del Padre:</strong> {{ data.data.nombre_padre |
-        capitalize }}
+                                    <strong class="color">Nombre del Padre:</strong> {{ data.NombrePadre | capitalize }}
                                 </v-col>
-                                <v-col><strong class="color">Nombre de la Madre:</strong> {{ data.data.nombre_madre |
-        capitalize }}
+                                <v-col><strong class="color">Nombre de la Madre:</strong> {{ data.NombreMadre | capitalize }}
                                 </v-col>
 
                             </v-row>
@@ -79,37 +72,40 @@
                             </v-col>
                             <v-row class="ml-1">
                                 <v-col class="pb-1">
-                                    <strong class="color">Departamento:</strong> {{ data.data.depa_domi | capitalize }}
+                                    <strong class="color">Departamento:</strong> {{ data.DepartamentoDom | capitalize }}
                                 </v-col>
-                                <v-col class="pb-1"><strong class="color">Provincia:</strong> {{ data.data.prov_domi |
-        capitalize }}
-                                </v-col>
-
-                            </v-row>
-                            <v-row class="ml-1"> <v-col class="pt-0 pb-1"><strong class="color">Distrito:</strong>
-                                    <label>{{ data.data.dist_domi | capitalize }}</label>
+                                <v-col class="pb-1">
+                                    <strong class="color">Provincia:</strong> {{ data.ProvinciaDom | capitalize }}
                                 </v-col>
 
                             </v-row>
-                            <v-col class="ml-1 pb-1 pt-0"><strong class="color">Dirección:</strong> {{
-        data.data.direccion | capitalize }} {{ data.data.numero_direccion }} {{ data.data.etapa
-        |
-        capitalize }}
-                            </v-col>
+                            <v-row class="ml-1"> 
+                                <v-col class="pt-0 pb-1"><strong class="color">Distrito:</strong>
+                                    <label>{{ data.DistritoDom | capitalize }}</label>
+                                </v-col>
+
+                            </v-row>
+                            <v-row class="ml-1 mb-1">
+                                <v-col class="pt-0 pb-1"><strong class="color">Dirección:</strong> 
+                                    {{ data.DireccionDomicilio | capitalize }} {{ data.Etapa |capitalize }}
+                                </v-col>
+                            </v-row>
+                            
                             <v-col class="pb-1 pt-1 mt-0">
                                 DATOS NACIMIENTO
                                 <hr style="margin: 0px 0px 3px 0px;">
                             </v-col>
-                            <v-row class="ml-1"> <v-col class="pb-1"><strong class="color">Departamento:</strong> {{
-                                    data.data.depa_naci | capitalize}}
+                            <v-row class="ml-1"> 
+                                <v-col class="pb-1"><strong class="color">Departamento:</strong> {{
+                                    data.DepartamentoNac | capitalize}}
                                 </v-col>
-                                <v-col class="pb-1"><strong class="color">Provincia:</strong> {{ data.data.prov_naci |
-                                    capitalize }}
+                                <v-col class="pb-1"><strong class="color">
+                                    Provincia:</strong> {{ data.ProvinciaNac | capitalize }}
                                 </v-col>
 
                             </v-row>
                             <v-col class="pb-1 ml-1">
-                                <strong class="color">Distrito:</strong> {{ data.data.dist_naci | capitalize }}
+                                <strong class="color">Distrito:</strong> {{ data.DistritoNac | capitalize }}
                             </v-col>
 
                             <v-card-actions>
@@ -118,7 +114,7 @@
                                     IMPRIMIR
                                 </v-btn>
                                 <v-spacer></v-spacer>
-                                <v-btn color="success" v-if="showSaveBtn && data.success" text @click="save()">
+                                <v-btn color="success" v-if="showSaveBtn && data.success" text >
                                     <v-icon left>mdi-content-save-outline</v-icon>
                                     GUARDAR
                                 </v-btn>
@@ -145,10 +141,12 @@ export default {
             title: 'CONSULTA RENIEC',
             loading: false,
             dialog: false,
-            data: {
+            /*data: {
                 success: false,
                 data: null
-            },
+            },*/
+            data: null,
+            success: false,
             form: new Form({
                 TipoDocumento: 1, //DNI
                 NroDocumento: null,
@@ -156,7 +154,6 @@ export default {
 
             meta: {
                 documentos: [],
-                formatos: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -177,6 +174,7 @@ export default {
     methods: {
 
         open() {
+            this.success = false
             this.form.clear()
             this.form.reset()
             this.sisData.reset()
@@ -196,7 +194,7 @@ export default {
             try {
                 this.loadingMeta = true
                 const params = {
-                    service: 'getMetaConsultaFiliacionSis'
+                    service: 'getMetaDocIdentidad'
                 }
                 const { data } = await this.form.get('/common', { params })
                 this.meta = data.data
@@ -211,8 +209,7 @@ export default {
         async getData() {
             this.data = {};
             try {
-                this.sisData.status = false
-                this.sisData.filiacion = null
+                this.success = false
                 this.form.clear()
                 this.loading = true
                 const params = {
@@ -220,11 +217,12 @@ export default {
                 }
                 const { data } = await this.form.get('/buscar/consulta-reniec', { params })
                 if (data.success) {
-                    this.data = data
+                    this.success = true
+                    this.data = data.data
                     this.loading = false
                 } else {
-                    console.log(JSON.stringify(data));
                     this.$toast('warning', data.message)
+                    console.log(data.message)
                 }
             } catch (error) {
                 if (error.response && error.response.status != 422) {
@@ -233,18 +231,14 @@ export default {
                 return null
             } finally {
                 this.loading = false
+                
             }
         },
 
         exportPdf(numeroDoc) {
-            console.log('pdf::' + numeroDoc);
-            window.open(`/buscar/consulta-reniec-pdf?NroDocumento=${numeroDoc}`, '_blank')
+            window.open(`/buscar/consulta-reniec-pdf?NroDocumento=${numeroDoc}&&TipoDoc=${this.form.TipoDocumento}`, '_blank')
         },
 
-        save() {
-            this.$emit('success', this.data.data)
-            this.close()
-        }
     }
 }
 </script>

@@ -76,7 +76,7 @@ class EvolucionInfoResource extends JsonResource
 
             'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
 
-            'GeneraEnfermedadActual' => $this->GeneraEnfermedadActual,
+            //'GeneraEnfermedadActual' => $this->GeneraEnfermedadActual,
         ];
     }
 }

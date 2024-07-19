@@ -19,6 +19,7 @@ use App\SIGH\Models\Maestra\Procedencia;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Carbon\Carbon;
+use Modules\Emergencia\Http\Resources\BuscarPacienteResource;
 
 class Paciente extends ModelSIGH
 {
@@ -283,14 +284,38 @@ class Paciente extends ModelSIGH
 
         $model->FechaNacimiento = $data['fecha_naci'] ? Carbon::createFromFormat('d/m/Y', $data['fecha_naci']) : null;
         $model->IdTipoSexo = $data['sexo'];
-        $model->DireccionDomicilio = $data['direccion'];
+        $model->DireccionDomicilio = $data['direccion'].' '.$data['numero_direccion'];
         $model->IdDistritoNacimiento = $distritoNacimiento ? $distritoNacimiento->IdDistrito : null;
         $model->IdDistritoDomicilio = $distritoDomicilio ? $distritoDomicilio->IdDistrito : null;
         $model->IdPaisDomicilio = Pais::PERU;
         $model->Imagen = $data['imagen'];
         $model->Firma = $data['firma'];
+
+        $model->NombrePadre = $data['nombre_padre'];
+        $model->NombreMadre = $data['nombre_madre'];
+
         // dd($model->toArray(), $data);
         return $model;
+    }
+
+    public static function fillFromMigrations($values){
+        $datosPersonales = $values['datosPersonales'];
+    
+        $model = new self();
+
+        $model->IdDocIdentidad = DocIdentidad::CARNET_EXT;
+        $model->NroDocumento = $datosPersonales['NroDocumento'];
+        $model->ApellidoPaterno = $datosPersonales['apepaterno'];
+        $model->ApellidoMaterno = $datosPersonales['apematerno'];
+        $nombres = ConsultaReniec::decodeNombres($datosPersonales['nombres']);
+
+        $model->PrimerNombre = $nombres['primer_nombre'];
+        $model->SegundoNombre = $nombres['segundo_nombre'];
+        $model->TercerNombre = $nombres['tercer_nombre'];
+
+        return $model;
+        //return BuscarPacienteResource::make($model);
+
     }
 
 
