@@ -39,25 +39,25 @@ class AtencionDiagnostico extends ModelSIGH {
         'SubGrupoHIS' => 0,
     ];
 
-    // public function getIdOrdenAttribute()
-    // {
-    //     return $this->idordenDx;
-    // }
+    public function getIdOrdenAttribute()
+    {
+        return $this->idordenDx;
+    }
 
-    // public function setIdOrdenAttribute($value)
-    // {
-    //     $this->attributes['idordenDx'] = $value;
-    // }
+    public function setIdOrdenAttribute($value)
+    {
+        $this->attributes['idordenDx'] = $value;
+    }
 
-    // public function getIdTipoAttribute()
-    // {
-    //     return $this->IdSubclasificacionDx;
-    // }
+    public function getIdTipoAttribute()
+    {
+        return $this->IdSubclasificacionDx;
+    }
 
-    // public function setIdTipoAttribute($value)
-    // {
-    //     $this->attributes['IdSubclasificacionDx'] = $value;
-    // }
+    public function setIdTipoAttribute($value)
+    {
+        $this->attributes['IdSubclasificacionDx'] = $value;
+    }
 
     public function atencion()
     {

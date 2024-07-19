@@ -781,6 +781,8 @@ export default {
             this.form.IdEstadoCuenta = 1 // ABIERTO
             this.form.IdEstadoAtencion = 1 // REGISTRADO
 
+            this.form.DiagnosticosIngreso = item.Diagnosticos
+
             if(item.Paciente) {
                 this.form.Paciente = item.Paciente
                 this.form.IdPaciente = item.Paciente.IdPaciente
