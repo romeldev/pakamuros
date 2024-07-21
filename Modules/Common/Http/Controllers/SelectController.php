@@ -71,6 +71,10 @@ class SelectController extends Controller
             $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
         }
 
+        // dd($IdPuntoCarga);
+
+        // 99214
+
         $data = CatalogoServicio::query()
             ->where('EsCPT', 1)
             ->whereHas('Puntos', function ($q) use ($IdPuntoCarga) {

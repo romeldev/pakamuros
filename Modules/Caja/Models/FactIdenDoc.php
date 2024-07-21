@@ -6,7 +6,7 @@ use App\Models\ModelBase;
 
 class FactIdenDoc extends ModelBase {
 
-    protected $table = 'fact_identity_docs';
+    protected $table = 'SISJAEN.dbo.fact_identity_docs';
     protected $keyType = 'string';
     public $timestamps = false;
 

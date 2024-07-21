@@ -38,6 +38,11 @@
                             v-model="form.negativos">
                         </v-checkbox>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-checkbox dense label="Ocultar Stock Zero" hide-details="auto" class="fix-check-lbl" true-value="1" false-value="0"
+                            v-model="form.hideStockZero">
+                        </v-checkbox>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -84,6 +89,7 @@ export default {
             codigo: null,
             IdTipoSalida: null,
             negativos: false,
+            hideStockZero: 0,
         }),
         meta: [],
         headers: [

@@ -67,6 +67,7 @@ class Servicio extends ModelSIGH {
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
         'GeneraFuaEnBuzon',
+        'EsTopico',
         'GeneraOrden',
         'HisProgramas',
     ];
@@ -88,6 +89,7 @@ class Servicio extends ModelSIGH {
         'TipoEmergencia' => 'integer',
         'GeneraFuaEnBuzon' => 'boolean',
         'GeneraOrden' => 'boolean',
+        'EsTopico' => 'boolean',
         'HisProgramas' => 'boolean'
     ];
 

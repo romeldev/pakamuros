@@ -576,11 +576,14 @@ function writeHtml($value)
     return nl2br($value ?? '');
 }
 
-
-
 function interpolar($x1, $y1, $x2, $y2, $x)
 {
     return $y1 + ((($y2 - $y1) / ($x2 - $x1)) * ($x - $x1));
+}
+
+
+function esEntero($texto) {
+    return preg_match('/^-?\d+$/', $texto) === 1;
 }
 
 function hasRol($search){
@@ -594,7 +597,7 @@ function hasRol($search){
                         })
                         ->first();
 }
-
 function isMedico(){
     return Medico::where('IdEmpleado',auth()->id())->first();
-}
+}   
+

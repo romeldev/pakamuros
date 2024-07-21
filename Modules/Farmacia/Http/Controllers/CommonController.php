@@ -37,6 +37,7 @@ use Modules\Farmacia\Models\VentaDetalleView;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use Modules\Caja\Models\FactIdenDoc;
 use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
 
 class CommonController extends Controller
@@ -68,6 +69,7 @@ class CommonController extends Controller
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
+        $meta['factDocsIdent'] = FactIdenDoc::DisplaySelect();
         $meta['config'] = [
             '302' => Parametro::findKey('SIS.SIS_CONSULTA'),
         ];

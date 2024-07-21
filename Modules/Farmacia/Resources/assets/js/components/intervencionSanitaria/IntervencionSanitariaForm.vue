@@ -90,7 +90,7 @@
                         <v-col cols="6">
                             <v-text-field label="Diagnostico" hide-details="auto" dense outlined
                                 v-model="form.Diagnostico" :loading="form.busy" :readonly="readonly"
-                                :error-messages="form.errors.get('IdDiagnostico')">
+                                @keydown.enter="buscarDiagnostico" :error-messages="form.errors.get('IdDiagnostico')">
                                 <template #append>
                                     <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
                                         @click="$refs.BuscarDiagnostico.openForm()" :disabled="readonly">
@@ -424,9 +424,13 @@ export default {
             this.form.errors.clear(`Detalles.${rm[0].idx_xyz}.Cantidad`);
             this.$emit("removed", rm[0]);
         },
+        async buscarDiagnostico() {
+            this.$refs.BuscarDiagnostico.form.Codigo = this.form.Diagnostico;
+            await this.$refs.BuscarDiagnostico.getData();
+        },
         handleBuscarDiagnostico(item) {
             this.form.IdDiagnostico = item.IdDiagnostico;
-            this.form.Diagnostico = item.Descripcion;
+            this.form.Diagnostico = `(${item.CodigoCIE10}) ${item.Descripcion}`;
             this.$toast2('success', item.Descripcion + ' agregado correctamente');
         },
         clearDiagnostico() {

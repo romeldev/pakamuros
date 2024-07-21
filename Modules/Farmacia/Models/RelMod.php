@@ -45,6 +45,13 @@ class RelMod extends ModelSIGH
         'DocumentoUltimoNumero'     => 'integer',
     ];
 
+    public function scopeWhereIdTipoConcepto($query, $conceptoId)
+    {
+        return $query->whereHas('Concepto', function ($query) use ($conceptoId) {
+            $query->where('idTipoConcepto', $conceptoId);
+        });
+    }
+
     public function concepto()
     {
         return $this->belongsTo(FarmTipoConcepto::class, 'ConceptoCodigo', 'codigoMINSA');
