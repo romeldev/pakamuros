@@ -175,7 +175,7 @@ class PacienteController extends Controller
 
                 }
             }else if($request->IdDocIdentidad == DocIdentidad::CARNET_EXT){
-                return MIGRATIONS::consulta($request->NroDocumento);
+                return MIGRATIONS::consultaCarnetExt($request->NroDocumento);
             }else{
                 $data = [ 'status' => false, 'source' => 'NINGUNO', 'message'=> 'Servicio de consulta no disponible', 'data' => null ];
             }

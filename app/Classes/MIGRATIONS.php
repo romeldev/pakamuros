@@ -8,7 +8,7 @@ use App\SIGH\Models\Common\Paciente;
 class MIGRATIONS
 {
 
-    public static function consulta($nroDoc)
+    public static function consultaCarnetExt($nroDoc)
     {
         $values = ServicioMigrations::consultarDocumento($nroDoc);
         if($values['success']) {

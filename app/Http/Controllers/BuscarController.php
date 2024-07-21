@@ -737,7 +737,7 @@ class BuscarController extends Controller
                 ]);
             }
         }else if($request->TipoDocumento == DocIdentidad::CARNET_EXT){
-            return MIGRATIONS::consulta($request->NroDocumento);
+            return MIGRATIONS::consultaCarnetExt($request->NroDocumento);
         }else{
             return response()->json([
                 'success' => false,
@@ -776,7 +776,7 @@ class BuscarController extends Controller
             $data = $this->fillDataReniec($result['data']);
             $data = $data->toArray();
         }else if($request->TipoDoc == DocIdentidad::CARNET_EXT){
-            $result = MIGRATIONS::consulta($request->NroDocumento);
+            $result = MIGRATIONS::consultaCarnetExt($request->NroDocumento);
             $data = $result['data']->toArray();
         }
         
