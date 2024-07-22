@@ -21,6 +21,10 @@
                         <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
+                    <v-col md="2">
+                        <v-autocomplete label="Vendedor" :items="vendedores" v-model="form.IdEmpleado" hide-details dense
+                            outlined clearable></v-autocomplete>
+                    </v-col>
                     <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
@@ -123,6 +127,7 @@ export default {
             movimiento: null,
             DocIdentidadExt: null,
             idFuenteFinanciamiento: null,
+            IdEmpleado: null,
             fechaInicio: moment().format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -145,6 +150,7 @@ export default {
         ...mapState({
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             financiamientos: state => state.farmacia.maestras.meta.financiamientos || [],
+            vendedores: state => state.farmacia.maestras.meta.vendedores || [],
         }),
         headersComp() {
             let headers = this.headers;

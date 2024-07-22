@@ -110,6 +110,7 @@ class PreventaController extends Controller
         });
         isset($request->almacenId) && $query->where('idAlmacen', $request->almacenId);
         isset($request->DocIdentidadExt) && $query->where('DocIdentidadExt', $request->DocIdentidadExt);
+        isset($request->IdEmpleado) && $query->where('idVendedor', $request->IdEmpleado);
         // isset($request->docNumero) && $query->whereHas('movimiento', function ($q) use ($request) {
         //     $q->where('DocumentoNumero', $request->docNumero);
         // });

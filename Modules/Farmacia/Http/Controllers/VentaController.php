@@ -153,6 +153,9 @@ class VentaController extends Controller
         isset($request->almacenId) && $query->whereHas('movimiento', function ($q) use ($request) {
             $q->where('idAlmacenOrigen', $request->almacenId)->orWhere('idAlmacenDestino', $request->almacenId);
         });
+        isset($request->IdEmpleado) && $query->whereHas('movimiento', function ($q) use ($request) {
+            $q->where('idUsuario', $request->IdEmpleado);
+        });
         isset($request->docNumero) && $query->whereHas('movimiento', function ($q) use ($request) {
             $q->where('DocumentoNumero', $request->docNumero);
         });
