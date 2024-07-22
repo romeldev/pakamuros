@@ -638,7 +638,7 @@ export default {
                 }
 
                 if(!data.success) {
-                    if(data.message == 'Error: 5114'){
+                    if(data.message.includes('Error: 5114')){
                         this.$toast('warning', 'No se encontraron resultados')
                         return
                     }

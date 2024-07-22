@@ -65685,7 +65685,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context2.next = 16;
                 break;
               }
-              if (!(data.message == 'Error: 5114')) {
+              if (!data.message.includes('Error: 5114')) {
                 _context2.next = 14;
                 break;
               }
@@ -84501,6 +84501,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _yield$_this$form$get = _context.sent;
               data = _yield$_this$form$get.data;
               if (data.success) {
+                _context.next = 15;
+                break;
+              }
+              if (!data.message.includes('Error: 5114')) {
+                _context.next = 13;
+                break;
+              }
+              _this.$toast('warning', 'No se encontraron resultados');
+              return _context.abrupt("return");
+            case 13:
+              _this.$toast('warning', data.message);
+              return _context.abrupt("return");
+            case 15:
+              if (data.success) {
                 _this.form.NroDocumento = data.data.NroDocumento;
                 _this.form.Nombres = data.data.Nombres;
                 _this.form.ApellidoPaterno = data.data.ApellidoPaterno;
@@ -84520,22 +84534,22 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               } else {
                 _this.$toast('warning', data.message);
               }
-              _context.next = 16;
+              _context.next = 22;
               break;
-            case 12:
-              _context.prev = 12;
+            case 18:
+              _context.prev = 18;
               _context.t0 = _context["catch"](2);
               console.error(_context.t0.messsage);
               _this.$toast('error', "Ocurrio un error al consultar los datos");
-            case 16:
-              _context.prev = 16;
+            case 22:
+              _context.prev = 22;
               _this.loadingIdentidad = false;
-              return _context.finish(16);
-            case 19:
+              return _context.finish(22);
+            case 25:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[2, 12, 16, 19]]);
+        }, _callee, null, [[2, 18, 22, 25]]);
       }))();
     },
     open: function open(_ref) {
