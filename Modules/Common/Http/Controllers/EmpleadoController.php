@@ -133,7 +133,7 @@ class EmpleadoController extends Controller
         }
 
         if($request->IdTipoDocumento == DocIdentidad::CARNET_EXT) {
-            return MIGRATIONS::consulta($request->NroDocumento);
+            return MIGRATIONS::consultaCarnetExt($request->NroDocumento);
         }
 
         return response()->json([
