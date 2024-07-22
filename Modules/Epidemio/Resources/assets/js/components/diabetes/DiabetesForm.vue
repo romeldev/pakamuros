@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent max-width="80rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable persistent max-width="90rem" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="form.busy">
             <v-card-title>
                 <span class="headline">
@@ -11,6 +11,8 @@
                     :error="form.errors.has('IdCuentaAtencion')" :error-messages="form.errors.get('IdCuentaAtencion')"
                     @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
                 </AtencionField>
+                <v-switch class="ml-4 fix-switch" v-model="form.Seguimiento.EsControl" inset
+                    :label="form.Seguimiento.EsControl ? 'CONTROL' : 'CAPTACIÓN'"></v-switch>
                 <v-spacer></v-spacer>
                 <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
                     absolute right>
@@ -21,56 +23,67 @@
             <v-card-text>
                 <v-row dense>
                     <v-col cols="12">
-                        <v-tabs centered v-model="tab">
-                            <v-tab href="#tab-1" :disabled="form.busy">
+                        <v-tabs centered v-model="tab" next-icon="mdi-arrow-right-bold-box-outline"
+                            prev-icon="mdi-arrow-left-bold-box-outline" show-arrows>
+                            <v-tab href="#tab-1" :disabled="form.busy || changed">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 I.-RESUMEN
                             </v-tab>
-                            <v-tab href="#tab-2" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
+                            <v-tab href="#tab-2" :disabled="disableTab">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
-                                II.-CAPTACIÓN
+                                {{ form.Seguimiento.EsControl ? 'II.-CONTROL' : 'II.-CAPTACIÓN' }}
                             </v-tab>
-                            <v-tab href="#tab-3" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
+                            <v-tab href="#tab-3" :disabled="disableTab">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 III.-LABORATORIO
                             </v-tab>
-                            <v-tab href="#tab-4" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
+                            <v-tab href="#tab-4" :disabled="disableTab">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 IV.-COMORBILIDADES
                             </v-tab>
-                            <v-tab href="#tab-5" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
+                            <v-tab href="#tab-5" :disabled="disableTab">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 V.-COMPLICACIONES
                             </v-tab>
-                            <v-tab href="#tab-6" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
+                            <v-tab href="#tab-6" :disabled="disableTab">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 VI.-TRATAMIENTO
+                            </v-tab>
+                            <v-tab href="#tab-7" :disabled="disableTab">
+                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                VII.-DATOS ADICIONALES
                             </v-tab>
                         </v-tabs>
                         <v-tabs-items v-model="tab">
                             <v-tab-item value="tab-1">
-                                <FiliacionSeguimiento :data="form.Seguimiento" :idCuenta="form.IdCuentaAtencion"
-                                    :readonly="readonly" ref="seguimientoRef" />
+                                <FiliacionSeguimiento @success="saved" :data="form.Seguimiento"
+                                    :idCuenta="form.IdCuentaAtencion" :readonly="readonly" ref="seguimientoRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-2">
-                                <Captacion :data="form.Captacion" :idCuenta="form.IdCuentaAtencion" :readonly="readonly"
-                                    ref="captacionRef" />
+                                <Captacion @success="saved" :data="form.Captacion" :idCuenta="form.IdCuentaAtencion"
+                                    :control="form.Seguimiento.EsControl" :readonly="readonly" ref="captacionRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-3">
-                                <Laboratorio :data="form.Laboratorio" :idCuenta="form.IdCuentaAtencion"
-                                    :readonly="readonly" ref="LaboratorioRef" />
+                                <Laboratorio @success="saved" :data="form.Laboratorio" :idCuenta="form.IdCuentaAtencion"
+                                    :control="form.Seguimiento.EsControl" :readonly="readonly" ref="LaboratorioRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-4">
-                                <Comorbilidad :data="form.Comorbilidad" :idCuenta="form.IdCuentaAtencion"
+                                <Comorbilidad @success="saved" :data="form.Comorbilidad"
+                                    :idCuenta="form.IdCuentaAtencion" :control="form.Seguimiento.EsControl"
                                     :readonly="readonly" ref="comorbilidadRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-5">
-                                <Complicacion :data="form.Complicacion" :idCuenta="form.IdCuentaAtencion"
+                                <Complicacion @success="saved" :data="form.Complicacion"
+                                    :idCuenta="form.IdCuentaAtencion" :control="form.Seguimiento.EsControl"
                                     :readonly="readonly" ref="complicacionRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-6">
-                                <Tratamiento :data="form.Tratamiento" :idCuenta="form.IdCuentaAtencion"
-                                    :readonly="readonly" ref="tratamientoRef" />
+                                <Tratamiento @success="saved" :data="form.Tratamiento" :idCuenta="form.IdCuentaAtencion"
+                                    :control="form.Seguimiento.EsControl" :readonly="readonly" ref="tratamientoRef" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-7">
+                                <DatosAdicionales @success="saved" :data="form.DatosAdicionales" :idCuenta="form.IdCuentaAtencion"
+                                    :control="form.Seguimiento.EsControl" :readonly="readonly" ref="adicionalRef" />
                             </v-tab-item>
                         </v-tabs-items>
                     </v-col>
@@ -93,6 +106,7 @@ import Laboratorio from "./components/Laboratorio.vue";
 import Comorbilidad from "./components/Comorbilidad.vue";
 import Complicacion from "./components/Complicacion.vue";
 import Tratamiento from "./components/Tratamiento.vue";
+import DatosAdicionales from "./components/DatosAdicionales.vue";
 export default {
     components: {
         FiliacionIngreso,
@@ -101,7 +115,8 @@ export default {
         Laboratorio,
         Comorbilidad,
         Complicacion,
-        Tratamiento
+        Tratamiento,
+        DatosAdicionales,
     },
     data: () => ({
         title: "FORMULARIO DIABETES",
@@ -115,6 +130,7 @@ export default {
         form: new Form({
             IdCuentaAtencion: null,
             Seguimiento: {
+                EsControl: true,
                 IdSeguimiento: null,
                 IdPaciente: null,
                 EESS: null,
@@ -222,6 +238,15 @@ export default {
                 Medico: null,
                 cmp: null,
 
+            },
+            DatosAdicionales: {
+                IdAdicional: null,
+                IdSeguimiento: null,
+                IdMedicoTratante: null,
+                CmpMedicoTratante: null,
+                IdUsuarioCompleto: null,
+                ColegioUsuario: null,
+                Observaciones: null,
             }
         }),
     }),
@@ -241,6 +266,9 @@ export default {
         changed() {
             return JSON.stringify(this.form.data()) !== this.dataOriginal;
         },
+        disableTab() {
+            return this.form.busy || this.changed || this.isNull(this.form.Seguimiento.IdSeguimiento)
+        }
     },
     created() {
     },
@@ -255,6 +283,9 @@ export default {
             this.form.clear();
             this.form.errors.clear();
             this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
+        },
+        saved() {
+            this.dataOriginal = JSON.stringify(this.form.data());
         },
         async openForm(action = 'create', data) {
             this.action = action;
@@ -272,6 +303,7 @@ export default {
                 await this.$nextTick()
                 this.$refs.seguimientoRef.getProvincias();
                 this.$refs.seguimientoRef.getDistritos();
+                this.dataOriginal = JSON.stringify(this.form.data());
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -293,26 +325,6 @@ export default {
                 this.form.busy = false;
             }
         },
-        async submit() {
-            try {
-                // if (!this.validateForm()) return;
-                if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
-                    return;
-                if (this.action === 'create') {
-                    let { data } = await this.form.post(this.apiUrl);
-                    this.$emit("event:success", data);
-                } else if (this.action === 'delete') {
-                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
-                    this.$emit("event:success", data);
-                }
-                this.$toast('success', "Operación realizada con éxito");
-                this.closeForm();
-            }
-            catch (error) {
-                this.$toast2('error', error);
-            }
-        },
-
         async searchCuenta() {
             if (this.isNull(this.form.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
             this.clearCuenta();
@@ -412,6 +424,9 @@ export default {
             this.form.Tratamiento.OtroTratamiento = data.Tratamientos.OtroTratamiento;
             this.form.Tratamiento.TiempoAnios = data.Tratamientos.TiempoAnios ?? 0;
             this.form.Tratamiento.TiempoMeses = data.Tratamientos.TiempoMeses ?? 0;
+            //datos adicionales
+            this.form.DatosAdicionales.IdMedicoTratante = data.DatosAdicionales.IdMedicoTratante;
+            this.form.DatosAdicionales.CmpMedicoTratante = data.DatosAdicionales.CmpMedicoTratante;
         },
     },
 }
@@ -433,5 +448,9 @@ export default {
 
 .fix-check-lbl>>>label {
     margin-bottom: 20px !important;
+}
+
+.fix-switch>>>label {
+    margin-bottom: 0px !important;
 }
 </style>

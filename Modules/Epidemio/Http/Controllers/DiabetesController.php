@@ -8,6 +8,7 @@ use Illuminate\Validation\ValidationException;
 use Modules\Epidemio\Http\Requests\Diabetes\CaptacionRequest;
 use Modules\Epidemio\Http\Requests\Diabetes\ComorbilidadRequest;
 use Modules\Epidemio\Http\Requests\Diabetes\ComplicacionRequest;
+use Modules\Epidemio\Http\Requests\Diabetes\DatosAdicionalesRequest;
 use Modules\Epidemio\Http\Requests\Diabetes\LaboratorioRequest;
 use Modules\Epidemio\Http\Requests\Diabetes\SeguimientoRequest;
 use Modules\Epidemio\Http\Requests\Diabetes\TratamientoRequest;
@@ -15,6 +16,7 @@ use Modules\Epidemio\Http\Resources\Diabetes\AtencionShowResource;
 use Modules\Epidemio\Http\Resources\Diabetes\CaptacionShowResource;
 use Modules\Epidemio\Http\Resources\Diabetes\ComorbilidadShowResource;
 use Modules\Epidemio\Http\Resources\Diabetes\ComplicacionShowResource;
+use Modules\Epidemio\Http\Resources\Diabetes\DatosAdicionalesShowResource;
 use Modules\Epidemio\Http\Resources\Diabetes\DiabetesListResource;
 use Modules\Epidemio\Http\Resources\Diabetes\DiabetesShowResource;
 use Modules\Epidemio\Http\Resources\Diabetes\LaboratorioShowResource;
@@ -114,5 +116,11 @@ class DiabetesController extends Controller
     {
         $record = $cuenta->seguimientoDiabetes->tratamiento->saveData($request);
         return response(TratamientoShowResource::make($record));
+    }
+
+    public function datosAdicionales(DatosAdicionalesRequest $request, EpiCuentaAtencion $cuenta)
+    {
+        $record = $cuenta->seguimientoDiabetes->datoAdicional->saveData($request);
+        return response(DatosAdicionalesShowResource::make($record));
     }
 }

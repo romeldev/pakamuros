@@ -17,6 +17,7 @@ class SeguimientoShowResource extends JsonResource
             'IdSeguimiento' => $this->IdSeguimiento,
             'IdPaciente' => $this->IdPaciente,
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
+            'EsControl' => $this->EsControl,
             'Edad' => $this->Edad,
             'IdGradoInstruccion' => $this->IdGradoInstruccion,
             'Asegurado' => $this->Asegurado,

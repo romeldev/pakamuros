@@ -91,22 +91,10 @@ import { Errors } from 'vform';
 import { mapState } from "vuex";
 export default {
     props: {
-        busy: false,
-        data: {
-            type: Object,
-        },
-        idCuenta: {
-            type: Number / String,
-            required: true,
-        },
-        readonly: {
-            type: Boolean,
-            default: false,
-        },
-        errors: {
-            type: Errors,
-            default: () => new Errors(),
-        }
+        data: { type: Object, },
+        idCuenta: { type: Number / String, required: true, },
+        readonly: { type: Boolean, default: false, },
+        errors: { type: Errors, default: () => new Errors(), }
     },
 
     data() {
@@ -130,6 +118,7 @@ export default {
                 const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/laboratorio`, params)
                 this.data.fill(data);
                 this.$toast('success', 'Datos de consulta guardados!')
+                this.$emit('success', this.data)
             } catch (error) {
                 this.$toast('error', error)
                 if (error.response && error.response.status === 422) {

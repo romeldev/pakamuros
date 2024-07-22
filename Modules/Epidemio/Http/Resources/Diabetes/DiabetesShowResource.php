@@ -22,6 +22,7 @@ class DiabetesShowResource extends JsonResource
             'Comorbilidad' => ComorbilidadShowResource::make($this->Comorbilidad),
             'Complicacion' => ComplicacionShowResource::make($this->Complicacion),
             'Tratamiento' => TratamientoShowResource::make($this->Tratamiento),
+            'DatosAdicionales' => DatosAdicionalesShowResource::make($this->DatosAdicionales),
         ];
     }
 }

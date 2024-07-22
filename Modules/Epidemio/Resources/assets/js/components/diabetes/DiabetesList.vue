@@ -22,6 +22,13 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
+                <template #Envio="{ item }">
+                    <v-btn x-small outlined color="warning" title="OFICIO" :disabled="item.Progreso != 100"
+                        @click="formato(item, 'oficio')">
+                        <v-icon left>mdi-send </v-icon>
+                        ENVIAR
+                    </v-btn>
+                </template>
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
@@ -77,6 +84,7 @@ export default {
             { text: 'Paciente', value: 'Paciente' },
             { text: 'Edad', value: 'Edad' },
             { text: 'Progreso', value: 'Progreso' },
+            { text: 'Envio', value: 'Envio' },
             { text: 'Fecha Creación', value: 'FechaCreacion' },
             { text: 'Ultima actualización', value: 'UltimaActualizacion' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },

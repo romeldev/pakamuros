@@ -35,6 +35,10 @@ class AtencionShowResource extends JsonResource
             'Comorbilidades' => $this->comorbilidades(),
             'Complicaciones' => $this->complicaciones(),
             'Tratamientos' => $this->tratamientos(),
+            'DatosAdicionales' => [
+                'IdMedicoTratante' => $this->Atencion->MedicoIngreso->IdMedico,
+                'CmpMedicoTratante' => $this->Atencion->MedicoIngreso->Colegiatura,
+            ]
         ];
     }
 

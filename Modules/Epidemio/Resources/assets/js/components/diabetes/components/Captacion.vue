@@ -8,8 +8,9 @@
         <v-card-text>
             <v-row dense>
                 <v-col cols="6">
-                    <v-text-field label="Fecha Captación" hide-details="auto" v-model="data.FechaCaptacion"
-                        :error-messages="errors.get('FechaCaptacion')" :readonly="readonly || busy" dense outlined />
+                    <v-text-field :label="control ? 'Fecha Control' : 'Fecha Captación'" hide-details="auto"
+                        v-model="data.FechaCaptacion" :error-messages="errors.get('FechaCaptacion')" type="date"
+                        :readonly="readonly || busy" dense outlined />
                 </v-col>
                 <v-col cols="6">
                     <v-select label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso" :items="tiposCasos"
@@ -81,26 +82,15 @@ import { mapState } from "vuex";
 import { Errors } from 'vform';
 export default {
     props: {
-        data: {
-            type: Object,
-        },
-        idCuenta: {
-            type: Number / String,
-            required: true,
-        },
-        readonly: {
-            type: Boolean,
-            default: false,
-        },
-        errors: {
-            type: Errors,
-            default: () => new Errors(),
-        }
+        data: { type: Object },
+        idCuenta: { type: Number / String, required: true, },
+        control: { type: Boolean, default: false, },
+        readonly: { type: Boolean, default: false, },
+        errors: { type: Errors, default: () => new Errors(), }
     },
 
     data() {
         return {
-            title: 'II.- FECHA DE CAPTACIÓN',
             busy: false,
             PESO: 1,    //no
             TALLA: 2,   //no
@@ -120,6 +110,9 @@ export default {
             tiposDiabetes: state => state.epidemio.diabetes.meta.TiposDiabetes || [],
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
         }),
+        title() {
+            return this.control ? 'II.- CONTROL' : 'II.- CAPTACIÓN'
+        },
 
         edadDias() {
             let tipoEdad = this.data.IdTipoEdad
@@ -204,6 +197,7 @@ export default {
                 const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/captacion`, params)
                 this.data.fill(data);
                 this.$toast('success', 'Datos de consulta guardados!')
+                this.$emit('success', this.data)
             } catch (error) {
                 this.$toast('error', error)
                 if (error.response && error.response.status === 422) {

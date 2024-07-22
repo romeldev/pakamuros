@@ -29,11 +29,12 @@ class DiabetesListResource extends JsonResource
 
     private function progreso(){
         $progreso = 0;
-        $progreso += $this->captacion->exists ? 15 : 0;
-        $progreso += $this->laboratorio->exists ? 15 : 0;
-        $progreso += $this->comorbilidad->exists ? 15 : 0;
-        $progreso += $this->complicacion->exists ? 15 : 0;
-        $progreso += $this->tratamiento->exists ? 15 : 0;
+        $progreso += $this->captacion->exists ? 12 : 0;
+        $progreso += $this->laboratorio->exists ? 12 : 0;
+        $progreso += $this->comorbilidad->exists ? 12 : 0;
+        $progreso += $this->complicacion->exists ? 12 : 0;
+        $progreso += $this->tratamiento->exists ? 12 : 0;
+        $progreso += $this->datosAdicionales->exists ? 12 : 0;
         return $progreso;
     }
 }

@@ -15,6 +15,7 @@ class CreateDiabetesSeguimientosTable extends Migration
     {
         Schema::create('DiabetesSeguimientos', function (Blueprint $table) {
             $table->id('IdSeguimiento');
+            $table->boolean('EsControl')->default(true);
             $table->string('EESS');
             $table->unsignedBigInteger('IdPaciente');
             $table->unsignedBigInteger('IdCuentaAtencion');
@@ -24,6 +25,9 @@ class CreateDiabetesSeguimientosTable extends Migration
             $table->unsignedTinyInteger('Asegurado');
             $table->unsignedSmallInteger('IdTipoSeguro')->nullable();
             $table->string('OtroSeguro')->nullable();
+            $table->boolean('Enviado')->default(false);
+            $table->dateTime('FechaEnvio', 0)->nullable();
+            $table->longText('ApiResponse')->nullable();
             $table->timestamps();
         });
     }

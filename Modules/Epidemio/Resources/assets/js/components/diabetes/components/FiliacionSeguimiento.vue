@@ -45,17 +45,18 @@
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="Telefono Acompañante" v-mask="'#########'" hide-details="auto"
-                                v-model="data.TelefonoAcompanante" :error-messages="errors.get('TelefonoAcompanante')" :readonly="readonly"
-                                dense outlined />
+                                v-model="data.TelefonoAcompanante" :error-messages="errors.get('TelefonoAcompanante')"
+                                :readonly="readonly" dense outlined />
                         </v-col>
                     </v-row>
                 </v-col>
                 <v-col cols="12" sm="12">
                     <v-row dense>
                         <v-col cols="4">
-                            <v-autocomplete label="GradoInstruccion" hide-details="auto" v-model="data.IdGradoInstruccion"
-                                :items="gradosInstruccion" :error-messages="errors.get('IdGradoInstruccion')"
-                                :readonly="readonly" dense outlined />
+                            <v-autocomplete label="GradoInstruccion" hide-details="auto"
+                                v-model="data.IdGradoInstruccion" :items="gradosInstruccion"
+                                :error-messages="errors.get('IdGradoInstruccion')" :readonly="readonly" dense
+                                outlined />
                         </v-col>
                         <v-col cols="4">
                             <v-autocomplete label="Tipo Documento" hide-details="auto" v-model="data.IdDocIdentidad"
@@ -123,21 +124,10 @@ import { mapState } from "vuex";
 import { Errors } from 'vform';
 export default {
     props: {
-        idCuenta: {
-            type: Number / String,
-            required: true,
-        },
-        data: {
-            type: Object,
-        },
-        readonly: {
-            type: Boolean,
-            default: false,
-        },
-        errors: {
-            type: Errors,
-            default: () => new Errors(),
-        }
+        idCuenta: { type: Number / String, required: true, },
+        data: { type: Object, },
+        readonly: { type: Boolean, default: false, },
+        errors: { type: Errors, default: () => new Errors(), }
     },
 
     data() {
@@ -226,6 +216,7 @@ export default {
                 const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/seguimiento`, params)
                 this.data.fill(data);
                 this.$toast('success', 'Datos de consulta guardados!')
+                this.$emit('success', this.data)
             } catch (error) {
                 this.$toast('error', error)
                 if (error.response && error.response.status === 422) {

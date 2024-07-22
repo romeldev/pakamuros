@@ -12,6 +12,8 @@ class Seguimiento extends ModelBase
     protected $primaryKey   = "IdSeguimiento";
 
     protected $fillable     = [
+        'EsControl',
+        'EESS',
         'IdPaciente',
         'IdCuentaAtencion',
         'Edad',
@@ -20,19 +22,24 @@ class Seguimiento extends ModelBase
         'Asegurado',
         'IdTipoSeguro',
         'OtroSeguro',
-        'EESS',
+        'Enviado',
+        'FechaEnvio',
+        'ApiResponse',
     ];
 
     protected $casts = [
+        'EsControl' => 'boolean',
+        'EESS' => 'string',
         'IdPaciente' => 'integer',
         'IdCuentaAtencion' => 'integer',
         'Edad' => 'integer',
         'IdGradoInstruccion' => 'integer',
         'Asegurado' => 'integer',
         'IdTipoSeguro' => 'integer',
-        'EESS' => 'string',
         'TelefonoAcompanante' => 'string',
         'OtroSeguro' => 'string',
+        'Enviado' => 'boolean',
+        'FechaEnvio' => 'datetime',
     ];
 
     public function captacion()
@@ -68,10 +75,16 @@ class Seguimiento extends ModelBase
         return $this->hasOne(Tratamiento::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
     }
 
+    public function datosAdicionales()
+    {
+        return $this->hasOne(DatoAdicional::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
+    }
+
     public function saveData($request): Seguimiento
     {
         $this->EESS = $request->EESS;
         $this->Edad = $request->Edad;
+        $this->EsControl = $request->EsControl;
         $this->TelefonoAcompanante = $request->TelefonoAcompanante;
         $this->IdGradoInstruccion = $request->IdGradoInstruccion;
         $this->Asegurado = $request->Asegurado;

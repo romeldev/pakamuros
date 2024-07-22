@@ -27,6 +27,7 @@ class Comorbilidad extends ModelBase
     ];
 
     protected $casts = [
+        'IdSeguimiento' => 'integer',
         'HipertensionArt' => 'integer',
         'Obesidad' => 'integer',
         'Dislipidemia' => 'integer',
@@ -55,7 +56,7 @@ class Comorbilidad extends ModelBase
         $this->Tabaquismo = $request->Tabaquismo;
         $this->Cancer = $request->Cancer;
         $this->OtroCancer = $request->OtroCancer;
-        $this->Otros = $request->Otros;
+        $this->Otros = trim($request->OtraComorbilidad) > 0 ? 1 : 0;
         $this->OtraComorbilidad = $request->OtraComorbilidad;
         $this->save();
         return $this;
