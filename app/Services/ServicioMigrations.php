@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Parametro;
 
@@ -35,6 +36,7 @@ class ServicioMigrations
 	{
 		try {
 			$res = self::http('POST', $documento);
+			Auditoria::Agregar(auth()->id(), Auditoria::CONSULTAR, $documento, 'CONSULTA_CARNET', deviceName());
 			if($res->status()==200){
 				$data = $res->json();
 				$codigo = $data['codRespuesta'];
