@@ -159,7 +159,8 @@ class Estancia extends ModelSIGH {
                 $horaFechaOcupacion = Carbon::parse($this->FechaOcupacion->format('d-m-Y').' '.$this->HoraOcupacion);
                 $horaFechaDesocupacion = Carbon::parse($this->FechaDesocupacion->format('d-m-Y').' '.$this->HoraDesocupacion);
                 $horas = $horaFechaDesocupacion->diffInHours($horaFechaOcupacion);
-                $dias = number_format($horas/24, 3);
+                // $dias = number_format($horas/24, 3);
+                $dias = number_format($horas / 24, 2, '.', '');
                 return $dias;
             }
             return 0;
@@ -287,6 +288,11 @@ class Estancia extends ModelSIGH {
         if($estanciaPrevia) {
             $estanciaPrevia->desocupar();
         }
+
+        // Actualizar servicioEgreso en la atencion
+        $this->Atencion->update([
+            'IdServicioEgreso' => $this->IdServicio,
+        ]);
     }
 
     public function desocupar()

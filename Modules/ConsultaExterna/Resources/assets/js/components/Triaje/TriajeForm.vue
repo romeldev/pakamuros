@@ -44,34 +44,7 @@
                         ></span>
                   
                         <br>
-                 
-                                <!-- <label class="grey--text">¿Es gestante?</label>
-                                <v-radio-group  v-model="form.CondicionMaterna" row @change="handleChange">
-                                    <v-radio
-                                        label="Sí"
-                                        :value="1"
-                                  :checked="form.CondicionMaterna === 1"
-                                    ></v-radio>
-                                    <v-radio
-                                        label="No"
-                                        :value="0"
-                                        :checked="form.CondicionMaterna !== 1"
-                                    ></v-radio>
-                                </v-radio-group> -->
                                 <label class="grey--text">¿Es gestante? </label>
-                                <!-- <v-radio-group v-model="form.CondicionMaterna" row>
-                                  <v-radio
-                                    label="Si"
-                                    :value="1"
-                                  ></v-radio>
-
-                                  <v-radio
-                                    label="No"
-                                    :value="0"
-                                  ></v-radio>
-                                </v-radio-group> -->
-
-
                                 <div class="form-check">
                                     <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
                                     <label class="form-check-label" for="flexRadioDefault1">
@@ -303,6 +276,7 @@ export default {
             SAT: 10,
            
 
+            // paciente: {},
             paciente: {},
             atencion: {},
 
@@ -380,6 +354,7 @@ export default {
     if (this.registro) {
       this.cargarRegistro();
     }
+    // this.checkGender();
   },
 
     methods: {
@@ -404,6 +379,11 @@ export default {
             }
             return ''
         },
+        // checkGender() {
+        //     if (this.paciente.sexo === 'Masculino') {
+        //         this.form.CondicionMaterna = 0; // Marca "No" por defecto
+        //     }
+        // },
 
         rangeArr(vn) {
             let range = []
@@ -433,18 +413,33 @@ export default {
             console.log('busco paciente--->',paciente)
             
             let esgestante = paciente.EsGestante; //0 , 1 , null
-
-
-            if(esgestante == 1){
-                this.isdisabled = true; //deshabilita
-                this.form.CondicionMaterna = 1;
-            }else if(esgestante == 0){
-                this.isdisabled = false; //true
-                this.form.CondicionMaterna = 0;
-            }else{
-                this.isdisabled = false; //true
-                this.form.CondicionMaterna = null;
+            let esmasculino = paciente.Sexo;
+            if (esmasculino === 'Masculino') {
+                this.isdisabled = true; // deshabilita
+                this.form.CondicionMaterna = 0; // Marca "No" por defecto
+            } else {
+                if (esgestante == 1) {
+                    this.isdisabled = true; // deshabilita
+                    this.form.CondicionMaterna = 1;
+                } else if (esgestante == 0) {
+                    this.isdisabled = false; // habilita
+                    this.form.CondicionMaterna = 0;
+                } else {
+                    this.isdisabled = false; // habilita
+                    this.form.CondicionMaterna = null;
+                }
             }
+
+            // if(esgestante == 1){
+            //     this.isdisabled = true; //deshabilita
+            //     this.form.CondicionMaterna = 1;
+            // }else if(esgestante == 0){
+            //     this.isdisabled = false; //true
+            //     this.form.CondicionMaterna = 0;
+            // }else{
+            //     this.isdisabled = false; //true
+            //     this.form.CondicionMaterna = null;
+            // }
 
 
             if(this.esAtencionSis){
@@ -501,12 +496,15 @@ export default {
                     if(esgestante == 1){
                         this.isdisabled = true; //deshabilita
                         this.form.CondicionMaterna = item.CondicionMaterna;
+                        // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
                     }else if(esgestante == 0){
                         this.isdisabled = false; //true
                         this.form.CondicionMaterna = item.CondicionMaterna;
+                        
                     }else{
                         this.isdisabled = false; //true
                         this.form.CondicionMaterna = item.CondicionMaterna;
+                        // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
                     }
 
                     console.log('paciente--->',item.Paciente.EsGestante)
@@ -555,6 +553,11 @@ export default {
             this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
+                // Validar CondicionMaterna
+                if (this.form.CondicionMaterna === null || this.form.CondicionMaterna === undefined) {
+                    this.$toast('warning', 'Debe seleccionar una opción para la condición materna');
+                    return; // Detener la ejecución si no se selecciona CondicionMaterna
+                }
                 this.saving = true
                 this.form.clear()
 

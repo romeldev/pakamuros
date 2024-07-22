@@ -118,11 +118,7 @@
                                 <strong class="primary--text">({{ item.Item ?? index + 1 }})
                                 </strong> {{ item.Nombre }}
                             </span><br>
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
-                            <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                v-model="item.Nombre">
-                            </v-text-field> -->
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                         </template>
 
                         <template #TipoSalidaBienInsumo="{ item }">
@@ -312,6 +308,7 @@ export default {
         async openForm(action = 'create', data) {
             this.action = action;
             this.dialog = true;
+            await this.getResources();
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
@@ -374,7 +371,6 @@ export default {
             }
         },
         async getResources() {
-            if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
                 let { data } = await this.fetchCommon('CRUDNotaSalida');
@@ -541,6 +537,14 @@ export default {
                 pass = false;
             }
             return pass;
+        },
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
         },
     },
 }

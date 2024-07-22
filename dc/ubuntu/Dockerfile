@@ -60,10 +60,19 @@ RUN sed -i 's|^listen =.*|listen = 0.0.0.0:9000|' /etc/php/7.4/fpm/pool.d/www.co
 RUN mkdir -p /run/php/
 
 # Exponer el puerto 9000 para PHP-FPM
-EXPOSE 9000
+# EXPOSE 9000
 
 # instalar java
 RUN apt-get install openjdk-8-jdk -y
 
 # Configura el comando CMD para mantener el contenedor en ejecución
 # CMD ["php-fpm7.4", "--nodaemonize"]
+
+# Instalar nano y bash
+RUN apt-get update && \
+    apt-get install -y nano bash && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Establecer bash como el shell por defecto
+CMD ["bash"]

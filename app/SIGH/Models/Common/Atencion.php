@@ -229,10 +229,6 @@ class Atencion extends ModelSIGH
         $this->attributes['idEstadoAtencion'] = $value;
     }
 
-    public function getTieneEgresoAttribute()
-    {
-        return !!$this->FechaEgreso;
-    }
 
     public function getTipoCondicionALEstabAttribute()
     {
@@ -889,6 +885,11 @@ class Atencion extends ModelSIGH
     }
 
     public function getTieneAltaAttribute()
+    {
+        return !!$this->FechaEgreso;
+    }
+
+    public function getTieneEgresoAttribute()
     {
         return !!$this->FechaEgreso;
     }

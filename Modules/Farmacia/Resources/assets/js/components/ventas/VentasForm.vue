@@ -109,10 +109,16 @@
                         </v-col>
                         <template v-if="form.TipoVenta == 'P'">
                             <v-col cols="2">
-                                <v-text-field label="Doc Identidad" hide-details="auto" dense outlined
+                                <v-autocomplete label="Tipo Doc." hide-details="auto" dense outlined
+                                    :readonly="readonly" v-model="form.IdFactDocIdent" :items="factDocsIdent"
+                                    :loading="form.busy" :error-messages="form.errors.get('IdFactDocIdent')">
+                                </v-autocomplete>
+                            </v-col>
+                            <v-col cols="2">
+                                <v-text-field label="Doc Identidad" hide-details="auto" dense outlined class="doc-input"
                                     v-model="form.DocIdentidadExt" :loading="form.busy" :readonly="readonly"
-                                    :error-messages="form.errors.get('DocIdentidadExt')"
-                                    @keydown.enter="consultaFiliacionSis()">
+                                    :error-messages="form.errors.get('DocIdentidadExt')" :type="docReglas.type"
+                                    :rules="docReglas.rules" @keydown.enter="consultaFiliacionSis()">
                                     <template #append>
                                         <v-btn
                                             v-if="!isNull(form.DocIdentidadExt) && isNull(form.PacienteExt) && form.DocIdentidadExt.length == 8"
@@ -210,13 +216,8 @@
                                 :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
                                 @click:clear="clearDetail(index)" title="Farmacia" hideStockZero
                                 :search="isNull(item.IdProducto)" />
-                            <ErrorsMsg
-                                :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}.IdProducto`)" />
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                         </template>
-                        <!-- <template #Nombre="{ item }">
-                            <span>{{ item.Nombre }}</span>
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
-                        </template> -->
                         <template #FechaVencimiento="{ item }">
                             <v-text-field dense hide-details="auto" class="rm-inputline" tabindex="-1"
                                 :background-color="detailsColor" v-model="item.FechaVencimiento" :readonly="readonly"
@@ -226,9 +227,25 @@
                         <template #Cantidad="{ item, index }">
                             <v-text-field dense v-mask="'############'" :ref="`cantRef${index}`" hide-details="auto"
                                 class="rm-inputline" append-icon="" :background-color="detailsCantColor"
-                                v-model="item.Cantidad" @keydown.enter="addCleanDetail()" @keyup="changeCantidad(item)"
-                                :readonly="readonly || disabled.Detalles">
+                                v-model="item.Cantidad" @keydown.enter="() => { addCleanDetail(); changeCantidad(item); }"
+                                @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
                             </v-text-field>
+                        </template>
+                        <template #SaldoGen="{ item }">
+                            <v-menu top offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn :color="item.SaldoGen > 0 ? 'success' : 'error'" v-bind="attrs" v-on="on"
+                                        small label>
+                                        {{ item.SaldoGen }}
+                                    </v-btn>
+                                </template>
+
+                                <v-list dense>
+                                    <v-list-item v-for="(row, idx) in item._Saldos" :key="idx">
+                                        <v-list-item-title>{{ row.Text }}</v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
                         </template>
                         <template #actions="{ item }">
                             <v-btn icon @click="removeDetail(item.idx_xyz)" small :disabled="readonly" tabindex="-1">
@@ -294,6 +311,7 @@ export default {
             IdPaciente: null,
             NroHistoriaClinica: null,
             Paciente: null,
+            IdFactDocIdent: '1',
             DocIdentidadExt: null,
             PacienteExt: null,
             FechaHoraPrescribe: moment().format("YYYY-MM-DDTHH:mm"),
@@ -321,6 +339,7 @@ export default {
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
+            factDocsIdent: state => state.farmacia.maestras.meta.factDocsIdent || [],
             // prescriptores: state => state.farmacia.maestras.meta.prescriptores || [],
             prescriptores: state => state.repo.maestras.medicos,
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
@@ -393,11 +412,21 @@ export default {
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "3rem" }
             ];
-            if (this.isCreate) {
+            if (this.isCreate || !this.form.Despachado) {
                 return items.filter(x => !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value));
             }
             return items;
-        }
+        },
+        docReglas() {
+            if (!(this.form.IdFactDocIdent && this.factDocsIdent.length > 0)) return { rules: [] };
+            let docType = this.factDocsIdent.find(x => x.value == this.form.IdFactDocIdent);
+            docType.rules = [
+                (v) => !!v || "El campo es requerido",
+                (v) => (docType.lengExacto ? ((v || '').length == docType.length) : ((v || '').length <= docType.length)) || `Deben ser ${docType.length} caracteres`,
+                (v) => (v || '').length <= docType.length || `Max ${docType.length} caracteres`,
+            ];
+            return docType;
+        },
     },
     created() {
         window.addEventListener('keydown', this.handleKeyDown);
@@ -485,10 +514,12 @@ export default {
                     }
                     this.$emit("event:success", data, this.action);
                 } else if (this.action === 'delete') {
-                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
+                    let api = this.form.EsPreventa ? `/farmacia/preventa/${this.form.IdPreVenta}` : `${this.apiUrl}/${this.form.MovNumero}`;
+                    let { data } = await this.form.delete(api);
                     this.$emit("event:success", data, this.action);
                 } else if (this.action === 'edit') {
-                    let { data } = await this.form.put('/farmacia/preventa/' + this.form.IdPreVenta);
+                    let api = this.form.EsPreventa ? '/farmacia/preventa' : this.apiUrl;
+                    let { data } = await this.form.put(`${api}/${this.form.IdPreVenta}`);
                     if (this.form.TipoVenta == 'P') {
                         await this.$refs.info.open(data);
                     }
@@ -516,6 +547,14 @@ export default {
             let { data } = await this.form.get(`/farmacia/preventa/${idPreventa}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+            //load Saldos
+            this.form.Detalles.map(element => {
+                let saldo = element._Saldos.find(x => x.IdAlmacen == this.form.IdAlmacen)?.Cantidad || 0;
+                let SaldoGen = element._Saldos.reduce((a, b) => a + b.Cantidad, 0) || 0;
+                element.SaldoFarm = saldo;
+                element.SaldoGen = SaldoGen;
+                return element;
+            });
         },
         async buscarDiagnostico() {
             this.$refs.BuscarDiagnostico.form.Codigo = this.form.Diagnostico;
@@ -612,6 +651,7 @@ export default {
                 this.clearPacienteExt();
                 this.form.DocIdentidadExt = item.Paciente.NroDocumento;
                 this.form.PacienteExt = item.Paciente.ApellidosNombres;
+                this.form.IdFactDocIdent = item.Paciente.IdFactDocIdent;
             }
             this.form.IdTipoReceta = 1;
             this.form.FechaHoraPrescribe = this.$moment().format("YYYY-MM-DDTHH:mm");
@@ -642,6 +682,7 @@ export default {
             this.form.Paciente = item.ApellidosNombres;
             this.form.PacienteExt = item.ApellidosNombres;
             this.form.DocIdentidadExt = item.NroDocumento;
+            this.form.IdFactDocIdent = item.IdFactDocIdent;
         },
         tieneCodigoPrestacionSIS(atencion) {
             let IdSiaSis = atencion.IdSiaSis;
@@ -793,6 +834,7 @@ export default {
         clearPacienteExt() {
             this.form.PacienteExt = null;
             this.form.DocIdentidadExt = null;
+            this.form.IdFactDocIdent = '1';
         },
         async searchCuenta() {
             if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
@@ -882,7 +924,14 @@ export default {
             if (valid) return true;
             let res = await this.$refs.stockWarning.open(temps, this.form.IdAlmacen);
             return res;
-        }
+        },
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
+        },
     },
 }
 </script>
@@ -908,5 +957,16 @@ export default {
 .fix-check-lbl>>>label {
     margin-bottom: 20px !important;
     margin-top: 0px !important;
+}
+
+.doc-input>>>input[type=number]::-webkit-inner-spin-button,
+.doc-input>>>input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Estilo para Firefox */
+.doc-input {
+    -moz-appearance: textfield;
 }
 </style>

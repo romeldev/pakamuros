@@ -21,6 +21,10 @@
                         <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
+                    <v-col md="2">
+                        <v-autocomplete label="Vendedor" :items="vendedores" v-model="form.IdEmpleado" hide-details dense
+                            outlined clearable></v-autocomplete>
+                    </v-col>
                     <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
@@ -35,6 +39,10 @@
                     </v-col>
                     <v-col cols="12" md="2" v-if="!form.preventa">
                         <v-text-field label="N° Mov" v-model="form.movimiento" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2" v-if="form.preventa">
+                        <v-text-field label="DocIdentidadExt" v-model="form.DocIdentidadExt" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -85,7 +93,7 @@
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit || true"
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit"
                         :hiddeDelete="!item.CanDelete" :permissions="permissions">
                         <template #body.prepend>
                             <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">
@@ -117,7 +125,9 @@ export default {
             idCuenta: null,
             docNumero: null,
             movimiento: null,
+            DocIdentidadExt: null,
             idFuenteFinanciamiento: null,
+            IdEmpleado: null,
             fechaInicio: moment().format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -140,6 +150,7 @@ export default {
         ...mapState({
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             financiamientos: state => state.farmacia.maestras.meta.financiamientos || [],
+            vendedores: state => state.farmacia.maestras.meta.vendedores || [],
         }),
         headersComp() {
             let headers = this.headers;
@@ -201,7 +212,12 @@ export default {
 };
 </script>
 <style scoped>
+.fix-check-lbl {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+}
 .fix-check-lbl>>>label {
+    margin-top: 0px !important;
     margin-bottom: 0px !important;
 }
 </style>

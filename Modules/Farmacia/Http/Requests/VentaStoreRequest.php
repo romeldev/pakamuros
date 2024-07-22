@@ -41,6 +41,7 @@ class VentaStoreRequest extends FormRequest
             #D
             'IdPrescriptor'           => $IsVentaD ? 'required' : 'nullable',
             #P
+            'IdFactDocIdent'          => $IsPreVenta ? 'required' : 'nullable',
             'DocIdentidadExt'         => $IsPreVenta ? 'required' : 'nullable',
             'PacienteExt'             => $IsPreVenta ? 'required' : 'nullable',
             #P,D,N
@@ -117,7 +118,10 @@ class VentaStoreRequest extends FormRequest
             "IdTipoReceta" => "Tipo Receta",
         ];
         foreach ($this->Detalles as $key => $detalle) {
-            $attr["Detalles.{$key}.Cantidad"] = "";
+            $attr["Detalles.{$key}.Cantidad"] = "Cantidad";
+            $attr["Detalles.{$key}.IdProducto"] = "Producto";
+            $attr["Detalles.{$key}.Precio"] = "Precio";
+            $attr["Detalles.{$key}.Total"] = "Total";
         }
         return $attr;
     }

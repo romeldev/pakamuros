@@ -111,7 +111,9 @@
     <!-- RECOMENDACIONES -->
     <div class="paragraph">
         <b>9.- Recomendaciones para el manejo de la enfermedad, problema o condición del paciente que ameritó la hospitalización</b>
-        <div class="text-justify">{{ $atencion->AtencionAlta->Pronostico }}</div>
+        <div class="text-justify">
+            {!! nl2br(e($atencion->AtencionAlta->Recomendaciones)) !!}
+        </div>
     </div>
     <!-- RECOMENDACIONES -->
     <div class="paragraph">

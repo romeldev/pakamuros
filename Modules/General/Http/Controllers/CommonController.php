@@ -58,24 +58,25 @@ class CommonController extends Controller
         $hojas = Excel::toCollection(new ReadImport(), $request->file('file'));
         $records = $hojas[0];
         $records = collect($records)->where('cod_sismed', '!=', null);
-        $codigos = $records->pluck('cod_sismed');
-        $parts = $codigos->chunk(1500);
-        $insumos = collect();
-        foreach ($parts as $part) {
-            $temp = CatalogoBienInsumo::whereIn('Codigo', $part)->get();
-            $insumos = $insumos->merge($temp);
-        }
-        $total = $records->count();
+        // $codigos = $records->pluck('cod_sismed');
+        // $parts = $codigos->chunk(1500);
+        // $insumos = collect();
+        // foreach ($parts as $part) {
+        //     $temp = CatalogoBienInsumo::whereIn('Codigo', $part)->get();
+        //     $insumos = $insumos->merge($temp);
+        // }
         $fixed = collect();
+        $total = $records->count();
         foreach ($records as $key => $record) {
-            $insumo = $insumos->where('Codigo',  $record['cod_sismed'])->first();
+            // $insumo = $insumos->where('Codigo',  $record['cod_sismed'])->first();
+            $insumo = CatalogoBienInsumo::whereCodigoFmt($record['cod_sismed'])->first();
             if (empty($insumo)) continue;
             if ($insumo->CodigoSiga != $record['codigo_siga']) {
                 $fixed->push($record);
             }
             $insumo->CodigoSiga = $record['codigo_siga'];
             $insumo->save();
-            $progreso = (($key + 1) / $total) * 100;
+            $progreso = floor((($key + 1) / $total) * 100);
             event(new RegenerarCodigoSigaEvent($progreso));
         }
 
