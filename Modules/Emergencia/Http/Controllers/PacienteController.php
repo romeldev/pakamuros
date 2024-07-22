@@ -147,7 +147,14 @@ class PacienteController extends Controller
     {
         $request->validate([
             'IdDocIdentidad' => 'required',
-            'NroDocumento' => 'required',
+            'NroDocumento' => [
+                'required',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->IdDocIdentidad == DocIdentidad::DNI && strlen($value) != 8) {
+                        $fail('Cantidad de caracteres debe ser 8');
+                    }
+                },
+            ],
         ]);
 
         $persona = Paciente::where([

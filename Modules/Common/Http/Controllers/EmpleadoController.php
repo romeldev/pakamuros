@@ -97,7 +97,14 @@ class EmpleadoController extends Controller
     public function consultaIdentidad(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'NroDocumento' => 'required|digits_between:8,12',
+            'NroDocumento' => [
+                'required','digits_between:8,12',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->input('IdTipoDocumento') == DocIdentidad::DNI && strlen($value) != 8) {
+                        $fail('Cantidad de caracteres debe ser 8');
+                    }
+                },
+            ],
             'IdTipoDocumento' => 'required|in:1,2',
         ]);
 

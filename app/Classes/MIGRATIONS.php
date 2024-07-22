@@ -16,6 +16,7 @@ class MIGRATIONS
             $data = Paciente::fillFromMigrations($values['data']);
             $data['Nombres'] = $data->Nombres;
             $data['Dni'] = $nroDoc;
+            $data['CalMigratoria'] = $values['data']['datosPersonales']['calmigratoria'];
             return [
                 'success' => true,
                 'code' => $values['code'],
