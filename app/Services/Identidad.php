@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Classes\MIGRATIONS;
 use App\Classes\RENIEC;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\DocIdentidad;
@@ -20,6 +21,9 @@ class Identidad extends Model
 
         if($data==null && $IdDocIdentidad==DocIdentidad::DNI) { //SOLO DNI
             $data = self::buscarReniec($NroDocumento);
+        }
+        else if($data==null && $IdDocIdentidad==DocIdentidad::CARNET_EXT){
+            $data = MIGRATIONS::consultaCarnetExt($NroDocumento);
         }
 
         return $data;
