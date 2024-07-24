@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Classes\MIGRATIONS;
 use App\Classes\RENIEC;
+use App\Services\Identidad;
 use App\Services\Reniec as ServicesReniec;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Paciente;
@@ -157,37 +158,7 @@ class PacienteController extends Controller
             ],
         ]);
 
-        $persona = Paciente::where([
-            'IdDocIdentidad' => $request->IdDocIdentidad,
-            'NroDocumento' => $request->NroDocumento,
-        ])->first();
-        
-        if($persona) {
-            $data = [ 'success' => true, 'source' => 'LOCAL', 'data' => $persona->toArray() ];
-        }else {
-            // $persona = (array) RENIEC::searchDNI($request->NroDocumento);
-            // if(count($persona)) {
-            //     $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
-            // }else {
-            //     $data = [ 'status' => true, 'source' => null, 'data' => null ];
-            // }
-            if($request->IdDocIdentidad == DocIdentidad::DNI){
-                $consulta = ServicesReniec::consulta($request->NroDocumento);
-                if($consulta['success']) {
-                    $persona = Paciente::fillFromReniec($consulta['data']);
-                    // dd($persona);
-                    $data = ['success' => true, 'source' => 'RENIEC', 'data' => new BuscarPacienteResource($persona) ];
-                }else {
-                    $data = [ 'success' => false, 'source' => null, 'message'=> $consulta['message'],  'data' => null ];
-
-                }
-            }else if($request->IdDocIdentidad == DocIdentidad::CARNET_EXT){
-                return MIGRATIONS::consultaCarnetExt($request->NroDocumento);
-            }else{
-                $data = [ 'status' => false, 'source' => 'NINGUNO', 'message'=> 'Servicio de consulta no disponible', 'data' => null ];
-            }
-            
-        }
+        $data =  Identidad::buscar($request->IdDocIdentidad, $request->NroDocumento);
 
         return response()->json($data);
     }

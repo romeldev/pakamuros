@@ -216,11 +216,20 @@ export default {
                     ...this.form.data(),
                 }
                 const { data } = await this.form.get('/buscar/consulta-reniec', { params })
+                if(data.source == 'NINGUNO'){
+                    this.form.reset()
+                    this.$toast('warning', data.message)
+                    return 
+                }
                 if (data.success) {
                     this.success = true
                     this.data = data.data
                     this.loading = false
                 } else {
+                    if(data.message.includes('Error: 5114')){
+                        this.$toast('warning', 'No se encontraron resultados')
+                        return
+                    }
                     this.$toast('warning', data.message)
                     console.log(data.message)
                 }

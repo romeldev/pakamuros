@@ -4,6 +4,7 @@ namespace Modules\Common\Http\Controllers;
 
 use App\Classes\MIGRATIONS;
 use App\Exports\ExportExcel;
+use App\Services\Identidad;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -16,7 +17,8 @@ use App\Services\Reniec;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
-
+use Modules\Common\Http\Resources\EmpleadoReniecResource;
+use Modules\Common\Http\Resources\EmpleadoResource as ResourcesEmpleadoResource;
 
 class EmpleadoController extends Controller
 {
@@ -110,43 +112,11 @@ class EmpleadoController extends Controller
 
         if($validator->fails()) return response()->json($validator->errors(), 422);
 
-        if($request->IdTipoDocumento == DocIdentidad::DNI) { //consulta reniec
-            $result = Reniec::consulta($request->NroDocumento);
-    
-            if($result['success'] == true){
-                $data = $result['data'];
-                $data = [
-                    'IdTipoDocumento' => (int) $request->IdTipoDocumento,
-                    'NroDocumento' => $data['numero_dni'],
-                    'ApellidoPaterno' => $data['apellido_paterno'],
-                    'ApellidoMaterno' => $data['apellido_materno'],
-                    'Nombres' => $data['nombres'],
-                    'IdTipoSexo' => $data['sexo']? (int) $data['sexo'] : null,
-                    'FechaNacimiento' => Carbon::createFromFormat('d/m/Y', $data['fecha_naci'])->format('Y-m-d'),
-                    'Imagen' => $data['imagen'],
-                    'Firma' => $data['firma'],
-                ];
-    
-                return response()->json([
-                    'success' => true,
-                    'data' => $data,
-                ]);
-            }else {
-                return response()->json([
-                    'success' => false,
-                    'message' => $result['message'],
-                ]);
-            }
+        $data = Identidad::buscar($request->IdTipoDocumento, $request->NroDocumento);
+        if($data['data']){
+            $data['data'] = EmpleadoReniecResource::make($data['data']);
         }
-
-        if($request->IdTipoDocumento == DocIdentidad::CARNET_EXT) {
-            return MIGRATIONS::consultaCarnetExt($request->NroDocumento);
-        }
-
-        return response()->json([
-            'success' => false,
-            'message' => 'Servicio de consulta no disponible',
-        ]);
+        return response()->json($data);
     }
 
     public function reporteGeneral(Request $request)

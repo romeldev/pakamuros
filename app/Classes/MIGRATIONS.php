@@ -29,6 +29,7 @@ class MIGRATIONS
             'success' => false,
             'code' => $values['code'],
             'message' => $values['message'],
+            'data' => null,
         ];
     }
 

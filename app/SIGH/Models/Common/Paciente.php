@@ -318,6 +318,29 @@ class Paciente extends ModelSIGH
 
     }
 
+    public static function fillAllFromReniec($values){
+        
+        $data = Paciente::fillFromReniec($values);
+        $data['Nombres'] = $data->Nombres;
+        $data['DepartamentoDom'] = $values['depa_domi'];
+        $data['ProvinciaDom'] = $values['prov_domi'];
+        $data['DistritoDom'] = $values['dist_domi'];
+        $data['DepartamentoNac'] = $values['depa_naci'];
+        $data['ProvinciaNac'] = $values['prov_naci'];
+        $data['DistritoNac'] = $values['dist_naci'];
+        $data['DepartamentoNac'] = $values['depa_naci'];
+        $data['Lote'] = $values['lote'];
+        $data['Urbanizacion'] = $values['urbanizacion'];
+        $data['Etapa'] = $values['etapa'];
+        $data['Manzana'] = $values['manzana'];
+        $data['FechaExpedicion'] = $values['fecha_expedicion'];
+        $data['DigitoVerificacion'] = $values['digito_verificacion'];
+        $data['Sexo'] = $values['sexo'];
+        $data['EstadoCivil'] = $values['estado_civil'];
+
+        return $data;
+    }
+
 
     public function getNumeroHistoriaAttribute()
     {
