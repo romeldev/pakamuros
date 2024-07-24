@@ -130434,6 +130434,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'TipoSalida',
         value: 'TipoSalida'
       }, {
+        text: 'FechaVencimiento',
+        value: 'FechaVencimiento'
+      }, {
         text: 'Ingreso',
         value: 'Ingreso'
       }, {
@@ -265185,21 +265188,9 @@ var render = function render() {
         return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Paciente)) + "\n            ")];
       }
     }, {
-      key: "FechaVencimiento",
+      key: "Estado",
       fn: function fn(_ref3) {
         var item = _ref3.item;
-        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY")) + "\n            ")];
-      }
-    }, {
-      key: "FechaCreacion",
-      fn: function fn(_ref4) {
-        var item = _ref4.item;
-        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n            ")];
-      }
-    }, {
-      key: "Estado",
-      fn: function fn(_ref5) {
-        var item = _ref5.item;
         return [_c("v-chip", {
           attrs: {
             color: item.EstadoColor,
