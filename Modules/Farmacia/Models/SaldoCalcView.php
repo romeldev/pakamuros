@@ -17,7 +17,8 @@ class SaldoCalcView extends ModelSIGH
         'Egreso' => 'float',
         'idProducto' => 'int',
         'IdAlmacen' => 'int',
-        'IdTipoSalidaBienInsumo' => 'int'
+        'IdTipoSalidaBienInsumo' => 'int',
+        'FechaVencimiento' => 'date',
     ];
 
     public function tipoSalida()
