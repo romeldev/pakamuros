@@ -52,7 +52,7 @@ class Identidad extends Model
             'IdDocIdentidad' => $IdDocIdentidad,
             'NroDocumento' => $NroDocumento,
         ])->first();
-        //dd($paciente);
+
         if($paciente) {
             /*$data = [
                 'IdDocIdentidad' => $paciente->IdDocIdentidad,
