@@ -120,7 +120,14 @@ class DiabetesController extends Controller
 
     public function datosAdicionales(DatosAdicionalesRequest $request, EpiCuentaAtencion $cuenta)
     {
-        $record = $cuenta->seguimientoDiabetes->datoAdicional->saveData($request);
+        $record = $cuenta->seguimientoDiabetes->datosAdicionales->saveData($request);
+        return response(DatosAdicionalesShowResource::make($record));
+    }
+
+    public function send(EpiCuentaAtencion $cuenta)
+    {
+        return $cuenta->seguimientoDiabetes->send();
+        $record = $cuenta->seguimientoDiabetes->send();
         return response(DatosAdicionalesShowResource::make($record));
     }
 }

@@ -27,6 +27,7 @@ class CreateDiabetesSeguimientosTable extends Migration
             $table->string('OtroSeguro')->nullable();
             $table->boolean('Enviado')->default(false);
             $table->dateTime('FechaEnvio', 0)->nullable();
+            $table->text('CodigoRespuesta')->nullable();
             $table->longText('ApiResponse')->nullable();
             $table->timestamps();
         });

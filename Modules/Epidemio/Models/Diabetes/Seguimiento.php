@@ -5,6 +5,7 @@ namespace Modules\Epidemio\Models\Diabetes;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
+use Illuminate\Support\Facades\Http;
 
 class Seguimiento extends ModelBase
 {
@@ -42,16 +43,24 @@ class Seguimiento extends ModelBase
         'FechaEnvio' => 'datetime',
     ];
 
+    public function getPuedeEnviarAttribute()
+    {
+        return $this->Enviado == false
+            && $this->datosAdicionales->PuedeEnviar;
+    }
+
     public function captacion()
     {
         return $this->hasOne(Captacion::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
     }
 
-    public function paciente(){
+    public function paciente()
+    {
         return $this->belongsTo(Paciente::class, 'IdPaciente')->withDefault();
     }
 
-    public function atencion(){
+    public function atencion()
+    {
         return $this->belongsTo(Atencion::class, 'IdAtencion')->withDefault();
     }
 
@@ -94,5 +103,148 @@ class Seguimiento extends ModelBase
         $this->IdCuentaAtencion = $request->IdCuentaAtencion;
         $this->save();
         return $this;
+    }
+
+    public function send()
+    {
+        $this->sendRegistro();
+        $this->Enviado = true;
+        $this->FechaEnvio = now();
+        $this->save();
+        return $this;
+    }
+
+    public function getToken()
+    {
+        $body = [
+            "client_id" => "9c969ddf454079e3d439973bbab63ea6233e4087",
+            "client_secret" => "730f75dafd73e047b86acb2dbd74e75dcb93272fa084a9082848f2341aa1abb6",
+            "grant_type" => "client_credentials",
+        ];
+        $url = 'https://testservoauth.dge.gob.pe/auth';
+        $resp = Http::post($url, $body);
+        if ($resp->failed()) throw new \Exception((string) $resp->json());
+        if (!$resp['token_type'] || !$resp['access_token']) throw new \Exception((string) $resp->json());
+        return $resp->json();
+    }
+
+    public function sendRegistro()
+    {
+        $body = [
+            "eess" => (string)$this->EESS,
+            "histcli" => (string)$this->Paciente->NroDocumento,
+            "apepat" => (string)$this->Paciente->ApellidoPaterno,
+            "apemat" => (string)$this->Paciente->ApellidoMaterno,
+            "nombres" => (string)$this->Paciente->Nombres,
+            "sexo" => (string)$this->Paciente->IdTipoSexo,
+            "fecha_nac" => (string)$this->Paciente->FechaNacimiento->format('Y-m-d'),
+            "edad" => (string)$this->Paciente->Edad,
+            "instruccion" => (string)$this->IdGradoInstruccion,
+            "tipodoc" => (string)$this->Paciente->DocIdentidad->CodigoDiabetes,
+            "dni" => (string)$this->Paciente->NroDocumento,
+            "ubigeo_res" => (string)$this->Paciente->DistritoDomicilio->CodigoDiabetes,
+            "direccion" => (string)$this->Paciente->DireccionDomicilio,
+            "telefono" => (string)$this->Paciente->Telefono,
+            "celular" => ($this->TelefonoAcompanante ?? $this->Paciente->Telefono),
+            "asegurado" => (string)$this->Asegurado,
+            "tseguro" => (string)$this->IdTipoSeguro,
+            "otroseguro" => (string)$this->OtroSeguro,
+            "fecha_cap" => (string)$this->Captacion->FechaCaptacion->format('Y-m-d'),
+            "tcaso" => (string)$this->Captacion->IdTipoCaso,
+            "tmpenf1" => (string)$this->Captacion->TiempoEnfAnios,
+            "tmpenf2" => (string)$this->Captacion->TiempoEnfMeses,
+            "tdiabetes" => (string)$this->Captacion->IdTipoDiabetes,
+            "otrodiab" => (string)$this->Captacion->OtroTipoDiabetes,
+            "peso" => (string)$this->Captacion->Peso,
+            "talla" => (string)$this->Captacion->TallaMetros,
+            "imc" => (string)$this->Captacion->IMC,
+            "pcint" => (string)$this->Captacion->PerimetroCintura,
+            "sistolica" => (string)$this->Captacion->PresionSistolica,
+            "diastolica" => (string)$this->Captacion->PresionDiastolica,
+            "consultas" => (string)$this->Captacion->NroConsultas,
+            "hospitalizaciones" => (string)$this->Captacion->NroHospi,
+            //Laboratorio
+            "glicemia" => (string)$this->Laboratorio->Glicemia,
+            "postpandrial" => (string)$this->Laboratorio->GlicemiaPostPrandial,
+            "tolerancia" => (string)$this->Laboratorio->TTG,
+            "hemoglic" => (string)$this->Laboratorio->HemoGlicolisada,
+            "microalbu" => (string)$this->Laboratorio->Microalbuminuria,
+            "ldl" => (string)$this->Laboratorio->ColesterolLDL,
+            "creatinina" => (string)$this->Laboratorio->CreatininaSerica,
+            "proteinuria" => (string)$this->Laboratorio->Proteinuria,
+            "col_total" => (string)$this->Laboratorio->ColesterolTotal,
+            "trigliceridos" => (string)$this->Laboratorio->Trigliceridos,
+            "hdl" => (string)$this->Laboratorio->ColesterolHDL,
+            "status" => (string)$this->Laboratorio->IdEstadoCaso,
+            //Complicacion
+            "evaluado" => (string)$this->Complicacion->Evaluado,
+            "neuropatia" => (string)$this->Complicacion->Neuropatia,
+            "noproliferativa" => (string)$this->Complicacion->NoProliferativa,
+            "proliferativa" => (string)$this->Complicacion->Proliferativa,
+            "sinamputacion" => (string)$this->Complicacion->SinAmputacion,
+            "conamputacion" => (string)$this->Complicacion->ConAmputacion,
+            "enfisquemica" => (string)$this->Complicacion->EnfIsquemica,
+            "enfcerebrovascular" => (string)$this->Complicacion->EnfCerebroVascular,
+            "enfarterial" => (string)$this->Complicacion->EnfArterial,
+            "hipoglicemia" => (string)$this->Complicacion->Hipoglicemia,
+            "nefropatia" => (string)$this->Complicacion->Nefropatia,
+            //COMORBILIDAD
+            "hta" => (string)$this->Comorbilidad->HipertensionArt,
+            "obesidad" => (string)$this->Comorbilidad->Obesidad,
+            "displidemia" => (string)$this->Comorbilidad->Dislipidemia,
+            "anemia" => (string)$this->Comorbilidad->Anemia,
+            "higado" => (string)$this->Comorbilidad->HigadoGraso,
+            "etiroidea" => (string)$this->Comorbilidad->EnfTiroidea,
+            "cancer" => (string)$this->Comorbilidad->Cancer,
+            "otrocancer" => (string)$this->Comorbilidad->OtroCancer,
+            "tabaquismo" => (string)$this->Comorbilidad->Tabaquismo,
+            "tbc" => (string)$this->Comorbilidad->Tuberculosis,
+            "otros" => (string)$this->Comorbilidad->Otros,
+            "otracomorbilidad" => (string)$this->Comorbilidad->OtraComorbilidad,
+            //TRATAMIENTO
+            "tiempo" => (string)$this->Tratamiento->TiempoAnios,
+            "tiempo2" => (string)$this->Tratamiento->TiempoMeses,
+            "tratamiento" => (string)$this->Tratamiento->TratamientoNoMed,
+            "metformina" => (string)$this->Tratamiento->Metforminav,
+            "sulfolinurea" => (string)$this->Tratamiento->Sulfolinurea,
+            "inhibidores" => (string)$this->Tratamiento->InhibidoresDPP4,
+            "insulinanph" => (string)$this->Tratamiento->InsulinaHuman,
+            "insulinaa" => (string)$this->Tratamiento->InsulinaAnalogas,
+            "glitazonas" => (string)$this->Tratamiento->Glitazonas,
+            "glifozinas" => (string)$this->Tratamiento->Glifozinas,
+            "agonistas" => (string)$this->Tratamiento->Agonistas,
+            "otrotratamiento" => (string)$this->Tratamiento->OtroTratamiento,
+            "cumplimiento" => (string)$this->Tratamiento->IdIndicador,
+            "educacion" => (string)$this->Tratamiento->Educacion,
+            "lyspro" => (string)$this->Tratamiento->Lyspro,
+            "glulisina" => (string)$this->Tratamiento->Glusilina,
+            "deglude" => (string)$this->Tratamiento->Deglude,
+            "aspart" => (string)$this->Tratamiento->Aspart,
+            "glargina100" => (string)$this->Tratamiento->Glargina100,
+            "glargina300" => (string)$this->Tratamiento->Glargina300,
+            //DATOS ADICIONALES
+            "medico" => (string)$this->DatosAdicionales->Medico->Empleado->ApellidosNombres,
+            "cmp" =>  (string)$this->DatosAdicionales->Medico->Colegiatura,
+            "edad_diagno" => (string)$this->Paciente->Edad,
+        ];
+        $auth = $this->getToken();
+        $url = "https://testapidiabetes.dge.gob.pe/registrar";
+        $data = ["data" => [$body]];
+        $resp = Http::withHeaders([
+            'Authorization' => $auth['token_type'] . ' ' . $auth['access_token'],
+        ])->post($url, $data);
+
+        if ($resp->failed()) {
+            throw new \Exception((string)$resp->json());
+        }
+        $resp = $resp->json();
+
+        if (isset($resp['status']) && $resp['status']) {
+            $this->CodigoRespuesta = $resp['codigo_respuesta'];
+        } else {
+            $this->ApiResponse = json_encode($resp);
+        }
+
+        return $body;
     }
 }

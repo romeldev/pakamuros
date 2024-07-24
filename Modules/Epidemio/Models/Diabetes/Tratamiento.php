@@ -13,7 +13,7 @@ class Tratamiento extends ModelBase
     protected $fillable     = [
         'IdSeguimiento',
         'TratamientoNoMed',
-        'Metforminav',
+        'Metformina',
         'Sulfolinurea',
         'InhibidoresDPP4',
         'InsulinaHuman',

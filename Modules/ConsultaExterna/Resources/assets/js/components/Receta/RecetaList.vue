@@ -47,7 +47,13 @@
                                     </v-list-item-content>
 
                                     <v-list-item-action>
-                                        <v-chip outlined x-small> DX: {{ diagnostico(detalle.IdDiagnostico).Codigo }}</v-chip>
+                                        <div>
+                                            <v-chip outlined x-small> DX: {{ diagnostico(detalle.IdDiagnostico).Codigo }}</v-chip>
+    
+                                            <!-- <v-btn small icon color="warning" title="Receta especial estupefacientes y psicotropicos" @click="goRecetaPsico(item.IdReceta, detalle.IdItem)">
+                                                <v-icon>mdi-file-certificate-outline</v-icon>
+                                            </v-btn> -->
+                                        </div>
                                     </v-list-item-action>
                                 </v-list-item>
 
@@ -159,6 +165,11 @@ export default {
     },
 
     methods: {
+        goRecetaPsico(IdReceta, IdItem) {
+            const codigo = `${IdReceta}-${IdItem}`
+            window.open(`/common/receta-psico/${codigo}`,'_blank');
+        },
+
         diagnostico(id) {
             return this.diagnosticos.find(x => x.IdDiagnostico == id) || {}
         },

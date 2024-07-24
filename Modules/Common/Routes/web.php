@@ -29,6 +29,9 @@ Route::prefix('common')->group(function() {
     Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@indicaciones');
     Route::get('/receta-farms/{recetaFarm}/receta', 'RecetaFarmController@receta');
 
+    Route::get('/receta-psico/{codigo}', 'RecetaFarmController@reporteRecetaPsico');
+
+
 
     // INTERCONSULTAS
     Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');

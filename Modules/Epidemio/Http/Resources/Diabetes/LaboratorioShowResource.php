@@ -14,6 +14,7 @@ class LaboratorioShowResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdLab' => $this->IdLab,
             'IdSeguimiento' => $this->IdSeguimiento,
             'Glicemia' => $this->Glicemia,
             'GlicemiaPostPrandial' => $this->GlicemiaPostPrandial,

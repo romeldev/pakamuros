@@ -22,13 +22,6 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
-                <template #Envio="{ item }">
-                    <v-btn x-small outlined color="warning" title="OFICIO" :disabled="item.Progreso != 100"
-                        @click="formato(item, 'oficio')">
-                        <v-icon left>mdi-send </v-icon>
-                        ENVIAR
-                    </v-btn>
-                </template>
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
@@ -39,6 +32,13 @@
                             <strong>{{ Math.ceil(value) }}%</strong>
                         </template>
                     </v-progress-linear>
+                </template>
+                <template #Envio="{ item }">
+                    <v-btn x-small outlined color="warning" title="ENVIAR A CDC" :disabled="!item.PuedeEnviar"
+                        @click="send(item)">
+                        <v-icon left>mdi-send </v-icon>
+                        ENVIAR
+                    </v-btn>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
@@ -116,6 +116,14 @@ export default {
             if (value < 80) return 'warning'
             return 'success'
         },
+        async send({ IdCuentaAtencion }) {
+            try {
+                let { data } = await axios.put(`${this.apiUrl}/${IdCuentaAtencion}/send`)
+                console.log(data)
+            } catch (error) {
+                this.$toast2('error', error)
+            }
+        }
     },
 };
 </script>

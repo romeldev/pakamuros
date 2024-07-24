@@ -19,7 +19,6 @@ class Laboratorio extends ModelBase
         'Microalbuminuria',
         'Proteinuria',
         'ColesterolLDL',
-        'ColesterolHDL',
         'ColesterolTotal',
         'Trigliceridos',
         'CreatininaSerica',

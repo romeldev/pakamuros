@@ -3,6 +3,7 @@
 namespace Modules\Epidemio\Models\Diabetes;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Medico;
 
 class DatoAdicional extends ModelBase
 {
@@ -16,6 +17,7 @@ class DatoAdicional extends ModelBase
         'CmpMedicoTratante',
         'IdUsuarioCompleto',
         'ColegioUsuario',
+        'PuedeEnviar',
         'Observaciones',
     ];
 
@@ -23,11 +25,16 @@ class DatoAdicional extends ModelBase
         'IdSeguimiento' => 'integer',
         'IdMedicoTratante' => 'integer',
         'IdUsuarioCompleto' => 'integer',
+        'PuedeEnviar' => 'boolean',
     ];
 
     public function seguimiento()
     {
         return $this->belongsTo(Seguimiento::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
+    }
+
+    public function medico(){
+        return $this->belongsTo(Medico::class, 'IdMedicoTratante', 'IdMedico')->withDefault();
     }
 
     public function saveData($request): Self
@@ -36,6 +43,7 @@ class DatoAdicional extends ModelBase
         $this->CmpMedicoTratante    = $request->CmpMedicoTratante;
         $this->IdUsuarioCompleto    = $request->IdUsuarioCompleto;
         $this->ColegioUsuario       = $request->ColegioUsuario;
+        $this->PuedeEnviar          = $request->PuedeEnviar;
         $this->Observaciones        = $request->Observaciones;
         $this->save();
         return $this;

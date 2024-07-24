@@ -20,6 +20,7 @@ class DatosAdicionalesShowResource extends JsonResource
             'CmpMedicoTratante' => $this->CmpMedicoTratante,
             'IdUsuarioCompleto' => $this->IdUsuarioCompleto,
             'ColegioUsuario' => $this->ColegioUsuario,
+            'PuedeEnviar' => $this->PuedeEnviar,
             'Observaciones' => $this->Observaciones,
         ];
     }

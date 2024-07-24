@@ -20,6 +20,11 @@
                                 v-mask="'###############'" :error-messages="errors.get('CmpMedicoTratante')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
+                        <v-col cols="12">
+                            <v-switch class="ml-4 fix-switch" v-model="data.PuedeEnviar" inset color="success"
+                                :label="data.PuedeEnviar ? 'PUEDE ENVIAR A CDC' : 'NO ENVIAR'">
+                            </v-switch>
+                        </v-col>
                     </v-row>
                 </v-col>
 

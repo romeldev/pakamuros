@@ -12,7 +12,8 @@
                     @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
                 </AtencionField>
                 <v-switch class="ml-4 fix-switch" v-model="form.Seguimiento.EsControl" inset
-                    :label="form.Seguimiento.EsControl ? 'CONTROL' : 'CAPTACIÓN'"></v-switch>
+                    :label="form.Seguimiento.EsControl ? 'CONTROL' : 'CAPTACIÓN'">
+                </v-switch>
                 <v-spacer></v-spacer>
                 <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
                     absolute right>
@@ -26,31 +27,44 @@
                         <v-tabs centered v-model="tab" next-icon="mdi-arrow-right-bold-box-outline"
                             prev-icon="mdi-arrow-left-bold-box-outline" show-arrows>
                             <v-tab href="#tab-1" :disabled="form.busy || changed">
-                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                <v-icon :color="getTabColor(form.Seguimiento.IdSeguimiento)">
+                                    {{ getTabIcon(form.Seguimiento.IdSeguimiento) }}</v-icon>
                                 I.-RESUMEN
                             </v-tab>
                             <v-tab href="#tab-2" :disabled="disableTab">
-                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                <v-icon :color="getTabColor(form.Captacion.IdCaptacion)">
+                                    {{ getTabIcon(form.Captacion.IdCaptacion) }}
+                                </v-icon>
                                 {{ form.Seguimiento.EsControl ? 'II.-CONTROL' : 'II.-CAPTACIÓN' }}
                             </v-tab>
                             <v-tab href="#tab-3" :disabled="disableTab">
-                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                <v-icon :color="getTabColor(form.Laboratorio.IdLab)">
+                                    {{ getTabIcon(form.Laboratorio.IdLab) }}
+                                </v-icon>
                                 III.-LABORATORIO
                             </v-tab>
                             <v-tab href="#tab-4" :disabled="disableTab">
-                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                <v-icon :color="getTabColor(form.Comorbilidad.IdComorbilidad)">
+                                    {{ getTabIcon(form.Comorbilidad.IdComorbilidad) }}
+                                </v-icon>
                                 IV.-COMORBILIDADES
                             </v-tab>
                             <v-tab href="#tab-5" :disabled="disableTab">
-                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                <v-icon :color="getTabColor(form.Seguimiento.IdComplicacion)">
+                                    {{ getTabIcon(form.Complicacion.IdComplicacion) }}
+                                </v-icon>
                                 V.-COMPLICACIONES
                             </v-tab>
                             <v-tab href="#tab-6" :disabled="disableTab">
-                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                <v-icon :color="getTabColor(form.Tratamiento.IdTratamiento)">
+                                    {{ getTabIcon(form.Tratamiento.IdTratamiento) }}
+                                </v-icon>
                                 VI.-TRATAMIENTO
                             </v-tab>
                             <v-tab href="#tab-7" :disabled="disableTab">
-                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                <v-icon :color="getTabColor(form.DatosAdicionales.IdAdicional)">
+                                    {{ getTabIcon(form.DatosAdicionales.IdAdicional) }}
+                                </v-icon>
                                 VII.-DATOS ADICIONALES
                             </v-tab>
                         </v-tabs>
@@ -82,8 +96,9 @@
                                     :control="form.Seguimiento.EsControl" :readonly="readonly" ref="tratamientoRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-7">
-                                <DatosAdicionales @success="saved" :data="form.DatosAdicionales" :idCuenta="form.IdCuentaAtencion"
-                                    :control="form.Seguimiento.EsControl" :readonly="readonly" ref="adicionalRef" />
+                                <DatosAdicionales @success="saved" :data="form.DatosAdicionales"
+                                    :idCuenta="form.IdCuentaAtencion" :control="form.Seguimiento.EsControl"
+                                    :readonly="readonly" ref="adicionalRef" />
                             </v-tab-item>
                         </v-tabs-items>
                     </v-col>
@@ -159,6 +174,7 @@ export default {
                 OtroSeguro: null,
             },
             Captacion: {
+                IdCaptacion: null,
                 FechaCaptacion: moment().startOf('month').format('YYYY-MM-DD'),
                 IdTipoCaso: null,
                 TiempoEnfAnios: null,
@@ -174,6 +190,7 @@ export default {
                 NroHospi: null,
             },
             Laboratorio: {
+                IdLab: null,
                 Glicemia: null,
                 GlicemiaPostPrandial: null,
                 TTG: null,
@@ -188,6 +205,7 @@ export default {
                 IdEstadoCaso: null,
             },
             Comorbilidad: {
+                IdComorbilidad: null,
                 HipertensionArt: 0,
                 Obesidad: null,
                 Dislipidemia: null,
@@ -202,6 +220,7 @@ export default {
                 OtraComorbilidad: null,
             },
             Complicacion: {
+                IdComplicacion: null,
                 Evaluado: 2,
                 Neuropatia: null,
                 NoProliferativa: null,
@@ -215,6 +234,7 @@ export default {
                 EnfArterial: null,
             },
             Tratamiento: {
+                IdTratamiento: null,
                 TratamientoNoMed: false,
                 Metformina: null,
                 Sulfolinurea: null,
@@ -246,6 +266,7 @@ export default {
                 CmpMedicoTratante: null,
                 IdUsuarioCompleto: null,
                 ColegioUsuario: null,
+                PuedeEnviar: false,
                 Observaciones: null,
             }
         }),
@@ -427,6 +448,12 @@ export default {
             //datos adicionales
             this.form.DatosAdicionales.IdMedicoTratante = data.DatosAdicionales.IdMedicoTratante;
             this.form.DatosAdicionales.CmpMedicoTratante = data.DatosAdicionales.CmpMedicoTratante;
+        },
+        getTabIcon(value) {
+            return this.isNull(value) ? 'mdi-checkbox-blank-outline' : 'mdi-checkbox-marked-outline';
+        },
+        getTabColor(value) {
+            return this.isNull(value) ? 'error' : 'success';
         },
     },
 }

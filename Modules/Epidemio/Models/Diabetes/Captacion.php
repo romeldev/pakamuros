@@ -27,7 +27,7 @@ class Captacion extends ModelBase
     ];
 
     protected $casts = [
-        // 'FechaCaptacion' => 'date',
+        'FechaCaptacion' => 'date',
         'IdTipoCaso' => 'integer',
         'TiempoEnfAnios' => 'integer',
         'TiempoEnfMeses' => 'integer',
@@ -41,6 +41,21 @@ class Captacion extends ModelBase
         'NroConsultas' => 'integer',
         'NroHospi' => 'integer',
     ];
+
+    public function getPresionSistolicaAttribute()
+    {
+        return explode('/', $this->Presion)[0] ?? null;
+    }
+
+    public function getPresionDiastolicaAttribute()
+    {
+        return explode('/', $this->Presion)[1] ?? null;
+    }
+
+    public function getTallaMetrosAttribute()
+    {
+        return $this->Talla / 100;
+    }
 
     public function saveData($request): Captacion
     {
