@@ -247,8 +247,8 @@ class MovimientoHCController extends Controller
                 $movimiento = (new MovimientoHistoria)->saveData($datos);
 
                 if($idMotivo != 7 && $idMotivo != 9){ // transferencia entre servicios y devolucion de archivo no registra historia solicitada
-                    //$idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada->IdHistoriaSolicitada : $data['idHistoriaSolicitada'];
-                    HistoriaSolicitada::find($historiaSolicitada->IdHistoriaSolicitada)->update([
+                    $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['idHistoriaSolicitada'];;
+                    HistoriaSolicitada::find($idHistoriaSolicitud)->update([
                         'IdMovimiento' => $movimiento->IdMovimiento,
                     ]);
                 }
