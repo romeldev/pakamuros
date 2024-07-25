@@ -16,7 +16,6 @@ use App\Services\ConsultaSis;
 use App\Services\ConsultaSis2;
 use App\Services\Identidad;
 use App\Services\Reniec as ServicesReniec;
-use App\Services\ServicioMigrations;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
