@@ -36,7 +36,7 @@ class ServicioMigrations
 	{
 		try {
 			$res = self::http('POST', $documento);
-			Auditoria::Agregar(auth()->id(), Auditoria::CONSULTAR, 1 , 'CONSULTA_CARNET', deviceName(),strval($documento));
+			Auditoria::Agregar(auth()->id(), Auditoria::CONSULTAR, $documento, 'CONSULTA_CARNET', deviceName());
 			if($res->status()==200){
 				$data = $res->json();
 				$codigo = $data['codRespuesta'];

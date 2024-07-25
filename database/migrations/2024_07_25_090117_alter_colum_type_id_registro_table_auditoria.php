@@ -14,9 +14,8 @@ class AlterColumTypeIdRegistroTableAuditoria extends Migration
      */
     public function up()
     {
-        Schema::table('tu_tabla', function (Blueprint $table) {
-
-            $table->bigInteger('tu_columna')->change();
+        Schema::connection('sigh')->table('Auditoria', function (Blueprint $table) {
+            $table->bigInteger('IdRegistro')->change();
         });
     }
 
@@ -27,6 +26,8 @@ class AlterColumTypeIdRegistroTableAuditoria extends Migration
      */
     public function down()
     {
-        //
+        Schema::connection('sigh')->table('Auditoria', function (Blueprint $table) {
+            $table->integer('IdRegistro')->change();
+        });
     }
 }
