@@ -166,7 +166,10 @@
                         <td></td>
                         <td>
                             @if ( isset($atencion->Estancias[$index]))
-                                {{$atencion->Estancias[$index]->medicoEnvia->empleado->ApellidoPaterno}}
+                                @php
+                                    $medicoDeriva = $atencion->Estancias[$index]->medicoEnvia->empleado
+                                @endphp
+                                {{$medicoDeriva->ApellidoPaterno. ' '.}}
                             @endif 
                         </td>
                         <td>
