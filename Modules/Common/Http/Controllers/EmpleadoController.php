@@ -103,7 +103,7 @@ class EmpleadoController extends Controller
                 'required','digits_between:8,12',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($request->input('IdTipoDocumento') == DocIdentidad::DNI && strlen($value) != 8) {
-                        $fail('Cantidad de caracteres debe ser 8');
+                        $fail('Debe contener 8 caracteres');
                     }
                 },
             ],

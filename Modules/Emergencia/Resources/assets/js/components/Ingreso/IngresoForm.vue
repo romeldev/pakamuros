@@ -517,7 +517,7 @@ export default {
 
                 if(persona) {
                     this.form.Edad = persona.Edad
-                    this.form.IdTipoEdad = persona.IdTipoEdad
+                    this.form.IdTipoEdad = persona.IdTipoEdad ?? 1
                     this.form.IdTipoSexo = persona.IdTipoSexo
                     this.form.ApellidoPaterno = persona.ApellidoPaterno
                     this.form.ApellidoMaterno = persona.ApellidoMaterno

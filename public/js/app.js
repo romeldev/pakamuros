@@ -103326,7 +103326,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     buscarPersonaReniec: function buscarPersonaReniec() {
       var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
-        var params, _yield$_this5$form$ge, data, persona;
+        var params, _yield$_this5$form$ge, data, persona, _persona$IdTipoEdad;
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
@@ -103346,7 +103346,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               persona = data.data;
               if (persona) {
                 _this5.form.Edad = persona.Edad;
-                _this5.form.IdTipoEdad = persona.IdTipoEdad;
+                _this5.form.IdTipoEdad = (_persona$IdTipoEdad = persona.IdTipoEdad) !== null && _persona$IdTipoEdad !== void 0 ? _persona$IdTipoEdad : 1;
                 _this5.form.IdTipoSexo = persona.IdTipoSexo;
                 _this5.form.ApellidoPaterno = persona.ApellidoPaterno;
                 _this5.form.ApellidoMaterno = persona.ApellidoMaterno;

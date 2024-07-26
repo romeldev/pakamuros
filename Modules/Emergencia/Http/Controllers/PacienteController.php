@@ -152,7 +152,7 @@ class PacienteController extends Controller
                 'required',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($request->IdDocIdentidad == DocIdentidad::DNI && strlen($value) != 8) {
-                        $fail('Cantidad de caracteres debe ser 8');
+                        $fail('Debe contener 8 caracteres');
                     }
                 },
             ],

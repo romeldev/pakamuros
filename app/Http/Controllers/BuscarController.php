@@ -87,7 +87,14 @@ class BuscarController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'IdDocIdentidad' => 'required',
-            'NroDocumento' => 'required',
+            'NroDocumento' => [
+                'required','digits_between:8,12',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->input('IdDocIdentidad') == DocIdentidad::DNI && strlen($value) != 8) {
+                        $fail('Debe contener 8 caracteres');
+                    }
+                },
+            ],
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
@@ -724,7 +731,7 @@ class BuscarController extends Controller
                 'required','digits_between:8,12',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($request->input('TipoDocumento') == DocIdentidad::DNI && strlen($value) != 8) {
-                        $fail('Cantidad de caracteres debe ser 8');
+                        $fail('Debe contener 8 caracteres');
                     }
                 },
             ],
