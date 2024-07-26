@@ -58,13 +58,6 @@
                 <template slot="Paciente" slot-scope="{ item }">
                     {{ item.Paciente | capitalize }}
                 </template>
-
-                <template #FechaVencimiento="{ item }">
-                    {{ $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") }}
-                </template>
-                <template #FechaCreacion="{ item }">
-                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
-                </template>
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
@@ -98,6 +91,7 @@ export default {
             { text: 'Insumo', value: 'Insumo' },
             { text: 'Lote', value: 'Lote' },
             { text: 'TipoSalida', value: 'TipoSalida' },
+            { text: 'FechaVencimiento', value: 'FechaVencimiento' },
             { text: 'Ingreso', value: 'Ingreso' },
             { text: 'Egreso', value: 'Egreso' },
             { text: 'Saldo', value: 'Saldo' },

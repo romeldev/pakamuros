@@ -57,16 +57,17 @@
         <table width="100%" class="tbl-unbreaker">
             <thead>
                 <tr>
-                    <th colspan="6" class="text-left" width="100%">
+                    <th colspan="7" class="text-left" width="100%">
                         <strong>{{ '(' . trim($items[0]['Codigo']) . ') ' . "$keyI" }}</strong>
                     </th>
                 </tr>
                 <tr>
                     {{-- <th>Almacen</th>
                     <th>Codigo</th> --}}
-                    <th width="40%">Insumo</th>
-                    <th width="15%">Lote</th>
-                    <th width="15%">TipoSalida</th>
+                    <th width="35%">Insumo</th>
+                    <th width="10%">Lote</th>
+                    <th width="10%">TipoSalida</th>
+                    <th width="15%">FechaVencimiento</th>
                     <th width="10%">Ingreso</th>
                     <th width="10%">Egreso</th>
                     <th width="10%">Saldo</th>
@@ -85,12 +86,13 @@
                         <td>{{ $row['Insumo'] }}</td>
                         <td>{{ $row['Lote'] }}</td>
                         <td>{{ $row['TipoSalida'] }}</td>
+                        <td>{{ $row['FechaVencimiento'] }}</td>
                         <td>{{ $row['Ingreso'] }}</td>
                         <td>{{ $row['Egreso'] }}</td>
                         <td>{{ $row['Saldo'] }}</td>
                 @endforeach
                 <tr>
-                    <th colspan="3">
+                    <th colspan="4">
                     </th>
                     <th style="font-weight: bold;">
                         {{ $ingreso }}
