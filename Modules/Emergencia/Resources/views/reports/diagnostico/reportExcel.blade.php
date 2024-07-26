@@ -161,20 +161,29 @@
                             @endif 
                         </td>
                         <td>
-                           
+                            @if ( isset($atencion->Estancias[$index]))
+                                {{ $atencion->Estancias[$index]->FechaHoraOcupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraOcupacion)->format('d-m-Y H:i:s') : '' }}
+                            @endif 
                         </td>
-                        <td></td>
+                        <td>
+                            @if ( isset($atencion->Estancias[$index]))
+                                {{ $atencion->Estancias[$index]->FechaHoraDesocupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraDesocupacion)->format('d-m-Y H:i:s') : '' }}
+                            @endif 
+                        </td>
                         <td>
                             @if ( isset($atencion->Estancias[$index]))
                                 @php
                                     $medicoDeriva = $atencion->Estancias[$index]->medicoEnvia->empleado
                                 @endphp
-                                {{$medicoDeriva->ApellidoPaterno. ' '.}}
+                                {{$medicoDeriva->ApellidoPaterno. ' '.$medicoDeriva->ApellidoMaterno.' '.$medicoDeriva->Nombres}}
                             @endif 
                         </td>
                         <td>
                             @if ( isset($atencion->Estancias[$index]))
-                                {{$atencion->Estancias[$index]->medicoRecibe->empleado->ApellidoPaterno}}
+                                @php
+                                    $medicoRecibe = $atencion->Estancias[$index]->medicoRecibe->empleado
+                                @endphp
+                                {{$medicoRecibe->ApellidoPaterno. ' '.$medicoRecibe->ApellidoMaterno.' '.$medicoRecibe->Nombres}}
                             @endif 
                         </td>
                     @endforeach
