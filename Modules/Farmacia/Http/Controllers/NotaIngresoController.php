@@ -81,7 +81,7 @@ class NotaIngresoController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -95,7 +95,7 @@ class NotaIngresoController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }

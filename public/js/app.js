@@ -61745,7 +61745,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     FormAlmacen: function FormAlmacen() {
-      return __webpack_require__.e(/*! import() */ 3).then(__webpack_require__.bind(null, /*! ./FormAlmacen.vue */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue"));
+      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./FormAlmacen.vue */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue"));
     }
   },
   data: function data() {
@@ -69377,19 +69377,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     PostulanteForm: function PostulanteForm() {
-      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./form/PostulanteForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PostulanteForm.vue"));
+      return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ./form/PostulanteForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PostulanteForm.vue"));
     },
     ExamenPreDonacion: function ExamenPreDonacion() {
-      return __webpack_require__.e(/*! import() */ 11).then(__webpack_require__.bind(null, /*! ./form/ExamenPreDonacion.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue"));
+      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./form/ExamenPreDonacion.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue"));
     },
     ExamenFisicoForm: function ExamenFisicoForm() {
-      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./form/ExamenFisicoForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenFisicoForm.vue"));
+      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./form/ExamenFisicoForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenFisicoForm.vue"));
     },
     CuestionarioExaminadorForm: function CuestionarioExaminadorForm() {
-      return __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./form/CuestionarioExaminadorForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/CuestionarioExaminadorForm.vue"));
+      return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ./form/CuestionarioExaminadorForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/CuestionarioExaminadorForm.vue"));
     },
     PrecalificacionForm: function PrecalificacionForm() {
-      return __webpack_require__.e(/*! import() */ 12).then(__webpack_require__.bind(null, /*! ./form/PrecalificacionForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue"));
+      return __webpack_require__.e(/*! import() */ 11).then(__webpack_require__.bind(null, /*! ./form/PrecalificacionForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue"));
     }
   },
   data: function data() {
@@ -123220,7 +123220,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return !this.form.errors.any();
     },
     detailError: function detailError(idx) {
-      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
+      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".FechaVencimiento")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
     }
   })
 });
@@ -124830,7 +124830,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     detailError: function detailError(idx) {
-      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
+      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".FechaVencimiento")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
     }
   })
 });
@@ -125936,7 +125936,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return pass;
     },
     detailError: function detailError(idx) {
-      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
+      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".FechaVencimiento")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
     }
   })
 });
@@ -127040,7 +127040,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return pass;
     },
     detailError: function detailError(idx) {
-      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
+      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".FechaVencimiento")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
     }
   })
 });
@@ -130000,7 +130000,7 @@ __webpack_require__.r(__webpack_exports__);
       return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! @common/CSimpleDataTable.vue */ "./resources/js/components/common/CSimpleDataTable.vue"));
     },
     notasalidafilters: function notasalidafilters() {
-      return __webpack_require__.e(/*! import() */ 14).then(__webpack_require__.bind(null, /*! ./components/NotaSalidaFilters.vue */ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue"));
+      return __webpack_require__.e(/*! import() */ 13).then(__webpack_require__.bind(null, /*! ./components/NotaSalidaFilters.vue */ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue"));
     }
   },
   data: function data() {
@@ -175841,7 +175841,7 @@ __webpack_require__.r(__webpack_exports__);
   name: "patologia",
   components: {
     FormOrden: function FormOrden() {
-      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./FormOrden.vue */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue"));
+      return __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./FormOrden.vue */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue"));
     }
   },
   data: function data() {
@@ -182715,19 +182715,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     PrescripcionForm: function PrescripcionForm() {
-      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
+      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
     },
     PrescripcionDetalles: function PrescripcionDetalles() {
-      return __webpack_require__.e(/*! import() */ 17).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
+      return __webpack_require__.e(/*! import() */ 16).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
     },
     ContabilizarProdForm: function ContabilizarProdForm() {
-      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
+      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
     },
     FinalizarForm: function FinalizarForm() {
       return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! ./FinalizarForm.vue */ "./resources/js/views/oxigeno/produccion/FinalizarForm.vue"));
     },
     PrescripcionProductionReport: function PrescripcionProductionReport() {
-      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./PrescripcionProductionReport.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"));
+      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./PrescripcionProductionReport.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"));
     }
   },
   data: function data() {
@@ -577387,7 +577387,7 @@ var routes = [{
   name: "home",
   redirect: "/spa",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: homeChildrens,
   meta: {
@@ -577901,7 +577901,7 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/example",
   name: "example",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(15)]).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(18)]).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
   }
 }]);
 
@@ -578245,7 +578245,7 @@ var noFound = {
   path: "/spa/*",
   name: "homeNoFound",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/*",
@@ -578270,7 +578270,7 @@ var unauthorizedRoute = {
   path: "/spa",
   name: "homeUnauthorized",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/unauthorized",

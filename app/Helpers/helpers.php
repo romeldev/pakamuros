@@ -586,6 +586,16 @@ function esEntero($texto) {
     return preg_match('/^-?\d+$/', $texto) === 1;
 }
 
+function handleThrowable(\Throwable $exception){
+    if ($exception instanceof \Illuminate\Validation\ValidationException) {
+        return response()->json([
+            'message' => 'Los datos proporcionados no son validos',
+            'errors' => $exception->errors(),
+        ], 422);
+    }
+    return response()->json(['message' => $exception->getMessage()], 500);
+}
+
 function hasRol($search){
     return UsuarioRol::where('IdEmpleado', auth()->id())
                         ->when(is_numeric($search), function ($query) use ($search) {
@@ -597,7 +607,7 @@ function hasRol($search){
                         })
                         ->first();
 }
+
 function isMedico(){
     return Medico::where('IdEmpleado',auth()->id())->first();
-}   
-
+}
