@@ -583,3 +583,13 @@ function interpolar($x1, $y1, $x2, $y2, $x)
 function esEntero($texto) {
     return preg_match('/^-?\d+$/', $texto) === 1;
 }
+
+function handleThrowable(\Throwable $exception){
+    if ($exception instanceof \Illuminate\Validation\ValidationException) {
+        return response()->json([
+            'message' => 'Los datos proporcionados no son validos',
+            'errors' => $exception->errors(),
+        ], 422);
+    }
+    return response()->json(['message' => $exception->getMessage()], 500);
+}
