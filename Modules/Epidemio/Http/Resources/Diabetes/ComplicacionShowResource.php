@@ -14,6 +14,7 @@ class ComplicacionShowResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdComplicacion' => $this->IdComplicacion,
             'IdSeguimiento' => $this->IdSeguimiento,
             'Evaluado' => $this->Evaluado,
             'Neuropatia' => $this->Neuropatia,

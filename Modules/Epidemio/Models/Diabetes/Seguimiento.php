@@ -6,6 +6,8 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Support\Facades\Http;
+use Modules\Common\Models\Parametro;
+use PhpParser\Builder\Param;
 
 class Seguimiento extends ModelBase
 {
@@ -25,6 +27,7 @@ class Seguimiento extends ModelBase
         'OtroSeguro',
         'Enviado',
         'FechaEnvio',
+        'HashResponse',
         'ApiResponse',
     ];
 
@@ -89,6 +92,12 @@ class Seguimiento extends ModelBase
         return $this->hasOne(DatoAdicional::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
     }
 
+    public function seguimientos()
+    {
+        return $this->hasMany(Seguimiento::class, 'IdPaciente', 'IdPaciente')->where('IdSeguimiento', '!=', $this->IdSeguimiento);
+    }
+
+
     public function saveData($request): Seguimiento
     {
         $this->EESS = $request->EESS;
@@ -102,12 +111,18 @@ class Seguimiento extends ModelBase
         $this->IdPaciente = $request->IdPaciente;
         $this->IdCuentaAtencion = $request->IdCuentaAtencion;
         $this->save();
+        $this->Paciente->Telefono = $request->Telefono;
+        $this->Paciente->save();
         return $this;
     }
 
     public function send()
     {
-        $this->sendRegistro();
+        if ($this->EsControl) {
+            $this->sendEvent('regseguimiento');
+        } else {
+            $this->sendEvent();
+        }
         $this->Enviado = true;
         $this->FechaEnvio = now();
         $this->save();
@@ -117,18 +132,18 @@ class Seguimiento extends ModelBase
     public function getToken()
     {
         $body = [
-            "client_id" => "9c969ddf454079e3d439973bbab63ea6233e4087",
-            "client_secret" => "730f75dafd73e047b86acb2dbd74e75dcb93272fa084a9082848f2341aa1abb6",
-            "grant_type" => "client_credentials",
+            "client_id" => Parametro::findKey('CDC_DIABETES.ClientId'),
+            "client_secret" => Parametro::findKey('CDC_DIABETES.ClientSecret'),
+            "grant_type" => Parametro::findKey('CDC_DIABETES.GrantType'),
         ];
-        $url = 'https://testservoauth.dge.gob.pe/auth';
+        $url = Parametro::findKey('CDC_DIABETES.UrlAuth');
         $resp = Http::post($url, $body);
         if ($resp->failed()) throw new \Exception((string) $resp->json());
         if (!$resp['token_type'] || !$resp['access_token']) throw new \Exception((string) $resp->json());
         return $resp->json();
     }
 
-    public function sendRegistro()
+    public function sendEvent($event = 'registrar')
     {
         $body = [
             "eess" => (string)$this->EESS,
@@ -145,7 +160,7 @@ class Seguimiento extends ModelBase
             "ubigeo_res" => (string)$this->Paciente->DistritoDomicilio->CodigoDiabetes,
             "direccion" => (string)$this->Paciente->DireccionDomicilio,
             "telefono" => (string)$this->Paciente->Telefono,
-            "celular" => ($this->TelefonoAcompanante ?? $this->Paciente->Telefono),
+            "celular" => (string)($this->TelefonoAcompanante ?? $this->Paciente->Telefono),
             "asegurado" => (string)$this->Asegurado,
             "tseguro" => (string)$this->IdTipoSeguro,
             "otroseguro" => (string)$this->OtroSeguro,
@@ -227,24 +242,45 @@ class Seguimiento extends ModelBase
             "cmp" =>  (string)$this->DatosAdicionales->Medico->Colegiatura,
             "edad_diagno" => (string)$this->Paciente->Edad,
         ];
+        // dd($body);
         $auth = $this->getToken();
-        $url = "https://testapidiabetes.dge.gob.pe/registrar";
+        $url = Parametro::findKey('CDC_DIABETES.UrlService') . "/$event";
         $data = ["data" => [$body]];
         $resp = Http::withHeaders([
             'Authorization' => $auth['token_type'] . ' ' . $auth['access_token'],
         ])->post($url, $data);
 
+        $dataResp = $resp->json();
+        // dd($dataResp);
         if ($resp->failed()) {
-            throw new \Exception((string)$resp->json());
+            $this->ApiResponse = json_encode($dataResp);
+            $this->save();
+            if (is_array($dataResp['mensaje'])) {
+                $this->processValidator($dataResp['mensaje']);
+            } else {
+                throw new \Exception($dataResp['mensaje']);
+            }
         }
-        $resp = $resp->json();
 
-        if (isset($resp['status']) && $resp['status']) {
-            $this->CodigoRespuesta = $resp['codigo_respuesta'];
-        } else {
-            $this->ApiResponse = json_encode($resp);
+        if (isset($dataResp['status']) && $dataResp['status']) {
+            $this->ApiResponse = null;
+            $this->HashResponse = $dataResp['codigo_respuesta'];
+            $this->save();
         }
 
-        return $body;
+        return $this;
+    }
+
+    public function processValidator(array $errors)
+    {
+        $attributes = [
+            'evaluado' => 'Complicacion.Evaluado',
+        ];
+        $newErrors = [];
+        foreach ($errors as $key => $value) {
+            $newKey = $attributes[$key] ?? capitalize($key);
+            $newErrors[$newKey] = $value;
+        }
+        throw \Illuminate\Validation\ValidationException::withMessages($newErrors);
     }
 }

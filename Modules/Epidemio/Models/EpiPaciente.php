@@ -5,6 +5,7 @@ namespace Modules\Epidemio\Models;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Atencion;
 use Carbon\Carbon;
+use Modules\Epidemio\Models\Diabetes\Seguimiento;
 
 class EpiPaciente extends Paciente
 {
@@ -53,4 +54,13 @@ class EpiPaciente extends Paciente
             ->where('IdTipoServicio', 3)
             ->orderBy('FechaIngreso', 'desc');
     }
+
+    public function controles(){
+        return $this->hasMany(Seguimiento::class, 'IdPaciente', 'IdPaciente')->where('EsControl', 1);
+    }
+
+    public function captaciones(){
+        return $this->hasMany(Seguimiento::class, 'IdPaciente', 'IdPaciente')->where('EsControl', 0);
+    }
+
 }

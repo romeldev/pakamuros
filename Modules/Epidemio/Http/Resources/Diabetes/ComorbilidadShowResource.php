@@ -14,6 +14,7 @@ class ComorbilidadShowResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdComorbilidad' => $this->IdComorbilidad,
             'IdSeguimiento' => $this->IdSeguimiento,
             'HipertensionArt' => $this->HipertensionArt,
             'Obesidad' => $this->Obesidad,

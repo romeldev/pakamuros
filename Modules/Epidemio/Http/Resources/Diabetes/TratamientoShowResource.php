@@ -14,6 +14,7 @@ class TratamientoShowResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdTratamiento' => $this->IdTratamiento,
             'IdSeguimiento' => $this->IdSeguimiento,
             'TratamientoNoMed' => $this->TratamientoNoMed,
             'Metformina' => $this->Metformina,

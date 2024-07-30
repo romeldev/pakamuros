@@ -23,7 +23,7 @@
                         </v-col>
                         <v-col cols="8">
                             <v-text-field label="Nombres" hide-details="auto" v-model="data.ApellidosNombres"
-                                :error-messages="errors.get('ApellidosNombres')" readonly dense outlined />
+                                :error-messages="errors.get('ApellidosNombres') || errors.get('IdPaciente')" readonly dense outlined />
                         </v-col>
                         <v-col cols="4">
                             <v-select label="Sexo" hide-details="auto" v-model="data.IdSexo" :items="sexos"
@@ -112,7 +112,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="primary" text @click="onSave" :loading="busy" :disabled="readonly">
+            <v-btn color="primary" text @click="onSave" :loading="busy" :disabled="readonly || isNull(idCuenta)">
                 Guardar
             </v-btn>
         </v-card-actions>
@@ -213,6 +213,7 @@ export default {
                 this.errors.clear();
                 this.busy = true
                 let params = this.data;
+                params.IdCuentaAtencion = this.idCuenta;
                 const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/seguimiento`, params)
                 this.data.fill(data);
                 this.$toast('success', 'Datos de consulta guardados!')

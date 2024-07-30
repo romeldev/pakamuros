@@ -22,6 +22,10 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
+                <template #EsControl="{ item }">
+                    <v-chip color="primary" v-if="item.EsControl" small label>CONTROL</v-chip>
+                    <v-chip color="success" v-else small label>CAPTACIÓN</v-chip>
+                </template>
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
@@ -34,14 +38,19 @@
                     </v-progress-linear>
                 </template>
                 <template #Envio="{ item }">
-                    <v-btn x-small outlined color="warning" title="ENVIAR A CDC" :disabled="!item.PuedeEnviar"
-                        @click="send(item)">
-                        <v-icon left>mdi-send </v-icon>
-                        ENVIAR
-                    </v-btn>
+                    <v-btn-toggle dense>
+                        <v-btn @click="send(item)" small title="Enviar" :loading="form.busy"
+                            :disabled="!item.PuedeEnviar">
+                            <v-icon>mdi-send</v-icon>
+                        </v-btn>
+                        <v-btn small color="error" title="MENSAJES" v-if="isNull(item.HashResponse) && item.ApiResponse"
+                            @click="showMessage(item)">
+                            <v-icon>mdi-alert-decagram-outline </v-icon>
+                        </v-btn>
+                    </v-btn-toggle>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
+                    <CDataActionsDial :hiddeDelete="item.EstadoId == 0" @click="dispatchEvent($event, item)"
                         :permissions="permissions">
                         <template #body.prepend>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="OFICIO"
@@ -53,6 +62,7 @@
                 </template>
             </CDataTable>
             <CPrintTicket ref="PrintTicket" />
+            <ShowMsg ref="ShowMsg" />
         </v-card-text>
     </v-card>
 </template>
@@ -60,7 +70,11 @@
 <script>
 import moment from 'moment';
 import { mapState, mapActions } from "vuex";
+import ShowMsg from "./ShowMsg";
 export default {
+    components: {
+        ShowMsg,
+    },
     data: () => ({
         apiUrl: "/epidemio/diabetes",
         title: "EPIDEMIOLOGÍA-DIABETES",
@@ -78,6 +92,7 @@ export default {
         meta: [],
         headers: [
             { text: 'N°Cuenta', value: 'IdCuentaAtencion' },
+            { text: 'Tipo', value: 'EsControl' },
             { text: 'EESS', value: 'EESS' },
             { text: 'N°HC', value: 'NroDocumento' },
             { text: 'N°Archivo', value: 'NroHistoriaClinica' },
@@ -116,14 +131,47 @@ export default {
             if (value < 80) return 'warning'
             return 'success'
         },
-        async send({ IdCuentaAtencion }) {
+        async send(item) {
             try {
-                let { data } = await axios.put(`${this.apiUrl}/${IdCuentaAtencion}/send`)
-                console.log(data)
+                this.form.busy = true
+                let { data } = await axios.put(`${this.apiUrl}/${item.IdCuentaAtencion}/send`)
+                const foundIndex = this.$refs.dataTable.records.findIndex(x => x.IdSeguimiento == data.IdSeguimiento)
+                this.$refs.dataTable.records.splice(foundIndex, 1, data)
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                this.form.busy = false
+            }
+        },
+        async showMessage(item) {
+            await this.$refs.ShowMsg.open(item.ApiResponse)
+        },
+        async dispatchEvent(event, item) {
+            if (event == 'delete') {
+                this.deleteItem(item)
+            } else {
+                this.$emit('click:crud', event, item)
+            }
+        },
+        async deleteItem(item) {
+            try {
+                let { isConfirmed } = await Swal.fire({
+                    text: "¿Está seguro de eliminar el registro?",
+                    icon: 'question',
+                    showDenyButton: true,
+                    confirmButtonText: "Si, eliminar!",
+                    denyButtonText: "Cancelar",
+                });
+                if (!isConfirmed) return;
+                let resp = await axios.delete(`${this.apiUrl}/${item.IdSeguimiento}`)
+                //remove
+                const foundIndex = this.$refs.dataTable.records.findIndex(x => x.IdSeguimiento == item.IdSeguimiento)
+                this.$refs.dataTable.records.splice(foundIndex, 1)
+                console.log(resp)
             } catch (error) {
                 this.$toast2('error', error)
             }
-        }
+        },
     },
 };
 </script>

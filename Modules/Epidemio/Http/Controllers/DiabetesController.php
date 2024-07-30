@@ -65,6 +65,18 @@ class DiabetesController extends Controller
         }
     }
 
+    public function destroy(Seguimiento $diabetes)
+    {
+        $diabetes->Captacion->delete();
+        $diabetes->Laboratorio->delete();
+        $diabetes->Comorbilidad->delete();
+        $diabetes->Complicacion->delete();
+        $diabetes->Tratamiento->delete();
+        $diabetes->DatosAdicionales->delete();
+        $diabetes->delete();
+        return response()->json(['message' => 'Registro eliminado']);
+    }
+
     public function getData($request)
     {
         $query = Seguimiento::with([
@@ -77,6 +89,7 @@ class DiabetesController extends Controller
 
         isset($request->fechaInicio) && $query->whereDate('created_at', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('created_at', '<=', $request->fechaFin);
+        $query->orderBy('created_at', 'desc');
 
         return $query;
     }
@@ -126,8 +139,8 @@ class DiabetesController extends Controller
 
     public function send(EpiCuentaAtencion $cuenta)
     {
-        return $cuenta->seguimientoDiabetes->send();
+        // return $cuenta->seguimientoDiabetes->send();
         $record = $cuenta->seguimientoDiabetes->send();
-        return response(DatosAdicionalesShowResource::make($record));
+        return response(DiabetesListResource::make($record));
     }
 }

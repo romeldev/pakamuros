@@ -9,7 +9,7 @@ class LaboratorioRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'Glicemia'    => 'nullable',
+            'Glicemia'    => 'required',
             'GlicemiaPostPrandial'        => 'nullable',
             'TTG'    => 'nullable',
             'HemoGlicolisada'    => 'nullable',

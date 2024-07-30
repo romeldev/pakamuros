@@ -50,7 +50,7 @@
                                 IV.-COMORBILIDADES
                             </v-tab>
                             <v-tab href="#tab-5" :disabled="disableTab">
-                                <v-icon :color="getTabColor(form.Seguimiento.IdComplicacion)">
+                                <v-icon :color="getTabColor(form.Complicacion.IdComplicacion)">
                                     {{ getTabIcon(form.Complicacion.IdComplicacion) }}
                                 </v-icon>
                                 V.-COMPLICACIONES
