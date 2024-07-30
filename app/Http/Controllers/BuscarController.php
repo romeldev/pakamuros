@@ -12,6 +12,7 @@ use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
+use App\Http\Resources\PacienteNNResource;
 use App\Services\ConsultaSis;
 use App\Services\ConsultaSis2;
 use App\Services\Identidad;
