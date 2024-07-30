@@ -1,3 +1,4 @@
+import store from '@/config/store/index'
 export default {
     namespaced: true,
     actions: {

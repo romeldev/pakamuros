@@ -38,6 +38,11 @@
                             v-model="form.negativos">
                         </v-checkbox>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-checkbox dense label="Ocultar Stock Zero" hide-details="auto" class="fix-check-lbl" true-value="1" false-value="0"
+                            v-model="form.hideStockZero">
+                        </v-checkbox>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -52,13 +57,6 @@
 
                 <template slot="Paciente" slot-scope="{ item }">
                     {{ item.Paciente | capitalize }}
-                </template>
-
-                <template #FechaVencimiento="{ item }">
-                    {{ $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") }}
-                </template>
-                <template #FechaCreacion="{ item }">
-                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
@@ -84,6 +82,7 @@ export default {
             codigo: null,
             IdTipoSalida: null,
             negativos: false,
+            hideStockZero: 0,
         }),
         meta: [],
         headers: [
@@ -92,6 +91,7 @@ export default {
             { text: 'Insumo', value: 'Insumo' },
             { text: 'Lote', value: 'Lote' },
             { text: 'TipoSalida', value: 'TipoSalida' },
+            { text: 'FechaVencimiento', value: 'FechaVencimiento' },
             { text: 'Ingreso', value: 'Ingreso' },
             { text: 'Egreso', value: 'Egreso' },
             { text: 'Saldo', value: 'Saldo' },

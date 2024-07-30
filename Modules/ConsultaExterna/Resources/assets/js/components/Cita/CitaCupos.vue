@@ -55,7 +55,7 @@
                     </template>
                     <v-list dense class="py-0" v-if="!loadingItems">
                         <v-list-item @click="clickCrud('create', item)"
-                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined">
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined ">
                             <v-list-item-title>
                                 Nuevo
                             </v-list-item-title>

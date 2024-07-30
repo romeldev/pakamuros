@@ -13,13 +13,13 @@
             </v-card-title>
             <v-card-text class="pt-1">
                 <v-row>
-                    <!-- IdDiagnostico -->
+                    <!-- IdDiagnostico  -->
                     <v-col cols="12">
                         <SelectDx
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             ref="SelectDx"
-                            :readonly="readonly"
+                            :disabled="action != 'create'"
                             :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
                             @change="changeDiagnostico"
                             return-object
@@ -37,6 +37,49 @@
                             :error-messages="form.errors.get('IdSubClasificacionDx')"
                             :readonly="readonly"
                         ></v-select>
+                    </v-col>
+
+                    <!-- campo lab -->
+                    <v-col cols="12" v-if="HisProgramas">
+                        <v-autocomplete dense outlined clearable
+                            :loading="loadingMeta"
+                            :items="meta.hisLab"
+                            label="Lab 1"
+                            v-model="form.IdHisLab"
+                            hide-details="auto"
+                            :error="form.errors.has('IdHisLab')"
+                            :error-messages="form.errors.get('IdHisLab')"
+                            :readonly="readonly"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
+                    <!-- campo lab2 -->
+                    <v-col cols="12" v-if="HisProgramas">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 2"
+                            v-model="form.IdHisLab2"
+                            hide-details="auto"
+                            :error="form.errors.has('IdHisLab2')"
+                            :error-messages="form.errors.get('IdHisLab2')"
+                            :readonly="readonly"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
+                    <!-- campo lab3 -->
+                    <v-col cols="12" v-if="HisProgramas">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 3"
+                            v-model="form.IdHisLab3"
+                            hide-details="auto"
+                            :error="form.errors.has('IdHisLab3')"
+                            :error-messages="form.errors.get('IdHisLab3')"
+                            :readonly="readonly"
+                        >
+                        </v-autocomplete>
                     </v-col>
 
                     <!-- Errores -->
@@ -97,6 +140,8 @@ export default {
         IdFuenteFinanciamiento: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
         items: { type: Array, default: () => [] },
+        OtrasActividades: { type: Array, default: () => [] },
+        HisProgramas: { type: Boolean },
     },
 
     components: {
@@ -120,7 +165,9 @@ export default {
                 IdDiagnostico: null,
                 IdClasificacionDx: null,
                 IdSubClasificacionDx: null,
-                LabConfHis: null,
+                IdHisLab: null,
+                IdHisLab2: null,
+                IdHisLab3: null,
                 GrupoHis: 0,
                 SubGrupoHis: 0,
                 IdOrdenDx: null, // siempre null
@@ -132,12 +179,16 @@ export default {
             action: 'create',
 
             loadedDx: false,
+
+            meta: {
+                hisLab: []
+            }
         }
     },
 
     computed: {
         readonly(){
-            return this.action!='create'
+            return this.action =='delete'
         },
 
         formErrors() {
@@ -160,6 +211,10 @@ export default {
             const diagnosticos = this.items.filter(x => x.IdDiagnostico!=this.form.IdDiagnostico && x.CodigoSis && (x.CodigoSis == this.form.CodigoSis) )
             return diagnosticos;
         }
+    },
+
+    mounted(){
+        this.getMeta();
     },
 
     methods: {
@@ -202,6 +257,15 @@ export default {
         },
 
         async onSubmit() {
+
+            if(this.OtrasActividades.length > 0){
+                this.$store.dispatch("SWAL_MESSAGE", {
+                    title: "",
+                    message: 'La atención tiene registrada actividades His, si va a registrar Diagnóstico, esas actividades deberán ser registradas en los procedimientos',
+                    });
+                return false;
+            }
+
             this.form.IdAtencion = this.IdAtencion
             this.form.IdClasificacionDx = this.IdClasificacionDx
             try {
@@ -228,7 +292,20 @@ export default {
             } finally {
                 this.saving = false
             }
-        }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = {service: "getMetaLabList"};
+                const { data } = await this.form.get("/externa/common", { params });
+                this.meta = data;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
     }
 }
 </script>

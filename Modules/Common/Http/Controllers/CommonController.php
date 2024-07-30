@@ -1013,8 +1013,11 @@ class CommonController extends Controller
 
     public function getMetaCamaForm($request)
     {
-        $data['servicios'] = CommonServicio::has('Camas')->orderBy('Nombre')->get();
-        
+        $servicios = CommonServicio::with('TipoServicio')->has('Camas')->orderBy('Nombre')->get();
+
+        $tiposServicios = $servicios->pluck('TipoServicio')->unique()->values();
+
+
         $data['estados'] = EstadoCama::orderBy('Descripcion')->get()->map(function($item) {
             return [
                 'IdEstado' => $item->IdEstadoCama,
@@ -1026,6 +1029,21 @@ class CommonController extends Controller
         $data['tipos'] = TipoCama::orderBy('Descripcion')->get()->map(function($item) {
             return [
                 'IdTipo' => $item->IdTipoCama,
+                'Descripcion' => $item->Descripcion,
+            ];
+        });
+
+        $data['servicios'] = $servicios->map(function($item) {
+            return [
+                'IdServicio' => $item->IdServicio,
+                'Nombre' => $item->Nombre,
+                'IdTipoServicio' => $item->IdTipoServicio,
+            ];
+        });
+
+        $data['tiposServicios'] = $tiposServicios->map(function($item) {
+            return [
+                'IdTipoServicio' => $item->IdTipoServicio,
                 'Descripcion' => $item->Descripcion,
             ];
         });

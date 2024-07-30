@@ -29,6 +29,9 @@ Route::prefix('common')->group(function() {
     Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@indicaciones');
     Route::get('/receta-farms/{recetaFarm}/receta', 'RecetaFarmController@receta');
 
+    Route::get('/receta-psico/{codigo}', 'RecetaFarmController@reporteRecetaPsico');
+
+
 
     // INTERCONSULTAS
     Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');
@@ -147,4 +150,8 @@ Route::prefix('common')->group(function() {
         ->only(['index','show']);
 
     Route::get('camas','CamaController@index');
+    Route::put('camas/{cama}/ocupar','CamaController@ocupar');
+    Route::put('camas/{cama}/desocupar','CamaController@desocupar');
+    Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
+    Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
 });

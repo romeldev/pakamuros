@@ -55,7 +55,7 @@ class NotaIngresoAlmController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -69,7 +69,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -82,6 +82,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             "Movimiento.Destino",
             "Atencion.Cuenta",
         ]);
+        $ingreso->Movimiento->Detalles = $ingreso->Movimiento->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
             //return MPDFClass::makeTicket($html,  70);

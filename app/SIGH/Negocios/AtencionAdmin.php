@@ -484,6 +484,12 @@ class AtencionAdmin extends Atencion {
         // ]));
 
         $this->EstanciaInicial->save();
+
+
+        if($this->EstanciaActual->Recibido===true) {
+            $this->IdServicioEgreso = $this->EstanciaActual->IdServicio;
+            $this->save();
+        }
     }
 
     // OK

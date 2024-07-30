@@ -29,7 +29,8 @@ class SaldoLoteCalcController extends Controller
             $mpdf = new MPDFClass(['margin_top' => 22, 'format' => 'Legal']);
             $resources['records'] = SaldoLoteCalcResource::collection($data)->resolve();
             $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
-            $mpdf->loadView('farmacia::reports.saldoLoteCalc.saldoLoteCalcPdf', compact('resources', 'filtros'));
+            $mpdf->loadView('farmacia::reports.saldoLoteCalc.saldoLoteCalcGroupedPdf', compact('resources', 'filtros'));
+            // return view('farmacia::reports.saldoLoteCalc.saldoLoteCalcPdf', compact('resources', 'filtros'));
             return $mpdf->stream('Saldo de farmacia por Lote Calculados ' . Carbon::now() . '.pdf');
         } else {
             $resources['records'] = SaldoLoteCalcResource::collection($data)->resolve();
@@ -43,7 +44,7 @@ class SaldoLoteCalcController extends Controller
         ini_set('memory_limit', '-1');
         $query =  DB::connection('sigh')
             ->table('SaldoCalcView')
-            ->select('SaldoCalcView.*', 'INS.Codigo', 'INS.Nombre as Insumo', 'ALM.descripcion as Almacen','TIPO.tipo as TipoSalida')
+            ->select('SaldoCalcView.*', 'INS.Codigo', 'INS.Nombre as Insumo', 'ALM.descripcion as Almacen', 'TIPO.tipo as TipoSalida')
             ->leftJoin('FactCatalogoBienesInsumos as INS', 'SaldoCalcView.idProducto', '=', 'INS.IdProducto')
             ->leftJoin('farmAlmacen as ALM', 'SaldoCalcView.IdAlmacen', '=', 'ALM.idAlmacen')
             ->leftJoin('farmTipoSalidaBienInsumo as TIPO', 'SaldoCalcView.IdTipoSalidaBienInsumo', '=', 'TIPO.IdTipoSalidaBienInsumo')
@@ -54,6 +55,7 @@ class SaldoLoteCalcController extends Controller
         isset($request['IdTipoSalida']) &&  $query->where('SaldoCalcView.IdTipoSalidaBienInsumo', $request['IdTipoSalida']);
         isset($request['almacenId']) &&  $query->where('ALM.IdAlmacen', $request['almacenId']);
         isset($request['negativos']) && $request['negativos'] == 'true' &&  $query->where('SaldoCalcView.Saldo', '<', 0);
+        isset($request['hideStockZero']) && $request['hideStockZero'] == 1 &&  $query->where('SaldoCalcView.Saldo', '>', 0);
         isset($request['codigo']) &&  $query->where('INS.Codigo',  $request['codigo']);
 
 
