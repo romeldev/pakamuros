@@ -123952,6 +123952,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         movNumero: null,
         documentoNumero: null,
         idCuenta: null,
+        NroDocumento: null,
         fechaInicio: moment__WEBPACK_IMPORTED_MODULE_0___default()().startOf('month').format('YYYY-MM-DD'),
         fechaFin: moment__WEBPACK_IMPORTED_MODULE_0___default()().format('YYYY-MM-DD')
       }),
@@ -259932,6 +259933,41 @@ var render = function render() {
               _vm.$set(_vm.form, "idCuenta", $$v);
             },
             expression: "form.idCuenta"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
+        }, [_c("v-text-field", {
+          directives: [{
+            name: "mask",
+            rawName: "v-mask",
+            value: "################",
+            expression: "'################'"
+          }],
+          attrs: {
+            label: "N° Documento Paciente",
+            "hide-details": "",
+            dense: "",
+            outlined: "",
+            clearable: ""
+          },
+          on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.NroDocumento,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "NroDocumento", $$v);
+            },
+            expression: "form.NroDocumento"
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
