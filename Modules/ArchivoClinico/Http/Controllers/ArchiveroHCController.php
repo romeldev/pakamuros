@@ -133,10 +133,6 @@ class ArchiveroHCController extends Controller
 
     public function destroy(Request $request)
     {   
-<<<<<<< HEAD
-=======
-
->>>>>>> 86150cd989543e5129fca929b661e33d62432c0e
         DB::connection('sigh')->beginTransaction();
         try {
             if ($request->deleteArchivero) {
