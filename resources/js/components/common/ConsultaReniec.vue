@@ -79,23 +79,23 @@
                                 </v-col>
 
                             </v-row>
-                            <v-row class="ml-1"> 
+                            <v-row class="ml-1">
                                 <v-col class="pt-0 pb-1"><strong class="color">Distrito:</strong>
                                     <label>{{ data.DistritoDom | capitalize }}</label>
                                 </v-col>
 
                             </v-row>
                             <v-row class="ml-1 mb-1">
-                                <v-col class="pt-0 pb-1"><strong class="color">Dirección:</strong> 
+                                <v-col class="pt-0 pb-1"><strong class="color">Dirección:</strong>
                                     {{ data.DireccionDomicilio | capitalize }} {{ data.Etapa |capitalize }}
                                 </v-col>
                             </v-row>
-                            
+
                             <v-col class="pb-1 pt-1 mt-0">
                                 DATOS NACIMIENTO
                                 <hr style="margin: 0px 0px 3px 0px;">
                             </v-col>
-                            <v-row class="ml-1"> 
+                            <v-row class="ml-1">
                                 <v-col class="pb-1"><strong class="color">Departamento:</strong> {{
                                     data.DepartamentoNac | capitalize}}
                                 </v-col>
@@ -114,7 +114,7 @@
                                     IMPRIMIR
                                 </v-btn>
                                 <v-spacer></v-spacer>
-                                <v-btn color="success" v-if="showSaveBtn && data.success" text >
+                                <v-btn color="success" v-if="showSaveBtn && success" text @click="save()">
                                     <v-icon left>mdi-content-save-outline</v-icon>
                                     GUARDAR
                                 </v-btn>
@@ -219,7 +219,7 @@ export default {
                 if(data.source == 'NINGUNO'){
                     this.form.reset()
                     this.$toast('warning', data.message)
-                    return 
+                    return
                 }
                 if (data.success) {
                     this.success = true
@@ -240,13 +240,18 @@ export default {
                 return null
             } finally {
                 this.loading = false
-                
+
             }
         },
 
         exportPdf(numeroDoc) {
             window.open(`/buscar/consulta-reniec-pdf?NroDocumento=${numeroDoc}&&TipoDoc=${this.form.TipoDocumento}`, '_blank')
         },
+
+        save() {
+            this.$emit('success', this.data)
+            this.close()
+        }
 
     }
 }
