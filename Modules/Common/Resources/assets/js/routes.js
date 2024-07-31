@@ -78,6 +78,38 @@ export default [
         path: "/spa/common/condiciontrabajo",
         name: "common.condiciontrabajo",
         component: require('./views/condicion.vue').default,
+
+    },
+    // props: 5 modulos adicionales
+    {
+        path: "/spa/common/estadocomprobante",
+        name: "common.estadocomprobante",
+        component: require('./views/estadocomprobante.vue').default,
         // props: { clave: "Especialidad" },
     },
+    {
+        path: "/spa/common/tipocomprobante",
+        name: "common.tipocomprobante",
+        component: require('./views/tipocomprobante.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/tiposorden",
+        name: "common.tiposorden",
+        component: require('./views/tiposorden.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/cajaturno",
+        name: "common.cajaturno",
+        component: require('./views/cajaturno.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/numerodocumento",
+        name: "common.numerodocumento",
+        component: require('./views/numerodocumento.vue').default,
+        // props: { clave: "Especialidad" }, CajaNroDocumentoController
+    },
+
 ];

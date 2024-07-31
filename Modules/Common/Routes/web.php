@@ -153,13 +153,24 @@ Route::prefix('common')->group(function() {
     Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
     Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
 
-    // Route::prefix('condiciontrabajo')->group(function () {
-    //     Route::get('/', [CondicionTrabajoController::class, 'index']);
-    //     Route::post('/', [CondicionTrabajoController::class, 'store']);
-    //     Route::get('{id}', [CondicionTrabajoController::class, 'show']);
-    //     Route::put('{id}', [CondicionTrabajoController::class, 'update']);
-    //     Route::delete('{id}', [CondicionTrabajoController::class, 'destroy']);
-    // });
     Route::apiResource('/condiciontrabajo','CondicionTrabajoController')
     ->parameters(['condiciontrabajo' => 'condiciontrabajo']);
+
+
+    // 6 nuevos modulos
+    Route::apiResource('/estadocomprobante','EstadoComprobanteController')
+    ->parameters(['estadocomprobante' => 'estadocomprobante']);
+
+    Route::apiResource('/tipocomprobante','TipoComprobanteController')
+    ->parameters(['tipocomprobante' => 'tipocomprobante']);
+
+    Route::apiResource('/tiposorden','TiposOrdenController')
+    ->parameters(['tiposorden' => 'tiposorden']);
+
+    Route::apiResource('/cajaturno','CajaTurnoController')
+    ->parameters(['cajaturno' => 'cajaturno']);
+
+
+    Route::apiResource('/numerodocumento','CajaNroDocumentoController')
+    ->parameters(['numerodocumento' => 'numerodocumento']);
 });

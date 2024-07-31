@@ -15,17 +15,6 @@ class CondicionTrabajoController extends Controller
 
         return response()->json($condiciones);
 
-                // $query = CondicionTrabajo::query();
-                // $records = $query
-
-                // ->when($request->descripcion, function($q, $value){
-                //     $q->where("descripcion", "like", "%{$value}%");
-                // })
-                // ->orderBy('id')
-
-                // ->paginate($request->itemsPerPage ?? 10);
-
-                // return CondicionTrabajoResource::collection($records);
     }
 
 
@@ -47,26 +36,6 @@ class CondicionTrabajoController extends Controller
          return response()->json($condicion, 201);
      }
 
-    // public function store(CondicionTrabajoRequest $request)
-    //         {
-    //             DB::connection('SISJAEN')->beginTransaction();
-    //             try {
-    //                 $nro = DB::table('SISJAEN.dbo.condicion_trabajo')->max('id');
-    //                 $id = ($nro != null ) ? ($nro + 1) : 1;
-    //                 DB::table('SISJAEN.dbo.condicion_trabajo')->insert([
-    //                     'id' => $id,
-    //                     'descripcion' => $request->descripcion
-    //                 ]);
-
-    //                 return response()->json([
-    //                     'success' => true,
-    //                     'status' => 200,
-    //                     'message' => 'Procesado correctamente',
-    //                 ], 200);
-    //             } catch (\Exception $e) {
-    //                 return response()->json($e->getMessage(), 500);
-    //             }
-    //         }
 
     public function show($id)
             {
@@ -101,26 +70,6 @@ class CondicionTrabajoController extends Controller
         ], 200);
      }
 
-    // public function update(Request $request, $id)
-    //         {
-    //             DB::connection('SISJAEN')->beginTransaction();
-    //             try{
-    //             $est = CondicionTrabajo::findOrFail($id);
-
-    //             $est->descripcion = $request->descripcion;
-
-    //             $est->save();
-    //             DB::connection('SISJAEN')->commit();
-
-
-    //         // return redirect ('establecimientos');
-    //         return new CondicionTrabajoResource($est);
-    //         }catch(\Exception $e){
-    //             DB::connection('SISJAEN')->rollBack();
-
-    //             return response()->json($e->getMessage(),500);
-    //         }
-    //     }
 
     public function destroy($id)
     {

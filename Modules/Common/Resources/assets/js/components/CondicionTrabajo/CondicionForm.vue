@@ -16,7 +16,7 @@
           </v-btn>
         </v-card-title>
         <v-card-text class="pt-3">
-          <v-col cols="6" md="8">
+          <v-col cols="12" md="12">
             <v-text-field
               dense
               outlined
