@@ -134,6 +134,11 @@ export default [
                 name: "farmacia.reporte.producto_vencido",
                 component: require('@moduleFarm/views/ProductoVencidoView').default,
             },
+            {
+                path: "concepto",
+                name: "farmacia.reporte.concepto",
+                component: require('@moduleFarm/views/ConceptoView').default,
+            },
         ],
     },
 
