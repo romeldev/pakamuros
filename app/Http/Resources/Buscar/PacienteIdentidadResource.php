@@ -25,7 +25,7 @@ class PacienteIdentidadResource extends JsonResource
             'SegundoNombre' => $this->SegundoNombre,
             'TercerNombre' => $this->TercerNombre,
 
-            'FechaNacimiento' => $this->FechaNacimiento ? dateFormat($this->FechaNacimiento,'d-m-Y') : null,
+            'FechaNacimiento' => $this->FechaNacimiento ? dateFormat($this->FechaNacimiento,'Y-m-d') : null,
             'IdTipoSexo' => $this->IdTipoSexo,
             'IdTipoEdad' => $this->IdTipoEdad,
             'EdadText' => $this->EdadText,

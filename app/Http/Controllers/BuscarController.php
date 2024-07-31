@@ -804,6 +804,8 @@ class BuscarController extends Controller
         }else if($request->TipoBusqueda=='PorIdPaciente'){
 
             $paciente = Paciente::find($request->IdPaciente);
+            $tipoDoc = DocIdentidad::find($paciente->IdDocIdentidad);
+            $paciente->IdDocIdentidad = $tipoDoc->CodigoSIS;
             $res = $consultaSis->consulta(1, $paciente->IdDocIdentidad, $paciente->NroDocumento, null, null, null, null);
 
             $success = $res['success']?? false;

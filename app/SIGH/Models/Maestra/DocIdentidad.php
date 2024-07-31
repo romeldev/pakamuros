@@ -33,7 +33,8 @@ class DocIdentidad extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdDocIdentidad,
-                'text'  => $item->Descripcion
+                'text'  => $item->Descripcion,
+                'codigoSis' => $item->CodigoSIS
             ];
         });
     }

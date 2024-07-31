@@ -523,7 +523,7 @@ export default {
                     this.form.ApellidoMaterno = persona.ApellidoMaterno
                     this.form.Nombres = [persona.PrimerNombre, persona.SegundoNombre, persona.TercerNombre].join(' ')
 
-                    this.form.FechaNacimiento = this.$moment(persona.FechaNacimiento).format('YYYY-MM-DD')
+                    this.form.FechaNacimiento = persona.FechaNacimiento? this.$moment(persona.FechaNacimiento).format('YYYY-MM-DD'): null
                     this.consultaFiliacionSis()
                 }else {
                     this.$toast('warning', 'No se encontraron resultados');
@@ -555,7 +555,7 @@ export default {
                 this.form.Filiacion = {}
                 this.loadingFiliacion = true
                 this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
-                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.form.IdDocIdentidad
+                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.getCodigoSIS(this.form.IdDocIdentidad) ?? this.form.IdDocIdentidad 
                 this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.NroDocumento
                 await this.$refs.ConsultaFiliacion.getData();
                 this.$refs.ConsultaFiliacion.clickAccept();
@@ -565,6 +565,11 @@ export default {
                 this.loadingFiliacion = false
             }
         },
+
+        getCodigoSIS($value){
+            const doc = this.meta.documentosIdentidad.find(doc => doc.value == $value)
+            return doc.codigoSis
+        }
     }
 }
 </script>
