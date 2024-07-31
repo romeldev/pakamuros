@@ -8,4 +8,9 @@ class UsuarioRol extends ModelSIGH
 {
     protected $table = 'UsuariosRoles';
     protected $primaryKey = 'IdUsuarioRol';
+
+    public function rol()
+    {
+        return $this->hasMany(Rol::class,'IdRol','IdRol'); 
+    }
 }

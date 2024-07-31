@@ -60,7 +60,6 @@ class CommonController extends Controller
         $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
         $meta['tipoInventario'] = TipoInventario::DisplaySelect();
         $meta['estadoInventario'] = EstadoInventario::DisplaySelect();
-        // $meta['tipoInventario'] = Inventario::DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = User::whereHas('Cargos', function ($q) {
             $q->where('idTipoCargo', 2);
@@ -70,6 +69,7 @@ class CommonController extends Controller
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
         $meta['factDocsIdent'] = FactIdenDoc::DisplaySelect();
+        $meta['vendedores'] = User::whereHas('FarmMovimientos')->DisplaySelect();
         $meta['config'] = [
             '302' => Parametro::findKey('SIS.SIS_CONSULTA'),
         ];

@@ -22,6 +22,7 @@ use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
@@ -236,16 +237,18 @@ class AtencionController extends Controller
     }
 
     public function reporteHis(Request $request)
-    {
-        $incluyeCpt = false;
+    {   
+        $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;
+        $incuyeOm       = $request->Ordenes == 'true' ? true : false;
+        $incuyeTriaje   = $request->Triaje == 'true' ? true : false;
+        
+
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico; // Empleado: 1963
 
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
-
-        // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
 
         $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
 
@@ -260,15 +263,26 @@ class AtencionController extends Controller
             ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
+                'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.HisLab',
+                'AtencionDiagnosticos.HisLab2',
+                'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
-                'RecetasDetallesServ.Item',
-            ]);
+            ])
+            ->when($incuyeOm == true, function($q){
+                $q->with('RecetasDetallesServ.Item');
+            })
+            ->when($incluyeCpt == true, function($q){
+                $q->with(['Procedimientos',
+                            'Procedimientos.HisLab',
+                            'Procedimientos.HisLab2',
+                            'Procedimientos.HisLab3',
+                            ]);
+            });
 
         $atenciones = $query->get();
-
-        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt'));
-
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
         if ($request->format == 'html') {
             return $view;
         }
@@ -276,7 +290,10 @@ class AtencionController extends Controller
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
         $pdf->loadHTML($view);
         return $pdf->stream("HIS.pdf");
+        return $view;
     }
+
+
 
     public function ticket(Request $request, Atencion $atencion)
     {

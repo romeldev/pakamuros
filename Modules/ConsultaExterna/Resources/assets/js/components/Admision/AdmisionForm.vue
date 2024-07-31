@@ -1178,7 +1178,6 @@ export default {
         },
 
         async submit() {
-
             try {
                 this.saving = true
                 this.form.clear()
