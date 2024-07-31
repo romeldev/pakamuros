@@ -249,7 +249,7 @@ export default {
         },
 
         save() {
-            this.$emit('success', this.data.data)
+            this.$emit('success', this.data)
             this.close()
         }
 
