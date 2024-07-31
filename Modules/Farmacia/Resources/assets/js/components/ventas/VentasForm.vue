@@ -892,7 +892,7 @@ export default {
             }
         },
         handlePacienteExt(data) {
-            this.form.PacienteExt = `${data.apellido_paterno} ${data.apellido_materno} ${data.nombres}`
+            this.form.PacienteExt = `${data.ApellidoPaterno} ${data.ApellidoMaterno} ${data.Nombres}`
         },
         removeDetail(index) {
             let rm = this.form.Detalles.splice(index, 1);
