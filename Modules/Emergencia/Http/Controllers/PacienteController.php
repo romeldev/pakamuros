@@ -159,7 +159,6 @@ class PacienteController extends Controller
         ]);
 
         $data =  Identidad::buscar($request->IdDocIdentidad, $request->NroDocumento);
-
         return response()->json($data);
     }
 

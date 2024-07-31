@@ -13,10 +13,7 @@ class MIGRATIONS
         $values = ServicioMigrations::consultarDocumento($nroDoc);
         if($values['success']) {
             $values['data']['datosPersonales']['NroDocumento'] = $nroDoc;
-            $data = Paciente::fillFromMigrations($values['data']);
-            $data['Nombres'] = $data->Nombres;
-            $data['Dni'] = $nroDoc;
-            $data['CalMigratoria'] = $values['data']['datosPersonales']['calmigratoria'];
+            $data = self::fillDataApi($values);
             return [
                 'success' => true,
                 'code' => $values['code'],
@@ -33,7 +30,14 @@ class MIGRATIONS
         ];
     }
 
-    public static function fill($values, $nroDoc){
+    public static function fillDataApi($values){
+        $data = Paciente::fillFromMigrations($values['data']['datosPersonales']);
+        $data->CalMigratoria = $values['data']['datosPersonales']['calmigratoria'];
+        $data->Nombres = $data->Nombres;
+        return $data;
+    }
+
+    public static function fill($values, $nroDoc){ // no se usa
         $persona = (object)[];
 
         $datosPersonales = $values['datosPersonales'];

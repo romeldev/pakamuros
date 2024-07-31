@@ -299,7 +299,8 @@ class Paciente extends ModelSIGH
     }
 
     public static function fillFromMigrations($values){
-        $datosPersonales = $values['datosPersonales'];
+        //dd($values);
+        $datosPersonales = $values;//$values['datosPersonales'];
     
         $model = new self();
 
@@ -340,7 +341,6 @@ class Paciente extends ModelSIGH
 
         return $data;
     }
-
 
     public function getNumeroHistoriaAttribute()
     {
