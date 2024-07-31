@@ -18,10 +18,16 @@
             </tr>
             <tr>
                <th colspan="31"></th>
-               <th colspan="8">DX Ingresos</th>
-               <th colspan="8">DX Egresos</th> 
-               <th colspan="8 ">Transferencias</th> 
-               <th colspan="8">Diagnósticos Transferencias</th>
+               <th colspan="8" rowspan="2">DX Ingresos</th>
+               <th colspan="8" rowspan="2">DX Egresos</th> 
+               <th colspan="40">Transferencias</th> 
+               <th colspan="8" rowspan="2">Diagnósticos Transferencias</th>
+            </tr>
+            <tr>
+                <th colspan="31"></th>
+                @foreach (range(1,8) as $item)
+                    <th colspan="5"><strong>T. 0{{$item}}</strong></th>
+                @endforeach
             </tr>
             <tr>
                 <th><strong>#</strong></th>
@@ -65,7 +71,12 @@
                 @endforeach
                  <!-- TRANSFERENCIAS -->
                 @foreach (range(1,8) as $item)
-                    <th><strong>T. 0{{$item}}</strong></th>
+                    <th><strong>Servicio</strong></th>
+                    <th><strong>F. Ingreso</strong></th>
+                    <th><strong>F. Egreso</strong></th>
+                    <th><strong>Medico Deriva</strong></th>
+                    <th><strong>Medico Recibe</strong></th>
+                    
                 @endforeach
                 <!-- TRANSFERENCIAS DX -->
                 @foreach (range(1,8) as $item)
@@ -147,6 +158,32 @@
                         <td>    
                             @if ( isset($atencion->Estancias[$index]))
                                 {{$atencion->Estancias[$index]->servicio->Nombre}}
+                            @endif 
+                        </td>
+                        <td>
+                            @if ( isset($atencion->Estancias[$index]))
+                                {{ $atencion->Estancias[$index]->FechaHoraOcupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraOcupacion)->format('d-m-Y H:i:s') : '' }}
+                            @endif 
+                        </td>
+                        <td>
+                            @if ( isset($atencion->Estancias[$index]))
+                                {{ $atencion->Estancias[$index]->FechaHoraDesocupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraDesocupacion)->format('d-m-Y H:i:s') : '' }}
+                            @endif 
+                        </td>
+                        <td>
+                            @if ( isset($atencion->Estancias[$index]))
+                                @php
+                                    $medicoDeriva = $atencion->Estancias[$index]->medicoEnvia->empleado
+                                @endphp
+                                {{$medicoDeriva->ApellidoPaterno. ' '.$medicoDeriva->ApellidoMaterno.' '.$medicoDeriva->Nombres}}
+                            @endif 
+                        </td>
+                        <td>
+                            @if ( isset($atencion->Estancias[$index]))
+                                @php
+                                    $medicoRecibe = $atencion->Estancias[$index]->medicoRecibe->empleado
+                                @endphp
+                                {{$medicoRecibe->ApellidoPaterno. ' '.$medicoRecibe->ApellidoMaterno.' '.$medicoRecibe->Nombres}}
                             @endif 
                         </td>
                     @endforeach

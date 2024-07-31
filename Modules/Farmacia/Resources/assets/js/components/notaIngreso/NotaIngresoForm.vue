@@ -248,8 +248,7 @@
                                 <strong class="primary--text">({{ item.Item ?? index + 1 }})
                                 </strong> {{ item.Nombre }}
                             </span><br>
-                            <ErrorsMsg
-                                :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}`) || form.errors.get('Detalles')" />
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                         </template>
 
                         <template #TipoSalidaBienInsumo="{ item }">
@@ -847,6 +846,16 @@ export default {
                 this.form.errors.set('IdMotivoAnulacion', 'El motivo de anulación es requerido');
             }
             return !this.form.errors.any();
+        },
+
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.FechaVencimiento`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
         },
     },
 }

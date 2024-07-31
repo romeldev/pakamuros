@@ -2,11 +2,14 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Classes\MIGRATIONS;
 use App\Classes\RENIEC;
+use App\Services\Identidad;
 use App\Services\Reniec as ServicesReniec;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\PacienteDatosAdd;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Negocios\PacienteAdmin;
 use Illuminate\Http\Request;
@@ -145,35 +148,17 @@ class PacienteController extends Controller
     {
         $request->validate([
             'IdDocIdentidad' => 'required',
-            'NroDocumento' => 'required',
+            'NroDocumento' => [
+                'required',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->IdDocIdentidad == DocIdentidad::DNI && strlen($value) != 8) {
+                        $fail('Debe contener 8 caracteres');
+                    }
+                },
+            ],
         ]);
 
-        $persona = Paciente::where([
-            'IdDocIdentidad' => $request->IdDocIdentidad,
-            'NroDocumento' => $request->NroDocumento,
-        ])->first();
-
-        if($persona) {
-            $data = [ 'status' => true, 'source' => 'LOCAL', 'data' => $persona->toArray() ];
-        }else {
-            // $persona = (array) RENIEC::searchDNI($request->NroDocumento);
-            // if(count($persona)) {
-            //     $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
-            // }else {
-            //     $data = [ 'status' => true, 'source' => null, 'data' => null ];
-            // }
-            
-            $consulta = ServicesReniec::consulta($request->NroDocumento);
-            if($consulta['success']) {
-                $persona = Paciente::fillFromReniec($consulta['data']);
-                // dd($persona);
-                $data = ['status' => true, 'source' => 'RENIEC', 'data' => new BuscarPacienteResource($persona) ];
-            }else {
-                $data = [ 'status' => true, 'source' => null, 'data' => null ];
-
-            }
-        }
-
+        $data =  Identidad::buscar($request->IdDocIdentidad, $request->NroDocumento);
         return response()->json($data);
     }
 

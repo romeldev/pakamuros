@@ -10,14 +10,14 @@ use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {
+
+    use Compoships;
+
     protected $table = 'SISJAEN.dbo.evoluciones';
 
     protected $primaryKey = 'IdEvolucion';
 
     public $timestamps = false;
-
-    use Compoships;
-
 
     protected $fillable = [
         'IdAtencion',
@@ -217,15 +217,17 @@ class Evolucion extends ModelBase {
 
         $this->save();
 
-        $this->generaNuevoIngreso();
+        //$this->generaNuevoIngreso();
 
         $this->copiarDiagnosticosPrevios();
+
+        $this->generaEnfermedadActual();
 
         return $this;
     }
 
-    public function generaNuevoIngreso() {
-        // verificar cuantas horas han pasado desde el ingreso al establecimiento
+    public function /*generaNuevoIngreso()*/ generaEnfermedadActual() {
+        
         $fechaIngreo = $this->Atencion->FechaHoraIngreso;
         $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
 
@@ -246,6 +248,27 @@ class Evolucion extends ModelBase {
         }
         $this->save();
     }
+
+    /*public function generaEnfermedadActual(){
+        $fechaIngreo = $this->Atencion->FechaHoraIngreso;
+        $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
+
+        if($horasTranscurridas >= 24) {
+            $existe = $this->Atencion->Evoluciones()
+                ->where('GeneraEnfermedadActual', true)
+                ->where('IdEvolucion', '<>', $this->IdEvolucion)
+                ->exists();
+
+            if($existe===false) {
+                $this->GeneraEnfermedadActual = true;
+            }else {
+                $this->GeneraEnfermedadActual = false;
+            }
+        }else {
+            $this->GeneraEnfermedadActual = false;
+        }
+        $this->save();
+    }*/
 
     public function updateData($request)
     {

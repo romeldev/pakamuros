@@ -121,6 +121,7 @@ class VentaController extends Controller
             "detalles.bien",
         ]);
         $tipoComprobante = TipoComprobante::UseInFarm()->first();
+        $venta->detalles = $venta->detalles->sortBy('bien.Nombre');
         $html = view('farmacia::reports.venta.ticket', compact('venta', 'tipoComprobante'))->render();
         return MPDFClass::makeTicket($html,  $formato);
         // return TicketGenerator::make($html, 80, 90);
@@ -151,6 +152,9 @@ class VentaController extends Controller
         });
         isset($request->almacenId) && $query->whereHas('movimiento', function ($q) use ($request) {
             $q->where('idAlmacenOrigen', $request->almacenId)->orWhere('idAlmacenDestino', $request->almacenId);
+        });
+        isset($request->IdEmpleado) && $query->whereHas('movimiento', function ($q) use ($request) {
+            $q->where('idUsuario', $request->IdEmpleado);
         });
         isset($request->docNumero) && $query->whereHas('movimiento', function ($q) use ($request) {
             $q->where('DocumentoNumero', $request->docNumero);

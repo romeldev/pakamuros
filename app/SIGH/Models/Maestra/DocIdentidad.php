@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelSIGH;
+use Modules\Caja\Models\FactIdenDoc;
 
 class DocIdentidad extends ModelSIGH {
 
@@ -11,6 +12,7 @@ class DocIdentidad extends ModelSIGH {
     protected $primaryKey = 'IdDocIdentidad';
 
     const DNI = 1;
+    const CARNET_EXT = 2;
 
     protected $fillable = [
         'Descripcion',
@@ -31,8 +33,14 @@ class DocIdentidad extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdDocIdentidad,
-                'text'  => $item->Descripcion
+                'text'  => $item->Descripcion,
+                'codigoSis' => $item->CodigoSIS
             ];
         });
+    }
+
+    public function documentoFact()
+    {
+        return $this->hasOne(FactIdenDoc::class, 'sigh_doc_id', 'IdDocIdentidad')->withDefault();
     }
 }

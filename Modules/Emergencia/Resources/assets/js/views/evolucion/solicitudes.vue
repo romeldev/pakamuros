@@ -12,6 +12,8 @@
             :IdEvolucion="evolucion.IdEvolucion"
 
             :readMode="!evoEmEditable"
+
+            :evoluciones="evoluciones"
         />
     </div>
 </template>

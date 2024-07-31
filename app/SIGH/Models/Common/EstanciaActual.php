@@ -28,6 +28,9 @@ class EstanciaActual extends ModelSIGH {
         'IdMedicoOrdenaOrigen',
         'IdDiagnostico',
         'IdUsuarioAuditoria',
+
+        // (new)
+        'FechaRegistro',
     ];
 
     protected $casts = [
@@ -45,6 +48,7 @@ class EstanciaActual extends ModelSIGH {
         'IdMedicoOrdenaOrigen' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdUsuarioAuditoria' => 'integer',
+        'FechaRegistro' => 'datetime',
     ];
 
     public function getFechaHoraOcupacionAttribute()
@@ -133,6 +137,11 @@ class EstanciaActual extends ModelSIGH {
         return $this->belongsTo(Cama::class, 'IdCama', 'IdCama')->withDefault();
     }
 
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico')->withDefault();
+    }
+
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
@@ -143,7 +152,8 @@ class EstanciaActual extends ModelSIGH {
         try {
             if($this->FechaOcupacion && $this->HoraOcupacion && $this->FechaDesocupacion && $this->HoraDesocupacion) {
                 $horas = $this->FechaHoraDesocupacion->diffInHours($this->FechaHoraOcupacion);
-                $dias = number_format($horas/24, 3);
+                // $dias = number_format($horas/24, 3);
+                $dias = number_format($horas / 24, 2, '.', '');
                 return $dias;
             }
             return 0;

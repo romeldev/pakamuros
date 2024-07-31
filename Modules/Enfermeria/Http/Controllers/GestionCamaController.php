@@ -2,7 +2,7 @@
 
 namespace Modules\Enfermeria\Http\Controllers;
 
-use App\Models\Atencion;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Maestra\EstadoAtencion;
@@ -86,17 +86,29 @@ class GestionCamaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $atencion = Atencion::find($request->IdAtencion);
-            $fechaHoraRecepcion = Carbon::create($request->FechaHoraRecepcion);
-
             $estancia = Estancia::find($request->IdEstancia);
+
+            // RECIBIR ESTANCIA
             $estancia->IdCama = $request->IdCama;
-            $estancia->FechaOcupacion = $fechaHoraRecepcion->format('Y-m-d');
-            $estancia->HoraOcupacion = $fechaHoraRecepcion->format('H:i');
+            $estancia->FechaHoraOcupacion = $request->FechaHoraRecepcion;
             $estancia->IdMedicoRecibe = $request->IdMedicoRecibe;
-            $estancia->LlegoAlServicio = true;
+            $estancia->Recibido = true;
             $estancia->save();
 
-            $cama = Cama::ocupar($request->IdCama, $atencion->IdPaciente);
+            // NOTA: REUSAR METODO DE "OCUPAR" DE LA ESTANCIA MODELO
+
+            // OCUPAR CAMA
+            $cama = Cama::recibir($atencion->IdPaciente, $request->IdCama, $estancia->IdServicio);
+
+            $primeraCama = $atencion->estancias()
+                ->whereNotNull('IdCama')
+                ->where('LlegoAlServicio', true)
+                ->count()===1;
+
+            if($primeraCama && $cama) {
+                $atencion->IdCamaIngreso = $cama->IdCama;
+                $atencion->save();
+            }
 
             $data['message'] = 'Transferencia recibida correctamente';
             $data['cama'] = new CamaResource($cama);

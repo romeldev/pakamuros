@@ -7,8 +7,6 @@ use Modules\Common\Http\Resources\AtencionFileResource;
 use Modules\Common\Http\Resources\EstanciaResource;
 use Modules\Common\Http\Resources\InterconsultaOldShowResource;
 use Modules\Common\Http\Resources\InterconsultaShowResource;
-use Modules\Emergencia\Http\Resources\PacienteShowResource;
-
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
 use Modules\Common\Http\Resources\SolicitudProcedimientoResource;

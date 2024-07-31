@@ -86,6 +86,16 @@ class Estancia extends ModelSIGH {
         return $this->attributes['IdEstanciaHospitalaria'] = $value;
     }
 
+    public function setFechaHoraOcupacionAttribute($value)
+    {
+        if(!$value instanceof Carbon){
+            $value = Carbon::parse($value);
+        }
+
+        $this->FechaOcupacion = $value->format('Y-m-d');
+        $this->HoraOcupacion = $value->format('H:i');
+    }
+
     public function getFechaHoraOcupacionAttribute()
     {
         if($this->FechaOcupacion) {
@@ -149,7 +159,8 @@ class Estancia extends ModelSIGH {
                 $horaFechaOcupacion = Carbon::parse($this->FechaOcupacion->format('d-m-Y').' '.$this->HoraOcupacion);
                 $horaFechaDesocupacion = Carbon::parse($this->FechaDesocupacion->format('d-m-Y').' '.$this->HoraDesocupacion);
                 $horas = $horaFechaDesocupacion->diffInHours($horaFechaOcupacion);
-                $dias = number_format($horas/24, 3);
+                // $dias = number_format($horas/24, 3);
+                $dias = number_format($horas / 24, 2, '.', '');
                 return $dias;
             }
             return 0;
@@ -267,10 +278,8 @@ class Estancia extends ModelSIGH {
 
     public function ocupar($IdMedico)
     {
-
         $this->IdMedicoRecibe = $IdMedico;
         $this->Recibido = true;
-        // $this->FechaOcupacion = now()->format('d-m-Y');
         $this->FechaOcupacion = now()->format('Y-m-d');
         $this->HoraOcupacion = now()->format('H:i');
         $this->save();
@@ -279,12 +288,17 @@ class Estancia extends ModelSIGH {
         if($estanciaPrevia) {
             $estanciaPrevia->desocupar();
         }
+
+        // Actualizar servicioEgreso en la atencion
+        $this->Atencion->update([
+            'IdServicioEgreso' => $this->IdServicio,
+        ]);
     }
 
     public function desocupar()
     {
         $this->FechaDesocupacion = now()->format('Y-m-d');
-        $this->HoraDesocupacion = now()->format('H:i:s');
+        $this->HoraDesocupacion = now()->format('H:i');
         $this->save();
     }
 }

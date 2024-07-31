@@ -24,7 +24,7 @@ class PreventaListResource extends JsonResource
             'IdCuenta'              => $this->idCuentaAtencion,
             'IdPreVenta'            => $this->idPreventa,
             'IdTipoReceta'          => $this->idTipoReceta,
-            'Paciente'              => $this->paciente->ApellidosNombres ?? null,
+            'Paciente'              => $this->paciente->ApellidosNombres ?? $this->PacienteExt,
             'NroHistoriaClinica'    => $this->paciente->NroHistoriaClinica ?? null,
             'FechaCreacion'         => $this->FechaCreacion->format('Y-m-d') . ' ' . $this->HoraCreacion,
             'IdEstadoPreventa'      => $this->idEstadoPreventa,

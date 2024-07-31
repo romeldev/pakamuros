@@ -33,17 +33,6 @@ class AlterSaldoCalcView extends Migration
                 WHERE  MovTipo = 'S'
                 GROUP BY MovTipo, idProducto, idAlmacenOrigen, Lote, IdTipoSalidaBienInsumo
         )
-        -- , LastRecord AS (
-        --         SELECT OneRecords.* FROM Registros AS OneRecords
-        --         LEFT JOIN Registros AS TwoRecords
-        --         ON OneRecords.idAlmacenDestino = TwoRecords.idAlmacenDestino
-        --         AND OneRecords.idProducto = TwoRecords.idProducto
-        --         AND OneRecords.Lote = TwoRecords.Lote
-        --         AND OneRecords.IdTipoSalidaBienInsumo = TwoRecords.IdTipoSalidaBienInsumo
-        --         AND OneRecords.MovTipo = TwoRecords.MovTipo
-        --         AND OneRecords.fechaCreacion < OneRecords.fechaCreacion
-        --         WHERE OneRecords.MovTipo = 'E' AND TwoRecords.fechaCreacion IS NULL
-        -- )
 
         SELECT (Ingresos.Total - ISNULL(Egresos.Total, 0)) AS Saldo, Ingresos.idAlmacenDestino AS IdAlmacen, Ingresos.idProducto, Ingresos.Lote,
 				Ingresos.IdTipoSalidaBienInsumo, Ingresos.Total as Ingreso, ISNULL(Egresos.Total, 0) as Egreso

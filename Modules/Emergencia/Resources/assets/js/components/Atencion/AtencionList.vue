@@ -66,6 +66,22 @@
                         </template>
                     </v-text-field>
                 </v-col>
+
+                <!-- SoloSinEgreso -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="SOLO SIN ALTA"
+                        v-model="form.SoloSinEgreso"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloSinEgreso')"
+                        :error-messages="form.errors.get('SoloSinEgreso')"
+                        @change="getData()"
+                    ></v-switch>
+                </v-col>
+
             </v-row>
 
             <v-data-table
@@ -80,7 +96,6 @@
             >
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
-                    <!-- horas: {{ horasTranscurridas(item.FechaHoraIngreso)}} -->
                 </template>
                 
                 <template v-slot:[`item.Paciente`]="{item}">
@@ -107,6 +122,9 @@
                     <v-icon color="green" v-if="item.Recibido" title="Confirmado">mdi-check-bold</v-icon>
                     <v-icon color="error" v-else title="Pendiente">mdi-clock-outline</v-icon>
                 </template>
+                <template v-slot:[`item.TieneEgreso`]="{ item }" >
+                    <span>{{ item.TieneEgreso? 'SI': 'NO' }}</span>
+                </template>
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn x-small rounded outlined
                         :color="item.Recibido ? 'info' : 'grey'"
@@ -115,11 +133,9 @@
                     >
                         Atencion
                     </v-btn>
-
-                    <v-btn icon class="heartbeat-chip" v-if="mostrarAlerta(item)" :title="horasTranscurridas(item.FechaHoraIngreso)+' horas'">
+                    <!-- <v-btn icon class="heartbeat-chip" v-if="mostrarAlerta(item)" :title="horasTranscurridas(item.FechaHoraIngreso)+' horas'">
                         <v-icon :color="colorAlerta(item)">mdi-bell-alert</v-icon>
-                    </v-btn>
-
+                    </v-btn> -->
                 </template>
             </v-data-table>
         </v-card-text>
@@ -163,12 +179,13 @@ export default {
             itemsPerPage: 10,
 
             form: new Form({
-                Fecha: this.$moment().format('YYYY-MM-DD'),
-                // Fecha: null,
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+                Fecha: null,
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,
                 page: 1,
+                SoloSinEgreso: '1',
             }),
 
             filtros: [
@@ -186,7 +203,8 @@ export default {
                 { text: 'N° Historia', value: 'NumeroHistoria' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
-                { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
+                // { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
+                { text: 'Egreso', value: 'TieneEgreso', align: 'center' },
                 { text: 'Financ.', value: 'Plan' },
                 { text: '', value: 'actions', align: 'center' },
             ],
@@ -201,6 +219,22 @@ export default {
                 itemsPerPage: 10,
             },
             totalItems: 0,
+        }
+    },
+
+    watch: {
+        'form.IdServicio': (val) => {
+            if(val){
+                localStorage.setItem('Emergencia.Atenciones.IdServicio', val)
+            }else {
+                localStorage.removeItem('Emergencia.Atenciones.IdServicio')
+            }
+        },
+    },
+
+    created() {
+        if(localStorage.getItem('Emergencia.Atenciones.IdServicio')) {
+            this.form.IdServicio = parseInt(localStorage.getItem('Emergencia.Atenciones.IdServicio'))
         }
     },
 

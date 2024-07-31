@@ -14,6 +14,7 @@ class Etnia extends ModelSIGH {
         'desetni',
         'codgen',
         'etnias',
+        'IdEtniaSis',
     ];
 
     protected $casts = [

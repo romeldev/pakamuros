@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Laravel\Sanctum\HasApiTokens;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
+use Modules\Farmacia\Models\FarmMovimiento;
 
 class User extends Authenticatable
 {
@@ -226,6 +227,11 @@ class User extends Authenticatable
     public function lugaresTrabajoPivot()
     {
         return $this->hasMany(EmpleadoLugarTrabajo::class, 'idEmpleado', 'IdEmpleado');
+    }
+
+    public function farmMovimientos()
+    {
+        return $this->hasMany(FarmMovimiento::class, 'idUsuario', 'IdEmpleado');
     }
 
     public function canCargo(String $cargo)

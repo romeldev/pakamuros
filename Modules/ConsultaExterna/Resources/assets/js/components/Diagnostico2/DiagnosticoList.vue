@@ -57,12 +57,12 @@
                         ></v-progress-linear>
                     </template>
                     <template v-slot:[`item.actions`]="{ item }" >
-                        <!-- <v-btn icon small
-                            v-if="!readonly"
+                        <v-btn icon small
+                            v-if="!readonly && HisProgramas"
                             @click="clickCrud('edit', item)"
                         >
                             <v-icon small>mdi-pencil</v-icon>
-                        </v-btn> -->
+                        </v-btn>
                         <v-btn icon small
                             v-if="!readonly"
                             @click="clickCrud('delete', item)"
@@ -94,6 +94,7 @@ export default {
         items: { type: Array, default: () => [] },
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
+        HisProgramas: { type: Boolean },
     },
 
     data() {
@@ -106,13 +107,18 @@ export default {
 
             }),
 
-            headers: [
+            /*headers: [
                 { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
                 { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Tipo', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
+                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
+                { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' },
+                
                 { text: '', value: 'actions', width: 100, align: 'center' },
-            ],
+            ],*/
+            
 
             deleting: -1,
 
@@ -134,6 +140,26 @@ export default {
 
             // retornar solo registros unicos por CodigoSIS
             return duplicados.filter((x, index, self) => self.findIndex(y => y.CodigoSis==x.CodigoSis) === index)
+        },
+
+        headers() {
+            const headers = [
+                { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
+                { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
+                { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
+            ];
+            if (this.HisProgramas) {
+                headers.push(
+                    { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
+                    { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
+                    { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' }
+                );
+            }
+            headers.push(
+                { text: '', value: 'actions', width: 100, align: 'center' }
+            );
+            return headers;
         }
     },
 
@@ -164,6 +190,8 @@ export default {
         },
 
         updateItem({action, item}){
+            
+            //console.log('action:'+action);
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
                 this.items.splice(index, 1, item)

@@ -29,7 +29,16 @@ class AtencionProcedimientoRequest extends FormRequest
             'IdDiagnostico' => "required|integer",
             'CantidadSolicitada' => "required|integer|gt:0",
             'CantidadEjecutada' => "nullable|integer|gt:0|lte:CantidadSolicitada",
+            //'IdSubclasificacionDx' => "required|integer",
+            //'IdHisLab' => "required"
         ];
+
+
+        if($this->IdEvolucion) {
+            $rules['IdProducto'] = "required|integer|unique:atenciones_procedimientos,IdProducto,$id,IdAtencionProcedimiento,IdAtencion,$this->IdAtencion,IdEvolucion,$this->IdEvolucion";
+        }else {
+            $rules['IdProducto'] = "required|integer|unique:atenciones_procedimientos,IdProducto,$id,IdAtencionProcedimiento,IdAtencion,$this->IdAtencion";
+        }
 
         return $rules;
     }

@@ -55,11 +55,9 @@ class GestionController extends Controller
             'tipoOrden',
             'farmacia'
         ])
-            // ->whereRaw("FechaCobranza BETWEEN {ts'$date_ini'} AND {ts'$date_end'}")
-            // ->whereDate('FechaCobranza', '>=', $date_ini)
-            // ->whereDate('FechaCobranza', '<=', $date_end)
             ->orderBy('IdComprobantePago', 'desc');
 
+        isset($request->Cuenta) && $query->where('IdCuentaAtencion', $request->Cuenta);
         isset($request->caja_id) && $query->where('idCaja', $request->caja_id);
         isset($request->fechaInicio) && $query->whereDate('FechaCobranza', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('FechaCobranza', '<=', $request->fechaFin);

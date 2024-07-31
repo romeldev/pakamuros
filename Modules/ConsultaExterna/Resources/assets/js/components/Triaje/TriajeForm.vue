@@ -44,34 +44,7 @@
                         ></span>
                   
                         <br>
-                 
-                                <!-- <label class="grey--text">¿Es gestante?</label>
-                                <v-radio-group  v-model="form.CondicionMaterna" row @change="handleChange">
-                                    <v-radio
-                                        label="Sí"
-                                        :value="1"
-                                  :checked="form.CondicionMaterna === 1"
-                                    ></v-radio>
-                                    <v-radio
-                                        label="No"
-                                        :value="0"
-                                        :checked="form.CondicionMaterna !== 1"
-                                    ></v-radio>
-                                </v-radio-group> -->
                                 <label class="grey--text">¿Es gestante? </label>
-                                <!-- <v-radio-group v-model="form.CondicionMaterna" row>
-                                  <v-radio
-                                    label="Si"
-                                    :value="1"
-                                  ></v-radio>
-
-                                  <v-radio
-                                    label="No"
-                                    :value="0"
-                                  ></v-radio>
-                                </v-radio-group> -->
-
-
                                 <div class="form-check">
                                     <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
                                     <label class="form-check-label" for="flexRadioDefault1">
@@ -303,6 +276,7 @@ export default {
             SAT: 10,
            
 
+            // paciente: {},
             paciente: {},
             atencion: {},
 
@@ -380,6 +354,7 @@ export default {
     if (this.registro) {
       this.cargarRegistro();
     }
+    // this.checkGender();
   },
 
     methods: {
@@ -390,7 +365,7 @@ export default {
             this.atencion = {}
         },
         handleChange(value) {
-      console.log("Nuevo valor:", value);
+      //console.log("Nuevo valor:", value);
     },
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
@@ -404,6 +379,11 @@ export default {
             }
             return ''
         },
+        // checkGender() {
+        //     if (this.paciente.sexo === 'Masculino') {
+        //         this.form.CondicionMaterna = 0; // Marca "No" por defecto
+        //     }
+        // },
 
         rangeArr(vn) {
             let range = []
@@ -430,25 +410,40 @@ export default {
             this.form.NroHistoria = paciente.NroHistoria
             this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
 
-            console.log('busco paciente--->',paciente)
+            //console.log('busco paciente--->',paciente)
             
             let esgestante = paciente.EsGestante; //0 , 1 , null
-
-
-            if(esgestante == 1){
-                this.isdisabled = true; //deshabilita
-                this.form.CondicionMaterna = 1;
-            }else if(esgestante == 0){
-                this.isdisabled = false; //true
-                this.form.CondicionMaterna = 0;
-            }else{
-                this.isdisabled = false; //true
-                this.form.CondicionMaterna = null;
+            let esmasculino = paciente.Sexo;
+            if (esmasculino === 'Masculino') {
+                this.isdisabled = true; // deshabilita
+                this.form.CondicionMaterna = 0; // Marca "No" por defecto
+            } else {
+                if (esgestante == 1) {
+                    this.isdisabled = true; // deshabilita
+                    this.form.CondicionMaterna = 1;
+                } else if (esgestante == 0) {
+                    this.isdisabled = false; // habilita
+                    this.form.CondicionMaterna = 0;
+                } else {
+                    this.isdisabled = false; // habilita
+                    this.form.CondicionMaterna = null;
+                }
             }
+
+            // if(esgestante == 1){
+            //     this.isdisabled = true; //deshabilita
+            //     this.form.CondicionMaterna = 1;
+            // }else if(esgestante == 0){
+            //     this.isdisabled = false; //true
+            //     this.form.CondicionMaterna = 0;
+            // }else{
+            //     this.isdisabled = false; //true
+            //     this.form.CondicionMaterna = null;
+            // }
 
 
             if(this.esAtencionSis){
-                this.buscarFiliacion(paciente.NroDocumento)
+                this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
             }
         },
 
@@ -489,8 +484,8 @@ export default {
                     //this.form.CondicionMaterna = item.CondicionMaterna
                     this.form.Pab = item.TriajePab
 
-                    console.log('obtengodatosform------>',this.form);
-                    console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
+                    //console.log('obtengodatosform------>',this.form);
+                    //console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
  
                  
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
@@ -501,15 +496,18 @@ export default {
                     if(esgestante == 1){
                         this.isdisabled = true; //deshabilita
                         this.form.CondicionMaterna = item.CondicionMaterna;
+                        // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
                     }else if(esgestante == 0){
                         this.isdisabled = false; //true
                         this.form.CondicionMaterna = item.CondicionMaterna;
+                        
                     }else{
                         this.isdisabled = false; //true
                         this.form.CondicionMaterna = item.CondicionMaterna;
+                        // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
                     }
 
-                    console.log('paciente--->',item.Paciente.EsGestante)
+                    //console.log('paciente--->',item.Paciente.EsGestante)
                   
                     this.paciente = item.Paciente
 
@@ -519,7 +517,7 @@ export default {
                         })
                     }
         
-                    console.log('this.form--->',this.form)
+                    //console.log('this.form--->',this.form)
                 } catch (error) {
                     console.error(error.message)
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')
@@ -555,6 +553,11 @@ export default {
             this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
+                // Validar CondicionMaterna
+                if (this.form.CondicionMaterna === null || this.form.CondicionMaterna === undefined) {
+                    this.$toast('warning', 'Debe seleccionar una opción para la condición materna');
+                    return; // Detener la ejecución si no se selecciona CondicionMaterna
+                }
                 this.saving = true
                 this.form.clear()
 
@@ -601,12 +604,12 @@ export default {
         },
 
 
-        async buscarFiliacion(numero) {
+        async buscarFiliacion(numero, tipoDocumento) {
             try {
                 this.loadingFiliacion = true
                 const params = {
                     TipoBusqueda: 'PorDocumento', // PorFiliacion
-                    TipoDocumento: 1, //DNI
+                    TipoDocumento: tipoDocumento,//1, //DNI
                     NroDocumento: numero,
                 }
 

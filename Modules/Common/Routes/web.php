@@ -29,6 +29,9 @@ Route::prefix('common')->group(function() {
     Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@indicaciones');
     Route::get('/receta-farms/{recetaFarm}/receta', 'RecetaFarmController@receta');
 
+    Route::get('/receta-psico/{codigo}', 'RecetaFarmController@reporteRecetaPsico');
+
+
 
     // INTERCONSULTAS
     Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');
@@ -116,6 +119,7 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/refcon','SistemaController@updateRefcon');
     Route::put('/sistema/pkcenter','SistemaController@updatePkCenter');
     Route::put('/sistema/arfsis','SistemaController@updateArfsis');
+    Route::put('/sistema/migraciones','SistemaController@updateMigraciones');
 
     Route::get('/sistema/check-updates','SistemaController@checkUpdates');
     Route::post('/sistema/make-updates','SistemaController@makeUpdates');
@@ -145,4 +149,9 @@ Route::prefix('common')->group(function() {
         ->parameters(['auditorias' => 'auditoria'])
         ->only(['index','show']);
 
+    Route::get('camas','CamaController@index');
+    Route::put('camas/{cama}/ocupar','CamaController@ocupar');
+    Route::put('camas/{cama}/desocupar','CamaController@desocupar');
+    Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
+    Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
 });

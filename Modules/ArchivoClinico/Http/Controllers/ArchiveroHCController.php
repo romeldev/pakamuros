@@ -2,7 +2,6 @@
 
 namespace Modules\ArchivoClinico\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -106,7 +105,7 @@ class ArchiveroHCController extends Controller
 
     public function insertAllServices(Request $request){
         $result = array();
-        $servicios = Consultorio::where('idEstado',1) // traigo los servicios de acuerdo al servicio seleccionado
+        $servicios = Consultorio::where('idEstado',1) // traigo los servicios de acuerdo al tipo de servicio seleccionado
                                     ->when($request->IdTipoServicio, function($q, $value){
                                         $q->where('IdTipoServicio',$value);
                                     })
@@ -134,7 +133,6 @@ class ArchiveroHCController extends Controller
 
     public function destroy(Request $request)
     {   
-
         DB::connection('sigh')->beginTransaction();
         try {
             if ($request->deleteArchivero) {

@@ -70,7 +70,7 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function attributes()
     {
-        return [
+        $attr = [
             'IdAlmacenOrigen' => 'Farm Origen',
             'IdAlmacenDestino' => 'Farm Destino',
             'IdTipoConcepto' => 'Concepto',
@@ -87,6 +87,16 @@ class NotaIngresoStoreRequest extends FormRequest
             'HC' => 'N° Archivo',
             'RUC' => 'RUC',
         ];
+
+        foreach ($this->Detalles as $key => $detalle) {
+            $attr["Detalles.{$key}.IdTipoSalidaBienInsumo"] = 'Tipo Salida';
+            $attr["Detalles.{$key}.IdProducto"] = "Producto";
+            $attr["Detalles.{$key}.Cantidad"] = 'Cantidad';
+            $attr["Detalles.{$key}.Precio"] = 'Precio';
+            $attr["Detalles.{$key}.Total"] = 'Total';
+        }
+
+        return $attr;
     }
 
     public function withValidator($validator)
@@ -111,9 +121,7 @@ class NotaIngresoStoreRequest extends FormRequest
         $concept = RelMod::where('TipoMov', 'E')
             ->where('TipoAlmacen', $almacen->idTipoLocales)
             ->where('TipoSuministro', $almacen->idTipoSuministro)
-            ->whereHas('Concepto', function ($q) {
-                $q->where('idTipoConcepto', $this->IdTipoConcepto);
-            })
+            ->whereIdTipoConcepto($this->IdTipoConcepto)
             ->with('concepto')
             ->first();
         if (!$concept) {
@@ -189,6 +197,14 @@ class NotaIngresoStoreRequest extends FormRequest
         } else if ($IdsAlmacen[0] != $this->IdAlmacenDestino) {
             $validator->errors()->add('Detalles', 'Farmacia debe ser igual a la farmacia destino');
         }
+        $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
+        $comprobantes = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->get();
+        if (count($comprobantes) > 1) {
+            $validator->errors()->add('Detalles', 'Los ingresos que tienen comprobante de pago deben de hacer uno a la vez');
+        }
+        if (count($comprobantes)  > 0 && count($docs) > 1) {
+            $validator->errors()->add('Detalles', 'Los ingresos que tienen comprobante de pago deben de hacer uno a la vez');
+        }
     }
 
     public function validateComprobantePago($validator)
@@ -233,9 +249,17 @@ class NotaIngresoStoreRequest extends FormRequest
                 ->whereNroDocumento($nroDocumento)
                 ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
                 ->where('idTipoConcepto', $this->IdTipoConcepto)
+                ->whereEsActivo()
                 ->first();
             if ($mov) {
-                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+                if ($mov->tipoDocumento->UniqueInYear) {
+                    $date = $mov->fechaCreacion;
+                    if ($date->format('Y') == date('Y')) {
+                        $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
+                    }
+                } else {
+                    $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+                }
             }
         }
     }

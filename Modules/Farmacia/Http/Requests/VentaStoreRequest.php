@@ -17,6 +17,7 @@ class VentaStoreRequest extends FormRequest
     public function rules()
     {
         $IsVentaD = $this->TipoVenta === 'D';
+        $IsPreVenta = $this->TipoVenta === 'P';
         $IsVentaN = $this->TipoVenta === 'N';
         $param247 = $this->Parametros->where('IdParametro', 247)->first()->ValorTexto; //MAX_ITEM_TICKET
         return [
@@ -39,6 +40,10 @@ class VentaStoreRequest extends FormRequest
             'FuenteFinanciamiento'    => 'nullable',
             #D
             'IdPrescriptor'           => $IsVentaD ? 'required' : 'nullable',
+            #P
+            'IdFactDocIdent'          => $IsPreVenta ? 'required' : 'nullable',
+            'DocIdentidadExt'         => $IsPreVenta ? 'required' : 'nullable',
+            'PacienteExt'             => $IsPreVenta ? 'required' : 'nullable',
             #P,D,N
             'IdTipoReceta'            => 'required',
             'IdDiagnostico'           => 'nullable',
@@ -113,7 +118,10 @@ class VentaStoreRequest extends FormRequest
             "IdTipoReceta" => "Tipo Receta",
         ];
         foreach ($this->Detalles as $key => $detalle) {
-            $attr["Detalles.{$key}.Cantidad"] = "";
+            $attr["Detalles.{$key}.Cantidad"] = "Cantidad";
+            $attr["Detalles.{$key}.IdProducto"] = "Producto";
+            $attr["Detalles.{$key}.Precio"] = "Precio";
+            $attr["Detalles.{$key}.Total"] = "Total";
         }
         return $attr;
     }

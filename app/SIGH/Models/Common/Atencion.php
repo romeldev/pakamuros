@@ -43,6 +43,7 @@ use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
+use App\SIGH\Models\Maestra\EstadoCuenta;
 use Modules\Refcon\Models\Solicitud as SolicitudRefcon;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
@@ -52,6 +53,11 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Emergencia\Models\EvolucionActual;
+
+use Modules\His\Models\HisAtencion;
+use Modules\His\Models\OtraActividad;
+use Modules\Refcon\Models\Referencia;
 
 class Atencion extends ModelSIGH
 {
@@ -228,10 +234,6 @@ class Atencion extends ModelSIGH
         $this->attributes['idEstadoAtencion'] = $value;
     }
 
-    public function getTieneEgresoAttribute()
-    {
-        return !!$this->FechaEgreso;
-    }
 
     public function getTipoCondicionALEstabAttribute()
     {
@@ -322,6 +324,16 @@ class Atencion extends ModelSIGH
     public function procedimientos()
     {
         return $this->hasMany(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function otrasActividades()
+    {
+        return $this->hasMany(OtraActividad::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function hisAtencion()
+    {
+        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion');//->withDefault();
     }
 
     public function admisionProcedimientos()
@@ -696,11 +708,24 @@ class Atencion extends ModelSIGH
         return $this->hasOne(AtencionMaterna::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function evolucionActual()
+    public function ultimaEvolucion()
     {
         return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
             ->orderByDesc('SecuenciaEstancia')
-            ->orderByDesc('IdEvolucion');
+            ->orderByDesc('IdEvolucion')
+            ->withDefault();
+    }
+
+    // public function evolucionActual()
+    // {
+    //     return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
+    //         ->orderByDesc('SecuenciaEstancia')
+    //         ->orderByDesc('IdEvolucion');
+    // }
+
+    public function evolucionActual()
+    {
+        return $this->hasOne(EvolucionActual::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function evolucionCero()
@@ -875,6 +900,11 @@ class Atencion extends ModelSIGH
     }
 
     public function getTieneAltaAttribute()
+    {
+        return !!$this->FechaEgreso;
+    }
+
+    public function getTieneEgresoAttribute()
     {
         return !!$this->FechaEgreso;
     }

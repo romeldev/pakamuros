@@ -25,6 +25,7 @@ class RecetaServResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'SecuenciaEstancia' => $this->SecuenciaEstancia,
             'IdEvolucion' => $this->IdEvolucion,
+            'HL7DefaultType' => $this->PuntoCarga->HL7DefaultType,
             'Enabled' => $this->enabled(),
 
             //RELACIONES
@@ -54,7 +55,13 @@ class RecetaServResource extends JsonResource
                     'CodigoSIS' => $detalle->Item->codigoSIS,
                 ];
             }),
-
+            'HL7Types' => $this->PuntoCarga->hl7Types->map(function($type){
+                return [
+                    'IdHL7Type' => $type->IdHL7Type,
+                    'IdPuntoCarga' => $type->IdPuntoCarga,
+                    'Descripcion' => $type->Descripcion,
+                ];
+            }),
         ];
     }
 

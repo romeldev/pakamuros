@@ -115,7 +115,7 @@
                                 <strong class="primary--text">({{ item.Item ?? index + 1 }})
                                 </strong> {{ item.Nombre }}
                             </span><br>
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                             <!-- <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`"
                                 :IdFarmacia="form.IdAlmacenOrigen" top :tipoPrecioNiNs="form.TipoPrecioNiNs"
                                 :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
@@ -126,7 +126,6 @@
                                     </strong>
                                 </template>
         </VSelectMed><br> -->
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                             <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
                                 :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
                                 v-model="item.Nombre">
@@ -603,6 +602,15 @@ export default {
                 pass = false;
             }
             return pass;
+        },
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.FechaVencimiento`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
         },
     },
 }

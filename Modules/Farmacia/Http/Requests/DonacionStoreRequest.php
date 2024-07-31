@@ -42,6 +42,23 @@ class DonacionStoreRequest extends FormRequest
         ];
     }
 
+    public function attributes()
+    {
+        $attr = [
+            "IdPaciente" => "paciente",
+            "IdAlmacen" => "Almacen",
+            "IdCuentaAtencion" => "Cuenta",
+        ];
+        foreach ($this->Detalles as $key => $detalle) {
+            $attr["Detalles.{$key}.IdTipoSalidaBienInsumo"] = 'Tipo Salida';
+            $attr["Detalles.{$key}.IdProducto"] = "Producto";
+            $attr["Detalles.{$key}.Cantidad"] = 'Cantidad';
+            $attr["Detalles.{$key}.Precio"] = 'Precio';
+            $attr["Detalles.{$key}.Total"] = 'Total';
+        }
+        return $attr;
+    }
+
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {

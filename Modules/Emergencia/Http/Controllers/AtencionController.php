@@ -62,9 +62,12 @@ class AtencionController extends Controller
         //     return $query->where('IdServicioEgreso', $request->IdServicio);
         // });
 
+        $query->when($request->SoloSinEgreso==='1', function($q) {
+            $q->where('FechaEgreso');
+        });
 
-        $query->when($request->IdServicio, function($query) use($request){
-            $query->whereHas('EstanciaActual', function($q) use($request){
+        $query->when($request->IdServicio, function($q) use($request){
+            $q->whereHas('EstanciaActual', function($q) use($request){
                 return $q->where('IdServicio', $request->IdServicio);
             });
         });
@@ -583,5 +586,22 @@ class AtencionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function informeMedico(Request $request, Atencion $atencion)
+    {   
+        $title = 'INFORME MÉDICO';
+        $view = view('emergencia::reports.informe-medico', compact('atencion','title'))->render();
+        //if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 }

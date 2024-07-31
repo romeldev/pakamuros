@@ -52,11 +52,13 @@ class HL7Controller extends Controller
             'IdCuenta' => 'required|integer',
             'IdItem'  => 'required|integer',
             'IdReceta' => 'required|integer',
+            'IdHL7Type' => 'required',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
         $IdItem = $request->IdItem;
         $IdReceta = $request->IdReceta;
-        $orm = ORM::build($request->IdCuenta, $IdReceta, $IdItem);
+        $IdHL7Type = $request->IdHL7Type;
+        $orm = ORM::build($request->IdCuenta, $IdReceta, $IdItem, $IdHL7Type);
         return response()->json(HL7Resource::make($orm));
     }
 
