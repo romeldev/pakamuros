@@ -36,7 +36,6 @@ class FuenteFinanciamientoController extends Controller
         return FuenteFinanciamientoResource::collection($data);
        
     }
-
     
     public function store(FuenteFinanciamientoRequest $request)
     {
@@ -51,7 +50,6 @@ class FuenteFinanciamientoController extends Controller
             return response()->json($e, 500);
         }
     }
-
    
     public function update(FuenteFinanciamientoRequest $request, FuenteFinanciamiento $fuenteFinanciamiento)
     {
@@ -80,7 +78,6 @@ class FuenteFinanciamientoController extends Controller
             );
         }
     }
-
     
     public function destroy(FuenteFinanciamiento $fuenteFinanciamiento)
     {
@@ -95,4 +92,5 @@ class FuenteFinanciamientoController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
 }

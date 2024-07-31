@@ -97,7 +97,8 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/departamento','DepartamentoHospitalController')
     ->parameters(['departamento' => 'UpsDepartamentoHospital']);
 
-    Route::apiResource('/servicio','ServicioController');
+    Route::apiResource('/servicio','ServicioController')
+    ->parameters(['servicio' => 'servicio']);
     Route::apiResource('/servcicioCE','EspecialidadCEController');
     Route::apiResource('/catalogoServicio','CatalogoServicioController');
     Route::apiResource('/ups','UpsDepartamentoHospitalController');

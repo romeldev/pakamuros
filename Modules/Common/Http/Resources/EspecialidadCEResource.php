@@ -21,10 +21,10 @@ class EspecialidadCEResource extends JsonResource
             'IdProductoConsulta'=>$this->IdProductoConsulta,
             'IdProductoInterconsulta'=>$this->IdProductoInterconsulta,
             //relaciones
-            'CodigoProductoConsulta'=> $this->productoConsulta->Codigo,
-            'NombreProductoConsulta'=> $this->productoConsulta->Nombre,
-            'CodigoProductoInterconsulta'=> $this->productoInterconsulta->Codigo, 
-            'NombreProductoInterconsulta'=> $this->productoInterconsulta->Nombre, 
+            'CodigoProductoConsulta'=> $this->productoConsulta->Codigo ?? null,
+            'NombreProductoConsulta'=> $this->productoConsulta->Nombre?? null,
+            'CodigoProductoInterconsulta'=> $this->productoInterconsulta->Codigo ?? null, 
+            'NombreProductoInterconsulta'=> $this->productoInterconsulta->Nombre ?? null, 
 
         ];
     }

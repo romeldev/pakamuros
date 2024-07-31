@@ -2,7 +2,6 @@
 
 namespace Modules\Common\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Facturacion\PuntoCarga;
@@ -61,7 +60,6 @@ class PuntoCargaController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
     
     public function destroy(PuntoCarga $puntoCarga)
     {
