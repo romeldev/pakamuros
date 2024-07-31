@@ -365,7 +365,7 @@ export default {
             this.atencion = {}
         },
         handleChange(value) {
-      console.log("Nuevo valor:", value);
+      //console.log("Nuevo valor:", value);
     },
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
@@ -410,7 +410,7 @@ export default {
             this.form.NroHistoria = paciente.NroHistoria
             this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
 
-            console.log('busco paciente--->',paciente)
+            //console.log('busco paciente--->',paciente)
             
             let esgestante = paciente.EsGestante; //0 , 1 , null
             let esmasculino = paciente.Sexo;
@@ -443,7 +443,7 @@ export default {
 
 
             if(this.esAtencionSis){
-                this.buscarFiliacion(paciente.NroDocumento)
+                this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
             }
         },
 
@@ -484,8 +484,8 @@ export default {
                     //this.form.CondicionMaterna = item.CondicionMaterna
                     this.form.Pab = item.TriajePab
 
-                    console.log('obtengodatosform------>',this.form);
-                    console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
+                    //console.log('obtengodatosform------>',this.form);
+                    //console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
  
                  
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
@@ -507,7 +507,7 @@ export default {
                         // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
                     }
 
-                    console.log('paciente--->',item.Paciente.EsGestante)
+                    //console.log('paciente--->',item.Paciente.EsGestante)
                   
                     this.paciente = item.Paciente
 
@@ -517,7 +517,7 @@ export default {
                         })
                     }
         
-                    console.log('this.form--->',this.form)
+                    //console.log('this.form--->',this.form)
                 } catch (error) {
                     console.error(error.message)
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')
@@ -604,12 +604,12 @@ export default {
         },
 
 
-        async buscarFiliacion(numero) {
+        async buscarFiliacion(numero, tipoDocumento) {
             try {
                 this.loadingFiliacion = true
                 const params = {
                     TipoBusqueda: 'PorDocumento', // PorFiliacion
-                    TipoDocumento: 1, //DNI
+                    TipoDocumento: tipoDocumento,//1, //DNI
                     NroDocumento: numero,
                 }
 

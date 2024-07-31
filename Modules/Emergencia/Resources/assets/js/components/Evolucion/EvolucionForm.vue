@@ -169,7 +169,7 @@
                 EVOLUCIÓN
             </v-btn>
 
-            <v-btn
+            <!--v-btn
                 v-if="form.GeneraNuevoIngreso"
                 @click="printEvolucion('ingreso')"
                 title="Formato nuevo ingreso"
@@ -177,6 +177,16 @@
             >
                 <v-icon left>mdi-file-eye-outline</v-icon>
                 NUEVO INGRESO
+            </v-btn-->
+
+            <v-btn
+                v-if="form.GeneraNuevoIngreso"
+                @click="printEnfermedadActual()"
+                title="Formato enfermedad actual"
+                class="warning"
+            >
+                <v-icon left>mdi-file-eye-outline</v-icon>
+                ENFERMEDAD ACTUAL
             </v-btn>
 
             <v-btn
@@ -272,6 +282,7 @@ export default {
                 Rams: {},
                 Transfusiones: {},
                 GeneraNuevoIngreso: false,
+                GeneraEnfermedadActual: false,
             }),
         }
     },
@@ -298,6 +309,10 @@ export default {
 
         printEvolucion(tipo='evolucion') {
             window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporte?tipo=${tipo}`, '_blank')
+        },
+
+        printEnfermedadActual() {
+            window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporteEnfermedad`, '_blank')
         },
 
         printHistoria() {
@@ -369,7 +384,6 @@ export default {
         validateDelete(){
             const errors = []
             const evolucion = this.evoluciones.find(x => x.IdEvolucion == this.form.IdEvolucion)
-            console.log('evolucion', evolucion)
             const nroRecetas = evolucion.RecetasFarm.length
             const nroSolicitudes = evolucion.RecetasServ.length
             const nroInterconsultas = evolucion.Interconsultas.length
