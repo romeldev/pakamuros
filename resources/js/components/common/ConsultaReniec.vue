@@ -114,7 +114,7 @@
                                     IMPRIMIR
                                 </v-btn>
                                 <v-spacer></v-spacer>
-                                <v-btn color="success" v-if="showSaveBtn && success" text >
+                                <v-btn color="success" v-if="showSaveBtn && success" text @click="save()">
                                     <v-icon left>mdi-content-save-outline</v-icon>
                                     GUARDAR
                                 </v-btn>
@@ -247,6 +247,11 @@ export default {
         exportPdf(numeroDoc) {
             window.open(`/buscar/consulta-reniec-pdf?NroDocumento=${numeroDoc}&&TipoDoc=${this.form.TipoDocumento}`, '_blank')
         },
+
+        save() {
+            this.$emit('success', this.data.data)
+            this.close()
+        }
 
     }
 }
