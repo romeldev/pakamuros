@@ -216,7 +216,7 @@ export default {
         clearFiltro() {
             this.form.clear()
             this.form.reset()
-            this.options.page = 1
+            //this.options.page = 1
             this.items = []
             // this.getData()
         },

@@ -733,6 +733,18 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    public function getMetaDocIdentidad(Request $request)
+    {
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function ($item) {
+            return [
+                'value' => $item->IdDocIdentidad,
+                'text' => $item->Descripcion
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+    }
+
     public function getMetaSignosVitalesForm($request)
     {
         $data['valoresNormales'] = TriajeValorNormal::all();

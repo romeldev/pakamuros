@@ -120,6 +120,7 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/refcon','SistemaController@updateRefcon');
     Route::put('/sistema/pkcenter','SistemaController@updatePkCenter');
     Route::put('/sistema/arfsis','SistemaController@updateArfsis');
+    Route::put('/sistema/migraciones','SistemaController@updateMigraciones');
 
     Route::get('/sistema/check-updates','SistemaController@checkUpdates');
     Route::post('/sistema/make-updates','SistemaController@makeUpdates');

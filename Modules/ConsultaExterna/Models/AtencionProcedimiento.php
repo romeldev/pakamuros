@@ -109,7 +109,7 @@ class AtencionProcedimiento extends ModelBase {
         $this->IdEvolucion = $request->IdEvolucion;
         $this->Resultado=$request->Resultado;
 
-        $this->IdSubclasificacionDx = $request->IdSubclasificacionDx;
+        $this->IdSubclasificacionDx = $request->IdSubclasificacionDx ?? null;
         $this->IdHisLab   = $request->IdHisLab;
         $this->IdHisLab2  = $request->IdHisLab2;
         $this->IdHisLab3  = $request->IdHisLab3;
