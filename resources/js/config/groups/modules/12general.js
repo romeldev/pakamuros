@@ -129,5 +129,17 @@ export default {
             to: { name: "externa.cupos.ocupados" },
             clave: "Especialidades",
         },
+        {
+            icon: "mdi-account-tie",
+            title: "Condicion de Trabajo",
+            to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-account-tie",
+            title: "Caja de Estados Comprobante",
+            to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
     ],
 };

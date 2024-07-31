@@ -14,11 +14,15 @@ export default [
         name: "common.seguridad.auditoria",
         component: require('./views/seguridad/auditoria.vue').default,
     },
+
+
     {
         path: "/spa/common/ups",
         name: "common.ups",
         component: require('./views/ups.vue').default,
     },
+
+
     {
         path: "/spa/common/servicio",
         name: "common.servicio",
@@ -68,5 +72,12 @@ export default [
         path: "/spa/common/hl7",
         name: "hl7.test",
         component: require('./components/hl7/Test.vue').default,
+    },
+
+    {
+        path: "/spa/common/condiciontrabajo",
+        name: "common.condiciontrabajo",
+        component: require('./views/condicion.vue').default,
+        // props: { clave: "Especialidad" },
     },
 ];
