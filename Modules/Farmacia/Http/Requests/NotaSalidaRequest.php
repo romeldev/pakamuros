@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
+use App\SIGH\Models\Common\FarmAlmacen;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\MovSalida;
@@ -48,10 +49,26 @@ class NotaSalidaRequest extends FormRequest
     {
         $nroDocumento = $this->DocumentoNumero;
         if (trim($nroDocumento) != '') {
+            $idAlmacenOrigen = $this->IdAlmacenOrigen;
+            $almacenOrigen = FarmAlmacen::find($idAlmacenOrigen);
+            //filters
+            $filters['idTipoSuministro'] = $almacenOrigen->idTipoSuministro;
+            $filters['idTipoLocales'] = $almacenOrigen->idTipoLocales;
+            $filters['DocumentoIdTipo'] = $this->DocumentoIdTipo;
+            $filters['IdTipoConcepto'] = $this->IdTipoConcepto;
             $mov = MovSalida::query()
+                ->whereHas('TipoConcepto', function ($q) use ($filters) {
+                    $q->whereHas('RelMod', function ($q) use ($filters) {
+                        $q->where('TipoMov', 'S')
+                            ->where('TipoSuministro', $filters['idTipoSuministro'])
+                            ->where('TipoAlmacen', $filters['idTipoLocales'])
+                            ->where('DocumentoId', $filters['DocumentoIdTipo'])
+                            ->whereIdTipoConcepto($filters['IdTipoConcepto']);
+                    });
+                })
                 ->whereNroDocumento($nroDocumento)
-                ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
-                ->where('idTipoConcepto', $this->IdTipoConcepto)
+                // ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
+                // ->where('idTipoConcepto', $this->IdTipoConcepto)
                 ->first();
             if ($mov) {
                 if ($mov->tipoDocumento->UniqueInYear) {
@@ -65,6 +82,27 @@ class NotaSalidaRequest extends FormRequest
             }
         }
     }
+    // public function validateNroDocumento($validator)
+    // {
+    //     $nroDocumento = $this->DocumentoNumero;
+    //     if (trim($nroDocumento) != '') {
+    //         $mov = MovSalida::query()
+    //             ->whereNroDocumento($nroDocumento)
+    //             ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
+    //             ->where('idTipoConcepto', $this->IdTipoConcepto)
+    //             ->first();
+    //         if ($mov) {
+    //             if ($mov->tipoDocumento->UniqueInYear) {
+    //                 $date = $mov->fechaCreacion;
+    //                 if ($date->format('Y') == date('Y')) {
+    //                     $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
+    //                 }
+    //             } else {
+    //                 $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+    //             }
+    //         }
+    //     }
+    // }
 
     public function attributes()
     {
