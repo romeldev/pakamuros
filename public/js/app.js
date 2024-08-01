@@ -198992,7 +198992,7 @@ var render = function render() {
           attrs: {
             small: ""
           }
-        }, [_vm._v("mdi-file-eye")])], 1) : _vm._e(), _vm._v(" "), _c("v-btn", {
+        }, [_vm._v("mdi-file-eye")])], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("EstadoCuenta", "Modificar") ? _c("v-btn", {
           attrs: {
             icon: "",
             small: ""
@@ -199008,7 +199008,7 @@ var render = function render() {
           attrs: {
             small: ""
           }
-        }, [_vm._v("mdi-file-table-box")])], 1)]];
+        }, [_vm._v("mdi-file-table-box")])], 1) : _vm._e()]];
       }
     }], null, true)
   }) : _vm._e()], 1), _vm._v(" "), _c("EstadoCuenta", {

@@ -171,7 +171,7 @@
                             <v-btn icon small @click="viewHistoria(item)" v-if="item.DiagnosticoIngreso">
                                 <v-icon small>mdi-file-eye</v-icon>
                             </v-btn>
-                            <v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })">
+                            <v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })" v-if="$canItem('EstadoCuenta', 'Modificar')">
                                 <v-icon small>mdi-file-table-box</v-icon>
                             </v-btn>
                         </template>

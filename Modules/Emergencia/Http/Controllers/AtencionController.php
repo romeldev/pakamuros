@@ -641,7 +641,7 @@ class AtencionController extends Controller
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
         $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', 'USUARIO DE PRUEBA'/*$evolucion->Medico->Empleado->ApellidosNombres*/);
+        $pdf->setOption('footer-left', ''/*$evolucion->Medico->Empleado->ApellidosNombres*/);
         $pdf->setOption('header-html', view('reports.common.header')->render());
         // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
