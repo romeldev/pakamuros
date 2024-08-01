@@ -168,6 +168,9 @@
                     </template>
                     <template v-slot:[`item.actions`]="{ item }">
                         <template>
+                            <v-btn icon small @click="viewHistoria(item)" v-if="item.DiagnosticoIngreso">
+                                <v-icon small>mdi-file-eye</v-icon>
+                            </v-btn>
                             <v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })">
                                 <v-icon small>mdi-file-table-box</v-icon>
                             </v-btn>
@@ -227,7 +230,7 @@ export default {
                 { text: "Fecha Nac", value: "FechaNacimiento" },
                 { text: "Tipo Numeración", value: "TipoNumeracion" },
                 { text: "Nro Documento", value: "NroDocumento" },
-                { text: "IdDocIdentidad", value: "IdDocIdentidad"},
+                //{ text: "IdDocIdentidad", value: "IdDocIdentidad"},
             ],
 
             headersAtenciones: [
@@ -296,6 +299,15 @@ export default {
     clear(){
         this.limpiarPaciente()
         this.atenciones = []
+    },
+
+    viewHistoria(item){
+        if(item.IdTipoServicio == 1){
+            window.open(`/externa/reportes/${item.IdAtencion}/formato`, '_blank')
+        }else if([2,4].includes(item.IdTipoServicio)){
+            window.open(`/emergencia/atenciones/${item.IdAtencion}/historiaAll`, '_blank')
+        }
+        
     },
 
     async getData(){

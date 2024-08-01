@@ -33,6 +33,7 @@ class SeguimientoAtencionResource extends JsonResource
             'IdTipoServicio'    => $this->IdTipoServicio,
             'TipoServicio'      => $this->TipoServicio->Descripcion,
             'FechaHoraIngreso'  => $this->FechaHoraIngreso2,
+            'FechaEgreso'       => $this->FechaEgreso,
             'Especialidad'      => $this->ServicioIngreso->Especialidad->Nombre,
             'ServicioIngreso'   => $this->ServicioIngreso->Nombre,
             'MedicoIngreso'     => $this->MedicoIngreso->Empleado->ApellidosNombres,

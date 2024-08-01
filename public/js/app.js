@@ -70703,10 +70703,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: "Nro Documento",
         value: "NroDocumento"
-      }, {
-        text: "IdDocIdentidad",
-        value: "IdDocIdentidad"
-      }],
+      }
+      //{ text: "IdDocIdentidad", value: "IdDocIdentidad"},
+      ],
+
       headersAtenciones: [{
         text: "Fecha Ingreso",
         value: "FechaHoraIngreso"
@@ -70782,6 +70782,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     clear: function clear() {
       this.limpiarPaciente();
       this.atenciones = [];
+    },
+    viewHistoria: function viewHistoria(item) {
+      if (item.IdTipoServicio == 1) {
+        window.open("/externa/reportes/".concat(item.IdAtencion, "/formato"), '_blank');
+      } else if ([2, 4].includes(item.IdTipoServicio)) {
+        window.open("/emergencia/atenciones/".concat(item.IdAtencion, "/historiaAll"), '_blank');
+      }
     },
     getData: function getData() {
       var _this2 = this;
@@ -198971,7 +198978,21 @@ var render = function render() {
       key: "item.actions",
       fn: function fn(_ref3) {
         var item = _ref3.item;
-        return [[_c("v-btn", {
+        return [[item.DiagnosticoIngreso ? _c("v-btn", {
+          attrs: {
+            icon: "",
+            small: ""
+          },
+          on: {
+            click: function click($event) {
+              return _vm.viewHistoria(item);
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            small: ""
+          }
+        }, [_vm._v("mdi-file-eye")])], 1) : _vm._e(), _vm._v(" "), _c("v-btn", {
           attrs: {
             icon: "",
             small: ""
