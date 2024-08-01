@@ -198978,7 +198978,7 @@ var render = function render() {
       key: "item.actions",
       fn: function fn(_ref3) {
         var item = _ref3.item;
-        return [[item.DiagnosticoIngreso ? _c("v-btn", {
+        return [[item.DiagnosticoIngreso && [1, 2, 4].includes(item.IdTipoServicio) ? _c("v-btn", {
           attrs: {
             icon: "",
             small: ""

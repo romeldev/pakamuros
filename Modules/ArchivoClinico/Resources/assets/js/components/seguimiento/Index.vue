@@ -168,7 +168,7 @@
                     </template>
                     <template v-slot:[`item.actions`]="{ item }">
                         <template>
-                            <v-btn icon small @click="viewHistoria(item)" v-if="item.DiagnosticoIngreso">
+                            <v-btn icon small @click="viewHistoria(item)" v-if="item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)" >
                                 <v-icon small>mdi-file-eye</v-icon>
                             </v-btn>
                             <v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })" v-if="$canItem('EstadoCuenta', 'Modificar')">
