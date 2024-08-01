@@ -47,7 +47,12 @@ class MovIngreso extends FarmMovimiento
         $idAlmacen = $this->idAlmacenDestino;
         foreach ($detalles as $key => $detalle) {
             //farmMovimientoDetalleAgregar
-            $saldos = $detallesWithSaldos->where('IdProducto', $detalle->idProducto)->first();
+            $saldos = $detallesWithSaldos->where('IdProducto', $detalle->idProducto)
+            ->where('IdProducto', $detalle->idProducto)
+            ->where('Lote', $detalle->Lote)
+            ->where('FechaVencimiento', $detalle->FechaVencimiento)
+            ->where('IdTipoSalidaBienInsumo', $detalle->IdTipoSalidaBienInsumo)
+            ->first();
             $saldos = $saldos['DBSaldos'];
             $fechaMinDespacho = Carbon::now()->addDays($param220);
             $saldos = $saldos->where('Lote', $detalle->Lote)->where('FechaVencimiento', $detalle->FechaVencimiento)
