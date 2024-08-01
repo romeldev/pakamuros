@@ -50,7 +50,7 @@ class MovIngreso extends FarmMovimiento
             $saldos = $detallesWithSaldos->where('IdProducto', $detalle->idProducto)
             ->where('IdProducto', $detalle->idProducto)
             ->where('Lote', $detalle->Lote)
-            ->where('FechaVencimiento', $detalle->FechaVencimiento)
+            ->where('FechaVencimiento', $detalle->FechaVencimiento->format('Y-m-d'))
             ->where('IdTipoSalidaBienInsumo', $detalle->IdTipoSalidaBienInsumo)
             ->first();
             $saldos = $saldos['DBSaldos'];
