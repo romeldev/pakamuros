@@ -33,8 +33,10 @@
                                 </v-expansion-panel-header>
                                 <v-expansion-panel-content>
                                     <table class="table table-sm" style="font-size: .78rem">
-                                        <thead>
-                                            <tr class="text-center" style="background-color: #f1f1f1">
+
+                                        <tbody v-for="receta in evolucion.RecetasFarm">
+                                            <tr><td colspan="7" class="text-center" style="border: none;"><em>RECETA N° {{ receta.IdReceta }}</em></td></tr>
+                                            <tr class="text-center" style="background-color: #f1f1f1" v-if="receta.Detalles.some(x => x.TipoProducto==0)">
                                                 <th>MEDICAMENTOS</th>
                                                 <th>VIA</th>
                                                 <th>DOSIS</th>
@@ -43,18 +45,26 @@
                                                 <th>DURACIÓN</th>
                                                 <th>CANT</th>
                                             </tr>
-                                        </thead>
-                                        <tbody v-for="receta in evolucion.RecetasFarm">
-                                            <tr v-for="det in receta.Detalles" style="font-size: .83rem">
+                                            <tr v-for="det in receta.Detalles.filter(x => x.TipoProducto==0)" style="font-size: .83rem">
                                                 <td>{{ det.Nombre }}</td>
                                                 <td class="text-center">{{ det.Via }}</td>
                                                 <td class="text-center">{{ det.DosisUnitaria }}</td>
                                                 <td class="text-center">{{ det.UnidadMedida }}</td>
-                                                <td class="text-center">{{ det.IdFrecuencia }}</td>
+                                                <td class="text-center">{{ det.Frecuencia }}</td>
                                                 <td class="text-center">{{ det.DuracionTratamiento }}</td>
                                                 <td class="text-center">{{ det.Cantidad }}</td>
                                             </tr>
+                                            <tr class="text-center" style="background-color: #f1f1f1" v-if="receta.Detalles.some(x => x.TipoProducto==1)">
+                                                <th colspan="6">INSUMOS</th>
+                                                <th>CANT</th>
+                                            </tr>
+                                            <tr v-for="det in receta.Detalles.filter(x => x.TipoProducto==1)" style="font-size: .83rem">
+                                                <td colspan="6">{{ det.Nombre }}</td>
+                                                <td class="text-center">{{ det.Cantidad }}</td>
+                                            </tr>
+                                            
                                         </tbody>
+                                        
                                     </table>
                                 </v-expansion-panel-content>
                             </v-expansion-panel>

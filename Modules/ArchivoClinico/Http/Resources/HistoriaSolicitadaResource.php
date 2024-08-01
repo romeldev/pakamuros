@@ -30,7 +30,7 @@ class HistoriaSolicitadaResource extends JsonResource
             'forma_pago'         => $this->atencion->tipoFinanciamiento,
             "servicio"          => $this->servicio,
             "paciente"          => $this->paciente,
-            "pacienteNombre"    => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
+            "pacienteNombre"    => $this->paciente->FullName,
             "ultimoMovimiento"  => $this->ultimoMovimiento,
             "facturacionCuentaAtencion" => $this->atencion->cuenta,
             "ordenServicio"     => $ordenServicio ?? null,

@@ -32,15 +32,15 @@
                     </v-text-field> -->
                     <v-btn color="primary" rounded small
                         @click="clickCrud('create', null, null)"
-                        v-if="!selector"
+                        v-if="!selector && $canItem('PacienteEmerg', 'Agregar')"
                     >
                         <v-icon left>mdi-plus</v-icon>
                         Nuevo
                     </v-btn>
 
-                    <v-btn @click="$emit('click:close')" icon v-else>
+                    <!--v-btn @click="$emit('click:close')" icon v-else>
                         <v-icon>mdi-close</v-icon>
-                    </v-btn>
+                    </v-btn-->
                 </v-col>
 
                 <!-- fitro -->
@@ -111,10 +111,10 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="clickCrud('edit', item, index )" icon small>
+                    <v-btn v-if="$canItem('PacienteEmerg', 'Modificar')" @click="clickCrud('edit', item, index )" icon small>
                         <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
-                    <v-btn @click="clickCrud('delete', item, index )" icon small>
+                    <v-btn v-if="$canItem('PacienteEmerg', 'Eliminar')" @click="clickCrud('delete', item, index )" icon small>
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
