@@ -70,6 +70,7 @@ class NotaSalidaRequest extends FormRequest
                 // ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
                 // ->where('idTipoConcepto', $this->IdTipoConcepto)
                 ->first();
+            dd($mov);
             if ($mov) {
                 if ($mov->tipoDocumento->UniqueInYear) {
                     $date = $mov->fechaCreacion;
