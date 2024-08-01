@@ -122652,7 +122652,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       apiUrl: "/farmacia/intervencion-sanitaria",
       title: "FARMACIA - INTERVENCIÓN SANITARIA",
       icon: "img-informe-medico",
-      permissions: "NS",
+      permissions: "IntervencionS",
       form: new Form({
         almacenId: null,
         conceptoId: null,
@@ -126465,7 +126465,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       apiUrl: "/farmacia/nota/ingreso",
       title: "FARMACIA-NOTA-INGRESO",
       icon: "mdi-clipboard-arrow-down-outline",
-      permissions: "NI",
+      permissions: "NIF",
       form: new Form({
         almacenId: null,
         conceptoId: null,
@@ -128076,7 +128076,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       apiUrl: "/farmacia/almacen/nota/ingreso",
       title: "NOTA-INGRESO-ALMACEN",
       icon: "mdi-auto-download",
-      permissions: "NIF",
+      permissions: "NI",
       form: new Form({
         almacenId: null,
         conceptoId: null,
@@ -129182,7 +129182,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       apiUrl: "/farmacia/nota/salida",
       title: "FARMACIA-NOTA-SALIDA",
       icon: "mdi-clipboard-arrow-up-outline",
-      permissions: "NS",
+      permissions: "NSF",
       form: new Form({
         almacenId: null,
         conceptoId: null,
@@ -130286,7 +130286,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       apiUrl: "/farmacia/almacen/nota/salida",
       title: "ALMACEN-NOTA-SALIDA",
       icon: "mdi-auto-upload",
-      permissions: "NSF",
+      permissions: "NS",
       form: new Form({
         almacenId: null,
         conceptoId: null,
