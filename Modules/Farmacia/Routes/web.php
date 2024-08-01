@@ -64,6 +64,8 @@ Route::group(['prefix' => 'farmacia'], function () {
         //Saldos Calc
         Route::get('saldos', 'SaldoLoteCalcController@index');
         Route::get('saldos/export/{format}', 'SaldoLoteCalcController@export');
+        //conceptos
+        Route::get('conceptos', 'ConceptoController@index');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
