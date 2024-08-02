@@ -9,4 +9,9 @@ export default [
         guard: "REPORT",
         clave: "ID_RegenerarSaldos",
     },
+    {
+        to: { name: "farmacia.reporte.informeconsumointegrado" },
+        guard: "REPORT",
+        clave: "ID_FormatoICI",
+    },
 ]

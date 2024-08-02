@@ -85,8 +85,8 @@ export default {
             almacenId: null,
             codigo: null,
             IdTipoSalida: null,
-            IdTipoSalida: moment().startOf('day').format('YYYY-MM-DD HH:mm'),
-            fechaInicio: moment().endOf('day').format('YYYY-MM-DD HH:mm')
+            fechaInicio: moment().startOf('day').format('YYYY-MM-DD HH:mm'),
+            fechaFin: moment().endOf('day').format('YYYY-MM-DD HH:mm')
         }),
         meta: [],
         headers: [

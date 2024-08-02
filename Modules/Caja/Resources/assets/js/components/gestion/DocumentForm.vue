@@ -966,6 +966,7 @@ export default {
             this.form.idCaja = this.idCaja;
             this.form.IGV = this.igv;
             this.form.Total = this.total;
+            this.form.SubTotal = this.subTotalCalc;
             this.form.post("/caja/document/store").then(({ data }) => {
                 if (data.hasOwnProperty("IdComprobantePago")) {
                     this.$store.dispatch("SHOW_SUCCESS", "COMPROBANTE EMITIDO CORRECTAMENTE");
