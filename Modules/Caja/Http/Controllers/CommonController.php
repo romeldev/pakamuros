@@ -82,6 +82,7 @@ class CommonController extends Controller
 
         $data['tipos_documento'] = FactIdenDoc::DisplaySelect();
         $data['igv'] = Parametros::find(221)->ValorFloat;
+        $data['igv_medicamento'] = Parametros::findKey('FACTURACION.IGV_MEDICAMENTO')->ValorFloat;
         $data['serv_social'] = User::Activo()->whereHas('lugaresTrabajoPivot', function ($q) {
             $q->where('idLaboraArea', 4)->where('idLaboraSubArea', 9);
         })->DisplaySelect();

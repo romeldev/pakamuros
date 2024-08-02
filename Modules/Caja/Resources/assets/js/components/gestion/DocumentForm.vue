@@ -419,6 +419,10 @@ export default {
         igv() {
             let igv = this.meta['igv'] || 0;
             let total = this.form.SubTotal * igv;
+            if (!this.isNull(this.form.IdPreventa)) {
+                let igv_medicamento = this.meta['igv_medicamento'] || 0;
+                total += this.form.SubTotal * igv_medicamento;
+            }
             return parseFloat(total).toFixed(2);
         },
         total() {
@@ -427,6 +431,10 @@ export default {
             total -= this.form.PagoCuenta;
             total -= this.form.Exoneraciones;
             total += this.form.SubTotal * igv;
+            if (!this.isNull(this.form.IdPreventa)) {
+                let igv_medicamento = this.meta['igv_medicamento'] || 0;
+                total += this.form.SubTotal * igv_medicamento;
+            }
             total = parseFloat(total).toFixed(2);
             this.form.Efectivo = total;
             return total;
@@ -957,7 +965,7 @@ export default {
             this.form.IdGestionCaja = this.idGestionCaja;
             this.form.idTurno = this.idTurno;
             this.form.idCaja = this.idCaja;
-            this.form.IGV = this.meta['igv'] || 0;
+            this.form.IGV = this.igv;
             this.form.Total = this.total;
             this.form.post("/caja/document/store").then(({ data }) => {
                 if (data.hasOwnProperty("IdComprobantePago")) {
