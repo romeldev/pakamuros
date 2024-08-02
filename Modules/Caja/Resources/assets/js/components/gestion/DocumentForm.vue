@@ -426,15 +426,11 @@ export default {
             return parseFloat(total).toFixed(2);
         },
         total() {
-            let igv = this.meta['igv'] || 0;
+            // let igv = this.meta['igv'] || 0;
             let total = this.form.SubTotal;
             total -= this.form.PagoCuenta;
             total -= this.form.Exoneraciones;
-            total += this.form.SubTotal * igv;
-            if (!this.isNull(this.form.IdPreventa)) {
-                let igv_medicamento = this.meta['igv_medicamento'] || 0;
-                total += this.form.SubTotal * igv_medicamento;
-            }
+            // total += this.form.SubTotal * igv;
             total = parseFloat(total).toFixed(2);
             this.form.Efectivo = total;
             return total;
