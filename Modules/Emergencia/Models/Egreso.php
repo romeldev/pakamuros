@@ -5,6 +5,7 @@ namespace Modules\Emergencia\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Carbon\Carbon;
@@ -24,6 +25,7 @@ class Egreso extends ModelSIGH
         'EnfermedadActual',
         'NroActaDef',
         'ProcQuirurgicos',
+        'Tratamientos',
     ];
 
     protected $casts = [
@@ -73,6 +75,7 @@ class Egreso extends ModelSIGH
         $this->Enfermedad = $request->Enfermedad;
         $this->NroActaDef = $request->NroActaDef;
         $this->Procedimientos = $request->Procedimientos;
+        $this->Tratamientos = $request->Tratamientos;
         $this->save();
         
         // 2. GUARDAR DATOS DE ATENCION
@@ -90,17 +93,56 @@ class Egreso extends ModelSIGH
         // 3. GUARDAR ESTANCIA
         $this->saveEstancia();
 
-        $estancia = $this->Atencion->EstanciaActual;
-        if($estancia) {
-            $estancia->FechaDesocupacion = $fecha->format('Y-m-d');
-            $estancia->HoraDesocupacion = $fecha->format('H:i');
-            $estancia->DiasEstancia = $estancia->calDiasEstancia();
-            $estancia->IdUsuarioAuditoria = auth()->id();
-            $estancia->save();
+        // 4. GUARDAR DIAGNOSTICOS
+        // $this->saveDiagnosticos($request->Diagnosticos);
+
+        return $this;
+    }
+
+    public function saveEstancia()
+    {
+        // verificamos si el servicio de egreso es igual al servicio de la estancia actual
+        $estanciaActual = $this->Atencion->EstanciaActual;
+
+        if($estanciaActual->IdServicio != $this->Atencion->IdServicioEgreso) {
+            // dd('generar una nueva estancia desde la estancia actual', $estancia->toArray());
+            $estanciaFinal = new Estancia();
+            $estanciaFinal->Secuencia = $this->Atencion->Estancias()->max('Secuencia') + 1;
+            $estanciaFinal->FechaRegistro = $this->Atencion->FechaHoraEgreso;
+            $estanciaFinal->FechaOcupacion = $this->Atencion->FechaHoraEgreso->format('Y-m-d');
+            $estanciaFinal->HoraOcupacion = $this->Atencion->FechaHoraEgreso->format('H:i');
+            
+            $estanciaFinal->IdServicio = $this->Atencion->IdServicioEgreso;
+            $estanciaFinal->IdMedicoEnvia = $this->Atencion->IdMedicoEgreso;
+            $estanciaFinal->IdProducto = $this->Atencion->ServicioEgreso->IdProducto;
+            $estanciaFinal->IdDiagnostico = null;
+
+            $estanciaFinal->Recibido = true;
+            $estanciaFinal->FechaDesocupacion = $this->Atencion->FechaHoraEgreso->format('Y-m-d');
+            $estanciaFinal->HoraDesocupacion = $this->Atencion->FechaHoraEgreso->format('H:i');
+            $estanciaFinal->IdMedicoRecibe = $this->Atencion->IdMedicoEgreso;
+            $estanciaFinal->DiasEstancia = $estanciaFinal->calDiasEstancia();
+            $estanciaFinal->IdUsuarioAuditoria = auth()->id();
+            $estanciaFinal->save();
+            $this->Atencion->setRelation('EstanciaActual', $estanciaFinal);
+            // dd('estanciaFinal', $estanciaFinal->toArray());
+        }else {
+            $estanciaActual->Recibido = true;
+            $estanciaActual->FechaDesocupacion = $this->Atencion->FechaHoraEgreso->format('Y-m-d');
+            $estanciaActual->HoraDesocupacion = $this->Atencion->FechaHoraEgreso->format('H:i');
+            $estanciaActual->IdMedicoRecibe = $this->Atencion->IdMedicoEgreso;
+            $estanciaActual->DiasEstancia = $estanciaAnterior->calDiasEstancia();
+            $estanciaActual->IdUsuarioAuditoria = auth()->id();
+            $estanciaActual->save();
         }
 
-        // 4. GUARDAR DIAGNOSTICOS
-        $diagnosticos = collect($request->Diagnosticos)->map(function ($item) use ($fecha) {
+
+    }
+
+    public function saveDiagnosticos($data)
+    {
+        dd('saveDx', $data);
+        $diagnosticos = collect($data)->map(function ($item) use ($fecha) {
             $subClasificacionEgreso = SubClasificacionDx::where([
                 'IdClasificacionDx' => ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA,
                 'Descripcion' => $item['SubClasificacion'],
@@ -120,31 +162,5 @@ class Egreso extends ModelSIGH
         });
         $this->Atencion->AtencionDiagnosticosEgreso()->delete();
         $this->Atencion->AtencionDiagnosticosEgreso()->saveMany($diagnosticos);
-
-        return $this;
-    }
-
-    public function saveEstancia()
-    {
-        // verificamos si el servicio de egreso es igual al servicio de la estancia actual
-        $estanciaActual = $this->Atencion->EstanciaActual;
-        if($estanciaActual->IdServicio != $this->Atencion->IdServicioEgreso) {
-            // dd('generar una nueva estancia desde la estancia actual', $estancia->toArray());
-
-            //verificamos si la estancia actual ya fue recibida
-            dd($estanciaActual->toArray());
-
-
-            $estanciaFinal = new Estancia();
-            $estanciaFinal->FechaRegistro = $request->FechaRegistro;
-            $estanciaFinal->IdServicio = $this->Atencion->IdServicioEgreso;
-            $estanciaFinal->IdMedicoEnvia = $estancia->IdMedicoRecibe;
-            $estanciaFinal->IdProducto = $this->Servicio->IdProducto;
-            $estanciaFinal->IdDiagnostico = $request->IdDiagnostico;
-            $estanciaFinal->Recibido = false;
-            $estanciaFinal->IdUsuarioAuditoria = auth()->id();
-        }
-
-        dd($this->Atencion->IdServicioEgreso, $this->Atencion->EstanciaActual->IdServicio);
     }
 }

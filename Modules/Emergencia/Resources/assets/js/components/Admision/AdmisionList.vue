@@ -162,8 +162,8 @@
                             <v-list-item @click="openEgresoForm('create', item)" v-if="!item.TieneEgreso">
                                 <v-list-item-title>Generar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="openEgresoForm('edit', item)" v-if="item.TieneEgreso">
-                                <v-list-item-title>Editar</v-list-item-title>
+                            <v-list-item @click="openEgresoForm('show', item)" v-if="item.TieneEgreso">
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="openEgresoForm('delete', item)" v-if="item.TieneEgreso">
                                 <v-list-item-title>Eliminar</v-list-item-title>

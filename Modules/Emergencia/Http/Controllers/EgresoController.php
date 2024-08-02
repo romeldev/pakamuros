@@ -15,15 +15,15 @@ class EgresoController extends Controller
 {
     public function store(EgresoRequest $request)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $egreso = Egreso::find($request->IdAtencion);
             $egreso->saveData($request);
-            return new EgresoResource($egreso);
-            DB::commit();
+            // return new EgresoResource($egreso);
+            DB::connection('sigh')->commit();
             return new EgresoResource($egreso);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
