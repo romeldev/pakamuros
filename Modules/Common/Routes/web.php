@@ -170,7 +170,9 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/cajaturno','CajaTurnoController')
     ->parameters(['cajaturno' => 'cajaturno']);
 
+    Route::apiResource('/cajacaja','CajaCajaController')
+    ->parameters(['cajacaja' => 'cajaCaja']);
 
-    Route::apiResource('/numerodocumento','CajaNroDocumentoController')
-    ->parameters(['numerodocumento' => 'numerodocumento']);
+    Route::apiResource('/numerodocumento','NumeroDocumentoController')
+    ->parameters(['numerodocumento' => 'nroDocumento']);
 });

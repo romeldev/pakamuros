@@ -38,7 +38,6 @@
             @click="onSubmit()"
             v-if="action == 'create'"
             :loading="saving"
-            :disabled="loadingForm"
           >
             Guardar
           </v-btn>
@@ -47,7 +46,6 @@
             @click="onSubmit()"
             v-if="action == 'edit'"
             :loading="saving"
-            :disabled="loadingForm"
           >
             Actualizar
           </v-btn>
@@ -56,7 +54,6 @@
             @click="onSubmit()"
             v-if="action == 'delete'"
             :loading="saving"
-            :disabled="loadingForm"
           >
             Eliminar
           </v-btn>
@@ -75,7 +72,7 @@ export default {
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,
+
       form: new Form({
         id: null,
         id: null,
@@ -86,6 +83,14 @@ export default {
       action: null,
     };
   },
+
+
+  computed: {
+        readonly() {
+            return ['delelte', 'show'].includes(this.action)
+        }
+    },
+
   methods: {
     async open({ action = "create", item = null }) {
       this.form.clear();
@@ -93,40 +98,34 @@ export default {
       this.dialog = true;
       this.action = action;
 
-      if (!this.loadedMeta) this.getMeta()
+    //   if (!this.loadedMeta) this.getMeta()
 
         if (action != 'create') {
-            try {
-            this.loading = true;
+
             const itemTemp = JSON.parse(JSON.stringify(item));
             this.form.fill(itemTemp);
-            } catch (error) {
-            this.$toast("error", "No se pudo recuperar la informacion");
-            } finally {
-            this.loading = false;
             }
-        }
 
-    },
+        },
+
+
 
     close() { //puede ser closeForm
       this.form.clear();
       this.form.reset();
-      this.action = null;
-      this.item = null;
       this.dialog = false;
     },
     async onSubmit() {
       try {
-        this.saving = true;
-        this.form.clear();
+        this.saving = true
+        this.form.clear()
 
         const method =
           this.action === "edit"
             ? "PUT"
-            : this.action === "delete"
+            : (this.action === "delete"
               ? "DELETE"
-              : "POST";
+              : "POST")
         const url =
           method === "POST"
             ? `/common/cajaturno`
@@ -135,78 +134,76 @@ export default {
         const { data } = await this.form.submit(method, url);
 
         if (this.action === "create") {
-          const descripcionExistente = await this.existeDescripcion(this.form.descripcion);
-          if (descripcionExistente) {
-            this.$toast("warning", "El turno ya existe.");
-            return;
-          }
+        //   const descripcionExistente = await this.existeDescripcion(this.form.descripcion);
+        //   if (descripcionExistente) {
+        //     this.$toast("warning", "El turno ya existe.");
+        //     return;
+        //   }
 
           this.$toast("success", "Turno Registrado!");
           this.$emit("submited", {
             action: this.action,
             item: data.data,
-            index: this.index,
-          });
+            index: this.Index,
+          })
         } else if (this.action === "edit") {
           this.$toast("success", "Turno Actualizado!");
           this.$emit("submited", {
             action: this.action,
             item: data.data,
-            index: this.index,
-          });
+            index: this.Index,
+          })
         } else if (this.action === "delete") {
           this.$toast("info", "Turno Eliminado!");
           this.$emit("submited", {
             action: this.action,
             item: this.form.data(),
-            index: this.index,
-          });
+            index: this.Index,
+          })
         }
 
-        this.closeForm(); // Asegúrate de cerrar el formulario después de la operación exitosa
-      } catch (error) {
-        if (error.response && error.response.status !== 422) {
-          this.$toast("error", error.message);
-        }
-      } finally {
-        this.saving = false;
-      }
+        this.close() // Asegúrate de cerrar el formulario después de la operación exitosa
+        } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
     },
 
-    async existeDescripcion(descripcion) {
-      try {
-        const response = await this.$http.get(`/common/cajaturno/buscardescripcion?descripcion=${descripcion}`);
-        return response.data.success === 'Turno disponible';
-      } catch (error) {
-        console.error("Error al verificar el Turno existente:", error);
-        return false;
-      }
-    },
-    closeForm(){
-            this.form.clear()
-            this.form.reset()
-            this.action = null
-            this.item = null
-            this.index = null
-            this.dialog = false
+    // async existeDescripcion(descripcion) {
+    //   try {
+    //     const response = await this.$http.get(`/common/cajaturno/buscardescripcion?descripcion=${descripcion}`);
+    //     return response.data.success === 'Turno disponible';
+    //   } catch (error) {
+    //     console.error("Error al verificar el Turno existente:", error);
+    //     return false;
+    //   }
+    // },
+    // closeForm(){
+    //         this.form.clear()
+    //         this.form.reset()
+    //         this.action = null
+    //         this.item = null
+    //         this.index = null
+    //         this.dialog = false
 
-        },
-    async getMeta() {
-      try {
-        this.loadingMeta = true;
-        const params = { service: "getMetaUpsForm" };
-        const { data } = await this.form.get("/common", { params });
-        console.log('datos', data);
-        this.meta = data;
-        this.loadedMeta = true;
-      } catch (error) {
-        this.$toast("error", error.message);
-      } finally {
-        this.loadingMeta = false;
-      }
-    },
-  },
-};
+    //     },
+    // async getMeta() {
+    //   try {
+    //     this.loadingMeta = true;
+    //     const params = { service: "getMetaUpsForm" };
+    //     const { data } = await this.form.get("/common", { params });
+    //     console.log('datos', data);
+    //     this.meta = data;
+    //     this.loadedMeta = true;
+    //   } catch (error) {
+    //     this.$toast("error", error.message);
+    //   } finally {
+    //     this.loadingMeta = false;
+    //   }
+//     },
+//   },
+}}
 </script>
 
   <style scoped>

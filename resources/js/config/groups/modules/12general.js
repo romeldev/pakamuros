@@ -169,7 +169,7 @@ export default {
             clave: "Especialidades",
         },
         {
-            icon: "mdi-account-check",
+            icon: "mdi-note-text",
             title: "Caja de N° de Documento",
             to: { name: "common.numerodocumento" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",

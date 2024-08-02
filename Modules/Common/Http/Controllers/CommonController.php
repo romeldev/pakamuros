@@ -107,6 +107,10 @@ use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
+
+use Modules\Common\Models\CajaCaja;
+use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
+
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\RptIndicador;
@@ -137,6 +141,25 @@ class CommonController extends Controller
     private function getMetaTipoEmpleadoForm(Request $request)
     {
         $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaCajaCajaForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['TipoComprobante'] = ModelsTipoComprobante::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaNroDocumentoForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['CajaCaja'] = CajaCaja::displaySelect();
+        $data['TipoComprobante'] = ModelsTipoComprobante::displaySelect();
+
+        // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
     }
 

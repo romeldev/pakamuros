@@ -43,4 +43,15 @@ class TipoComprobante extends Model
     public function deleteData(){
         return $this->delete();
     }
+
+    public function cajaCaja()
+    {
+        return $this->hasMany(CajaCaja::class, 'IdTipoComprobante', 'id');
+    }
+
+    public function numeroDocumento()
+    {
+        return $this->hasMany(NumeroDocumento::class, 'IdTipoComprobante', 'id');
+    }
+
 }

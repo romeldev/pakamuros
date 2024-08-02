@@ -80,7 +80,7 @@ export default [
         component: require('./views/condicion.vue').default,
 
     },
-    // props: 5 modulos adicionales
+    // props: 6 modulos adicionales
     {
         path: "/spa/common/estadocomprobante",
         name: "common.estadocomprobante",
@@ -103,6 +103,12 @@ export default [
         path: "/spa/common/cajaturno",
         name: "common.cajaturno",
         component: require('./views/cajaturno.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/cajacaja",
+        name: "common.cajacaja",
+        component: require('./views/cajacaja.vue').default,
         // props: { clave: "Especialidad" },
     },
     {

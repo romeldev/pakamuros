@@ -112,13 +112,13 @@
         pageCount: 0,
         page: 1,
 
-        loadedMeta: false,
-        loadingMeta: false,
+        // loadedMeta: false,
+        // loadingMeta: false,
     };
   },
-  created() {
-    this.getMeta()
-  },
+//   created() {
+//     this.getMeta()
+//   },
   mounted() {
     this.getData()
   },
@@ -133,23 +133,6 @@
   methods: {
     clickCrud(action = 'create', item = null) {
       this.$emit('click:crud', { action, item });
-    },
-    updateItem({ action, item }) {
-      if (action === 'create') {
-        this.items.unshift(item)
-      } else if (action === 'delete') {
-        const foundIndex = this.items.findIndex(x => x.id === item.id);
-        if (foundIndex !== -1) {
-          this.items.splice(foundIndex, 1)
-        }
-      } else if (action === 'edit') {
-        const foundIndex = this.items.findIndex(x => x.id === item.id);
-        if (foundIndex !== -1) {
-          this.items.splice(foundIndex, 1, item);
-        }
-      } else {
-        this.getData();
-      }
     },
     async getData(resetPage = true) {
       if (resetPage) this.page = 1;
@@ -173,22 +156,43 @@
         this.loading = false;
       }
     },
-    async getMeta() {
-      try {
-        this.loadingMeta = true;
-        const params = {
-          service: 'getMetaSelectForm',
-        };
-        const { data } = await this.form.get('/common', { params });
-        this.meta = data.data;
-        this.loadedMeta = true;
-      } catch (error) {
-        console.error(error.message);
-        this.$toast('error', 'Error al obtener los meta datos');
-      } finally {
-        this.loadingMeta = false;
+
+
+    updateItem({ action, item }) {
+      if (action === 'create') {
+        this.items.unshift(item)
+      } else if (action === 'delete') {
+        const foundIndex = this.items.findIndex(x => x.id === item.id)
+        // if (foundIndex !== -1) {
+          this.items.splice(foundIndex, 1)
+        // }
+      } else if (action === 'edit') {
+        const foundIndex = this.items.findIndex(x => x.id === item.id);
+        // if (foundIndex !== -1) {
+          this.items.splice(foundIndex, 1, item);
+        // }
+    //   } else {
+    //     this.getData();
       }
     },
+
+
+    // async getMeta() {
+    //   try {
+    //     this.loadingMeta = true;
+    //     const params = {
+    //       service: 'getMetaSelectForm',
+    //     };
+    //     const { data } = await this.form.get('/common', { params });
+    //     this.meta = data.data;
+    //     this.loadedMeta = true;
+    //   } catch (error) {
+    //     console.error(error.message);
+    //     this.$toast('error', 'Error al obtener los meta datos');
+    //   } finally {
+    //     this.loadingMeta = false;
+    //   }
+    // },
     } //revisado
   };
   </script>

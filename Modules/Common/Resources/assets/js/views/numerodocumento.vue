@@ -1,5 +1,3 @@
-
-
 <template>
     <NumeroDocumento class="ma-3" />
 </template>

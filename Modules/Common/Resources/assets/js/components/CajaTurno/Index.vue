@@ -20,5 +20,6 @@ export default {
         ResourceList,
     },
 
+
 }
 </script>
