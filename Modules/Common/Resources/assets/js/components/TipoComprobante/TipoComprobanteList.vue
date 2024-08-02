@@ -20,6 +20,17 @@
 
       <v-card-text class="px-0 py-0">
 
+        <v-row class="pa-3">
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
+                        label="Descripcion"
+                        v-model="form.descripcion"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
+
         <v-data-table
         :headers="headers"
         :items="items"
@@ -53,13 +64,13 @@
                             <!-- <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Servicios', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item> -->
-                            <v-list-item @click="clickCrud('show', item)">
+                            <v-list-item @click="clickCrud('show', item, index)">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item )">
+                            <v-list-item @click="clickCrud('edit', item, index)">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item )">
+                            <v-list-item @click="clickCrud('delete', item, index)">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -94,7 +105,7 @@
   export default {
     data() {
     return {
-      icon: 'mdi-cards',
+        icon: 'mdi-cards',
       title: 'Caja Tipo de Comprobante',
       apiResource: '/common/tipocomprobante', //referencia a mi Routes/web.php
       loading: false,
@@ -104,7 +115,7 @@
         { text: 'Operaciones', value: 'actions', width: 100, align: 'center' },
       ],
       form: new Form({
-        id: null,
+        // id: null,
         descripcion: null,
       }),
       items: [],
@@ -112,13 +123,13 @@
         pageCount: 0,
         page: 1,
 
-        loadedMeta: false,
-        loadingMeta: false,
+        // loadedMeta: false,
+        // loadingMeta: false,
     };
   },
-  created() {
-    this.getMeta()
-  },
+//   created() {
+//     this.getMeta()
+//   },
   mounted() {
     this.getData()
   },
@@ -132,63 +143,63 @@
 //   },
   methods: {
     clickCrud(action = 'create', item = null) {
-      this.$emit('click:crud', { action, item });
-    },
-    updateItem({ action, item }) {
-      if (action === 'create') {
-        this.items.unshift(item)
-      } else if (action === 'delete') {
-        const foundIndex = this.items.findIndex(x => x.id === item.id);
-        if (foundIndex !== -1) {
-          this.items.splice(foundIndex, 1)
-        }
-      } else if (action === 'edit') {
-        const foundIndex = this.items.findIndex(x => x.id === item.id);
-        if (foundIndex !== -1) {
-          this.items.splice(foundIndex, 1, item);
-        }
-      } else {
-        this.getData();
-      }
+      this.$emit('click:crud', { action, item })
     },
     async getData(resetPage = true) {
-      if (resetPage) this.page = 1;
+      if (resetPage) this.page = 1
       try {
-        this.loading = true;
+        this.loading = true
         const params = {
           ...this.form.data(),
           itemsPerPage: this.itemsPerPage,
           page: this.page,
-        };
-        const { data } = await axios.get(`${this.apiResource}`, { params });
-        console.log(data);
-        this.items = data.data;
+        }
+        const {data} = await axios.get(`${this.apiResource}`, {params})
+                this.items = data.data
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
+      } catch (error) {
+        this.$toast('error', error.message)
+      } finally {
+        this.loading = false
+      }
+    },
 
-        // console.log('=-->',this.items)
-        // this.pageCount = data.data.length==0? 0: data.meta.last_page
-        this.pageCount = data.meta && data.meta.last_page ? data.meta.last_page : 0;
-      } catch (error) {
-        this.$toast('error', error.message);
-      } finally {
-        this.loading = false;
+
+    updateItem({ action, item }) {
+      if (action === 'create') {
+        this.items.unshift(item)
+      } else if (action === 'delete') {
+        const foundIndex = this.items.findIndex(x => x.id === item.id)
+        // if (foundIndex !== -1) {
+          this.items.splice(foundIndex, 1)
+        // }
+      } else if (action === 'edit') {
+        const foundIndex = this.items.findIndex(x => x.id === item.id);
+        // if (foundIndex !== -1) {
+          this.items.splice(foundIndex, 1, item);
+        // }
+    //   } else {
+    //     this.getData();
       }
     },
-    async getMeta() {
-      try {
-        this.loadingMeta = true;
-        const params = {
-          service: 'getMetaSelectForm',
-        };
-        const { data } = await this.form.get('/common', { params });
-        this.meta = data.data;
-        this.loadedMeta = true;
-      } catch (error) {
-        console.error(error.message);
-        this.$toast('error', 'Error al obtener los meta datos');
-      } finally {
-        this.loadingMeta = false;
-      }
-    },
+
+
+    // async getMeta() {
+    //   try {
+    //     this.loadingMeta = true;
+    //     const params = {
+    //       service: 'getMetaSelectForm',
+    //     };
+    //     const { data } = await this.form.get('/common', { params });
+    //     this.meta = data.data;
+    //     this.loadedMeta = true;
+    //   } catch (error) {
+    //     console.error(error.message);
+    //     this.$toast('error', 'Error al obtener los meta datos');
+    //   } finally {
+    //     this.loadingMeta = false;
+    //   }
+    // },
     } //revisado
   };
   </script>

@@ -6,7 +6,7 @@
       persistent
       :fullscreen="$vuetify.breakpoint.smAndDown"
     >
-      <v-card :loading="loading">
+      <v-card outlined>
         <v-card-title>
           <v-icon left v-if="icon">{{ icon }}</v-icon>
           {{ title }}
@@ -21,11 +21,13 @@
               dense
               outlined
               type="text"
-              :label="'Descripcion'"
+              label="Descripcion"
               v-model="form.descripcion"
               hide-details="auto"
               :error="form.errors.has('descripcion')"
               :error-messages="form.errors.get('descripcion')"
+              :loading="loadingMeta"
+              :readonly="readonly"
             ></v-text-field>
           </v-col>
         </v-card-text>
@@ -34,29 +36,26 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="primary"
-            @click="onSubmit()"
+            text color="primary"
             v-if="action == 'create'"
+            @click="onSubmit()"
             :loading="saving"
-            :disabled="loadingForm"
           >
             Guardar
           </v-btn>
           <v-btn
-            color="success"
-            @click="onSubmit()"
+            text color="success"
             v-if="action == 'edit'"
+            @click="onSubmit()"
             :loading="saving"
-            :disabled="loadingForm"
           >
             Actualizar
           </v-btn>
           <v-btn
-            color="error"
-            @click="onSubmit()"
+            text color="error"
             v-if="action == 'delete'"
+            @click="onSubmit()"
             :loading="saving"
-            :disabled="loadingForm"
           >
             Eliminar
           </v-btn>
@@ -70,143 +69,105 @@
 export default {
   data() {
     return {
-      icon: 'mdi-account-tie',
+        icon: 'mdi-account-tie',
       title: 'Gestión - Condición de Trabajo',
+      apiResource: '/common/condiciontrabajo',
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,
+
       form: new Form({
-        id: null,
         id: null,
         descripcion: null,
       }),
+      action: null,
       loadingMeta: false,
       loadedMeta: false,
-      action: null,
+
     };
   },
-  methods: {
-    async open({ action = "create", item = null }) {
-      this.form.clear();
-      this.form.reset();
-      this.dialog = true;
-      this.action = action;
 
-      if (!this.loadedMeta) this.getMeta()
 
-        if (action != 'create') {
-            try {
-            this.loading = true;
-            const itemTemp = JSON.parse(JSON.stringify(item));
-            this.form.fill(itemTemp);
-            } catch (error) {
-            this.$toast("error", "No se pudo recuperar la informacion");
-            } finally {
-            this.loading = false;
-            }
+  computed: {
+        readonly() {
+            return ['delelte', 'show'].includes(this.action)
         }
-
     },
 
+  methods: {
+    async open({ action, item = null }) {
+      this.form.clear()
+      this.form.reset()
+      this.dialog = true
+      this.action = action
+
+    //   if (!this.loadedMeta) this.getMeta()
+
+        if (action !== 'create') {
+
+            const itemTemp = JSON.parse(JSON.stringify(item))
+            this.form.fill(itemTemp)
+            }
+
+        },
+
     close() { //puede ser closeForm
-      this.form.clear();
-      this.form.reset();
-      this.action = null;
-      this.item = null;
-      this.dialog = false;
+      this.form.clear()
+      this.form.reset()
+      this.dialog = false
     },
     async onSubmit() {
       try {
-        this.saving = true;
-        this.form.clear();
+        this.saving = true
+        this.form.clear()
 
         const method =
-          this.action === "edit"
-            ? "PUT"
-            : this.action === "delete"
-              ? "DELETE"
-              : "POST";
-        const url =
-          method === "POST"
-            ? `/common/condiciontrabajo`
-            : `/common/condiciontrabajo/${this.form.id}`;
+          this.action == 'edit'
+            ? 'PUT'
+            : (this.action == 'delete'
+              ? 'DELETE'
+              : 'POST')
+              const url = method=='POST'
+              ? `${this.apiResource}`:
+              `${this.apiResource}/${this.form.id}`
 
-        const { data } = await this.form.submit(method, url);
 
-        if (this.action === "create") {
-          const descripcionExistente = await this.existeDescripcion(this.form.descripcion);
-          if (descripcionExistente) {
-            this.$toast("warning", "La condicion ya existe.");
-            return;
-          }
+        const { data } = await this.form.submit(method, url)
 
-          this.$toast("success", "Condicion Registrado!");
-          this.$emit("submited", {
+        if (this.action == 'create') {
+
+          this.$toast('success', 'Condicion de Trabajo Registrado!')
+          this.$emit('submited', {
             action: this.action,
             item: data.data,
-            index: this.index,
-          });
-        } else if (this.action === "edit") {
-          this.$toast("success", "Condicion Actualizado!");
-          this.$emit("submited", {
+            index: this.itemIndex,
+          })
+        } else if (this.action == 'edit') {
+          this.$toast('success', 'Condicion de Trabajo Actualizado!')
+          this.$emit('submited', {
             action: this.action,
             item: data.data,
-            index: this.index,
-          });
-        } else if (this.action === "delete") {
-          this.$toast("info", "Condicion Eliminado!");
-          this.$emit("submited", {
+            index: this.itemIndex,
+          })
+        } else if (this.action == 'delete') {
+          this.$toast('info', 'Condicion de Trabajo Eliminado!');
+          this.$emit('submited', {
             action: this.action,
             item: this.form.data(),
-            index: this.index,
-          });
+            index: this.itemIndex
+          })
         }
 
-        this.closeForm(); // Asegúrate de cerrar el formulario después de la operación exitosa
-      } catch (error) {
-        if (error.response && error.response.status !== 422) {
-          this.$toast("error", error.message);
-        }
-      } finally {
-        this.saving = false;
-      }
+        this.close() // Asegúrate de cerrar el formulario después de la operación exitosa
+        } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
     },
 
-    async existeDescripcion(descripcion) {
-      try {
-        const response = await this.$http.get(`/common/condiciontrabajo/buscardescripcion?descripcion=${descripcion}`);
-        return response.data.success === 'Descripcion disponible';
-      } catch (error) {
-        console.error("Error al verificar la descripcion existente:", error);
-        return false;
-      }
-    },
-    closeForm(){
-            this.form.clear()
-            this.form.reset()
-            this.action = null
-            this.item = null
-            this.index = null
-            this.dialog = false
-
-        },
-    async getMeta() {
-      try {
-        this.loadingMeta = true;
-        const params = { service: "getMetaUpsForm" };
-        const { data } = await this.form.get("/common", { params });
-        console.log('datos', data);
-        this.meta = data;
-        this.loadedMeta = true;
-      } catch (error) {
-        this.$toast("error", error.message);
-      } finally {
-        this.loadingMeta = false;
-      }
-    },
-  },
-};
+}
+}
 </script>
 
   <style scoped>

@@ -5,93 +5,73 @@ namespace Modules\Common\Http\Controllers;
 use Modules\Common\Models\TipoComprobante;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Modules\Common\Http\Requests\TipoComprobanteRequest;
+use Modules\Common\Http\Resources\TipoComprobanteResource;
 
 class TipoComprobanteController extends Controller
 {
+
+
     public function index(Request $request)
     {
-        $itemsperPage = $request->input('itemsPerPage', 10); // Puedes ajustar el número de elementos por página
-        $tipoComprobantes = TipoComprobante::paginate($itemsperPage);
+        $data = TipoComprobante::query()
+            ->when($request->descripcion, function ($query, $value) {
+                return $query->where('descripcion', 'like', "%$value%");
+            })
+            ->orderBy('id')
+            ->paginate($request->itemsPerPage?? 10);
 
-        return response()->json($tipoComprobantes);
-
+        return TipoComprobanteResource::collection($data);
     }
 
 
-    public function create()
+    public function store(TipoComprobanteRequest $request)
     {
-        return view('common::create');
-    }
-
-    public function store(Request $request)
-    {
-         $request->validate([
-             'descripcion' => 'required|string|max:255',
-         ]);
-
-         $tipoComprobante = TipoComprobante::create([
-            'descripcion' => $request->descripcion,
-         ]);
-
-         return response()->json($tipoComprobante, 201);
-     }
-
-
-    public function show($id)
-            {
-                return view('common::show');
-            }
-
-            /**
-             * Show the form for editing the specified resource.
-             * @param int $id
-             * @return Renderable
-             */
-    public function edit($id)
-            {
-                return view('common::edit');
-            }
-
-     public function update(Request $request, $id)
-     {
-         $request->validate([
-             'descripcion' => 'required|string|max:255',
-         ]);
-
-         $tipoComprobante = TipoComprobante::findOrFail($id);
-         $tipoComprobante->update([
-             'descripcion' => $request->descripcion,
-         ]);
-
-         return response()->json([
-            'success' => true,
-            'data' => $tipoComprobante,
-            'message' => 'Registro actualizado correctamente.',
-        ], 200);
-     }
-
-
-    public function destroy($id)
-    {
+        DB::beginTransaction();
         try {
-            // Encuentra el registro a eliminar. Si no se encuentra, se lanzará una excepción.
-            $tipoComprobante = TipoComprobante::findOrFail($id);
-
-            // Elimina el registro
-            $tipoComprobante->delete();
-
-            // Retorna una respuesta JSON indicando éxito
-            return response()->json([
-                'success' => true,
-                'message' => 'Registro eliminado correctamente.',
-            ], 200);
+            $TipoComprobante = (new TipoComprobante())->saveData($request);
+            // return new TipoComprobanteResource($TipoComprobante);
+            DB::commit();
+            return new TipoComprobanteResource($TipoComprobante);
         } catch (\Exception $e) {
-            // Captura cualquier excepción y retorna un error JSON
-            return response()->json([
-                'success' => false,
-                'message' => 'No se pudo eliminar el registro.',
-                'error'   => $e->getMessage(),
-            ], 500);
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+
+    public function update(TipoComprobanteRequest $request, TipoComprobante $TipoComprobante)
+    {
+        DB::beginTransaction();
+        try {
+            $TipoComprobante->saveData($request);
+            // return new TipoComprobanteResource($TipoComprobante);
+            DB::commit();
+            return new TipoComprobanteResource($TipoComprobante);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function show(TipoComprobante $TipoComprobante)
+    {
+        return new TipoComprobanteResource($TipoComprobante);
+    }
+
+
+    public function destroy(TipoComprobante $TipoComprobante)
+    {
+        DB::beginTransaction();
+        try {
+            $deleted = $TipoComprobante->deleteData();
+            // return response()->json(['deleted' => $deleted]);
+            DB::commit();
+            return response()->json(['deleted' => $deleted]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
         }
     }
 }

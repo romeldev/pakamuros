@@ -114,7 +114,7 @@ export default {
             }),
 
             items: [],
-            itemsPerPage: 50,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
         }

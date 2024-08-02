@@ -6,7 +6,7 @@
       persistent
       :fullscreen="$vuetify.breakpoint.smAndDown"
     >
-      <v-card :loading="loading">
+      <v-card outlined>
         <v-card-title>
           <v-icon left v-if="icon">{{ icon }}</v-icon>
           {{ title }}
@@ -21,11 +21,13 @@
               dense
               outlined
               type="text"
-              :label="'Descripcion'"
+              label="Descripcion"
               v-model="form.descripcion"
               hide-details="auto"
               :error="form.errors.has('descripcion')"
               :error-messages="form.errors.get('descripcion')"
+              :loading="loadingMeta"
+              :readonly="readonly"
             ></v-text-field>
           </v-col>
         </v-card-text>
@@ -34,25 +36,25 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="primary"
-            @click="onSubmit()"
+            text color="primary"
             v-if="action == 'create'"
+            @click="onSubmit()"
             :loading="saving"
           >
             Guardar
           </v-btn>
           <v-btn
-            color="success"
-            @click="onSubmit()"
+            text color="success"
             v-if="action == 'edit'"
+            @click="onSubmit()"
             :loading="saving"
           >
             Actualizar
           </v-btn>
           <v-btn
-            color="error"
-            @click="onSubmit()"
+            text color="error"
             v-if="action == 'delete'"
+            @click="onSubmit()"
             :loading="saving"
           >
             Eliminar
@@ -69,18 +71,19 @@ export default {
     return {
       icon: 'mdi-apple-safari',
       title: 'Caja Turno',
+      apiResource: '/common/cajaturno',
       dialog: false,
       saving: false,
       loading: false,
 
       form: new Form({
         id: null,
-        id: null,
         descripcion: null,
       }),
+      action: null,
       loadingMeta: false,
       loadedMeta: false,
-      action: null,
+
     };
   },
 
@@ -92,28 +95,26 @@ export default {
     },
 
   methods: {
-    async open({ action = "create", item = null }) {
-      this.form.clear();
-      this.form.reset();
-      this.dialog = true;
-      this.action = action;
+    async open({ action, item = null }) {
+      this.form.clear()
+      this.form.reset()
+      this.dialog = true
+      this.action = action
 
     //   if (!this.loadedMeta) this.getMeta()
 
-        if (action != 'create') {
+        if (action !== 'create') {
 
-            const itemTemp = JSON.parse(JSON.stringify(item));
-            this.form.fill(itemTemp);
+            const itemTemp = JSON.parse(JSON.stringify(item))
+            this.form.fill(itemTemp)
             }
 
         },
 
-
-
     close() { //puede ser closeForm
-      this.form.clear();
-      this.form.reset();
-      this.dialog = false;
+      this.form.clear()
+      this.form.reset()
+      this.dialog = false
     },
     async onSubmit() {
       try {
@@ -121,44 +122,39 @@ export default {
         this.form.clear()
 
         const method =
-          this.action === "edit"
-            ? "PUT"
-            : (this.action === "delete"
-              ? "DELETE"
-              : "POST")
-        const url =
-          method === "POST"
-            ? `/common/cajaturno`
-            : `/common/cajaturno/${this.form.id}`;
+          this.action == 'edit'
+            ? 'PUT'
+            : (this.action == 'delete'
+              ? 'DELETE'
+              : 'POST')
+              const url = method=='POST'
+              ? `${this.apiResource}`:
+              `${this.apiResource}/${this.form.id}`
 
-        const { data } = await this.form.submit(method, url);
 
-        if (this.action === "create") {
-        //   const descripcionExistente = await this.existeDescripcion(this.form.descripcion);
-        //   if (descripcionExistente) {
-        //     this.$toast("warning", "El turno ya existe.");
-        //     return;
-        //   }
+        const { data } = await this.form.submit(method, url)
 
-          this.$toast("success", "Turno Registrado!");
-          this.$emit("submited", {
+        if (this.action == 'create') {
+
+          this.$toast('success', 'Turno Registrado!')
+          this.$emit('submited', {
             action: this.action,
             item: data.data,
-            index: this.Index,
+            index: this.itemIndex,
           })
-        } else if (this.action === "edit") {
-          this.$toast("success", "Turno Actualizado!");
-          this.$emit("submited", {
+        } else if (this.action == 'edit') {
+          this.$toast('success', 'Turno Actualizado!')
+          this.$emit('submited', {
             action: this.action,
             item: data.data,
-            index: this.Index,
+            index: this.itemIndex,
           })
-        } else if (this.action === "delete") {
-          this.$toast("info", "Turno Eliminado!");
-          this.$emit("submited", {
+        } else if (this.action == 'delete') {
+          this.$toast('info', 'Turno Eliminado!');
+          this.$emit('submited', {
             action: this.action,
             item: this.form.data(),
-            index: this.Index,
+            index: this.itemIndex
           })
         }
 
@@ -170,40 +166,8 @@ export default {
             }
     },
 
-    // async existeDescripcion(descripcion) {
-    //   try {
-    //     const response = await this.$http.get(`/common/cajaturno/buscardescripcion?descripcion=${descripcion}`);
-    //     return response.data.success === 'Turno disponible';
-    //   } catch (error) {
-    //     console.error("Error al verificar el Turno existente:", error);
-    //     return false;
-    //   }
-    // },
-    // closeForm(){
-    //         this.form.clear()
-    //         this.form.reset()
-    //         this.action = null
-    //         this.item = null
-    //         this.index = null
-    //         this.dialog = false
-
-    //     },
-    // async getMeta() {
-    //   try {
-    //     this.loadingMeta = true;
-    //     const params = { service: "getMetaUpsForm" };
-    //     const { data } = await this.form.get("/common", { params });
-    //     console.log('datos', data);
-    //     this.meta = data;
-    //     this.loadedMeta = true;
-    //   } catch (error) {
-    //     this.$toast("error", error.message);
-    //   } finally {
-    //     this.loadingMeta = false;
-    //   }
-//     },
-//   },
-}}
+}
+}
 </script>
 
   <style scoped>

@@ -2,12 +2,12 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use Modules\Common\Models\CajaCaja;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\CajaCajaRequest;
 use Modules\Common\Http\Resources\CajaCajaResource;
-use Modules\Common\Models\CajaCaja;
 
 class CajaCajaController extends Controller
 {

@@ -20,6 +20,17 @@
 
       <v-card-text class="px-0 py-0">
 
+        <v-row class="pa-3">
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
+                        label="Descripcion"
+                        v-model="form.descripcion"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
+
         <v-data-table
         :headers="headers"
         :items="items"
@@ -53,13 +64,13 @@
                             <!-- <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Servicios', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item> -->
-                            <v-list-item @click="clickCrud('show', item)">
+                            <v-list-item @click="clickCrud('show', item, index)">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item )">
+                            <v-list-item @click="clickCrud('edit', item, index)">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item )">
+                            <v-list-item @click="clickCrud('delete', item, index)">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -104,7 +115,7 @@
         { text: 'Operaciones', value: 'actions', width: 100, align: 'center' },
       ],
       form: new Form({
-        id: null,
+        // id: null,
         descripcion: null,
       }),
       items: [],
@@ -132,28 +143,24 @@
 //   },
   methods: {
     clickCrud(action = 'create', item = null) {
-      this.$emit('click:crud', { action, item });
+      this.$emit('click:crud', { action, item })
     },
     async getData(resetPage = true) {
-      if (resetPage) this.page = 1;
+      if (resetPage) this.page = 1
       try {
-        this.loading = true;
+        this.loading = true
         const params = {
           ...this.form.data(),
           itemsPerPage: this.itemsPerPage,
           page: this.page,
-        };
-        const { data } = await axios.get(`${this.apiResource}`, { params });
-        console.log(data);
-        this.items = data.data;
-
-        // console.log('=-->',this.items)
-        // this.pageCount = data.data.length==0? 0: data.meta.last_page
-        this.pageCount = data.meta && data.meta.last_page ? data.meta.last_page : 0;
+        }
+        const {data} = await axios.get(`${this.apiResource}`, {params})
+                this.items = data.data
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
       } catch (error) {
-        this.$toast('error', error.message);
+        this.$toast('error', error.message)
       } finally {
-        this.loading = false;
+        this.loading = false
       }
     },
 
