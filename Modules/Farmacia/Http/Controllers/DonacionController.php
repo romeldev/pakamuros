@@ -55,7 +55,7 @@ class DonacionController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -71,7 +71,7 @@ class DonacionController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -88,6 +88,7 @@ class DonacionController extends Controller
             "Empleado",
             "TipoDocumento",
         ]);
+        $salida->Detalles = $salida->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.donacion.ticket', compact('salida'))->render();
             //return MPDFClass::makeTicket($html,  70);

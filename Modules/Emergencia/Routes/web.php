@@ -61,6 +61,7 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     Route::get('/atenciones/{atencion}/epicrisis', 'AtencionController@epicrisis');
     Route::get('/atenciones/{atencion}/historia', 'AtencionController@historia');
     Route::get('/atenciones/{atencion}/informe-alta', 'AtencionController@informeAlta');
+    Route::get('/atenciones/{atencion}/informe-medico', 'AtencionController@informeMedico');
 
     Route::get('/atenciones/{atencion}/historia-emergencia', 'AtencionController@getHistoriaEmergencia');
     Route::delete('/atenciones/{atencion}/historia-emergencia', 'AtencionController@deleteHistoriaEmergencia');
@@ -123,6 +124,8 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     Route::get('/evoluciones/{evolucion}/reporte', 'EvolucionController@reporte');
 
     Route::put('/evoluciones/{evolucion}/prescripcion', 'EvolucionController@savePrescripcion');
+
+    Route::get('/evoluciones/{evolucion}/reporteEnfermedad', 'EvolucionController@reporteEnfermedad');
 
     // Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 

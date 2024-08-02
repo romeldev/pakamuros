@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 use Modules\ArchivoClinico\Http\Resources\MovimientoHCResource;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use App\Models\Paciente;
-use App\Models\Parametros;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\HistoriaSolicitada;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
@@ -75,13 +74,12 @@ class MovimientoHCController extends Controller
     }
 
     public function listCitasAsignadasFilter(Request $request){
+
         $this->validate($request, [
             'IdMotivo' => 'required',
             'fecha' => 'required',
             'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
         ]);
-
-        //$data2 = HistoriaSolicitada::
 
         $tipoMotivoServicio = [
             1 =>  1, //CE
@@ -231,7 +229,7 @@ class MovimientoHCController extends Controller
             $cant = 0;
             $historiaSolicitada = null;
             $parametro = Parametro::find(9);
-            foreach ($request->input('elementos') as $data) {
+            foreach ($request->input('historias') as $data) {
                 $datos = (Object)[
                     'IdPaciente' => $data['paciente_id'],
                     'IdMotivo' =>   $formData['IdMotivo'],
@@ -247,8 +245,8 @@ class MovimientoHCController extends Controller
                 $movimiento = (new MovimientoHistoria)->saveData($datos);
 
                 if($idMotivo != 7 && $idMotivo != 9){ // transferencia entre servicios y devolucion de archivo no registra historia solicitada
-                    //$idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada->IdHistoriaSolicitada : $data['idHistoriaSolicitada'];
-                    HistoriaSolicitada::find($historiaSolicitada->IdHistoriaSolicitada)->update([
+                    $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['idHistoriaSolicitada'];;
+                    HistoriaSolicitada::find($idHistoriaSolicitud)->update([
                         'IdMovimiento' => $movimiento->IdMovimiento,
                     ]);
                 }

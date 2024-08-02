@@ -1,8 +1,17 @@
 {
+<<<<<<< HEAD
     "/js/app.js": "/js/app.js?id=3d0bd4a6815b4ffde88e",
     "/css/app.css": "/css/app.css?id=91ff7bd4ddbcac9a4bd7",
     "/css/style_pdf_print.css": "/css/style_pdf_print.css?id=43d475797e0e68afee6e",
     "/css/svg_styles.css": "/css/svg_styles.css?id=888845d18fbf7d03ff9b",
     "/css/oficio.css": "/css/oficio.css?id=18f3abe61700b9080197",
     "/css/ticket.css": "/css/ticket.css?id=e918347a3d4d8d90481d"
+=======
+    "/js/app.js": "/js/app.js?id=0e3ea11ac4fad6201014",
+    "/css/app.css": "/css/app.css?id=8928489a6cba09a13899",
+    "/css/style_pdf_print.css": "/css/style_pdf_print.css?id=2cce9836ae8b1bc13223",
+    "/css/svg_styles.css": "/css/svg_styles.css?id=a67bf8083e8547e9ac35",
+    "/css/oficio.css": "/css/oficio.css?id=84ab2333c13b348361bd",
+    "/css/ticket.css": "/css/ticket.css?id=bd4ea85fb6a6011688e1"
+>>>>>>> 5ff2462f5403f9b871641ec5aa0a5b1b7d94f8d0
 }

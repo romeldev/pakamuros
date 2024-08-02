@@ -286,7 +286,7 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
 
         return response()->json($meta);
     }
@@ -730,6 +730,18 @@ class CommonController extends Controller
         //     ];
         // });
         $data['formatos'] = [];
+        return response()->json(['data' => $data]);
+    }
+
+    public function getMetaDocIdentidad(Request $request)
+    {
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function ($item) {
+            return [
+                'value' => $item->IdDocIdentidad,
+                'text' => $item->Descripcion
+            ];
+        });
+
         return response()->json(['data' => $data]);
     }
 

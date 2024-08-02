@@ -11,7 +11,7 @@
                             mdi-magnify
                         </v-icon>
                     </v-btn>
-                    <v-btn color="primary" small rounded @click="clickCrud()">
+                    <v-btn v-if="$canItem('MovimientoHistoria', 'Agregar')" color="primary" small rounded @click="clickCrud()">
                         <v-icon left>mdi-plus</v-icon>
                         Nuevo
                     </v-btn>
@@ -96,10 +96,10 @@
                             <v-list-item @click="clickCrud('show', item)">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)">
+                            <v-list-item v-if="$canItem('MovimientoHistoria', 'Modificar')" @click="clickCrud('edit', item)">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)">
+                            <v-list-item v-if="$canItem('MovimientoHistoria', 'Eliminar')" @click="clickCrud('delete', item)">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>

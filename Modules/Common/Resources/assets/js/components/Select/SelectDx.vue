@@ -49,6 +49,7 @@ export default {
         errorMessages: { type: undefined },
         readonly: { type: Boolean },
         clearable: { type: Boolean },
+        disabled: { type: Boolean },
         IdFuenteFinanciamiento: { type: Number },
     },
 

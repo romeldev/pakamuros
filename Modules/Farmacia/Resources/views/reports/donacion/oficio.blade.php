@@ -81,7 +81,7 @@
             <th class="text-center" width="13%">P.UNIT</th>
             <th class="text-right" width="13%">TOTAL</th>
         </tr>
-        @foreach ($mov->detalles as $detalle)
+        @foreach ($mov->Detalles as $detalle)
             <tr>
                 <td class="style-detalles text-left" width="13%">{{ $detalle->bien->Codigo }}</td>
                 <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
@@ -98,7 +98,7 @@
                 TOTAL:
             </td>
             <td colspan="4" class="style-detalles  align-top text-right">
-                {{ formatMoney($mov->detalles->sum('Total')) }}
+                {{ formatMoney($mov->Detalles->sum('Total')) }}
             </td>
         </tr>
     </table>

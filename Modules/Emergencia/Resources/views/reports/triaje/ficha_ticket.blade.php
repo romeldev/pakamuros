@@ -136,6 +136,20 @@
             <tr>
                 <td>{{ ucwords(mb_convert_case($triaje->servicio->Nombre, MB_CASE_LOWER, "UTF-8")) }}</td>
             </tr>
+
+
+            <tr>
+                <td class="td-firma">
+                    <div class="firma">
+                        {{ $triaje->Usuario->ApellidosNombres }} <br>
+                        
+                        @if( trim($triaje->Usuario->Medico->Colegiatura) !== '' )
+                            CMP: {{ $triaje->Usuario->Medico->Colegiatura }}
+                        @endif
+                    </div>
+                </td>
+            </tr>
+
             <tr class="text-right text-italic">
                 <td>F.Ingreso: {{ $triaje->FechaCreacion->format('d/m/Y H:i') }}</td>
             </tr>
@@ -143,5 +157,20 @@
         </table>
         <br><br><br><br><br><br><br><br><br>.
     </div><!-- fin cuerpo -->
+
+    <style>
+        .td-firma {
+            height: 150px;
+            /* background: rgb(219, 185, 227); */
+            text-align: center;
+            vertical-align: bottom;
+        }
+
+        .firma {
+            display: inline-block;
+            padding: 5px 20px;
+            border-top: 2px dotted black;
+        }
+    </style>
 </body>
 </html>

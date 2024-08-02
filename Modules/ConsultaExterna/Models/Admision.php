@@ -481,7 +481,7 @@ class Admision extends Atencion
 
                 $this->saveDiagnosticos($diagnosticos, $receta);
 
-                $this->saveProcedimientos($detalle->get(), $medico);
+                $this->saveProcedimientos($detalle->get(), $diagnosticos, $medico);
 
                 $this->IdAtencionV  = $atencion->IdAtencion;
                 $this->IdRecetaV    = $request->IdRecetaV;
@@ -492,7 +492,7 @@ class Admision extends Atencion
                 $this->Cita->save();
 
                 // receta a estado despachado
-                $receta->idEstado = 2;
+                $receta->idEstado = Receta::ESTADO_DESPACHO;
                 $receta->save();
 
             }
@@ -515,7 +515,7 @@ class Admision extends Atencion
             AdmisionDiagnostico::create([
                 'IdAtencion'        =>$this->IdAtencion,
                 'IdClasificacionDx' => 1,
-                'IdDiagnostico'     => 15906, //DX Z01.7
+                'IdDiagnostico'     => 15906,
                 'IdSubclasificacionDx'=> 102,
                 'Tipo'              => 'D',
             ]);
@@ -523,7 +523,6 @@ class Admision extends Atencion
 
         foreach ($diagnosticos as $diagnostico) {
 
-            //$IdSubclasificacionDx = $diagnostico->IdSubclasificacionDx;
             $subClasificacionDx   = $diagnostico->subClasificacionDx;
 
             // si DX es Definitivo pasa a Repetitivo
@@ -551,15 +550,18 @@ class Admision extends Atencion
         }
     }
 
-    public function saveProcedimientos($detalle, $medico){
+    public function saveProcedimientos($detalle, $diagnosticos, $medico){
 
         foreach ($detalle as $item) {
+
+            $diagnostico = $diagnosticos->where('IdDiagnostico',$item->idDiagnostico)->first();
 
             AtencionProcedimiento::create([
                 'IdAtencion'    => $this->IdAtencion,
                 'IdProducto'    => $item->idItem,
                 'IdDiagnostico' => $item->idDiagnostico,
                 'CantidadSolicitada'=> $item->CantidadPedida,
+                'IdSubclasificacionDx' => $diagnostico->IdSubclasificacionDx,
                 'CantidadEjecutada' => 0,
                 'Observacion'   => $item->observaciones,
                 'IdResponsable' => $medico->IdEmpleado,
@@ -577,8 +579,11 @@ class Admision extends Atencion
 
     public function saveProcedimientosAdmision($request){
 
+        $medico = Medico::find($request->IdMedicoIngreso);
+
         if(empty($request->IdRecetaV) && $request->OrdenExterna){
 
+            // Diagnosticos que solo estan en los procedimientos
             $idDiagnosticos = array_column($request->Procedimientos, 'IdDiagnostico');
             $idDiagnosticos = array_unique($idDiagnosticos);
 
@@ -605,14 +610,23 @@ class Admision extends Atencion
                 ]);
             }
 
+            // Registro procedimientos
+            $diagnosticos = collect($diagnosticosFiltrados);
             foreach ($request->Procedimientos as $procedimiento) {
+                
+                $idDiagnostico =  $procedimiento['IdDiagnostico'];
+                $diagnostico = $diagnosticos->first(function($diagnostico) use ($idDiagnostico) {
+                    return $diagnostico['IdDiagnostico'] == $idDiagnostico;
+                });
 
                 AtencionProcedimiento::create([
                     'IdAtencion'    => $this->IdAtencion,
                     'IdProducto'    => $procedimiento['IdProducto'],
-                    'IdDiagnostico' => $procedimiento['IdDiagnostico'],
+                    'IdDiagnostico' => $idDiagnostico, //$procedimiento['IdDiagnostico'],
                     'CantidadSolicitada'=> $procedimiento['Cantidad'],
                     'CantidadEjecutada' => 0,
+                    'IdSubclasificacionDx' => $diagnostico['IdSubClasificacionDx'],
+                    'IdResponsable' => $medico->IdEmpleado,
                     'FechaRegistro' => now(),
                 ]);
 

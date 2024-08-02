@@ -219,7 +219,7 @@
                               <td></td>
                               <td>{{ item.paciente.NroHistoriaClinica }}</td>
                               <td class="text-truncate">
-                                {{ item.paciente.ApellidoPaterno + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
+                                {{ item.pacienteNombre }}
                               </td>
                               <td>{{ item.atencion?.forma_pago?.Descripcion ?? '' }}</td>
                               <td class="text-truncate">{{item.fecha_cita}}</td>
@@ -331,7 +331,7 @@ export default {
       IdServicioArchivo: null,
       empleadosTransporte: [],
       empleadosRecepcion: [],
-      message: null,
+      //message: null,
       transferencia: null,
       operadorFiltro: [
           { value : 'ninguno',    text : 'Ninguno'},
@@ -391,7 +391,7 @@ export default {
           { text: 'Servicio Destino'},
           { text: 'Observaciones'},
       ],
-      selectedItems: [],
+      //selectedItems: [],
     };
   },
 
@@ -493,7 +493,7 @@ export default {
             return;
           }
           const res = await axios.post(this.apiResource, {
-            elementos: { ...elementosSeleccionados },
+            historias: { ...elementosSeleccionados },
             formData: { ...this.form }
           });
           if (res.data.message) {
@@ -593,6 +593,7 @@ export default {
       this.clearTransferencia()
       
     },
+
     clearTransferencia(){
       this.form.servicio_destino  = null
       this.origen                 = null
@@ -608,7 +609,8 @@ export default {
       this.item = null
       this.index = null
       this.dialog = false
-    },   
+    }, 
+      
     async getMeta() {
       try {
         this.loadingMeta = true;
@@ -616,7 +618,6 @@ export default {
         this.meta = data;
         this.IdServicioArchivo = data.idArchivoClinico['ValorInt'];
         this.loadedMeta = true;
-        console.log('meta::'+JSON.stringify(this.meta));
       } catch (error) {
         this.$toast("error", error.message);
       } finally {

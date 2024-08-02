@@ -30,7 +30,7 @@ class HistoriaMovimientoResource extends JsonResource
             'forma_pago'                => null,
             'servicio'                  => $destino,
             'servicio_id'               => $servicio_destino->IdServicio,
-            'pacienteNombre'            => $this->ApellidoPaterno.' '.$this->ApellidoMaterno.' '.$this->PrimerNombre,
+            'pacienteNombre'            => $this->FullName,
             'ultimoMovimiento'          => $this->ultimoMovimiento,
         ];
     }

@@ -216,13 +216,8 @@
                                 :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
                                 @click:clear="clearDetail(index)" title="Farmacia" hideStockZero
                                 :search="isNull(item.IdProducto)" />
-                            <ErrorsMsg
-                                :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}.IdProducto`)" />
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                         </template>
-                        <!-- <template #Nombre="{ item }">
-                            <span>{{ item.Nombre }}</span>
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
-                        </template> -->
                         <template #FechaVencimiento="{ item }">
                             <v-text-field dense hide-details="auto" class="rm-inputline" tabindex="-1"
                                 :background-color="detailsColor" v-model="item.FechaVencimiento" :readonly="readonly"
@@ -232,8 +227,8 @@
                         <template #Cantidad="{ item, index }">
                             <v-text-field dense v-mask="'############'" :ref="`cantRef${index}`" hide-details="auto"
                                 class="rm-inputline" append-icon="" :background-color="detailsCantColor"
-                                v-model="item.Cantidad" @keydown.enter="addCleanDetail()" @keyup="changeCantidad(item)"
-                                :readonly="readonly || disabled.Detalles">
+                                v-model="item.Cantidad" @keydown.enter="() => { addCleanDetail(); changeCantidad(item); }"
+                                @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
                             </v-text-field>
                         </template>
                         <template #SaldoGen="{ item }">
@@ -897,7 +892,7 @@ export default {
             }
         },
         handlePacienteExt(data) {
-            this.form.PacienteExt = `${data.apellido_paterno} ${data.apellido_materno} ${data.nombres}`
+            this.form.PacienteExt = `${data.ApellidoPaterno} ${data.ApellidoMaterno} ${data.Nombres}`
         },
         removeDetail(index) {
             let rm = this.form.Detalles.splice(index, 1);
@@ -929,7 +924,14 @@ export default {
             if (valid) return true;
             let res = await this.$refs.stockWarning.open(temps, this.form.IdAlmacen);
             return res;
-        }
+        },
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
+        },
     },
 }
 </script>

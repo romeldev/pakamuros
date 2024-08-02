@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Models;
 
 use Carbon\Carbon;
+use \Illuminate\Validation\ValidationException;
 
 class MovIngreso extends FarmMovimiento
 {
@@ -44,21 +45,32 @@ class MovIngreso extends FarmMovimiento
         $currentDate = Carbon::now()->format('d-m-Y H:i:s');
         $detalles = $this->detalles;
         $idAlmacen = $this->idAlmacenDestino;
-        foreach ($detalles as $detalle) {
+        foreach ($detalles as $key => $detalle) {
             //farmMovimientoDetalleAgregar
-            $saldos = $detallesWithSaldos->where('IdProducto', $detalle->idProducto)->first();
+            $saldos = $detallesWithSaldos->where('IdProducto', $detalle->idProducto)
+            ->where('IdProducto', $detalle->idProducto)
+            ->where('Lote', $detalle->Lote)
+            ->where('FechaVencimiento', $detalle->FechaVencimiento->format('Y-m-d'))
+            ->where('IdTipoSalidaBienInsumo', $detalle->IdTipoSalidaBienInsumo)
+            ->first();
             $saldos = $saldos['DBSaldos'];
             $fechaMinDespacho = Carbon::now()->addDays($param220);
             $saldos = $saldos->where('Lote', $detalle->Lote)->where('FechaVencimiento', $detalle->FechaVencimiento)
                 ->where("Cantidad", ">", 0);
             $saldosPorVencer = $saldos->where('FechaVencimiento', '<=', $fechaMinDespacho->format('Y-m-d'));
             if ($saldosPorVencer->count() != 0) {
-                throw new \Exception("Stock del producto {$detalle->bien->Codigo} está vencido o por vencer");
+                throw ValidationException::withMessages([
+                    "Detalles.$key.Cantidad" => "Stock del producto {$detalle->bien->Codigo} está vencido o por vencer"
+                ]);
+                // throw new \Exception("Stock del producto {$detalle->bien->Codigo} está vencido o por vencer");
             }
             $stockTotal = $saldos->sum('Cantidad');
             if ($stockTotal < $detalle->Cantidad) {
                 $almacenDesc = $this->destino->descripcion;
-                throw new \Exception("Stock insuficiente del Producto Codigo: '{$detalle->bien->Codigo}' en el Almacen: '{$almacenDesc}'");
+                throw ValidationException::withMessages([
+                    "Detalles.$key.Cantidad" => "Stock insuficiente del Producto Codigo: '{$detalle->bien->Codigo}' en el Almacen: '{$almacenDesc}'"
+                ]);
+                // throw new \Exception("Stock insuficiente del Producto Codigo: '{$detalle->bien->Codigo}' en el Almacen: '{$almacenDesc}'");
             }
             Saldo::actualizaSaldosPorProducto(
                 'S',
