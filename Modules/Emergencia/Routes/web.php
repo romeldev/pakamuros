@@ -1,6 +1,6 @@
 <?php
 
-Route::prefix('emergencia')->group(function() {
+Route::prefix('emergencia')->middleware('auth')->group(function() {
 
     Route::get('/common', 'CommonController@index');
 
@@ -40,6 +40,8 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/admisiones/{atencion}/historia', 'AdmisionController@historia');
     Route::post('/admisiones/{atencion}/cerrar-cuenta', 'AdmisionController@cerrarCuenta');
     Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
+    Route::get('/admisiones/buscar/triaje-ingreso', 'AdmisionController@buscarTriajeIngreso');
+    Route::get('/admisiones/buscar/cuenta-origen', 'AdmisionController@buscarCuentaOrigen');
 
     Route::get('/atenciones', 'AtencionController@index');
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
@@ -151,4 +153,11 @@ Route::prefix('emergencia')->group(function() {
 
     // ALERGIAS
     Route::put('/pacientes/{paciente}/alergias', 'PacienteController@saveAlergias');
+
+
+
+    Route::apiResource('/egresos', 'EgresoController')
+        ->parameters(['egresos' => 'egreso'])
+        ->only(['store', 'show', 'destroy']);
+
 });

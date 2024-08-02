@@ -11,9 +11,14 @@ use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\AdmisionBuscarCuentaOrigenRequest;
+use Modules\Emergencia\Http\Requests\AdmisionBuscarTriajeIngresoRequest;
 use Modules\Emergencia\Http\Requests\AdmisionRequest;
+use Modules\Emergencia\Http\Resources\AdmisionBuscarTriajeResource;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
+use Modules\Emergencia\Models\Admision;
+use Modules\Emergencia\Models\Triaje;
 
 class AdmisionController extends Controller
 {
@@ -91,9 +96,9 @@ class AdmisionController extends Controller
             $payload =  [
                 'IdAtencion' => $atencion->IdAtencion,
                 'IdCuenta' => $atencion->IdCuenta,
-                'IdIngreso' => $atencion->triajeIngreso->IdIngreso,
-                'IdTriaje' => $atencion->triajeIngreso->IdTriaje,
-                'Mensaje' => 'Nueva admisión ('.$atencion->IdCuenta.') de emergencia para el triaje ('.$atencion->triajeIngreso->IdTriaje.')',
+                'IdIngreso' => $atencion->TriajeIngreso->IdIngreso,
+                'IdTriaje' => $atencion->TriajeIngreso->IdTriaje,
+                'Mensaje' => 'Nueva admisión ('.$atencion->IdCuenta.') de emergencia para el triaje ('.$atencion->TriajeIngreso->IdTriaje.')',
 
                 'IdEstanciaActual' => $estancia->IdEstancia,
                 'IdServicioActual' => $estancia->IdServicio,
@@ -247,5 +252,18 @@ class AdmisionController extends Controller
         $pdf->setOption('header-html', $viewHeader);
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+
+    public function buscarTriajeIngreso(AdmisionBuscarTriajeIngresoRequest $request)
+    {
+        $admision = Admision::buildFromTriajeIngreso($request->IdTriaje);
+        return new AtencionFormResource($admision);
+    }
+
+    public function buscarCuentaOrigen(AdmisionBuscarCuentaOrigenRequest $request)
+    {
+        $admision = Admision::buildFromCuentaOrigen($request->IdCuenta);
+        return new AtencionFormResource($admision);
+
     }
 }

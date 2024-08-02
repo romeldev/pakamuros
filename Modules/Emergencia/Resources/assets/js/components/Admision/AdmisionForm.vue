@@ -11,22 +11,8 @@
                     <v-col cols="12" class="d-flex">
                         <v-icon left v-if="icon">{{icon}}</v-icon>
                         {{ title }}
-                        <v-chip color="success" outlined
-                            v-if="form.IdCuentaAtencion"
-                            class="ml-3 mt-1"
-                        >
-                            CTA: {{form.IdCuentaAtencion}}
-                        </v-chip>
-
-                        <BuscarTriaje
-                            ref="BuscarTriaje"
-                            @loaded="handleBuscarTriaje"
-                            :form="form"
-                            :paciente.sync="paciente"
-                        />
-
                         <v-spacer></v-spacer>
-                        <v-btn icon @click="closeForm()">
+                        <v-btn icon @click="close()">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </v-col>
@@ -66,11 +52,68 @@
                                             @change="changeTipoServicio()"
                                         ></v-select>
                                     </v-col>
+
+                                    <!-- IdTriajeIngreso (solo emergencia) -->
+                                    <v-col cols="12" v-if="form.IdTipoServicio===2">
+                                        <v-text-field dense outlined
+                                            style="background-color: rgba(213, 141, 149, 0.3);"
+                                            label="Triaje de ingreso"
+                                            v-model="form.IdTriajeIngreso"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdTriajeIngreso')"
+                                            :error-messages="form.errors.get('IdTriajeIngreso')"
+                                            @keypress.enter="onBuscarTriajeIngreso()"
+                                            :loading="searchingTriajeIngreso"
+                                            :disabled="_disabledTriaje"
+                                        >
+                                            <template #append>
+                                                <v-btn icon small v-if="action==='create' && triajeIngresoEncontrado===false"
+                                                    @click="onBuscarTriajeIngreso()"
+                                                >
+                                                    <v-icon>mdi-magnify</v-icon>
+                                                </v-btn>
+                                                <v-btn icon small v-if="action==='create' && triajeIngresoEncontrado===true"
+                                                    @click="onRemoveTriajeIngreso()"
+                                                >
+                                                    <v-icon>mdi-delete</v-icon>
+                                                </v-btn>
+                                            </template>
+                                        </v-text-field>
+                                    </v-col>
+
+                                    <!-- IdCuentaOrigen -->
+                                    <v-col cols="12" v-if="form.IdTipoServicio===3">
+                                        <v-text-field dense outlined
+                                            style="background-color: rgba(186, 222, 251, 0.3);"
+                                            label="Cuenta de origen"
+                                            v-model="form.IdCuentaOrigen"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdCuentaOrigen')"
+                                            :error-messages="form.errors.get('IdCuentaOrigen')"
+                                            @keypress.enter="onBuscarCuentaOrigen()"
+                                            :loading="searchingCuentaOrigen"
+                                            :disabled="_disabledCuentaOrigen"
+                                        >
+                                            <template #append>
+                                                <v-btn icon small v-if="action==='create' && cuentaOrigenEncontrada===false"
+                                                    @click="onBuscarCuentaOrigen()"
+                                                >
+                                                    <v-icon>mdi-magnify</v-icon>
+                                                </v-btn>
+                                                <v-btn icon small v-if="action==='create' && cuentaOrigenEncontrada===true"
+                                                    @click="onRemoveCuentaOrigen()"
+                                                >
+                                                    <v-icon>mdi-delete</v-icon>
+                                                </v-btn>
+                                            </template>
+                                        </v-text-field>
+                                    </v-col>
+                                    
                                     <!-- IdOrigenAtencion -->
                                     <v-col cols="12">
                                         <v-select dense outlined
                                             :items="_origenesAtencion"
-                                            label="Origen de atencion"
+                                            label="Origen"
                                             v-model="form.IdOrigenAtencion"
                                             hide-details="auto"
                                             :error="form.errors.has('IdOrigenAtencion')"
@@ -78,6 +121,7 @@
                                             @change="changeOrigenAtencion()"
                                         ></v-select>
                                     </v-col>
+                                    
                                     <!-- IdServicioIngreso -->
                                     <v-col cols="12">
                                         <v-autocomplete dense outlined
@@ -89,7 +133,6 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdServicioIngreso')"
                                             :error-messages="form.errors.get('IdServicioIngreso')"
-                                            @change="handleServicioIngreso"
                                         ></v-autocomplete>
                                     </v-col>
                                     <!-- IdMedicoIngreso -->
@@ -207,6 +250,17 @@
                                                     :error-messages="form.errors.get('IdTipoFinanciamiento')"
                                                 ></v-select>
                                             </v-col>
+                                            <!-- IdCuenta -->
+                                            <v-col cols="12">
+                                                <v-text-field dense outlined
+                                                    label="Cuenta"
+                                                    v-model="form.IdCuenta"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdCuenta')"
+                                                    :error-messages="form.errors.get('IdCuenta')"
+                                                    disabled
+                                                ></v-text-field>
+                                            </v-col>
                                             <v-col cols="12" v-if="form.IdFuenteFinanciamiento===3">
                                                 <InfoFiliacion :info="form.Filiacion" />
                                                 <span class="text-caption red--text pl-3"
@@ -228,7 +282,7 @@
                                         <v-spacer></v-spacer>
                                         <v-btn color="#339DBF" x-small rounded outlined
                                             @click="openBuscarReferencia()"
-                                            v-if="showBtnRefcon"
+                                            v-if="_showBtnRefcon"
                                         >
                                             <v-icon small>mdi-magnify</v-icon>REFCON
                                         </v-btn>
@@ -318,7 +372,7 @@
                     </v-col>
 
                     <!-- CAUSAS EXTERNAS DE MORBILIDAD (solo emergencia)-->
-                    <v-col cols="12" v-if="form.IdTipoServicio === 2">
+                    <v-col cols="12" v-show="form.IdTipoServicio === 2">
                         <AtencionCausasEM
                             ref="AtencionCausasEM"
                             :form="form"
@@ -380,7 +434,6 @@
 
 <script>
 import AtencionCausasEM from './AdmisionCausasEM.vue'
-import BuscarTriaje from './BuscarTriaje.vue'
 
 import InfoPaciente from '@moduleCE/components/Admision/InfoPaciente.vue'
 import InfoFiliacion from '@moduleCE/components/Admision/InfoFiliacion.vue'
@@ -394,8 +447,6 @@ import { mapState } from 'vuex'
 export default {
     components: {
         AtencionCausasEM,
-        BuscarTriaje,
-
         InfoPaciente,
         InfoFiliacion,
         PacienteForm,
@@ -413,22 +464,22 @@ export default {
 
             IdAtencion: null,
             form: new Form({
-                IdTipoServicio: 2,
+                IdTipoServicio: null,
                 TieneTriaje: false,
-                IdTriaje: null,
+                IdTriajeIngreso: null,
                 IdPaciente: null,
                 // ATENCION
                 IdAtencion: null,
-                IdCuentaAtencion: null,
+                IdCuenta: null,
                 IdOrigenAtencion: null,
                 IdServicioIngreso: null,
                 FechaHoraIngreso: null,
                 IdMedicoIngreso: null,
                 Edad: null,
-                IdTipoEdad: 1, //años
+                IdTipoEdad: null, //años
                 IdTipoSexo: null,
                 RecienNacido: null,
-                IdTipoGravedad: 1,
+                IdTipoGravedad: null,
                 NombreAcompaniante: null,
 
                 // FINANCIAMIENTO
@@ -452,20 +503,20 @@ export default {
                 EsObservacionEmergencia: null,
 
                 // Causas externas de morvilidad
-                IdCausaExternaMorbilidad: null,
-                IdLugarEvento: null,
-                IdTipoEvento: null,
-                IdSeguridad: null,
-                IdRelacionAgresorVictima: null,
-                IdClaseAccidente: null,
-                IdTipoVehiculo: null,
-                IdTipoTransporte: null,
-                IdUbicacionLesionado: null,
-                IdPosicionLesionadoALAB: null,
-                IdGrupoOcupacionalALAB: null,
-                IdTipoAgenteAGAN: null,
-
-                
+                Causas: {
+                    IdCausaExternaMorbilidad: null,
+                    IdLugarEvento: null,
+                    IdTipoEvento: null,
+                    IdSeguridad: null,
+                    IdRelacionAgresorVictima: null,
+                    IdClaseAccidente: null,
+                    IdTipoVehiculo: null,
+                    IdTipoTransporte: null,
+                    IdUbicacionLesionado: null,
+                    IdPosicionLesionadoALAB: null,
+                    IdGrupoOcupacionalALAB: null,
+                    IdTipoAgenteAGAN: null,
+                },
 
                 Paciente: {
                     IdPaciente: null,
@@ -497,6 +548,7 @@ export default {
                 IdEstadoFua: null,
 
                 DiagnosticosIngreso: [],
+                IdCuentaOrigen: null,
             }),
 
             servicioIngreso: null,
@@ -532,6 +584,12 @@ export default {
             deudasText: null,
 
             generandoFua: false,
+
+            searchingTriajeIngreso: null,
+            triajeIngresoEncontrado: false, // bloquea buscar nuevo triaje
+
+            searchingCuentaOrigen: null,
+            cuentaOrigenEncontrada: false, // bloquea buscar nueva cuenta origen
         }
     },
 
@@ -542,7 +600,7 @@ export default {
 
     computed: {
         tieneTriaje() {
-            return !!this.form.IdTriaje
+            return !!this.form.IdTriajeIngreso
         },
         ...mapState({
             tiposServicios: (state) => state.repo.maestras.tiposServicios,
@@ -605,10 +663,10 @@ export default {
             }
         },
 
-        showBtnRefcon() {
+        _showBtnRefcon() {
             // OrigenAtencion=Referencia, FuenteFinanciamiento=SIS
             return ['create', 'edit'].includes(this.action)
-                && this.form.IdOrigenAtencion==21
+                && (this.form.IdOrigenAtencion==21 || this.form.IdOrigenAtencion==33)
                 && this.form.IdFuenteFinanciamiento==3
                 // && this._adscriptoOtroEstab
                 && !this._tieneIdReferencia
@@ -616,7 +674,31 @@ export default {
 
         _servicioIngreso() {
             return this.servicios.find(x => x.IdServicio == this.form.IdServicioIngreso)
-        }
+        },
+
+        _disabledTriaje() {
+            if(this.action=='create' && this.triajeIngresoEncontrado===true || this.searchingTriajeIngreso) {
+                return true
+            }
+
+            if(this.action=='edit') {
+                return true
+            }
+
+            return false
+        },
+
+        _disabledCuentaOrigen() {
+            if(this.action=='create' && this.cuentaOrigenEncontrada===true || this.searchingCuentaOrigen) {
+                return true
+            }
+
+            if(this.action=='edit') {
+                return true
+            }
+
+            return false
+        },
     },
 
     methods: {
@@ -750,84 +832,22 @@ export default {
             }
         },
 
-        async handleBuscarTriaje({item}) {
-
-            if(item==null)  return false
-
-            if(item.TipoAtencion == 3){ // TRIAJE CON ALTA DIRECTA
-                this.$toast('warning', 'La atencion en triaje tiene alta directa y no requiere admision', {position: "toast-top-center"})
-                return false
-            }
-
-            this.form.clear()
-            this.form.reset()
-            this.paciente = {}
-            this.form.TieneTriaje = true
-            this.form.IdTriaje = item.IdTriaje
-            this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
-            this.form.IdOrigenAtencion = item.IdOrigenAtencion
-            this.form.IdServicioIngreso = item.IdServicio
-            this.form.IdTipoGravedad = item.IdTipoGravedad
-
-            this.form.IdEspecialidad = item.IdEspecialidad
-            this.form.EsObservacionEmergencia = item.EsObservacionEmergencia
-
-            this.form.NombreAcompaniante = item.AcompanianteNombre
-            this.form.IdCausaExternaMorbilidad = item.IdCausaExternaMorbilidad
-            this.form.IdMedicoIngreso = item.IdMedico
-
-            this.$refs.AtencionCausasEM.loadDataSelects()
-
-            this.form.IdEstadoCuenta = 1 // ABIERTO
-            this.form.IdEstadoAtencion = 1 // REGISTRADO
-
-            this.form.DiagnosticosIngreso = item.Diagnosticos
-
-            if(item.Paciente) {
-                this.form.Paciente = item.Paciente
-                this.form.IdPaciente = item.Paciente.IdPaciente
-                this.form.IdTipoEdad = item.Paciente.IdTipoEdad
-                this.form.Edad = item.Paciente.Edad
-                this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
-            }else {
-                const payload = {
-                    IdDocIdentidad: item.IdDocIdentidad,
-                    NroDocumento: item.NroDocumento,
-                    ApellidoMaterno: item.ApellidoMaterno,
-                    ApellidoPaterno: item.ApellidoPaterno,
-                    Nombres: item.Nombres,
-                    IdTipoEdad: item.IdTipoEdad,
-                    Edad: item.Edad,
-                    IdTipoSexo: item.IdTipoSexo,
-                }
-                this.$refs.PacienteForm.open({action: 'create', item: null, payload})
-            }
-        },
 
         handlePacienteForm({action, item}) {
             this.setPaciente(item)
         },
 
-
-        // TODO: deprecated, ya no se usa pero en backend marcar IdEspecialidad and EsObservacionEmergencia
-        handleServicioIngreso() {
-            this.form.IdMedicoIngreso = null
-
-            const servicio = this.serviciosIngreso.find(x => x.IdServicio == this.form.IdServicioIngreso)
-
-            this.form.IdEspecialidad = servicio.IdEspecialidad
-            this.form.EsObservacionEmergencia = servicio.EsObservacionEmergencia
-
-            this.form.CodigoPrestacion = this.servicioSeleccionado.FuaCodigoPrestacion
-        },
-
         changeTipoServicio() {
+            this.form.IdCuentaOrigen = null
             this.form.IdOrigenAtencion = null
             this.form.IdServicioIngreso = null
             this.form.IdMedicoIngreso = null
             this.form.IdTipoGravedad = null
             this.changeOrigenAtencion()
             this.clearMorvilidad()
+
+            this.form.IdTriajeIngreso = null
+            this.form.IdCuentaOrigen = null
         },
 
         changeOrigenAtencion() {
@@ -852,7 +872,7 @@ export default {
             this.form.IdTipoAgenteAGAN = null
         },
 
-        openForm({action='create', item=null, index=null}){
+        open({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
 
@@ -868,6 +888,7 @@ export default {
                 this.IdAtencion = item.IdAtencion
                 this.getItem()
             }else{
+                this.form.IdTipoServicio = item?.IdTipoServicio || null
                 this.form.IdEstadoCuenta = 1 // ABIERTO
                 this.form.IdEstadoAtencion = 1 // REGISTRADO
                 this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
@@ -876,12 +897,14 @@ export default {
             !this.loadedMeta && this.getMeta()
         },
 
-        closeForm(){
+        close(){
             this.form.clear()
             this.form.reset()
             this.paciente = {}
             this.deudasText = null
             this.dialog = false
+            this.triajeIngresoEncontrado = false
+            this.cuentaOrigenEncontrada = false
         },
 
         async getMeta() {
@@ -937,7 +960,7 @@ export default {
                     this.$toast('info', 'Admision Eliminada!')
                     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
                 }
-                this.closeForm()
+                this.close()
             } catch (error) {
                 if( !error.response || (error.response && error.response.status!=422)){
                     this.$toast('error', error.message)
@@ -994,6 +1017,95 @@ export default {
             } finally {
                 this.cerrandoCuenta = false
             }
+        },
+
+        async onBuscarTriajeIngreso() {
+            try {
+                this.searchingTriajeIngreso = true
+                const { data } = await axios.get(`/emergencia/admisiones/buscar/triaje-ingreso?IdTriaje=${this.form.IdTriajeIngreso}`)
+                
+                let admision = data.data
+                admision.FechaHoraIngreso = this.$moment(admision.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
+                this.form.fill(admision)
+
+                if(!admision.IdPaciente) {
+                    const payload = admision.PacientePayload
+                    this.$refs.PacienteForm.open({action: 'create', item: null, payload})
+                }
+
+                this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+
+                this.triajeIngresoEncontrado = true 
+            } catch (err) {
+                if(err.response.status===422) {
+                    const errors = err.response.data.errors
+                    let messages = []
+                    Object.keys(errors).forEach(key => {
+                        console.log(errors[key].forEach( x => messages.push(x)))
+                    });
+                    this.$toast('warning', messages.join('<br>'), { position: 'toast-top-center' })              
+                }else {
+                    this.$toast('error', 'Ocurrió un error al buscar el triaje')
+                }
+            } finally {
+                this.searchingTriajeIngreso = false
+            }
+        },
+
+        async onRemoveTriajeIngreso() {
+            const tmp = JSON.parse(JSON.stringify(this.form.data()))
+            this.form.clear()
+            this.form.reset();
+            this.form.IdTipoServicio = tmp.IdTipoServicio
+            this.form.IdEstadoCuenta = 1 // ABIERTO
+            this.form.IdEstadoAtencion = 1 // REGISTRADO
+            this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
+            this.triajeIngresoEncontrado = false
+        },
+
+        async onBuscarCuentaOrigen() {
+            try {
+                this.searchingCuentaOrigen = true
+                const { data } = await axios.get(`/emergencia/admisiones/buscar/cuenta-origen?IdCuenta=${this.form.IdCuentaOrigen}`)
+                
+                let admision = data.data
+                admision.FechaHoraIngreso = this.$moment(admision.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
+                this.form.fill(admision)
+
+                // consultar filiacion por IdPaciente
+                this.consultaFiliacionSis(admision.IdPaciente)
+                this.cuentaOrigenEncontrada = true
+                
+                // if(!admision.IdPaciente) {
+                //     const payload = admision.PacientePayload
+                //     this.$refs.PacienteForm.open({action: 'create', item: null, payload})
+                // }
+                // this.triajeIngresoEncontrado = true 
+            } catch (err) {
+                if(err.response.status===422) {
+                    const errors = err.response.data.errors
+                    let messages = []
+                    Object.keys(errors).forEach(key => {
+                        console.log(errors[key].forEach( x => messages.push(x)))
+                    });
+                    this.$toast('warning', messages.join('<br>'), { position: 'toast-top-center' })              
+                }else {
+                    this.$toast('error', 'Ocurrió un error al buscar la cuenta de origen')
+                }
+            } finally {
+                this.searchingCuentaOrigen = false
+            }
+        },
+
+        async onRemoveCuentaOrigen() {
+            const tmp = JSON.parse(JSON.stringify(this.form.data()))
+            this.form.clear()
+            this.form.reset();
+            this.form.IdTipoServicio = tmp.IdTipoServicio
+            this.form.IdEstadoCuenta = 1 // ABIERTO
+            this.form.IdEstadoAtencion = 1 // REGISTRADO
+            this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
+            this.cuentaOrigenEncontrada = false
         },
     }
 }

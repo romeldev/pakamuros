@@ -2,7 +2,7 @@ export default {
     // icon: "mdi-ambulance",
     icon: "img-ambulancia",
     clave: "KE",
-    title: "Emergencia",
+    title: "Emergencia Hospitalización",
     items: [
         {
             // icon: "mdi-stethoscope",

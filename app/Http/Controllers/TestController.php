@@ -11,6 +11,7 @@ use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Models\EvolucionActual;
+use Modules\Emergencia\Models\Ingreso;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\Egreso24;
@@ -26,6 +27,11 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+        $ingreso = Ingreso::find(44077);
+
+        dd($ingreso->Triaje->Atencion);
+
         // $atencion = Atencion::find(565112);
         // dd($atencion->Evoluciones->count(), $atencion->UltimaEvolucion->toArray(), $atencion->EvolucionActual);
 

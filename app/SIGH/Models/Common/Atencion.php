@@ -112,6 +112,8 @@ class Atencion extends ModelSIGH
 
         // (new)
         'IdFua',
+        'IdCuentaOrigen',
+        'IdTriajeIngreso',
     ];
 
     protected $casts = [
@@ -158,6 +160,10 @@ class Atencion extends ModelSIGH
         'AlturaUterina' => 'float',
         'CondicionMaterna' => 'integer',
         'OrdenExterna' => 'boolean',
+
+        // (new)
+        'IdCuentaOrigen' => 'integer',
+        'IdTriajeIngreso' => 'integer',
     ];
 
     protected $appends = [
@@ -375,9 +381,14 @@ class Atencion extends ModelSIGH
         return $this->hasOne(TriajeCe::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
+    // public function triajeIngreso()
+    // {
+    //     return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    // }
+
     public function triajeIngreso()
     {
-        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+        return $this->belongsTo(Triaje::class, 'IdTriajeIngreso', 'IdTriaje')->withDefault();
     }
 
     public function signosVitalesEnf()

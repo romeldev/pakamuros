@@ -28,6 +28,7 @@ class AtencionResource extends JsonResource
             'FechaNacimiento' => $this->Paciente->FechaNacimiento,
             'FechaIngreso' => $this->FechaIngreso,
             'FechaEgreso' => $this->FechaEgreso,
+            'TieneEgreso' => $this->TieneEgreso,
 
             // 'IdServicioActual' => $this->IdServicioEgreso,
             // 'IdEspecialidadActual' => $this->ServicioEgreso->IdEspecialidad,
@@ -58,6 +59,7 @@ class AtencionResource extends JsonResource
 
             // CALCULADOS
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
+            'FechaHoraEgreso' => $this->FechaHoraEgreso,
 
             // RELACIONES
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,

@@ -32,16 +32,15 @@ class AdmisionRequest extends FormRequest
             'IdOrigenAtencion' => 'required',
             'IdServicioIngreso' => 'required',
             'IdMedicoIngreso' => 'required',
-            'IdTipoGravedad' => 'required',
             'IdFuenteFinanciamiento' => 'required',
             'IdTipoFinanciamiento' => 'required',
-            // 'IdCausaExternaMorbilidad' => 'required',
             'IdTipoEdad' => 'required',
             'Edad' => 'required|integer|gte:0',
         ];
 
         if($this->IdTipoServicio === TipoServicio::EMERGENCIA) {
-            $rules['IdCausaExternaMorbilidad'] = 'required';
+            $rules['IdTipoGravedad'] = 'required';
+            $rules['Causas.IdCausaExternaMorbilidad'] = 'required';
         }
 
         if( in_array($this->IdOrigenAtencion, $refOrigenes) ){

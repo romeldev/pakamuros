@@ -22,7 +22,7 @@ class AtencionFormResource extends JsonResource
 
             // ATENCION
             'IdAtencion' => $this->IdAtencion,
-            'IdCuentaAtencion' => $this->IdCuentaAtencion,
+            'IdCuenta' => $this->IdCuenta,
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
@@ -30,7 +30,7 @@ class AtencionFormResource extends JsonResource
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'Edad' => $this->Edad,
             'IdTipoEdad' => $this->IdTipoEdad,
-            'IdTipoSexo' => $this->paciente->IdTipoSexo,
+            'IdTipoSexo' => $this->Paciente->IdTipoSexo,
             'RecienNacido' => $this->DatosAdicionales->RecienNacido,
             'IdCamaIngreso' => $this->IdCamaIngreso,
             'IdTipoGravedad' => $this->IdTipoGravedad,
@@ -54,26 +54,27 @@ class AtencionFormResource extends JsonResource
             'EstablecimientoOrigen' => $this->getEstablecimientoOrigen(),
             'FechaReferencia' => $this->DatosAdicionales->FechaReferencia,
 
-            // 'IdTriajeIngreso' => $this->triajeIngreso->id,
-            'IdTriaje' => $this->triajeIngreso->IdTriaje,
+            // 'IdTriaje' => $this->triajeIngreso->IdTriaje,
 
             // Control
             'IdEspecialidad' => $this->IdEspecialidadMedico,
             'EsObservacionEmergencia' => $this->servicioIngreso->EsObservacionEmergencia,
 
             // Causas externas de morvilidad
-            'IdCausaExternaMorbilidad' => $this->atencionEmergencia->IdCausaExternaMorbilidad,
-            'IdLugarEvento' => $this->atencionEmergencia->IdLugarEvento,
-            'IdTipoEvento' => $this->atencionEmergencia->IdTipoEvento,
-            'IdSeguridad' => $this->atencionEmergencia->IdSeguridad,
-            'IdRelacionAgresorVictima' => $this->atencionEmergencia->IdRelacionAgresorVictima,
-            'IdClaseAccidente' => $this->atencionEmergencia->IdClaseAccidente,
-            'IdTipoVehiculo' => $this->atencionEmergencia->IdTipoVehiculo,
-            'IdTipoTransporte' => $this->atencionEmergencia->IdTipoTransporte,
-            'IdUbicacionLesionado' => $this->atencionEmergencia->IdUbicacionLesionado,
-            'IdPosicionLesionadoALAB' => $this->atencionEmergencia->IdPosicionLesionadoALAB,
-            'IdGrupoOcupacionalALAB' => $this->atencionEmergencia->IdGrupoOcupacionalALAB,
-            'IdTipoAgenteAGAN' => $this->atencionEmergencia->IdTipoAgenteAGAN,
+            'Causas' => [
+                'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,
+                'IdLugarEvento' => $this->AtencionEmergencia->IdLugarEvento,
+                'IdTipoEvento' => $this->AtencionEmergencia->IdTipoEvento,
+                'IdSeguridad' => $this->AtencionEmergencia->IdSeguridad,
+                'IdRelacionAgresorVictima' => $this->AtencionEmergencia->IdRelacionAgresorVictima,
+                'IdClaseAccidente' => $this->AtencionEmergencia->IdClaseAccidente,
+                'IdTipoVehiculo' => $this->AtencionEmergencia->IdTipoVehiculo,
+                'IdTipoTransporte' => $this->AtencionEmergencia->IdTipoTransporte,
+                'IdUbicacionLesionado' => $this->AtencionEmergencia->IdUbicacionLesionado,
+                'IdPosicionLesionadoALAB' => $this->AtencionEmergencia->IdPosicionLesionadoALAB,
+                'IdGrupoOcupacionalALAB' => $this->AtencionEmergencia->IdGrupoOcupacionalALAB,
+                'IdTipoAgenteAGAN' => $this->AtencionEmergencia->IdTipoAgenteAGAN,
+            ],
 
 
             'Paciente' => new PacienteResource($this->Paciente),
@@ -94,6 +95,20 @@ class AtencionFormResource extends JsonResource
                     'Tipo' => $dx->Tipo->Descripcion,
                 ];
             }),
+
+            'PacientePayload' => [
+                'IdDocIdentidad' => $this->TriajeIngreso->Ingreso->IdDocIdentidad,
+                'NroDocumento' => $this->TriajeIngreso->Ingreso->NroDocumento,
+                'ApellidoMaterno' => $this->TriajeIngreso->Ingreso->ApellidoMaterno,
+                'ApellidoPaterno' => $this->TriajeIngreso->Ingreso->ApellidoPaterno,
+                'Nombres' => $this->TriajeIngreso->Ingreso->Nombres,
+                'IdTipoEdad' => $this->TriajeIngreso->Ingreso->IdTipoEdad,
+                'Edad' => $this->TriajeIngreso->Ingreso->Edad,
+                'IdTipoSexo' => $this->TriajeIngreso->Ingreso->IdTipoSexo,
+            ],
+
+            'IdTriajeIngreso' => $this->IdTriajeIngreso,
+            'IdCuentaOrigen' => $this->IdCuentaOrigen,
         ];
     }
 

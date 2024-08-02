@@ -123,8 +123,9 @@
                     {{ item.ServicioActual | capitalize }}
                 </template>
 
-                <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
-                    <v-icon color="green" v-if="item.LlegoAlServicio" small>mdi-check</v-icon>
+                <template v-slot:[`item.Recibido`]="{ item }" >
+                    <v-icon color="green" v-if="item.Recibido" title="Confirmado">mdi-check-bold</v-icon>
+                    <v-icon color="error" v-else title="Pendiente">mdi-clock-outline</v-icon>
                 </template>
 
                 <template v-slot:[`item.EstadoCuenta`]="{ item }" >
@@ -143,6 +144,32 @@
                     <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Hoja de Filiación">
                         <v-icon small>mdi-file-pdf-box</v-icon>
                     </v-btn>
+                </template>
+
+                <template v-slot:[`item.Egreso`]="{ item }" >
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn x-small
+                                :class="item.TieneEgreso? 'success': ''"
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                Egreso
+                                <v-icon right>mdi-arrow-top-right</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense class="py-0">
+                            <v-list-item @click="openEgresoForm('create', item)" v-if="!item.TieneEgreso">
+                                <v-list-item-title>Generar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="openEgresoForm('edit', item)" v-if="item.TieneEgreso">
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="openEgresoForm('delete', item)" v-if="item.TieneEgreso">
+                                <v-list-item-title>Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -200,6 +227,8 @@
                         <v-icon small>mdi-table</v-icon>
                     </v-btn>
 
+                    
+
                 </template>
             </v-data-table>
         </v-card-text>
@@ -224,19 +253,21 @@
         <BrazaleteDoc ref="don_mdl_rep_vw" />
 
         <FuaForm ref="FuaForm" />
+        <EgresoForm ref="EgresoForm" />
     </v-card>
-
 </template>
 
 <script>
 import {mapState} from 'vuex'
 import BrazaleteDoc from "@moduleHosp/components/admision/BrazaleteDoc";
 import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
+import EgresoForm from './EgresoForm.vue'
 
 export default {
     components: {
         BrazaleteDoc,
-        FuaForm
+        FuaForm,
+        EgresoForm,
     },
     data() {
         return {
@@ -266,18 +297,18 @@ export default {
             ],
 
             headers: [
-                { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
-                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
+                { text: 'Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Historia', value: 'NumeroHistoria' },
-                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'Historia', value: 'NumeroHistoria' },
+                { text: 'Archivo', value: 'NumeroArchivo' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
-                { text: 'Llego AS', value: 'LlegoAlServicio' },
+                { text: 'Recibido', value: 'Recibido' },
                 { text: 'Financ.', value: 'Plan' },
                 { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
-                // { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Usuario', value: 'UsuarioCrea' },
                 { text: 'Filiacion', value: 'Filiacion' },
+                { text: 'Egreso', value: 'Egreso', align: 'center' },
                 { text: '', value: 'actions', width: 140, align: 'center' },
             ],
 
@@ -335,6 +366,18 @@ export default {
     },
 
     methods: {
+        openEgresoForm(action, item) {
+
+            
+
+
+            this.$refs.EgresoForm.open({action, item})
+        },
+
+        handleEgresoForm(data) {
+
+        },
+
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
@@ -383,6 +426,13 @@ export default {
 
 
         clickCrud(action='create', item=null, index=null) {
+
+            if(action==='create') {
+                item = {
+                    IdTipoServicio: this.form.IdTipoServicio,
+                }
+            }
+
             this.$emit('click:crud', {action, item, index})
         },
 

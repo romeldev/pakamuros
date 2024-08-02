@@ -31,7 +31,6 @@ class AtencionAlta extends ModelSIGH
         'FechaIngreso' => 'date',
     ];
 
-    
     public function getRecomendacionesAttribute()
     {
         return $this->attributes['RecomendacionesyTratamiento'];
@@ -51,7 +50,6 @@ class AtencionAlta extends ModelSIGH
     {
         $this->attributes['ProcQuirurgicos'] = $value;
     }
-
 
     public function atencion()
     {

@@ -152,34 +152,23 @@ class AtencionAdmin extends Atencion {
     // OK
     public function saveTriaje($request)
     {
-        if(!$request->IdTriaje) return;
+        // if(!$request->IdTriaje) return;
 
-        $triaje = Triaje::with([
-            'TriajeDiagnosticos.Diagnostico',
-            'TriajeDiagnosticos.SubclasificacionDx',
-            'Ingreso.SignosVitales'
-        ])->find($request->IdTriaje);
+        // $triaje = Triaje::find($request->IdTriaje);
 
-        // 1. Copiamos los diagnosticos de triaje a la atencion
-        $subClasificacionesDx = SubClasificacionDx::where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->get();
-        $atencionDiagnosticos = $triaje->triajeDiagnosticos->map(function($dx) use($subClasificacionesDx) {
-            $subClasificacionDx = $subClasificacionesDx->firstWhere('IdSubclasificacionDx', $dx->IdSubclasificacionDx);
-            return new AtencionDiagnostico([
-                'IdDiagnostico' => $dx->IdDiagnostico,
-                'IdSubclasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
-                'IdClasificacionDx' => $subClasificacionDx->IdClasificacionDx,
-                'idordenDx' => $dx->IdOrdenDx,
-                'GrupoHIS' => 0,
-                'SubGrupoHIS' => 0,
-            ]);
-        });
+        // if(!$triaje) return;
+
+        // TODO: deprecated, ya no se usa porque se guarda en la tabla Atenciones.IdTriajeIngreso
+        // $triaje->IdAtencion = $this->IdAtencion;
+        // $triaje->save();
+
+        
+        $triaje = $this->TriajeIngreso;
 
 
-        $this->atencionDiagnosticos()->where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->delete();
-        $this->atencionDiagnosticos()->saveMany($atencionDiagnosticos);
-
-        $triaje->IdAtencion = $this->IdAtencion;
-        $triaje->save();
+        if(!$triaje->IdTriaje){
+            return;
+        }
 
         // 1. Copiar los signos vitales a los de enfermeria
         $this->copySvToEnfermeria($triaje->Ingreso->SignosVitales);
@@ -370,7 +359,7 @@ class AtencionAdmin extends Atencion {
         $this->IdTipoCondicionAlServicio = null;
         $this->IdServicioIngreso = $request->IdServicioIngreso;
         $this->IdMedicoIngreso = $request->IdMedicoIngreso;
-        $this->IdEspecialidadMedico = $request->IdEspecialidad;
+        $this->IdEspecialidadMedico = $this->ServicioIngreso->IdEspecialidad;
         $this->IdOrigenAtencion = $request->IdOrigenAtencion;
         $this->IdTipoEdad = $request->IdTipoEdad;
         // $this->IdFormaPago = $request->IdTipoFinanciamiento;
@@ -383,6 +372,9 @@ class AtencionAdmin extends Atencion {
         if($this->EstanciaFinal->IdEstancia) {
             $this->IdServicioEgreso = $this->EstanciaFinal->IdServicio;
         }
+
+        $this->IdCuentaOrigen = $request->IdCuentaOrigen;
+        $this->IdTriajeIngreso = $request->IdTriajeIngreso;
 
         $this->save();
     }
