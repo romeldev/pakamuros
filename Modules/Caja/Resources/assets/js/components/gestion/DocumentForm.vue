@@ -252,7 +252,7 @@
                     </v-col>
                     <v-spacer></v-spacer>
                     <v-col cols="4" md="1">
-                        <v-text-field class="rm-inputline" v-model="form.SubTotal" label="SubTotal" min="0" dense
+                        <v-text-field class="rm-inputline" v-model="subTotalCalc" label="SubTotal" min="0" dense
                             hide-details type="number" readonly>
                         </v-text-field>
                     </v-col>
@@ -434,6 +434,9 @@ export default {
             total = parseFloat(total).toFixed(2);
             this.form.Efectivo = total;
             return total;
+        },
+        subTotalCalc(){
+            return this.total - this.igv;
         },
         docReglas() {
             if (this.form.fact_doc_id && this.meta['tipos_documento']) {
