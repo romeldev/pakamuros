@@ -43,8 +43,10 @@ class DocumentController extends Controller
         $igv = $igv ?? 0;
         $igv_medicamento = (float)Parametros::findKey('FACTURACION.IGV_MEDICAMENTO');
         $igv_medicamento = $igv_medicamento ?? 0;
-
-        $igvCal = $igv > 0 ? ($totalCal * $igv) : ($totalCal * $igv_medicamento);
+        $igvCal = $totalCal * $igv;
+        if (isset($request->IdPreventa) && $request->IdPreventa > 0) {
+            $igvCal = $totalCal * $igv_medicamento;
+        }
         $igvCal = round($igvCal, 2);
         $subTotal = $totalCal - $igvCal;
         $subTotal = round($subTotal, 2);
