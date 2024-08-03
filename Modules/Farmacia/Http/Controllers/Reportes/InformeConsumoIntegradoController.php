@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Http\Resources\InformeConsumoIntegradoResource;
 use Modules\Farmacia\Http\Resources\SaldoLoteCalcResource;
 use Modules\Farmacia\Models\FarmMovimientoDetalle;
 
@@ -17,8 +18,8 @@ class InformeConsumoIntegradoController extends Controller
     public function index(Request $request)
     {
         $query = $this->getData($request->all());
-        $records = $query->paginate($request->per_page ?? 10);
-        return SaldoLoteCalcResource::collection($records);
+        $records = $query->get();
+        return response()->json(InformeConsumoIntegradoResource::collection($records));
     }
 
     public function export(Request $request, $formato)
@@ -44,8 +45,8 @@ class InformeConsumoIntegradoController extends Controller
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
         ini_set('memory_limit', '-1');
-        $fechaIni = $request['fechaInicio'];
-        $fechaFin = $request['fechaFin'];
+        $fechaIni = Carbon::parse($request['fechaInicio'])->format('Y-m-d H:i');
+        $fechaFin = Carbon::parse($request['fechaFin'])->format('Y-m-d H:i');
         $idAlmacen = $request['almacenId'];
         $query =  CatalogoBienInsumo::selectRaw("
         *,

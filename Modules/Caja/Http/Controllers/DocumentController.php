@@ -28,12 +28,32 @@ use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Farmacia\Models\Saldo;
 use Modules\Farmacia\Models\SaldoDetallado;
 use Modules\Farmacia\Models\TipoDocumento;
+use App\Models\Parametros;
 
 class DocumentController extends Controller
 {
     public function store(ComprobanteStoreRequest $request)
     {
         $totalDetalles = array_sum(array_column($request->detalles, 'Total'));
+        $totalCal = $totalDetalles - ($request->PagoCuenta ?? 0);
+        $totalCal -= ($request->Exoneraciones ?? 0);
+        $totalCal = round($totalCal, 2);
+        //calc igv
+        $igv = (float)Parametros::findKey('FACTURACION.IGV');
+        $igv = $igv ?? 0;
+        $igv_medicamento = (float)Parametros::findKey('FACTURACION.IGV_MEDICAMENTO');
+        $igv_medicamento = $igv_medicamento ?? 0;
+
+        $igvCal = $igv > 0 ? ($totalCal * $igv) : ($totalCal * $igv_medicamento);
+        $igvCal = round($igvCal, 2);
+        $subTotal = $totalCal - $igvCal;
+        $subTotal = round($subTotal, 2);
+        $request->merge([
+            'SubTotal' => $subTotal,
+            'IGV' => $igvCal,
+            'Total' => $totalCal,
+        ]);
+
         $exoneracion_total = $request->Exoneraciones ?? 0;
         $esExonerado = ($totalDetalles - $exoneracion_total) === 0;
         if ((float)$request->Total == 0 && !$esExonerado) {

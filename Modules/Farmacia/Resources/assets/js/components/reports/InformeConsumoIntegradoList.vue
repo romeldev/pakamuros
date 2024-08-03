@@ -51,20 +51,12 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" queryActions :filters="form"
-                autoSearch>
-
-                <template slot="TipoConcepto" slot-scope="{ item }">
-                    {{ item.TipoConcepto | capitalize }}
+            <v-data-table :headers="headersComp" :items="records">
+                <template v-slot:item.FechaVencimiento="{ item }">
+                    {{ item.FechaVencimiento ? $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") :
+                null }}
                 </template>
-
-                <template slot="Paciente" slot-scope="{ item }">
-                    {{ item.Paciente | capitalize }}
-                </template>
-                <template #Estado="{ item }">
-                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
-                </template>
-            </CDataTable>
+            </v-data-table>
             <CPrintTicket ref="PrintTicket" />
             <CModalFarmInsumo ref="seleccionfarmref" @selected="selectedInsumo($event)">
             </CModalFarmInsumo>
@@ -81,6 +73,7 @@ export default {
         title: "Informe de consumo integrado",
         icon: "mdi-swap-vertical",
         permissions: "NS",
+        records: [],
         form: new Form({
             almacenId: null,
             codigo: null,
@@ -90,11 +83,38 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'Concepto', value: 'text', sortable: true },
-            { text: 'codigoMINSA', value: 'codigoMINSA', sortable: true },
-            { text: 'TipoSuministro', value: 'TipoSuministro', sortable: true },
-            { text: 'TipoAlmacen', value: 'TipoAlmacen', sortable: true },
-            { text: 'TipoMov', value: 'TipoMov', sortable: true },
+            { text: 'Codigo', value: 'Codigo', sortable: true },
+            { text: 'TipoSalida', value: 'TipoSalida', sortable: true },
+            { text: 'Insumo', value: 'Insumo', sortable: true },
+            { text: 'Venta', value: 'Venta', sortable: true },
+            { text: 'Sis', value: 'Sis', sortable: true },
+            { text: 'InterSan', value: 'InterSan', sortable: true },
+            { text: 'FacPerd', value: 'FacPerd', sortable: true },
+            { text: 'DefNac', value: 'DefNac', sortable: true },
+            { text: 'Exo', value: 'Exo', sortable: true },
+            { text: 'Soat', value: 'Soat', sortable: true },
+            { text: 'CredHosp', value: 'CredHosp', sortable: true },
+            { text: 'OtrosConv', value: 'OtrosConv', sortable: true },
+            { text: 'Devolucion', value: 'Devolucion', sortable: true },
+            { text: 'Vencido', value: 'Vencido', sortable: true },
+            { text: 'Merma', value: 'Merma', sortable: true },
+            { text: 'Distri', value: 'Distri', sortable: true },
+            { text: 'Transf', value: 'Transf', sortable: true },
+            { text: 'VentaInst', value: 'VentaInst', sortable: true },
+            { text: 'DevVen', value: 'DevVen', sortable: true },
+            { text: 'DevMerma', value: 'DevMerma', sortable: true },
+            { text: 'OtrasSal', value: 'OtrasSal', sortable: true },
+            { text: 'Total', value: 'Total', sortable: true },
+            { text: 'StockFin', value: 'StockFin', sortable: true },
+            { text: 'FecExp', value: 'FecExp', sortable: true },
+            { text: 'Requerimiento', value: 'Requerimiento', sortable: true },
+            { text: 'DoSaldo', value: 'DoSaldo', sortable: true },
+            { text: 'DoIngre', value: 'DoIngre', sortable: true },
+            { text: 'DoCon', value: 'DoCon', sortable: true },
+            { text: 'DoOtr', value: 'DoOtr', sortable: true },
+            { text: 'DoTot', value: 'DoTot', sortable: true },
+            { text: 'DoStk', value: 'DoStk', sortable: true },
+            { text: 'DoFecExp', value: 'DoFecExp', sortable: true}
         ],
     }),
     computed: {
@@ -105,6 +125,7 @@ export default {
     },
     created() {
         this.getResources();
+        this.getData();
     },
     methods: {
         ...mapActions({
@@ -114,10 +135,18 @@ export default {
             this.form.reset();
             this.getData();
         },
-        getData(reset = true) {
-            this.$nextTick(() => {
-                this.$refs.dataTable.getRecords(reset)
-            });
+        async getData(reset = true) {
+            if (!this.validateForm()) return;
+            try {
+                this.form.busy = true;
+                let { data } = await axios.get(`${this.apiUrl}`, { params: this.form.data() });
+                console.log(data)
+                this.records = data;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
         },
         async getResources() {
             try {
@@ -142,6 +171,23 @@ export default {
         selectedInsumo(event) {
             this.form.codigo = event.Codigo;
         },
+
+        validateForm() {
+            this.form.errors.clear();
+            if (this.isNull(this.form.almacenId, true)) {
+                this.form.errors.set('almacenId', 'Seleccione una farmacia');
+            }
+            if (this.isNull(this.form.fechaInicio, true)) {
+                this.form.errors.set('fechaInicio', 'Seleccione una fecha de inicio');
+            }
+            if (this.isNull(this.form.fechaFin, true)) {
+                this.form.errors.set('fechaFin', 'Seleccione una fecha de fin');
+            }
+            if (this.form.fechaInicio > this.form.fechaFin) {
+                this.form.errors.set('fechaInicio', 'La fecha de inicio no puede ser mayor a la fecha de fin');
+            }
+            return !this.form.errors.any()
+        }
     },
 };
 </script>
