@@ -35,7 +35,7 @@ class InformeConsumoIntegradoController extends Controller
         $records = InformeConsumoIntegradoResource::collection($data)->resolve();
         // $records = [];
         $mpdf->loadView('farmacia::reports.ICIDiario.body', compact('records'));
-        return $mpdf->stream('Saldo de farmacia por Lote Calculados ' . Carbon::now() . '.pdf');
+        return $mpdf->stream('Informe de consumo integrado ' . Carbon::now() . '.pdf');
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
