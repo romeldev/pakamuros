@@ -70790,6 +70790,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         window.open("/emergencia/atenciones/".concat(item.IdAtencion, "/historiaAll"), '_blank');
       }
     },
+    viewIcon: function viewIcon(item) {
+      if (!item.DiagnosticoIngreso) return false;
+      if (![1, 2, 4].includes(item.IdTipoServicio)) return false;
+      if ([2, 4].includes(item.IdTipoServicio) && item.TieneEvolucion == false) return false;
+      return true;
+    },
     getData: function getData() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -198978,7 +198984,7 @@ var render = function render() {
       key: "item.actions",
       fn: function fn(_ref3) {
         var item = _ref3.item;
-        return [[item.DiagnosticoIngreso && [1, 2, 4].includes(item.IdTipoServicio) ? _c("v-btn", {
+        return [[_vm.viewIcon(item) /*item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)*/ ? _c("v-btn", {
           attrs: {
             icon: "",
             small: ""

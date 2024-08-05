@@ -39,6 +39,7 @@ class SeguimientoAtencionResource extends JsonResource
             'MedicoIngreso'     => $this->MedicoIngreso->Empleado->ApellidosNombres,
             'CitaMotivo'        => $this->AtencionCe->CitaMotivo,
             'DiagnosticoIngreso'  => !empty($diagnosticoIngreso) ? ($diagnosticoIngreso->Diagnostico->CodigoCIE10.' '.$diagnosticoIngreso->Diagnostico->Descripcion) : '',
+            'TieneEvolucion'    => count($this->Evoluciones) > 0 ? true : false,
 
         ];
     }

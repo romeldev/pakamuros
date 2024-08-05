@@ -168,7 +168,7 @@
                     </template>
                     <template v-slot:[`item.actions`]="{ item }">
                         <template>
-                            <v-btn icon small @click="viewHistoria(item)" v-if="item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)" >
+                            <v-btn icon small @click="viewHistoria(item)" v-if="viewIcon(item)/*item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)*/" >
                                 <v-icon small>mdi-file-eye</v-icon>
                             </v-btn>
                             <v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })" v-if="$canItem('EstadoCuenta', 'Modificar')">
@@ -308,6 +308,13 @@ export default {
             window.open(`/emergencia/atenciones/${item.IdAtencion}/historiaAll`, '_blank')
         }
         
+    },
+
+    viewIcon(item){
+        if(!item.DiagnosticoIngreso) return false;
+        if(![1,2,4].includes(item.IdTipoServicio)) return false;
+        if([2,4].includes(item.IdTipoServicio) && item.TieneEvolucion == false) return false;
+        return true;
     },
 
     async getData(){
