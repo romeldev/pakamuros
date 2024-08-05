@@ -1,15 +1,15 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
+            <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()" :loading="form.busy"
                 @click:clean="clearForm()" filter clearable crud>
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>
-                        <v-btn color="success" small outlined @click="print('excel')" :loading="form.busy">
+                        <!-- <v-btn color="success" small outlined @click="print('excel')" :loading="form.busy">
                             <VueIcon icon="mdi-microsoft-excel" left></VueIcon>
                             EXPORTAR EXCEL
-                        </v-btn>
+                        </v-btn> -->
                         <v-btn color="error" small outlined @click="print('pdf')" :loading="form.busy">
                             <VueIcon icon="mdi-file-pdf-box" left></VueIcon>
                             EXPORTAR PDF
@@ -83,6 +83,7 @@ export default {
         }),
         meta: [],
         headers: [
+            { text: 'ID', value: 'IdProducto', sortable: true },
             { text: 'Codigo', value: 'Codigo', sortable: true },
             { text: 'TipoSalida', value: 'TipoSalida', sortable: true },
             { text: 'Insumo', value: 'Insumo', sortable: true },

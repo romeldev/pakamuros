@@ -15,10 +15,17 @@ class InformeConsumoIntegradoResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdProducto'        => $this->idProducto,
+            'IdProducto'        => $this->IdProducto,
+            'FechaIni'          => $this->FechaIni,
+            'FechaFin'          => $this->FechaFin,
             'Codigo'            => trim($this->Codigo),
             'TipoSalida'        => trim($this->TipoSalida->tipo),
             'Insumo'            => capitalize($this->Nombre),
+            'FormaFarmaceutica' => capitalize($this->FormaFarmaceutica),
+            'PrecioCompra'      => $this->PrecioCompra,
+            'PrecioOperacion'   => $this->PRECIO_OPERACION,
+            'Ingreso'           => $this->INGRE,
+            'Saldo'             => $this->SALDO,
             'Venta'             => $this->VENTA,
             'Sis'               => $this->SIS,
             'InterSan'          => $this->INTER_SAN,
