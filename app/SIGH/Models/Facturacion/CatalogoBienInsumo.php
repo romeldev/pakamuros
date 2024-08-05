@@ -10,6 +10,7 @@ use Modules\Facturacion\Models\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\PuntoCargaBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Models\SaldoCalcView;
 
 class CatalogoBienInsumo extends ModelSIGH
 {
@@ -153,6 +154,10 @@ class CatalogoBienInsumo extends ModelSIGH
     public function saldos()
     {
         return $this->hasMany(Saldo::class, 'idProducto', 'IdProducto');
+    }
+    public function saldosCalc()
+    {
+        return $this->hasMany(SaldoCalcView::class, 'idProducto', 'IdProducto');
     }
     public function saldosDetallados()
     {

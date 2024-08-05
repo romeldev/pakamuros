@@ -139,6 +139,11 @@ export default [
                 name: "farmacia.reporte.concepto",
                 component: require('@moduleFarm/views/ConceptoView').default,
             },
+            {
+                path: "informe-consumo-integrado",
+                name: "farmacia.reporte.informeconsumointegrado",
+                component: require('@moduleFarm/views/InformeConsumoIntegradoView').default,
+            },
         ],
     },
 
