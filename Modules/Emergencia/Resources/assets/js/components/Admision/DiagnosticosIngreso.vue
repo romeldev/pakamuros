@@ -6,7 +6,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
 
-            <v-row class="ma-0" v-if="!readonly">
+            <v-row class="ma-0" v-show="!readonly">
                 <v-col cols="12" md="3">
                     <v-select dense outlined
                         :items="ordenesDx"
@@ -118,6 +118,10 @@ export default {
     },
 
     methods: {
+        resetInputs() {
+            this.formCrud.reset()
+            this.formCrud.clear()
+        },
 
         removeItem(item) {
             const index = this.items.findIndex(i => i.Codigo === item.Codigo)

@@ -33,6 +33,31 @@ trait FuaBuilder
     {
         $EsReferencia = $this->Atencion->Origen->Codigo == 'R';
 
+
+        if($EsReferencia) {
+            return TipoAtencion::REFERENCIA;
+        }else {
+            if( $this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+                return TipoAtencion::AMBULATORIA;
+            }else if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+                return TipoAtencion::EMERGENCIA;
+            }else if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+                
+                if($this->Atencion->IdCuentaOrigen){
+                    if($this->Atencion->AtencionOrigen->IdTipoServicio === TipoServicio::CONSULTA_EXTERNA) {
+                        return TipoAtencion::AMBULATORIA;
+                    }else if($this->Atencion->AtencionOrigen->IdTipoServicio === TipoServicio::EMERGENCIA) {
+                        return TipoAtencion::EMERGENCIA;
+                    }
+                }
+                // verificar si la cuenta de origen es de emergencia u hospi
+                // return dd('calcular el tipo de atencion para la admin de hopitalizacion');
+            }
+
+            return null;
+        }
+
+
         return  $EsReferencia? 2: ($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? 1: ($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA? 3: null));
     }
 
@@ -330,7 +355,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
-            dd('calCodigoUps hosp');
+            return $this->Atencion->ServicioEgreso->codigoServicioRenaes;
         }
     }
 
@@ -363,7 +388,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
-            dd('calDiagnosticos hosp');
+            return collect([]);
         }
     }
 
@@ -386,6 +411,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            return collect([]);
             dd('calRecetaMedicamentos hosp');
         }
     }
@@ -409,6 +435,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            return collect([]);
             dd('calRecetaInsumos hosp');
         }
     }
@@ -440,6 +467,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            return collect([]);
             dd('calRecetaDetallesServ hosp');
         }
 
@@ -537,11 +565,13 @@ trait FuaBuilder
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
             $medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
-            return $medico;
+            return $medico->Empleado;
         }
 
         if($this->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
             dd('calIdResponsable - hosp');
+            $medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
+            return $medico->Empleado;
         }
     }
 

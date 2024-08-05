@@ -76,13 +76,13 @@ export default {
     props: {
         form: { type: Object },
         formKey: { type: String },
-        IdClasificacionDx: { type: Number, default: 2 }, // 3 = Egreso Hospitalizacion y Emergencia
+        IdClasificacionDx: { type: Number, default: 3 }, // 3 = Egreso Hospitalizacion y Emergencia
         readonly: { type: Boolean, default: false },
     },
 
     data() {
         return {
-            title: 'DIAGNÓSTICOS DE INGRESO',
+            title: 'DIAGNÓSTICOS DE EGRESO',
 
             headers: [
                 { text: 'ORDEN', value: 'Orden', width: '100' },
@@ -118,6 +118,10 @@ export default {
     },
 
     methods: {
+        resetInputs() {
+            this.formCrud.reset()
+            this.formCrud.clear()
+        },
 
         removeItem(item) {
             const index = this.items.findIndex(i => i.Codigo === item.Codigo)

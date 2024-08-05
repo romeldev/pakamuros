@@ -1,12 +1,13 @@
 <template>
     <div>
-        <v-menu offset-y v-show="_servicio.GeneraFuaEnCita">
+        <v-menu offset-y v-show="_showBtn">
             <template v-slot:activator="{ on, attrs }">
                 <v-btn
                     :color="_canGenerar? 'warning': 'info'"
                     dark
                     v-bind="attrs"
                     v-on="on"
+                    v-show="_showBtn"
                 >
                     <v-icon left>mdi-table</v-icon>
                     FUA
@@ -62,6 +63,10 @@ export default {
         _canReporte(){
             return this.form.IdFua != null
         },
+
+        _showBtn() {
+            return this._servicio.GeneraFuaEnCita===true && this.form.IdFuenteFinanciamiento === 3
+        }
     },
 
     methods: {
@@ -72,11 +77,19 @@ export default {
                 Manual: true
             }
 
+            console.log({action, item})
+
+
             this.$refs.FuaForm.open({action, item})
         },
 
         onEliminar() {
-            console.log('onEliminar')
+            const action = 'delete'
+            const item = {
+                IdFua: this.form.IdFua,
+            }
+
+            this.$refs.FuaForm.open({action, item})
         },
 
         onReporte() {
@@ -84,7 +97,14 @@ export default {
         },
 
         handleFuaForm({action, item}) {
-            this.form.IdFua = item.IdFua
+
+            if(action=='create') {
+                this.form.IdFua = item.IdFua
+            }
+
+            if(action=='delete') {
+                this.form.IdFua = null
+            }
         },
     }
 }

@@ -96,12 +96,10 @@
                         </template>
                     </v-text-field>
                 </v-col>
-
-                
             </v-row>
 
             <v-data-table
-                :headers="headers"
+                :headers="_headers"
                 :items="items"
                 :loading="loading"
                 disable-sort
@@ -352,6 +350,14 @@ export default {
 
         serviciosEmergencia() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
+        },
+
+        _headers() {
+            if(this.form.IdTipoServicio == 3) {
+                return this.headers
+            }else {
+                return this.headers.filter(x => x.value !== 'Egreso')
+            }
         }
     },
 

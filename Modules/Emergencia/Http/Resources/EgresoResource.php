@@ -37,9 +37,10 @@ class EgresoResource extends JsonResource
                     'IdDiagnostico' => $item->IdDiagnostico,
                     'Codigo' => $item->Diagnostico->Codigo,
                     'Descripcion' => $item->Diagnostico->Descripcion,
-                    'SubClasificacion' => $item->SubClasificacionDx->Descripcion,
+                    'IdOrden' => (int) $item->IdOrden,
                     'Orden' => $item->OrdenDx->Descripcion,
-                    'IdOrden' => $item->idordenDx,
+                    'IdTipo' => (int) $item->IdSubClasificacion,
+                    'Tipo' => $item->SubClasificacionDx->Descripcion,
                 ];
             }),
 

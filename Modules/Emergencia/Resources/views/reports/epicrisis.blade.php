@@ -41,11 +41,7 @@
                     <tr>
                         <td class="text-bold">Servicio:</td>
                         <td>{{ $atencion->ServicioEgreso->Nombre }}</td>
-                        @if ($atencion->IdCamaEgreso)
-                            <span style="margin-left: 50px;">
-                                <b>Cama: </b>{{ $atencion->CamaEgreso->Codigo }}
-                            </span>
-                        @endif
+                        
                     </tr>
                     <tr>
                         <td class="text-bold">F.Alta:</td>
@@ -59,6 +55,12 @@
                         <td class="text-bold">Financ.:</td>
                         <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
                     </tr>
+                    @if ($atencion->IdCamaEgreso)
+                        <tr>
+                            <td class="text-bold">Cama:</td>
+                            <td>{{ $atencion->CamaEgreso->Codigo  }}</td>
+                        </tr>
+                    @endif
                 </table>
             </td>
             <td width="50%">
@@ -107,14 +109,20 @@
     <!-- RESUMEN ENFERMEDAD ACTUAL -->
     <div>
         <div class="text-bold">RESUMEN ENFERMEDAD ACTUAL:</div>
-        <div class="text-justify">{{ $atencion->DatosAdicionalesAlta->EnfermedadActual }}</div>
+        <div class="text-justify">
+            {{-- {{ $atencion->DatosAdicionalesAlta->EnfermedadActual }} --}}
+            {!! nl2br(e($atencion->DatosAdicionalesAlta->EnfermedadActual)) !!}
+        </div>
     </div>
 
     <br>
     <!-- RECOMENDACIONES Y TRATAMIENTO -->
     <div>
         <div class="text-bold">RECOMENDACIONES Y TRATAMIENTO:</div>
-        <div class="text-justify">{{ $atencion->DatosAdicionalesAlta->RecomendacionesyTratamiento }}</div>
+        <div class="text-justify">
+            {{-- {{ $atencion->DatosAdicionalesAlta->RecomendacionesyTratamiento }} --}}
+            {!! nl2br(e($atencion->DatosAdicionalesAlta->RecomendacionesyTratamiento)) !!}
+        </div>
     </div>
     
     <br>
@@ -132,13 +140,17 @@
     <!-- PRONÓSTICO Y EVOLUCIÓN -->
     <div>
         <div class="text-bold">PRONÓSTICO Y EVOLUCIÓN:</div>
-        <div class="text-justify">{{ $atencion->DatosAdicionalesAlta->Pronostico }}</div>
+        <div class="text-justify">
+            {{-- {{ $atencion->DatosAdicionalesAlta->Pronostico }} --}}
+            {!! nl2br(e($atencion->DatosAdicionalesAlta->Pronostico)) !!}
+        </div>
     </div>
 
     <br>
     <!-- DESTINO -->
     <div>
         <span class="text-bold">DESTINO DE EGRESADO: </span> {{ $atencion->DestinoAtencion->Descripcion }}
+        <br>
         <br>
         <span class="text-bold">FECHA ALTA: </span> {{ $atencion->FechaEgreso? $atencion->FechaHoraEgreso->format('d/m/Y H:i') : '' }}
     </div>

@@ -187,7 +187,11 @@
                     </v-col>
                     <!-- Diagnosticos -->
                     <v-col cols="12">
-                        <DiagnosticosEgreso :form="form" formKey="Diagnosticos" />
+                        <DiagnosticosEgreso
+                            ref="DiagnosticosEgreso"
+                            :form="form" formKey="Diagnosticos"
+                            :readonly="readonly"
+                        />
                         <error-message :message="form.errors.get('Diagnosticos')" class="ml-2 mt-1"></error-message>
                     </v-col>
                 </v-row>
@@ -316,6 +320,10 @@ export default {
             this.dialog = true
             this.action = action
 
+            this.$nextTick(() => {
+                this.$refs.DiagnosticosEgreso.resetInputs();
+            })
+
             if(!this.loadedMeta) this.getMeta()
 
             const data = await this.getItem(item.IdAtencion)
@@ -327,6 +335,9 @@ export default {
                 data.Fecha = this.$moment(data.Fecha).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(data)
             }
+
+
+            
         },
 
         close(){

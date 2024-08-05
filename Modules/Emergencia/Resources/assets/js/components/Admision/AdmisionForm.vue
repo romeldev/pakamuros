@@ -381,7 +381,11 @@
                     </v-col>
 
                     <v-col cols="12">
-                        <DiagnosticosIngreso :form="form" formKey="DiagnosticosIngreso" />
+                        <DiagnosticosIngreso
+                            ref="DiagnosticosIngreso"
+                            :form="form"
+                            formKey="DiagnosticosIngreso"
+                        />
                         <error-message :message="form.errors.get('DiagnosticosIngreso')" class="ml-2 mt-1"></error-message>
                     </v-col>
 
@@ -879,6 +883,10 @@ export default {
             this.dialog = true
             this.action = action
             this.index = index
+
+            this.$nextTick(() => {
+                this.$refs.DiagnosticosIngreso.resetInputs();
+            })
 
             this.$nextTick( () => {
                 this.$refs.AtencionCausasEM.resetCombos()
