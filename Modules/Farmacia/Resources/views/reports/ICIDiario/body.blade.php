@@ -33,7 +33,7 @@
         </thead>
         <tbody>
             @foreach ($records as $item)
-                <tr>
+                <tr class="with-border">
                     <td>{{ $item['Codigo'] }}</td>
                     <td>{{ $item['Insumo'] }}</td>
                     <td>{{ $item['PrecioOperacion'] }}</td>
@@ -62,7 +62,7 @@
         font-weight: normal;
     }
 
-    td {
+    .with-border td {
         text-align: center;
         border: 1px solid #ababab
     }
