@@ -91,41 +91,47 @@ class CambioFuenteFinanciamientoController extends Controller
         foreach ($data as $index => $orden) {
             $idOrden = $orden->IdOrden;
             $lbNuevo = false;
-            //$ordenNext = $orden[$index+1];
 
             //if($idOrdexAux != $idOrden){
                 // esa orden de pago ya fue pagada o anulada
-                if($ordenesPago->contains('IdOrden',$idOrden)) $lbNuevo = true; // si existe en el registro
+            if($ordenesPago->contains('IdOrden',$idOrden)) $lbNuevo = true; // si existe en el registro
 
-                if($lbNuevo){
-                    //$index = $index + 1 ;
-                    $newIndex = $index + 1;
-                    if($newIndex >= ($tamanio-1)){
-                        $ordenNext = $orden[$newIndex];
-                        while($idOrden == $ordenNext->IdOrden){
-                            $index= $index + 1;
-                            $ordenNext = $orden[$index + 1];
-                        }
+            if($lbNuevo){
+                $newIndex = $index + 1;
+                if($newIndex >= ($tamanio-1)){
+                    $ordenNext = $orden[$newIndex];
+                    while($idOrden == $ordenNext->IdOrden){
+                        $index= $index + 1;
+                        if( $index+1 > ($tamanio-1)) break;
+                        $ordenNext = $orden[$index + 1];
                     }
-                    
-                    continue;
-                }else{
-                    if($lbCreaCabeceraPagosParaSegurosQueNoCubre){
-                        FactOrdenServicioPago::create([
-                            'FechaCreacion'         => now(),
-                            'IdEstadoFacturacion'   => 1, //registrado
-                            'idOrden'               => $idOrden,
-                            'IdUsuario'             => auth()->id(),
-                            'ImporteExonerado'      => 0.00
-
-                        ]);
-                    } // no guarda auditoria
-
                 }
+                
+                continue;
+            }else{
+                if($lbCreaCabeceraPagosParaSegurosQueNoCubre){
+                    FactOrdenServicioPago::create([
+                        'FechaCreacion'         => now(),
+                        'IdEstadoFacturacion'   => 1, //registrado
+                        'idOrden'               => $idOrden,
+                        'IdUsuario'             => auth()->id(),
+                        'ImporteExonerado'      => 0.00
+
+                    ]);
+                } // no guarda auditoria
+
+            }
             //}
             
             // ---------------------------------   do whihle -----------------------------
             $detallePago = 0;
+
+            $ordenNext = $orden[$index + 1];
+
+            while($idOrden == $ordenNext->IdOrden){
+                $index= $index + 1;
+            }
+
             $creaDetallePagos = false;
 
             if(!$generaReciboPago){
