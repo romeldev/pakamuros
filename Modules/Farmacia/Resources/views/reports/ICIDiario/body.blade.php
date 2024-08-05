@@ -36,7 +36,7 @@
                 <tr class="with-border">
                     <td>{{ $item['Codigo'] }}</td>
                     <td>{{ $item['Insumo'] }}</td>
-                    <td>{{ $item['PrecioOperacion'] }}</td>
+                    <td>{{ formatMoney($item['PrecioOperacion']) }}</td>
                     <td>{{ $item['Ingreso'] }}</td>
                     <td>{{ $item['Devolucion'] }}</td>
                     <td>{{ $item['Ingreso'] + $item['Devolucion'] }}</td>
