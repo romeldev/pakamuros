@@ -253,7 +253,7 @@
         <BrazaleteDoc ref="don_mdl_rep_vw" />
 
         <FuaForm ref="FuaForm" />
-        <EgresoForm ref="EgresoForm" />
+        <EgresoForm ref="EgresoForm" @submited="handleEgresoForm" />
     </v-card>
 </template>
 
@@ -261,7 +261,7 @@
 import {mapState} from 'vuex'
 import BrazaleteDoc from "@moduleHosp/components/admision/BrazaleteDoc";
 import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
-import EgresoForm from './EgresoForm.vue'
+import EgresoForm from '../Egreso/EgresoForm.vue'
 
 export default {
     components: {
@@ -367,15 +367,25 @@ export default {
 
     methods: {
         openEgresoForm(action, item) {
-
-            
-
-
             this.$refs.EgresoForm.open({action, item})
         },
 
-        handleEgresoForm(data) {
+        handleEgresoForm({action, item}) {
+            let atencion = this.items.find(x => x.IdAtencion == item.IdAtencion)
 
+            if( atencion === undefined ) return
+
+            if(action === 'create') {
+                atencion.TieneEgreso = true
+                atencion.FechaHoraEgreso = item.Fecha
+                atencion.Recibido = true
+            }
+
+            if(action === 'delete') {
+                atencion.TieneEgreso = false
+                atencion.FechaHoraEgreso = null
+                atencion.Recibido = false
+            }
         },
 
         goHojaFiliacion(IdPaciente) {

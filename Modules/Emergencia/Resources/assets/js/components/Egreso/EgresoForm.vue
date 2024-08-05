@@ -22,7 +22,7 @@
                 <v-row>
                     <!-- IdServicio -->
                     <v-col cols="12" v-if="form.Paciente.IdPaciente">
-                        <v-alert text color="info" dense>
+                        <v-alert text color="info" dense class="mb-0">
                             <v-icon left color="info" v-if="form.Paciente.IdTipoSexo===1">mdi-face-man</v-icon>
                             <v-icon left color="info" v-if="form.Paciente.IdTipoSexo===2">mdi-face-woman</v-icon>
                             {{ form.Paciente.ApellidosNombres }}  <label>({{ form.Paciente.Edad }})</label>
@@ -73,8 +73,8 @@
                     <!-- IdCama -->
                     <v-col cols="12" sm="6">
                         <v-autocomplete dense outlined
-                            :items="[]"
-                            label="Cama"
+                            :items="_camas"
+                            :label="form.IdCama? `Cama (ID:${form.IdCama})`: 'Cama'"
                             v-model="form.IdCama"
                             hide-details="auto"
                             :error="form.errors.has('IdCama')"
@@ -185,9 +185,27 @@
                             :readonly="readonly"
                         ></v-textarea>
                     </v-col>
+                    <!-- Diagnosticos -->
+                    <v-col cols="12">
+                        <DiagnosticosEgreso :form="form" formKey="Diagnosticos" />
+                        <error-message :message="form.errors.get('Diagnosticos')" class="ml-2 mt-1"></error-message>
+                    </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
+                <v-btn v-if="form.TieneEgreso" outlined color="success" @click="generatePapeleta()">
+                    <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
+                    PAPELETA
+                </v-btn>
+                <v-btn v-if="form.TieneEgreso" outlined color="orange" @click="generateEpicrisis()">
+                    <v-icon left>mdi-file-replace-outline</v-icon>
+                    EPICRISIS
+                </v-btn>
+                <v-btn v-if="form.TieneEgreso" outlined color="info" @click="generateInformeAlta()">
+                    <v-icon left>mdi-file-document-outline</v-icon>
+                    INFORME
+                </v-btn>
+
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
@@ -201,7 +219,7 @@
                 >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
-                    v-if="action=='delete'"
+                    v-if="action=='delete' && form.TieneEgreso"
                     :loading="saving"
                 >Eliminar</v-btn>
             </v-card-actions>
@@ -210,8 +228,13 @@
 </template>
 
 <script>
+import DiagnosticosEgreso from './DiagnosticosEgreso.vue'
 import { mapState } from 'vuex'
 export default {
+    components: {
+        DiagnosticosEgreso
+    },
+
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -242,6 +265,9 @@ export default {
                 Diagnosticos: [],
                 Paciente: {},
                 IdTipoServicio: null,
+
+                // datos de control
+                TieneEgreso: false,
             }),
 
             meta: {
@@ -249,6 +275,7 @@ export default {
                 destinosAtencion: [],
                 tiposAlta: [],
                 condicionesAlta: [],
+                camas: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -276,6 +303,10 @@ export default {
         _medicos() {
             return this.medicos.filter( x => x.Servicios.includes(this.form.IdServicio))
         },
+
+        _camas() {
+            return this.meta.camas.filter(x => x.IdServicio === this.form.IdServicio)
+        }
     },
 
     methods: {
@@ -285,15 +316,16 @@ export default {
             this.dialog = true
             this.action = action
 
-            this.getMeta()
-
-
+            if(!this.loadedMeta) this.getMeta()
 
             const data = await this.getItem(item.IdAtencion)
-            this.form.fill(data)
-
+            
             if(action==='create') {
-                this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
+                data.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
+                this.form.fill(data)
+            }else {
+                data.Fecha = this.$moment(data.Fecha).format('YYYY-MM-DDTHH:mm')
+                this.form.fill(data)
             }
         },
 
@@ -341,24 +373,31 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
-
-
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/egresos`: `/emergencia/egresos/${this.IdAtencion}`
+                const url = method=='POST'? `/emergencia/egresos`: `/emergencia/egresos/${this.form.IdAtencion}`
                 const {data} = await this.form.submit(method, url)
                 // return
 
                 if( this.action== 'create'){
                     this.$toast('success', 'Egreso registrado!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$emit('submited', {action: this.action, item: data.data })
+
+                    // cambiar al modo lectura
+                    this.form.clear()
+                    this.form.reset()
+                    let item = data.data
+                    item.Fecha = this.$moment(item.Fecha).format('YYYY-MM-DDTHH:mm')
+                    this.form.fill(item)
+                    this.action = 'show'
+
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Egreso actualizado!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Egreso anulado!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
+                    this.close()
                 }
-                this.close()
             } catch (error) {
                 if( !error.response || (error.response && error.response.status!=422)){
                     this.$toast('error', error.message)
@@ -366,6 +405,21 @@ export default {
             } finally {
                 this.saving = false
             }
+        },
+
+        generatePapeleta() {
+            const url = `/emergencia/atenciones/${this.form.IdAtencion}/papeleta`
+            window.open(url,'_blank');
+        },
+
+        generateEpicrisis() {
+            const url = `/emergencia/atenciones/${this.form.IdAtencion}/epicrisis`
+            window.open(url,'_blank');
+        },
+
+        generateInformeAlta() {
+            const url = `/emergencia/atenciones/${this.form.IdAtencion}/informe-alta`
+            window.open(url,'_blank');
         },
     }
 }

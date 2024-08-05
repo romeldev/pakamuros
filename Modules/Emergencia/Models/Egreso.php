@@ -91,10 +91,11 @@ class Egreso extends ModelSIGH
         $this->Atencion->save();
 
         // 3. GUARDAR ESTANCIA
-        $this->saveEstancia();
+        // TODO: no se esta generando una nueva estancia por el egreso administrativo
+        // $this->saveEstancia();
 
         // 4. GUARDAR DIAGNOSTICOS
-        // $this->saveDiagnosticos($request->Diagnosticos);
+        $this->saveDiagnosticos($request->Diagnosticos);
 
         return $this;
     }
@@ -107,6 +108,7 @@ class Egreso extends ModelSIGH
         if($estanciaActual->IdServicio != $this->Atencion->IdServicioEgreso) {
             // dd('generar una nueva estancia desde la estancia actual', $estancia->toArray());
             $estanciaFinal = new Estancia();
+            $estanciaFinal->IdAtencion = $this->Atencion->IdAtencion;
             $estanciaFinal->Secuencia = $this->Atencion->Estancias()->max('Secuencia') + 1;
             $estanciaFinal->FechaRegistro = $this->Atencion->FechaHoraEgreso;
             $estanciaFinal->FechaOcupacion = $this->Atencion->FechaHoraEgreso->format('Y-m-d');
@@ -131,36 +133,74 @@ class Egreso extends ModelSIGH
             $estanciaActual->FechaDesocupacion = $this->Atencion->FechaHoraEgreso->format('Y-m-d');
             $estanciaActual->HoraDesocupacion = $this->Atencion->FechaHoraEgreso->format('H:i');
             $estanciaActual->IdMedicoRecibe = $this->Atencion->IdMedicoEgreso;
-            $estanciaActual->DiasEstancia = $estanciaAnterior->calDiasEstancia();
+            $estanciaActual->DiasEstancia = $estanciaActual->calDiasEstancia();
             $estanciaActual->IdUsuarioAuditoria = auth()->id();
             $estanciaActual->save();
         }
+    }
 
+    public function removeEstanca()
+    {
+        // 3.1 GUARDAR ESTANCIA INICIAL
+        $estanciaInicial = $this->Atencion->estanciaInicial;
+        if($estanciaInicial->IdEstancia) {
+            $estanciaInicial->Recibido = false;
+            $estanciaInicial->FechaDesocupacion = null;
+            $estanciaInicial->HoraDesocupacion = null;
+            $estanciaInicial->IdMedicoRecibe = null;
+            $estanciaInicial->DiasEstancia = null;
+            $estanciaInicial->IdUsuarioAuditoria = null;
+            $estanciaInicial->save();
+        }
 
+        // 3.2 ELIMINAR ESTANCIA FINAL
+        if($this->Atencion->Estancias()->count() > 1) {
+            Estancia::find($this->Atencion->EstanciaActual->IdEstancia)->delete();
+        }
     }
 
     public function saveDiagnosticos($data)
     {
-        dd('saveDx', $data);
-        $diagnosticos = collect($data)->map(function ($item) use ($fecha) {
-            $subClasificacionEgreso = SubClasificacionDx::where([
-                'IdClasificacionDx' => ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA,
-                'Descripcion' => $item['SubClasificacion'],
-            ])->first();
-
-            $body = [
-                'IdAtencion' => $this->IdAtencion,
-                'IdClasificacionDx' => ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA,
-                'IdDiagnostico' => $item['IdDiagnostico'],
-                'IdSubclasificacionDx' => $subClasificacionEgreso->IdSubclasificacionDx,
-                'IdDiagnostico' => $item['IdDiagnostico'],
-                'idordenDx' => $item['IdOrden'],
-                'GrupoHIS' => '0',
-                'SubGrupoHIS' => '0',
-            ];
-            return new AtencionDiagnostico($body);
+        $diagnosticos = collect($data)->map(function ($item) {
+            $dx = new AtencionDiagnostico();
+            $dx->IdClasificacion = ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA;
+            $dx->IdOrden = $item['IdOrden'];
+            $dx->IdDiagnostico = $item['IdDiagnostico'];
+            $dx->IdSubClasificacion = $item['IdTipo'];
+            // dd($dx->toArray());
+            return $dx;
         });
         $this->Atencion->AtencionDiagnosticosEgreso()->delete();
         $this->Atencion->AtencionDiagnosticosEgreso()->saveMany($diagnosticos);
+    }
+
+    public function deleteData()
+    {
+        // 1. GUARDAR DATOS DE ALTA
+        $this->Pronostico = null;
+        $this->Recomendaciones = null;
+        $this->Enfermedad = null;
+        $this->NroActaDef = null;
+        $this->Procedimientos = null;
+        $this->Tratamientos = null;
+        $this->save();
+        
+        // 2. GUARDAR DATOS DE ATENCION
+        $this->Atencion->FechaEgreso = null;
+        $this->Atencion->HoraEgreso = null;
+        $this->Atencion->IdServicioEgreso = $this->Atencion->IdServicioIngreso;
+        $this->Atencion->IdMedicoEgreso = null;
+        $this->Atencion->IdCamaEgreso = null;
+        $this->Atencion->IdDestinoAtencion = null;
+        $this->Atencion->IdTipoAlta = null;
+        $this->Atencion->IdCondicionAlta = null;
+        $this->Atencion->save();
+
+        // 3.1 REMOVER ESTANCIA
+        // $this->removeEstanca();
+
+        // 4. ELIMINAR DIAGNOSTICOS DE EGRESO
+        $this->Atencion->AtencionDiagnosticosEgreso()->delete();
+        return true;
     }
 }

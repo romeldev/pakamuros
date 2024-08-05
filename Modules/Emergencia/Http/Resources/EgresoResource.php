@@ -30,7 +30,7 @@ class EgresoResource extends JsonResource
             'Recomendaciones' => $this->Recomendaciones,
             'Tratamientos' => $this->Tratamientos,
             'Enfermedad' => $this->EnfermedadActual,
-            'Procedimientos' => $this->ProcQuirurgicos,
+            'Procedimientos' => $this->Procedimientos,
 
             'Diagnosticos' => $this->Atencion->AtencionDiagnosticosEgreso->map(function($item) {
                 return [
@@ -59,6 +59,9 @@ class EgresoResource extends JsonResource
                 'NumeroArchivo' => $this->Atencion->Paciente->NumeroArchivo,
                 'Edad' => $this->Atencion->EdadText,
             ],
+
+            // datos de control
+            'TieneEgreso' => $this->Atencion->TieneEgreso,
         ];
     }
 }

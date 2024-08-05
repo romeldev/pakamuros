@@ -2,7 +2,6 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -30,39 +29,31 @@ class EgresoController extends Controller
 
     public function show($IdAtencion)
     {
-        $egreso = Egreso::firstOrCreate(['IdAtencion' => $IdAtencion]);
+        $egreso = Egreso::find($IdAtencion);
+        if(!$egreso) {
+            $egreso = Egreso::create([
+                'IdAtencion' => $IdAtencion,
+                'Pronostico' => null,
+                'RecomendacionesyTratamiento' => null,
+                'EnfermedadActual' => null,
+                'NroActaDef' => null,
+                'ProcQuirurgicos' => null,
+                'Tratamientos' => null,
+            ]);
+        }
         return new EgresoResource($egreso);
     }
 
-    public function update(EgresoRequest $request, Atencion $atencion)
+    public function destroy(Egreso $egreso)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
-            $subClasificacionDx = SubClasificacionDx::find($request->IdSubClasificacionDx);
-            $egreso->IdDiagnostico = $request->IdDiagnostico;
-            $egreso->IdSubClasificacionDx = $request->IdSubClasificacionDx;
-            $egreso->IdOrdenDx = $request->IdOrdenDx;
-            $egreso->IdClasificacionDx = $subClasificacionDx->IdClasificacionDx;
-            $egreso->save();
-            // return new EgresoResource($egreso);
-            DB::commit();
-            return new EgresoResource($egreso);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
-
-    public function destroy(EgresoDeleteRequest $request, Egreso $egreso)
-    {
-        DB::beginTransaction();
-        try {
-            $deleted = $egreso->delete();
+            $deleted = $egreso->deleteData();
             // return response()->json([ 'deleted' => $deleted ]);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }

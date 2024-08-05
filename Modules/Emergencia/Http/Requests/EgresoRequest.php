@@ -39,6 +39,8 @@ class EgresoRequest extends FormRequest
             'Tratamientos' => 'required',
             'Pronostico' => 'required',
             'Recomendaciones' => 'required',
+
+            'Diagnosticos' => 'required|array|min:1',
         ];
         return $rules;
     }
