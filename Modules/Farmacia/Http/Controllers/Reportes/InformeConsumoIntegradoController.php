@@ -28,7 +28,7 @@ class InformeConsumoIntegradoController extends Controller
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
         $meta = $this->filters($request->all());
-        $mpdf = new MPDFClass(['format' => 'Legal', 'orientation' => 'L']);
+        $mpdf = new MPDFClass(['format' => 'Legal', 'margin_top' => 25, 'orientation' => 'L']);
         $mpdf->loadHeaderView('farmacia::reports.ICIDiario.header', compact('meta'));
         //BODY
         $data = $this->getData($request->all())->get();
