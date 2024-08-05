@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 
 class MovimientoController extends Controller
 {
-    public function records(Request $request)
+    public function index(Request $request)
     {
         $records = $this->getRecords($request->all());
         return MovResource::collection($records->paginate($request->per_page));
@@ -28,7 +28,7 @@ class MovimientoController extends Controller
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
         return response()->json($meta);
     }
-    public function donwload(Request $request, $type)
+    public function export(Request $request, $type)
     {
         ini_set('max_execution_time', 0);
         $resources = [];
@@ -44,11 +44,6 @@ class MovimientoController extends Controller
         ini_set('memory_limit', '-1');
         $atencionNros = isset($request['atencionIds']) ? explode(",", $request['atencionIds']) : null;
         $codigo = isset($request['codigo']) ? explode(",", $request['codigo']) : null;
-        $empleadosId = json_decode($request['empleadosId']);
-        $periodo = perdiodohelper($request)->getPeriod('Y-m-d H:i:s');
-        $farmaciaId = $request['farmaciaId'];
-        $date_ini = $periodo->start;
-        $date_end = $periodo->end;
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
             ->selectRaw("
               farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino,
@@ -114,29 +109,22 @@ class MovimientoController extends Controller
             ->leftJoin('Pacientes AS PMP', 'FMP.idPaciente', '=', 'PMP.IdPaciente')
             ->orderBy('FM.fechaCreacion', 'DESC')
             ->orderBy('FM.MovNumero', 'DESC')
-            ->orderBy('farmMovimientoDetalle.Item')
-            ->whereRaw("FM.fechaCreacion BETWEEN {ts'$date_ini'} AND {ts'$date_end'}");
-        if ($request['atencionIds']) {
-            $query->where(function ($q) use ($atencionNros) {
-                $q->whereIn('FMV.idCuentaAtencion', $atencionNros);
-                $q->whereIn('FMNI.idCuentaAtencion', $atencionNros, 'or');
-            });
-        }
-        if ($request['codigo']) {
-            $query->whereIn('INS.Codigo', $codigo);
-        }
-        if ($request['empleadosId']) {
-            $query = $query->whereIn('IdEmpleadoArchivo', $empleadosId);
-        }
-        if ($request['DocumentoNumero']) {
-            $query = $query->where('FM.DocumentoNumero', '=', $request['DocumentoNumero']);
-        }
-        if ($farmaciaId) {
-            $query->where(function ($q) use ($farmaciaId) {
-                $q->where('FM.idAlmacenDestino', $farmaciaId);
-                $q->orWhere('FM.idAlmacenOrigen', $farmaciaId);
-            });
-        }
+            ->orderBy('farmMovimientoDetalle.Item');
+        // ->whereRaw("FM.fechaCreacion BETWEEN {ts'$date_ini'} AND {ts'$date_end'}");
+
+        isset($request['fechaInicio']) && $query->whereDate('FM.fechaCreacion', '>=', $request['fechaInicio']);
+        isset($request['fechaFin']) && $query->whereDate('FM.fechaCreacion', '<=', $request['fechaFin']);
+        isset($request['atencionIds']) && $query->where(function ($q) use ($atencionNros) {
+            $q->whereIn('FMV.idCuentaAtencion', $atencionNros);
+            $q->whereIn('FMNI.idCuentaAtencion', $atencionNros, 'or');
+        });
+        isset($request['codigo']) && $query->whereIn('INS.Codigo', $codigo);
+        isset($request['DocumentoNumero']) &&  $query->where('FM.DocumentoNumero', '=', $request['DocumentoNumero']);
+        isset($request['farmaciaId']) && $query->where(function ($q) use ($request) {
+            $q->where('FM.idAlmacenDestino', $request['farmaciaId']);
+            $q->orWhere('FM.idAlmacenOrigen', $request['farmaciaId']);
+        });
+
         return $query;
     }
 }
