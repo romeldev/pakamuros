@@ -48,6 +48,7 @@ class InformeConsumoIntegradoController extends Controller
         $fechaIni = Carbon::parse($request['fechaInicio'])->format('Y-m-d H:i');
         $fechaFin = Carbon::parse($request['fechaFin'])->format('Y-m-d H:i');
         $idAlmacen = $request['almacenId'];
+        // dd($fechaIni, $fechaFin, $idAlmacen);
         $query =  CatalogoBienInsumo::selectRaw("
         *,
         SISJAEN.dbo.v_sismed_ventas('$fechaIni', '$fechaFin', IdProducto, $idAlmacen) as VENTA,
@@ -89,6 +90,7 @@ class InformeConsumoIntegradoController extends Controller
 
         isset($request['IdTipoSalida']) &&  $query->where('idTipoSalidaBienInsumo', $request['IdTipoSalida']);
         isset($request['codigo']) &&  $query->where('Codigo', $request['codigo']);
+        // dd($query->get()->toArray());
 
         return $query;
     }
