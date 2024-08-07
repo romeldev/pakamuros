@@ -29,12 +29,6 @@
                         </v-text-field>
                     </v-col>
                     <v-col md="2">
-                        <v-autocomplete label="Tipo Salida" :items="meta['TiposSalidas']" v-model="form.IdTipoSalida"
-                            hide-details="auto" dense outlined clearable
-                            :error-messages="form.errors.get('IdTipoSalida')">
-                        </v-autocomplete>
-                    </v-col>
-                    <v-col md="2">
                         <v-text-field dense hide-details="auto" outlined
                             @keydown.enter="getData()" type="datetime-local"
                             v-model="form.fechaInicio" label="Fecha inicial">
@@ -52,6 +46,9 @@
         </v-card-subtitle>
         <v-card-text>
             <v-data-table :headers="headersComp" :items="records">
+                <template v-slot:item.ab="{ item }">
+                    {{ item.Ingreso + item.Devolucion }}
+                </template>
                 <template v-slot:item.FechaVencimiento="{ item }">
                     {{ item.FechaVencimiento ? $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") :
                 null }}
@@ -85,37 +82,20 @@ export default {
         headers: [
             { text: 'ID', value: 'IdProducto', sortable: true },
             { text: 'Codigo', value: 'Codigo', sortable: true },
-            { text: 'TipoSalida', value: 'TipoSalida', sortable: true },
             { text: 'Insumo', value: 'Insumo', sortable: true },
+            { text: 'PrecioOperacion', value: 'PrecioOperacion', sortable: true },
+            { text: 'Ingreso', value: 'Ingreso', sortable: true },
+            { text: 'Devolucion', value: 'Devolucion', sortable: true },
+            { text: '(a) + (b)', value: 'ab', sortable: true },
             { text: 'Venta', value: 'Venta', sortable: true },
             { text: 'Sis', value: 'Sis', sortable: true },
-            { text: 'InterSan', value: 'InterSan', sortable: true },
-            { text: 'FacPerd', value: 'FacPerd', sortable: true },
-            { text: 'DefNac', value: 'DefNac', sortable: true },
-            { text: 'Exo', value: 'Exo', sortable: true },
             { text: 'Soat', value: 'Soat', sortable: true },
-            { text: 'CredHosp', value: 'CredHosp', sortable: true },
             { text: 'OtrosConv', value: 'OtrosConv', sortable: true },
-            { text: 'Devolucion', value: 'Devolucion', sortable: true },
-            { text: 'Vencido', value: 'Vencido', sortable: true },
-            { text: 'Merma', value: 'Merma', sortable: true },
-            { text: 'Distri', value: 'Distri', sortable: true },
-            { text: 'Transf', value: 'Transf', sortable: true },
-            { text: 'VentaInst', value: 'VentaInst', sortable: true },
-            { text: 'DevVen', value: 'DevVen', sortable: true },
-            { text: 'DevMerma', value: 'DevMerma', sortable: true },
+            { text: 'CredHosp', value: 'CredHosp', sortable: true },
+            { text: 'InterSan', value: 'InterSan', sortable: true },
             { text: 'OtrasSal', value: 'OtrasSal', sortable: true },
             { text: 'Total', value: 'Total', sortable: true },
             { text: 'StockFin', value: 'StockFin', sortable: true },
-            { text: 'FecExp', value: 'FecExp', sortable: true },
-            { text: 'Requerimiento', value: 'Requerimiento', sortable: true },
-            { text: 'DoSaldo', value: 'DoSaldo', sortable: true },
-            { text: 'DoIngre', value: 'DoIngre', sortable: true },
-            { text: 'DoCon', value: 'DoCon', sortable: true },
-            { text: 'DoOtr', value: 'DoOtr', sortable: true },
-            { text: 'DoTot', value: 'DoTot', sortable: true },
-            { text: 'DoStk', value: 'DoStk', sortable: true },
-            { text: 'DoFecExp', value: 'DoFecExp', sortable: true}
         ],
     }),
     computed: {
