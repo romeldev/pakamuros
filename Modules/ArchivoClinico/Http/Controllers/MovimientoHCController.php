@@ -161,7 +161,7 @@ class MovimientoHCController extends Controller
 
         $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica', 
                                             'origen:IdServicio,Nombre',
-                                            //'ultimoMovimiento', 
+                                            'ultimoMovimiento', 
                                             'destino:IdServicio,Nombre',
                                             'empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                                             'empleadoTransporte:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
