@@ -199540,23 +199540,7 @@ var render = function render() {
           attrs: {
             small: ""
           }
-        }, [_vm._v("mdi-file-eye")])], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("EstadoCuenta", "Modificar") ? _c("v-btn", {
-          attrs: {
-            icon: "",
-            small: ""
-          },
-          on: {
-            click: function click($event) {
-              return _vm.$refs.estadoCuenta.open({
-                cuenta: item.IdCuentaAtencion
-              });
-            }
-          }
-        }, [_c("v-icon", {
-          attrs: {
-            small: ""
-          }
-        }, [_vm._v("mdi-file-table-box")])], 1) : _vm._e()]];
+        }, [_vm._v("mdi-file-eye")])], 1) : _vm._e()]];
       }
     }], null, true)
   }) : _vm._e()], 1), _vm._v(" "), _c("EstadoCuenta", {
@@ -582599,14 +582583,14 @@ __webpack_require__.r(__webpack_exports__);
   icon: "mdi-television-guide",
   clave: "FE",
   title: "Facturacion",
-  items: [{
-    icon: "mdi-clipboard-account",
-    title: "Estado Cuenta",
-    to: {
-      name: "facturacion.estado.cuenta"
-    },
-    clave: "EstadoCuenta"
-  }]
+  items: [
+    /*{
+        icon: "mdi-clipboard-account",
+        title: "Estado Cuenta",
+        to: { name: "facturacion.estado.cuenta" },
+        clave:"EstadoCuenta",
+    },*/
+  ]
 });
 
 /***/ }),

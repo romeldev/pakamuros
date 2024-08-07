@@ -171,9 +171,9 @@
                             <v-btn icon small @click="viewHistoria(item)" v-if="viewIcon(item)/*item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)*/" >
                                 <v-icon small>mdi-file-eye</v-icon>
                             </v-btn>
-                            <v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })" v-if="$canItem('EstadoCuenta', 'Modificar')">
+                            <!--v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })" v-if="$canItem('EstadoCuenta', 'Modificar')">
                                 <v-icon small>mdi-file-table-box</v-icon>
-                            </v-btn>
+                            </v-btn-->
                         </template>
                     </template>
                 </v-data-table>

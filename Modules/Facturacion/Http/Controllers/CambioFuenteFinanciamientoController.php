@@ -7,9 +7,12 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\FacturacionServicioFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
+use CreateFacturacionBienesPagosView;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Caja\Models\FactBienPago;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\FactOrdenServicioPago;
 use Modules\Facturacion\Models\CatalogoServicioHosp;
@@ -19,6 +22,7 @@ use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\ServicioFinanciamiento;
 use Modules\Facturacion\Models\ServicioPago;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\FacturacionBienesDevoluciones;
 use Modules\Farmacia\Models\Venta;
 
 class CambioFuenteFinanciamientoController extends Controller
@@ -35,6 +39,10 @@ class CambioFuenteFinanciamientoController extends Controller
         dd($financiamiento);
         $this->recalculoServicio($atencion, $financiamientoNuevo, $request->productoPlanId);
         $this->recalculoFarmacia($atencion, $financiamientoNuevo, $request->productoPlanId);
+
+        $atencion->IdFormaPago = $financiamientoNuevo->IdTipoFinanciamiento;
+        $atencion->idFuenteFinanciamiento = $request->productoPlanId;
+        $atencion->save();
 
 
     }
@@ -105,7 +113,7 @@ class CambioFuenteFinanciamientoController extends Controller
                 continue;
             }else{
                 if($lbCreaCabeceraPagosParaSegurosQueNoCubre){
-                    FactOrdenServicioPago::create([
+                    $ordenServicioPago = FactOrdenServicioPago::create([
                         'FechaCreacion'         => now(),
                         'IdEstadoFacturacion'   => 1, //registrado
                         'idOrden'               => $idOrden,
@@ -172,7 +180,7 @@ class CambioFuenteFinanciamientoController extends Controller
                             'idProducto' => $orden->IdProducto,
                             'Precio' => $precioUnitario,
                             'Total' => round($precioUnitario * $orden->Cantidad, 2),
-                            'idOrdenPago' => $idOrden
+                            'idOrdenPago' => $ordenServicioPago->idOrdenPago
     
                         ]); // no guarda auditoria
     
@@ -184,7 +192,7 @@ class CambioFuenteFinanciamientoController extends Controller
             }
 
             if( !$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago == 0){
-                FactOrdenServicioPago::find($idOrden)->delete();
+                FactOrdenServicioPago::find($ordenServicioPago->idOrdenPago)->delete();
             }
 
         }
@@ -225,7 +233,7 @@ class CambioFuenteFinanciamientoController extends Controller
 
                 $factOrdenBien->update([
                     'MovNumero' => "",
-                    'idEstadoFacturacion' => 9
+                    'idEstadoFacturacion' => 9 //anulado
                 ]);
             }
 
@@ -253,7 +261,7 @@ class CambioFuenteFinanciamientoController extends Controller
                 continue;
             }else{
                 if($lbCreaCabeceraPagosParaSegurosQueNoCubre){
-                    FactOrdenBien::create([
+                    $ordenBien = FactOrdenBien::create([
                         'FechaCreacion'         => now(),
                         'idCuentaAtencion'      => $atencion->IdCuentaAtencion,
                         'idEstadoFacturacion'   => 1,
@@ -266,6 +274,57 @@ class CambioFuenteFinanciamientoController extends Controller
 
                     ]);
                 } // no guarda auditoria
+            }
+
+            $detallePago = 0;
+            foreach ($venta->detalles as $key => $ventaDetalle) {
+
+                $devoluciones = FacturacionBienesDevoluciones::where('MovNumero', $ventaDetalle->MovNumero)
+                                                ->where('MovTipo', $ventaDetalle->MovTipo)
+                                                ->where('idProducto', $ventaDetalle->idProducto)
+                                                ->sum('CantidadAdevolver');
+                
+                $creaDetallePagos = false;
+
+                if(!$generaReciboPago){
+                    $catalogoBien = self::catalogoBienHosp($ventaDetalle->idProducto, $financiamientoNuevo->IdTipoFinanciamiento);
+                    if($catalogoBien){
+                        $cantidad = $ventaDetalle->cantidad - $devoluciones;
+                        FacturacionBienFinanciamiento::create([
+                            'CantidadFinanciada' =>  $cantidad,
+                            'FechaAutoriza' => now(),
+                            'IdProducto'  => $ventaDetalle->idProducto,
+                            'IdTipoFinanciamiento' => $financiamientoNuevo->IdTipoFinanciamiento,
+                            'IdUsuarioAutoriza' => userId(),
+                            'PrecioFinanciado' => $catalogoBien->PrecioUnitario,
+                            'TotalFinanciado' =>  round( $cantidad * $catalogoBien->PrecioUnitario , 2),
+                            'idFuenteFinanciamiento' => $idFuenteFinanciamiento,
+                            'MovNumero' => $venta->movNumero,
+                            'MovTipo' => $venta->movTipo,
+
+                        ]);
+                    }else $creaDetallePagos = true;
+                }
+
+                if($generaReciboPago || $creaDetallePagos){
+                    $catalogoBien = self::catalogoBienHosp($ventaDetalle->idProducto, $financiamientoNuevo->IdTipoFinanciamiento);
+                    if($catalogoBien){
+                        $cantidad = $ventaDetalle->cantidad - $devoluciones;
+                        FactBienPago::create([
+                            'CantidadPagar' => $cantidad,
+                            'IdProducto' => $ventaDetalle->idProducto,
+                            'PrecioVenta' => $catalogoBien->PrecioUnitario,
+                            'TotalPagar' => round( $cantidad * $catalogoBien->PrecioUnitario, 2),
+                            'IdOrden' => $ordenBien->idOrden
+
+                        ]);
+                    }else $detallePago = $detallePago + 1;
+                }
+                
+            }
+
+            if(!$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago > 0){
+                FactOrdenBien::find($ordenBien->idOrden)->delete();
             }
         }
 
@@ -280,7 +339,7 @@ class CambioFuenteFinanciamientoController extends Controller
 
     public static function catalogoBienHosp($idProducto, $idTipoFinanciamiento){
 
-        return CatalogoBienInsumo::where('IdProducto', $idProducto)
+        return CatalogoBienInsumoHosp::where('IdProducto', $idProducto)
                 ->where('IdTipoFinanciamiento',$idTipoFinanciamiento)
                 ->first();
     }
