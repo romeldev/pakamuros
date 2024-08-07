@@ -131596,6 +131596,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }),
       meta: [],
       headers: [{
+        text: 'ID',
+        value: 'IdProducto',
+        sortable: true
+      }, {
         text: 'Codigo',
         value: 'Codigo',
         sortable: true
@@ -171746,6 +171750,10 @@ __webpack_require__.r(__webpack_exports__);
     value: {
       type: Boolean,
       "default": null
+    },
+    loading: {
+      type: Boolean,
+      "default": false
     }
   },
   data: function data() {
@@ -269920,6 +269928,7 @@ var render = function render() {
       iconTag: _vm.icon,
       iconColor: "error",
       textTag: _vm.title,
+      loading: _vm.form.busy,
       filter: "",
       clearable: "",
       crud: ""
@@ -269940,23 +269949,6 @@ var render = function render() {
             cols: "auto"
           }
         }, [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-          attrs: {
-            color: "success",
-            small: "",
-            outlined: "",
-            loading: _vm.form.busy
-          },
-          on: {
-            click: function click($event) {
-              return _vm.print("excel");
-            }
-          }
-        }, [_c("VueIcon", {
-          attrs: {
-            icon: "mdi-microsoft-excel",
-            left: ""
-          }
-        }), _vm._v("\n                        EXPORTAR EXCEL\n                    ")], 1), _vm._v(" "), _c("v-btn", {
           attrs: {
             color: "error",
             small: "",
@@ -321449,7 +321441,8 @@ var render = function render() {
       color: "primary",
       fab: "",
       "x-small": "",
-      title: "BUSCAR"
+      title: "BUSCAR",
+      loading: _vm.loading
     },
     on: {
       click: function click($event) {
@@ -321462,6 +321455,7 @@ var render = function render() {
       fab: "",
       "x-small": "",
       title: "LIMPIAR FILTROS",
+      loading: _vm.loading,
       outlined: ""
     },
     on: {
@@ -583128,6 +583122,14 @@ __webpack_require__.r(__webpack_exports__);
     title: "ICI/IDI Mensual",
     to: {
       name: "farmacia.reporte.ici_mensual"
+    },
+    clave: "ID_FormatoICI",
+    color: ""
+  }, {
+    icon: "mdi-file-document",
+    title: "INFORME DE CONSUMO INTEGRADO",
+    to: {
+      name: "farmacia.reporte.informeconsumointegrado"
     },
     clave: "ID_FormatoICI",
     color: ""

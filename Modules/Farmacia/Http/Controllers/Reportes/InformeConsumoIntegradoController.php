@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Http\Controllers\Reportes;
 
 use App\Classes\MPDFClass;
 use App\Exports\CommonExport;
+use App\SIGH\Models\Common\FarmAlmacen;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -26,31 +27,30 @@ class InformeConsumoIntegradoController extends Controller
     {
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
-        $filtros = $request->all();
-        $data = $this->getData($filtros)->get();
-        if ($formato === 'pdf') {
-            $mpdf = new MPDFClass(['margin_top' => 22, 'format' => 'Legal']);
-            $resources['records'] = SaldoLoteCalcResource::collection($data)->resolve();
-            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
-            $mpdf->loadView('farmacia::reports.saldoLoteCalc.saldoLoteCalcGroupedPdf', compact('resources', 'filtros'));
-            // return view('farmacia::reports.saldoLoteCalc.saldoLoteCalcPdf', compact('resources', 'filtros'));
-            return $mpdf->stream('Saldo de farmacia por Lote Calculados ' . Carbon::now() . '.pdf');
-        } else {
-            $resources['records'] = SaldoLoteCalcResource::collection($data)->resolve();
-            $resources['filtros'] = $filtros;
-            return (new CommonExport())->resources($resources, 'farmacia::reports.saldoLoteCalc.saldoLoteCalcExcel')->download('Saldo de farmacia por Lote Calculados' . Carbon::now() . '.xlsx');
-        }
+        $meta = $this->filters($request->all());
+        $mpdf = new MPDFClass(['format' => 'Legal', 'margin_top' => 25, 'orientation' => 'L']);
+        $mpdf->loadHeaderView('farmacia::reports.ICIDiario.header', compact('meta'));
+        //BODY
+        $data = $this->getData($request->all())->get();
+        $records = InformeConsumoIntegradoResource::collection($data)->resolve();
+        // $records = [];
+        $mpdf->loadView('farmacia::reports.ICIDiario.body', compact('records'));
+        return $mpdf->stream('Informe de consumo integrado ' . Carbon::now() . '.pdf');
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
         ini_set('memory_limit', '-1');
-        $fechaIni = Carbon::parse($request['fechaInicio'])->format('Y-m-d H:i');
-        $fechaFin = Carbon::parse($request['fechaFin'])->format('Y-m-d H:i');
+        $fechaIni = Carbon::parse($request['fechaInicio'])->format('d-m-Y H:i');
+        $fechaFin = Carbon::parse($request['fechaFin'])->format('d-m-Y H:i');
         $idAlmacen = $request['almacenId'];
-        // dd($fechaIni, $fechaFin, $idAlmacen);
         $query =  CatalogoBienInsumo::selectRaw("
         *,
+        CAST('$fechaIni' AS  DATETIME) AS FechaIni,
+        CAST('$fechaFin' AS  DATETIME) AS FechaFin,
+		SISJAEN.dbo.v_precio(IdProducto, $idAlmacen) AS PRECIO_OPERACION,
+		SISJAEN.dbo.v_saldo_anterior('$fechaIni',IdProducto, $idAlmacen) as SALDO,
+		SISJAEN.dbo.v_entradas('$fechaIni', '$fechaFin', IdProducto, $idAlmacen) as INGRE,
         SISJAEN.dbo.v_sismed_ventas('$fechaIni', '$fechaFin', IdProducto, $idAlmacen) as VENTA,
 		SISJAEN.dbo.v_sismed_sis('$fechaIni', '$fechaFin', IdProducto, $idAlmacen) as SIS,
 		SISJAEN.dbo.v_sismed_intersan('$fechaIni', '$fechaFin', IdProducto, $idAlmacen) as INTER_SAN,
@@ -86,13 +86,21 @@ class InformeConsumoIntegradoController extends Controller
         ])->whereHas('saldosCalc', function ($q) use ($request) {
             $q->where('Saldo', '>', 0)
             ->where('IdAlmacen', $request['almacenId']);
-        });
+        })
+        ->orderBy('Nombre');
 
         isset($request['IdTipoSalida']) &&  $query->where('idTipoSalidaBienInsumo', $request['IdTipoSalida']);
         isset($request['codigo']) &&  $query->where('Codigo', $request['codigo']);
         // dd($query->get()->toArray());
 
         return $query;
+    }
+
+    private function filters($request){
+        $filtros['fechaIni'] = Carbon::parse($request['fechaInicio'])->format('d-m-Y H:i');
+        $filtros['fechaFin'] = Carbon::parse($request['fechaInicio'])->format('d-m-Y H:i');
+        $filtros['almacen'] = FarmAlmacen::find($request['almacenId'])->descripcion;
+        return $filtros;
     }
     // private function getData($request): \Illuminate\Database\Eloquent\Builder
     // {

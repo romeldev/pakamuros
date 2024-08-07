@@ -8,18 +8,19 @@
                         {{ textTag }}
                     </v-chip>
                     <template v-if="filter">
-                        <v-btn class="font-weight-bold font-custom control-label" :color="seeMoreCmp ? 'error' : 'primary'"
-                            small text @click="clickSeeMore">
+                        <v-btn class="font-weight-bold font-custom control-label"
+                            :color="seeMoreCmp ? 'error' : 'primary'" small text @click="clickSeeMore">
                             <strong> {{ seeMoreCmp ? "- Ocultar" : "+ Ver filtros" }}
                             </strong>
                         </v-btn>
                     </template>
                     <template>
-                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR">
+                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
+                            :loading="loading">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
                         <v-btn v-if="clearable" color="error" @click="clickClean()" fab x-small title="LIMPIAR FILTROS"
-                            outlined>
+                            :loading="loading" outlined>
                             <v-icon>mdi-broom</v-icon>
                         </v-btn>
                     </template>
@@ -66,6 +67,7 @@ export default {
         iconTag: { type: String, required: true, },
         textTag: { type: String, required: true, },
         value: { type: Boolean, default: null },
+        loading: { type: Boolean, default: false },
     },
     data: () => ({
         seeMore: true,
