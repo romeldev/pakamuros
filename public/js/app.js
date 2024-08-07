@@ -70149,11 +70149,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   index: _this2.index
                 });
               }
-              _context2.next = 42;
+              _context2.next = 44;
               break;
             case 26:
               if (!(_this2.action == "edit")) {
-                _context2.next = 35;
+                _context2.next = 36;
                 break;
               }
               _context2.next = 29;
@@ -70167,16 +70167,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 item: data.data,
                 index: _this2.index
               });
-              _context2.next = 42;
+              _this2.closeForm();
+              _context2.next = 44;
               break;
-            case 35:
+            case 36:
               if (!(_this2.action == "delete")) {
-                _context2.next = 42;
+                _context2.next = 44;
                 break;
               }
-              _context2.next = 38;
+              _context2.next = 39;
               return _this2.form.submit('DELETE', "".concat(_this2.apiResource, "/").concat(_this2.form.IdMovimiento));
-            case 38:
+            case 39:
               _yield$_this2$form$su2 = _context2.sent;
               _data = _yield$_this2$form$su2.data;
               _this2.$toast("success", "Movimiento eliminado!");
@@ -70185,25 +70186,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 item: _this2.form.data(),
                 index: _this2.index
               });
-            case 42:
               _this2.closeForm();
-              _context2.next = 48;
+            case 44:
+              _this2.$refs.nroArchivo.focus();
+              //this.closeForm();
+              _context2.next = 50;
               break;
-            case 45:
-              _context2.prev = 45;
+            case 47:
+              _context2.prev = 47;
               _context2.t0 = _context2["catch"](11);
               if (_context2.t0.response && _context2.t0.response.status != 422) {
                 _this2.$toast("error", _context2.t0.message);
               }
-            case 48:
-              _context2.prev = 48;
+            case 50:
+              _context2.prev = 50;
               _this2.saving = false;
-              return _context2.finish(48);
-            case 51:
+              return _context2.finish(50);
+            case 53:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[11, 45, 48, 51]]);
+        }, _callee2, null, [[11, 47, 50, 53]]);
       }))();
     },
     selectMotivo: function selectMotivo() {
@@ -70365,25 +70368,28 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _yield$_this5$form$ge3 = _context4.sent;
               data = _yield$_this5$form$ge3.data;
               _this5.items = data.data;
+              if (_this5.items.length == 1) {
+                _this5.items[0].isSelected = true;
+              }
               if (_this5.items.length == 0) _this5.$toast("info", 'Sin resultados');
               _this5.tab = 0;
-              _context4.next = 31;
+              _context4.next = 32;
               break;
-            case 28:
-              _context4.prev = 28;
+            case 29:
+              _context4.prev = 29;
               _context4.t0 = _context4["catch"](0);
               if (_context4.t0.response && _context4.t0.response.status != 422) {
                 _this5.$toast("error", _context4.t0.message);
               }
-            case 31:
-              _context4.prev = 31;
+            case 32:
+              _context4.prev = 32;
               _this5.loading = false;
-              return _context4.finish(31);
-            case 34:
+              return _context4.finish(32);
+            case 35:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[0, 28, 31, 34]]);
+        }, _callee4, null, [[0, 29, 32, 35]]);
       }))();
     },
     mostrarMensaje: function mostrarMensaje(item) {
@@ -198161,6 +198167,7 @@ var render = function render() {
       md: "4"
     }
   }, [_c("v-text-field", {
+    ref: "nroArchivo",
     attrs: {
       type: "number",
       label: "N° Archivo",
