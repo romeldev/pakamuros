@@ -86,7 +86,8 @@ class InformeConsumoIntegradoController extends Controller
         ])->whereHas('saldosCalc', function ($q) use ($request) {
             $q->where('Saldo', '>', 0)
             ->where('IdAlmacen', $request['almacenId']);
-        });
+        })
+        ->orderBy('Nombre');
 
         isset($request['IdTipoSalida']) &&  $query->where('idTipoSalidaBienInsumo', $request['IdTipoSalida']);
         isset($request['codigo']) &&  $query->where('Codigo', $request['codigo']);
