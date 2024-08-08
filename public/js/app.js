@@ -131610,12 +131610,24 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: 'Codigo',
         sortable: true
       }, {
-        text: 'TipoSalida',
-        value: 'TipoSalida',
-        sortable: true
-      }, {
         text: 'Insumo',
         value: 'Insumo',
+        sortable: true
+      }, {
+        text: 'PrecioOperacion',
+        value: 'PrecioOperacion',
+        sortable: true
+      }, {
+        text: 'Ingreso',
+        value: 'Ingreso',
+        sortable: true
+      }, {
+        text: 'Devolucion',
+        value: 'Devolucion',
+        sortable: true
+      }, {
+        text: '(a) + (b)',
+        value: 'ab',
         sortable: true
       }, {
         text: 'Venta',
@@ -131626,64 +131638,20 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: 'Sis',
         sortable: true
       }, {
-        text: 'InterSan',
-        value: 'InterSan',
-        sortable: true
-      }, {
-        text: 'FacPerd',
-        value: 'FacPerd',
-        sortable: true
-      }, {
-        text: 'DefNac',
-        value: 'DefNac',
-        sortable: true
-      }, {
-        text: 'Exo',
-        value: 'Exo',
-        sortable: true
-      }, {
         text: 'Soat',
         value: 'Soat',
-        sortable: true
-      }, {
-        text: 'CredHosp',
-        value: 'CredHosp',
         sortable: true
       }, {
         text: 'OtrosConv',
         value: 'OtrosConv',
         sortable: true
       }, {
-        text: 'Devolucion',
-        value: 'Devolucion',
+        text: 'CredHosp',
+        value: 'CredHosp',
         sortable: true
       }, {
-        text: 'Vencido',
-        value: 'Vencido',
-        sortable: true
-      }, {
-        text: 'Merma',
-        value: 'Merma',
-        sortable: true
-      }, {
-        text: 'Distri',
-        value: 'Distri',
-        sortable: true
-      }, {
-        text: 'Transf',
-        value: 'Transf',
-        sortable: true
-      }, {
-        text: 'VentaInst',
-        value: 'VentaInst',
-        sortable: true
-      }, {
-        text: 'DevVen',
-        value: 'DevVen',
-        sortable: true
-      }, {
-        text: 'DevMerma',
-        value: 'DevMerma',
+        text: 'InterSan',
+        value: 'InterSan',
         sortable: true
       }, {
         text: 'OtrasSal',
@@ -131696,42 +131664,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: 'StockFin',
         value: 'StockFin',
-        sortable: true
-      }, {
-        text: 'FecExp',
-        value: 'FecExp',
-        sortable: true
-      }, {
-        text: 'Requerimiento',
-        value: 'Requerimiento',
-        sortable: true
-      }, {
-        text: 'DoSaldo',
-        value: 'DoSaldo',
-        sortable: true
-      }, {
-        text: 'DoIngre',
-        value: 'DoIngre',
-        sortable: true
-      }, {
-        text: 'DoCon',
-        value: 'DoCon',
-        sortable: true
-      }, {
-        text: 'DoOtr',
-        value: 'DoOtr',
-        sortable: true
-      }, {
-        text: 'DoTot',
-        value: 'DoTot',
-        sortable: true
-      }, {
-        text: 'DoStk',
-        value: 'DoStk',
-        sortable: true
-      }, {
-        text: 'DoFecExp',
-        value: 'DoFecExp',
         sortable: true
       }]
     };
@@ -270034,27 +269966,6 @@ var render = function render() {
           attrs: {
             md: "2"
           }
-        }, [_c("v-autocomplete", {
-          attrs: {
-            label: "Tipo Salida",
-            items: _vm.meta["TiposSalidas"],
-            "hide-details": "auto",
-            dense: "",
-            outlined: "",
-            clearable: "",
-            "error-messages": _vm.form.errors.get("IdTipoSalida")
-          },
-          model: {
-            value: _vm.form.IdTipoSalida,
-            callback: function callback($$v) {
-              _vm.$set(_vm.form, "IdTipoSalida", $$v);
-            },
-            expression: "form.IdTipoSalida"
-          }
-        })], 1), _vm._v(" "), _c("v-col", {
-          attrs: {
-            md: "2"
-          }
         }, [_c("v-text-field", {
           attrs: {
             dense: "",
@@ -270111,9 +270022,15 @@ var render = function render() {
       items: _vm.records
     },
     scopedSlots: _vm._u([{
-      key: "item.FechaVencimiento",
+      key: "item.ab",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(item.Ingreso + item.Devolucion) + "\n            ")];
+      }
+    }, {
+      key: "item.FechaVencimiento",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [_vm._v("\n                " + _vm._s(item.FechaVencimiento ? _vm.$moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") : null) + "\n            ")];
       }
     }])

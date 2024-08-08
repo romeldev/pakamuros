@@ -46,8 +46,14 @@ class MovimientoController extends Controller
         $codigo = isset($request['codigo']) ? explode(",", $request['codigo']) : null;
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
             ->selectRaw("
-              farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino,
-              INS.Codigo , INS.Nombre as insumo, FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
+              farmMovimientoDetalle.*,
+              TC.Concepto as tipoConcepto,
+              FO.descripcion AS origen,
+              FD.descripcion AS destino,
+              INS.Codigo , INS.Nombre as insumo,
+              FM.idEstadoMovimiento,
+              FM.idTipoConcepto,
+              FM.DocumentoNumero AS nroDoc,
               CASE WHEN PV.ApellidoPaterno IS NOT NULL THEN
                         CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
                    WHEN PNI.ApellidoPaterno IS NOT NULL THEN
