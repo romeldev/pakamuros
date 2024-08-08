@@ -660,7 +660,11 @@ export default {
         });
         this.items = data.data;
         if(this.items.length == 1){
-          this.items[0].isSelected = true
+          const resp = this.mostrarMensaje(this.items[0])
+          if(resp === ''){
+            this.items[0].isSelected = true
+          }
+          
         }
         if (this.items.length == 0)this.$toast("info", 'Sin resultados');
         this.tab = 0;
