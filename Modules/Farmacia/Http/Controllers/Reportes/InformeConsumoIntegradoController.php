@@ -59,6 +59,12 @@ class InformeConsumoIntegradoController extends Controller
                                 AND Saldo > 0
                             )
             ")
+            ->where(function ($q) {
+                $q->where('Entradas', '>', 0)
+                    ->orWhere('TotalSalidas', '>', 0)
+                    ->orWhere('DonacionIngreso', '>', 0)
+                    ->orWhere('DonacionTotalSalida', '>', 0);
+            })
             ->orderBy('Nombre');
 
         isset($request['codigo']) &&  $query->where('Codigo', $request['codigo']);
