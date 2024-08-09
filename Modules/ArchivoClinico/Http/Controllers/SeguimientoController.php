@@ -4,6 +4,7 @@ namespace Modules\ArchivoClinico\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\ArchivoClinico\Http\Resources\SeguimientoAtencionResource;
@@ -31,6 +32,7 @@ class SeguimientoController extends Controller
         if($paciente){
             $atenciones = Atencion::with(['tipoServicio','servicioIngreso','atencionCe'])
                                 ->where('IdPaciente',$paciente->IdPaciente)
+                                ->where('idEstadoAtencion','<>',EstadoAtencion::ANULADO)
                                 ->orderBy('FechaIngreso','desc')
                                 ->orderBy('HoraIngreso','desc')
                                 ->get();

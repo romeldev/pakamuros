@@ -16,12 +16,12 @@ class SeguimientoPacienteResource extends JsonResource
     {
         return [
 
-            'ApellidosNombre'   => $this->NombreCompleto,
-            'ApellidoPaterno'   => $this->ApellidoPaterno,
-            'ApellidoMaterno'   => $this->ApellidoMaterno,
+            'ApellidosNombre'   => capitalize($this->NombreCompleto),
+            'ApellidoPaterno'   => capitalize($this->ApellidoPaterno),
+            'ApellidoMaterno'   => capitalize($this->ApellidoMaterno),
             'PrimerNombre'      => $this->PrimerNombre,
             'SegundoNombre'     => $this->SegundoNombre,
-            'Nombres'           => $this->PrimerNombre.' '.$this->SegundoNombre,
+            'Nombres'           => capitalize($this->PrimerNombre.' '.$this->SegundoNombre),
             'FechaNacimiento'   => $this->FechaNacimiento->format('d/m/Y'),
             'NroDocumento'      => $this->NroDocumento,
             'Domicilio'         => $this->DireccionDomicilio,

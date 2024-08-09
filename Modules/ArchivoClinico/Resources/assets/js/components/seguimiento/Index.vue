@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined class="custom-card">
+    <v-card elevation="0" class="m-2">
         <v-card-title>
             <v-row>
                 <v-col cols="12" class="d-flex">
@@ -8,175 +8,184 @@
                 </v-col>
             </v-row>
         </v-card-title>
-        <v-card-text class="px-0 py-0">
-            <v-row class="pa-3">
-
-                 <v-col cols="12" sm="6" class="pr-0">
-                        <v-card outlined>
-                            <v-card-subtitle class="d-flex py-2">
-                                <b>BUSQUEDA</b>
-                            </v-card-subtitle>
-                            <v-divider class="my-0"></v-divider>
-                            <v-card-text>
-                                <v-row>
-                                    <v-col cols="5" class="pb-0 pr-0">
-                                        <v-text-field dense outlined
-                                            v-model="form.NroHistoria"
-                                            label="N° Historia"
-                                            hide-details="auto"
-                                            @input="inputNroHistoria"
-                                            @keyup.enter="getData()"
-                                        />
-                                    </v-col>
-                                    <v-col cols="5" class="pb-0 pr-0">
-                                        <v-text-field dense outlined
-                                            v-model="form.NroArchivo"
-                                            label="N° Archivo"
-                                            hide-details="auto"
-                                            @input="inputNroArchivo"
-                                            @keyup.enter="getData()"
-                                        />
-                                    </v-col>
-                                    <v-col cols="2" class="pb-0">
-                                        <v-btn
-                                            depressed
-                                            color="primary"
-                                            @click="getData()"
-                                            >
-                                            Buscar
-                                        </v-btn>
-                                    </v-col>
-                                    <v-col cols="12">
-                                        <CBuscadorPaciente @selected="selected" @input="handleInput" ref="buscadorPaciente" />
-                                    </v-col>
-                                </v-row>
-                                <v-row class="mt-3">
-                                    <v-data-table :headers="headers" :items="[Paciente]"
-                                                    disable-sort disable-filtering
-                                                    hide-default-footer
-                                                    mobile-breakpoint="0" density="compact">
-
-                                    </v-data-table>
-                                </v-row>
-                            </v-card-text>
-                        </v-card>
+        <v-card-text class="py-1 px-0">
+            <v-row class="m-1">
+                <v-row>
+                    <v-col class="col-md-3 col-lg-3">
+                        <v-text-field dense outlined
+                            v-model="form.NroHistoria"
+                            label="N° Historia"
+                            hide-details="auto"
+                            @input="inputNroHistoria"
+                            @keyup.enter="getData()"
+                        />
                     </v-col>
-                    <v-col cols="12" sm="6">
-                        <v-card outlined :loading="loading">
-                            <v-card-subtitle class="d-flex py-2">
-                                <b>DATOS DEL PACIENTE</b>
-                                <v-spacer></v-spacer>
-                            </v-card-subtitle>
-                            <v-divider class="my-0"></v-divider>
-                            <v-card-text>
-                                <v-row>
-                                    <v-col cols="10" class="pb-0 pr-0">
-                                        <v-text-field dense outlined
-                                                    label="Paciente"
-                                                    :readonly="true"
-                                                    v-model="Paciente.ApellidosNombre"
-                                                    hide-details="auto"
-                                        />
-                                    </v-col>
-                                    <v-col cols="2" class="pb-0">
-                                        <v-text-field dense outlined
-                                                    label="Edad"
-                                                    v-model="Paciente.Edad"
-                                                    :readonly="true"
-                                                    hide-details="auto"
-                                        />
-                                    </v-col>
-                                    <v-col cols="9" class="pb-0 pr-0">
-                                        <v-text-field dense outlined
-                                                    label="Domicilio"
-                                                    :readonly="true"
-                                                    v-model="Paciente.Domicilio"
-                                                    hide-details="auto"
-                                        />
-                                    </v-col>
-                                    <v-col cols="3" class="pb-0">
-                                        <v-text-field dense outlined
-                                                    label="Sexo"
-                                                    :readonly="true"
-                                                    v-model="Paciente.Sexo"
-                                                    hide-details="auto"
-                                        />
-                                    </v-col>
-                                    
-                                    <v-col cols="12" class="pb-0">
-                                        <v-text-field dense outlined
-                                                    label="N Padres"
-                                                    :readonly="true"
-                                                    v-model="Paciente.Padres"
-                                                    hide-details="auto"
-                                        />
-                                    </v-col>
+                    <v-col class="col-md-3 col-lg-3">
+                        <v-text-field dense outlined
+                            v-model="form.NroArchivo"
+                            label="N° Archivo"
+                            hide-details="auto"
+                            @input="inputNroArchivo"
+                            @keyup.enter="getData()"
+                        />
+                    </v-col>
+                    <v-col class="col-md-4 col-lg-4">
+                        <CBuscadorPaciente @selected="selected" @input="handleInput" ref="buscadorPaciente" />
+                    </v-col>
+                    <v-col class="col-md-2 col-lg-2">
+                        <v-btn
+                            depressed
+                            color="primary"
+                            @click="getData()"
+                            >
+                            Buscar
+                        </v-btn>
+                    </v-col>
+                </v-row>                   
+            </v-row>
+            <v-row v-if="Paciente">
+                <v-col cols="12" sm="12">
+                    <v-card outlined :loading="loading">
+                        <v-card-subtitle class="d-flex py-2">
+                            <b>DATOS DEL PACIENTE</b>
+                            <v-spacer></v-spacer>
+                        </v-card-subtitle>
+                        <v-divider class="my-0"></v-divider>
+                        <v-card-text>
+                            <v-row>
+                                <v-col cols="5" class="pb-0 pr-0">
+                                    <v-text-field dense outlined
+                                                label="Paciente"
+                                                :readonly="true"
+                                                v-model="Paciente.ApellidosNombre"
+                                                hide-details="auto"
+                                    />
+                                </v-col>
+                                <v-col cols="3" class="pb-0 pr-0">
+                                    <v-text-field dense outlined
+                                                label="Fecha Nac."
+                                                :readonly="true"
+                                                v-model="Paciente.FechaNacimiento"
+                                                hide-details="auto"
+                                    />
+                                </v-col>
+                                <v-col cols="2" class="pb-0 pr-0">
+                                    <v-text-field dense outlined
+                                                label="Nro Documento"
+                                                :readonly="true"
+                                                v-model="Paciente.NroDocumento"
+                                                hide-details="auto"
+                                    />
+                                </v-col>
+                                <v-col cols="2" class="pb-0">
+                                    <v-text-field dense outlined
+                                                label="Edad"
+                                                v-model="Paciente.Edad"
+                                                :readonly="true"
+                                                hide-details="auto"
+                                    />
+                                </v-col>
+                                
+                                <v-col cols="2" class="pb-0 pr-0">
+                                    <v-text-field dense outlined
+                                                label="Sexo"
+                                                :readonly="true"
+                                                v-model="Paciente.Sexo"
+                                                hide-details="auto"
+                                    />
+                                </v-col>
+                                <v-col cols="2" class="pb-0 pr-0">
+                                    <v-text-field dense outlined
+                                                label="Nro Archivo"
+                                                :readonly="true"
+                                                v-model="Paciente.NroArchivo"
+                                                hide-details="auto"
+                                    />
+                                </v-col>
+                                
+                                <!--v-col cols="12" class="pb-0">
+                                    <v-text-field dense outlined
+                                                label="N Padres"
+                                                :readonly="true"
+                                                v-model="Paciente.Padres"
+                                                hide-details="auto"
+                                    />
+                                </v-col-->
 
-                                    <v-col cols="4" class="pb-0 pr-0">
-                                        <v-text-field dense outlined
-                                                    label="Telefono"
-                                                    :readonly="true"
-                                                    v-model="Paciente.Telefono"
-                                                    hide-details="auto"
-                                        />
-                                    </v-col>
+                                <v-col cols="2" class="pb-0 pr-0">
+                                    <v-text-field dense outlined
+                                                label="Telefono"
+                                                :readonly="true"
+                                                v-model="Paciente.Telefono"
+                                                hide-details="auto"
+                                    />
+                                </v-col>
 
-                                    <v-col cols="4" class="pb-0 pr-0">
-                                        <v-text-field dense outlined
-                                                    label="Factor RH"
-                                                    :readonly="true"
-                                                    v-model="Paciente.FactorRh"
-                                                    hide-details="auto"
-                                        />
-                                    </v-col>
-                                    <v-col cols="4" class="pb-0">
-                                        <v-text-field dense outlined
-                                                    label="Grupo Sanguíneo"
-                                                    :readonly="true"
-                                                    v-model="Paciente.GrupoSanguineo"
-                                                    hide-details="auto"
-                                        />
-                                    </v-col>
-                                    <v-col cols="12">
-                                        <v-textarea
-                                            :readonly="true"
-                                            solo
-                                            rows="2"
-                                            name="input-7-4"
-                                            v-model="Paciente.Alergias"
-                                            label="Alergias"
-                                            hide-details="auto"
-                                        ></v-textarea>
-                                    </v-col>
-                                    
-                                </v-row>
-                            </v-card-text>
-                        </v-card>
+                                <v-col cols="6" class="pb-0">
+                                    <v-text-field dense outlined
+                                                label="Domicilio"
+                                                :readonly="true"
+                                                v-model="Paciente.Domicilio"
+                                                hide-details="auto"
+                                    />
+                                </v-col>
+
+                                <!--v-col cols="4" class="pb-0 pr-0">
+                                    <v-text-field dense outlined
+                                                label="Factor RH"
+                                                :readonly="true"
+                                                v-model="Paciente.FactorRh"
+                                                hide-details="auto"
+                                    />
+                                </v-col>
+                                <v-col cols="4" class="pb-0">
+                                    <v-text-field dense outlined
+                                                label="Grupo Sanguíneo"
+                                                :readonly="true"
+                                                v-model="Paciente.GrupoSanguineo"
+                                                hide-details="auto"
+                                    />
+                                </v-col-->
+                                <v-col cols="12">
+                                    <v-textarea
+                                        :readonly="true"
+                                        solo
+                                        rows="2"
+                                        name="input-7-4"
+                                        v-model="Paciente.Alergias"
+                                        label="Alergias"
+                                        hide-details="auto"
+                                    ></v-textarea>
+                                </v-col>
+                                
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
                     </v-col>
             </v-row>
-                <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" :items="atenciones"  class="mb-2"
-                    mobile-breakpoint="0" :items-per-page="5" density="compact">
-                    <template v-slot:[`item.CitaMotivo`]="{ item }">
-                        <v-tooltip top>
-                            <template v-slot:activator="{ on, attrs }">
-                                <span v-bind="attrs" v-on="on">
-                                    {{ truncateByWords(item.CitaMotivo, 3) | capitalize }}
-                                </span>
-                            </template>
-                            <span class="tooltip-content">{{item.CitaMotivo | capitalize}}</span>
-                        </v-tooltip>
-                    </template>
-                    <template v-slot:[`item.actions`]="{ item }">
-                        <template>
-                            <v-btn icon small @click="viewHistoria(item)" v-if="viewIcon(item)/*item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)*/" >
-                                <v-icon small>mdi-file-eye</v-icon>
-                            </v-btn>
-                            <!--v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })" v-if="$canItem('EstadoCuenta', 'Modificar')">
-                                <v-icon small>mdi-file-table-box</v-icon>
-                            </v-btn-->
+            <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" :items="atenciones"  class="mb-2"
+                mobile-breakpoint="0" :items-per-page="10" density="compact" >
+                <template v-slot:[`item.CitaMotivo`]="{ item }">
+                    <v-tooltip top>
+                        <template v-slot:activator="{ on, attrs }">
+                            <span v-bind="attrs" v-on="on">
+                                {{ truncateByWords(item.CitaMotivo, 3) | capitalize }}
+                            </span>
                         </template>
+                        <span class="tooltip-content">{{item.CitaMotivo | capitalize}}</span>
+                    </v-tooltip>
+                </template>
+                <template v-slot:[`item.actions`]="{ item }">
+                    <template>
+                        <v-btn icon small @click="viewHistoria(item)" v-if="viewIcon(item)/*item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)*/" >
+                            <v-icon small>mdi-file-eye</v-icon>
+                        </v-btn>
+                        <!--v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })" v-if="$canItem('EstadoCuenta', 'Modificar')">
+                            <v-icon small>mdi-file-table-box</v-icon>
+                        </v-btn-->
                     </template>
-                </v-data-table>
+                </template>
+            </v-data-table>
         </v-card-text>
         <EstadoCuenta ref="estadoCuenta"/>
     </v-card>
@@ -259,7 +268,6 @@ export default {
         this.form.NroArchivo = null
         this.form.PacienteId = null
         this.$refs.buscadorPaciente.limpiarRegistro()
-        console.log('paciente::'+this.form.pacienteId);
     },
 
     inputNroArchivo(){
