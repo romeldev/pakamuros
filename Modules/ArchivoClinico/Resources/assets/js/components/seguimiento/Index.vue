@@ -43,8 +43,8 @@
                     </v-col>
                 </v-row>                   
             </v-row>
-            <v-row v-if="Paciente">
-                <v-col cols="12" sm="12">
+            <v-row class="p-1">
+                <v-col cols="12" sm="12" class="pt-0">
                     <v-card outlined :loading="loading">
                         <v-card-subtitle class="d-flex py-2">
                             <b>DATOS DEL PACIENTE</b>
