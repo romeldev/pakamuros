@@ -16,7 +16,7 @@ class CreateHgjIciDiarioFn extends Migration
     {
         DB::statement(
             "
-            CREATE FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
+            ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
             RETURNS TABLE
             AS
             RETURN
@@ -174,7 +174,35 @@ class CreateHgjIciDiarioFn extends Migration
                             GROUP BY IdProducto
                     ),
                     -- INGRESOS
-                    _ingresos_anteriores AS (
+                    _ingresos_previos AS (
+                            SELECT idProducto as IdProducto, SUM(m.Cantidad) as Cantidad, a.idTipoSuministro
+                            from _movimientos AS m
+                            INNER JOIN SIGH.DBO.farmAlmacen AS a ON m.idAlmacenDestino = a.idAlmacen
+                            WHERE MovTipo = 'E'
+                            AND fechaCreacion < DATEADD(s, 1, @FechaInicio)
+                            AND idAlmacenDestino = @idAlmacen
+                            GROUP BY idProducto, a.idTipoSuministro
+                    ),
+                    -- SALIDAS
+                    _egresos_previos AS (
+                        SELECT idProducto as IdProducto, SUM(m.Cantidad) as Cantidad, a.idTipoSuministro
+                            from _movimientos AS m
+                            INNER JOIN SIGH.DBO.farmAlmacen AS a ON m.idAlmacenOrigen = a.idAlmacen
+                            WHERE MovTipo = 'S'
+                            AND fechaCreacion < DATEADD(s, 1, @FechaInicio)
+                            AND idAlmacenOrigen = @idAlmacen
+                            GROUP BY idProducto, a.idTipoSuministro
+                    ),
+                    -- SALDO PREVIO: SALDO ANTERIOR DE PRODUCTOS EN STOCK
+                    _saldo_previo AS (
+                        --ingresos - salidas
+                        SELECT i.IdProducto, (COALESCE(i.Cantidad, 0) - COALESCE(s.Cantidad, 0)) as Cantidad
+                        FROM _ingresos_previos i
+                        LEFT JOIN _egresos_previos s ON i.IdProducto = s.IdProducto
+                        WHERE i.idTipoSuministro = '01'
+                    ),
+                    -- INGRESOS
+                    _ingresos_fin AS (
                             SELECT idProducto as IdProducto, SUM(m.Cantidad) as Cantidad, a.idTipoSuministro
                             from _movimientos AS m
                             INNER JOIN SIGH.DBO.farmAlmacen AS a ON m.idAlmacenDestino = a.idAlmacen
@@ -184,7 +212,7 @@ class CreateHgjIciDiarioFn extends Migration
                             GROUP BY idProducto, a.idTipoSuministro
                     ),
                     -- SALIDAS
-                    _egresos_anteriores AS (
+                    _egresos_fin AS (
                         SELECT idProducto as IdProducto, SUM(m.Cantidad) as Cantidad, a.idTipoSuministro
                             from _movimientos AS m
                             INNER JOIN SIGH.DBO.farmAlmacen AS a ON m.idAlmacenOrigen = a.idAlmacen
@@ -194,26 +222,26 @@ class CreateHgjIciDiarioFn extends Migration
                             GROUP BY idProducto, a.idTipoSuministro
                     ),
                     -- SALDO ANTERIOR: SALDO ANTERIOR DE PRODUCTOS EN STOCK
-                    _saldo_anterior AS (
+                    _saldo_fin AS (
                         --ingresos - salidas
                         SELECT i.IdProducto, (COALESCE(i.Cantidad, 0) - COALESCE(s.Cantidad, 0)) as Cantidad
-                        FROM _ingresos_anteriores i
-                        LEFT JOIN _egresos_anteriores s ON i.IdProducto = s.IdProducto
+                        FROM _ingresos_fin i
+                        LEFT JOIN _egresos_fin s ON i.IdProducto = s.IdProducto
                         WHERE i.idTipoSuministro = '01'
                     ),
                     -- TOTAL: STOCK FIN
                     _stock_fin AS (
-                            SELECT * from _saldo_anterior
+                            SELECT * from _saldo_fin
                     ),
                     --REQUERIMIENTO:
                     _req AS (
                         SELECT * FROM _total_salidas
                     ),
                     -- SALDO ANTERIOR A DONACION
-                    _saldo_anterior_donacion AS (
+                    _saldo_fin_donacion AS (
                             SELECT i.IdProducto, (COALESCE(i.Cantidad, 0) - COALESCE(s.Cantidad, 0)) as Cantidad
-                            FROM _ingresos_anteriores i
-                            LEFT JOIN _egresos_anteriores s ON i.IdProducto = s.IdProducto
+                            FROM _ingresos_fin i
+                            LEFT JOIN _egresos_fin s ON i.IdProducto = s.IdProducto
                             WHERE i.idTipoSuministro = '02'
                     ),
                     --- DONACION ENTRADAS
@@ -249,7 +277,7 @@ class CreateHgjIciDiarioFn extends Migration
                     ),
                     --STOCK FINAL DONACION
                     _stock_fin_donacion AS (
-                            SELECT * from _saldo_anterior_donacion
+                            SELECT * from _saldo_fin_donacion
                     ),
                     -- PRECIO UNITARIO
                     _precio_operacion AS (
@@ -287,7 +315,8 @@ class CreateHgjIciDiarioFn extends Migration
                     c.FormaFarmaceutica,
                     c.PrecioCompra,
                     COALESCE(pu.PrecioUnitario, 0) as PrecioOperacion,
-                    COALESCE(sa.Cantidad, 0) as Saldo,
+                    COALESCE(sp.Cantidad, 0) as SaldoPrevio,
+                    COALESCE(sf.Cantidad, 0) as Saldo,
                     COALESCE(e.Cantidad, 0) as Entradas,
                     COALESCE(v.Cantidad, 0) as Ventas,
                     COALESCE(s.Cantidad, 0) as SIS,
@@ -311,13 +340,14 @@ class CreateHgjIciDiarioFn extends Migration
                     COALESCE(sf.Cantidad, 0) as StockFin,
                     COALESCE(fe.FechaVencimiento, CAST(GETDATE() as DATE)) as FechaVencimiento,
                     COALESCE(ts.Cantidad, 0) as Requerimiento,
-                    COALESCE(sad.Cantidad, 0) as DonacionSaldo,
+                    COALESCE(sfd.Cantidad, 0) as DonacionSaldo,
                     COALESCE(ed.Cantidad, 0) as DonacionIngreso,
                     COALESCE(sd.Cantidad, 0) as DonacionSalida,
                     COALESCE(od.Cantidad, 0) as DonacionOtroSalida,
                     COALESCE(tsd.Cantidad, 0) as DonacionTotalSalida,
                     COALESCE(sfd.Cantidad, 0) as StockFinDonacion
             FROM SIGH.DBO.FactCatalogoBienesInsumos AS c
+			LEFT JOIN _saldo_previo AS sp ON sp.IdProducto = c.IdProducto
             LEFT JOIN _precio_operacion AS pu ON c.IdProducto = pu.IdProducto
             LEFT JOIN _ventas AS v ON c.IdProducto = v.IdProducto
             LEFT JOIN _sis AS s ON c.IdProducto = s.IdProducto
@@ -338,17 +368,17 @@ class CreateHgjIciDiarioFn extends Migration
             LEFT JOIN _dev_merma AS dm ON c.IdProducto = dm.IdProducto
             LEFT JOIN _otr_sal AS os ON c.IdProducto = os.IdProducto
             LEFT JOIN _total_salidas AS ts ON c.IdProducto = ts.IdProducto
-            LEFT JOIN _stock_fin AS sf ON c.IdProducto = sf.IdProducto
+            --_stock_fin is same as _saldo_fin
             LEFT JOIN _fecha_expiracion AS fe ON c.IdProducto = fe.IdProducto
 
             --REQUERIMIENTO is same as _total_salidas
-            LEFT JOIN _saldo_anterior_donacion AS sad ON c.IdProducto = sad.IdProducto
+            LEFT JOIN _saldo_fin_donacion AS sfd ON c.IdProducto = sfd.IdProducto
             LEFT JOIN _entradas_donacion AS ed ON c.IdProducto = ed.IdProducto
             LEFT JOIN _salida_donacion AS sd ON c.IdProducto = sd.IdProducto
             LEFT JOIN _otr_donacion AS od ON c.IdProducto = od.IdProducto
             LEFT JOIN _total_salidas_donacion AS tsd ON c.IdProducto = tsd.IdProducto
-            LEFT JOIN _stock_fin_donacion AS sfd ON c.IdProducto = sfd.IdProducto
-            LEFT JOIN _saldo_anterior AS sa ON c.IdProducto = sa.IdProducto
+            --_stock_fin_donacion is same as _saldo_fin_donacion
+            LEFT JOIN _saldo_fin AS sf ON c.IdProducto = sf.IdProducto
             LEFT JOIN _entradas AS e ON c.IdProducto = e.IdProducto
             )
             "

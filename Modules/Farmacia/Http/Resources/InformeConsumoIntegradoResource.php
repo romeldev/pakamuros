@@ -24,6 +24,7 @@ class InformeConsumoIntegradoResource extends JsonResource
             'FormaFarmaceutica' => capitalize($this->FormaFarmaceutica),
             'PrecioCompra'      => (float)$this->PrecioCompra,
             'PrecioOperacion'   => (float)$this->PrecioOperacion,
+            'SaldoPrevio'       => (int)$this->SaldoPrevio,
             'Ingreso'           => (int)$this->Entradas,
             'Saldo'             => (int)$this->Saldo,
             'Venta'             => (int)$this->Ventas,

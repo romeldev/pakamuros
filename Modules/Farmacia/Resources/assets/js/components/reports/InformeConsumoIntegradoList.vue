@@ -1,8 +1,8 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()" :loading="form.busy"
-                @click:clean="clearForm()" filter clearable crud>
+            <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
+                :loading="form.busy" @click:clean="clearForm()" filter clearable crud>
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>
@@ -29,15 +29,13 @@
                         </v-text-field>
                     </v-col>
                     <v-col md="2">
-                        <v-text-field dense hide-details="auto" outlined
-                            @keydown.enter="getData()" type="datetime-local"
-                            v-model="form.fechaInicio" label="Fecha inicial">
+                        <v-text-field dense hide-details="auto" outlined @keydown.enter="getData()"
+                            type="datetime-local" v-model="form.fechaInicio" label="Fecha inicial">
                         </v-text-field>
                     </v-col>
                     <v-col md="2">
-                        <v-text-field dense hide-details="auto" outlined
-                            @keydown.enter="getData()" type="datetime-local"
-                            v-model="form.fechaFin" label="Fecha final">
+                        <v-text-field dense hide-details="auto" outlined @keydown.enter="getData()"
+                            type="datetime-local" v-model="form.fechaFin" label="Fecha final">
                         </v-text-field>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -45,7 +43,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <v-data-table :headers="headersComp" :items="records">
+            <v-data-table :headers="headersComp" :items="records" dense :footer-props="footerProps">
                 <template v-slot:item.ab="{ item }">
                     {{ item.Ingreso + item.Devolucion }}
                 </template>
@@ -71,6 +69,9 @@ export default {
         icon: "mdi-swap-vertical",
         permissions: "NS",
         records: [],
+        footerProps:
+            { 'items-per-page-options': [-1], }
+        ,
         form: new Form({
             almacenId: null,
             codigo: null,
@@ -83,6 +84,7 @@ export default {
             { text: 'ID', value: 'IdProducto', sortable: true },
             { text: 'Codigo', value: 'Codigo', sortable: true },
             { text: 'Insumo', value: 'Insumo', sortable: true },
+            { text: 'SaldoPrevio', value: 'SaldoPrevio', sortable: true },
             { text: 'PrecioOperacion', value: 'PrecioOperacion', sortable: true },
             { text: 'Ingreso', value: 'Ingreso', sortable: true },
             { text: 'Devolucion', value: 'Devolucion', sortable: true },
@@ -121,7 +123,7 @@ export default {
             try {
                 this.form.busy = true;
                 let { data } = await axios.get(`${this.apiUrl}`, { params: this.form.data() });
-                console.log(data)
+                // console.log(data)
                 this.records = data;
             } catch (error) {
                 this.$toast2('error', error);

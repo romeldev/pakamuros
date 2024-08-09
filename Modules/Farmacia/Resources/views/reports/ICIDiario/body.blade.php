@@ -9,33 +9,36 @@
         <thead>
             <tr>
                 <th colspan="2">PRODUCTO FARMACÉUTICO</th>
+                <th style="border-top: none;"></th>
                 <th colspan="4">INGRESOS</th>
                 <th colspan="8">SALIDAS</th>
-                <th></th>
+                <th style="border-top: none; border-right: none;"></th>
             </tr>
             <tr>
-                <th>CÓDIGO</th>
-                <th>NOMBRE</th>
-                <th>PREC.VTA</th>
-                <th>INGRE(a)</th>
-                <th>DEV(b)</th>
-                <th>(a) + (b)</th>
-                <th>VENTAS</th>
-                <th>SIS</th>
-                <th>SOAT</th>
-                <th>CONV</th>
-                <th>CRED. HOSP.</th>
-                <th>INTER SANIT</th>
-                <th>OTRAS SAL</th>
-                <th>TOTAL SALIDAS</th>
-                <th>SALDO FINAL</th>
+                <th width="6%">CÓDIGO</th>
+                <th width="37%" style="text-align: left;">NOMBRE</th>
+                <th width="4.5%">SALDO PREV.</th>
+                <th width="4.5%">PREC.VTA</th>
+                <th width="4%">INGRE(a)</th>
+                <th width="4%">DEV(b)</th>
+                <th width="4%">(a) + (b)</th>
+                <th width="4%">VENTAS</th>
+                <th width="4%">SIS</th>
+                <th width="4%">SOAT</th>
+                <th width="4%">CONV</th>
+                <th width="4%">CRED. HOSP.</th>
+                <th width="4%">INTER SANIT</th>
+                <th width="4%">OTRAS SAL</th>
+                <th width="4%">TOTAL SALIDAS</th>
+                <th width="4%">SALDO FINAL</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($records as $item)
                 <tr class="with-border">
                     <td>{{ $item['Codigo'] }}</td>
-                    <td>{{ $item['Insumo'] }}</td>
+                    <td style="text-align: left;">{{ $item['Insumo'] }}</td>
+                    <td>{{ $item['SaldoPrevio'] }}</td>
                     <td>{{ formatMoney($item['PrecioOperacion']) }}</td>
                     <td>{{ $item['Ingreso'] }}</td>
                     <td>{{ $item['Devolucion'] }}</td>
