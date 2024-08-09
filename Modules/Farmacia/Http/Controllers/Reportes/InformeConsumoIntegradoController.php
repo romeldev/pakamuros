@@ -3,16 +3,12 @@
 namespace Modules\Farmacia\Http\Controllers\Reportes;
 
 use App\Classes\MPDFClass;
-use App\Exports\CommonExport;
 use App\SIGH\Models\Common\FarmAlmacen;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Resources\InformeConsumoIntegradoResource;
-use Modules\Farmacia\Http\Resources\SaldoLoteCalcResource;
-use Modules\Farmacia\Models\FarmMovimientoDetalle;
 
 class InformeConsumoIntegradoController extends Controller
 {
