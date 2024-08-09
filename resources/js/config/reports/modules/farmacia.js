@@ -20,7 +20,7 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "Informe Consumo Integradp",
+            title: "Informe Consumo Integrado (CALC)",
             to: { name: "farmacia.reporte.informeconsumointegrado" },
             clave: "ID_FormatoICI",
             color: "",
@@ -34,7 +34,7 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "Saldos Calculados",
+            title: "Saldos (CALC)",
             to: { name: "farmacia.reporte.saldo" },
             clave: "id_saldos",
             color: "",
