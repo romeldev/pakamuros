@@ -7,6 +7,7 @@ use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Awobaz\Compoships\Compoships;
 use Modules\Common\Models\Interconsulta;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\Emergencia\Models\EvolucionIndicacion;
 use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {
@@ -122,6 +123,11 @@ class Evolucion extends ModelBase {
     public function signoVital()
     {
         return $this->belongsTo(SignoVital::class, 'IdSignoVital', 'IdSignoVital')->withDefault();
+    }
+
+    public function evolucionIndicaciones()
+    {
+        return $this->hasMany(EvolucionIndicacion::class, 'IdEvolucion', 'IdEvolucion');
     }
 
     public function evolucionRecetasFarmDetalles()

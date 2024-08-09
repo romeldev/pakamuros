@@ -263,4 +263,19 @@ class EvolucionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
+
+
+    public function saveIndicaciones(Request $request, Evolucion $evolucion)
+    {
+        DB::beginTransaction();
+        try {
+            $evolucion->Prescripcion = $request->Prescripcion;
+            $evolucion->save();
+            DB::commit();
+            return response()->json(['data' => $evolucion->Prescripcion]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
 }

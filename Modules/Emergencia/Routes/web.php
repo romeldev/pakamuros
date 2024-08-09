@@ -163,4 +163,11 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
         ->parameters(['egresos' => 'egreso'])
         ->only(['store', 'show', 'destroy']);
 
+
+
+    Route::apiResource('/evolucion-indicaciones', 'EvolucionIndicacionController')
+        ->parameters(['evolucion-indicaciones' => 'evolucionIndicacion'])
+        ->only(['store', 'update', 'destroy']);
+    
+
 });
