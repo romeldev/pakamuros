@@ -16,7 +16,7 @@ class CreateHgjIciDiarioFn extends Migration
     {
         DB::statement(
             "
-            ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
+            CREATE FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
             RETURNS TABLE
             AS
             RETURN
@@ -199,7 +199,7 @@ class CreateHgjIciDiarioFn extends Migration
                         SELECT i.IdProducto, (COALESCE(i.Cantidad, 0) - COALESCE(s.Cantidad, 0)) as Cantidad
                         FROM _ingresos_previos i
                         LEFT JOIN _egresos_previos s ON i.IdProducto = s.IdProducto
-                        WHERE i.idTipoSuministro = '01'
+                        --WHERE i.idTipoSuministro = '01'
                     ),
                     -- INGRESOS
                     _ingresos_fin AS (

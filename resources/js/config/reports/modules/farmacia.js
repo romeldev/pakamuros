@@ -20,7 +20,7 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "INFORME DE CONSUMO INTEGRADO",
+            title: "Informe Consumo Integradp",
             to: { name: "farmacia.reporte.informeconsumointegrado" },
             clave: "ID_FormatoICI",
             color: "",
