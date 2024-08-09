@@ -23,6 +23,7 @@ class InformeConsumoIntegradoController extends Controller
     {
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
+        $usuarioGenera = auth()->user()->FullName;
         $meta = $this->filters($request->all());
         $mpdf = new MPDFClass(['format' => 'Legal', 'margin_top' => 25, 'orientation' => 'L']);
         $mpdf->loadHeaderView('farmacia::reports.ICIDiario.header', compact('meta'));
@@ -30,6 +31,7 @@ class InformeConsumoIntegradoController extends Controller
         $data = $this->getData($request->all())->get();
         $records = InformeConsumoIntegradoResource::collection($data)->resolve();
         // $records = [];
+        $mpdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . "Generado por: " . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $mpdf->loadView('farmacia::reports.ICIDiario.body', compact('records'));
         return $mpdf->stream('Informe de consumo integrado ' . Carbon::now() . '.pdf');
     }
