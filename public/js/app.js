@@ -125988,14 +125988,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _this4.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
             case 4:
               IdTipoSalidaBienInsumo = _context3.sent;
-              if (!_this4.form.Detalles.find(function (x) {
-                return x.Codigo === item.Codigo;
-              })) {
-                _context3.next = 7;
-                break;
-              }
-              return _context3.abrupt("return");
-            case 7:
+              // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
               _this4.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
@@ -126005,7 +125998,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 Cantidad: 0,
                 Total: 0
               });
-            case 8:
+            case 6:
             case "end":
               return _context3.stop();
           }
