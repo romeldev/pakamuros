@@ -477,6 +477,7 @@ trait FuaBuilder
     public function calSmis()
     {
         if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+
             // Peso, Talla, Presion
             $data = [];
 
@@ -522,6 +523,14 @@ trait FuaBuilder
                     ];
                 }
             }
+
+            if($this->Atencion->TriajeCe->Imc) {
+                $data[] = [
+                    'Codigo' => '014',
+                    'Resultado' => $this->Atencion->TriajeCe->Imc
+                ];
+            }
+
             return collect($data); 
         }
 

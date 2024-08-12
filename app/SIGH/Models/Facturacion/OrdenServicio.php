@@ -3,7 +3,10 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\EstadoFacturacion;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\Traits\HasAudit;
 use Illuminate\Support\Facades\DB;
 
@@ -87,6 +90,18 @@ class OrdenServicio extends ModelSIGH {
 
     public function estado(){
         return $this->belongsTo(EstadoFacturacion::class, 'IdEstadoFacturacion', 'IdEstadoFacturacion');
+    }
+
+    public function tipoFinanciamiento(){ //all
+        return $this->belongsTo(TipoFinanciamiento::class, 'idTipoFinanciamiento','IdTipoFinanciamiento');
+    }
+
+    public function puntoCarga(){ //all
+        return $this->belongsTo(PuntoCarga::class, 'IdPuntoCarga','IdPuntoCarga');
+    }
+
+    public function servicioPaciente(){ //all
+        return $this->belongsTo(Servicio::class, 'IdServicioPaciente','IdServicio');
     }
 
     public function InsertarPrioridad($IdPrioridad)

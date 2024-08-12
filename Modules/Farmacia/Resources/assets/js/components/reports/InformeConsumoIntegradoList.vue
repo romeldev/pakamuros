@@ -2,14 +2,14 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable crud>
+                :loading="form.busy" @click:clean="clearForm()" filter clearable crud>
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>
-                        <v-btn color="success" small outlined @click="print('excel')" :loading="form.busy">
+                        <!-- <v-btn color="success" small outlined @click="print('excel')" :loading="form.busy">
                             <VueIcon icon="mdi-microsoft-excel" left></VueIcon>
                             EXPORTAR EXCEL
-                        </v-btn>
+                        </v-btn> -->
                         <v-btn color="error" small outlined @click="print('pdf')" :loading="form.busy">
                             <VueIcon icon="mdi-file-pdf-box" left></VueIcon>
                             EXPORTAR PDF
@@ -29,21 +29,13 @@
                         </v-text-field>
                     </v-col>
                     <v-col md="2">
-                        <v-autocomplete label="Tipo Salida" :items="meta['TiposSalidas']" v-model="form.IdTipoSalida"
-                            hide-details="auto" dense outlined clearable
-                            :error-messages="form.errors.get('IdTipoSalida')">
-                        </v-autocomplete>
-                    </v-col>
-                    <v-col md="2">
-                        <v-text-field dense hide-details="auto" outlined
-                            @keydown.enter="getData()" type="datetime-local"
-                            v-model="form.fechaInicio" label="Fecha inicial">
+                        <v-text-field dense hide-details="auto" outlined @keydown.enter="getData()"
+                            type="datetime-local" v-model="form.fechaInicio" label="Fecha inicial">
                         </v-text-field>
                     </v-col>
                     <v-col md="2">
-                        <v-text-field dense hide-details="auto" outlined
-                            @keydown.enter="getData()" type="datetime-local"
-                            v-model="form.fechaFin" label="Fecha final">
+                        <v-text-field dense hide-details="auto" outlined @keydown.enter="getData()"
+                            type="datetime-local" v-model="form.fechaFin" label="Fecha final">
                         </v-text-field>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -51,7 +43,10 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <v-data-table :headers="headersComp" :items="records">
+            <v-data-table :headers="headersComp" :items="records" dense :footer-props="footerProps">
+                <template v-slot:item.ab="{ item }">
+                    {{ item.Ingreso + item.Devolucion }}
+                </template>
                 <template v-slot:item.FechaVencimiento="{ item }">
                     {{ item.FechaVencimiento ? $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") :
                 null }}
@@ -74,6 +69,9 @@ export default {
         icon: "mdi-swap-vertical",
         permissions: "NS",
         records: [],
+        footerProps:
+            { 'items-per-page-options': [-1], }
+        ,
         form: new Form({
             almacenId: null,
             codigo: null,
@@ -83,38 +81,23 @@ export default {
         }),
         meta: [],
         headers: [
+            { text: 'ID', value: 'IdProducto', sortable: true },
             { text: 'Codigo', value: 'Codigo', sortable: true },
-            { text: 'TipoSalida', value: 'TipoSalida', sortable: true },
             { text: 'Insumo', value: 'Insumo', sortable: true },
+            { text: 'SaldoPrevio', value: 'SaldoPrevio', sortable: true },
+            { text: 'PrecioOperacion', value: 'PrecioOperacion', sortable: true },
+            { text: 'Ingreso', value: 'Ingreso', sortable: true },
+            { text: 'Devolucion', value: 'Devolucion', sortable: true },
+            { text: '(a) + (b)', value: 'ab', sortable: true },
             { text: 'Venta', value: 'Venta', sortable: true },
             { text: 'Sis', value: 'Sis', sortable: true },
-            { text: 'InterSan', value: 'InterSan', sortable: true },
-            { text: 'FacPerd', value: 'FacPerd', sortable: true },
-            { text: 'DefNac', value: 'DefNac', sortable: true },
-            { text: 'Exo', value: 'Exo', sortable: true },
             { text: 'Soat', value: 'Soat', sortable: true },
-            { text: 'CredHosp', value: 'CredHosp', sortable: true },
             { text: 'OtrosConv', value: 'OtrosConv', sortable: true },
-            { text: 'Devolucion', value: 'Devolucion', sortable: true },
-            { text: 'Vencido', value: 'Vencido', sortable: true },
-            { text: 'Merma', value: 'Merma', sortable: true },
-            { text: 'Distri', value: 'Distri', sortable: true },
-            { text: 'Transf', value: 'Transf', sortable: true },
-            { text: 'VentaInst', value: 'VentaInst', sortable: true },
-            { text: 'DevVen', value: 'DevVen', sortable: true },
-            { text: 'DevMerma', value: 'DevMerma', sortable: true },
+            { text: 'CredHosp', value: 'CredHosp', sortable: true },
+            { text: 'InterSan', value: 'InterSan', sortable: true },
             { text: 'OtrasSal', value: 'OtrasSal', sortable: true },
             { text: 'Total', value: 'Total', sortable: true },
             { text: 'StockFin', value: 'StockFin', sortable: true },
-            { text: 'FecExp', value: 'FecExp', sortable: true },
-            { text: 'Requerimiento', value: 'Requerimiento', sortable: true },
-            { text: 'DoSaldo', value: 'DoSaldo', sortable: true },
-            { text: 'DoIngre', value: 'DoIngre', sortable: true },
-            { text: 'DoCon', value: 'DoCon', sortable: true },
-            { text: 'DoOtr', value: 'DoOtr', sortable: true },
-            { text: 'DoTot', value: 'DoTot', sortable: true },
-            { text: 'DoStk', value: 'DoStk', sortable: true },
-            { text: 'DoFecExp', value: 'DoFecExp', sortable: true}
         ],
     }),
     computed: {
@@ -140,7 +123,7 @@ export default {
             try {
                 this.form.busy = true;
                 let { data } = await axios.get(`${this.apiUrl}`, { params: this.form.data() });
-                console.log(data)
+                // console.log(data)
                 this.records = data;
             } catch (error) {
                 this.$toast2('error', error);

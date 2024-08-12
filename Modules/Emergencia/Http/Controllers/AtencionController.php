@@ -605,4 +605,47 @@ class AtencionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
+
+    public function historiaAll(Request $request, Atencion $atencion)
+    {
+        $atencion->load([
+            'AtencionDiagnosticosEgreso.Diagnostico',
+            'AtencionDiagnosticosEgreso.SubClasificacionDx',
+        ]);
+
+        //$evolucion = $atencion->EvolucionCero;
+        $evoluciones = $atencion->Evoluciones;
+
+        //$evolucion->load([
+        $evoluciones->load([
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+            'RecetasDetallesServ.Item',
+            'RecetasDetallesServ.Diagnostico',
+            'RecetasDetallesServ.RecetaServ.PuntoCarga',
+            'Interconsultas.EspecialidadSolicitada',
+            'Interconsultas.MotivoInterconsulta',
+
+            'RecetasDetallesFarm.Item',
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+
+        ]);
+
+        $evoluciones->sortBy('IdEvolucion');
+
+        $view = view('emergencia::reports.historiaAll', compact('atencion', 'evoluciones'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', ''/*$evolucion->Medico->Empleado->ApellidosNombres*/);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
 }

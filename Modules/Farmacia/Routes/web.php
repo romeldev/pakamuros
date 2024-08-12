@@ -72,12 +72,14 @@ Route::group(['prefix' => 'farmacia'], function () {
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
-    Route::group(['prefix' => 'movimientos', 'namespace' => 'Reportes'], function () {
-        Route::get('records', 'MovimientoController@records');
-        Route::get('filter', 'MovimientoController@filters');
-        Route::get('{type}', 'MovimientoController@donwload');
-        Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
-    });
+    Route::apiResource('movimientos', 'Reportes\MovimientoController')->only(['index'])->parameters(['movimientos' => 'movimientos']);
+    Route::get('movimientos/export/{format}', 'Reportes\MovimientoController@export');
+    Route::post('movimientos/notificacionVencidos', 'Reportes\MovimientoController@movimientosVencidos');
+    // Route::group(['prefix' => 'movimientos', 'namespace' => 'Reportes'], function () {
+    //     Route::get('records', 'MovimientoController@records');
+    //     Route::get('filter', 'MovimientoController@filters');
+    //     Route::get('{type}', 'MovimientoController@donwload');
+    // });
 
     Route::apiResource('venta', 'VentaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['venta' => 'venta']);
     Route::get('venta/{venta}/ticket', 'VentaController@ticket');

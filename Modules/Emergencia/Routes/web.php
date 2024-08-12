@@ -157,6 +157,9 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     // ALERGIAS
     Route::put('/pacientes/{paciente}/alergias', 'PacienteController@saveAlergias');
 
+    // historia y evoluciones
+    Route::get('/atenciones/{atencion}/historiaAll', 'AtencionController@historiaAll');
+
 
 
     Route::apiResource('/egresos', 'EgresoController')

@@ -45,7 +45,7 @@
             <th>Insumo</th>
             <th>Lote</th>
             <th>TipoSalida</th>
-            <th>saldoLoteCalcExcel</th>
+            {{-- <th>saldoLoteCalcExcel</th> --}}
             <th>Ingreso</th>
             <th>Egreso</th>
             <th>Saldo</th>
@@ -59,7 +59,7 @@
                 <td>{{ $record['Insumo'] }}</td>
                 <td>{{ $record['Lote'] }}</td>
                 <td>{{ $record['TipoSalida'] }}</td>
-                <td>{{ $record['saldoLoteCalcExcel'] }}</td>
+                {{-- <td>{{ $record['saldoLoteCalcExcel'] }}</td> --}}
                 <td>{{ $record['Ingreso'] }}</td>
                 <td>{{ $record['Egreso'] }}</td>
                 <td>{{ $record['Saldo'] }}</td>

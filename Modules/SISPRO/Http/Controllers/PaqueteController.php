@@ -152,6 +152,11 @@ class PaqueteController extends Controller
         return response()->json(['data' => $res]);
     }
 
+    public function isJson($string) {
+        json_decode($string);
+        return (json_last_error() == JSON_ERROR_NONE);
+    }
+
     public function observacionesTrama(Paquete $paquete)
     {
         $data = [
@@ -166,6 +171,23 @@ class PaqueteController extends Controller
                 $res = Http::post($url);
                 if($res->status() == 200){
                     $trama = $res->json()['data'];
+
+                    if(count($trama['atenciones'])) {
+                        $trama['atenciones'] = collect($trama['atenciones'])->map(function($atencion) {
+                            $observacion = $atencion['observacion']?? "";
+                            if(!is_array($observacion)) {
+                                $observacion = json_decode($observacion);
+                            }
+                            return [
+                                'id' => $atencion['id']?? null,
+                                'lote' => $atencion['lote']?? null,
+                                'correlativo' => $atencion['correlativo']?? null,
+                                'renaes' => $atencion['renaes']?? null,
+                                'observacion' => $observacion,
+                            ];
+                        })->toArray();
+                    }
+
                     $data['status'] = true;
                     $data['message'] = 'Consulta existosa!';
                     $data['data'] = $trama;
