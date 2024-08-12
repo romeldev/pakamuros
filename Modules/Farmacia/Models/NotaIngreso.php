@@ -224,6 +224,10 @@ class NotaIngreso extends ModelSIGH
             $temp->MovNumero = $item['MovNumero'];
             $temp->MovTipo = $item['MovTipo'];
             $temp->idProducto = $item['IdProducto'];
+            $temp->IdTipoSalidaBienInsumo = $item['IdTipoSalidaBienInsumo'];
+            $temp->Lote = $item['Lote'];
+            $temp->FechaVencimiento = $item['FechaVencimiento'];
+            $temp->RegistroSanitario = $item['RegistroSanitario'];
             $temp->CantidadAdevolver = $item['Cantidad'];
             $temp->save();
 
