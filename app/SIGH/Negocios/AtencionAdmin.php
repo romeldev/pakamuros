@@ -20,6 +20,7 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\SIGHSis\ReglasFacturacion;
 use Modules\Common\Models\Consultorio;
 use Modules\Common\Models\Parametro;
+use Modules\Emergencia\Models\EmerHosp;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\SignoVital;
 use Modules\Facturacion\Models\EstadoFacturacion;
@@ -57,6 +58,9 @@ class AtencionAdmin extends Atencion {
 
         // 2.  guardar atencion
         $this->saveAtencion($request);
+
+        // 2.1. enlazar cuenta de emergencia a hospitalizacion (new)
+        $this->linkEmerHosp();
 
         $this->saveDiagnosticos($request->DiagnosticosIngreso);
 
@@ -131,6 +135,24 @@ class AtencionAdmin extends Atencion {
         // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
 
         return $this;
+    }
+
+
+    public function linkEmerHosp()
+    {
+        if($this->IdTipoServicio === TipoServicio::HOSPITALIZACION) {
+            $IdCuentaHosp = $this->IdCuentaAtencion;
+            $IdCuentaEmer = $this->AtencionOrigen->IdCuentaAtencion;
+
+            $delete = EmerHosp::where([
+                'IdcuentaatencionE' => $IdCuentaEmer,
+            ])->delete();
+
+            $create = EmerHosp::create([
+                'IdcuentaatencionE' => $IdCuentaEmer,
+                'IdcuentaatencionH' => $IdCuentaHosp,
+            ]);
+        }
     }
 
     public function saveDiagnosticos($data)
