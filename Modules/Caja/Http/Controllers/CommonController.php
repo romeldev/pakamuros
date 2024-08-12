@@ -81,7 +81,9 @@ class CommonController extends Controller
         $data['tipos_financiamientos'] = TipoFinanciamiento::where('GeneraPago', 1)->DisplaySelect();
 
         $data['tipos_documento'] = FactIdenDoc::DisplaySelect();
-        $data['igv'] = Parametros::find(221)->ValorFloat;
+        // $data['igv'] = Parametros::find(221)->ValorFloat;
+        $data['igv'] = (float)Parametros::findKey('FACTURACION.IGV');
+        $data['igv_medicamento'] = (float)Parametros::findKey('FACTURACION.IGV_MEDICAMENTO');
         $data['serv_social'] = User::Activo()->whereHas('lugaresTrabajoPivot', function ($q) {
             $q->where('idLaboraArea', 4)->where('idLaboraSubArea', 9);
         })->DisplaySelect();

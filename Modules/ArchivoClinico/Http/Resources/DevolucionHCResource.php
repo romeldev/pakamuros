@@ -19,10 +19,17 @@ class DevolucionHCResource extends JsonResource
             'IdServicio' => 48,
             'Nombre' => 'ARCHIVO CLINICO'
         ];
-        $ultimoMovimiento = [ // origen de hc
+        /*$ultimoMovimiento = [ // origen de hc
             "IdMovimiento"=> $this->IdMovimiento,
             "IdPaciente" => $this->IdPaciente,
             "IdServicioDestino" => $this->destino->IdServicio,
+            "destino" => $this->destino
+        ];*/
+
+        $ultimoMovimiento = [ // origen de hc
+            "IdMovimiento"=> $this->ultimoMovimiento->IdMovimiento,
+            "IdPaciente" => $this->ultimoMovimiento->IdPaciente,
+            "IdServicioDestino" => $this->ultimoMovimiento->destino->IdServicio,
             "destino" => $this->destino
         ];
             
@@ -44,7 +51,7 @@ class DevolucionHCResource extends JsonResource
             'paciente'  => $this->paciente,
             'hc'        => $this->paciente->NroHistoriaClinica,
             'pacienteNombre' => $this->paciente->FullName,
-            'ultimoMovimiento' => $ultimoMovimiento,
+            'ultimoMovimiento' => $ultimoMovimiento, //$this->ultimoMovimiento,//$ultimoMovimiento,
             'servicio_id'       => $destino['IdServicio'],
             'servicio'   => $destino,
             'motivo'    => $this->motivo,

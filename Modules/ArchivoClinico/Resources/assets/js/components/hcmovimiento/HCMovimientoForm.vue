@@ -49,6 +49,7 @@
                   <v-row class="row-2">
                       <v-col class="d-flex pt-1 pb-0" cols="12" md="4"> 
                           <v-text-field
+                            ref="nroArchivo"
                             @keyup.enter="getDataCitasAsignadas()"
                             @input = "handleInputHc()"
                             v-model="form.hc"
@@ -515,7 +516,7 @@ export default {
             item: data.data,
             index: this.index,
           });
-
+          this.closeForm();
         } else if (this.action == "delete") {
           const {data} = await this.form.submit('DELETE', `${this.apiResource}/${this.form.IdMovimiento}`)
           this.$toast("success", "Movimiento eliminado!");
@@ -524,8 +525,10 @@ export default {
             item: this.form.data(),
             index: this.index,
           });
+          this.closeForm();
         }
-        this.closeForm();
+        this.$refs.nroArchivo.focus();
+        //this.closeForm();
       } catch (error) {
         if (error.response && error.response.status != 422) {
           this.$toast("error", error.message);
@@ -656,6 +659,13 @@ export default {
           params,
         });
         this.items = data.data;
+        if(this.items.length == 1){
+          const resp = this.mostrarMensaje(this.items[0])
+          if(resp === ''){
+            this.items[0].isSelected = true
+          }
+          
+        }
         if (this.items.length == 0)this.$toast("info", 'Sin resultados');
         this.tab = 0;
 
