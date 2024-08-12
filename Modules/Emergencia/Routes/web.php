@@ -160,17 +160,11 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     // historia y evoluciones
     Route::get('/atenciones/{atencion}/historiaAll', 'AtencionController@historiaAll');
 
-
-
     Route::apiResource('/egresos', 'EgresoController')
         ->parameters(['egresos' => 'egreso'])
         ->only(['store', 'show', 'destroy']);
 
-
-
     Route::apiResource('/evolucion-indicaciones', 'EvolucionIndicacionController')
         ->parameters(['evolucion-indicaciones' => 'evolucionIndicacion'])
         ->only(['store', 'update', 'destroy']);
-    
-
 });
