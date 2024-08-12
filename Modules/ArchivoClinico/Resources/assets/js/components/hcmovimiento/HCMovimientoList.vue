@@ -22,40 +22,27 @@
             <v-row class="pa-3">
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined clearable
+                        label="Nro Historia"
+                        placeholder="Nro Historia"
+                        v-model="form.nroHistoria"
+                        hide-details="auto"
+                        class="input-prepend"
+                        @keyup.enter="getData()"
+                    >
+                    </v-text-field>
+                </v-col>
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined clearable
                         type="number"
                         label="N° Archivo"
                         placeholder="N° Archivo"
-                        v-model="form.nroHistoria"
+                        v-model="form.nroArchivo"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="2">
-                    <v-text-field dense outlined clearable
-                        type="search"
-                        label="Apellido Paterno"
-                        placeholder="Apellido Paterno"
-                        v-model="form.apellidoPaterno"
-                        hide-details
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="2">
-                    <v-text-field dense outlined clearable
-                        type="search"
-                        label="Apellido Materno"
-                        placeholder="Apellido Materno"
-                        v-model="form.apellidoMaterno"
-                        hide-details
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="2">
-                    <v-text-field dense outlined clearable
-                        type="search"
-                        label="Primer Nombre"
-                        placeholder="Primer Nombre"
-                        v-model="form.primerNombre"
-                        hide-details
-                    ></v-text-field>
+                <v-col class="col-md-4 col-lg-4">
+                    <CBuscadorPaciente @selected="selected" />
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined clearable v-model="form.desde" label="Fecha Inicio" type="date"></v-text-field>
@@ -83,6 +70,10 @@
 
                 <template v-slot:[`item.destino.Nombre`]="{ item }">
                     {{ item.destino.Nombre | capitalize }}
+                </template>
+
+                <template v-slot:[`item.atencion`]="{ item }">
+                    {{ item.atencion?.IdCuentaAtencion}}
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item }">
@@ -128,9 +119,8 @@ export default {
             loading: false,
             form: new Form({
                 nroHistoria: null,
-                apellidoPaterno: null,
-                apellidoMaterno: null,
-                primerNombre: null,
+                nroArchivo: null,
+                pacienteId: null,
                 desde:  null, //Moment().format("YYYY-MM-DD"),
                 hasta: null, //Moment().format("YYYY-MM-DD"),
                 Descripcion: null,      
@@ -139,14 +129,16 @@ export default {
             },
 
             headers: [
-                { text: "ID", value: "IdMovimiento" },
-                { text: "Paciente", value: "pacienteNombre" },
+                //{ text: "ID", value: "IdMovimiento" },
+                { text: "Cuenta", value: "atencion" },
                 { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
+                { text: "Nro Historia", value: "paciente.NroDocumento" },
+                { text: "Paciente", value: "pacienteNombre" },
                 { text: "Fecha Movimiento", value: "FechaMovimiento" },
                 { text: "Origen", value: "origen.Nombre" },
                 { text: "Destino", value: "destino.Nombre" },
                 { text: "Motivo", value: "motivo.Descripcion" },
-                { text: "Observación", value: "Observacion" },
+                //{ text: "Observación", value: "Observacion" },
                 { text: "Archivador", value: "empleadoArchivoNombres" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
@@ -190,16 +182,21 @@ export default {
 
         updateItem({action, item}){
             
-        if(action=='edit'){
-            const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
-            this.items.splice(index, 1, item)                             
-        } else if(action=='delete'){
-            const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
-            this.items.splice(index, 1)
-        }else{
-            this.getData()
-        }
-    },
+            if(action=='edit'){
+                const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
+                this.items.splice(index, 1, item)                             
+            } else if(action=='delete'){
+                const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
+                this.items.splice(index, 1)
+            }else{
+                this.getData()
+            }
+        },
+
+        selected(pacienteId){
+            this.form.pacienteId = pacienteId
+            this.getData();
+        },
     },
     
 }

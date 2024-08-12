@@ -28,12 +28,12 @@ class MovimientoHCController extends Controller
      */
     public function index(Request $request)
     {       
-        $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica', 
+        $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica,NroDocumento', 
                                             'origen:IdServicio,Nombre', 
                                             'destino:IdServicio,Nombre', 
                                             'motivo',
                                             'cita:IdAtencion,IdCita,Fecha,HoraInicio,HoraSolicitud,FechaSolicitud',
-                                            'atencion:IdAtencion,IdFormaPago',
+                                            'atencion:IdAtencion,IdCuentaAtencion,IdFormaPago',
                                             'atencion.formaPago:IdTipoFinanciamiento,Descripcion,GeneraPago',
                                             'empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                                             'empleadoTransporte:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
@@ -41,23 +41,16 @@ class MovimientoHCController extends Controller
                                             ])
                                     ->when($request->nroHistoria, function($q, $value){
                                         $q->whereHas('paciente', function ($q) use ($value) {
+                                            $q->where('NroDocumento','=', $value);
+                                        });
+                                    })
+                                    ->when($request->nroArchivo, function($q, $value){
+                                        $q->whereHas('paciente', function ($q) use ($value) {
                                             $q->where('NroHistoriaClinica','=', $value);
                                         });
                                     })
-                                    ->when($request->apellidoPaterno, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('ApellidoPaterno','like', "$value%");
-                                        });
-                                    })
-                                    ->when($request->apellidoMaterno, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('ApellidoMaterno','like', "$value%");
-                                        });
-                                    })
-                                    ->when($request->primerNombre, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('PrimerNombre','like', "%$value%");
-                                        });
+                                    ->when($request->pacienteId, function($q, $value){
+                                        $q->where('IdPaciente','=', $value);
                                     })
                                     ->when(($request->desde || $request->hasta), function($q) use ($request) {
                                         if ($request->desde && $request->hasta) {

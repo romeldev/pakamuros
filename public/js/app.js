@@ -70448,9 +70448,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       loading: false,
       form: new Form({
         nroHistoria: null,
-        apellidoPaterno: null,
-        apellidoMaterno: null,
-        primerNombre: null,
+        nroArchivo: null,
+        pacienteId: null,
         desde: null,
         //Moment().format("YYYY-MM-DD"),
         hasta: null,
@@ -70458,15 +70457,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Descripcion: null
       }),
       meta: {},
-      headers: [{
-        text: "ID",
-        value: "IdMovimiento"
-      }, {
-        text: "Paciente",
-        value: "pacienteNombre"
+      headers: [
+      //{ text: "ID", value: "IdMovimiento" },
+      {
+        text: "Cuenta",
+        value: "atencion"
       }, {
         text: "Nro Archivo",
         value: "paciente.NroHistoriaClinica"
+      }, {
+        text: "Nro Historia",
+        value: "paciente.NroDocumento"
+      }, {
+        text: "Paciente",
+        value: "pacienteNombre"
       }, {
         text: "Fecha Movimiento",
         value: "FechaMovimiento"
@@ -70479,10 +70483,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: "Motivo",
         value: "motivo.Descripcion"
-      }, {
-        text: "Observación",
-        value: "Observacion"
-      }, {
+      },
+      //{ text: "Observación", value: "Observacion" },
+      {
         text: "Archivador",
         value: "empleadoArchivoNombres"
       }, {
@@ -70569,6 +70572,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       } else {
         this.getData();
       }
+    },
+    selected: function selected(pacienteId) {
+      this.form.pacienteId = pacienteId;
+      this.getData();
     }
   }
 });
@@ -180582,8 +180589,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         nro_documento: null,
         hc: null,
         idCuenta: null
-      }, _defineProperty(_Form, "medicoId", null), _defineProperty(_Form, "especialidadId", null), _defineProperty(_Form, "servicioId", null), _Form))
+      }, _defineProperty(_Form, "medicoId", null), _defineProperty(_Form, "especialidadId", null), _defineProperty(_Form, "servicioId", null), _Form)),
+      records: [],
+      page: 1,
+      pageCount: 0,
+      itemsPerPage: 10,
+      pageOptions: [10, 25, 50, 100],
+      loading: false
     };
+  },
+  created: function created() {
+    this.getData();
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     medicos: function medicos(state) {
@@ -180607,6 +180623,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           this.form.serviciosId = null;
         }
       }
+    },
+    _servicios: function _servicios() {
+      var _this = this;
+      return this.form.especialidadId ? this.servicios.filter(function (item) {
+        return item.IdEspecialidad == _this.form.especialidadId;
+      }) : this.servicios;
     }
   }),
   mounted: function mounted() {
@@ -180626,7 +180648,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       sortable: false,
       value: "FuenteFinanciamiento"
     }, {
-      text: "Doctor",
+      text: "Médico",
       align: "start",
       sortable: false,
       value: "Doctor"
@@ -180641,7 +180663,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       sortable: false,
       value: "ApellidoPaterno"
     }, {
-      text: "N° Doc.",
+      text: "Nro Historia",
       align: "start",
       sortable: false,
       value: "NroDocumento"
@@ -180651,7 +180673,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       sortable: false,
       value: "IdCuentaAtencion"
     }, {
-      text: "H.C.",
+      text: "Nro Archivo",
       align: "start",
       sortable: false,
       value: "NroHistoriaClinica"
@@ -180814,7 +180836,28 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.hc = null;
     },
     getData: function getData() {
-      this.$refs.dataTable.getRecordsByFilter(true);
+      var _this2 = this;
+      var resetPage = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+      if (resetPage) this.page = 1;
+      this.loading = true;
+      var url = "/".concat(this.apiResource, "/records?");
+      return new Form().get("".concat(url).concat(this.getQueryParameters())).then(function (_ref) {
+        var data = _ref.data;
+        _this2.records = data.data;
+        _this2.totalItems = data.total;
+        _this2.pageCount = data.last_page;
+      })["catch"](function (error) {
+        _this2.$store.dispatch('SHOW_ERROR', error);
+      })["finally"](function () {
+        _this2.loading_submit = false;
+        _this2.loading = false;
+      });
+    },
+    getQueryParameters: function getQueryParameters() {
+      return QueryString.stringify(_objectSpread({
+        page: this.page,
+        per_page: this.itemsPerPage
+      }, this.form.data()));
     }
   }
 });
@@ -198641,14 +198684,14 @@ var render = function render() {
       sm: "2"
     }
   }, [_c("v-text-field", {
+    staticClass: "input-prepend",
     attrs: {
       dense: "",
       outlined: "",
       clearable: "",
-      type: "number",
-      label: "N° Archivo",
-      placeholder: "N° Archivo",
-      "hide-details": ""
+      label: "Nro Historia",
+      placeholder: "Nro Historia",
+      "hide-details": "auto"
     },
     on: {
       keyup: function keyup($event) {
@@ -198673,61 +198716,29 @@ var render = function render() {
       dense: "",
       outlined: "",
       clearable: "",
-      type: "search",
-      label: "Apellido Paterno",
-      placeholder: "Apellido Paterno",
+      type: "number",
+      label: "N° Archivo",
+      placeholder: "N° Archivo",
       "hide-details": ""
     },
+    on: {
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.getData();
+      }
+    },
     model: {
-      value: _vm.form.apellidoPaterno,
+      value: _vm.form.nroArchivo,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "apellidoPaterno", $$v);
+        _vm.$set(_vm.form, "nroArchivo", $$v);
       },
-      expression: "form.apellidoPaterno"
+      expression: "form.nroArchivo"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "2"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      clearable: "",
-      type: "search",
-      label: "Apellido Materno",
-      placeholder: "Apellido Materno",
-      "hide-details": ""
-    },
-    model: {
-      value: _vm.form.apellidoMaterno,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "apellidoMaterno", $$v);
-      },
-      expression: "form.apellidoMaterno"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "2"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      clearable: "",
-      type: "search",
-      label: "Primer Nombre",
-      placeholder: "Primer Nombre",
-      "hide-details": ""
-    },
-    model: {
-      value: _vm.form.primerNombre,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "primerNombre", $$v);
-      },
-      expression: "form.primerNombre"
+    staticClass: "col-md-4 col-lg-4"
+  }, [_c("CBuscadorPaciente", {
+    on: {
+      selected: _vm.selected
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -198806,18 +198817,25 @@ var render = function render() {
         return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.destino.Nombre)) + "\n            ")];
       }
     }, {
-      key: "item.actions",
+      key: "item.atencion",
       fn: function fn(_ref5) {
+        var _item$atencion;
         var item = _ref5.item;
+        return [_vm._v("\n                " + _vm._s((_item$atencion = item.atencion) === null || _item$atencion === void 0 ? void 0 : _item$atencion.IdCuentaAtencion) + "\n            ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref6) {
-              var on = _ref6.on,
-                attrs = _ref6.attrs;
+            fn: function fn(_ref7) {
+              var on = _ref7.on,
+                attrs = _ref7.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
@@ -331168,7 +331186,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            items: _vm.servicios,
+            items: _vm._servicios,
             outlined: "",
             multiple: "",
             chips: "",
@@ -331427,26 +331445,67 @@ var render = function render() {
     }])
   })], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "py-1"
-  }, [_c("c-simple-data-table", {
-    ref: "dataTable",
+  }, [_c("v-data-table", {
     attrs: {
-      apiResource: _vm.apiResource,
       headers: _vm.headers,
-      filters: _vm.form.data(),
-      donwload: _vm.donwload
-    },
-    on: {
-      "update:donwload": function updateDonwload($event) {
-        _vm.donwload = $event;
-      }
+      items: _vm.records,
+      loading: _vm.loading,
+      "disable-sort": "",
+      "disable-filtering": "",
+      "hide-default-footer": "",
+      "items-per-page": _vm.itemsPerPage,
+      "mobile-breakpoint": "0",
+      density: "compact"
     },
     scopedSlots: _vm._u([{
-      key: "ApellidoPaterno",
+      key: "item.ApellidoPaterno",
       fn: function fn(_ref2) {
         var item = _ref2.item;
-        return [_c("div", [_vm._v("\n                    " + _vm._s("".concat(item.ApellidoPaterno, " ").concat(item.ApellidoMaterno, " ").concat(item.PrimerNombre)) + "\n                ")])];
+        return [_vm._v("\n                " + _vm._s(item.ApellidoPaterno + " " + item.ApellidoMaterno + " " + item.PrimerNombre) + "\n            ")];
       }
-    }])
+    }], null, true)
+  })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
+    staticStyle: {
+      width: "180px"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      items: [10, 25, 50, 100],
+      label: "Registros por pagina",
+      "hide-details": "auto"
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.itemsPerPage,
+      callback: function callback($$v) {
+        _vm.itemsPerPage = $$v;
+      },
+      expression: "itemsPerPage"
+    }
+  })], 1), _vm._v(" "), _c("v-pagination", {
+    staticClass: "mx-auto",
+    attrs: {
+      length: _vm.pageCount,
+      "total-visible": "10"
+    },
+    on: {
+      input: function input($event) {
+        return _vm.getData(false);
+      }
+    },
+    model: {
+      value: _vm.page,
+      callback: function callback($$v) {
+        _vm.page = $$v;
+      },
+      expression: "page"
+    }
   })], 1), _vm._v(" "), _c("v-dialog", {
     attrs: {
       "max-width": "500"
