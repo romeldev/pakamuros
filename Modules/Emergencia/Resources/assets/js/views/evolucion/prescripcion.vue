@@ -1,12 +1,10 @@
 <template>
 
     <div class="mb-3">
-        <Indicacion
+        <!-- <Indicacion
             :IdEvolucion="evolucion.IdEvolucion"
             :items="indicaciones"
-        />
-
-        <br> <br>
+        /> -->
 
         <Prescripcion ref="Prescripcion"
             :IdEvolucion="evolucion.IdEvolucion"
@@ -19,12 +17,12 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 import Prescripcion from './../../components/Prescripcion/Index.vue'
-import Indicacion from './../../components/Indicacion/Index.vue'
+// import Indicacion from './../../components/Indicacion/Index.vue'
 
 export default {
     components: {
         Prescripcion,
-        Indicacion,
+        // Indicacion,
     },
 
     data() {

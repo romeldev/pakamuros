@@ -43,19 +43,10 @@
                                 </div>
                             </td>
                             <td class="text-center">{{ key+1 }}</td>
-                            <td>
-                                
-                                <div>
-                                    {{  item.Descripcion }}
-                                </div>
-
-                                <v-textarea dense outlined rows="1"
-                                    auto-grow
+                            <td class="text-center pa-0">
+                                <IndicacionTexarea
                                     v-model="item.Descripcion"
-                                    class="custom-textarea"
-                                >
-                                    {{ item.Descripcion }}
-                                </v-textarea>
+                                />
                             </td>
                             <td class="text-center pa-0" title="Quitar indicacion">
                                 <v-btn icon x-small @click="onEdit(item)">
@@ -76,7 +67,12 @@
 </template>
 
 <script>
+import IndicacionTexarea from './IndicacionTexarea.vue'
 export default {
+    components: {
+        IndicacionTexarea,
+    },
+
     props: {
         IdEvolucion: { type: Number },
         items: { type: Array },
@@ -184,11 +180,18 @@ export default {
 }
 
 
-.custom-textarea .v-input__control {
-  border-color: #42a5f5; /* Cambia este valor al color que prefieras */
+.custom-texta >>> .v-input__control {
+  /* background-color: #ee1919 !important; */
+    border-radius: 0 !important;
+    /* border: 1px solid #f51010 !important; */
 }
-.custom-textarea .v-input--outlined.v-input--is-focused .v-input__control {
-  border-color: #1e88e5; /* Color del borde cuando el textarea está enfocado */
+
+.custom-textarea >>> fieldset {
+    border: none !important;
+}
+
+.custom-textarea.selected >>> fieldset {
+    border: 2px solid #2196F3 !important;
 }
 
 </style>
