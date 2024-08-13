@@ -83,7 +83,6 @@ class VentaStoreRequest extends FormRequest
             $this->validateDetallesUnique($validator);
             $this->validateDetallesCantidad($validator);
             $this->validateFinanciamientoPermitido($validator);
-            $this->validateTipoSalidaDetalles($validator);
         });
     }
 
