@@ -21,10 +21,10 @@ class CondicionTrabajoRequest extends FormRequest
      */
     public function rules()
     {
-        $id = ($model = $this->route('condiciontrabajo'))? $model->id: 'NULL';
+        // $id = ($model = $this->route('tipocomprobante'))? $model->id: 'NULL';
 
         $rules = [
-            'descripcion' => 'required|unique:condicion_trabajo,descripcion,'.$id.',id',
+            'descripcion' => 'required|unique:caja_tipo_comprobante,descripcion',
 
         ];
 

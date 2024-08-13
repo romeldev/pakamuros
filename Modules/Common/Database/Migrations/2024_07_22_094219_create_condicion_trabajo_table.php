@@ -15,7 +15,7 @@ class CreateCondicionTrabajoTable extends Migration
     public function up()
     {
         Schema::create('condicion_trabajo', function (Blueprint $table) {
-            $table->id();
+            $table->id('idCondicion');
             $table->text('descripcion');
             $table->timestamps();
         });

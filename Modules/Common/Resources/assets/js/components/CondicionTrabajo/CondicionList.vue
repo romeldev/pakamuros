@@ -110,12 +110,12 @@
       apiResource: '/common/condiciontrabajo', //referencia a mi Routes/web.php
       loading: false,
       headers: [
-        { text: 'Id', value: 'id' },
+        { text: 'Id', value: 'idCondicion' },
         { text: 'Descripción', value: 'descripcion' },
         { text: 'Operaciones', value: 'actions', width: 100, align: 'center' },
       ],
       form: new Form({
-        // id: null,
+        idCondicion: null,
         descripcion: null,
       }),
       items: [],
@@ -169,12 +169,12 @@
       if (action === 'create') {
         this.items.unshift(item)
       } else if (action === 'delete') {
-        const foundIndex = this.items.findIndex(x => x.id === item.id)
+        const foundIndex = this.items.findIndex(x => x.idCondicion === item.idCondicion)
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1)
         // }
       } else if (action === 'edit') {
-        const foundIndex = this.items.findIndex(x => x.id === item.id);
+        const foundIndex = this.items.findIndex(x => x.idCondicion === item.idCondicion);
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1, item);
         // }

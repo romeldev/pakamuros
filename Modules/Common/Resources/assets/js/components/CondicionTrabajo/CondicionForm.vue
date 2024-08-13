@@ -77,7 +77,7 @@ export default {
       loading: false,
 
       form: new Form({
-        id: null,
+        idCondicion: null,
         descripcion: null,
       }),
       action: null,
@@ -129,7 +129,7 @@ export default {
               : 'POST')
               const url = method=='POST'
               ? `${this.apiResource}`:
-              `${this.apiResource}/${this.form.id}`
+              `${this.apiResource}/${this.form.idCondicion}`
 
 
         const { data } = await this.form.submit(method, url)

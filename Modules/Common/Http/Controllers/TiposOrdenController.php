@@ -30,29 +30,36 @@ class TiposOrdenController extends Controller
     {
         DB::beginTransaction();
         try {
-            $TiposOrden = (new TiposOrden())->saveData($request);
-            // return new TiposOrdenResource($TiposOrden);
+            // Crea un nuevo modelo y guarda los datos
+            $TiposOrden = new TiposOrden();
+            $TiposOrden->saveData($request->descripcion);
+
             DB::commit();
             return new TiposOrdenResource($TiposOrden);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
 
-    public function update(TiposOrdenRequest $request, TiposOrden $TiposOrden)
+    public function update(Request $request, $id)
     {
-        DB::beginTransaction();
-        try {
-            $TiposOrden->saveData($request);
-            // return new TiposOrdenResource($TiposOrden);
-            DB::commit();
-            return new TiposOrdenResource($TiposOrden);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+        // Encuentra el registro por su ID
+        $TiposOrden = TiposOrden::find($id);
+
+        if (!$TiposOrden) {
+            return response()->json(['error' => 'Registro no encontrado.'], 404);
         }
+
+        // Actualiza los campos con los datos del request
+        $TiposOrden->descripcion = $request->input('descripcion');
+
+        // Guarda los cambios en la base de datos
+        $TiposOrden->save();
+
+        // Retorna una respuesta exitosa
+        return response()->json(['message' => 'Registro actualizado con éxito.', 'data' => $TiposOrden], 200);
     }
 
     public function show(TiposOrden $TiposOrden)
@@ -61,17 +68,19 @@ class TiposOrdenController extends Controller
     }
 
 
-    public function destroy(TiposOrden $TiposOrden)
+    public function destroy($id)
     {
-        DB::beginTransaction();
         try {
-            $deleted = $TiposOrden->deleteData();
-            // return response()->json(['deleted' => $deleted]);
-            DB::commit();
-            return response()->json(['deleted' => $deleted]);
+            // Buscar el registro por ID
+            $deleted = TiposOrden::where('id', $id)->delete();
+
+            if ($deleted) {
+                return response()->json(['message' => 'Registro eliminado con éxito.'], 200);
+            } else {
+                return response()->json(['error' => 'Registro no encontrado o no se pudo eliminar.'], 404);
+            }
         } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 }

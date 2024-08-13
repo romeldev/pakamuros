@@ -17913,7 +17913,14 @@ __webpack_require__.r(__webpack_exports__);
   name: "common.numerodocumento",
   component: __webpack_require__(/*! ./views/numerodocumento.vue */ "./Modules/Common/Resources/assets/js/views/numerodocumento.vue")["default"]
   // props: { clave: "Especialidad" }, CajaNroDocumentoController
-}]);
+}
+// {
+//     path: "/spa/common/factservicioshospital",
+//     name: "common.factservicioshospital",
+//     component: require('./views/factservicioshospital.vue').default,
+//     // props: { clave: "Especialidad" }, CajaNroDocumentoController
+// },
+]);
 
 /***/ }),
 
@@ -82235,7 +82242,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       saving: false,
       loading: false,
       form: new Form({
-        id: null,
+        idCondicion: null,
         descripcion: null
       }),
       action: null,
@@ -82292,7 +82299,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this2.saving = true;
               _this2.form.clear();
               method = _this2.action == 'edit' ? 'PUT' : _this2.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this2.apiResource) : "".concat(_this2.apiResource, "/").concat(_this2.form.id);
+              url = method == 'POST' ? "".concat(_this2.apiResource) : "".concat(_this2.apiResource, "/").concat(_this2.form.idCondicion);
               _context2.next = 7;
               return _this2.form.submit(method, url);
             case 7:
@@ -82371,7 +82378,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       loading: false,
       headers: [{
         text: 'Id',
-        value: 'id'
+        value: 'idCondicion'
       }, {
         text: 'Descripción',
         value: 'descripcion'
@@ -82382,7 +82389,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         align: 'center'
       }],
       form: new Form({
-        // id: null,
+        idCondicion: null,
         descripcion: null
       }),
       items: [],
@@ -82466,14 +82473,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.items.unshift(item);
       } else if (action === 'delete') {
         var foundIndex = this.items.findIndex(function (x) {
-          return x.id === item.id;
+          return x.idCondicion === item.idCondicion;
         });
         // if (foundIndex !== -1) {
         this.items.splice(foundIndex, 1);
         // }
       } else if (action === 'edit') {
         var _foundIndex = this.items.findIndex(function (x) {
-          return x.id === item.id;
+          return x.idCondicion === item.idCondicion;
         });
         // if (foundIndex !== -1) {
         this.items.splice(_foundIndex, 1, item);
@@ -83744,7 +83751,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   computed: {
     readonly: function readonly() {
-      return ['delelte', 'show'].includes(this.action);
+      return ['delete', 'show'].includes(this.action);
     }
   },
   methods: {
@@ -86490,7 +86497,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: 'ID Tipo Comprobante',
         value: 'IdTipoComprobante'
-      }, +{
+      }, {
         text: 'N° de Serie',
         value: 'nroSerie'
       }, {
@@ -584127,7 +584134,14 @@ __webpack_require__.r(__webpack_exports__);
     },
     //debe coincidir con el name de mi routes.js de mi component
     clave: "Especialidades"
-  }]
+  }
+  // {
+  //     icon: "mdi-note-text",
+  //     title: "Factura Servicios Hospital",
+  //     to: { name: "common.factservicioshospital" }, //debe coincidir con el name de mi routes.js de mi component
+  //     clave: "Especialidades",
+  // },
+  ]
 });
 
 /***/ }),

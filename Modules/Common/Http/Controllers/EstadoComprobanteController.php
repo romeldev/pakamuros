@@ -11,15 +11,13 @@ use Modules\Common\Http\Resources\EstadoComprobanteResource;
 
 class EstadoComprobanteController extends Controller
 {
-
-
     public function index(Request $request)
     {
         $data = EstadoComprobante::query()
             ->when($request->descripcion, function ($query, $value) {
                 return $query->where('descripcion', 'like', "%$value%");
             })
-            ->orderBy('id')
+            ->orderBy('descripcion')
             ->paginate($request->itemsPerPage?? 10);
 
         return EstadoComprobanteResource::collection($data);
@@ -30,48 +28,59 @@ class EstadoComprobanteController extends Controller
     {
         DB::beginTransaction();
         try {
-            $EstadoComprobante = (new EstadoComprobante())->saveData($request);
-            // return new EstadoComprobanteResource($EstadoComprobante);
+            // Crea un nuevo modelo y guarda los datos
+            $EstadoComprobante = new EstadoComprobante();
+            $EstadoComprobante->saveData($request->descripcion);
+
             DB::commit();
             return new EstadoComprobanteResource($EstadoComprobante);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
 
-    public function update(EstadoComprobanteRequest $request, EstadoComprobante $EstadoComprobante)
+    public function update(Request $request, $idEstado)
     {
-        DB::beginTransaction();
+        // Encuentra el registro por su ID
+        $EstadoComprobante = EstadoComprobante::find($idEstado);
+
+        if (!$EstadoComprobante) {
+            return response()->json(['error' => 'Registro no encontrado.'], 404);
+        }
+
+        // Actualiza los campos con los datos del request
+        $EstadoComprobante->descripcion = $request->input('descripcion');
+
+        // Guarda los cambios en la base de datos
+        $EstadoComprobante->save();
+
+        // Retorna una respuesta exitosa
+        return response()->json(['message' => 'Registro actualizado con éxito.', 'data' => $EstadoComprobante], 200);
+    }
+
+
+    public function show(EstadoComprobante $estadoComprobante)
+    {
+        return new EstadoComprobanteResource($estadoComprobante);
+    }
+
+
+    public function destroy($id)
+    {
         try {
-            $EstadoComprobante->saveData($request);
-            // return new EstadoComprobanteResource($EstadoComprobante);
-            DB::commit();
-            return new EstadoComprobanteResource($EstadoComprobante);
+            // Buscar el registro por ID
+            $deleted = EstadoComprobante::where('id', $id)->delete();
+
+            if ($deleted) {
+                return response()->json(['message' => 'Registro eliminado con éxito.'], 200);
+            } else {
+                return response()->json(['error' => 'Registro no encontrado o no se pudo eliminar.'], 404);
+            }
         } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
-    public function show(EstadoComprobante $EstadoComprobante)
-    {
-        return new EstadoComprobanteResource($EstadoComprobante);
-    }
-
-
-    public function destroy(EstadoComprobante $EstadoComprobante)
-    {
-        DB::beginTransaction();
-        try {
-            $deleted = $EstadoComprobante->deleteData();
-            // return response()->json(['deleted' => $deleted]);
-            DB::commit();
-            return response()->json(['deleted' => $deleted]);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
 }

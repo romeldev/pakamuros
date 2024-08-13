@@ -87,6 +87,7 @@ use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
@@ -107,7 +108,7 @@ use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
-
+use Modules\Almacen\Models\Producto;
 use Modules\Common\Models\CajaCaja;
 use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 
@@ -158,6 +159,17 @@ class CommonController extends Controller
         // Obtener y formatear los tipos de comprobante, ordenados por descripción
         $data['CajaCaja'] = CajaCaja::displaySelect();
         $data['TipoComprobante'] = ModelsTipoComprobante::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaFactServiciosHospitalForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['FinanciamientoCatalogo'] = CajaCaja::displaySelect();
+        $data['Producto'] = TipoComprobante::displaySelect();
+        $data['TipoFinanciamiento'] = Servicio::displaySelect();
 
         // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);

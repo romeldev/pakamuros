@@ -90,7 +90,7 @@ export default {
 
   computed: {
         readonly() {
-            return ['delelte', 'show'].includes(this.action)
+            return ['delete', 'show'].includes(this.action)
         }
     },
 

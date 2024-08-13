@@ -73,6 +73,7 @@ class PuntoCarga extends ModelSIGH {
     }
 
     public function servicio()
+                                             // de esta tabla -- de la otra tabla
     {
         return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');
     }

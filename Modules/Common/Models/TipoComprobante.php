@@ -27,19 +27,17 @@ class TipoComprobante extends Model
             ];
         });
     }
-    public function saveData($request)
+    public function saveData($descripcion)
     {
-       // $this->IdServicio = $request->IdServicio;
-        // $this->IdTipoServicio = $this->Servicio->IdTipoServicio;
+        // Asigna la descripción al modelo
+        $this->descripcion = $descripcion;
 
-        $this->descripcion = $request->descripcion;
-
+        // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();
 
-      //  $this->savePuntoCarga($request);
-        // dd('consultorio', $this->load(['PuntoCarga', 'ServiciosSis'])->toArray());
         return $this;
     }
+
     public function deleteData(){
         return $this->delete();
     }

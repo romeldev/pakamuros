@@ -30,29 +30,36 @@ class TipoComprobanteController extends Controller
     {
         DB::beginTransaction();
         try {
-            $TipoComprobante = (new TipoComprobante())->saveData($request);
-            // return new TipoComprobanteResource($TipoComprobante);
+            // Crea un nuevo modelo y guarda los datos
+            $TipoComprobante = new TipoComprobante();
+            $TipoComprobante->saveData($request->descripcion);
+
             DB::commit();
             return new TipoComprobanteResource($TipoComprobante);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json(['error' => $e->getMessage()], '500');
         }
     }
 
 
-    public function update(TipoComprobanteRequest $request, TipoComprobante $TipoComprobante)
+    public function update(Request $request, $id)
     {
-        DB::beginTransaction();
-        try {
-            $TipoComprobante->saveData($request);
-            // return new TipoComprobanteResource($TipoComprobante);
-            DB::commit();
-            return new TipoComprobanteResource($TipoComprobante);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+        // Encuentra el registro por su ID
+        $TipoComprobante = TipoComprobante::find($id);
+
+        if (!$TipoComprobante) {
+            return response()->json(['error' => 'Registro no encontrado.'], 404);
         }
+
+        // Actualiza los campos con los datos del request
+        $TipoComprobante->descripcion = $request->input('descripcion');
+
+        // Guarda los cambios en la base de datos
+        $TipoComprobante->save();
+
+        // Retorna una respuesta exitosa
+        return response()->json(['message' => 'Registro actualizado con éxito.', 'data' => $TipoComprobante], 200);
     }
 
     public function show(TipoComprobante $TipoComprobante)
@@ -61,17 +68,19 @@ class TipoComprobanteController extends Controller
     }
 
 
-    public function destroy(TipoComprobante $TipoComprobante)
+    public function destroy($id)
     {
-        DB::beginTransaction();
         try {
-            $deleted = $TipoComprobante->deleteData();
-            // return response()->json(['deleted' => $deleted]);
-            DB::commit();
-            return response()->json(['deleted' => $deleted]);
+            // Buscar el registro por ID
+            $deleted = TipoComprobante::where('id', $id)->delete();
+
+            if ($deleted) {
+                return response()->json(['message' => 'Registro eliminado con éxito.'], 200);
+            } else {
+                return response()->json(['error' => 'Registro no encontrado o no se pudo eliminar.'], 404);
+            }
         } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 }

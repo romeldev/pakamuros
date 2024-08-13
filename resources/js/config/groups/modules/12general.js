@@ -174,5 +174,11 @@ export default {
             to: { name: "common.numerodocumento" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
+        // {
+        //     icon: "mdi-note-text",
+        //     title: "Factura Servicios Hospital",
+        //     to: { name: "common.factservicioshospital" }, //debe coincidir con el name de mi routes.js de mi component
+        //     clave: "Especialidades",
+        // },
     ],
 };

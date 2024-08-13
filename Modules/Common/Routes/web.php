@@ -175,4 +175,8 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/numerodocumento','NumeroDocumentoController')
     ->parameters(['numerodocumento' => 'nroDocumento']);
+
+    // Nuevos modulos 9deagosto
+    // Route::apiResource('/factservicioshospital','FactServiciosHospitalController')
+    // ->parameters(['factservicioshospital' => 'precioUnitario']);
 });

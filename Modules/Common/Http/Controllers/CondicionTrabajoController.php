@@ -19,7 +19,7 @@ class CondicionTrabajoController extends Controller
             ->when($request->descripcion, function ($query, $value) {
                 return $query->where('descripcion', 'like', "%$value%");
             })
-            ->orderBy('id')
+            ->orderBy('idCondicion')
             ->paginate($request->itemsPerPage?? 10);
 
         return CondicionTrabajoResource::collection($data);
@@ -30,30 +30,38 @@ class CondicionTrabajoController extends Controller
     {
         DB::beginTransaction();
         try {
-            $CondicionTrabajo = (new CondicionTrabajo())->saveData($request);
-            // return new CondicionTrabajoResource($CondicionTrabajo);
+            // Crea un nuevo modelo y guarda los datos
+            $CondicionTrabajo = new CondicionTrabajo();
+            $CondicionTrabajo->saveData($request->descripcion);
+
             DB::commit();
             return new CondicionTrabajoResource($CondicionTrabajo);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
 
-    public function update(CondicionTrabajoRequest $request, CondicionTrabajo $CondicionTrabajo)
+    public function update(Request $request, $idCondicion)
     {
-        DB::beginTransaction();
-        try {
-            $CondicionTrabajo->saveData($request);
-            // return new CondicionTrabajoResource($CondicionTrabajo);
-            DB::commit();
-            return new CondicionTrabajoResource($CondicionTrabajo);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+        // Encuentra el registro por su ID
+        $condicionTrabajo = CondicionTrabajo::find($idCondicion);
+
+        if (!$condicionTrabajo) {
+            return response()->json(['error' => 'Registro no encontrado.'], 404);
         }
+
+        // Actualiza los campos con los datos del request
+        $condicionTrabajo->descripcion = $request->input('descripcion');
+
+        // Guarda los cambios en la base de datos
+        $condicionTrabajo->save();
+
+        // Retorna una respuesta exitosa
+        return response()->json(['message' => 'Registro actualizado con éxito.', 'data' => $condicionTrabajo], 200);
     }
+
 
     public function show(CondicionTrabajo $CondicionTrabajo)
     {
@@ -61,17 +69,22 @@ class CondicionTrabajoController extends Controller
     }
 
 
-    public function destroy(CondicionTrabajo $CondicionTrabajo)
+    public function destroy($id)
     {
-        DB::beginTransaction();
         try {
-            $deleted = $CondicionTrabajo->deleteData();
-            // return response()->json(['deleted' => $deleted]);
-            DB::commit();
-            return response()->json(['deleted' => $deleted]);
+            // Buscar el registro por ID
+            $deleted = CondicionTrabajo::where('idCondicion', $id)->delete();
+
+            if ($deleted) {
+                return response()->json(['message' => 'Registro eliminado con éxito.'], 200);
+            } else {
+                return response()->json(['error' => 'Registro no encontrado o no se pudo eliminar.'], 404);
+            }
         } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
+
+
+
 }

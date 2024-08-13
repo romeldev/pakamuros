@@ -15,7 +15,7 @@ class CondicionTrabajoResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
+            'idCondicion' => $this->idCondicion,
             'descripcion' => $this->descripcion,
 
         ];
