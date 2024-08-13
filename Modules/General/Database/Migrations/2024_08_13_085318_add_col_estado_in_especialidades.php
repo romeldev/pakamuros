@@ -6,11 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 class AddColEstadoInEspecialidades extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+   
     public function up()
     {
         Schema::connection('sigh')->table('Especialidades', function (Blueprint $table) {
@@ -20,11 +16,7 @@ class AddColEstadoInEspecialidades extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
+
     public function down()
     {
         Schema::connection('sigh')->table('Especialidades', function (Blueprint $table) {
