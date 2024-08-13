@@ -123,16 +123,16 @@ class VentaStoreRequest extends FormRequest
 
     public function validateTipoSalidaDetalles($validator)
     {
-        $ids = array_unique(array_column($this->Detalles, 'IdTipoSalidaBienInsumo'));
-        $salidas = TipoSalidaBienInsumo::whereIn('IdTipoSalidaBienInsumo', $ids)->get();
-        //2 intervencion sanitaria
-        //4 donacion
-        foreach ($this->Detalles as $key => $row) {
-            $tipoSalida = $salidas->where('IdTipoSalidaBienInsumo', $row['IdTipoSalidaBienInsumo'])->first();
-            if (in_array($tipoSalida->IdTipoSalidaBienInsumo, [2, 4])) {
-                $validator->errors()->add("Detalles.{$key}.IdProducto", "$tipoSalida->tipo no permitido en venta");
-            }
-        }
+        // $ids = array_unique(array_column($this->Detalles, 'IdTipoSalidaBienInsumo'));
+        // $salidas = TipoSalidaBienInsumo::whereIn('IdTipoSalidaBienInsumo', $ids)->get();
+        // //2 intervencion sanitaria
+        // //4 donacion
+        // foreach ($this->Detalles as $key => $row) {
+        //     $tipoSalida = $salidas->where('IdTipoSalidaBienInsumo', $row['IdTipoSalidaBienInsumo'])->first();
+        //     if (in_array($tipoSalida->IdTipoSalidaBienInsumo, [2, 4])) {
+        //         $validator->errors()->add("Detalles.{$key}.IdProducto", "$tipoSalida->tipo no permitido en venta");
+        //     }
+        // }
     }
 
     public function attributes()
