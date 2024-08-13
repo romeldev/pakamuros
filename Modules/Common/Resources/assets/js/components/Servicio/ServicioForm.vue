@@ -52,11 +52,21 @@
 
                 <v-row>
                     <!-- Nombre de Servicio -->
-                    <v-col cols="12" md="12">
+                    <v-col cols="10" md="10">
 
                         <v-text-field dense outlined type="text" :label="'Nombre de Servicio'" v-model="form.Nombre"
                             hide-details="auto" :error="form.errors.has('Nombre')"
                             :error-messages="form.errors.get('Nombre')"></v-text-field>
+                    </v-col>
+                    <v-col cols="2" sm="2">
+                        <v-checkbox dense
+                            class="custom-checkbox"
+                            label="Activo"
+                            v-model="form.Estado"
+                            hide-details="auto"
+                            :error="form.errors.has('Activo')"
+                            :error-messages="form.errors.get('Activo')"
+                        ></v-checkbox>
                     </v-col>
                 </v-row>
 
@@ -167,6 +177,7 @@ export default {
             loading: false,
             loadingForm: false,
             form: new Form({
+                Estado: true,
                 IdServicio: null,
                 Nombre: null,
                 IdDepartamento: null,
@@ -374,4 +385,8 @@ export default {
 };
 </script>
   
-<style></style>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
+</style>

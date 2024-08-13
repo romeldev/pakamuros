@@ -13,6 +13,9 @@ class Especialidad extends ModelSIGH {
     protected $table = 'Especialidades';
     protected $primaryKey = 'IdEspecialidad';
 
+    const ESTADO_HABILITADO = 1;
+    const ESTADO_DESACTIVADO = 0;
+
     protected $fillable = [
         'Nombre',
         'IdDepartamento',
