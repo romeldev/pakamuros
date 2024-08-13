@@ -1,5 +1,6 @@
 export default {
     icon: "img-config",
+    // icon: "mdi-cog",
     clave: "KG",
     title: "General",
     items: [

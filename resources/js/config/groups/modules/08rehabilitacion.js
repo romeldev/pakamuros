@@ -1,5 +1,6 @@
 export default {
     icon: "img-rehabilitacion",
+    // icon: "mdi-wheelchair-accessibility",
     clave: "RE",
     title: "Rehabilitación",
     items: [

@@ -2,7 +2,7 @@
     <v-app dark>
 
         <navegation-drawer-left :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
-            :noAction.sync="noAction"></navegation-drawer-left>
+            :noAction.sync="noAction" ></navegation-drawer-left>
 
         <v-app-bar :clipped-left="clipped" fixed app>
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
@@ -131,17 +131,30 @@
             :rightDrawer.sync="rightDrawer"></navegation-drawer-right>
 
         <password-form :showDialog.sync="showPassForm" :return.sync="returnPassForm"></password-form>
-        <v-footer fixed app inset id="footer-wrapper">
+        <!-- <v-footer fixed app inset id="footer-wrapper">
             <strong>{{ new Date().getFullYear() }} - Pakamuros Soft</strong>
             <v-spacer></v-spacer>
             <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
             <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img>
-            <!-- {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
+        </v-footer> -->
+        <!-- {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
             <v-spacer></v-spacer>
             <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
             <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img> -->
-        </v-footer>
 
+            <v-footer fixed app class="footer">
+                <v-container>
+                  <v-row align="center" justify="space-between">
+                    <v-col class="d-flex align-center" cols="auto">
+                      <strong>{{ new Date().getFullYear() }} - Pakamuros Soft</strong>
+                    </v-col>
+                    <v-col class="d-flex justify-end" cols="auto">
+                      <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
+                      <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img>
+                    </v-col>
+                  </v-row>
+                </v-container>
+              </v-footer>
 
 
     </v-app>
@@ -288,4 +301,15 @@ export default {
 #footer-wrapper:hover * {
     display: block;
 }
+.footer {
+    position: fixed; /* Mantiene el footer fijo en la parte inferior */
+    bottom: 0; /* Ancla el footer al fondo */
+    left: 0; /* Alinea el footer con el borde izquierdo */
+    width: 100%; /* Asegura que el footer ocupe todo el ancho */
+    background-color: #f9f9f9; /* Color de fondo del footer */
+    border-top: 1px solid #ddd; /* Borde superior opcional */
+    z-index: 1; /* Asegura que el footer esté detrás del contenido principal y el menú */
+    padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */
+  }
+
 </style>

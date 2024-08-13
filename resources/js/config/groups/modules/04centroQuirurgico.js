@@ -1,5 +1,6 @@
 export default {
     icon: "img-cirugia",
+    // icon: "mdi-hospital-building",
     clave: "CQ",
     title: "Centro Quirúrgico",
     items: [
