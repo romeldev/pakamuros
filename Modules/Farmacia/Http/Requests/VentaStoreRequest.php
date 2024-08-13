@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
 use Modules\Farmacia\Rules\StockPuedeDispensarRule;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class VentaStoreRequest extends FormRequest
 {
@@ -80,6 +81,7 @@ class VentaStoreRequest extends FormRequest
             }
             $this->validateDetallesUnique($validator);
             $this->validateDetallesCantidad($validator);
+            $this->validateFinanciamientoPermitido($validator);
         });
     }
 
@@ -104,6 +106,15 @@ class VentaStoreRequest extends FormRequest
             if ($rule->message()) {
                 $validator->errors()->add("Detalles.{$key}.Cantidad", $rule->message());
             }
+        }
+    }
+
+    public function validateFinanciamientoPermitido($validator)
+    {
+        $tipoFinanciamiento = TipoFinanciamiento::find($this->IdTipoFinanciamiento);
+        //16: estrategia
+        if (in_array($tipoFinanciamiento->idTipoConcepto, [16])) {
+            $validator->errors()->add('IdTipoFinanciamiento', 'El tipo de financiamiento no permitido en venta');
         }
     }
 
