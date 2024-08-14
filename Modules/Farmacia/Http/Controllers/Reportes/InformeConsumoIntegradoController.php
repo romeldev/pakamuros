@@ -49,15 +49,15 @@ class InformeConsumoIntegradoController extends Controller
                 CAST('$fechaIni' AS  DATETIME) AS FechaIni,
                 CAST('$fechaFin' AS  DATETIME) AS FechaFin
             ")
-            ->whereRaw("
-                            EXISTS (
-                                SELECT 1
-                                FROM SIGH.dbo.SaldoCalcView
-                                WHERE IdProducto = IdProducto
-                                AND IdAlmacen = $idAlmacen
-                                AND Saldo > 0
-                            )
-            ")
+            // ->whereRaw("
+            //                 EXISTS (
+            //                     SELECT 1
+            //                     FROM SIGH.dbo.SaldoCalcView
+            //                     WHERE IdProducto = IdProducto
+            //                     AND IdAlmacen = $idAlmacen
+            //                     AND Saldo > 0
+            //                 )
+            // ")
             ->where(function ($q) {
                 $q->where('Entradas', '>', 0)
                     ->orWhere('TotalSalidas', '>', 0)
