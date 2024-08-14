@@ -229,6 +229,7 @@ class NotaIngreso extends ModelSIGH
             $temp->FechaVencimiento = $item['FechaVencimiento'];
             $temp->RegistroSanitario = $item['RegistroSanitario'];
             $temp->CantidadAdevolver = $item['Cantidad'];
+            $temp->LockWeb = 1;
             $temp->save();
 
             if ($tipoFinanciamiento->GeneraReciboPago) {

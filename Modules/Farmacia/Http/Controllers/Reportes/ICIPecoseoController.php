@@ -26,12 +26,14 @@ class ICIPecoseoController extends Controller
         $usuarioGenera = auth()->user()->FullName;
         $meta = $this->filters($request->all());
         $mpdf = new MPDFClass(['format' => 'Legal', 'margin_top' => 25, 'orientation' => 'L']);
-        $mpdf->loadHeaderView('farmacia::reports.ICIPecoseo.header', compact('meta'));
+        $mpdf->loadHeaderView('farmacia::reports.ICIDiario.header', compact('meta'));
+        //BODY
         $data = $this->getData($request->all())->get();
         $records = InformeConsumoIntegradoResource::collection($data)->resolve();
+        // $records = [];
         $mpdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . "Generado por: " . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $mpdf->loadView('farmacia::reports.ICIPecoseo.body', compact('records'));
-        return $mpdf->stream('ICI Pecoseo ' . Carbon::now() . '.pdf');
+        $mpdf->loadView('farmacia::reports.ICIDiario.body', compact('records'));
+        return $mpdf->stream('Informe de consumo integrado ' . Carbon::now() . '.pdf');
     }
 
     private function getData($request): \Illuminate\Database\Query\Builder
@@ -40,7 +42,7 @@ class ICIPecoseoController extends Controller
         $fechaIni = Carbon::parse($request['fechaInicio'])->format('d-m-Y H:i');
         $fechaFin = Carbon::parse($request['fechaFin'])->format('d-m-Y H:i');
         $idAlmacen = $request['almacenId'];
-        $query = DB::table("SISJAEN.dbo.hgj_ici_diario_fn('$fechaIni', '$fechaFin', $idAlmacen)")
+        $query = DB::table("SISJAEN.dbo.hgj_ici_diario_fn_with_devolucion('$fechaIni', '$fechaFin', $idAlmacen)")
             ->selectRaw("
                 *,
                 CAST('$fechaIni' AS  DATETIME) AS FechaIni,
@@ -55,13 +57,11 @@ class ICIPecoseoController extends Controller
                                 AND Saldo > 0
                             )
             ")
-            // ->where('DevPart', '>', 0)
             ->where(function ($q) {
                 $q->where('Entradas', '>', 0)
                     ->orWhere('TotalSalidas', '>', 0)
                     ->orWhere('DonacionIngreso', '>', 0)
-                    ->orWhere('DonacionTotalSalida', '>', 0)
-                    ->orWhere('DevPacTotal', '>', 0);
+                    ->orWhere('DonacionTotalSalida', '>', 0);
             })
             ->orderBy('Nombre');
 

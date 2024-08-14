@@ -28,6 +28,7 @@ class FacturacionBienesDevoluciones extends ModelSIGH
         'Lote',
         'FechaVencimiento',
         'RegistroSanitario',
+        'LockWeb',
     ];
 
     protected $casts = [
@@ -41,6 +42,7 @@ class FacturacionBienesDevoluciones extends ModelSIGH
         'FechaVencimiento' => 'date',
         'IdTipoSalidaBienInsumo' => 'integer',
         'RegistroSanitario' => 'string',
+        'LockWeb' => 'boolean',
     ];
 
     public function detalles()
