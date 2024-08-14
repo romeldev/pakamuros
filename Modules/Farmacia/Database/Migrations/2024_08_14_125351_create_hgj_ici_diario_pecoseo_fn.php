@@ -14,14 +14,25 @@ class CreateHgjIciDiarioPecoseoFn extends Migration
     public function up()
     {
         DB::statement("
-        alter FUNCTION hgj_ici_diario_pecoseo_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
+        CREATE FUNCTION hgj_ici_diario_pecoseo_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
             RETURNS TABLE
             AS
             RETURN
             (WITH
+					_devoluciones_caja AS(
+							SELECT ob.MovNumero, ob.MovTipo, ni.MovNumero AS MovNumeroE, ni.MovTipo AS MovTipoE, ni.idComprobantePago,
+							d.idProducto, d.Cantidad, d.IdTipoSalidaBienInsumo, d.Lote, d.FechaVencimiento, d.RegistroSanitario
+							FROM SIGH.DBO.FactOrdenesBienes ob
+							INNER JOIN SIGH.DBO.farmMovimientoNotaIngreso ni ON (ob.idComprobantePago = ni.idComprobantePago)
+							INNER JOIN SIGH.DBO.farmMovimientoDetalle d on (ni.MovNumero=d.MovNumero and ni.MovTipo = d.MovTipo)
+							--INNER JOIN SIGH.DBO.CajaComprobantesPago c on c.idComprobantePago = ni.idComprobantePago AND c.IdEstadoComprobante != 4
+							AND EXISTS (SELECT  MovNumero FROM SIGH.DBO.farmMovimiento WHERE MovNumero = ni.MovNumero AND MovTipo = ni.MovTipo AND idEstadoMovimiento = 1)
+					),
                     _movimientos AS (
-                            SELECT m.MovTipo, m.MovNumero, m.idTipoConcepto, m.idAlmacenOrigen, m.idAlmacenDestino, m.fechaCreacion, d.idProducto, (d.Cantidad - COALESCE(SUM(dev.CantidadAdevolver), 0)) AS Cantidad, d.FechaVencimiento,
-							d.Cantidad AS CantidadMov, SUM(dev.CantidadAdevolver) as CantidadAdevolver
+                            SELECT m.MovTipo, m.MovNumero, m.idTipoConcepto, m.idAlmacenOrigen, m.idAlmacenDestino, m.fechaCreacion, d.idProducto,
+														(d.Cantidad - COALESCE(SUM(dev.CantidadAdevolver), 0) - COALESCE(SUM(cd.Cantidad), 0)) AS Cantidad,
+														d.FechaVencimiento,
+							d.Cantidad AS CantidadMov, SUM(dev.CantidadAdevolver) as CantidadAdevolver, SUM(cd.Cantidad) as CajaDevolucion
 							FROM SIGH.DBO.farmMovimiento m
 							INNER JOIN SIGH.DBO.farmMovimientoDetalle d on (m.MovNumero=d.MovNumero and m.MovTipo = d.MovTipo)
 							LEFT JOIN SIGH.DBO.FacturacionBienesDevoluciones dev ON (d.MovNumero = dev.MovNumero and d.MovTipo = dev.MovTipo and d.idProducto = dev.idProducto
@@ -29,8 +40,14 @@ class CreateHgjIciDiarioPecoseoFn extends Migration
 																					AND COALESCE(d.Lote, '') = COALESCE(dev.Lote, '') collate Modern_Spanish_CI_AS
 																					AND d.FechaVencimiento = dev.FechaVencimiento
 																					AND COALESCE(d.RegistroSanitario, '')  collate Modern_Spanish_CI_AS = COALESCE(dev.RegistroSanitario, '')
-																					)
 																					AND EXISTS (SELECT  MovNumero FROM SIGH.DBO.farmMovimiento WHERE MovNumero = dev.MovNumeroE AND MovTipo = dev.MovTipoE AND idEstadoMovimiento = 1)
+																					)
+							LEFT JOIN _devoluciones_caja cd ON (d.MovNumero = cd.MovNumero and d.MovTipo = cd.MovTipo and d.idProducto = cd.idProducto
+																					AND d.IdTipoSalidaBienInsumo = cd.IdTipoSalidaBienInsumo
+																					AND COALESCE(d.Lote, '') = COALESCE(cd.Lote, '') collate Modern_Spanish_CI_AS
+																					AND d.FechaVencimiento = cd.FechaVencimiento
+																					AND COALESCE(d.RegistroSanitario, '')  collate Modern_Spanish_CI_AS = COALESCE(cd.RegistroSanitario, '')
+																					)
 							WHERE m.idEstadoMovimiento = 1
 							GROUP BY m.MovTipo, m.MovNumero, m.idTipoConcepto, m.idAlmacenOrigen, m.idAlmacenDestino, m.fechaCreacion, d.idProducto, d.Cantidad, d.FechaVencimiento
                     ),
