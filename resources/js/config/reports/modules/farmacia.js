@@ -27,6 +27,13 @@ export default {
         },
         {
             icon: "mdi-file-document",
+            title: "ICI Pecoseo (TEST)",
+            to: { name: "farmacia.reporte.ici-pecoseo" },
+            clave: "ID_FormatoICI",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
             title: "Saldos por almacén",
             to: { name: "farmacia.reporte.saldo_almacen" },
             clave: "id_saldos",

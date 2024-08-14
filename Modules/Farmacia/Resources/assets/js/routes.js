@@ -140,9 +140,14 @@ export default [
                 component: require('@moduleFarm/views/ConceptoView').default,
             },
             {
-                path: "informe-consumo-integrado",
+                path: "ici-calc",
                 name: "farmacia.reporte.informeconsumointegrado",
                 component: require('@moduleFarm/views/InformeConsumoIntegradoView').default,
+            },
+            {
+                path: "ici-pecoseo",
+                name: "farmacia.reporte.ici-pecoseo",
+                component: require('@moduleFarm/views/ICIPecoseoView').default,
             },
         ],
     },
