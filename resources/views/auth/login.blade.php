@@ -69,6 +69,10 @@
         </div>
     </div>
 </div> --}}
+
+
+
+
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-md-4">
@@ -76,7 +80,7 @@
                 <div class="card-header" style="color: #333; font-size: 1.5rem; font-weight: bold; border-bottom: 2px solid #1e3a8a; border-radius: 15px 15px 0 0;">
                     Ingresar a Pakamuros
                 </div>
-                <img   style="margin-left: 28%;" src="http://pakamuros.test/img/logoHospi.png" alt="background" width="150vw" height="150vh"   >
+                <img   style="margin-left: 28%;" src="http://pakamuros.test/img/logo-pakamuros1.png" alt="background" width="150vw" height="150vh"   >
 
                 
 
@@ -140,5 +144,9 @@
         </div>
     </div>
 </div>
+
+
+
+
 
 @endsection

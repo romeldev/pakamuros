@@ -1,5 +1,5 @@
 <template>
-    <v-navigation-drawer style="height: calc(100%) !important; background-color: rgba(222, 235, 247, 0.7);" 
+    <v-navigation-drawer style="height: calc(100%) !important; background-color: #4b545c;" 
     
         v-model="drawerLeft"
         :mini-variant="miniVariant"
@@ -40,8 +40,8 @@
                 </template> -->
                 <template v-slot:activator>
                     <v-list-item-content>
-                        <!-- <v-list-item-title style="color: #ffffff;"> -->
-                            <v-list-item-title style="color: #1e3a8a;" >
+                        <v-list-item-title style="color: #ffffff;">
+                            <!-- <v-list-item-title style="color: #1e3a8a;" > -->
                             <div class="text-wrap">
                                 {{ grupo.title }}
                             </div>
@@ -89,7 +89,7 @@
          v-if="barItem(item.clave)"
          :class="{'white-background': isActive(item)}"
          @click="setActive(item)"
-         style="margin-left: 10%; color: #3490dc;"
+         style="margin-left: 10%; color: #ffffff;"
      >
                 <!-- ml-3 -->
                     <v-list-item-action>
@@ -190,12 +190,12 @@ export default {
 }
 
 /* Asegura que el fondo blanco también se aplique al submenú desplegado */
-.v-list-group.v-list-group--active .v-list-item {
-    background-color: rgb(255, 255, 255) !important;
-    color: black; /* Color del texto negro si es necesario */
-    box-shadow: 0 8px 16px rgba(6, 1, 72, 0.2), 0 4px 8px rgba(6, 1, 72, 0.2); /* Efecto de relieve más notorio */
+/*.v-list-group.v-list-group--active .v-list-item {
+  /*  background-color: rgb(255, 255, 255) !important;*/
+   /*  color: rgb(240, 239, 239); /* Color del texto negro si es necesario */
+   /* box-shadow: 0 8px 16px rgba(6, 1, 72, 0.2), 0 4px 8px rgba(6, 1, 72, 0.2); /* Efecto de relieve más notorio */
     
-}
+/*}*/
 .drawer {
     z-index: 10; /* Asegura que el menú esté por encima del footer */
   }
