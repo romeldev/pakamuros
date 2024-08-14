@@ -14,7 +14,7 @@ class CreateHgjIciDiarioPecoseoFn extends Migration
     public function up()
     {
         DB::statement("
-        CREATE FUNCTION hgj_ici_diario_pecoseo_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
+        alter FUNCTION hgj_ici_diario_pecoseo_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
             RETURNS TABLE
             AS
             RETURN
@@ -26,10 +26,11 @@ class CreateHgjIciDiarioPecoseoFn extends Migration
 							INNER JOIN SIGH.DBO.farmMovimientoDetalle d on (m.MovNumero=d.MovNumero and m.MovTipo = d.MovTipo)
 							LEFT JOIN SIGH.DBO.FacturacionBienesDevoluciones dev ON (d.MovNumero = dev.MovNumero and d.MovTipo = dev.MovTipo and d.idProducto = dev.idProducto
 																					AND d.IdTipoSalidaBienInsumo = dev.IdTipoSalidaBienInsumo
-																					AND d.Lote = dev.Lote collate Modern_Spanish_CI_AS
+																					AND COALESCE(d.Lote, '') = COALESCE(dev.Lote, '') collate Modern_Spanish_CI_AS
 																					AND d.FechaVencimiento = dev.FechaVencimiento
-																					AND d.RegistroSanitario = dev.RegistroSanitario  collate Modern_Spanish_CI_AS)
-							LEFT JOIN SIGH.DBO.farmMovimiento mdev on (dev.MovNumeroE = mdev.MovNumero and dev.MovTipoE = mdev.MovTipo AND mdev.idEstadoMovimiento = 1)
+																					AND COALESCE(d.RegistroSanitario, '')  collate Modern_Spanish_CI_AS = COALESCE(dev.RegistroSanitario, '')
+																					)
+																					AND EXISTS (SELECT  MovNumero FROM SIGH.DBO.farmMovimiento WHERE MovNumero = dev.MovNumeroE AND MovTipo = dev.MovTipoE AND idEstadoMovimiento = 1)
 							WHERE m.idEstadoMovimiento = 1
 							GROUP BY m.MovTipo, m.MovNumero, m.idTipoConcepto, m.idAlmacenOrigen, m.idAlmacenDestino, m.fechaCreacion, d.idProducto, d.Cantidad, d.FechaVencimiento
                     ),

@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Http\Controllers\Reportes;
 
 use App\Classes\MPDFClass;
 use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -130,8 +131,10 @@ class InformeConsumoIntegradoController extends Controller
     private function filters($request)
     {
         $filtros['fechaIni'] = Carbon::parse($request['fechaInicio'])->format('d-m-Y H:i');
-        $filtros['fechaFin'] = Carbon::parse($request['fechaInicio'])->format('d-m-Y H:i');
+        $filtros['fechaFin'] = Carbon::parse($request['fechaFin'])->format('d-m-Y H:i');
         $filtros['almacen'] = FarmAlmacen::find($request['almacenId'])->descripcion;
+        $insumo = CatalogoBienInsumo::where('Codigo', $request['codigo'])->first();
+        $filtros['insumo'] = $insumo ? "($insumo->Codigo) $insumo->Nombre" : null;
         return $filtros;
     }
 }
