@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Http\Controllers\Reportes;
 
 use App\Classes\MPDFClass;
 use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -26,13 +27,14 @@ class ICIPecoseoController extends Controller
         $usuarioGenera = auth()->user()->FullName;
         $meta = $this->filters($request->all());
         $mpdf = new MPDFClass(['format' => 'Legal', 'margin_top' => 25, 'orientation' => 'L']);
-        $mpdf->loadHeaderView('farmacia::reports.ICIDiario.header', compact('meta'));
+        $mpdf->loadHeaderView('farmacia::reports.ICIDiarioPecoseo.header', compact('meta'));
         //BODY
         $data = $this->getData($request->all())->get();
         $records = InformeConsumoIntegradoResource::collection($data)->resolve();
         // $records = [];
         $mpdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . "Generado por: " . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $mpdf->loadView('farmacia::reports.ICIDiario.body', compact('records'));
+        $html = view('farmacia::reports.ICIDiarioPecoseo.body', compact('records'))->render();
+        $mpdf->loadHTML($html);
         return $mpdf->stream('Informe de consumo integrado ' . Carbon::now() . '.pdf');
     }
 
@@ -48,15 +50,6 @@ class ICIPecoseoController extends Controller
                 CAST('$fechaIni' AS  DATETIME) AS FechaIni,
                 CAST('$fechaFin' AS  DATETIME) AS FechaFin
             ")
-            ->whereRaw("
-                            EXISTS (
-                                SELECT 1
-                                FROM SIGH.dbo.SaldoCalcView
-                                WHERE IdProducto = IdProducto
-                                AND IdAlmacen = $idAlmacen
-                                AND Saldo > 0
-                            )
-            ")
             ->where(function ($q) {
                 $q->where('Entradas', '>', 0)
                     ->orWhere('TotalSalidas', '>', 0)
@@ -64,6 +57,8 @@ class ICIPecoseoController extends Controller
                     ->orWhere('DonacionTotalSalida', '>', 0);
             })
             ->orderBy('Nombre');
+
+            // dd($query->toSql());
 
         isset($request['codigo']) &&  $query->where('Codigo', $request['codigo']);
 
@@ -130,8 +125,10 @@ class ICIPecoseoController extends Controller
     private function filters($request)
     {
         $filtros['fechaIni'] = Carbon::parse($request['fechaInicio'])->format('d-m-Y H:i');
-        $filtros['fechaFin'] = Carbon::parse($request['fechaInicio'])->format('d-m-Y H:i');
+        $filtros['fechaFin'] = Carbon::parse($request['fechaFin'])->format('d-m-Y H:i');
         $filtros['almacen'] = FarmAlmacen::find($request['almacenId'])->descripcion;
+        $insumo = CatalogoBienInsumo::where('Codigo', $request['codigo'])->first();
+        $filtros['insumo'] = $insumo ? "($insumo->Codigo) $insumo->Nombre" : null;
         return $filtros;
     }
 }
