@@ -218,6 +218,7 @@ class NotaIngreso extends ModelSIGH
         $new->IdComprobantePago = 0;
         $new->IdUsuarioAutoriza = auth()->id();
         $new->FechaAutoriza = Carbon::now()->format('Y-m-d H:i:s');
+        $new->LockWeb = 1;
         $temps = collect();
         foreach ($detalles as $key => $item) {
             $temp = clone $new;

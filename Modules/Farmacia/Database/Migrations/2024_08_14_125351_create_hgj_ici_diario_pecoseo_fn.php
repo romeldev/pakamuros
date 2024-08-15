@@ -1,0 +1,421 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
+
+class CreateHgjIciDiarioPecoseoFn extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        DB::statement("
+        CREATE FUNCTION hgj_ici_diario_pecoseo_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
+            RETURNS TABLE
+            AS
+            RETURN
+            (WITH
+					_devoluciones_caja AS(
+							SELECT ob.MovNumero, ob.MovTipo, ni.MovNumero AS MovNumeroE, ni.MovTipo AS MovTipoE, ni.idComprobantePago,
+							d.idProducto, d.Cantidad, d.IdTipoSalidaBienInsumo, d.Lote, d.FechaVencimiento, d.RegistroSanitario
+							FROM SIGH.DBO.FactOrdenesBienes ob
+							INNER JOIN SIGH.DBO.farmMovimientoNotaIngreso ni ON (ob.idComprobantePago = ni.idComprobantePago)
+							INNER JOIN SIGH.DBO.farmMovimientoDetalle d on (ni.MovNumero=d.MovNumero and ni.MovTipo = d.MovTipo)
+							--INNER JOIN SIGH.DBO.CajaComprobantesPago c on c.idComprobantePago = ni.idComprobantePago AND c.IdEstadoComprobante != 4
+							AND EXISTS (SELECT  MovNumero FROM SIGH.DBO.farmMovimiento WHERE MovNumero = ni.MovNumero AND MovTipo = ni.MovTipo AND idEstadoMovimiento = 1)
+					),
+                    _movimientos AS (
+                            SELECT m.MovTipo, m.MovNumero, m.idTipoConcepto, m.idAlmacenOrigen, m.idAlmacenDestino, m.fechaCreacion, d.idProducto,
+														(d.Cantidad - COALESCE(SUM(dev.CantidadAdevolver), 0) - COALESCE(SUM(cd.Cantidad), 0)) AS Cantidad,
+														d.FechaVencimiento,
+							d.Cantidad AS CantidadMov, SUM(dev.CantidadAdevolver) as CantidadAdevolver, SUM(cd.Cantidad) as CajaDevolucion
+							FROM SIGH.DBO.farmMovimiento m
+							INNER JOIN SIGH.DBO.farmMovimientoDetalle d on (m.MovNumero=d.MovNumero and m.MovTipo = d.MovTipo)
+							LEFT JOIN SIGH.DBO.FacturacionBienesDevoluciones dev ON (d.MovNumero = dev.MovNumero and d.MovTipo = dev.MovTipo and d.idProducto = dev.idProducto
+																					AND d.IdTipoSalidaBienInsumo = dev.IdTipoSalidaBienInsumo
+																					AND COALESCE(d.Lote, '') = COALESCE(dev.Lote, '') collate Modern_Spanish_CI_AS
+																					AND d.FechaVencimiento = dev.FechaVencimiento
+																					AND COALESCE(d.RegistroSanitario, '')  collate Modern_Spanish_CI_AS = COALESCE(dev.RegistroSanitario, '')
+																					AND EXISTS (SELECT  MovNumero FROM SIGH.DBO.farmMovimiento WHERE MovNumero = dev.MovNumeroE AND MovTipo = dev.MovTipoE AND idEstadoMovimiento = 1)
+																					)
+							LEFT JOIN _devoluciones_caja cd ON (d.MovNumero = cd.MovNumero and d.MovTipo = cd.MovTipo and d.idProducto = cd.idProducto
+																					AND d.IdTipoSalidaBienInsumo = cd.IdTipoSalidaBienInsumo
+																					AND COALESCE(d.Lote, '') = COALESCE(cd.Lote, '') collate Modern_Spanish_CI_AS
+																					AND d.FechaVencimiento = cd.FechaVencimiento
+																					AND COALESCE(d.RegistroSanitario, '')  collate Modern_Spanish_CI_AS = COALESCE(cd.RegistroSanitario, '')
+																					)
+							WHERE m.idEstadoMovimiento = 1
+							GROUP BY m.MovTipo, m.MovNumero, m.idTipoConcepto, m.idAlmacenOrigen, m.idAlmacenDestino, m.fechaCreacion, d.idProducto, d.Cantidad, d.FechaVencimiento
+                    ),
+                    _salidas_gen AS (
+                            SELECT idProducto as IdProducto, Cantidad, idTipoConcepto as IdTipoConcepto, idAlmacenOrigen as IdAlmacen, fechaCreacion as FechaCreacion
+                            from _movimientos
+                            WHERE MovTipo = 'S' AND fechaCreacion BETWEEN @FechaInicio AND @FechaFin AND idAlmacenOrigen = @idAlmacen
+                    ),
+                    --ENTRADAS
+                    _entradas_gen AS (
+                            SELECT m.idProducto as IdProducto, m.Cantidad, m.idTipoConcepto as IdTipoConcepto, m.idAlmacenDestino as IdAlmacen, m.fechaCreacion as FechaCreacion,
+                            a.idTipoSuministro, m.MovNumero, m.MovTipo
+                            from _movimientos as m
+                            INNER JOIN SIGH.DBO.farmAlmacen AS a ON m.idAlmacenDestino = a.idAlmacen
+                            WHERE m.MovTipo = 'E' AND m.fechaCreacion BETWEEN @FechaInicio AND @FechaFin AND m.idAlmacenDestino = @idAlmacen
+                    ),
+                    --ENTRADAS
+                    _entradas AS (
+                            SELECT IdProducto, SUM(Cantidad) as Cantidad
+                            FROM _entradas_gen
+                            WHERE idTipoSuministro = '01'
+                            GROUP BY IdProducto
+                    )
+                    , _ventas AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 10
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ), _sis AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 13
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ), _intersan AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 16
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: FACTOR PERDIDA [FAC_PERD] (NO IMPLEMENTADO EN SISGALENPLUS)
+                    _facperd AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 999
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: DEFENSA NACIONAL [DEFNAC]
+                    _defnac AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 22
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: EXONERACIONES [EXO]
+                    _exo AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 15
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: SOAT [SOAT]
+                    _soat AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 14
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: CREDITOS HOSPITALARIOS [CREDHOSP]
+                    _credhosp AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 17
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: OTROS CONVENIOS [OTR_CONV]
+                    _otr_conv AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto in (18, 23, 26)
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: DEVOLUCIONES [DEVOL] DEVOLUCION POR SOBRESTOCK
+                    _devol AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 7
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: VENCIDO [VENCIDO] -> SEGUN LOGICA DE SISGALENPLUS, ESTE VALOR SIEMPRE SE ENVIA EN 0.
+                    _vencido AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 999
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: MERMA [MERMA] -> SEGUN LOGICA DE SISGALENPLUS, ESTE VALOR SIEMPRE SE ENVIA EN 0.
+                    _merma AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 999
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDAS: DISTRIBUCION [DISTRI]
+                    _distri AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 4
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDAS: TRANSFERENCIAS [TRANSF]
+                    _transf AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto in(8, 9)
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDAS: VENTA INSTITUCIONAL [VENTAINST]
+                    _ventainst AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 12
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDAS: DEVOLUCION VENCIMIENTO [DEV_VEN]
+                    _dev_ven AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 5
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDAS: DEVOLUCION MERMA [DEV_MERMA]
+                    _dev_merma AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 6
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDAS: OTRAS SALIDAS [OTRAS_SAL]
+                    _otr_sal AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            WHERE s.IdTipoConcepto = 20
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- TOTAL: TOTAL DE SALIDAS (SUMARIZADO)
+                    _total_salidas AS (
+                            SELECT IdProducto, SUM(Cantidad) as Cantidad
+                            FROM _salidas_gen
+                            GROUP BY IdProducto
+                    ),
+                    -- INGRESOS
+                    _ingresos_previos AS (
+                            SELECT idProducto as IdProducto, SUM(m.Cantidad) as Cantidad, a.idTipoSuministro
+                            from _movimientos AS m
+                            INNER JOIN SIGH.DBO.farmAlmacen AS a ON m.idAlmacenDestino = a.idAlmacen
+                            WHERE MovTipo = 'E'
+                            AND fechaCreacion < DATEADD(s, 1, @FechaInicio)
+                            AND idAlmacenDestino = @idAlmacen
+                            GROUP BY idProducto, a.idTipoSuministro
+                    ),
+                    -- SALIDAS
+                    _egresos_previos AS (
+                        SELECT idProducto as IdProducto, SUM(m.Cantidad) as Cantidad, a.idTipoSuministro
+                            from _movimientos AS m
+                            INNER JOIN SIGH.DBO.farmAlmacen AS a ON m.idAlmacenOrigen = a.idAlmacen
+                            WHERE MovTipo = 'S'
+                            AND fechaCreacion < DATEADD(s, 1, @FechaInicio)
+                            AND idAlmacenOrigen = @idAlmacen
+                            GROUP BY idProducto, a.idTipoSuministro
+                    ),
+                    -- SALDO PREVIO: SALDO ANTERIOR DE PRODUCTOS EN STOCK
+                    _saldo_previo AS (
+                        --ingresos - salidas
+                        SELECT i.IdProducto, (COALESCE(i.Cantidad, 0) - COALESCE(s.Cantidad, 0)) as Cantidad
+                        FROM _ingresos_previos i
+                        LEFT JOIN _egresos_previos s ON i.IdProducto = s.IdProducto
+                        --WHERE i.idTipoSuministro = '01'
+                    ),
+                    -- INGRESOS
+                    _ingresos_fin AS (
+                            SELECT idProducto as IdProducto, SUM(m.Cantidad) as Cantidad, a.idTipoSuministro
+                            from _movimientos AS m
+                            INNER JOIN SIGH.DBO.farmAlmacen AS a ON m.idAlmacenDestino = a.idAlmacen
+                            WHERE MovTipo = 'E'
+                            AND fechaCreacion < DATEADD(s, 1, @FechaFin)
+                            AND idAlmacenDestino = @idAlmacen
+                            GROUP BY idProducto, a.idTipoSuministro
+                    ),
+                    -- SALIDAS
+                    _egresos_fin AS (
+                        SELECT idProducto as IdProducto, SUM(m.Cantidad) as Cantidad, a.idTipoSuministro
+                            from _movimientos AS m
+                            INNER JOIN SIGH.DBO.farmAlmacen AS a ON m.idAlmacenOrigen = a.idAlmacen
+                            WHERE MovTipo = 'S'
+                            AND fechaCreacion < DATEADD(s, 1, @FechaFin)
+                            AND idAlmacenOrigen = @idAlmacen
+                            GROUP BY idProducto, a.idTipoSuministro
+                    ),
+                    -- SALDO ANTERIOR: SALDO ANTERIOR DE PRODUCTOS EN STOCK
+                    _saldo_fin AS (
+                        --ingresos - salidas
+                        SELECT i.IdProducto, (COALESCE(i.Cantidad, 0) - COALESCE(s.Cantidad, 0)) as Cantidad
+                        FROM _ingresos_fin i
+                        LEFT JOIN _egresos_fin s ON i.IdProducto = s.IdProducto
+                        WHERE i.idTipoSuministro = '01'
+                    ),
+                    -- TOTAL: STOCK FIN
+                    _stock_fin AS (
+                            SELECT * from _saldo_fin
+                    ),
+                    --REQUERIMIENTO:
+                    _req AS (
+                        SELECT * FROM _total_salidas
+                    ),
+                    -- SALDO ANTERIOR A DONACION
+                    _saldo_fin_donacion AS (
+                            SELECT i.IdProducto, (COALESCE(i.Cantidad, 0) - COALESCE(s.Cantidad, 0)) as Cantidad
+                            FROM _ingresos_fin i
+                            LEFT JOIN _egresos_fin s ON i.IdProducto = s.IdProducto
+                            WHERE i.idTipoSuministro = '02'
+                    ),
+                    --- DONACION ENTRADAS
+                    _entradas_donacion AS (
+                            SELECT IdProducto, SUM(Cantidad) as Cantidad
+                            FROM _entradas_gen
+                            WHERE idTipoSuministro = '02'
+                            GROUP BY IdProducto
+                    ),
+                    -- SALIDA: DONACION [DO_CON]
+                    _salida_donacion AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            -- 3 = DONACION | 27 = DONACION POR PACIENTE
+                            WHERE s.IdTipoConcepto in(3, 27)
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- SALIDA: TOTAL DE OTRAS SALIDAS DE MEDICAMENTOS POR DONACIONES [DO_CON]
+                    _otr_donacion AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            -- 4 = DISTRIBUCION | 20 = AJUSTE DE INVENTARIO
+                            WHERE s.IdTipoConcepto in(4, 20)
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    -- TOTAL: TOTAL DE SALIDAS POR DONACION (SUMARIZADO)
+                    _total_salidas_donacion AS (
+                            SELECT s.IdProducto, SUM(s.Cantidad) as Cantidad, s.IdTipoConcepto, s.IdAlmacen
+                            FROM _salidas_gen s
+                            -- 4 = DISTRIBUCION | 20 = AJUSTE DE INVENTARIO
+                            WHERE s.IdTipoConcepto in(3, 27, 4, 20)
+                            GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
+                    ),
+                    --STOCK FINAL DONACION
+                    _stock_fin_donacion AS (
+                            SELECT * from _saldo_fin_donacion
+                    ),
+                    -- PRECIO UNITARIO
+                    _precio_operacion AS (
+                            select coalesce(PrecioUnitario, 0) AS PrecioUnitario, IdProducto
+                            from SIGH.DBO.FactCatalogoBienesInsumosHosp
+                            where IdTipoFinanciamiento = 1
+                            GROUP BY IdProducto, PrecioUnitario
+                    ),
+                    _fecha_expiracion_mov AS (
+                            SELECT idProducto as IdProducto, CAST(MAX(FechaVencimiento) as DATE) as FechaVencimiento
+                            FROM _movimientos
+                            WHERE  ( (idAlmacenOrigen = @idAlmacen and MovTipo = 'S') or (idAlmacenDestino = @idAlmacen and MovTipo = 'E') )
+                            AND fechaCreacion BETWEEN @FechaInicio AND @FechaFin
+                            AND idAlmacenOrigen = @idAlmacen
+                            GROUP BY IdProducto
+                    ),
+                    _fecha_expiracion_saldo AS (
+                            select CAST(MIN(FechaVencimiento) as DATE) as FechaVencimiento, IdProducto
+                            from SIGH.DBO.farmSaldoDetallado where idAlmacen = @IdAlmacen
+                            and FechaVencimiento >= GETDATE()
+                            GROUP BY IdProducto
+                    ),
+                    _fecha_expiracion AS (
+                        -- if fecha_expiracion_mov is null, then use fecha_expiracion_saldo
+                        SELECT COALESCE(f.FechaVencimiento, s.FechaVencimiento, CAST(GETDATE() as DATE)) as FechaVencimiento,
+                                COALESCE(f.IdProducto, s.IdProducto) as IdProducto
+                        FROM _fecha_expiracion_mov f
+                        FULL JOIN _fecha_expiracion_saldo s ON f.IdProducto = s.IdProducto
+                    )
+
+
+            SELECT c.IdProducto,
+                    c.Codigo,
+                    c.Nombre,
+                    c.FormaFarmaceutica,
+                    c.PrecioCompra,
+                    COALESCE(pu.PrecioUnitario, 0) as PrecioOperacion,
+                    COALESCE(sp.Cantidad, 0) as SaldoPrevio,
+                    COALESCE(sf.Cantidad, 0) as Saldo,
+                    COALESCE(e.Cantidad, 0) as Entradas,
+                    COALESCE(v.Cantidad, 0) as Ventas,
+                    COALESCE(s.Cantidad, 0) as SIS,
+                    COALESCE(i.Cantidad, 0) as Intersan,
+                    COALESCE(f.Cantidad, 0) as FacPerd,
+                    COALESCE(dn.Cantidad, 0) as DefNac,
+                    COALESCE(ex.Cantidad, 0) as Exo,
+                    COALESCE(so.Cantidad, 0) as Soat,
+                    COALESCE(ch.Cantidad, 0) as CredHosp,
+                    COALESCE(oc.Cantidad, 0) as OtrConv,
+                    COALESCE(d.Cantidad, 0) as Devol,
+                    COALESCE(venc.Cantidad, 0) as Vencido,
+                    COALESCE(m.Cantidad, 0) as Merma,
+                    COALESCE(dist.Cantidad, 0) as Distribucion,
+                    COALESCE(t.Cantidad, 0) as Transferencia,
+                    COALESCE(vi.Cantidad, 0) as VentaInst,
+                    COALESCE(dv.Cantidad, 0) as DevVen,
+                    COALESCE(dm.Cantidad, 0) as DevMerma,
+                    COALESCE(os.Cantidad, 0) as OtrSal,
+                    COALESCE(ts.Cantidad, 0) as TotalSalidas,
+                    COALESCE(sf.Cantidad, 0) as StockFin,
+                    COALESCE(fe.FechaVencimiento, CAST(GETDATE() as DATE)) as FechaVencimiento,
+                    COALESCE(ts.Cantidad, 0) as Requerimiento,
+                    COALESCE(sfd.Cantidad, 0) as DonacionSaldo,
+                    COALESCE(ed.Cantidad, 0) as DonacionIngreso,
+                    COALESCE(sd.Cantidad, 0) as DonacionSalida,
+                    COALESCE(od.Cantidad, 0) as DonacionOtroSalida,
+                    COALESCE(tsd.Cantidad, 0) as DonacionTotalSalida,
+                    COALESCE(sfd.Cantidad, 0) as StockFinDonacion
+            FROM SIGH.DBO.FactCatalogoBienesInsumos AS c
+			LEFT JOIN _saldo_previo AS sp ON sp.IdProducto = c.IdProducto
+            LEFT JOIN _precio_operacion AS pu ON c.IdProducto = pu.IdProducto
+            LEFT JOIN _ventas AS v ON c.IdProducto = v.IdProducto
+            LEFT JOIN _sis AS s ON c.IdProducto = s.IdProducto
+            LEFT JOIN _intersan AS i ON c.IdProducto = i.idProducto
+            LEFT JOIN _facperd AS f ON c.IdProducto = f.IdProducto
+            LEFT JOIN _defnac AS dn ON c.IdProducto = dn.IdProducto
+            LEFT JOIN _exo AS ex ON c.IdProducto = ex.IdProducto
+            LEFT JOIN _soat AS so ON c.IdProducto = so.IdProducto
+            LEFT JOIN _credhosp AS ch ON c.IdProducto = ch.IdProducto
+            LEFT JOIN _otr_conv AS oc ON c.IdProducto = oc.IdProducto
+            LEFT JOIN _devol AS d ON c.IdProducto = d.IdProducto
+            LEFT JOIN _vencido AS venc ON c.IdProducto = venc.IdProducto
+            LEFT JOIN _merma AS m ON c.IdProducto = m.IdProducto
+            LEFT JOIN _distri AS dist ON c.IdProducto = dist.IdProducto
+            LEFT JOIN _transf AS t ON c.IdProducto = t.IdProducto
+            LEFT JOIN _ventainst AS vi ON c.IdProducto = vi.IdProducto
+            LEFT JOIN _dev_ven AS dv ON c.IdProducto = dv.IdProducto
+            LEFT JOIN _dev_merma AS dm ON c.IdProducto = dm.IdProducto
+            LEFT JOIN _otr_sal AS os ON c.IdProducto = os.IdProducto
+            LEFT JOIN _total_salidas AS ts ON c.IdProducto = ts.IdProducto
+            --_stock_fin is same as _saldo_fin
+            LEFT JOIN _fecha_expiracion AS fe ON c.IdProducto = fe.IdProducto
+
+            --REQUERIMIENTO is same as _total_salidas
+            LEFT JOIN _saldo_fin_donacion AS sfd ON c.IdProducto = sfd.IdProducto
+            LEFT JOIN _entradas_donacion AS ed ON c.IdProducto = ed.IdProducto
+            LEFT JOIN _salida_donacion AS sd ON c.IdProducto = sd.IdProducto
+            LEFT JOIN _otr_donacion AS od ON c.IdProducto = od.IdProducto
+            LEFT JOIN _total_salidas_donacion AS tsd ON c.IdProducto = tsd.IdProducto
+            --_stock_fin_donacion is same as _saldo_fin_donacion
+            LEFT JOIN _saldo_fin AS sf ON c.IdProducto = sf.IdProducto
+            LEFT JOIN _entradas AS e ON c.IdProducto = e.IdProducto
+            )
+        ");
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        DB::statement("DROP FUNCTION hgj_ici_diario_pecoseo_fn");
+    }
+}

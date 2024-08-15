@@ -110,10 +110,10 @@ class MPDFClass
     /**
      * Load a Header View and convert to Header HTML
      *
-     * @param string $view
-     * @param array $data
-     * @param array $mergeData
-     * @return Pdf
+     *@param string|null $view
+     *@param \Illuminate\Contracts\Support\Arrayable|array $data
+     *@param array $mergeData
+     *
      */
     public function loadHeaderView($view, $data = [], $mergeData = [])
     {
@@ -123,10 +123,10 @@ class MPDFClass
     /**
      * Load a Header View and convert to Header HTML
      *
-     * @param string $view
-     * @param array $data
-     * @param array $mergeData
-     * @return Pdf
+     *@param string|null $view
+     *@param \Illuminate\Contracts\Support\Arrayable|array $data
+     *@param array $mergeData
+     *
      */
     public function loadFooterView($view, $data = [], $mergeData = [])
     {

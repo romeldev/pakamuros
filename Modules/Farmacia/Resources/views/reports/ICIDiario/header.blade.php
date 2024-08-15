@@ -20,6 +20,9 @@
                     Almacen: {{ $meta['almacen'] }}
                     F.Movimiento: ({{ $meta['fechaIni'] }} al {{ $meta['fechaFin'] }})
                 </strong> <br>
+                @if (isset($meta['insumo']))
+                    <strong>INSUMO: {{ $meta['insumo'] }}</strong>
+                @endif
                 {{-- <span>EXISTEN: </span> <br> --}}
             </td>
             <td width="10%" class="text-center">

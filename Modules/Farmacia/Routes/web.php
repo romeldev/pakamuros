@@ -69,6 +69,9 @@ Route::group(['prefix' => 'farmacia'], function () {
         //informe de consumo integrado
         Route::get('informe-consumo-integrado', 'InformeConsumoIntegradoController@index');
         Route::get('informe-consumo-integrado/export/{format}', 'InformeConsumoIntegradoController@export');
+        //ici pecoseo
+        Route::get('ici-pecoseo', 'ICIPecoseoController@index');
+        Route::get('ici-pecoseo/export/{format}', 'ICIPecoseoController@export');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
@@ -125,5 +128,6 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::group(['prefix' => 'tools'], function () {
         Route::apiResource('regenerar', 'RegenerarController')->only(['index', 'store', 'show', 'update'])->parameters(['regenerar' => 'regenerar']);
         Route::get('fix-negativos', 'RegenerarController@fixNegativos');
+        Route::get('fix-devoluciones', 'TestController@fix');
     });
 });
