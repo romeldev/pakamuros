@@ -9,21 +9,23 @@
         class="drawer"
     >
         <v-list>
-            <!-- <v-list-group
+            <v-list-group
                 v-for="(grupo, i) in _grupos"
                 :key="i"
                 :value="false"
                 :no-action="noAction"
                 v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
-            > -->
-            <v-list-group 
+                :class="{ 'active-item': isActiveGroup(item), 'inactive-item': !isActiveGroup(item) }"
+                @click="setActiveGroup(grupo)"
+            >
+            <!-- <v-list-group 
             v-for="(grupo, i) in _grupos"
             :key="i"
             :value="isActiveGroup(grupo)"  
             @click="toggleGroup(grupo)"  
             :no-action="noAction"
             v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
-        >
+        > -->
                 <template  #prependIcon>
                     <!-- <VueIcon :icon="grupo.icon"></VueIcon> -->
                     <VueIcon :icon="grupo.icon" class="embossed-icon"></VueIcon>
@@ -40,11 +42,17 @@
                 </template> -->
                 <template v-slot:activator>
                     <v-list-item-content>
-                        <v-list-item-title style="color: #ffffff;">
+                        <v-list-item-title  :style="{
+                            color: isActiveGroup(grupo) ? '#eff2f6' : 'rgba(5, 5, 5, 0.5)',
+                            fontWeight: isActiveGroup(grupo) ? 'bold' : 'normal'
+                          }"  
+                          class="v-list-item-title"
+                          >
+                          {{ grupo.title }}
                             <!-- <v-list-item-title style="color: #1e3a8a;" > -->
-                            <div class="text-wrap">
+                            <!-- <div class="text-wrap">
                                 {{ grupo.title }}
-                            </div>
+                            </div> -->
                         </v-list-item-title>
                     </v-list-item-content>
                 </template>
@@ -86,22 +94,27 @@
          :to="item.to"
          router
          exact
-         v-if="barItem(item.clave)"
-         :class="{'white-background': isActive(item)}"
+         class="primary--text"
+         :class="{ 'active-item': isActive(item), 'inactive-item': !isActive(item) }"
          @click="setActive(item)"
-         style="margin-left: 10%; color: #ffffff;"
      >
                 <!-- ml-3 -->
                     <v-list-item-action>
-                        <VueIcon :icon="item.icon" style="color: #333;fill: #000;"></VueIcon>
+                        <!-- <VueIcon :icon="item.icon" style="color: #333;fill: #000;"></VueIcon> -->
                         <!-- <v-icon class="embossed-icon2">{{ item.icon }}</v-icon> -->
 
                     </v-list-item-action>
                     <v-list-item-content>
-                        <v-list-item-title>
-                            <div class="text-wrap" style="width: 6rem">
+                        <v-list-item-title  :style="{
+                            color: isActive(item) ? '#eff2f6' : 'rgba(5, 5, 5, 0.5)',
+                            fontWeight: isActive(item) ? 'bold' : 'normal'
+                          }"  
+                          class="v-list-item-title"
+                        >
+                            <!-- <div class="text-wrap" style="width: 6rem">
                                 {{ item.title }}
-                            </div>
+                            </div> -->
+                            {{ item.title }}
                         </v-list-item-title>
                     </v-list-item-content>
                 </v-list-item>
@@ -111,40 +124,39 @@
 </template>
 
 <script>
-import {groupsLeft} from '../config/groups';
+import { groupsLeft } from '../config/groups';
+
 export default {
-    props: ["drawer", "miniVariant", "clipped", "noAction"],
-    data() {
-        return {
-            activeGroup: null,  // Para controlar el grupo activo
-            selectedItem: null, // Para controlar el ítem activo
-        };
+  props: ["drawer", "miniVariant", "clipped", "noAction"],
+  data() {
+    return {
+      selectedItem: null, // Para controlar el ítem activo
+      activeGroup: null, // Para controlar el grupo activo
+    };
+  },
+  computed: {
+    drawerLeft: {
+      get() {
+        return this.drawer;
+      },
+      set(val) {
+        this.$emit("update:drawer", val);
+      },
     },
-
-    computed: {
-        drawerLeft: {
-            get() {
-                return this.drawer;
-                
-            },
-            set(val) {
-                this.$emit("update:drawer", val);
-            },
-        },
-
-        _grupos() {
-            return (groupsLeft||[]).map(grupo => {
-                grupo.items = grupo.items.filter(item => this.barItem(item.clave))
-                return grupo;
-            })
-        }
+    _grupos() {
+      return (groupsLeft || []).map(grupo => {
+        grupo.items = grupo.items.filter(item => this.barItem(item.clave));
+        return grupo;
+      });
     },
+  },
     methods: {
         isActive(item) {
             return this.selectedItem === item;
         },
         setActive(item) {
             this.selectedItem = item;
+         
         },
         toggleGroup(grupo) {
             if (this.activeGroup === grupo) {
@@ -156,49 +168,71 @@ export default {
         isActiveGroup(grupo) {
             return this.activeGroup === grupo;
         },
+        setActiveGroup(grupo) {
+        this.activeGroup = grupo;
+    },
     
     }
 };
 </script>
 
 <style scoped>
-.embossed-icon {
-    color: rgb(246, 248, 248);
-    text-shadow: 
-        1px 1px 0 rgba(0, 0, 0, 0.5),  
-        -1px -1px 0 rgba(0, 0, 0, 0.5),  
-        1px -1px 0 rgba(0, 0, 0, 0.5),  
-        -1px 1px 0 rgba(0, 0, 0, 0.5);  
-}
-.white-background {
-    background-color: rgb(255, 255, 255) !important;
-    color: black !important; /* Opcional: Cambia el color del texto si es necesario */
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1), /* Sombra para el efecto de relieve */
-                0px 1px 3px rgba(0, 0, 0, 0.08); /* Sombra más suave para dar profundidad */
-}
-.embossed-icon2 {
-    color: rgb(15, 15, 15);
-    text-shadow: 
-        1px 1px 0 rgba(241, 235, 235, 0.5),  
-        -1px -1px 0 rgba(241, 235, 235, 0.5),  
-        1px -1px 0 rgba(241, 235, 235, 0.5),  
-        -1px 1px 0 rgba(241, 235, 235, 0.5);  
-}
-.white-background {
-    background-color: rgb(240, 243, 245) !important;
-    color: black !important;  /* Cambia el color del texto si es necesario */
-}
-
-/* Asegura que el fondo blanco también se aplique al submenú desplegado */
-/*.v-list-group.v-list-group--active .v-list-item {
-  /*  background-color: rgb(255, 255, 255) !important;*/
-   /*  color: rgb(240, 239, 239); /* Color del texto negro si es necesario */
-   /* box-shadow: 0 8px 16px rgba(6, 1, 72, 0.2), 0 4px 8px rgba(6, 1, 72, 0.2); /* Efecto de relieve más notorio */
-    
-/*}*/
+/* Eliminar el pseudo-elemento antes */
+/*.custom-list-item .v-list-item-title.active-title {
+    color: #e8e4e4 !important;
+    font-weight: bold;
+  }
+  
+  .custom-list-item .v-list-item-title.inactive-title {
+    color: rgba(62, 61, 61, 0.5) !important; 
+  }
 .drawer {
-    z-index: 10; /* Asegura que el menú esté por encima del footer */
+    z-index: 10; 
   }
 
+  .theme--light.v-list-item:not(.v-list-item--active):not(.v-list-item--disabled) {
+    color: rgba(30, 28, 28, 0.52);
+}
+.v-application .custom-primary-text {
+    color: var(--v-primary-base) !important; 
+    caret-color: var(--v-primary-darken1) !important; 
+  }
+  .v-application .primary--text {
+    color: #eff2f6 !important;
+    caret-color: #1976d2 !important;
+}
+.inactive-item .v-list-item-title {
+    color: rgba(5, 5, 5, 0.5); 
+  }
+  .active-item .v-list-item-title {
+    color: #eff2f6 !important;
+    font-weight: bold; 
+  }
+  .theme--light.v-application {
+    background: #4b545c;
+    color: rgba(0, 0, 0, 0.87);
+}
+.theme--light.v-application[data-v-3a6d5138] {
+    background: #384047;
+    color: rgba(0, 0, 0, 0.87);
+}*/
+.v-application .v-list-item.active-item .v-list-item-title {
+    color: #eff2f6 !important; /* Color cuando el ítem está activo */
+  }
+  
+  .v-application .v-list-item.inactive-item .v-list-item-title {
+    color: rgba(169, 167, 167, 0.5) !important; /* Color cuando el ítem está inactivo */
+    color: #9e9e9e;
 
+  }
+
+.v-application .primary--text {
+    color: #4b545c !important;
+    caret-color: #1976d2 !important;
+}
+.v-list-item-title {
+    white-space: normal; /* Permite el ajuste del texto en varias líneas */
+    word-break: break-word; /* Rompe palabras largas para evitar el desbordamiento */
+    overflow: visible; /* Asegura que el contenido no esté oculto */
+  }
 </style>

@@ -272,40 +272,8 @@
 
 
     <div class="container">
-        <div class="login-section">
-            {{-- <div class="logo-container"> --}}
-            {{-- <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/lotus.webp" alt="Logo"> --}}
-            <img src="{{ asset('img/logo-pakamuros13.jpg') }}" alt="Logo" >
-            {{-- <img src="{{ asset('img/logo-pakamuros6.jpg') }}"  alt="Logo" class="large-logo"> --}}
-        {{-- </div> --}}
-
-            {{-- <h2>PAKAMUROS</h2> --}}
-            {{-- <h3>HOSPITAL SOFTWARE</h3> --}}
-            <h4 style="color: rgb(116, 116, 116); margin: 10px 0px;">Iniciar Sesión</h4>
-            <span style="color: rgb(116, 116, 116); font-size: 13px;">Ingrese su usuario y contraseña</span>
-            <br>
-            {{-- <br> --}}
-            <form method="POST" action="">
-                
-                <input id="email" class="username" type="text" name="username" placeholder="Usuario" required>
-                <input id="password" type="password" name="password" placeholder="Contraseña" required>
-                <br>
-                <button type="submit">INICIAR SESIÓN</button>
-            </form>
-            <div style="margin-top:20px">
-                {{-- <a href="">Forgot password?</a> --}}
-            {{-- <p>Av. Pakamuros 1289 <a href="">Jaén</a></p> --}}
-            <p>Av. Pakamuros 1289 </p>
-
-            </div>
-            
-        </div>
-        <div class="info-section">
-            {{-- <img src="{{ asset('img/logoHospi.png') }}" alt="Hospital" class="info-image"> --}}
-            <div class="login-section">
-            <img src="{{ asset('img/logoHospi.png') }}"  alt="Logo">
-        </div>
-        </div>
+        @yield('content')
+       
     </div>
 
 

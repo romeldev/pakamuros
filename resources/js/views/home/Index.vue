@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-tabs fixed-tabs background-color="#6cb2eb" dark v-model="tab">
+    <v-tabs fixed-tabs background-color="#1976d2" dark v-model="tab">
       <v-tab>PAKAMUROS SOFT | Ver. 7.3.9  </v-tab>
 
       <!-- <v-tab>REGISTROS DE SISTEMA PAKAMUROS - ESCRITORIO</v-tab> -->
