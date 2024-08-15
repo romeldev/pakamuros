@@ -1,8 +1,8 @@
 @php
     use Modules\Common\Models\Parametro;
     use Illuminate\Support\Facades\Storage;
-    $pathLogoApp = Parametro::findKey('IMAGEN.APP');
-    $urlLogo = Storage::disk('public')->exists($pathLogoApp) ? Storage::disk('public')->url($pathLogoApp) : null;
+    // $pathLogoApp = Parametro::findKey('IMAGEN.APP');
+    // $urlLogo = Storage::disk('public')->exists($pathLogoApp) ? Storage::disk('public')->url($pathLogoApp) : null;
 @endphp
 
 <!doctype html>
@@ -287,8 +287,8 @@
             {{-- <br> --}}
             <form method="POST" action="">
                 
-                <input class="username" type="text" name="username" placeholder="Usuario" required>
-                <input type="password" name="password" placeholder="Contraseña" required>
+                <input id="email" class="username" type="text" name="username" placeholder="Usuario" required>
+                <input id="password" type="password" name="password" placeholder="Contraseña" required>
                 <br>
                 <button type="submit">INICIAR SESIÓN</button>
             </form>
