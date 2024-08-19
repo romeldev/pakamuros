@@ -62,7 +62,7 @@
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Eliminar')">
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>

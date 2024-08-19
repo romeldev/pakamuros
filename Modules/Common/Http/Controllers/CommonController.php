@@ -114,6 +114,7 @@ use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RptIndicador;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
@@ -254,6 +255,15 @@ class CommonController extends Controller
         $data['centrosCosto'] = CentroCosto::orderBy('Descripcion')->displaySelect();
         $data['partidas'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
         $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    // Para factura catalogo paquete
+    private function getMetaFacturaCatalogoPaquetesForm(Request $request)
+    {
+        $data['PuntoCarga'] = PuntoCarga::orderBy('Descripcion')->displaySelect();
+        $data['Producto'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
+
         return response()->json(['data' => $data]);
     }
 

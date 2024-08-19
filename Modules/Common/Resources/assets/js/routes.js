@@ -117,11 +117,11 @@ export default [
         component: require('./views/numerodocumento.vue').default,
         // props: { clave: "Especialidad" }, CajaNroDocumentoController
     },
-    // {
-    //     path: "/spa/common/factservicioshospital",
-    //     name: "common.factservicioshospital",
-    //     component: require('./views/factservicioshospital.vue').default,
-    //     // props: { clave: "Especialidad" }, CajaNroDocumentoController
-    // },
+    {
+         path: "/spa/common/factcatalogopaquete",
+         name: "common.factcatalogopaquete",
+         component: require('./views/factcatalogopaquete.vue').default,
+         // props: { clave: "Especialidad" }, CajaNroDocumentoController
+    },
 
 ];
