@@ -1,6 +1,6 @@
 export default {
-    icon: "img-nurse",
-    // icon: "mdi-stethoscope",
+    // icon: "img-nurse",
+    icon: "mdi-stethoscope",
     clave: "EN",
     title: "Enfermería",
     items: [

@@ -1,6 +1,6 @@
 export default {
-    icon: "img-banco-de-sangre",
-    // icon: "mdi-blood-bag",
+    // icon: "img-banco-de-sangre",
+    icon: "mdi-blood-bag",
     clave: "bs",
     title: "Banco Sangre",
     items: [

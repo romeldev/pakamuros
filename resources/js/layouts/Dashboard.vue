@@ -148,10 +148,16 @@
                     <v-col class="d-flex align-center" cols="auto">
                       <strong>{{ new Date().getFullYear() }} - Pakamuros Soft</strong>
                     </v-col>
+                    <!-- <v-col class="d-flex justify-end" cols="auto">
+                      <v-img class="footer-image" src="/img/BuenasPracticasServir.png" max-width="9rem" max-height="2em"></v-img>
+                      <v-img class="footer-image" src="/img/PcmLogo.png" max-width="9rem" max-height="2rem"></v-img>
+                    </v-col> -->
                     <v-col class="d-flex justify-end" cols="auto">
-                      <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
-                      <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img>
-                    </v-col>
+                        <v-img class="footer-image" src="/img/BuenasPracticasServir.png" 
+                               style="width: 9rem; height: auto; object-fit: contain;"></v-img>
+                        <v-img class="footer-image" src="/img/PcmLogo.png" 
+                               style="width: 9rem; height: auto; object-fit: contain;"></v-img>
+                      </v-col>
                   </v-row>
                 </v-container>
               </v-footer>
@@ -310,6 +316,12 @@ export default {
     border-top: 1px solid #ddd; /* Borde superior opcional */
     z-index: 1; /* Asegura que el footer esté detrás del contenido principal y el menú */
     padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */
+    padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */
+    height: 35px; /* Ajusta la altura para hacerlo más delgado */
+    line-height: 4px; /* Ajusta el alineamiento del texto dentro del footer */
+  }
+  .footer-image {
+    margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */
   }
 
 </style>

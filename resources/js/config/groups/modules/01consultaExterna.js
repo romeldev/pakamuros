@@ -1,6 +1,6 @@
 export default {
-    icon: "img-doctor-paciente",
-    //  icon: "mdi-account-group",
+    // icon: "img-doctor-paciente",
+     icon: "mdi-account-group",
     clave: "KX",
     title: "Consulta Externa",
     items: [

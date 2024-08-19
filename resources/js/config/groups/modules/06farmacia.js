@@ -1,6 +1,6 @@
 export default {
-    icon: "img-farmacia",
-    // icon: "mdi-pill",
+    // icon: "img-farmacia",
+    icon: "mdi-pill",
     clave: "FA",
     title: "Farmacia",
     items: [

@@ -16,6 +16,7 @@
         content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
     <link rel="stylesheet" media="screen" href="{{ asset('particles/css/style.css') }}">
+
     <style>
         body,
         html {
@@ -31,7 +32,9 @@
         }
 
         #particles-js {
-            position: absolute;
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             z-index: -1;
@@ -39,27 +42,19 @@
 
         .container {
             display: flex;
-            width: 50%;
-            height: 70vh;
-
-            /* height: 70vh; */
-            /* height: 100%; */
+ 
+            width: 45%;
+            max-width: 80%;
+            min-height: 70vh; 
             background-color: white;
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
             overflow: hidden;
             z-index: 2;
+ 
         
         }
-
-        /* .login-section,
-        .info-section {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        } */
+ 
         .login-section,
         .info-section {
             flex: 1;
@@ -67,11 +62,11 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            min-width: 200px; /* Evita que se haga demasiado pequeña */
-            max-width: 50%; /* Limita el ancho máximo de cada sección */
+   
         }
 
         .login-section {
+            padding: 20px;
             flex-direction: column;
             text-align: center;
             display: flex;
@@ -79,65 +74,23 @@
             align-items: center;
         }
 
-        .login-section img {
-            /* width: 60px; */
-            width: 180px;
-            /* margin-right: 190px; */
-            /* margin-left: 100px; */
+        .login-section img { 
+            width: 180px; 
             margin-top: -40px;
-            align-items: center;
-            /* height: 150px; */
-
-            /* margin-bottom: -10px; */
+            align-items: center; 
         }
         
-        /* .img-section img {
-
-            width: 60px;
-            margin-right:350px;
-            margin-top: -100px;
-        } */
-        /* .logo-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo-container img {
-        margin-right: 10px; 
-    }
-        */
-        /* .small-logo {
-            max-width: 140px;
-            height: auto;
-            margin-right: 100px;
-            margin-top: -70px;
-
-        } */
-
-        /* .large-logo {
-            max-width: 190px; 
-            height: auto;
-            width: 160px;
-            margin-left: 80px;
-            transform: translateY(-180px); 
-            
-        }
-      */
-
+      
         .login-section h2 {
-            /* margin-bottom: 20px; */
-            margin-left: 70px;
-            /* position: relative; */
-            margin-top: -50px;
+             margin-left: 70px;
+             margin-top: -50px;
             height: 50px;
             font-size: 30px;
             color: #333;
         }
         .login-section h3 {
-            /* margin-bottom: 20px; */
-            margin-left: 70px;
-            /* position: relative; */
-            margin-top: -19px;
+             margin-left: 70px;
+             margin-top: -19px;
             height: 50px;
             font-size: 10px;
             color: #333;
@@ -163,10 +116,7 @@
         }
 
         .login-section input {
-            /* width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px; */
+    
             width: 90%;
             border-width: initial;
             border-style: none;
@@ -175,8 +125,7 @@
             padding: 12px 15px;
             margin: 8px 0px;
             background-color: rgb(238, 238, 238);
-            /* border: 1px solid #ccc; */
-        }
+         }
 
         .login-section button {
             width: 70%;
@@ -187,33 +136,16 @@
             font-weight: bold;
             border-radius: 20px;
             cursor: pointer;
-            margin-top: 10px;
-            /* background-color: rgb(243, 243, 243);
-            color: rgb(255, 255, 255);
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border-radius: 20px;
-            border-width: 1px;
-            border-style: solid;
-            /* border-color: rgb(0, 95, 155); */
-            /* background-color: #ff5722;
-            border-image: initial;
-            padding: 12px 45px;
-            transition: transform 80ms ease-in; */ */
+            margin-top: 10px;  
         }
 
-        .info-section {
-            /* background: linear-gradient(to right, #ff7e5f, #feb47b); */
-            background: linear-gradient(to right, #1c7dbd, #e9e7e4);
+        .info-section { 
+            background: linear-gradient(to right, #ff7e5f, #feb47b); 
             color: white;
             flex-direction: column;
             justify-content: center;
             text-align: center;
-            padding: 20px;
-
-
+            padding: 20px; 
         }
 
         .info-image {
@@ -263,6 +195,7 @@
     </style>
 
 
+
 </head>
 
 <body>
@@ -273,7 +206,7 @@
 
     <div class="container">
         @yield('content')
-       
+
     </div>
 
 

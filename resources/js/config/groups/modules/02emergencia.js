@@ -1,7 +1,7 @@
 export default {
     // icon: "mdi-ambulance",
-    icon: "img-ambulancia",
-    // icon: "mdi-car-emergency",
+    // icon: "img-ambulancia",
+    icon: "mdi-car-emergency",
     clave: "KE",
     title: "Emergencia",
     items: [

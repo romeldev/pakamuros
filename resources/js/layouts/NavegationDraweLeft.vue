@@ -1,34 +1,35 @@
 <template>
-    <v-navigation-drawer style="height: calc(100%) !important; background-color: #4b545c;" 
-    
-        v-model="drawerLeft"
-        :mini-variant="miniVariant"
-        :clipped="clipped" 
-        fixed
-        app
-        class="drawer"
-    >
+    <v-navigation-drawer style="height: calc(100%) !important; background-color: #343a40; " v-model="drawerLeft"
+        :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
+        <!-- Imagen y texto en la parte superior del menú -->
+        <v-list-item class="drawer-header" style="background-color: #2f343a; color: #fff;">
+            <v-list-item-avatar>
+                <v-img src="/img/logo-pakamuros-s.png" max-width="100px" max-height="100px" ></v-img>
+            </v-list-item-avatar>
+            <v-list-item-content>
+                <v-list-item-title>PAKAMUROS SOFT</v-list-item-title>
+                <!-- <v-list-item-subtitle>Rol o descripción</v-list-item-subtitle> -->
+            </v-list-item-content>
+        </v-list-item>
         <v-list>
-            <v-list-group
-                v-for="(grupo, i) in _grupos"
-                :key="i"
-                :value="false"
-                :no-action="noAction"
+            <v-list-group v-for="(grupo, i) in _grupos" :key="i" :value="false" :no-action="noAction"
                 v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
                 :class="{ 'active-item': isActiveGroup(item), 'inactive-item': !isActiveGroup(item) }"
-                @click="setActiveGroup(grupo)"
-            >
-            <!-- <v-list-group 
+                @click="setActiveGroup(grupo)">
+                <!-- <v-list-group --#343a40
             v-for="(grupo, i) in _grupos"
             :key="i"
             :value="isActiveGroup(grupo)"  
             @click="toggleGroup(grupo)"  
+
             :no-action="noAction"
             v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
         > -->
-                <template  #prependIcon>
+                <template #prependIcon>
                     <!-- <VueIcon :icon="grupo.icon"></VueIcon> -->
-                    <VueIcon :icon="grupo.icon" class="embossed-icon"></VueIcon>
+                    <!-- <VueIcon :icon="grupo.icon" class="embossed-icon"></VueIcon>-->
+                    <VueIcon :icon="grupo.icon" style="margin-left: 5px;   color: #ffffff"></VueIcon>
+
                 </template>
 
                 <!-- <template v-slot:activator>
@@ -42,13 +43,10 @@
                 </template> -->
                 <template v-slot:activator>
                     <v-list-item-content>
-                        <v-list-item-title  :style="{
-                            color: isActiveGroup(grupo) ? '#eff2f6' : 'rgba(5, 5, 5, 0.5)',
-                            fontWeight: isActiveGroup(grupo) ? 'bold' : 'normal'
-                          }"  
-                          class="v-list-item-title"
-                          >
-                          {{ grupo.title }}
+                        <v-list-item-title :style="{
+                            color: isActiveGroup(grupo) ? '#ffffff' : '#ffffff57', // Blanco cuando está activo, tono más bajo cuando está inactivo
+                          }" class="v-list-item-title">
+                            {{ grupo.title }}
                             <!-- <v-list-item-title style="color: #1e3a8a;" > -->
                             <!-- <div class="text-wrap">
                                 {{ grupo.title }}
@@ -77,7 +75,7 @@
                 style="margin-left: 10%; color: #ffffff;"
             >
              -->
-             <!-- <v-list-item
+                <!-- <v-list-item
              v-for="(item, j) in grupo.items"
              :key="j"
              :to="item.to"
@@ -88,29 +86,19 @@
              @click="setActive(item)"
              style="margin-left: 10%; color: #ffffff;"
          > -->
-         <v-list-item
-         v-for="(item, j) in grupo.items"
-         :key="j"
-         :to="item.to"
-         router
-         exact
-         class="primary--text"
-         :class="{ 'active-item': isActive(item), 'inactive-item': !isActive(item) }"
-         @click="setActive(item)"
-     >
-                <!-- ml-3 -->
+                <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" router exact class="primary--text"
+                    :class="{ 'active-item': isActive(item), 'inactive-item': !isActive(item) }"
+                    @click="setActive(item)">
+                    <!-- ml-3 -->
                     <v-list-item-action>
                         <!-- <VueIcon :icon="item.icon" style="color: #333;fill: #000;"></VueIcon> -->
                         <!-- <v-icon class="embossed-icon2">{{ item.icon }}</v-icon> -->
 
                     </v-list-item-action>
                     <v-list-item-content>
-                        <v-list-item-title  :style="{
+                        <v-list-item-title :style="{
                             color: isActive(item) ? '#eff2f6' : 'rgba(5, 5, 5, 0.5)',
-                            fontWeight: isActive(item) ? 'bold' : 'normal'
-                          }"  
-                          class="v-list-item-title"
-                        >
+                          }" class="v-list-item-title">
                             <!-- <div class="text-wrap" style="width: 6rem">
                                 {{ item.title }}
                             </div> -->
@@ -216,15 +204,18 @@ export default {
     background: #384047;
     color: rgba(0, 0, 0, 0.87);
 }*/
-.v-application .v-list-item.active-item .v-list-item-title {
-    color: #eff2f6 !important; /* Color cuando el ítem está activo */
+
+
+ .v-application .v-list-item.active-item .v-list-item-title {
+    color: #fff !important;
   }
-  
-  .v-application .v-list-item.inactive-item .v-list-item-title {
-    color: rgba(169, 167, 167, 0.5) !important; /* Color cuando el ítem está inactivo */
+
+   .v-application .v-list-item.inactive-item .v-list-item-title {
+    color: #ffffff57 !important;
     color: #9e9e9e;
 
   }
+   
 
 .v-application .primary--text {
     color: #4b545c !important;
@@ -234,5 +225,17 @@ export default {
     white-space: normal; /* Permite el ajuste del texto en varias líneas */
     word-break: break-word; /* Rompe palabras largas para evitar el desbordamiento */
     overflow: visible; /* Asegura que el contenido no esté oculto */
+    font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    line-height: 1;
+    margin-left: 0px; /* Asegúrate de que el contenido no tenga margen izquierdo adicional */
+
+}
+.v-list-item__icon {
+    color: #ffffff !important; /* Esto forzará que todos los íconos sean blancos */
+   
   }
+  .theme--light.v-icon {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+ 
 </style>
