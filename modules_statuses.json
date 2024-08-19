@@ -31,8 +31,6 @@
     "HL7": true,
     "Reporte": true,
     "SIGA": true,
-
-    
-
-    "His": true
+    "His": true,
+    "Pkcenter": true
 }

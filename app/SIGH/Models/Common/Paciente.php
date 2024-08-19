@@ -753,4 +753,6 @@ class Paciente extends ModelSIGH
         return $dias % 7;
     }
 
+    
+
 }

@@ -7,6 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
 use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
 class VentaStoreRequest extends FormRequest
 {
@@ -112,11 +113,27 @@ class VentaStoreRequest extends FormRequest
     public function validateFinanciamientoPermitido($validator)
     {
         $tipoFinanciamiento = TipoFinanciamiento::find($this->IdTipoFinanciamiento);
+        $ids = array_unique(array_column($this->Detalles, 'IdTipoSalidaBienInsumo'));
         //16: estrategia
-        if (in_array($tipoFinanciamiento->idTipoConcepto, [16])) {
+        if (in_array($tipoFinanciamiento->idTipoConcepto, [16]) || in_array(2, $ids)) {
             $validator->errors()->add('IdTipoFinanciamiento', 'El tipo de financiamiento no permitido en venta');
         }
     }
+
+    // public function validateTipoSalidaDetalles($validator)
+    // {
+    //     dd($this->Detalles);
+    //     $ids = array_unique(array_column($this->Detalles, 'IdTipoSalidaBienInsumo'));
+    //     $salidas = TipoSalidaBienInsumo::whereIn('IdTipoSalidaBienInsumo', $ids)->get();
+    //     //2 intervencion sanitaria
+    //     //4 donacion
+    //     foreach ($this->Detalles as $key => $row) {
+    //         $tipoSalida = $salidas->where('IdTipoSalidaBienInsumo', $row['IdTipoSalidaBienInsumo'])->first();
+    //         if (in_array($tipoSalida->IdTipoSalidaBienInsumo, [2, 4])) {
+    //             $validator->errors()->add("Detalles.{$key}.IdProducto", "$tipoSalida->tipo no permitido en venta");
+    //         }
+    //     }
+    // }
 
     public function attributes()
     {
