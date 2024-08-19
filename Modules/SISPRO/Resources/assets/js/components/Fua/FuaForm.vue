@@ -438,7 +438,12 @@ export default {
 
         _codigosPrestacionales() {
             if (this.form.IdAtenciones.length) {
-                return this.codigosPrestacionales
+                return this.codigosPrestacionales.map(x => {
+                    return {
+                        value: x.value,
+                        text: `${x.value} - ${x.text}`
+                    }
+                })
             }else {
                 return this.meta.mServicios
             }

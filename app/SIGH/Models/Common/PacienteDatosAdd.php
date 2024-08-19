@@ -32,4 +32,36 @@ class PacienteDatosAdd extends ModelSIGH {
     protected $casts = [
         'idPaciente' => 'integer',
     ];
+
+
+    public function getAntecedentesTextAttribute()
+    {
+        $lines = [];
+
+        if($quirurgicos = trim($this->antecedQuirurgico)) {
+            $lines[] = "Quirúrgicos: $quirurgicos";
+        }
+        
+        if($alergicos = trim($this->antecedAlergico)) {
+            $lines[] = "Alérgicos: $alergicos";
+        }
+
+        if($patologicos = trim($this->antecedPatologico)) {
+            $lines[] = "Patológicos: $patologicos";
+        }
+
+        if($familiares = trim($this->antecedFamiliar)) {
+            $lines[] = "Familiares: $familiares";
+        }
+
+        if($obstetricos = trim($this->antecedObstetrico)) {
+            $lines[] = "Obstétricos: $obstetricos";
+        }
+
+        if($otros = trim($this->antecedentes)) {
+            $lines[] = "Otros: $otros";
+        }
+
+        return implode("\n", $lines);
+    }
 }

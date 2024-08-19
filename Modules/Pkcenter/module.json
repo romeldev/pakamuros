@@ -1,0 +1,13 @@
+{
+    "name": "Pkcenter",
+    "alias": "pkcenter",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Pkcenter\\Providers\\PkcenterServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
