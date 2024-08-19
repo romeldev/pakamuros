@@ -268,10 +268,9 @@ class ReporteController extends Controller
     public function buscarPaciente(Request $request){
         $data = [];
         if($request->data){
-            $data = Paciente::when($request->data, function($q,$value){
-                $q->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',PrimerNombre, ' ',SegundoNombre) LIKE ?", ["%$value%"]); 
-                })
-                ->displaySelect();
+            $data = Paciente::whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',PrimerNombre, ' ',SegundoNombre) LIKE ?", ["%$request->data%"])
+                                //->orWhere('NroDocumento','LIKE',"$request->data%")
+                                ->displaySelect();
         }
         return $data;
   

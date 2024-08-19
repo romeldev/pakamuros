@@ -24,6 +24,13 @@
                 </v-list-item-title>
                 <ConsultaColegioMedico ref="ConsultaColegioMedico" />
             </v-list-item>
+            <v-list-item @click.prevent="$refs.ReportarPaciente.open()">
+                <v-list-item-title>
+                    <v-icon>mdi-account-search</v-icon>
+                    Reportar Paciente
+                </v-list-item-title>
+                <ReportarPaciente ref="ReportarPaciente" />
+            </v-list-item>
 
         </v-list>
     </v-navigation-drawer>

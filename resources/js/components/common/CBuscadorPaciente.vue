@@ -41,7 +41,7 @@ export default {
                     const {data} = await axios.post('/emergencia/buscar-paciente',{
                         data : event.target.value
                     });
-                    this.pacientes = data
+                    this.pacientes = data                    
                 } catch (error) {
                     this.$toast("error", error.message);
                 } finally {

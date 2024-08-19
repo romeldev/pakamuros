@@ -13,6 +13,8 @@ use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Http\Resources\PacienteNNResource;
+use App\Http\Resources\PacienteResource;
+use App\Http\Resources\ReportarPacienteResource;
 use App\Services\ConsultaSis;
 use App\Services\ConsultaSis2;
 use App\Services\Identidad;
@@ -1099,5 +1101,19 @@ class BuscarController extends Controller
         }
         return $data;
   
+    }
+
+    public function buscarPaciente(Request $request){
+
+        $tipo = $request->TipoBusqueda;
+        
+        $paciente = Paciente::query();
+        if ($tipo == 'ID') {
+            $searchText = $request->IdPaciente;
+            $data = $paciente->find($searchText);
+            return ReportarPacienteResource::make($data);
+        }
+        
+        
     }
 }
