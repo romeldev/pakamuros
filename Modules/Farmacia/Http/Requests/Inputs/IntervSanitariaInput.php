@@ -18,6 +18,7 @@ class IntervSanitariaInput
                 ->whereHasSaldo()
                 ->whereHasSaldoCab()
                 ->where("IdTipoSalidaBienInsumo", $idTipoSalida)
+                ->Ordered()
                 ->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
@@ -29,7 +30,7 @@ class IntervSanitariaInput
         if ($method === 'DELETE' && $inputs['Despachado']) {
             foreach ($detalles as &$detalle) {
                 //find saldos
-                $saldos = SaldoDetallado::WhereIsInputLote($inputs['IdAlmacen'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
+                $saldos = SaldoDetallado::WhereIsInputLote($inputs['IdAlmacen'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $detalle['IdTipoSalidaBienInsumo'])->Ordered()->lockForUpdate()->get();
                 $detalle['DBSaldos'] = $saldos;
             }
             $inputs['Detalles'] = $detalles;

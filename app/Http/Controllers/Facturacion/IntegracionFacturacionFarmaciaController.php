@@ -10,6 +10,7 @@ use App\Models\Facturacion\Empleado;
 use App\Models\Facturacion\Paciente;
 use App\Models\Facturacion\Proveedor;
 use Modules\Caja\Models\CajaDevoluciones;
+use Modules\Common\Models\Parametro;
 
 class IntegracionFacturacionFarmaciaController extends Controller
 {
@@ -426,19 +427,17 @@ class IntegracionFacturacionFarmaciaController extends Controller
         if ($empleado) {
             $key = $empleado->key_fact;
         }
-        $key = $key ?? $configuracion["key_autorization"] ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
-
+        $key = $key ?? Parametro::findKey('FACTURACION.TOKEN');
         // *****************************************************************
         // *****************************************************************
 
         $curl = curl_init();
-        $configuracion = app('config')->get('facturacion');
-        $endpoint = $configuracion["endpoint"];
+        $endpoint = Parametro::findKey('FACTURACION.URL');
         $endpoint = $endpoint . $route;
-        // $keyAutorization    = $configuracion["key_autorization"];
         $keyAutorization = $key;
 
         curl_setopt_array($curl, array(
+            CURLOPT_SSL_VERIFYPEER => false,
             CURLOPT_URL => $endpoint,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',

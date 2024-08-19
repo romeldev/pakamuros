@@ -12,6 +12,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
+use Modules\Common\Models\Parametro;
 
 class NotaCreditoJob implements ShouldQueue
 {
@@ -53,8 +54,7 @@ class NotaCreditoJob implements ShouldQueue
             $objFacturacionControl->enviado = 1;
             if (($respuesta = json_decode($respuestaJSON)) && $respuesta->success) {
                 $objFacturacionControl->procesado = 1;
-                $configuracion      = app('config')->get('facturacion');
-                $respuesta->url = $configuracion['url'];
+                $respuesta->url = Parametro::findKey('FACTURACION.URL');
                 $objFacturacionControl->respuesta = json_encode($respuesta);
                 $devolucion->external_id = $respuesta->data->external_id;
                 $devolucion->save();

@@ -95,6 +95,7 @@ class AtencionCEView extends Model
         "TriajeOrigen",
         "TriajePerimAbdominal",
         "TriajeSaturacionOxigeno",
+        "CondicionMaterna",
         "NombreMedico",
         "IdEstadoCita",
         "EstadoCita",

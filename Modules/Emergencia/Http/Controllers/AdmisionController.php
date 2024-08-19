@@ -28,6 +28,7 @@ class AdmisionController extends Controller
             'Cuenta.UsuarioCrea',
             'Estado',
             'Fua',
+            'EstanciaActual.Servicio',
         ])
         ->where('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]) //emergencia
         ->where('EsPacienteExterno', '<>', 1)
@@ -63,19 +64,21 @@ class AdmisionController extends Controller
         $data = $query->orderBy('FechaIngreso', 'desc')
 
         ->orderBy('HoraIngreso', 'desc')
-        ->paginate($request->itemsPerPage?? 10);
+        ->paginate($request->itemsPerPage?? 10)
+        // ->get()
+        ;
 
         return AtencionResource::collection($data);
     }
 
     public function store(AdmisionRequest $request)
     {
-
         Procedure::HomologarIdCuentaAtencion();
         DB::connection('sigh')->beginTransaction();
         try {
             $atencion = new AtencionAdmin();
             $atencion->saveData($request);
+            $estancia = $atencion->EstanciaActual;
 
             $payload =  [
                 'IdAtencion' => $atencion->IdAtencion,
@@ -83,6 +86,13 @@ class AdmisionController extends Controller
                 'IdIngreso' => $atencion->triajeIngreso->IdIngreso,
                 'IdTriaje' => $atencion->triajeIngreso->IdTriaje,
                 'Mensaje' => 'Nueva admisión ('.$atencion->IdCuenta.') de emergencia para el triaje ('.$atencion->triajeIngreso->IdTriaje.')',
+
+                'IdEstanciaActual' => $estancia->IdEstancia,
+                'IdServicioActual' => $estancia->IdServicio,
+                'Recibido' => $estancia->Recibido,
+                'ServicioActual' => $estancia->Servicio->Nombre,
+                'IdMedicoRecibe' => $estancia->IdMedicoRecibe,
+                'MedicoRecibe' => $estancia->MedicoRecibe->Empleado->ApellidosNombres,
             ];
             GenericEvent::dispatch('auth', 'emergencia-nueva-admision', $payload);
             // return new AtencionResource($atencion);
@@ -98,7 +108,8 @@ class AdmisionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion->updateData($request);
+            $atencion->saveData($request);
+            // $atencion->updateData($request);
             // return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);

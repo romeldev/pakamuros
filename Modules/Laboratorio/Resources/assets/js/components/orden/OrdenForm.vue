@@ -628,7 +628,7 @@ export default {
             this.atencion.innerAssignForm(atencion);
             this.form.IdTipoSeguro = atencion.IdFuenteFinanciamiento;
             this.form.id_atencion = atencion.IdCuentaAtencion;
-            this.form.IdServicio = atencion.IdServicioIngreso;
+            this.form.IdServicio = atencion.IdServicioActual;
             //this.form.IdProcedencia = atencion.IdTipoServicio;
             this.form.Edad = atencion.EdadText;
             this.buscarOrdenesPrevias(this.automaticSearchOrdenPrevias);

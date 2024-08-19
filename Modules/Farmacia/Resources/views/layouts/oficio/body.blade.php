@@ -23,8 +23,8 @@
         border: 1px solid #ddd;
     }
 
-    .with-bg tr th,
-    td {
+    .with-bg tr th, 
+    .with-bg tr td {
         border: 1px solid #ddd;
         padding: 2px;
     }

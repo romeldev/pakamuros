@@ -5,10 +5,6 @@
             <v-card-title class="text-h5">
                 SERVICIOS
                 <div width="8rem" class="ml-2">
-                    <!-- <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')" hideFutures
-                        :errorMessages="form.errors.get('IdCuentaAtencion')" ref="nroCuentaRef" :disabled="disables.cuenta"
-                        @selected="handlerNroCuenta($event)">
-                    </SearchNroCuenta> -->
                     <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuentaAtencion"
                         @click:clear="clearAll()" @keydown:enter="searchCuenta()" @handleItem="handlerNroCuenta"
                         :errorMessages="form.errors.get('IdCuentaAtencion')" :loading="form.busy"
@@ -33,11 +29,13 @@
                                 <v-select v-model="params.tipoOpeId" :items="meta['tipos_operacion']"
                                     label="Tipo Operación" dense hide-details
                                     :append-outer-icon="params.tipoOpeId == 2 ? 'mdi-magnify' : null"
-                                    @click:append-outer="searchOrdenesPend" @change="changeTipoOpe()"></v-select>
+                                    @click:append-outer="searchOrdenesPend" @change="changeTipoOpe()">
+                                </v-select>
                             </v-col>
                             <v-col cols="12" sm="4">
                                 <v-select v-model="params.ptoCargaId" :items="meta['puntos_carga']" label="Punto Carga"
-                                    dense :disabled="disables.ptoCarga" hide-details></v-select>
+                                    dense :disabled="disables.ptoCarga" hide-details>
+                                </v-select>
                             </v-col>
                         </v-row>
                         <hr />
@@ -45,45 +43,48 @@
                             <v-col cols="12" md="4">
                                 <v-text-field v-model="params.orden" :disabled="disables.orden"
                                     @keypress.enter="searchOrdenByIdOrdenPago"
-                                    label="N°Orden (Cita, Admisión, Farmacia)" dense hide-details
-                                    clearable></v-text-field>
+                                    label="N°Orden (Cita, Admisión, Farmacia)" dense hide-details clearable>
+                                </v-text-field>
                             </v-col>
                             <v-col cols="12" md="4" v-show="false">
                                 <v-text-field @keyup.enter="searchService" v-model="form.NroSerie"
-                                    :disabled="disables.serie" label="N°Serie" dense hide-details
-                                    clearable></v-text-field>
+                                    :disabled="disables.serie" label="N°Serie" dense hide-details clearable>
+                                </v-text-field>
                             </v-col>
                             <v-col cols="12" md="4" v-show="false">
                                 <v-text-field @keyup.enter="searchService" v-model="form.NroComprobante"
-                                    :disabled="disables.correlativo" label="N°Comprobante" dense hide-details
-                                    clearable></v-text-field>
+                                    :disabled="disables.correlativo" label="N°Comprobante" dense hide-details clearable>
+                                </v-text-field>
                             </v-col>
                         </v-row>
                         <v-row>
                             <v-col cols="12" md="6">
                                 <v-select v-model="form.idTipoFinanciamiento" :items="meta['tipos_financiamientos']"
-                                    :disabled="disables.tipFinanciamientoId" label="Producto/Plan" dense
-                                    hide-details></v-select>
+                                    :disabled="disables.tipFinanciamientoId" label="Producto/Plan" dense hide-details>
+                                </v-select>
                             </v-col>
                             <v-col cols="12" md="6">
                                 <v-text-field @keyup.enter="searchReceta" v-model="params.receta"
                                     :disabled="disables.receta" label="N°Receta/Orden (Rx, Eco, Laboratorio)" dense
                                     hide-details clearable append-outer-icon='mdi-magnify'
-                                    @click:append-outer="openMdlRecetasPend"></v-text-field>
+                                    @click:append-outer="openMdlRecetasPend">
+                                </v-text-field>
                             </v-col>
                         </v-row>
                         <!-- PACIENTE-RECEPTOR -->
                         <v-row>
                             <v-col cols="2" md="3">
                                 <v-select v-model="form.fact_doc_id" :items="documentosPaciente" label="Documento" dense
-                                    hide-details></v-select>
+                                    hide-details>
+                                </v-select>
                             </v-col>
                             <v-col cols="4" md="3">
                                 <v-text-field v-model="form.RUC" label="N°Documento"
                                     :error-messages="form.errors.get('RUC')" dense hide-details="auto"
                                     :loading="loadingPerson" :type="docReglas.type" :rules="docReglas.rules" clearable
                                     @keydown.enter="searchPerson" background-color="blue lighten-5"
-                                    @click:clear="clearPerson"></v-text-field>
+                                    @click:clear="clearPerson">
+                                </v-text-field>
                             </v-col>
                             <v-col cols="6">
                                 <v-text-field v-model="form.RazonSocial" dense
@@ -124,8 +125,8 @@
                                             <strong> PACIENTE REALIZA PAGO
                                             </strong>
                                         </v-btn>
-                                    </legend><v-row>
-
+                                    </legend>
+                                    <v-row>
                                         <v-col cols="2" md="3">
                                             <v-select v-model="form.fact_doc_id_receptor"
                                                 :items="meta['tipos_documento']" label="Documento" dense
@@ -181,7 +182,17 @@
                         <v-row>
                             <v-col cols="10">
                                 <v-autocomplete v-model="servicioSelected" :disabled="disables.items" :items="servicios"
-                                    ref="servicioRef" label="Servicios" hide-details="auto" dense></v-autocomplete>
+                                    ref="servicioRef" label="Servicios" hide-details="auto" dense>
+                                    <template #item="{ item }">
+                                        <v-list-item-content>
+                                            <v-list-item-title>
+                                                <div class="text-wrap" style="width: 40rem;">
+                                                    {{ `[S/.${item.PrecioUnitario}] - ${item.text}` }}
+                                                </div>
+                                            </v-list-item-title>
+                                        </v-list-item-content>
+                                    </template>
+                                </v-autocomplete>
                             </v-col>
                             <v-col cols="2">
                                 <v-text-field append-outer-icon="mdi-plus-circle-outline"
@@ -237,39 +248,46 @@
                     </v-col>
                     <v-spacer></v-spacer>
                     <v-col cols="4" md="1">
-                        <v-text-field class="rm-inputline" v-model="form.SubTotal" label="SubTotal" min="0" dense
+                        <v-text-field class="rm-inputline" v-model="subTotalCalc" label="SubTotal" min="0" dense
                             hide-details type="number" readonly>
                         </v-text-field>
                     </v-col>
                     <v-col cols="4" md="1">
                         <v-text-field class="rm-inputline" v-model="igv" label="IGV" min="0" dense hide-details
-                            type="number" readonly></v-text-field>
+                            type="number" readonly>
+                        </v-text-field>
                     </v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="4" md="2">
                         <v-text-field v-model="form.Exoneraciones" label="Exonerados" min="0" dense hide-details
-                            background-color="blue lighten-5" type="number" @input="changeExoneracion"></v-text-field>
+                            background-color="blue lighten-5" type="number" @input="changeExoneracion">
+                        </v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
                         <v-text-field class="rm-inputline" v-model="form.PagoCuenta" label="Pago a cuenta" dense
-                            hide-details readonly type="number"></v-text-field>
+                            hide-details readonly type="number">
+                        </v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
-                        <v-text-field class="rm-inputline" v-model="total" label="Total" dense hide-details readonly
-                            type="number"></v-text-field>
+                        <v-text-field class="rm-inputline" v-model="form.Total" label="Total" dense hide-details
+                            readonly type="number">
+                        </v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
                         <v-text-field class="rm-inputline" v-model="vuelto" label="Vuelto" dense hide-details readonly
-                            type="number"></v-text-field>
+                            type="number">
+                        </v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
                         <v-text-field class="rm-inputline" v-model="falta" label="Falta" dense hide-details readonly
-                            background-color="red lighten-5" type="number"></v-text-field>
+                            background-color="red lighten-5" type="number">
+                        </v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
                         <v-text-field v-model="form.Efectivo" label="Efectivo" min="0" dense hide-details
-                            background-color="blue lighten-5" type="number"></v-text-field>
+                            background-color="blue lighten-5" type="number">
+                        </v-text-field>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -387,34 +405,32 @@ export default {
             return this.meta['serv_social'] || [];
         },
         vuelto() {
-            let val = this.form.Efectivo - this.total;
+            let val = this.form.Efectivo - this.form.Total;
             return val > 0 ? parseFloat(val).toFixed(2) : 0;
         },
         falta() {
-            let val = this.total - this.form.Efectivo;
+            let val = this.form.Total - this.form.Efectivo;
             return val > 0 ? parseFloat(val).toFixed(2) : 0;
         },
         igv() {
             let igv = this.meta['igv'] || 0;
-            let total = this.form.SubTotal * igv;
+            let total = this.form.Total * igv;
+            if (!this.isNull(this.form.IdPreventa)) {
+                let igv_medicamento = this.meta['igv_medicamento'] || 0;
+                total += this.form.Total * igv_medicamento;
+            }
             return parseFloat(total).toFixed(2);
         },
-        total() {
-            let igv = this.meta['igv'] || 0;
-            let total = this.form.SubTotal;
-            total -= this.form.PagoCuenta;
-            total -= this.form.Exoneraciones;
-            total += this.form.SubTotal * igv;
-            total = parseFloat(total).toFixed(2);
-            this.form.Efectivo = total;
-            return total;
+        subTotalCalc() {
+            let subtotal = this.form.Total - this.igv;
+            return parseFloat(subtotal).toFixed(2);
         },
         docReglas() {
             if (this.form.fact_doc_id && this.meta['tipos_documento']) {
                 let doc_type = this.meta['tipos_documento'].find(x => x.value == this.form.fact_doc_id);
                 doc_type.rules = [
                     (v) => !!v || "El campo es requerido",
-                    (v) => doc_type.lengExacto ? ((v || '').length == doc_type.length) : ((v || '').length <= doc_type.length) || `${doc_type.length} caracteres`,
+                    (v) => (doc_type.lengExacto ? ((v || '').length == doc_type.length) : ((v || '').length <= doc_type.length)) || `${doc_type.length} caracteres`,
                     (v) => (v || '').length <= doc_type.length || `Max ${doc_type.length} caracteres`,
                 ];
                 return doc_type;
@@ -440,7 +456,8 @@ export default {
             return filtered.map((x) => {
                 return {
                     value: x.IdProducto,
-                    text: x.Codigo + "-" + x.Nombre,
+                    PrecioUnitario: x.PrecioUnitario,
+                    text: `(${x.Codigo}) ${x.Nombre}`,
                 };
             });
         },
@@ -519,21 +536,22 @@ export default {
     },
     watch: {
         "form.fact_doc_id": {
+            deep: true,
             handler: function (val) {
                 this.form.RUC = null;
             },
         },
         "form.Exonerado": {
+            deep: true,
             handler: function () {
-                this.form.Efectivo = this.total;
+                this.calcTotal();
             },
         },
         "form.detalles": {
             deep: true,
             handler: function () {
                 if (!this.form.IdTipoOrden) {
-                    console.log("calculando subtotal");
-                    this.form.SubTotal = this.form.detalles.reduce((a, b) => parseFloat(a) + parseFloat(b.Total), 0);
+                    this.calcTotal();
                 }
             },
         },
@@ -765,15 +783,23 @@ export default {
             this.form.Exoneraciones = data.ImporteExonerado;
             this.form.IdCuentaAtencion = data.IdCuentaAtencion;
             this.form.IdPaciente = data.IdPaciente;
-            this.form.RUC = data.NroDocumento;
-            this.form.RazonSocial = data.PacienteText;
+            // this.form.RUC = data.NroDocumento;
+            // this.form.RazonSocial = data.PacienteText;
             this.form.IdTipoOrden = data.IdTipoOrden;
             this.form.IdOrdenPago = data.IdOrdenPago;
             this.form.IdPreventa = data.IdPreventa;
+            //PACIENTE EXT
+            this.form.RUC = data.DocIdentidadExt ?? data.NroDocumento;
+            this.form.RazonSocial = data.PacienteExt ?? data.PacienteText;
+
             this.params.NroHistoriaClinica = data.NroHistoriaClinica;
             this.params.NroDocumento = data.NroDocumento;
             this.params.orden = data.Nro_PreVta;
-            this.searchDocEq(data.IdDocIdentidad);
+            if (this.isNull(data.IdFactDocIdent)) {
+                this.searchDocEq(data.IdDocIdentidad);
+            } else {
+                this.form.fact_doc_id = data.IdFactDocIdent;
+            }
         },
         handlerNroCuenta(atencion) {
             this.form.IdCuentaAtencion = atencion.IdCuentaAtencion;
@@ -827,7 +853,7 @@ export default {
             }
 
         },
-        handleConsumo(atencion, item, type) {
+        async handleConsumo(atencion, item, type) {
             //clear
             this.form.IdOrdenPago = null;
             this.form.IdPreventa = null;
@@ -846,6 +872,7 @@ export default {
             this.form.Total = item.Total;
             this.form.Efectivo = item.Total;
             this.form.Exoneraciones = item.ImporteExonerado;
+            this.consultaFiliacionSis();
             if (type === 'OrdenSrv') {
                 this.form.IdOrdenPago = item.IdOrdenPago;
                 this.params.orden = item.IdOrdenPago;
@@ -904,8 +931,17 @@ export default {
             this.form.errors.clear(`detalles.${index}.PrecioUnitario`);
         },
         changeCantidad(item) {
-            //let index = this.form.detalles.indexOf(item);
-            item.Total = item.Cantidad * item.PrecioUnitario;
+            let total = item.Cantidad * item.PrecioUnitario;
+            item.Total = parseFloat(total).toFixed(2);
+        },
+        calcTotal() {
+            console.log("calculando total");
+            let total = this.form.detalles.reduce((a, b) => parseFloat(a) + parseFloat(b.Total), 0);
+            total -= this.form.PagoCuenta || 0;
+            total -= this.form.Exoneraciones || 0;
+            total = parseFloat(total).toFixed(2);
+            this.form.Total = total;
+            this.form.Efectivo = total;
         },
         async searchCuenta() {
             if (this.isNull(this.form.IdCuentaAtencion)) return;
@@ -925,8 +961,9 @@ export default {
             this.form.IdGestionCaja = this.idGestionCaja;
             this.form.idTurno = this.idTurno;
             this.form.idCaja = this.idCaja;
-            this.form.IGV = this.meta['igv'] || 0;
-            this.form.Total = this.total;
+            this.form.IGV = this.igv;
+            // this.form.Total = this.total;
+            this.form.SubTotal = this.subTotalCalc;
             this.form.post("/caja/document/store").then(({ data }) => {
                 if (data.hasOwnProperty("IdComprobantePago")) {
                     this.$store.dispatch("SHOW_SUCCESS", "COMPROBANTE EMITIDO CORRECTAMENTE");
@@ -962,6 +999,7 @@ export default {
             if (!(value > 0)) {
                 this.form.IdUsuarioExonera = null;
             }
+            this.calcTotal();
         },
         changeTipoOpe(value) {
             let temp = this.params.tipoOpeId;

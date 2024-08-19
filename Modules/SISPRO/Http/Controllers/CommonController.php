@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\UpsRenaes;
 use Illuminate\Http\Request;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
@@ -89,6 +90,32 @@ class CommonController extends Controller
                 'FechaCierre' => $item->FechaCierre,
             ];
         });
+        return response()->json($data);
+    }
+
+    public function getCodigosPrestacionalesPorAtencion($request)
+    {
+        $data = [];
+
+        if(isset($request->IdAtenciones[0])) {
+            $atenciones = Atencion::whereIn('IdAtencion', $request->IdAtenciones)
+                ->with(['ServicioIngreso.CodigosPrestacionales'])
+                ->get()
+                ;
+
+            $codigos = [];
+            foreach($atenciones as $atencion) {
+                $codigos = array_merge($codigos, $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray());
+            }
+
+            $data = Servicio::whereIn('IdServicio', $codigos)->get()->transform(function($item) {
+                return [
+                    'value' => $item->IdServicio,
+                    'text' => $item->Descripcion,
+                ];
+            });
+        }
+
         return response()->json($data);
     }
 

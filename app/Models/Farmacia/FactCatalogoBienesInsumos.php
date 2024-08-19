@@ -3,6 +3,7 @@
 namespace App\Models\Farmacia;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\Farmacia\Models\FarmMovimientoDetalle;
 
 class FactCatalogoBienesInsumos extends Model
 {
@@ -14,4 +15,8 @@ class FactCatalogoBienesInsumos extends Model
     protected $casts = [
         'Codigo' => 'string',
     ];
+
+    public function movimientosDetalles(){
+        return $this->hasMany(FarmMovimientoDetalle::class, 'idProducto', 'IdProducto');
+    }
 }

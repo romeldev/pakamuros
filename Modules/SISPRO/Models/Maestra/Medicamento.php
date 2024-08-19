@@ -13,14 +13,23 @@ class Medicamento extends ModelSISPRO
     protected $fillable = [
         'Codigo',
         'Nombre',
-        'Precentacion',
+        'Presentacion',
         'Concentracion',
         'FormaFarmaceutica',
         'Activo',
+
+        'Petitorio',
+        'Unidad',
+        'FechaBaja',
+        'FechaActualiza',
+        'Actualizado',
     ];
 
     protected $casts = [
         'Activo' => 'boolean',
+        'FechaBaja' => 'datetime',
+        'FechaActualiza' => 'datetime',
+        'Actualizado' => 'boolean',
     ];
 
     public function getDescripcionAttribute()
@@ -33,6 +42,21 @@ class Medicamento extends ModelSISPRO
 
         if(trim($this->FormaFarmaceutica)!=='') $value .= " {$this->FormaFarmaceutica}";
         
+        return $value;
+    }
+
+    public function getConcentracionPresentacionAttribute()
+    {
+        $value = null;
+
+        $concentracion = trim($this->Concentracion);
+        $presentacion = trim($this->Presentacion); 
+
+        if($concentracion!==''){
+            $value .= $concentracion;
+            if($presentacion!=='') $value .= " x {$presentacion}";
+        }
+
         return $value;
     }
 }

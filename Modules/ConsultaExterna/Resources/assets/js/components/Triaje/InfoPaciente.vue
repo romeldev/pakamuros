@@ -8,6 +8,7 @@
             {{ paciente.ApellidosNombres || 'Nombre:' }} <br>
             Edad: {{ atencion.EdadText }} <br>
             Sexo: {{ paciente.Sexo }} <br>
+            Gestante: {{ (paciente.EsGestante == 1) ? 'Si' : (paciente.EsGestante == 0) ? 'No' : '-' }} <br>
             <span v-if="paciente.NroDocumento">
                 {{ paciente.DocIdentidad }}: {{ paciente.NroDocumento }} <br>
             </span>

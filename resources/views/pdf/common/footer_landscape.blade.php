@@ -1,11 +1,16 @@
 <html>
-@php($headerPage = getDatosEncabezadoPdf())
+@php
+    $headerPage = getDatosEncabezadoPdf();
+    $logoHospital = logoHospital('base64');
+@endphp
 <body>
 <header>
     <table width="100%">
         <tr class="">
             <td width="15%" rowspan="3" class="border-top">
-                <img src="{{ asset('img/hosp-svg.jpg') }}" alt="" style="width: 120px; height: 40px;">
+                @if ($logoHospital)
+                    <img src="{{ $logoHospital }}" alt="Logo" style="width: 65px; height: 60px;">
+                @endif
             </td>
             <td width="70%" class="text-center border-top">
                 <strong class="title">{{ $headerPage->nombre_establecimiento }}</strong> <br>

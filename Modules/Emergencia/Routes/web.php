@@ -58,6 +58,8 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{atencion}/papeleta', 'AtencionController@papeleta');
     Route::get('/atenciones/{atencion}/epicrisis', 'AtencionController@epicrisis');
     Route::get('/atenciones/{atencion}/historia', 'AtencionController@historia');
+    Route::get('/atenciones/{atencion}/informe-alta', 'AtencionController@informeAlta');
+    Route::get('/atenciones/{atencion}/informe-medico', 'AtencionController@informeMedico');
 
     Route::get('/atenciones/{atencion}/historia-emergencia', 'AtencionController@getHistoriaEmergencia');
     Route::delete('/atenciones/{atencion}/historia-emergencia', 'AtencionController@deleteHistoriaEmergencia');
@@ -74,6 +76,7 @@ Route::prefix('emergencia')->group(function() {
     // GET_TRIAJE
     Route::get('/atenciones/{atencion}/triaje', 'AtencionController@getTriaje');
     Route::put('/atenciones/{atencion}/triaje', 'AtencionController@updateTriaje');
+    Route::post('/atenciones/{atencion}/recibir-paciente', 'AtencionController@recibirPaciente');
 
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
 
@@ -116,11 +119,13 @@ Route::prefix('emergencia')->group(function() {
         'evoluciones' => 'evolucion',
     ]);
 
-    Route::get('/evoluciones/{evolucion}/historia', 'EvolucionController@historia');
+    Route::get('/evoluciones/{evolucion}/reporte', 'EvolucionController@reporte');
 
     Route::put('/evoluciones/{evolucion}/prescripcion', 'EvolucionController@savePrescripcion');
 
-    Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
+    Route::get('/evoluciones/{evolucion}/reporteEnfermedad', 'EvolucionController@reporteEnfermedad');
+
+    // Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 
     Route::apiResource('/evolucion-dietas', 'EvolucionDietaController')->parameters([
         'evolucion-dietas' => 'evolucionDieta'
@@ -149,4 +154,7 @@ Route::prefix('emergencia')->group(function() {
 
     // ALERGIAS
     Route::put('/pacientes/{paciente}/alergias', 'PacienteController@saveAlergias');
+
+    // historia y evoluciones
+    Route::get('/atenciones/{atencion}/historiaAll', 'AtencionController@historiaAll');
 });

@@ -10,7 +10,7 @@
 
  
                    
-               
+    // dd($receta->Medico);
 
 @endphp
 @section('documento','SOLICITUD MÉDICA')
@@ -18,8 +18,8 @@
 @section('cupo',$receta->idReceta)
 @section('fecha',$receta->FechaReceta ? $receta->FechaReceta->format('d/m/Y'): null)
 @section('hora',$receta->FechaReceta ? $receta->FechaReceta->format('h:i A'): null)
-@section('consultorio', ucwords(mb_convert_case($atencion->ServicioIngreso->Nombre, MB_CASE_LOWER, "UTF-8")))
-@section('medico', ucwords(mb_convert_case($atencion->MedicoIngreso->Empleado->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
+@section('consultorio', ucwords(mb_convert_case($receta->Servicio->Nombre, MB_CASE_LOWER, "UTF-8")))
+@section('medico', ucwords(mb_convert_case($receta->Medico->Empleado->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
 @section('paciente',ucwords(mb_convert_case($atencion->Paciente->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
 @section('edad', $atencion->EdadText)
 @section('historia',$atencion->Paciente->NumeroHistoria)
@@ -47,11 +47,18 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($receta->Detalles as $detalle)                                       
+                @foreach ($receta->Detalles as $detalle) 
+                    @php
+                        $descrip = $detalle->Item->Nombre;
+                        if(strlen($descrip)>100){
+                            // $descrip = substr($descrip, 0, 100).'...';
+                            $descrip = mb_substr($descrip, 0, 100, 'UTF-8');
+                        }
+                    @endphp                                      
                     <tr>                   
                         <td style="font-size: 14px">{{ $detalle->Item->Codigo }}</td>
                         <td style="font-size: 14px">                            
-                            {{ (strlen($detalle->Item->Nombre)>100)? substr($detalle->Item->Nombre,0,100).'...' : $detalle->Item->Nombre }}<br>
+                            {{ $descrip }}<br>
                             {{ !empty($detalle->observaciones) ?  'OBS: '.$detalle->observaciones : ''}}
                         </td>
                         <td style="font-size: 14px" class="text-center">{{ $formatCant($detalle->CantidadPedida) }}</td>                       

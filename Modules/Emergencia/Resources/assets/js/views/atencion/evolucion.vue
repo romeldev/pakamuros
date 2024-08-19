@@ -1,7 +1,6 @@
 <template>
     <v-row>
         <v-col cols="12" sm="4">
-
             <PanelEvolucion />
             <!-- <EvolucionList ref="EvolucionList"
                 :IdAtencion="atencion.IdAtencion"

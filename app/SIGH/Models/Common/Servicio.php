@@ -42,6 +42,7 @@ class Servicio extends ModelSIGH {
         'EsObservacionEmergencia',
         'UsaModuloNinoSano',
         'UsaModuloMaterno',
+        'UsaModuloOdontologico',
         'UsaGalenHos',
         'TipoEdad',
         'UsaFUA',
@@ -58,9 +59,17 @@ class Servicio extends ModelSIGH {
         'NoUsaMensajeTexto',
 
         // (new)
+        'EsTriaje',
         'NoUsaMensajeTexto',
         'TipoEmergencia',
         'UsaGalenHos',
+        'SincronizaLab',
+        'RegistraCondicionMaterna',
+        'UsaModuloOdontologico',
+        'GeneraFuaEnBuzon',
+        'EsTopico',
+        'GeneraOrden',
+        'HisProgramas',
     ];
 
     protected $casts = [
@@ -71,10 +80,17 @@ class Servicio extends ModelSIGH {
         'EsObservacionEmergencia' => 'boolean',
         'UsaFUA' => 'boolean',
         'UsaGalenHos' => 'boolean',
+        'UsaModuloMaterno' => 'boolean',
+        'UsaModuloOdontologico' => 'boolean',
+        'RegistraCondicionMaterna' => 'boolean',
         'Triaje' => 'boolean',
 
         'EsTriaje' => 'boolean',
         'TipoEmergencia' => 'integer',
+        'GeneraFuaEnBuzon' => 'boolean',
+        'GeneraOrden' => 'boolean',
+        'EsTopico' => 'boolean',
+        'HisProgramas' => 'boolean'
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)
@@ -105,7 +121,13 @@ class Servicio extends ModelSIGH {
         });
     }
 
-
+    public function getGeneraFuaEnCitaAttribute()
+    {
+        return !!$this->UsaGalenHos;
+    }    public function codigosPrestacionales()
+    {
+        return $this->hasMany(ServicioCodPrestacional::class, 'idservicio', 'IdServicio');
+    }
 
 
     public function codigoPrestacional()
@@ -121,12 +143,17 @@ class Servicio extends ModelSIGH {
 
     public function tipoServicio()
     {
-        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio')->withDefault();
+    }
+
+    public function tipoEdadd()
+    {
+        return $this->belongsTo(Edad::class, 'TipoEdad', 'IdTipoEdad');
     }
 
     public function especialidad()
     {
-        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
     }
 
     public function producto()

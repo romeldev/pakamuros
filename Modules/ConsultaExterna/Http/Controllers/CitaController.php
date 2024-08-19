@@ -17,6 +17,8 @@ use Modules\ConsultaExterna\Events\CitaEvent;
 use Modules\Programacion\Models\Consultorio;
 use App\SIGH\Models\Common\Auditoria;
 use Modules\ConsultaExterna\Http\Resources\BuscarCitaTransferResource;
+use Modules\ConsultaExterna\Http\Resources\CuposTempResource;
+use Modules\ConsultaExterna\Models\CuposTemp;
 
 class CitaController extends Controller
 {
@@ -80,7 +82,7 @@ class CitaController extends Controller
         return BuscarCitaResource::collection($data);
     }
 
-    public function buscarCuposOcupados(Request $request){
+    public function buscarCuposOcupados(Request $request){ // cargar en la vista de citacupos
         $data = DB::connection('sigh')
                     ->table('CuposTemp')
                     ->where('IdProgramacion',$request->IdProgramacion)
@@ -88,45 +90,40 @@ class CitaController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function listarCuposOcupados(Request $request){
-        $data = DB::connection('sigh')
-                    ->table('CuposTemp as c')
-                    ->join('ProgramacionMedica as pm','pm.IdProgramacion','=','c.IdProgramacion')
-                    ->join('Especialidades as esp','esp.IdEspecialidad','=','pm.IdEspecialidad')
-                    ->join('Servicios as serv','serv.IdServicio','=','pm.IdServicio')
-                    ->join('Medicos as m','m.IdMedico','=','pm.IdMedico')
-                    ->join('Empleados as e','e.IdEmpleado','=','m.IdEmpleado')
-                    ->join('Empleados as eu','eu.IdEmpleado','=','c.IdEmpleado')
-                    ->select('c.Id','pm.IdProgramacion','esp.Nombre as Especialidad','serv.Nombre as Servicio',
-                            DB::raw("concat(e.ApellidoPaterno,' ',e.ApellidoMaterno,' ',e.Nombres) as Medico "),
-                            DB::raw("concat(eu.ApellidoPaterno,' ',eu.ApellidoMaterno,' ',eu.Nombres) as Empleado "),
-                            'c.Fecha','c.HoraInicio','c.HoraFin','c.FechaRegistro','c.HoraRegistro')
-                    ->when($request->Fecha, function($q, $value){
-                        $q->where('c.Fecha',$value);
-                    })
-                    ->when($request->MedicoId, function($q, $value){
-                        $q->where('pm.IdMedico',$value);
-                    })
-                    ->when($request->EspecialidadId, function($q, $value){
-                        $q->where('pm.IdEspecialidad',$value);
-                    })
-                    ->paginate($request->itemsPerPage);
-        
-        return response()->json(['data' => $data]);
+    public function listarCuposOcupados(Request $request){ // reporte de cupos ocupados
+
+        $data = CuposTemp::with(['programacion',
+                                    'programacion.especialidades',
+                                    'programacion.servicios',
+                                    'programacion.medico'])
+                        ->when($request->Fecha, function($q, $value){
+                            $q->where('Fecha',$value);
+                        })
+                        ->when($request->MedicoId, function($q, $value){
+                            $q->whereHas('programacion.medico', function($q) use($value){
+                                $q->where('IdMedico',$value);
+                            });
+                            
+                        })
+                        ->when($request->EspecialidadId, function($q, $value){
+                            $q->whereHas('programacion.especialidades', function($q) use($value){
+                                $q->where('IdEspecialidad',$value);
+                            });
+                        })
+                        ->paginate($request->itemsPerPage);
+
+        return CuposTempResource::collection($data);
     }
 
-    public function cupoOcupadoDelete(Request $request){
-        $result = DB::connection('sigh')->table('CuposTemp')
-                                        ->where('id',$request->id)->first();
-        if ($result) {
-            $data = $result;
-            $data->action='cerrar';
+    public function cupoOcupadoDelete(Request $request){ // eliminar cupo ocupado del reporte
+
+        $cupo = CuposTemp::find($request->id);
+        if ($cupo) {
+            $cupo->action='cerrar'; // agregamos accion para pasarle al fronted
             DB::connection('sigh')->beginTransaction();
             try {
-                $deleted = DB::connection('sigh')->table('CuposTemp')
-                                                ->where('id',$request->id)
-                                                ->delete();
-                event(new CupoEvent($data,$request->user()->id, null));
+                $deleted = CuposTemp::find($request->id)->delete();
+                event(new CupoEvent($cupo,$request->user()->id, null));
                 DB::connection('sigh')->commit();
                 return response()->json(['data' => $deleted]);
             } catch (\Exception $e) {
@@ -165,28 +162,21 @@ class CitaController extends Controller
 
         DB::connection('sigh')->beginTransaction();
         try {
-            // verificar si transferencia no se cruza con otras citas
-            if($this->verificarCruceCita($cupo, $cita)) {
+
+            if($this->verificarCruceCita($cupo, $cita)) 
                 return response()->json(['message' => 'Ya tiene cita que se cruza con este horario']);
-            }
+
+            if($this->validarCitaUnicaEnElDia($cupo, $cita))
+                return response()->json(['message' => 'El paciente ya tiene una cita para el servicio en este día']); 
 
             $citaActual = Cita::with(['atencion'])->find($cita['IdCita']);
-            $auditoria = $citaActual->toArray();
-
-            $this->updateCita($citaActual, $cupo);
-
-            $atencion= Atencion::find($cita['IdAtencion']);
-
-            $this->updateAtencion($atencion, $cupo);
-
-            (new AdmisionController())->deleteCupoOcupado($cupo['IdProgramacion'], $cupo['Fecha'], $cupo['HoraInicio'], $cupo['HoraFin'],$request->user()->id);
-
-            $citaActualizada =  Cita::find($cita['IdCita']);
-
+            Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $citaActual->toArray());
             event(new CitaEvent(new BuscarCitaResource($citaActual), 'delete'));
-            event(new CitaEvent(new BuscarCitaResource( $citaActualizada)));
 
-            Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $auditoria);
+            $citaActualizada = $citaActual->updateCitaTransferencia($cupo);
+           
+            (new AdmisionController())->deleteCupoOcupado($cupo['IdProgramacion'], $cupo['Fecha'], $cupo['HoraInicio'], $cupo['HoraFin'],$request->user()->id);
+            event(new CitaEvent(new BuscarCitaResource( $citaActualizada)));
 
             DB::connection('sigh')->commit();
             return response()->json(['message' => '']);
@@ -202,6 +192,7 @@ class CitaController extends Controller
         $fechaCita = Carbon::parse($cupo['Fecha']);
         $citas = Cita::whereDate('Fecha', $fechaCita->format('Y-m-d'))
             ->where('IdPaciente', $cita['IdPaciente'])
+            ->where('IdCita','<>',$cita['IdCita'])
             ->get();
 
         $fechaInicio = Carbon::parse($cupo['Fecha'].' '.$cupo['HoraInicio']);
@@ -220,27 +211,20 @@ class CitaController extends Controller
         return false;
     }
 
-    public function updateCita($cita, $cupo){
-        Cita::find($cita->IdCita)->update([
-            'IdProgramacion'=> $cupo['IdProgramacion'],
-            'Fecha'         => $cupo['Fecha'],
-            'HoraInicio'    => $cupo['HoraInicio'],
-            'HoraFin'       => $cupo['HoraFin'],
-            'IdMedico'      => $cupo['IdMedico'],
-            'IdEspecialidad'=> $cupo['IdEspecialidad'],
-            'IdServicio'    => $cupo['IdServicio'],
-            'EsCitaAdicional' => 0
-        ]);
+    public function validarCitaUnicaEnElDia($cupo, $cita)
+    {
+        $fechaCita = Carbon::parse($cupo['Fecha']);
+        $citas = Cita::whereDate('Fecha', $fechaCita->format('Y-m-d'))
+            ->where('IdServicio', $cupo['IdServicio'])
+            ->where('IdPaciente', $cita['IdPaciente'])
+            ->where('IdCita','<>',$cita['IdCita'])
+            ->get();
+
+        if($citas->count()>0) {
+            return true;
+        }
+        return false;
     }
 
-    public function updateAtencion($atencion, $cupo){
-        Atencion::find($atencion->IdAtencion)->update([
-            'FechaIngreso'      => $cupo['Fecha'],
-            'HoraIngreso'       => $cupo['HoraInicio'],
-            'IdMedicoIngreso'   => $cupo['IdMedico'],
-            'IdEspecialidad'    => $cupo['IdEspecialidad'],
-            'IdServicioIngreso' => $cupo['IdServicio'],
-
-        ]);
-    }
+    
 }

@@ -11,7 +11,7 @@
 @section('documento', 'INTERVENCIÓN SANITARIA')
 @section('documentoSc', $documentoSc)
 @section('body')
-    <table width="100%">
+    <table width="100%" class="with-bg">
         <tr>
             <td width="70%">
                 <b>ALM.DESTINO: </b>
@@ -70,7 +70,7 @@
     </table>
     <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse with-bg">
         <tr>
-            <th class="text-left">PRODUCTO</th>
+            <th class="text-left" colspan="2">PRODUCTO</th>
             <th class="text-center" width="10%">UM</th>
             <th class="text-center" width="13%">CANT</th>
             <th class="text-center" width="13%">P.UNIT</th>
@@ -78,6 +78,7 @@
         </tr>
         @foreach ($mov->detalles as $detalle)
             <tr>
+                <td class="style-detalles text-left" width="13%">{{ $detalle->bien->Codigo }}</td>
                 <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
                 <td class="style-detalles align-top text-center">
                     {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
@@ -88,7 +89,7 @@
             </tr>
         @endforeach
         <tr>
-            <td class="style-detalles  align-top text-left">
+            <td class="style-detalles  align-top text-left" colspan="2">
                 TOTAL:
             </td>
             <td colspan="4" class="style-detalles  align-top text-right">

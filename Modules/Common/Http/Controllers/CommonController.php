@@ -5,6 +5,7 @@ namespace Modules\Common\Http\Controllers;
 use App\Classes\RENIEC;
 use App\Models\Atencion;
 use App\Models\Paciente;
+// use App\Models\Servicio;
 use App\Models\TipoSexo;
 use App\Models\Auditoria;
 use App\Models\Diagnostico;
@@ -48,8 +49,8 @@ use App\Http\Resources\CAtencionResource;
 use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\DocIdentidad;
-use App\SIGH\Models\Maestra\TipoEmpleado;
 
+use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Support\Facades\Validator;
 use App\SIGH\Models\Maestra\TipoDestacado;
@@ -82,8 +83,11 @@ use Modules\Facturacion\Models\TipoFinanciamiento;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Modules\Facturacion\Models\PartidaPresupuestal;
+use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Servicio as CommonServicio;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Facturacion\Models\CatalogoServicioSeccion;
@@ -101,14 +105,22 @@ use Modules\Refcon\Models\Especialidad as EspecialidadRefcon;
 use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
 use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+<<<<<<< HEAD
 use Modules\Common\Models\Acompañante;
+=======
+use App\SIGH\Models\Maestra\EstadoCama;
+use App\SIGH\Models\Maestra\TipoCama;
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
+use Modules\Common\Models\Empleado;
+use Modules\Common\Models\RptIndicador;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
+
     public function index(Request $request)
     {
         $func = $request->service;
@@ -284,7 +296,7 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
 
         return response()->json($meta);
     }
@@ -383,13 +395,20 @@ class CommonController extends Controller
 
     private function getFarmInsumos(Request $request)
     {
-        $insumos = FactCatalogoBienesInsumos::query();
-        if ($request->nombre) {
-            $insumos->where('Nombre', 'like', $request->nombre);
-        }
-        if ($request->codigo) {
-            $insumos->where('Codigo', '=', "$request->codigo");
-        }
+        $insumos = FactCatalogoBienesInsumos::query()
+            ->when($request->Parametro, function ($q, $value) {
+                $value = trim($value);
+                return $q->where(function ($q) use ($value) {
+                    $q->where('Nombre', 'like', "$value%")
+                        ->orWhere('Codigo', 'like', "%$value%");
+                });
+            })
+            ->when($request->Codigo, function ($q, $value) {
+                return $q->where('Codigo', trim($value));
+            })
+            ->when($request->withMov, function ($q, $value) {
+                return $q->whereHas('movimientosDetalles');
+            });
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
 
@@ -724,6 +743,18 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    public function getMetaDocIdentidad(Request $request)
+    {
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function ($item) {
+            return [
+                'value' => $item->IdDocIdentidad,
+                'text' => $item->Descripcion
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+    }
+
     public function getMetaSignosVitalesForm($request)
     {
         $data['valoresNormales'] = TriajeValorNormal::all();
@@ -862,7 +893,8 @@ class CommonController extends Controller
         return \Modules\Common\Http\Resources\RecetaSrvGlobResource::collection($meta);
     }
 
-    private function getAtencionFilesMetaCRUD(){
+    private function getAtencionFilesMetaCRUD()
+    {
         $meta['Grupos'] = \Modules\Common\Models\GrupoFile::DisplaySelect();
         $meta['PuntosCarga'] = \App\SIGH\Models\Facturacion\PuntoCarga::DisplaySelect();
 
@@ -892,24 +924,22 @@ class CommonController extends Controller
     public function getIdProvincia(Request $request)
     {
 
-       $departamentoId = $request->input('departamentoId');
+        $departamentoId = $request->input('departamentoId');
 
-       $provincias = Provincias::where('IdDepartamento', $departamentoId)->get();
+        $provincias = Provincias::where('IdDepartamento', $departamentoId)->get();
 
-       return response()->json($provincias);
-
+        return response()->json($provincias);
     }
 
     public function getIdDistrito(Request $request)
     {
 
-       $provinciaid = $request->input('provinciaId');
+        $provinciaid = $request->input('provinciaId');
 
-       //select * from Distritos where IdProvincia = 103;
-       $distritos = Distritos::where('IdProvincia', $provinciaid)->get();
+        //select * from Distritos where IdProvincia = 103;
+        $distritos = Distritos::where('IdProvincia', $provinciaid)->get();
 
-       return response()->json($distritos);
-
+        return response()->json($distritos);
     }
 
     public function getCierreInventario($request)
@@ -925,13 +955,15 @@ class CommonController extends Controller
             $inventario->FechaCierre = $fecha_cierre;
             $inventario->FechaModificacion = $fecha_modificacion;
             $inventario->save();
-            
-            return response()->json([
-                'success' => true,
-                'status'  => 200,
-                'message'=>'Inventario Cerrado',       
-            ],
-            200);
+
+            return response()->json(
+                [
+                    'success' => true,
+                    'status'  => 200,
+                    'message' => 'Inventario Cerrado',
+                ],
+                200
+            );
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
@@ -943,21 +975,23 @@ class CommonController extends Controller
     public function getRegistrarInventario($request)
     {
         try {
-          //  $fecha_cierre = $request->input('fecha_cierre');
+            //  $fecha_cierre = $request->input('fecha_cierre');
             $id_inventario = $request->input('id_inventario');
             $estado = 1; //Registrado idEstadoInventario
 
             $inventario = Inventario::findOrFail($id_inventario);
             $inventario->idEstadoInventario = $estado;
-         //   $inventario->FechaCierre = $fecha_cierre;
+            //   $inventario->FechaCierre = $fecha_cierre;
             $inventario->save();
-            
-            return response()->json([
-                'success' => true,
-                'status'  => 200,
-                'message'=>'Inventario Cerrado',       
-            ],
-            200);
+
+            return response()->json(
+                [
+                    'success' => true,
+                    'status'  => 200,
+                    'message' => 'Inventario Cerrado',
+                ],
+                200
+            );
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
@@ -967,4 +1001,75 @@ class CommonController extends Controller
         }
     }
 
+
+    private function getMetaAuditoriaList($request)
+    {
+        $data['empleados'] = Empleado::displaySelect();
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function metaIndicadores($request)
+    {
+        $data['indicadores'] = RptIndicador::with(['Tipo'])->where('Activo', 1)->get();
+
+        return response()->json($data);
+    }
+
+    private function getMetaEnfermeroForm(Request $request)
+    {
+        $idTipoEmpleado = 19;
+
+        // Consulta para obtener los empleados con IdTipoEmpleado = 19 y la descripción de tipoEmpleado
+        $enfermeros = Empleado::where('Empleados.IdTipoEmpleado', $idTipoEmpleado)
+            ->join('TiposEmpleado', 'Empleados.IdTipoEmpleado', '=', 'TiposEmpleado.IdTipoEmpleado')
+            ->orderBy('Empleados.ApellidoPaterno', 'desc')
+            ->select(
+                'Empleados.IdEmpleado as value',
+                DB::raw("CONCAT(Empleados.ApellidoPaterno, ' ', Empleados.ApellidoMaterno, ' ', Empleados.Nombres) as text")
+            )
+            ->get();
+
+        return response()->json(['enfermeros' => $enfermeros]);
+    }
+
+    public function getMetaCamaForm($request)
+    {
+        $servicios = CommonServicio::with('TipoServicio')->has('Camas')->orderBy('Nombre')->get();
+
+        $tiposServicios = $servicios->pluck('TipoServicio')->unique()->values();
+
+
+        $data['estados'] = EstadoCama::orderBy('Descripcion')->get()->map(function($item) {
+            return [
+                'IdEstado' => $item->IdEstadoCama,
+                'Descripcion' => $item->Descripcion,
+                'Color' => $item->Color,
+            ];
+        });
+
+        $data['tipos'] = TipoCama::orderBy('Descripcion')->get()->map(function($item) {
+            return [
+                'IdTipo' => $item->IdTipoCama,
+                'Descripcion' => $item->Descripcion,
+            ];
+        });
+
+        $data['servicios'] = $servicios->map(function($item) {
+            return [
+                'IdServicio' => $item->IdServicio,
+                'Nombre' => $item->Nombre,
+                'IdTipoServicio' => $item->IdTipoServicio,
+            ];
+        });
+
+        $data['tiposServicios'] = $tiposServicios->map(function($item) {
+            return [
+                'IdTipoServicio' => $item->IdTipoServicio,
+                'Descripcion' => $item->Descripcion,
+            ];
+        });
+
+        return response()->json($data);
+    }
 }

@@ -69,17 +69,18 @@
                         <template #body.prepend>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
                                 @click="formato(item)">
-                                <v-icon>mdi-invoice-text-outline </v-icon>
+                                <v-icon>mdi-file-document</v-icon>
                             </v-btn>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
                                 @click="formato(item, 'oficio')">
-                                <v-icon>mdi-file-document </v-icon>
+                                <v-icon>mdi-file</v-icon>
                             </v-btn>
                         </template>
                     </CDataActionsDial>
                 </template>
             </CDataTable>
             <CPrintTicket ref="PrintTicket" />
+            <ModalProductoVencido ref="ProductoVencido" />
         </v-card-text>
     </v-card>
 </template>
@@ -92,7 +93,7 @@ export default {
         apiUrl: "/farmacia/almacen/nota/salida",
         title: "ALMACEN-NOTA-SALIDA",
         icon: "mdi-auto-upload",
-        permissions: "NSF",
+        permissions: "NS",
         form: new Form({
             almacenId: null,
             conceptoId: null,

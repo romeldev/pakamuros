@@ -28,7 +28,8 @@ class Examen extends ModelBase
         'prioridad',
         'custom_view',
         'clave_e',
-        'empleado_id'
+        'empleado_id',
+        'NroExamen',
     ];
 
     protected $casts = [
@@ -39,6 +40,7 @@ class Examen extends ModelBase
         'IdAreaLaboratorio'     => 'integer',
         'empleado_id'           => 'integer',
         'clave_e'               => 'integer',
+        'NroExamen'             => 'integer',
         'FechaVerificacion'     => 'datetime:d-m-Y h:i A',
         'FechaCreacion'         => 'datetime:d-m-Y h:i A'
     ];

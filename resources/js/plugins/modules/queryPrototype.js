@@ -228,7 +228,7 @@ Object.defineProperty(String.prototype, 'tryToFormat', {
         let nullval = that.depureEmpty();
         if (nullval === null) return null;
         let number = that.tryToNumber();
-        if (typeof number == 'number') return number;
+        if (typeof number == 'number' && number.toString().length == that.length) return number;
         let boolean = that.tryToBoolean();
         if (typeof boolean == 'boolean') return boolean;
         // if (that === '') return null;

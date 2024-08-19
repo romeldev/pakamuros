@@ -44,7 +44,7 @@
         <td colspan="3" class="bbr" rowspan="2">{{ $AteUps }}</td>
         <td colspan="1" class="bbr" rowspan="2">
             {{ $CodPres }} <br>
-            <span style="font-size: 10px; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-height: 4em; width: 100px">
+            <span style="font-size: 6pt; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-height: 4em; width: 100px">
                 {{ $CodPresServicio}}
             </span>
         </td>
@@ -76,10 +76,11 @@
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
         <td colspan="2" class="bbr" rowspan="2">{{--*--}}</td>
     </tr>
+
     <tr>
         <!-- <td colspan="4" class="bbrl">REPORTE VINCULADO</td> -->
-        <td colspan="4" class="bbr">{{--*--}}</td>
-        <td colspan="4" class="bbr">{{--*--}}</td>
+        <td colspan="4" class="bbr">{!! $fua->CodigoAutorizacionFormat?? '&nbsp;' !!}</td>
+        <td colspan="4" class="bbr">{!! $fua->FuaVinculadoFormat?? '&nbsp;' !!}</td>
         <!-- <td colspan="2" class="bbr">DE CORTE ADMINISTRATIVO</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
@@ -93,35 +94,30 @@
     <tr>
         <td colspan="2" class="bbrl bold dark" rowspan="3">ATENCIÓN DIRECTA</td>
         <td colspan="1" class="bbr" rowspan="3">{{ $EsAtencionDirecta }}</td>
-        <td colspan="4" class="bbr bold dark">COB EXTRAORDINARIA</td>
-        <td colspan="3" class="bbr bold dark">CARTA DE GARANTIA</td>
-        <td colspan="1" class="bbr bold dark" rowspan="3">TRASLADO</td>
+        <td colspan="8" class="bbr bold" rowspan="3">
+            {{-- COB EXTRAORDINARIA --}}
+        </td>
+        {{-- <td colspan="1" class="bbr bold dark" rowspan="3">TRASLADO</td> --}}
         <td colspan="1" class="bbr" rowspan="3">{{--*--}}</td>
         <td colspan="7" class="bbr bold dark">SEPELIO</td>
     </tr>
     <tr>
         <!-- <td colspan="2" class="bbrl">ATENCIÓN DIRECTA</td>
         <td colspan="1" class="bbr">X</td> -->
-        <td colspan="2" class="bbr">N° Autorización</td>
-        <td colspan="2" class="bbr">{{--*--}}</td>
-        <td colspan="2" class="bbr">N° Autorización</td>
-        <td colspan="1" class="bbr">{{--*--}}</td>
+        {{-- <td colspan="7" class="bbr">COB EXTRAORDINARIA</td> --}}
         <!-- <td colspan="1" class="bbr">TRASLADO</td>
         <td colspan="1" class="bbr">{{--*--}}</td> -->
-        <td colspan="2" class="bbr" rowspan="2">NATIMUERTO</td>
+        <td colspan="2" class="bbr dark" rowspan="2">NATIMUERTO</td>
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
-        <td colspan="1" class="bbr" rowspan="2">OBITO</td>
+        <td colspan="1" class="bbr dark" rowspan="2">OBITO</td>
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
-        <td colspan="1" class="bbr" rowspan="2">OTRO</td>
+        <td colspan="1" class="bbr dark" rowspan="2">OTRO</td>
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
     </tr>
     <tr>
         <!-- <td colspan="2" class="bbrl">ATENCIÓN DIRECTA</td>
         <td colspan="1" class="bbr">X</td> -->
-        <td colspan="2" class="bbr">Monto S/.</td>
-        <td colspan="2" class="bbr">{{--*--}}</td>
-        <td colspan="2" class="bbr">Monto S/.</td>
-        <td colspan="1" class="bbr">{{--*--}}</td>
+        {{-- <td colspan="7" class="bbr">COB EXTRAORDINARIA</td> --}}
         <!-- <td colspan="1" class="bbr">TRASLADO</td>
         <td colspan="1" class="bbr">{{--*--}}</td> -->
         <!-- <td colspan="2" class="bbr">NATIMUERTO</td>

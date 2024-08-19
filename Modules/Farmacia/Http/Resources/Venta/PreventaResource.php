@@ -14,6 +14,7 @@ class PreventaResource extends JsonResource
      */
     public function toArray($request)
     {
+        request()->merge(['idAlmacen' => $this->idAlmacen]);
         return [
             'Despachado'            => false,
             'TipoVenta'             => 'P',
@@ -46,6 +47,9 @@ class PreventaResource extends JsonResource
             'Usuario'               => $this->vendedor->FullName,
             'DocumentoNumero'       => $this->movimientoVenta->movimiento->DocumentoNumero ?? null,
             'DocumentoIdtipo'       => $this->movimientoVenta->movimiento->DocumentoIdtipo ?? null,
+            'IdFactDocIdent'        => $this->IdFactDocIdent,
+            'DocIdentidadExt'       => $this->DocIdentidadExt,
+            'PacienteExt'           => $this->PacienteExt,
             'Detalles'              => PreventaDetalleResource::collection($this->detalles),
             'EsPreventa'            => true,
             'CanEdit'               => $this->canEdit(),

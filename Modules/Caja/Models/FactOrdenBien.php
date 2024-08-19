@@ -94,7 +94,7 @@ class FactOrdenBien extends ModelSIGH
         return $this->belongsTo(FarmPreVenta::class, 'idPreventa', 'idPreventa');
     }
 
-    public function storeDetalles($detalles)
+    public function saveDetalles($detalles)
     {
         $many = [];
         foreach ($detalles as $detalle) {
@@ -105,6 +105,7 @@ class FactOrdenBien extends ModelSIGH
                 'TotalPagar' => $detalle['Total'],
             ]);
         }
+        $this->detalles()->delete();
         $this->detalles()->saveMany($many);
     }
 

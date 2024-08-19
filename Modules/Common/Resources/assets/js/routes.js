@@ -3,14 +3,17 @@ export default [
         path: "/spa/common/seguridad/empleados",
         name: "common.seguridad.empleados",
         component: require('./views/seguridad/empleados.vue').default,
-        props: { clave: "Empleado" },
     },
     {
         path: "/spa/common/seguridad/roles",
         name: "common.seguridad.roles",
         component: require('./views/seguridad/roles.vue').default,
-        props: { clave: "Roles" },
-    },    
+    },
+    {
+        path: "/spa/common/seguridad/auditoria",
+        name: "common.seguridad.auditoria",
+        component: require('./views/seguridad/auditoria.vue').default,
+    },
     {
         path: "/spa/common/ups",
         name: "common.ups",
@@ -21,7 +24,7 @@ export default [
         name: "common.servicio",
         component: require('./views/servicio.vue').default,
     },
-    {    
+    {
         path: "/spa/common/punto-carga",
         name: "common.puntoCarga",
         component: require('./views/PuntoCarga.vue').default,
@@ -60,5 +63,16 @@ export default [
         name: "common.departamentos",
         component: require('./views/departamentos.vue').default,
         props: { clave: "Departamentos" },
+    },
+    // REPORTES
+    {
+        path: "/spa/common/rpt/indicadores",
+        name: "rpt.indicadores",
+        component: require('./views/report/RptIndicadores.vue').default,
+    },
+    {
+        path: "/spa/common/hl7",
+        name: "hl7.test",
+        component: require('./components/hl7/Test.vue').default,
     },
 ];

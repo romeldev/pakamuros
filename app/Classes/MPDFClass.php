@@ -110,10 +110,10 @@ class MPDFClass
     /**
      * Load a Header View and convert to Header HTML
      *
-     * @param string $view
-     * @param array $data
-     * @param array $mergeData
-     * @return Pdf
+     *@param string|null $view
+     *@param \Illuminate\Contracts\Support\Arrayable|array $data
+     *@param array $mergeData
+     *
      */
     public function loadHeaderView($view, $data = [], $mergeData = [])
     {
@@ -123,10 +123,10 @@ class MPDFClass
     /**
      * Load a Header View and convert to Header HTML
      *
-     * @param string $view
-     * @param array $data
-     * @param array $mergeData
-     * @return Pdf
+     *@param string|null $view
+     *@param \Illuminate\Contracts\Support\Arrayable|array $data
+     *@param array $mergeData
+     *
      */
     public function loadFooterView($view, $data = [], $mergeData = [])
     {
@@ -148,7 +148,11 @@ class MPDFClass
      */
     public function loadView($view, $data = [], $mergeData = [])
     {
-        return $this->loadHTML(View::make($view, $data, $mergeData)->render());
+        $html = View::make($view, $data, $mergeData)->render();
+        if (strlen($html) > ini_get('pcre.backtrack_limit')) {
+            ini_set('pcre.backtrack_limit', strlen($html) + 1000);
+        }
+        return $this->loadHTML($html);
     }
     /**
      * Load a View and convert to HTML

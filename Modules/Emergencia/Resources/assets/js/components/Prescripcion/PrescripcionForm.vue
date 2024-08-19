@@ -8,7 +8,7 @@
             <v-btn color="primary" dark x-small
                 rounded
                 @click="onSubmit()"
-                v-if="readMode==false"
+                v-if="!readonly"
                 :loading="saving"
             >Guardar</v-btn>
         </v-card-subtitle>
@@ -17,7 +17,7 @@
                 <v-col cols="12">
                     <v-textarea-list
                         v-model="form.Prescripcion"
-                        :readonly="false"
+                        :readonly="readonly"
                         firstword="Dieta: "
                         :error="form.errors.has('Prescripcion')"
                         :error-messages="form.errors.get('Prescripcion')"
@@ -33,7 +33,7 @@ import { mapState } from 'vuex'
 
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
         IdEvolucion: { type: Number },
     },
 

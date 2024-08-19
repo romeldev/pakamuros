@@ -69,4 +69,20 @@ class FuaInsumo extends ModelSISPRO {
 
         return implode('|', $parts);
     }
+
+    public function getTrama()
+    {
+        // 1. Id de la atención a la que pertenece
+        $parts[] = $this->IdFua;
+        // 2. Código del insumo
+        $parts[] = $this->Codigo;
+        // 3. Correlativo del diagnóstico al que pertenece
+        $parts[] = $this->NumeroDx;
+        // 4. Cantidad prescrita
+        $parts[] = $this->CantidadPrescrita;
+        // 5. Cantidad entregada
+        $parts[] = $this->CantidadEntregada;
+
+        return implode('|', $parts);
+    }
 }

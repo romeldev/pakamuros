@@ -44,10 +44,14 @@ class EmpleadoRequest extends FormRequest
         if($this->EsMedico) {
             $idMedico = $this->Medico['IdMedico']?? 'NULL';
 
-            $rules['Medico.Colegiatura'] = "required|unique:sigh.Medicos,Colegiatura,$idMedico,IdMedico";
             $rules['Medico.Rne'] = "nullable|unique:sigh.Medicos,rne,$idMedico,IdMedico";
             // $rules['Medico.LoteHis'] = "required";
             $rules['Medico.IdColegioHis'] = "required";
+
+            if($this['Medico.IdColegioHis']!='00'){
+                $rules['Medico.Colegiatura'] = "required|unique:sigh.Medicos,Colegiatura,$idMedico,IdMedico";
+            }
+
         }
 
         return $rules;

@@ -12,6 +12,7 @@ use App\Models\Paciente;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Resources\ComprobanteDocResource;
+use Modules\Common\Models\Parametro;
 use Modules\Farmacia\Models\FarmPreVenta;
 
 class CajaComprobantePago extends ModelSIGH
@@ -168,8 +169,7 @@ class CajaComprobantePago extends ModelSIGH
 
     public function getUrlEmisionFactControlAttribute()
     {
-        $configuracion      = app('config')->get('facturacion');
-        $url = $configuracion['url'];
+        $url = Parametro::findKey('FACTURACION.URL');
         $factControl = $this->facturacionElectronicaEmitida;
         if ($factControl && $factControl->respuesta && $factControl->respuesta->success) {
             return $url . "print/document/{$factControl->respuesta->data->external_id}";

@@ -37,7 +37,7 @@ class ComprobanteDetalleController extends Controller
             return array_sum(array_column($b, 'Cantidad')) <=> array_sum(array_column($a, 'Cantidad'));
         });
 
-        $mpdf = mpdfclass(['margin_top'=> 20]);
+        $mpdf = mpdfclass(['margin_top'=> 22]);
         $mpdf->loadHeaderView('pdf.common.header_landscape');
         $mpdf->loadView('caja::pdf.comprobante_detalle', compact('data'));
         return $mpdf->stream();

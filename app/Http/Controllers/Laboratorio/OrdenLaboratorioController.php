@@ -235,6 +235,68 @@ class OrdenLaboratorioController extends Controller
         Auditoria::Registrar($user->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
         $pdf->stream();
     }
+
+    public function ExportByCuenta($idcuenta)
+    {
+        $user = Auth::user();
+        $ordenes = OrdenLaboratorio::where('id_atencion', $idcuenta)->get();
+        $onlyview = false;
+        $pdf = new MPDFClass();
+        foreach ($ordenes as $key => $orden) {
+            $idOrden = $orden->IdOrdenLaboratorio;
+            $query =   Examen::where('IdOrdenLaboratorio', $idOrden)
+                ->whereNull('Examenes.examen_id')
+                ->whereNull('Examenes.custom_view')
+                ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+                }]);
+            $items = $query->get()->groupBy('areaLaboratorio.Nombre');
+
+            $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
+            $pageBreaker = true;
+            $cantSinPlantilla = count($items);
+            if ($cantSinPlantilla > 0) {
+                $pdf->loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
+            }
+            $items =   Examen::where('IdOrdenLaboratorio', $idOrden)
+                ->whereNull('examen_id')
+                ->whereNotNull('custom_view')
+                ->with([
+                    'pruebas',
+                    'areaLaboratorio',
+                    'empleadoValido' => function ($query) {
+                        $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+                    }
+                ])
+                ->get()
+                ->groupBy('areaLaboratorio.Nombre', true);
+
+            $p_area = null;
+            $num = 0;
+            foreach ($items as $akey => $area) {
+                foreach ($area as $plkey => $plantilla) {
+                    if ($p_area === $akey) {
+                        $num++;
+                    } else {
+                        $num = 0;
+                    }
+                    if ($p_area === null) {
+                        $p_area = $akey;
+                    } elseif ($p_area != $akey) {
+                        $p_area = $akey;
+                    }
+                    if ($cantSinPlantilla === 0 || $plantilla->child) {
+                        $pageBreaker = false;
+                    } elseif (!$plantilla->child) {
+                        $pageBreaker = true;
+                    }
+                    $pdf->addView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'), [], $pageBreaker);
+                }
+            }
+        }
+
+        $pdf->stream();
+    }
     /**
      * Retorna un pdf con los resultados de examenes de una orden de paciente
      * @param \Illuminate\Http\Request  $request
@@ -645,15 +707,15 @@ class OrdenLaboratorioController extends Controller
             event(new OrdenEvent((int)$IdOrdenLaboratorio, "Completo", (int)$IdEmpleado));
         }
     }
-    private  function clonaExamen($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
+    public  function clonaExamen($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $NroExamen = 1)
     {
         if ($examen_old['child']) {
-            $this->clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado);
+            $this->clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, null, $NroExamen);
         } else {
-            $this->clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado);
+            $this->clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $NroExamen);
         }
     }
-    private function clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
+    private function clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $NroExamen = 1)
     {
         $examen = Examen::create([
             'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
@@ -663,7 +725,8 @@ class OrdenLaboratorioController extends Controller
             'prioridad'          => $examen_old['prioridad'],
             'custom_view'        => $examen_old['custom_view'],
             'clave_e'            => $examen_old['IdExamenPlantilla'],
-            'empleado_id'        => $IdEmpleado
+            'empleado_id'        => $IdEmpleado,
+            'NroExamen'          => $NroExamen
         ]);
         $plantilla = ExamenPlantilla::find($examen_old['IdExamenPlantilla']);
         $subexamenes = $plantilla->subexamenes;
@@ -673,7 +736,7 @@ class OrdenLaboratorioController extends Controller
         $detalle_json = json_encode(['clave_e' => $examen->clave_e, 'IdOrdenLaboratorio' => (string) $IdOrdenLaboratorio]);
         Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen, $detalle_json);
     }
-    private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $Id_padre = NULL)
+    private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $Id_padre = NULL, $NroExamen = 1)
     {
         $examen = Examen::create([
             'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
@@ -684,7 +747,8 @@ class OrdenLaboratorioController extends Controller
             'custom_view'        => $examen_old['custom_view'],
             'clave_e'        => $examen_old['IdExamenPlantilla'],
             'examen_id'        => $Id_padre,
-            'empleado_id'        => $IdEmpleado
+            'empleado_id'        => $IdEmpleado,
+            'NroExamen'          => $NroExamen
         ]);
         $plantilla = ExamenPlantilla::find($examen_old['IdExamenPlantilla']);
         $pruebas = $plantilla->pruebas;

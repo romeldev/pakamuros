@@ -30,6 +30,7 @@ class SignosVitalesResource extends JsonResource
             'PresionDiastolica' => $this->PresionDiastolica,
             'Presion' => $this->Presion,
             'FechaCreacion' => $this->FechaCreacion,
+            'Pab' => $this->Pab,
         ];
     }
 }

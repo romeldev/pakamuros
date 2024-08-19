@@ -83,10 +83,11 @@ export default {
                 Gestante: {
                     IdCondicionMaterna: null,
                     AlturaUterina: null,
+                    FechaUltimaMenstruacion: null,
                     FechaProbableParto: null,
+                    FechaParto:null,
                     EdadGestacionalSemanas: null,
                     EdadGestacionalDias: null,
-                    FechaParto:null,
 
                 }
             }),
@@ -139,7 +140,8 @@ export default {
                             Otros: value.EF?.Otros || '',
                         },
                         Gestante: {
-                            IdCondicionMaterna: value.Gestante?.IdCondicionMaterna || null,
+                            IdCondicionMaterna: value.Gestante?.IdCondicionMaterna,
+                            FechaUltimaMenstruacion: value.Gestante?.FechaUltimaMenstruacion || null,
                             FechaProbableParto: value.Gestante?.FechaProbableParto || null,
                             FechaParto: value.Gestante?.FechaParto || null,
                             AlturaUterina: value.Gestante?.AlturaUterina || null,

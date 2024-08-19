@@ -2,57 +2,62 @@
 
 namespace App\SIGH\Models\Common;
 
-use App\Models\Admision\FacturacionCuentaAtencion;
-use App\Models\ModelSIGH;
-use App\SIGH\Models\ConsultaExterna\AtencionCe;
-use App\SIGH\Models\ConsultaExterna\TriajeCe;
-use App\SIGH\Models\Enfermeria\Visita;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
-use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
-use App\SIGH\Models\Facturacion\OrdenServicio;
-use App\SIGH\Models\Facturacion\PuntoCarga;
-use App\SIGH\Models\Facturacion\ServicioDespacho;
-use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
-use App\SIGH\Models\Facturacion\ServicioPago;
-use App\SIGH\Models\Maestra\ClasificacionDx;
-use App\SIGH\Models\Maestra\CondicionAlta;
-use App\SIGH\Models\Maestra\DestinoAtencion;
-use App\SIGH\Models\Maestra\Edad;
-use App\SIGH\Models\Maestra\EstadoAtencion;
-use App\SIGH\Models\Maestra\EstadoCuenta;
-use App\SIGH\Models\Maestra\EstadoFacturacion;
-use App\SIGH\Models\Maestra\FuenteFinanciamiento;
-use App\SIGH\Models\Maestra\Gravedad;
-use App\SIGH\Models\Maestra\OrigenAtencion;
-use App\SIGH\Models\Maestra\TipoAlta;
-use App\SIGH\Models\Maestra\TipoReferencia;
-use App\SIGH\Models\Maestra\TipoServicio;
-use App\SIGH\Models\SIS\SISFuaAtencion;
-use App\SIGH\Negocios\ReglasComunes;
-use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
-use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
-use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
-use Modules\ArchivoClinico\Models\SolicitudHistoria;
+use NumberFormatter;
+use App\Models\ModelSIGH;
+use Modules\SISPRO\Models\Fua;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Negocios\ReglasComunes;
+use App\SIGH\Models\Maestra\Gravedad;
+use App\SIGH\Models\Maestra\TipoAlta;
+use App\SIGH\Models\Enfermeria\Visita;
 use Modules\Caja\Models\FactOrdenBien;
-use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
+use Modules\SISPRO\Models\FuaAtencion;
+use App\SIGH\Models\SIS\SISFuaAtencion;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
-use Modules\Common\Models\SolicitudProcedimientoCab;
-use Modules\ConsultaExterna\Models\AtencionMaterna;
-use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
+use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Farmacia\Models\FarmPreVenta;
-use Modules\Refcon\Models\Referencia;
+use App\SIGH\Models\Maestra\CondicionAlta;
+use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\TipoReferencia;
+use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\DestinoAtencion;
+use App\SIGH\Models\ConsultaExterna\TriajeCe;
+use App\SIGH\Models\Facturacion\ServicioPago;
+use Modules\Enfermeria\Models\NotaEnfermeria;
+use App\SIGH\Models\Facturacion\OrdenServicio;
+use App\SIGH\Models\Maestra\EstadoFacturacion;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
-use Modules\SISPRO\Models\Fua;
-use Modules\SISPRO\Models\FuaAtencion;
-use NumberFormatter;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Facturacion\ServicioDespacho;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
-use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
+use Modules\ArchivoClinico\Models\SolicitudHistoria;
+use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
+use App\SIGH\Models\Maestra\EstadoCuenta;
 use Modules\Refcon\Models\Solicitud as SolicitudRefcon;
+use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
+use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
+use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
+use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
+use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
+use Modules\Enfermeria\Models\SignoVital;
+use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Emergencia\Models\EvolucionActual;
+
+use Modules\His\Models\HisAtencion;
+use Modules\His\Models\OtraActividad;
+use Modules\Refcon\Models\Referencia;
 
 class Atencion extends ModelSIGH
 {
@@ -107,6 +112,8 @@ class Atencion extends ModelSIGH
         'AlturaUterina',
         'EdadGestacionalSemanas',
         'EdadGestacionalDias',
+        'CondicionMaterna',
+        'OrdenExterna',
 
         // (new)
         'IdFua',
@@ -115,6 +122,7 @@ class Atencion extends ModelSIGH
     protected $casts = [
         'FechaIngreso' => 'date',
         'FechaEgreso' => 'date',
+        'FechaUltimaMenstruacion' => 'date',
         'FechaProbableParto' => 'date',
         'FechaParto' => 'date',
         'FechaEgresoAdministrativo' => 'date',
@@ -153,6 +161,8 @@ class Atencion extends ModelSIGH
         'EdadGestacionalSemanas' => 'integer',
         'EdadGestacionalDias' => 'integer',
         'AlturaUterina' => 'float',
+        'CondicionMaterna' => 'integer',
+        'OrdenExterna' => 'boolean',
     ];
 
     protected $appends = [
@@ -214,10 +224,16 @@ class Atencion extends ModelSIGH
         return $this->hasOne(ProgramacionCqx::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function getTieneEgresoAttribute()
+    public function getIdEstadoAttribute()
     {
-        return !!$this->FechaEgreso;
+        return $this->idEstadoAtencion;
     }
+
+    public function setIdEstadoAttribute($value)
+    {
+        $this->attributes['idEstadoAtencion'] = $value;
+    }
+
 
     public function getTipoCondicionALEstabAttribute()
     {
@@ -310,6 +326,21 @@ class Atencion extends ModelSIGH
         return $this->hasMany(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
     }
 
+    public function otrasActividades()
+    {
+        return $this->hasMany(OtraActividad::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function hisAtencion()
+    {
+        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion');//->withDefault();
+    }
+
+    public function admisionProcedimientos()
+    {
+        return $this->hasMany(AdmisionProcedimiento::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function ordenesTerapias()
     {
         return $this->hasMany(OrdenTerapia::class, 'IdAtencion', 'IdAtencion');
@@ -339,7 +370,6 @@ class Atencion extends ModelSIGH
         return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-
     public function movimientoHistoriaClinia()
     {
         return $this->hasOne(MovimientoHistoriaClinica::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -363,6 +393,16 @@ class Atencion extends ModelSIGH
     public function triajeIngreso()
     {
         return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function signosVitalesEnf()
+    {
+        return $this->hasMany(SignoVital::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function ultimosSignosVitalesEnf()
+    {
+        return $this->hasOne(SignoVital::class, 'IdAtencion', 'IdAtencion')->latest('Fecha')->withDefault();
     }
 
     public function origen()
@@ -505,10 +545,19 @@ class Atencion extends ModelSIGH
     {
         return $this->hasOne(AtencionEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
+    public function notaEnfermeria()
+    {
+        return $this->hasMany(NotaEnfermeria::class, 'IdAtencion', 'IdAtencion');
+    }
 
     public function atencionDiagnosticos(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function admisionDiagnosticos(): HasMany
+    {
+        return $this->hasMany(AdmisionDiagnostico::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function atencionDiagnosticosIngreso(): HasMany
@@ -593,6 +642,11 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(SISFuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
     }
 
+    public function atencionV()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion')->withDefault();
+    }
+
     // Interconsultas
     public function solicitudesEspecialidades(): HasMany
     {
@@ -603,6 +657,21 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
     }
+
+    public function estanciaInicial()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')
+            ->orderBy('Secuencia')
+            ->withDefault(['Secuencia' => 1]);
+    }
+
+    public function estanciaFinal()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')
+            ->orderByDesc('Secuencia')
+            ->withDefault();
+    }
+
     public function estanciasDx(): HasMany
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion')->orderBy('Secuencia');
@@ -622,12 +691,16 @@ class Atencion extends ModelSIGH
 
     public function ultimaEstancia()
     {
-        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')
+            ->latest('Secuencia');
     }
 
     public function estanciaActual()
     {
-        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+        return $this->hasOne(EstanciaActual::class, 'IdAtencion', 'IdAtencion')->withDefault();
+        // return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')
+        //     ->orderBy('Secuencia', 'desc')
+        //     ->withDefault();
     }
 
     public function atencionMaterna()
@@ -635,18 +708,31 @@ class Atencion extends ModelSIGH
         return $this->hasOne(AtencionMaterna::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function evolucionActual()
+    public function ultimaEvolucion()
     {
         return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
             ->orderByDesc('SecuenciaEstancia')
-            ->orderByDesc('IdEvolucion');
+            ->orderByDesc('IdEvolucion')
+            ->withDefault();
+    }
+
+    // public function evolucionActual()
+    // {
+    //     return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
+    //         ->orderByDesc('SecuenciaEstancia')
+    //         ->orderByDesc('IdEvolucion');
+    // }
+
+    public function evolucionActual()
+    {
+        return $this->hasOne(EvolucionActual::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function evolucionCero()
     {
         return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
-            ->orderBy('SecuenciaEstancia')
-            // ->orderBy('IdEvolucion')
+            // ->orderBy('SecuenciaEstancia')
+            ->orderBy('IdEvolucion')
         ;
     }
 
@@ -663,6 +749,11 @@ class Atencion extends ModelSIGH
     public function alta()
     {
         return $this->hasOne(Alta::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function atencionAlta()
+    {
+        return $this->hasOne(AtencionAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function evolucionDiagnosticos()
@@ -813,6 +904,11 @@ class Atencion extends ModelSIGH
         return !!$this->FechaEgreso;
     }
 
+    public function getTieneEgresoAttribute()
+    {
+        return !!$this->FechaEgreso;
+    }
+
     public function financiamientoGeneraPago()
     {
         return $this->tipoFinanciamiento->GeneraPago == 1;
@@ -821,6 +917,11 @@ class Atencion extends ModelSIGH
     public function getFechaHoraIngresoAttribute()
     {
         $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y') . ' ' . $this->HoraIngreso);
+        return $fechaHora;
+    }
+    public function getFechaHoraIngreso2Attribute()
+    {
+        $fechaHora = $this->FechaIngreso->format('d/m/Y') . ' ' . $this->HoraIngreso;
         return $fechaHora;
     }
 
@@ -870,7 +971,13 @@ class Atencion extends ModelSIGH
 
     public function getInfoTextAttribute()
     {
-        $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
+        $ServicioActual = $this->ServicioIngreso;
+
+        if($this->EstanciaActual->IdEstancia) {
+            $ServicioActual = $this->EstanciaActual->Servicio;
+        }
+
+
         return implode('',[
             "F.ING:" . $this->FechaHoraIngreso->format('Y-m-d H:i'),
             "(" . $this->tipoFinanciamiento->Descripcion . ")",
@@ -1030,7 +1137,12 @@ class Atencion extends ModelSIGH
         $this->EdadGestacionalDias = $request['Gestante.EdadGestacionalDias'] ?? null;
         $this->FechaParto = $request['Gestante.FechaParto'] ? Carbon::parse($request['Gestante.FechaParto'])->format('d-m-Y') : null;
         $this->FechaProbableParto = $request['Gestante.FechaProbableParto'] ? Carbon::parse($request['Gestante.FechaProbableParto'])->format('d-m-Y') : null;
+        $this->FechaUltimaMenstruacion = $request['Gestante.FechaUltimaMenstruacion'] ? Carbon::parse($request['Gestante.FechaUltimaMenstruacion'])->format('d-m-Y') : null;
         $this->save();
+        $this->Paciente->IdCondicionMaterna = $this->idCondicionMaterna;
+        $this->Paciente->FechaUltimaMenstruacion = optional($this->FechaUltimaMenstruacion)->format('d-m-Y');
+        $this->Paciente->FechaProbableParto = optional($this->FechaProbableParto)->format('d-m-Y');
+        $this->Paciente->save();
 
         // GUARDAR ANTECEDENTES
         $this->Paciente->DatosAdicionales->antecedentes = $request['Antecedentes.Otros'] ?? null;

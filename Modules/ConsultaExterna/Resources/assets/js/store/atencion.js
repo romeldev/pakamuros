@@ -45,12 +45,20 @@ export default {
         odontoEvaluacion: {},
         odontoEvaluacionLoaded: false,
 
+        servicioIngreso:{},
+        servicioIngresoLoaded:false,
+
 
         canNavCe: true,
+
+        otrasActividades: [],
+        otrasActividadesLoaded: false,
     },
 
     getters: {
-        // GET_DEMO: (state) => state.someValue,
+        editable: (state) => {
+            return false
+        },
     },
 
     mutations: {
@@ -100,7 +108,7 @@ export default {
 
         SET_PROCEDIMIENTOS: (state, value) => {
             state.procedimientos = value
-            state.procedimientosLoaded = true
+            state.procedimientosLoaded = true          
         },
 
         SET_CONSULTA: (state, value) => {
@@ -143,6 +151,11 @@ export default {
             state.odontoEvaluacionLoaded = true
         },
 
+        SET_ACTIVIDADES: (state, value) => {
+            state.otrasActividades = value
+            state.otrasActividadesLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -182,6 +195,9 @@ export default {
             state.odontoEvaluacionLoaded = false
 
             state.canNavCe = true
+
+            state.otrasActividades = [], //His
+            state.otrasActividadesLoaded = false //His
         },
     },
 
@@ -221,6 +237,8 @@ export default {
                 commit('SET_ORDENES_TERAPIAS', data.OrdenesTerapias)
                 commit('SET_PROCEDIMIENTOS', data.Procedimientos)
                 commit('SET_ODONTO_EVALUACION', data.OdontoEvaluacion)
+
+                commit('SET_ACTIVIDADES', data.OtrasActividades) //His
             })
         },
 
@@ -345,5 +363,6 @@ export default {
                 return dispatch('fetchHistorial')
             }
         },
+
     },
 }

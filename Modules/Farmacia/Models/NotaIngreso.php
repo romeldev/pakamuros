@@ -104,14 +104,15 @@ class NotaIngreso extends ModelSIGH
     public static function store($request)
     {
         $detalles = $request['Detalles'];
+        $docs = array_unique(Arr::pluck($detalles, 'DocumentoNumero'));
+        $comprobantes = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->get();
         if ($request['IdCuenta'] > 0) {
             $cuenta = Atencion::where('IdCuentaAtencion', $request['IdCuenta'])->first();
             $request['IdPaciente'] = $cuenta->IdPaciente;
             $request['IdFuenteFinanciamiento'] = $cuenta->idFuenteFinanciamiento;
             $request['IdTipoFinanciamiento'] = $cuenta->IdTipoFinanciamiento;
             //valida si existe comprobante de pago
-            $docs = array_unique(Arr::pluck($detalles, 'DocumentoNumero'));
-            $comprobante = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->first();
+            $comprobante = $comprobantes->first();
             if (!empty($comprobante)) {
                 $request['IdComprobantePago'] = $comprobante->IdComprobantePago;
             }
@@ -217,13 +218,19 @@ class NotaIngreso extends ModelSIGH
         $new->IdComprobantePago = 0;
         $new->IdUsuarioAutoriza = auth()->id();
         $new->FechaAutoriza = Carbon::now()->format('Y-m-d H:i:s');
-        $temps = collect([]);
+        $new->LockWeb = 1;
+        $temps = collect();
         foreach ($detalles as $key => $item) {
-            $new->MovNumero = $item['MovNumero'];
-            $new->MovTipo = $item['MovTipo'];
-            $new->idProducto = $item['IdProducto'];
-            $new->CantidadAdevolver = $item['Cantidad'];
-            $new->save();
+            $temp = clone $new;
+            $temp->MovNumero = $item['MovNumero'];
+            $temp->MovTipo = $item['MovTipo'];
+            $temp->idProducto = $item['IdProducto'];
+            $temp->IdTipoSalidaBienInsumo = $item['IdTipoSalidaBienInsumo'];
+            $temp->Lote = $item['Lote'];
+            $temp->FechaVencimiento = $item['FechaVencimiento'];
+            $temp->RegistroSanitario = $item['RegistroSanitario'];
+            $temp->CantidadAdevolver = $item['Cantidad'];
+            $temp->save();
 
             if ($tipoFinanciamiento->GeneraReciboPago) {
                 $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
@@ -245,7 +252,7 @@ class NotaIngreso extends ModelSIGH
                 $bienFinan->save();
             }
 
-            $temps->push($new);
+            $temps->push($temp);
         }
         return $temps;
     }

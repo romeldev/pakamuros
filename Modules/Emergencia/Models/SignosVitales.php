@@ -28,6 +28,7 @@ class SignosVitales extends ModelBase {
         'IdUsuario',
         'FechaCreacion',
         'FechaEdicion',
+        'Pab',
     ];
 
     protected $casts = [
@@ -66,6 +67,7 @@ class SignosVitales extends ModelBase {
         $this->Sato2 = $request->Sato2;
         $this->Fc = $request->Fc;
         $this->Fr = $request->Fr;
+        $this->Pab = $request->Pab;
 
         $this->IdUsuario = auth()->id();
         $this->save();

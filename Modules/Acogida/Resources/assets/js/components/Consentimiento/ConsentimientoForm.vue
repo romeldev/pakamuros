@@ -49,6 +49,7 @@
                                     </div>
                                 </div>
                             </v-card> -->
+<<<<<<< HEAD
                             <!-- <v-col cols="16" sm="12">
                                 <v-text-field dense outlined
                                 type="tel"
@@ -105,6 +106,8 @@
                            ></v-select>
                         </v-col>
                           <v-divider></v-divider>
+=======
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
                             <v-text-field dense outlined
                                 type="tel"
                                 :label="`observaciones`"
@@ -114,7 +117,10 @@
                                 :error-messages="form.errors.get('observaciones')"
                             ></v-text-field>
                             <br>
+<<<<<<< HEAD
                       
+=======
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
                             <v-text-field label="Fecha Registro" hide-details="auto" dense outlined :readonly="readonly"
                              type="date" v-model="form.fecha_registro" :loading="form.busy"
                             :error-messages="form.errors.get('fecha_registro')" :disabled="disabledForm">
@@ -281,8 +287,11 @@ export default {
                 img_huellaPaciente: null,
                 img_huellaTestigo: null,
                 img_huellaEmpleado: null,
+<<<<<<< HEAD
                 NombresAcompanante: null,
                 IdTipoAcompanante: null,
+=======
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
              //   fecha_registro: null,
                 fecha_registro: Moment().format('YYYY-MM-DD'),
                 paciente_id: null,
@@ -305,10 +314,13 @@ export default {
              
                 
             }),
+<<<<<<< HEAD
             meta: {
                 valoresNormales: [],
                 acompañantes: [],
             },
+=======
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
             formCompleted: false,
             headers: [
                 { text: "Nombres.", value: "nombre", sortable: false, "width": "5rem" },
@@ -316,7 +328,13 @@ export default {
                 { text: "", value: "actions", width: 60, aligh: "right" }
             ],
 
+<<<<<<< HEAD
          
+=======
+            meta: {
+                valoresNormales: [],
+            },
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
             loadingMeta: false,
             loadedMeta: false,
 
@@ -340,6 +358,7 @@ export default {
 
             loadingFiliacion: false,
         }
+<<<<<<< HEAD
     },
     mounted() {
         this.getMeta()
@@ -356,6 +375,18 @@ export default {
             
 
         mostrarHuellas(valor) {
+=======
+
+        
+    },
+
+    computed: {  
+        ...mapState({
+            valoresNormales: state => state.repo.maestras.triajeValoresNormales,
+        }),
+         
+            mostrarHuellas(valor) {
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
             this.mostrarHuellasCard = valor;
         },
         
@@ -563,8 +594,11 @@ export default {
                     this.form.fecha_registro = data.data.fecha_registro
                     this.form.ApellidoMaterno = data.data.ApellidoMaterno
                     this.form.ApellidoPaterno = data.data.ApellidoPaterno
+<<<<<<< HEAD
                     this.form.NombresAcompanante = data.data.NombresAcompanante
                     this.IdTipoAcompanante = data.data.IdTipoAcompanante
+=======
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
                     this.form.DNI = data.data.DNI
                     this.form.Nombres = data.data.Nombres
 
@@ -647,6 +681,7 @@ export default {
             }
         },
 
+<<<<<<< HEAD
         // async getMeta() {
         //     try {
         //         this.loadingMeta = true
@@ -668,6 +703,15 @@ export default {
                 const params = { service: 'getMetaConsentimientoForm' }
                 const {data} = await this.form.get('/common', {params})
                 console.log('datos',data)
+=======
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaSignosVitalesForm',
+                }
+                const {data} = await this.form.get('/emergencia/common', {params})
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
                 this.meta = data
                 this.loadedMeta = true
             } catch (error) {
@@ -677,6 +721,10 @@ export default {
             }
         },
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
         async buscarFiliacion(numero) {
             try {
                 this.loadingFiliacion = true

@@ -22,6 +22,7 @@ use Modules\Laboratorio\Http\Resources\v1\OrdenResultResources;
 use Modules\Laboratorio\Models\v1\Area;
 use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
+use Modules\Laboratorio\Models\VPruebas;
 
 class CommonController extends Controller
 {
@@ -132,4 +133,12 @@ class CommonController extends Controller
 
         return ExamenResource::collection($records);
     }
+
+    public function getMetaSelectCargaFuaForm($request)
+    {
+        $data['pruebaOptions'] = VPruebas::displaySelect();
+        return response()->json($data);
+    }
+
+
 }

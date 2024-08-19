@@ -16,8 +16,8 @@
             <v-row class="pa-3">
                 <v-col cols="12" sm="2">
                     <v-text-field outlined clearable dense type="date" label="Periodo"
-                            @keyup.enter="getData()" 
-                            v-model="form.Fecha" 
+                            @keyup.enter="getData()"
+                            v-model="form.Fecha"
                             hide-details="auto"
                         ></v-text-field>
                 </v-col>
@@ -38,16 +38,16 @@
                 </v-col>
 
                 <v-col cols="12" sm="3">
-                    <v-autocomplete outlined dense 
-                        :items="meta.especialidades" 
-                        label="Servicio" 
+                    <v-autocomplete outlined dense
+                        :items="meta.especialidades"
+                        label="Especialidad"
                         v-model="form.EspecialidadId"
                         @change="getData()"
                         hide-details="auto" clearable ></v-autocomplete>
                 </v-col>
-                
+
                 <!--v-col cols="12" sm="3">
-                    <v-autocomplete outlined dense 
+                    <v-autocomplete outlined dense
                         label="Consultorios" v-model="form.IdServicio" hide-details="auto"
                         :error="form.errors.has('IdServicio')" clearable
                         :error-message="form.errors.get('IdServicio')"></v-autocomplete>
@@ -56,9 +56,6 @@
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
-                <template v-slot:[`item.Fecha`]="{ item }">
-                    {{ $moment(item.Fecha).format('DD/MM/YYYY') }}
-                </template>
 
                 <template v-slot:[`item.medico`]="{ item }">
                     {{ item.medico | capitalize }}
@@ -69,9 +66,9 @@
                 </template>
 
                 <template v-slot:[`item.FechaRegistro`]="{ item }">
-                    {{ $moment(item.FechaRegistro+" "+item.HoraRegistro).format('DD/MM/YYYY HH:mm') }}
+                    {{ item.FechaRegistro+" "+item.HoraRegistro }}
                 </template>
-               
+
                 <template v-slot:[`item.GeneraOrdenMedica`]="{ item }">
                     <v-icon small color="green" v-if="item.GeneraOrdenMedica">mdi-check-bold</v-icon>
                 </template>
@@ -110,20 +107,21 @@ export default {
                 Fecha: null,
                 EspecialidadId: null,
                 MedicoId: null,
-     
+
             }),
             medicos: [],
             meta: {
-                especialidades: [],       
-                //upsOptions:[],
+                especialidades: [],
             },
 
             headers: [
                 { text: "Fecha", value: "Fecha" },
-                { text: "Médico", value: "medico" },
+                { text: "Médico", value: "Medico" },
+                { text: "Servicio", value: "Especialidad" },
+                { text: "Consultorio", value: "Servicio" },
                 { text: "Hora Inicio", value: "HoraInicio" },
                 { text: "Hora Fin", value: "HoraFin" },
-                { text: "Ocupado Por", value: "empleado" },
+                { text: "Ocupado Por", value: "Empleado" },
                 { text: "Fecha Registro", value: "FechaRegistro" },
                 { text: "Operación", value: "action", width: 100, align: "center" },
             ],
@@ -152,7 +150,7 @@ export default {
                 this.$toast("error", error.message);
             }
         }
-            
+
     },
 
     async deleteCupo(id){
@@ -160,7 +158,7 @@ export default {
             try {
                 const data= await this.form.get("/externa/cupo-ocupado-delete?id="+id);
                 if (data) {
-                    const index = this.items.findIndex(e => e.Id = id);
+                    const index = this.items.findIndex(e => e.Id == id);
                     if (index>=0) this.items.splice(index,1);
                 }
                 this.$toast("success", 'Registro eliminado!!');
@@ -168,7 +166,7 @@ export default {
                 this.$toast("error", error.message);
             }
         }
-        
+
     },
 
     clickCrud(action='create', item=null) {
@@ -188,10 +186,10 @@ export default {
           params,
         });
 
-        this.items = data.data.data;
-        this.totalItems = data.data.total;        
-        this.pageCount = data.data.last_page;
-        
+        this.items = data.data
+        this.totalItems = data.meta.total
+        this.pageCount = data.meta.last_page;
+
       } catch (error) {
         this.loading = false;
         this.$toast("error", error.message);
@@ -200,7 +198,7 @@ export default {
       }
     },
 
-    
+
     async getMeta() {
         try {
             this.loadingMeta = true;
@@ -214,7 +212,7 @@ export default {
             //this.loadingMeta = false;
         }
     },
-   
+
   },
 }
 

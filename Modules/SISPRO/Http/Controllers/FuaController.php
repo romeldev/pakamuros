@@ -5,6 +5,7 @@ namespace Modules\SISPRO\Http\Controllers;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -31,7 +32,13 @@ class FuaController extends Controller
 
         
         $data = Fua::query()
-        ->with(['Digitador', 'Servicio', 'Estado', 'Atenciones'])
+        ->with([
+            'Digitador',
+            'Servicio',
+            'Estado',
+            'Atenciones',
+            'FuaResponsable.Empleado',
+        ])
         ->when($request->Estado, function($query, $value){
             $query->whereIn('IdEstado', $value);
         })
@@ -215,7 +222,11 @@ class FuaController extends Controller
 
     public function buildData(Request $request)
     {
-        $fua = new Fua(['IdAtencion' => $request->IdAtenciones[0]]);
+
+        $fua = new Fua([
+            'IdAtencion' => $request->IdAtenciones[0],
+            'IdResponsableFinal' => $request->IdResponsableFinal,
+        ]);
         $fua->build();
 
         return new FuaShowResource($fua);
@@ -223,12 +234,15 @@ class FuaController extends Controller
 
     public function listadoPendientesEnvio(BuscarFuaPendienteEnvioRequest $request)
     {
-        $data = Fua::with(['Estado'])
-        ->whereDate('FechaAtencion', '>=' , $request->FechaInicio)
-        ->whereDate('FechaAtencion', '<=' , $request->FechaFin)
-        ->where('IdEstado', EstadoFua::CERRADO)
-        ->get();
+        $desde = Carbon::create($request->FechaInicio)->format('Y-m-d H:i:s');
+        $hasta = Carbon::create($request->FechaFin)->format('Y-m-d H:i:s');
 
+        $data = Fua::with(['Estado'])
+        ->whereRaw("FechaAtencion >= {ts'$desde'}")
+        ->whereRaw("FechaAtencion <= {ts'$hasta'}")
+        ->where('IdEstado', EstadoFua::CERRADO)
+        ->get()
+        ;
         return PaqueteFuaResource::collection($data);
     }
 

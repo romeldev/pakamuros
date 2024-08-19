@@ -41,6 +41,9 @@ class FarmPreVenta extends ModelSIGH
         'FechaCreacion',
         'FechaModificacion',
         'HoraCreacion',
+        'IdFactDocIdent',
+        'DocIdentidadExt',
+        'PacienteExt',
     ];
 
     protected $casts = [
@@ -136,24 +139,26 @@ class FarmPreVenta extends ModelSIGH
         return $this->hasOne(FactOrdenBien::class, 'idPreventa', 'idPreventa')->withDefault();
     }
 
-    public function comprobantePago(){
+    public function comprobantePago()
+    {
         return $this->hasOne(CajaComprobantePago::class, 'IdPreventa', 'idPreventa')->withDefault();
     }
 
-    public function receta(){
+    public function receta()
+    {
         return $this->hasOneThrough(RecetaFarm::class, Venta::class, 'idPreVenta', 'IdReceta', 'idPreventa', 'idReceta');
     }
 
-    public static function storePreVenta($request)
+    public static function storePreVenta($request): FarmPreVenta
     {
         $detalles = $request->Detalles;
         /*graba tabla PreVentas*/
         $preVenta = new FarmPreVenta();
         $preVenta->savePreVenta($request);
-        $preVenta->storeDetalles($detalles);
+        $preVenta->saveDetalles($detalles);
 
         $orden = $preVenta->saveFactOrdenBien($request);
-        $orden->storeDetalles($detalles);
+        $orden->saveDetalles($detalles);
 
         if ($request->IdReceta > 0) {
             $receta = RecetaFarm::find($request->IdReceta);
@@ -165,6 +170,26 @@ class FarmPreVenta extends ModelSIGH
         return $preVenta;
     }
 
+    public function updatePreVenta($request)
+    {
+        $detalles = $request->Detalles;
+        /*graba tabla PreVentas*/
+        $this->savePreVenta($request);
+        $this->saveDetalles($detalles);
+
+        $orden = $this->saveFactOrdenBien($request);
+        $orden->saveDetalles($detalles);
+
+        if ($request->IdReceta > 0) {
+            $receta = RecetaFarm::find($request->IdReceta);
+            $receta->idEstado = 2; //Atendido
+            $receta->save();
+            auditSIGH($receta, 'M', null, 'RecetaCabeceraModificar');
+            $receta->saveDespacho($detalles, $this->idPreventa);
+        }
+        return $this;
+    }
+
     public function savePreVenta($request): FarmPreVenta
     {
         $FechaHoraPrescribe = Carbon::parse($request->FechaHoraPrescribe);
@@ -173,9 +198,12 @@ class FarmPreVenta extends ModelSIGH
         $this->idUsuario = auth()->id();
         $this->idEstadoPreventa = 1;
         $this->FechaHoraPrescribe = $FechaHoraPrescribe->format('Y-m-d H:i:s');
+        $this->IdFactDocIdent = $request->IdFactDocIdent;
+        $this->DocIdentidadExt = $request->DocIdentidadExt;
+        $this->PacienteExt = $request->PacienteExt;
         if (isset($this->idPreventa)) {
             $this->idUsuarioModifica = auth()->id();
-            $this->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
+            $this->FechaModificacion = Carbon::now()->format('d-m-Y H:i:s');
         } else {
             $this->idAlmacen = $request->IdAlmacen;
             $this->idPaciente = $request->IdPaciente;
@@ -196,6 +224,7 @@ class FarmPreVenta extends ModelSIGH
 
     public function saveFactOrdenBien($request): FactOrdenBien
     {
+        if (isset($this->idComprobantePago)) throw new \Exception("La preventa tiene comprobante emitido en caja", 1);
         $this->factOrdenBien->idPuntoCarga = FactOrdenBien::PTO_CARGA_FARM;
         $this->factOrdenBien->IdPaciente = $this->idPaciente;
         $this->factOrdenBien->idCuentaAtencion = $this->idCuentaAtencion;
@@ -219,18 +248,19 @@ class FarmPreVenta extends ModelSIGH
         return $this->factOrdenBien;
     }
 
-    public function storeDetalles($detalles)
+    public function saveDetalles($detalles)
     {
         $many = [];
         foreach ($detalles as $key => $detalle) {
             $many[] = new FarmPreVentaDetalle([
                 'idProducto' => $detalle['IdProducto'],
                 'Cantidad' => $detalle['Cantidad'],
-                'item' => $key,
+                'item' => $key + 1,
                 'Precio' => $detalle['Precio'],
                 'Importe' => $detalle['Total'],
             ]);
         }
+        $this->detalles()->delete();
         $this->detalles()->saveMany($many);
     }
 
@@ -238,9 +268,10 @@ class FarmPreVenta extends ModelSIGH
     {
         $preventa = Self::find($request->IdPreVenta);
         if (!$preventa) throw new \Exception("Preventa no encontrada", 1);
-        if ( $preventa->idEstadoPreventa == EstadoPreventa::ANULADO) throw new \Exception("Preventa ya anulada", 1);
+        if ($preventa->idEstadoPreventa == EstadoPreventa::ANULADO) throw new \Exception("Preventa ya anulada", 1);
+        if (isset($preventa->factOrdenBien->idComprobantePago)) throw new \Exception("Preventa tiene comprobante emitido en caja", 1);
         $preventa->idEstadoPreventa = EstadoPreventa::ANULADO;
-        $preventa->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
+        $preventa->FechaModificacion = Carbon::now()->format('d-m-Y H:i:s');
         $preventa->idUsuarioModifica = auth()->id();
         $preventa->save();
         auditSIGH($preventa, 'E');

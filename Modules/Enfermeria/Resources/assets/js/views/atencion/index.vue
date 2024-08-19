@@ -1,7 +1,7 @@
 <template>
     <div>
         <!-- <Panel class="mt-2" /> -->
-        <AppEnfermeria class="mt-2" />
+        <AppEnfermeria class="mt-0" />
     </div>
 </template>
 

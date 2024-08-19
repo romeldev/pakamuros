@@ -19,6 +19,7 @@ use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
@@ -101,7 +102,8 @@ class BuscarV2Controller extends Controller
         $IdFarmacia = $request->IdFarmacia;
         $SaldoComparador = $request->hideStockZero === 'true' ? '>' : '>=';
 
-        $IdFarmacias = [6, 8, 116, 155, 211];
+        // $IdFarmacias = [6, 8, 116, 155, 211];
+        $IdFarmacias = Almacen::where('idTipoLocales', 'F')->get()->pluck('idAlmacen')->toArray();
 
         // 6	FARMACIA 1 PRINCIPAL-SISMED	F	01	1	04210F01	6	23:59	T
         // 8	FARMACIA 3 HOSPITALIZADOS-SISMED	F	01	1	04210F05	6	23:59	T
@@ -116,7 +118,7 @@ class BuscarV2Controller extends Controller
             if(is_numeric($search)){
                 return $query->where('Codigo', $search);
             }else {
-                return $query->where('Nombre', 'like', "%{$search}%");
+                return $query->where('Nombre', 'like', "{$search}%");
             }
         })
         ->when($buscarSinStock===false, function($q) use($IdFarmacia, $IdFarmacias, $SaldoComparador) {
@@ -245,7 +247,7 @@ class BuscarV2Controller extends Controller
 
 
         $data = CatalogoServicio::query()
-        
+
         ->when($request->IdPuntoCarga=='-2', function($query) {
             $query->whereHas('puntos', function($query) {
                 return $query->where('idPuntoCarga', '<>', PuntoCarga::FARMACIA);
@@ -274,6 +276,7 @@ class BuscarV2Controller extends Controller
                 ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
                 ;
         }])
+        ->where('idEstado',1)
         ->orderBy('Nombre')
         ->withoutAccents2('Nombre as Nombre2')
         ->paginate($request->itemsPerPage?? 10);

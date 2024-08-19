@@ -92,4 +92,32 @@ class FuaProcedimiento extends ModelSISPRO {
 
         return implode('|', $parts);
     }
+
+    public function getTrama()
+    {
+        // 1. Id de la atención a la que pertenece
+        $parts[] = $this->IdFua;
+        // 2. Código CPT del procedimiento
+        $parts[] = $this->Codigo;
+        // 3. Código CPMS del procedimiento
+        $parts[] = $this->CodigoCPMS;
+        // 4. Correlativo del diagnóstico al que pertenece
+        $parts[] = $this->NumeroDx;
+        // 5. Cantidad prescrita
+        $parts[] = $this->CantidadPrescrita;
+        // 6. Cantidad entregada
+        $parts[] = $this->CantidadEjecutada;
+        // 7. Resultado del procedimiento
+        $parts[] = $this->Resultado;
+        // 8. Tipo de documento del profesional que realiza el procedimiento
+        $parts[] = $this->IdTipoDocProf;
+        // 9. Numero de documento del profesional que realiza el procedimiento
+        $parts[] = $this->NroDocProf;
+        // 10. Tipo de personal del salud
+        $parts[] = str_pad($this->IdTipoPersonal, 2, '0', STR_PAD_LEFT);
+        // 11. Especialidad del profesional
+        $parts[] = $this->IdEspecialidad;
+
+        return implode('|', $parts);
+    }
 }

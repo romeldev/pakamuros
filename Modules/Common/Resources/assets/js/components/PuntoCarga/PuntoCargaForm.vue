@@ -171,9 +171,7 @@ export default {
         Descripcion: null,
         IdUPS: null,
         idServicio: null,  
-        TipoPunto: null,
-        NombreUps: null, //aux
-        NombreServicio: null, // aux      
+        TipoPunto: null,     
         GeneraOrdenMedica: false,
       }),
       meta: {
@@ -199,7 +197,6 @@ export default {
     },
     _servicioDepartamento() {
       if (this.form.IdDepartamento) {
-          console.log('filtandooo');
           return this.meta.servicioOptions.filter(x => x.IdDepartamentoId == this.form.IdDepartamento);
       }
 
@@ -207,7 +204,6 @@ export default {
   },
   methods: {
     async open({ action = "create", item = null }) {
-      console.log('item::'+JSON.stringify(item));
       this.upsMsg = false;
       this.form.clear();
       this.form.reset();

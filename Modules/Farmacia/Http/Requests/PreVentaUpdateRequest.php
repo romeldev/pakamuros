@@ -1,0 +1,115 @@
+<?php
+
+namespace Modules\Farmacia\Http\Requests;
+
+use App\SIGH\Models\Common\Atencion;
+use Illuminate\Foundation\Http\FormRequest;
+use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
+use Modules\Farmacia\Rules\StockPuedeDispensarRule;
+
+class PreVentaUpdateRequest extends FormRequest
+{
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        $IsVentaD = $this->TipoVenta === 'D';
+        $IsVentaN = $this->TipoVenta === 'N';
+        $param247 = $this->Parametros->where('IdParametro', 247)->first()->ValorTexto; //MAX_ITEM_TICKET
+        return [
+            // 'MovNumero'               => 'required',
+            'DocumentoNumero'         => 'nullable',
+            'DocumentoIdTipo'         => 'nullable',
+            'EsPreventa'              => 'nullable',
+            'Estado'                  => 'nullable',
+            'FechaCreacion'           => 'nullable',
+            'FuaCodigoPrestacion'     => 'nullable',
+            'IdPreVenta'              => 'nullable',
+            'IdPaquete'               => 'nullable',
+            'IdReceta'                => ['nullable', new RecetaFarmDespachoRule()],
+            'MovNumero'               => 'nullable',
+            'MovTipo'                 => 'nullable',
+            'TipoVenta'               => 'required',
+            #P,D,N
+            'IdTipoFinanciamiento'    => 'required',
+            'IdFuenteFinanciamiento'  => 'nullable',
+            'FuenteFinanciamiento'    => 'nullable',
+            #D
+            'IdPrescriptor'           => $IsVentaD ? 'required' : 'nullable',
+            #P,D,N
+            'IdTipoReceta'            => 'required',
+            'IdDiagnostico'           => 'nullable',
+            #D
+            'IdCuenta'                => $IsVentaD ? 'required' : 'nullable',
+            #D,N(TFINAN 6,10)
+            'IdPaciente'              => $IsVentaD || ($IsVentaN && in_array($this->IdTipoFinanciamiento, [6, 10])) ? 'required' : 'nullable',
+            'IdServicioPaciente'      => $IsVentaD ? 'required' : 'nullable',
+            'AtencionText'            => $IsVentaD ? 'required' : 'nullable',
+            'EstadoCuentaColor'       => $IsVentaD ? 'required' : 'nullable',
+            'NroHistoriaClinica'      => $IsVentaD ? 'required' : 'nullable',
+            'Paciente'                => $IsVentaD ? 'required' : 'nullable',
+            'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
+            'IAFANoCubre'             => 'required',
+            'Despachado'              => 'required',
+            #P,D,N
+            'IdAlmacen'               => 'required',
+            'Detalles'                => 'array|min:1|max:' . $param247,
+            'Detalles.*.IdProducto'   => 'required',
+            'Detalles.*.Cantidad'       => 'required|numeric|gt:0',
+            'Detalles.*.Precio'         => 'required|numeric|gt:0',
+            'Detalles.*.Total'          => 'required|numeric|gt:0',
+        ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            if ($this->FechaHoraPrescribe && $this->IdCuenta) {
+                $cuenta = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
+                if ($this->FechaHoraPrescribe < $cuenta->FechaIngreso) {
+                    $validator->errors()->add('FechaHoraPrescribe', 'No puede ser menor a la fecha de ingreso de la cuenta');
+                }
+            }
+            $this->validateDetallesCantidad($validator);
+        });
+    }
+
+    public function validateDetallesCantidad($validator){
+        $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTAs
+        foreach ($this->Detalles as $key => $detalle) {
+            $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
+            $rule = new StockPuedeDispensarRule($detalle['IdProducto'], $this->IdAlmacen, $saldos, $param220);
+            $rule->passes("Detalles.{$key}.Cantidad", $detalle['Cantidad']);
+            if ($rule->message()) {
+                $validator->errors()->add("Detalles.{$key}.Cantidad", $rule->message());
+            }
+        }
+    }
+
+    public function attributes()
+    {
+        $attr = [
+            "IdPaciente" => "paciente",
+            "IdTipoFinanciamiento" => "Tipo Financiamiento",
+            "IdAlmacen" => "Almacen",
+            "IdProducto" => "Producto",
+            "IdCuenta" => "Cuenta",
+            "IdTipoReceta" => "Tipo Receta",
+        ];
+        foreach ($this->Detalles as $key => $detalle) {
+            $attr["Detalles.{$key}.Cantidad"] = "";
+        }
+        return $attr;
+    }
+
+    public function messages()
+    {
+        return [
+            'FuaCodigoPrestacion.required' => 'No tiene FuaCodigoPrestacion',
+            'FechaHoraPrescribe.before_or_equal' => 'La fecha de prescripción no puede ser mayor a la fecha actual',
+        ];
+    }
+}

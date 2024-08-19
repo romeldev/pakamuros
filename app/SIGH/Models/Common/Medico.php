@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Especialidad;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use Modules\Common\Models\CatalogoEspecialidad;
 
 class Medico extends ModelSIGH {
 
@@ -57,5 +58,10 @@ class Medico extends ModelSIGH {
     public function programacionesMedicas()
     {
         return $this->hasMany(ProgramacionMedica::class, 'IdMedico', 'IdMedico');
+    }
+
+    public function especialidad()
+    {
+        return $this->belongsTo(CatalogoEspecialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
     }
 }

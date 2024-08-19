@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
@@ -11,6 +12,7 @@ use Illuminate\Routing\Controller;
 use Modules\Common\Http\Resources\Select\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Select\EstablecimientoResource;
 use Modules\Common\Http\Resources\Select\ProcedimientosResource;
+use Modules\Facturacion\Models\PuntoCarga;
 
 class SelectController extends Controller
 {
@@ -53,17 +55,30 @@ class SelectController extends Controller
 
     public function procedimientos(Request $request)
     {
-
+        $IdPuntoCarga = $request->IdPuntoCarga;
         if ($request->findId) {
             $data = CatalogoServicio::find($request->findId);
             return new ProcedimientosResource($data);
         }
 
+        if($request->IdServicioIngreso){ // viene de Admisión (cita)
+            $puntoCarga = PuntoCarga::where('idServicio',$request->IdServicioIngreso)->first();
+            $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
+        }
+
+        if($request->IdServicio){ // viene de evoluciones de emergencia
+            $puntoCarga = PuntoCarga::where('idServicio',$request->IdServicio)->first();
+            $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
+        }
+
+        // dd($IdPuntoCarga);
+
+        // 99214
 
         $data = CatalogoServicio::query()
             ->where('EsCPT', 1)
-            ->whereHas('Puntos', function ($q) use ($request) {
-                return $q->where('IdPuntoCarga', $request->IdPuntoCarga);
+            ->whereHas('Puntos', function ($q) use ($IdPuntoCarga) {
+                return $q->where('IdPuntoCarga', $IdPuntoCarga);
             })
             ->whereHas('Precios', function ($q) use ($request) {
                 return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
@@ -79,6 +94,7 @@ class SelectController extends Controller
                 return $q->where('Nombre', 'like', "%{$request->search}%")
                 ->orWhere('Codigo', $request->search);
             })
+            ->where('idEstado',1)
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 

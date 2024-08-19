@@ -16,17 +16,20 @@
                 :loading="loading"
                 height="300px"
             >
+                <template v-slot:[`item.Sort`]="{ item, index }" >
+                    <v-icon @click="moveItem('up', item, index)" :disabled="index==0">mdi-arrow-up-thin</v-icon>
+                    <v-icon @click="moveItem('down', item, index)" :disabled="index+1>=items.length">mdi-arrow-down-thin</v-icon>
+                </template>
+
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
-                <template v-slot:[`item.Codigo`]="{ item }" >
-
-
-                    buscar...
-
+                <template v-slot:[`item.Actions`]="{ item, index }">
+                    <v-btn small icon v-if="!readonly">
+                        <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
+                    </v-btn>
                 </template>
-
             </v-data-table>
 
             <error-message :message="form.errors.get('Diagnosticos')" class="ml-2" />
@@ -41,6 +44,7 @@ export default {
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
         form: { type: Object },
+        readonly: { type: Boolean },
     },
 
     data() {
@@ -49,14 +53,43 @@ export default {
             title: 'DIAGNÓSTICOS',
 
             headers: [
+                { text: 'Ordenar', value: 'Sort', width: 100, align: 'center' },
                 { text: 'Numero', value: 'NumeroDx', width: 100, align: 'center' },
                 { text: 'Codigo', value: 'CodigoDx', width: 100, align: 'center' },
                 { text: 'Descripcion', value: 'Descripcion' },
                 { text: 'Tipo', value: 'TipoDPR', width: 100, align: 'center' },
                 { text: 'I/E', value: 'TipoIE', width: 100, align: 'center' },
+                { text: '', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },
+
+    methods: {
+        removeItem(item, index) {
+            // const index = this.items.findIndex(x => x.CodigoDx == item.CodigoDx)
+            this.items.splice(index, 1)
+        },
+
+        moveItem(action, item, index) {
+            // action: up | down
+            // console.log('moveItem', action, item, index, this.items)
+
+            if (action === 'up' && index > 0) {
+                // Move item up
+                this.form.Diagnosticos.splice(index - 1, 0, item)
+                this.form.Diagnosticos.splice(index + 1, 1)
+            } else if (action === 'down' && index < this.items.length - 1) {
+                // Move item down
+                this.form.Diagnosticos.splice(index + 2, 0, item)
+                this.form.Diagnosticos.splice(index, 1)
+            }
+
+            // calcular nuevo orden dx
+            this.form.Diagnosticos.forEach((dx, key) => {
+                dx.NumeroDx = key + 1
+            })
+        }
+    }
 }
 </script>
 

@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
+use App\Services\TicketGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -54,7 +55,7 @@ class NotaIngresoAlmController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -68,7 +69,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -81,13 +82,15 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             "Movimiento.Destino",
             "Atencion.Cuenta",
         ]);
+        $ingreso->Movimiento->Detalles = $ingreso->Movimiento->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
-            return MPDFClass::makeTicket($html,  70);
+            //return MPDFClass::makeTicket($html,  70);
+            return TicketGenerator::make($html, 80, 90);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
             $mpdf = new MPDFClass(['margin_top' => 22]);
-            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadHeaderView('pdf.common.header_landscape'); // farmacia::layouts.oficio.header
             $mpdf->loadView('farmacia::reports.notaIngreso.oficio', compact('ingreso'));
             if ($usuarioImprime) {
                 $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");
@@ -118,7 +121,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
         isset($request->almacenId) && $query->where('idAlmacenDestino', $request->almacenId);
         isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
         isset($request->conceptoId) && $query->where('idTipoConcepto', $request->conceptoId);
-        isset($request->documentoNumero) && $query->where('DocumentoNumero', $request->documentoNumero);
+        isset($request->documentoNumero) && $query->whereNroDocumento($request->documentoNumero);
         isset($request->idCuenta) && $query->whereHas('notaIngreso', function ($q) use ($request) {
             $q->where('idCuentaAtencion', $request->idCuenta);
         });

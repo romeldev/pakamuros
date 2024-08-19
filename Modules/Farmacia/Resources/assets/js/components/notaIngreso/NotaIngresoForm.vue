@@ -248,12 +248,7 @@
                                 <strong class="primary--text">({{ item.Item ?? index + 1 }})
                                 </strong> {{ item.Nombre }}
                             </span><br>
-                            <ErrorsMsg
-                                :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}`) || form.errors.get('Detalles')" />
-                            <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                v-model="item.Nombre">
-                            </v-text-field> -->
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                         </template>
 
                         <template #TipoSalidaBienInsumo="{ item }">
@@ -286,7 +281,8 @@
 
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                :background-color="detailsColor" v-model="item.Cantidad" @keyup="changeCantidad(item)"
+                                :background-color="(disable.DetallesCant || readonly) ? null : 'blue lighten-5'"
+                                v-model="item.Cantidad" @keyup="changeCantidad(item)"
                                 :readonly="disable.DetallesCant || readonly">
                             </v-text-field>
                         </template>
@@ -305,6 +301,7 @@
                 <v-spacer></v-spacer>
                 <strong>TOTAL: {{ form.Total }}</strong>
             </v-card-actions>
+            <VentaDetallesPorCuenta ref="VentaDetallesPorCuenta" @click:select="handleVentaDetail" />
         </template>
     </CDataForm>
 </template>
@@ -312,9 +309,11 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
+import VentaDetallesPorCuenta from "./VentaDetallesPorCuenta.vue";
 export default {
     components: {
-        BuscarMedicamento
+        BuscarMedicamento,
+        VentaDetallesPorCuenta
     },
     data: () => ({
         title: "FORMULARIO NOTA DE INGRESO FARMACIA",
@@ -398,7 +397,7 @@ export default {
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "Nombre", sortable: false },
+                { text: "Nombre Producto", value: "Nombre", sortable: true },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
@@ -523,7 +522,7 @@ export default {
         async handleBuscarMedicamento({ item }) {
             this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
-            if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
+            // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
@@ -670,8 +669,16 @@ export default {
             this.disable.HC = true;
             if (this.form.IdTipoConcepto == 21) {
                 //DEVOLUCION PACIENTE
-                await this.findMovVentaDetallesPorCuenta();
+                // await this.findMovVentaDetallesPorCuenta();
+                this.$refs.VentaDetallesPorCuenta.open(item.IdCuenta);
             }
+        },
+        handleVentaDetail(detail) {
+            this.disable.Detalles = true;
+            this.disable.DetallesHeaderAdd = false;
+            this.form.Detalles.push(detail);
+            console.log(detail);
+            this.calcTotal();
         },
         handleVentasWithDetails(ventas) {
             this.disable.Detalles = true;
@@ -701,6 +708,7 @@ export default {
                     });
                 }
             }
+            this.calcTotal();
         },
         changeAlmacen(value) {
             this.clearForm();
@@ -828,19 +836,26 @@ export default {
 
         validateForm() {
             this.form.errors.clear();
-            let pass = true;
             //validate only one farmacia
             this.form.Detalles.forEach(x => {
                 if (!this.isNull(x.IdAlmacenOrigen) && x.IdAlmacenOrigen != this.form.IdAlmacenDestino) {
                     this.form.errors.set(`Detalles.${x.idx_xyz}.IdAlmacenOrigen`, 'Debe ser igual que la farmacia destino');
-                    pass = false;
                 }
             });
             if (this.action == 'delete' && this.isNull(this.form.IdMotivoAnulacion)) {
                 this.form.errors.set('IdMotivoAnulacion', 'El motivo de anulación es requerido');
-                pass = false;
             }
-            return pass;
+            return !this.form.errors.any();
+        },
+
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.FechaVencimiento`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
         },
     },
 }

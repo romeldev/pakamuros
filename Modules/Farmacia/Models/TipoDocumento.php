@@ -15,10 +15,12 @@ class TipoDocumento extends ModelSIGH
         "Nombre",
         "Abreviatura",
         "Correlativo",
+        "UniqueInYear"
     ];
 
     protected $casts = [
         "Correlativo" => "integer",
+        "UniqueInYear" => "boolean",
     ];
 
     public function scopeDisplaySelect($query)

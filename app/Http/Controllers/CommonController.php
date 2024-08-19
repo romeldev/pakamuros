@@ -69,13 +69,14 @@ class CommonController extends Controller
 
     private function getFarmInsumos(Request $request)
     {
-        $insumos = FactCatalogoBienesInsumos::query();
-        if ($request->nombre) {
-            $insumos->where('Nombre', 'like', $request->nombre);
-        }
-        if ($request->codigo) {
-            $insumos->where('Codigo', '=', "$request->codigo");
-        }
+        $insumos = FactCatalogoBienesInsumos::query()
+            ->when($request->Parametro, function ($q, $value) {
+                $value = trim($value);
+                return $q->where(function ($q) use ($value) {
+                    $q->where('Nombre', 'like', "$value%")
+                        ->orWhere('Codigo', 'like', "%$value%");
+                });
+            });
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
 
@@ -146,7 +147,7 @@ class CommonController extends Controller
     {
         $hideFutures = $request->hideFutures;
         $atenciones = Atencion::where('IdPaciente', $request->IdPaciente)
-            ->with(['medico','tipoServicio','servicio','datosAdicionales'])
+            ->with(['medico', 'tipoServicio', 'servicio', 'datosAdicionales'])
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc');
         isset($hideFutures) && $hideFutures && $atenciones->whereDate('FechaIngreso', '<=', date('Y-m-d'));
@@ -193,67 +194,77 @@ class CommonController extends Controller
         return  CTratamientoResource::collection($diagnosticos->paginate($request->per_page));
     }
 
-    private function getServicioTipos() {
+    private function getServicioTipos()
+    {
         $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarTodos();
         return response()->json($data);
     }
 
-    private function getDepartamentos() {
+    private function getDepartamentos()
+    {
         $data['departamentos'] = Procedure::DepartamentosSeleccionarTodos();
         return response()->json($data);
     }
 
-    private function getProvinciasPorDepartamento($request) {
+    private function getProvinciasPorDepartamento($request)
+    {
         $data['provincias'] = Procedure::ProvinciasSeleccionarPorDepartamento($request->departamento_id);
         return response()->json($data);
     }
 
-    private function getDistritosPorProvincia($request) {
+    private function getDistritosPorProvincia($request)
+    {
         $data['distritos'] = Procedure::DistritosSeleccionarPorProvincia($request->provincia_id);
         return response()->json($data);
     }
-    private function getCentrosPobladosPorDistrito($request) {
+    private function getCentrosPobladosPorDistrito($request)
+    {
         // Procedure::CentrosPobladosSeleccionarPorDistrito($request->IdDistrito);
         $data['centros_poblados'] = SIGHMasterCentroPoblado::where('IdDistrito', $request->IdDistrito)
             ->get(['IdCentroPoblado', 'Nombre']);
         return response()->json($data);
     }
-    private function getServiciosPorTipoServicio($request) {
+    private function getServiciosPorTipoServicio($request)
+    {
         $conditions = [];
-        if( $request->tipo_estado == sghTipoEstados_sghFiltraAnuladosYactivos) $conditions[] = " idEstado=$request->tipo_estado";
-        if( $request->servicio_tipo_id == sghTipoServicio_sghEmergenciaConsultorios) $conditions[] = " EsObservacionEmergencia=1";
+        if ($request->tipo_estado == sghTipoEstados_sghFiltraAnuladosYactivos) $conditions[] = " idEstado=$request->tipo_estado";
+        if ($request->servicio_tipo_id == sghTipoServicio_sghEmergenciaConsultorios) $conditions[] = " EsObservacionEmergencia=1";
         $filter = "";
-        if(count($conditions)) $filter .= implode(" and ", $conditions);
+        if (count($conditions)) $filter .= implode(" and ", $conditions);
         $data['servicios'] = Procedure::ServiciosSeleccionarPorTipoV2debb(2, $filter);
         return response()->json($data);
     }
-    private function getTiposFormatoSIS($request) {
+    private function getTiposFormatoSIS($request)
+    {
         $data['tipo_formatos'] = ProcedureSIS::TipoFormatoSIS();
         return response()->json($data);
     }
 
-    private function getServicioPorId($request) {
+    private function getServicioPorId($request)
+    {
         $data['servicio'] = Procedure::ServiciosSeleccionarPorId($request->IdServicio);
         return response()->json($data);
     }
 
-    public function consultaReniecApiExt(Request $request) {
+    public function consultaReniecApiExt(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'dni' => 'required|digits:8',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $persona = (array) RENIEC::searchDNI(request()->dni);
-        if(count($persona)) {
-            $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
-        }else {
-            $data = [ 'status' => false, 'source' => 'RENIEC', 'data' => null ];
+        if (count($persona)) {
+            $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona];
+        } else {
+            $data = ['status' => false, 'source' => 'RENIEC', 'data' => null];
         }
         return response()->json($data);
     }
 
 
-    public function getMetaConsultaFiliacionSis(Request $request) {
+    public function getMetaConsultaFiliacionSis(Request $request)
+    {
         $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get();
 
         // $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function($item, $index) {
@@ -267,7 +278,8 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function getMetaSignosVitalesForm($request) {
+    public function getMetaSignosVitalesForm($request)
+    {
         $data['valoresNormales'] = TriajeValorNormal::all();
         return response()->json($data);
     }
@@ -298,7 +310,8 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getUsuariosSelect(){
+    public function getUsuariosSelect()
+    {
         $meta['usuarios'] = User::Activo()->DisplaySelect();
         return response()->json($meta);
     }

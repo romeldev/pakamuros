@@ -152,8 +152,8 @@ class ConsumoCuentaController extends Controller
 
     private function construir_pdf($cabecera, $datos)
     {
-        $pdf = new MPDFClass(["margin_top" => 17, "format" => "A4", "title" => "Reporte de consumo mensual por paciente", "orientation" => "landscape"]);
-        $pdf->loadHeaderView('pdf.farmacia.header_landscape');
+        $pdf = new MPDFClass(["margin_top" => 22, "format" => "A4", "title" => "Reporte de consumo mensual por paciente", "orientation" => "landscape"]);
+        $pdf->loadHeaderView('pdf.common.header_landscape'); //pdf.farmacia.header_landscape
         $pdf->loadView('pdf.farmacia.consumo_cuenta_mensual', compact('cabecera', 'datos'));
         $pdf->stream();
     }

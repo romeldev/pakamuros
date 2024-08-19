@@ -8,24 +8,26 @@
         <v-card-text>
             <v-row>
                 <!-- LogoApp -->
-                <v-col cols="12" sm="4">
+                <!-- <v-col cols="12" sm="4">
                     <InputImage
                         label="App"
                         v-model="form.App"
                     />
-                </v-col>
+                </v-col> -->
                 <!-- LogoHos -->
-                <v-col cols="12" sm="4">
+                <v-col cols="12" sm="6">
                     <InputImage
                         label="Hospital"
                         v-model="form.Hospital"
+                        class="mx-auto"
                     />
                 </v-col>
                 <!-- LogoReg -->
-                <v-col cols="12" sm="4">
+                <v-col cols="12" sm="6">
                     <InputImage
                         label="Region"
                         v-model="form.Region"
+                        class="mx-auto"
                     />
                 </v-col>
             </v-row>

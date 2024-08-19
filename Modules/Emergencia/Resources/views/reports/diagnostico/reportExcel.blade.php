@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Emergencia Ingreso</title>
+    <title>{{$tipoServicio == 'H' ? 'HOSPITALIZACIÓN' : 'EMERGENCIA'}} {{ $filtro == 'I' ? 'INGRESOS' : 'EGRESOS'}}</title>
 </head>
 <body>
 
@@ -14,14 +14,20 @@
     <table width="100%">
         <thead>
             <tr>
-                <th colspan="32" align="center"><strong>{{$tipoServicio == 'H' ? 'HOSPITALIZACIÓN' : 'EMERGENCIA'}} INGRESOS  [ DESDE :{{$fechaInicio}} HASTA : {{$fechaFin}} ]</strong></th>
+                <th colspan="32" align="center"><strong>{{$tipoServicio == 'H' ? 'HOSPITALIZACIÓN' : 'EMERGENCIA'}} {{ $filtro == 'I' ? 'INGRESOS' : 'EGRESOS'}}  [ DESDE :{{$fechaInicio}} HASTA : {{$fechaFin}} ]</strong></th>
             </tr>
             <tr>
                <th colspan="31"></th>
-               <th colspan="8">DX Ingresos</th>
-               <th colspan="8">DX Egresos</th> 
-               <th colspan="8 ">Transferencias</th> 
-               <th colspan="8">Diagnósticos Transferencias</th>
+               <th colspan="8" rowspan="2">DX Ingresos</th>
+               <th colspan="8" rowspan="2">DX Egresos</th> 
+               <th colspan="40">Transferencias</th> 
+               <th colspan="8" rowspan="2">Diagnósticos Transferencias</th>
+            </tr>
+            <tr>
+                <th colspan="31"></th>
+                @foreach (range(1,8) as $item)
+                    <th colspan="5"><strong>T. 0{{$item}}</strong></th>
+                @endforeach
             </tr>
             <tr>
                 <th><strong>#</strong></th>
@@ -65,7 +71,12 @@
                 @endforeach
                  <!-- TRANSFERENCIAS -->
                 @foreach (range(1,8) as $item)
-                    <th><strong>T. 0{{$item}}</strong></th>
+                    <th><strong>Servicio</strong></th>
+                    <th><strong>F. Ingreso</strong></th>
+                    <th><strong>F. Egreso</strong></th>
+                    <th><strong>Medico Deriva</strong></th>
+                    <th><strong>Medico Recibe</strong></th>
+                    
                 @endforeach
                 <!-- TRANSFERENCIAS DX -->
                 @foreach (range(1,8) as $item)
@@ -103,16 +114,33 @@
                     <td>{{ $atencion->cuenta->usuarioCrea->ApellidoPaterno }} {{ $atencion->cuenta->usuarioCrea->ApellidoMaterno }} {{ $atencion->cuenta->usuarioCrea->Nombres }}</td>
                     <td>{{ Carbon::parse($atencion->cuenta->FechaCreacion)->format('d-m-Y H:i:s') }}</td>
                     <td>{{ $atencion->gravedad->Descripcion }}</td>
-                    <td>{{ $atencion->atencionCe->TriajePresion }}</td>
-                    <td>{{ $atencion->atencionCe->TriajeTemperatura }}</td>
-                    <td>{{ $atencion->atencionCe->TriajeSaturacion }}</td>
-                    <td>{{ $atencion->atencionCe->TriajeFrecRespiratoria }}</td>
-                    <td>{{ $atencion->atencionCe->TriajeFrecCardiaca }}</td>
+                    @if ($tipoServicio == 'H')
+                        <td>{{ $atencion->atencionCe->TriajePresion }}</td>
+                        <td>{{ $atencion->atencionCe->TriajeTemperatura }}</td>
+                        <td>{{ $atencion->atencionCe->TriajeSaturacion }}</td>
+                        <td>{{ $atencion->atencionCe->TriajeFrecRespiratoria }}</td>
+                        <td>{{ $atencion->atencionCe->TriajeFrecCardiaca }}</td>
+                    @else
+                        @if ($filtro == 'I')
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Presion }}</td>
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Temp }}</td>
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Sato2 }}</td>
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Fr }}</td>
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Fc }}</td>
+                        @else
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Presion }}</td>
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Temp }}</td>
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Sato2 }}</td>
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Fr }}</td>
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Fc }}</td> 
+                        @endif
+                        
+                    @endif
 
                     <!-- DX INGRESO -->
                     @foreach (range(0,7) as $index)
                         <td>    
-                            @if ( isset($atencion->DiagnosticosIngreso[$index]))
+                            @if ( isset($atencion->AtencionDiagnosticosIngreso[$index]))
                                 {{$atencion->DiagnosticosIngreso[$index]->diagnostico->CodigoCIE10}}
                             @endif 
                         </td>
@@ -120,7 +148,7 @@
                     <!-- DX EGRESO -->
                     @foreach (range(0,7) as $index)
                         <td>    
-                            @if ( isset($atencion->DiagnosticosEgreso[$index]))
+                            @if ( isset($atencion->AtencionDiagnosticosEgreso[$index]))
                                 {{$atencion->DiagnosticosEgreso[$index]->diagnostico->CodigoCIE10}}
                             @endif 
                         </td>
@@ -130,6 +158,32 @@
                         <td>    
                             @if ( isset($atencion->Estancias[$index]))
                                 {{$atencion->Estancias[$index]->servicio->Nombre}}
+                            @endif 
+                        </td>
+                        <td>
+                            @if ( isset($atencion->Estancias[$index]))
+                                {{ $atencion->Estancias[$index]->FechaHoraOcupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraOcupacion)->format('d-m-Y H:i:s') : '' }}
+                            @endif 
+                        </td>
+                        <td>
+                            @if ( isset($atencion->Estancias[$index]))
+                                {{ $atencion->Estancias[$index]->FechaHoraDesocupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraDesocupacion)->format('d-m-Y H:i:s') : '' }}
+                            @endif 
+                        </td>
+                        <td>
+                            @if ( isset($atencion->Estancias[$index]))
+                                @php
+                                    $medicoDeriva = $atencion->Estancias[$index]->medicoEnvia->empleado
+                                @endphp
+                                {{$medicoDeriva->ApellidoPaterno. ' '.$medicoDeriva->ApellidoMaterno.' '.$medicoDeriva->Nombres}}
+                            @endif 
+                        </td>
+                        <td>
+                            @if ( isset($atencion->Estancias[$index]))
+                                @php
+                                    $medicoRecibe = $atencion->Estancias[$index]->medicoRecibe->empleado
+                                @endphp
+                                {{$medicoRecibe->ApellidoPaterno. ' '.$medicoRecibe->ApellidoMaterno.' '.$medicoRecibe->Nombres}}
                             @endif 
                         </td>
                     @endforeach

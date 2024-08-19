@@ -51,7 +51,7 @@ class  ComprobanteStoreRequest extends FormRequest
             "PagoCuenta"                => "required",
             "SubTotal"                  => "required",
             "IGV"                       => "required",
-            "Total"                     => "required|gt:0",
+            "Total"                     => "required",
             "Efectivo"                  => "required",
             "FechaCobranza"             => "nullable",
             "TipoCambio"                => "nullable",

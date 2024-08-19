@@ -155,6 +155,9 @@ export default {
     async onSubmit() {
       try {
         this.saving = true;
+
+            // Verificar si estamos creando un nuevo departamento
+  
         this.form.clear();
 
         const method =
@@ -172,12 +175,22 @@ export default {
         // return
 
         if (this.action == "create") {
+
+          // const dniExistente = this.form.testigos.some(testigo => testigo.dni === this.form.DNI);
+          const nombreExistente = await this.existeNombre(this.form.Nombre);
+          if (nombreExistente) {
+                    // Mostrar un mensaje de error o manejar el caso de DNI duplicado
+                    this.$toast('warning', 'El DNI ya está ingresado.')
+                    return; // Detener la ejecución de la función si el DNI ya existe
+                }
+                const { data } = await this.form.submit(method, url);
           this.$toast("success", "Departamento Registrado!");
           this.$emit("submited", {
             action: this.action,
             item: data.data,
             index: this.index,
           });
+          
         } else if (this.action == "edit") {
           this.$toast("success", "Departamento Actualizado!");
           this.$emit("submited", {
@@ -202,6 +215,16 @@ export default {
         this.saving = false;
       }
     },
+        async existeNombre(nombre) {
+        try {
+            const response = await this.$http.get(`/common/departamentos/buscarNombre?Nombre=${nombre}`);
+            return response.data.success === 'Nombre disponible';
+        } catch (error) {
+            console.error("Error al verificar el nombre existente:", error);
+            return false;
+        }
+    },
+ 
 
     closeForm(){
             this.form.clear()

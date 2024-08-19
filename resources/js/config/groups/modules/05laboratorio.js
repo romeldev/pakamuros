@@ -39,5 +39,11 @@ export default {
             to: { name: "items-plantilla" },
             clave: "LabPlantillas",
         },
+        {
+            icon: "mdi-cogs",
+            title: "CargaFua",   
+            to: {name:"laboratorio.cargafua"},        
+            clave: "LabPlantillas",
+        },
     ],
 };

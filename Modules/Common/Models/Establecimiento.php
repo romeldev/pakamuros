@@ -20,6 +20,7 @@ class Establecimiento  extends ModelSIGH
     protected $primaryKey = 'IdEstablecimiento';
 
     protected $fillable = [
+        'IdEstablecimiento',
         'Codigo',
         'Nombre',
         'IdDistrito',
@@ -45,7 +46,11 @@ class Establecimiento  extends ModelSIGH
         'Horario',
         
         'Tipo',
-     
+
+
+        'DeletedAt',
+        'UpdatedAt',
+        'CreatedAt',
     ];
 
     protected $casts = [
@@ -55,9 +60,9 @@ class Establecimiento  extends ModelSIGH
         'IdDistrito' => 'integer',
         'Estado' => 'integer',
         
-       
-        
-     
+        'DeletedAt' => 'datetime',
+        'UpdatedAt' => 'datetime',
+        'CreatedAt' => 'datetime',
     ];
 
     public function servicio()

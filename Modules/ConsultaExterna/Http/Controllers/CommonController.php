@@ -12,6 +12,7 @@ use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\User;
@@ -20,6 +21,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Validator;
 use Modules\ConsultaExterna\Http\Resources\CitaProgramacionMedicaResource;
+use Modules\ConsultaExterna\Models\HisLab;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
 use Modules\ConsultaExterna\Models\Odonto\NivelConsAzucar;
@@ -109,13 +111,13 @@ class CommonController extends Controller
             ->map(function ($especialidad) {
                 $productos = [];
 
-                if ($especialidad->EspecialidadCe->IdProductoConsulta) {
+                if (optional($especialidad->EspecialidadCe)->IdProductoConsulta) {
                     $productos[] = [
                         'value' => $especialidad->EspecialidadCe->ProductoConsulta->IdProducto,
                         'text' => $especialidad->EspecialidadCe->ProductoConsulta->Codigo . ' - ' . $especialidad->EspecialidadCe->ProductoConsulta->Nombre,
                     ];
                 }
-                if ($especialidad->EspecialidadCe->IdProductoInterconsulta) {
+                if (optional($especialidad->EspecialidadCe)->IdProductoInterconsulta) {
                     $productos[] = [
                         'value' => $especialidad->EspecialidadCe->ProductoInterconsulta->IdProducto,
                         'text' => $especialidad->EspecialidadCe->ProductoInterconsulta->Codigo . ' - ' . $especialidad->EspecialidadCe->ProductoInterconsulta->Nombre,
@@ -128,6 +130,11 @@ class CommonController extends Controller
                     'productos' => $productos,
                 ];
             });
+        
+        $data['empleados'] = Empleado::DisplaySelect();
+        
+        $data['subClasificacionDx'] = SubClasificacionDx::DisplaySelect();
+        
 
         return response()->json(['data' => $data]);
     }
@@ -343,5 +350,10 @@ class CommonController extends Controller
     public function getMetaCuposOcupados($request){
         $data['especialidades'] = Especialidad::DisplaySelect();
         return $data;
+    }
+
+    public function getMetaLabList(){
+        $meta['hisLab']       = HisLab::where('Estado','1')->displaySelect();
+        return response()->json($meta);
     }
 }

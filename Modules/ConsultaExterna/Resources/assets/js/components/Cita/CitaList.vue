@@ -5,7 +5,7 @@
             <th class="border-bottom">HI</th>
             <th class="border-bottom">HF</th>
             <th class="border-bottom">PACIENTE</th>
-            <th class="border-bottom">N°ARCHIVO</th>
+            <!--th class="border-bottom">N°ARCHIVO</th-->
             <th class="border-bottom">N°CUENTA</th>
             <th class="border-bottom">FF</th>
             <th class="border-bottom">F.SOLICITUD</th>
@@ -17,11 +17,11 @@
             <td class="border-bottom">{{ cita.HoraInicio }}</td>
             <td class="border-bottom">{{ cita.HoraFin }}</td>
             <td class="border-bottom">{{ cita.ApellidosNombres }}</td>
-            <td class="border-bottom">{{ cita.NroHistoria }}</td>
+            <!--td class="border-bottom">{{ cita.NroHistoria }}</td-->
             <td class="border-bottom">{{ cita.IdCuenta }}</td>
             <td class="border-bottom">{{ cita.TipoFinanciamiento }}</td>
             <td class="border-bottom">
-                {{ $moment(cita.FechaSolicitud).format('YYYY-MM-DD') + ' ' + cita.HoraSolicitud }}
+                {{ $moment(cita.FechaSolicitud).format('DD-MM-YYYY') + ' ' + cita.HoraSolicitud }}
             </td>
             <td class="border-bottom">{{ cita.UsuarioCrea }}</td>
             <td class="border-bottom text-center">

@@ -19,6 +19,7 @@ use Carbon\Carbon;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 use Modules\Caja\Models\Documento;
+use App\SIGH\Models\Common\Servicio;
 
 class Venta extends ModelSIGH
 {
@@ -130,6 +131,10 @@ class Venta extends ModelSIGH
         return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico');
     }
 
+    public function servicioPaciente(){ //all
+        return $this->belongsTo(Servicio::class, 'IdServicioPaciente','IdServicio');
+    }
+
     public function saveData($request): Venta
     {
         $this->tipoVenta = $request->TipoVenta;
@@ -201,7 +206,7 @@ class Venta extends ModelSIGH
         $this->FactBienesFinanciamientos()->saveMany($many);
     }
 
-    public static function storeVentaDirecta($request): MovSalida
+    public static function storeVentaDirecta($request): Venta
     {
         //HGJ-PENDIENTE POR IMPLEMENTAR
         // $validation = (new ConsistenciaSISRule($request->IdCuenta,$param302, $param326, $request->Detalles))->passes("ConsistenciaSIS",$request->IdCuenta);
@@ -287,7 +292,7 @@ class Venta extends ModelSIGH
             */
         }
 
-        return $farmMov;
+        return $farmMovVta;
     }
 
     public static function anularVenta($request)

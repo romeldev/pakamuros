@@ -42,6 +42,23 @@
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
                         ></span>
+                  
+                        <br>
+                                <label class="grey--text">¿Es gestante? </label>
+                                <div class="form-check">
+                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
+                                    <label class="form-check-label" for="flexRadioDefault1">
+                                      Si
+                                    </label>
+                                  </div>
+                                  <div class="form-check">
+                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
+                                    <label class="form-check-label" for="flexRadioDefault2">
+                                      No
+                                    </label>
+                                  </div>
+                                  
+
                     </v-col>
 
                     <v-col cols="12" sm="7">
@@ -139,8 +156,19 @@
                                     suffix="cm"
                                 ></v-text-field>
                             </v-col>
+                            <!-- Pab -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense outlined
+                                    label="PAB"
+                                    v-model="form.Pab"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Pab')"
+                                    :error-messages="form.errors.get('Pab')"
+                                    suffix="cm"
+                                ></v-text-field>
+                            </v-col>
                             <!-- Fecha -->
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     disabled
                                     type="date"
@@ -189,6 +217,9 @@ import BuscarCuenta from './BuscarCuenta.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAtencion from './InfoAtencion.vue'
 
+
+
+
 import { mapState } from 'vuex'
 
 export default {
@@ -205,6 +236,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            isdisabled: false,
 
             form: new Form({
                 IdCuenta: null,
@@ -218,8 +250,10 @@ export default {
                 Peso: null,
                 Talla: null,
                 SatO2: null,
+                CondicionMaterna: null,
+                Pab: null,
 
-                Fecha: null,
+                Fecha: '01/05/2024',
             }),
 
             meta: {
@@ -240,7 +274,9 @@ export default {
             FR: 8,
             PULSO: 9,
             SAT: 10,
+           
 
+            // paciente: {},
             paciente: {},
             atencion: {},
 
@@ -314,6 +350,12 @@ export default {
                 && this.atencion?.CostoCeroCe===false
         }
     },
+    mounted() {
+    if (this.registro) {
+      this.cargarRegistro();
+    }
+    // this.checkGender();
+  },
 
     methods: {
         clearForm() {
@@ -322,7 +364,9 @@ export default {
             this.paciente = {}
             this.atencion = {}
         },
-        
+        handleChange(value) {
+      //console.log("Nuevo valor:", value);
+    },
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
 
@@ -335,6 +379,11 @@ export default {
             }
             return ''
         },
+        // checkGender() {
+        //     if (this.paciente.sexo === 'Masculino') {
+        //         this.form.CondicionMaterna = 0; // Marca "No" por defecto
+        //     }
+        // },
 
         rangeArr(vn) {
             let range = []
@@ -361,9 +410,40 @@ export default {
             this.form.NroHistoria = paciente.NroHistoria
             this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
 
+            //console.log('busco paciente--->',paciente)
+            
+            let esgestante = paciente.EsGestante; //0 , 1 , null
+            let esmasculino = paciente.Sexo;
+            if (esmasculino === 'Masculino') {
+                this.isdisabled = true; // deshabilita
+                this.form.CondicionMaterna = 0; // Marca "No" por defecto
+            } else {
+                if (esgestante == 1) {
+                    this.isdisabled = true; // deshabilita
+                    this.form.CondicionMaterna = 1;
+                } else if (esgestante == 0) {
+                    this.isdisabled = false; // habilita
+                    this.form.CondicionMaterna = 0;
+                } else {
+                    this.isdisabled = false; // habilita
+                    this.form.CondicionMaterna = null;
+                }
+            }
+
+            // if(esgestante == 1){
+            //     this.isdisabled = true; //deshabilita
+            //     this.form.CondicionMaterna = 1;
+            // }else if(esgestante == 0){
+            //     this.isdisabled = false; //true
+            //     this.form.CondicionMaterna = 0;
+            // }else{
+            //     this.isdisabled = false; //true
+            //     this.form.CondicionMaterna = null;
+            // }
+
 
             if(this.esAtencionSis){
-                this.buscarFiliacion(paciente.NroDocumento)
+                this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
             }
         },
 
@@ -392,6 +472,8 @@ export default {
                     this.form.IdAtencion = item.IdAtencion,
                     this.form.Pulso = item.TriajePulso
                     this.form.Temperatura = item.TriajeTemperatura
+             
+             
 
                     this.form.FrecCardiaca = item.TriajeFrecCardiaca
                     this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
@@ -399,8 +481,34 @@ export default {
                     this.form.Talla = item.TriajeTalla
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
+                    //this.form.CondicionMaterna = item.CondicionMaterna
+                    this.form.Pab = item.TriajePab
+
+                    //console.log('obtengodatosform------>',this.form);
+                    //console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
+ 
+                 
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
+
+                    let esgestante = item.Paciente.EsGestante; //0 , 1 , null
+
+                    if(esgestante == 1){
+                        this.isdisabled = true; //deshabilita
+                        this.form.CondicionMaterna = item.CondicionMaterna;
+                        // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
+                    }else if(esgestante == 0){
+                        this.isdisabled = false; //true
+                        this.form.CondicionMaterna = item.CondicionMaterna;
+                        
+                    }else{
+                        this.isdisabled = false; //true
+                        this.form.CondicionMaterna = item.CondicionMaterna;
+                        // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
+                    }
+
+                    //console.log('paciente--->',item.Paciente.EsGestante)
+                  
                     this.paciente = item.Paciente
 
                     if(this.esAtencionSis){
@@ -408,6 +516,8 @@ export default {
                             this.$refs.InfoFiliacion.fillData(this.atencion.Filiacion)
                         })
                     }
+        
+                    //console.log('this.form--->',this.form)
                 } catch (error) {
                     console.error(error.message)
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')
@@ -416,6 +526,13 @@ export default {
                 }
             }
         },
+        cargarRegistro() {
+      if (this.registro.CondicionMaterna !== undefined) {
+        this.form.CondicionMaterna = this.registro.CondicionMaterna;
+      }
+    },
+
+  
 
         closeForm(){
             if(this.esAtencionSis){
@@ -436,6 +553,11 @@ export default {
             this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
+                // Validar CondicionMaterna
+                if (this.form.CondicionMaterna === null || this.form.CondicionMaterna === undefined) {
+                    this.$toast('warning', 'Debe seleccionar una opción para la condición materna');
+                    return; // Detener la ejecución si no se selecciona CondicionMaterna
+                }
                 this.saving = true
                 this.form.clear()
 
@@ -482,12 +604,12 @@ export default {
         },
 
 
-        async buscarFiliacion(numero) {
+        async buscarFiliacion(numero, tipoDocumento) {
             try {
                 this.loadingFiliacion = true
                 const params = {
                     TipoBusqueda: 'PorDocumento', // PorFiliacion
-                    TipoDocumento: 1, //DNI
+                    TipoDocumento: tipoDocumento,//1, //DNI
                     NroDocumento: numero,
                 }
 

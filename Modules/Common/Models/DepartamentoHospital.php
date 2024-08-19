@@ -1,6 +1,6 @@
 <?php
 namespace Modules\Common\Models;
- 
+
 use App\Models\ModelSIGH;
 
 
@@ -12,9 +12,9 @@ class DepartamentoHospital extends ModelSIGH
     protected $primaryKey = 'IdDepartamento';
 
     protected $fillable = [
-        'Nombre',       
+        'Nombre',
     ];
-    
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
@@ -28,9 +28,9 @@ class DepartamentoHospital extends ModelSIGH
     {
        // $this->IdServicio = $request->IdServicio;
         // $this->IdTipoServicio = $this->Servicio->IdTipoServicio;
-     
+
         $this->Nombre = $request->Nombre;
-       
+
         $this->save();
 
       //  $this->savePuntoCarga($request);
@@ -38,5 +38,8 @@ class DepartamentoHospital extends ModelSIGH
         return $this;
     }
 
+<<<<<<< HEAD
    
+=======
+>>>>>>> 16d0d7238982a2e4ce9c68554dda63569b5e8008
 }

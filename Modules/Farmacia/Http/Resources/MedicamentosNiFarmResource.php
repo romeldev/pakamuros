@@ -25,7 +25,7 @@ class MedicamentosNiFarmResource extends JsonResource
             'FormaFarmaceutica' => $this->FormaFarmaceutica,
             'IdTipoSalidaBienInsumo' => $this->idTipoSalidaBienInsumo,
             'TipoSalida' => $this->tipoSalida->tipo,
-            //'Precio' => $this->precio($TipoPrecioNiNs),
+            'Precio' => $this->precio($TipoPrecioNiNs),
            // 'PrecioUnitario' => $this->precios->PrecioUnitario,
             //'PrecioUnitario' => $this->PrecioUnitario,
             // 'Precio' => $this->PrecioUnitario,

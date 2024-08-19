@@ -8,26 +8,17 @@
 
         <v-card-text class="px-0 py-0" v-if="items.length > 0">
             <v-data-table dense :headers="headers" :items="items" disable-sort disable-filtering disable-pagination
-                show-expand single-expand hide-default-footer :loading="loading" @dblclick:row="dblclick" item-key="IdOrdenPago">
+                show-expand single-expand hide-default-footer :loading="loading" @dblclick:row="dblclick"
+                item-key="IdOrdenPago">
                 <template v-slot:expanded-item="{ headers, item }">
                     <td :colspan="headers.length" class="px-0">
-                        <v-list dense>
-
-                            <template v-for="(detalle) in item.Detalles">
-                                <v-list-item :key="detalle.IdProducto">
-
-                                    <v-list-item-content>
-                                        <v-list-item-title>
-                                            {{ detalle.Nombre }}
-                                        </v-list-item-title>
-                                    </v-list-item-content>
-                                    <!--
-                                    <v-list-item-action>
-                                        <v-chip outlined x-small> Cant: {{ detalle.Cantidad }}</v-chip>
-                                    </v-list-item-action> -->
-                                </v-list-item>
-                            </template>
-                        </v-list>
+                        <table width="100%">
+                            <tbody>
+                                <tr v-for="(detalle, idx) in item.Detalles" :key="idx">
+                                    <td>{{ detalle.Nombre }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </td>
                 </template>
 
@@ -73,8 +64,9 @@ export default {
             title: 'ORDEN - SERVICIO PAGO',
 
             headers: [
-                { text: 'Codigo', value: 'IdOrdenPago' },
+                { text: 'OrdenPago', value: 'IdOrdenPago' },
                 { text: 'Fecha', value: 'FechaCreacion' },
+                { text: 'Comprobante', value: 'Comprobante', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
@@ -93,5 +85,21 @@ export default {
     }
 }
 </script>
+<style scoped>
+th {
+    background-color: #f2f2f2;
+    position: sticky;
+    top: 0;
+    padding-right: 2px;
+}
 
-<style></style>
+td {
+    border-top: thin solid #CECECE;
+    border-bottom: thin solid #CECECE;
+    padding-right: 2px;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+</style>

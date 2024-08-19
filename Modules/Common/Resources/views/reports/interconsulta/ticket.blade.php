@@ -3,7 +3,7 @@
     $atencion = $interconsulta->atencion;
     $paciente = $atencion->paciente;
 @endphp
-@section('documentoSc','TICKET DE INTERCONSULTA')
+@section('documento','TICKET DE INTERCONSULTA')
 @section('top')
 <div>Servicio : Interconsulta</div>
 @endsection

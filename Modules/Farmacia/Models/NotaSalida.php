@@ -36,6 +36,7 @@ class NotaSalida extends MovSalida
                 ->where('TipoMov', 'S')
                 ->where('TipoSuministro', $almacenOrigen->idTipoSuministro)
                 ->where('DocumentoId', $request['DocumentoIdTipo'])
+                ->whereIdTipoConcepto($request['IdTipoConcepto'])
                 ->lockForUpdate()
                 ->first();
             $relMod->DocumentoUltimoNumero = $request['DocumentoNumero'];
@@ -94,11 +95,18 @@ class NotaSalida extends MovSalida
     public function anularNotaIngresoAutomatica($request)
     {
         $date = $this->fechaCreacion->format('Y-m-d H:i:s');
-        $mov = MovIngreso::where('DocumentoNumero', $this->DocumentoNumero)
-            ->where('DocumentoIdtipo', $this->DocumentoIdtipo)
+        $mov = MovIngreso::query()
+            ->where('idAlmacenOrigen', $this->idAlmacenOrigen)
             ->where('idAlmacenDestino', $this->idAlmacenDestino)
-            ->where('Total', $this->Total)
+            ->where('idTipoConcepto', $this->idTipoConcepto)
+            ->where('DocumentoIdtipo', $this->DocumentoIdtipo)
+            ->whereNroDocumento( $this->DocumentoNumero)
             ->where('idUsuario', $this->idUsuario)
+            ->where('Observaciones', $this->Observaciones)
+            // ->where('Total', $this->Total)
+            ->whereYear("fechaCreacion", $this->fechaCreacion->year)
+            ->whereMonth("fechaCreacion", $this->fechaCreacion->month)
+            ->whereDay("fechaCreacion", $this->fechaCreacion->day)
             // ->whereRaw("fechaCreacion = {ts'$date'}")
             ->first();
         if ($mov) {

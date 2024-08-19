@@ -30,18 +30,30 @@ class MovimientoHCResource extends JsonResource
             'IdGrupoMovimiento'=> $this->IdGrupoMovimiento,
             'IdAtencion'=> $this->IdAtencion,
             'paciente'  => $this->paciente,
-            'pacienteNombre' => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
+            'pacienteNombre' => $this->paciente->FullName,
             'origen'    => $this->origen,
             'destino'   => $this->destino,
             'motivo'    => $this->motivo,
             'cita'      => $this->cita,
             "fecha_cita"        => $this->cita ? dateFormat($this->cita->Fecha->format('d-m-Y').' '.$this->cita->HoraInicio, 'd-m-Y H:i') : '',
-            "fecha_solicitud"        => $this->cita ? dateFormat($this->cita->FechaSolicitud->format('d-m-Y').' '.$this->cita->HoraSolicitud, 'd-m-Y H:i') : '',
+            "fecha_solicitud"   => $this->cita ? dateFormat($this->cita->FechaSolicitud->format('d-m-Y').' '.$this->cita->HoraSolicitud, 'd-m-Y H:i') : '',
             'atencion' => $this->atencion,
-            'empleadoTransporte' => $this->empleadoTransporte,
-            'empleadoRecepcion' => $this->empleadoRecepcion,
+            'empleadoTransporte' => [
+                                        [
+                                        'value' => $this->empleadoTransporte->IdEmpleado,
+                                        'text' => $this->empleadoTransporte->ApellidosNombres,
+                                        ]
+                                    ],
+            'empleadoRecepcion' => [
+                                        [
+                                        'value' => $this->empleadoRecepcion->IdEmpleado,
+                                        'text' => $this->empleadoRecepcion->ApellidosNombres,
+                                        ]
+                                    ],
             'empleadoArchivo' =>$this->empleadoArchivo,
-            'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidoPaterno.' '.$this->empleadoArchivo->ApellidoMaterno.' '.$this->empleadoArchivo->Nombres,
+            'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidosNombres,
+
+            
 
         ];
     }

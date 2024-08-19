@@ -16,6 +16,10 @@ class ClasificacionDx extends ModelSIGH {
     const EVOLUCION_MEDICA = 7;
     const INTERCONSULTA = 8;
 
+
+    const INGRESO_EMER_HOSP = 2;
+
+
     protected $fillable = [
         'Descripcion',
     ];

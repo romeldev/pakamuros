@@ -1,14 +1,20 @@
 <template>
-    <div>
-        <Procedimientos
-            :readonly="readonly"
-            :IdAtencion="atencion.IdAtencion"
-            :diagnosticos="diagnosticos"
-            :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
-            :IdPuntoCarga="atencion.IdPuntoCargaSI"
-            :items="procedimientos"
-        />
-    </div>
+    <v-row>
+        <v-col cols="12">
+            <Procedimientos
+                :readonly="!ateCeEditable"
+                :IdAtencion="atencion.IdAtencion"
+                :diagnosticos="diagnosticos"
+                :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                :IdPuntoCarga="atencion.IdPuntoCargaSI"
+                :items="procedimientos"
+                :atencion="atencion"
+                :IdClasificacionDx="1"
+                :HisProgramas="atencion.HisProgramas"            
+            />
+        </v-col>
+
+    </v-row>
 </template>
 
 <script>
@@ -23,16 +29,12 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.externa.atencion.atencion,
+            atencion: (state) => state.externa.atencion.atencion,           
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             procedimientos: (state) => state.externa.atencion.procedimientos,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
+            
         }),
-
-        readonly() {
-            const FechaAtencionValida =  this.atencionFechaExacta? (this.$moment().format('DD/MM/YYYY') == this.$moment(this.atencion.FechaHoraIngreso).format('DD/MM/YYYY')) : true
-            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionesCE', 'Modificar')===true && FechaAtencionValida)
-        },
     },
 }
 </script>

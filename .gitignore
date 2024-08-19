@@ -12,6 +12,9 @@ Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
-.envPrueba
-.envProduccion
 /.idea
+/docker/supervisor/logs/*.log
+/docker/supervisor/logs/*.log.*
+/docker/scheduling/logs/*.log
+/docker/scheduling/logs/*.log.*
+docker-compose.yml

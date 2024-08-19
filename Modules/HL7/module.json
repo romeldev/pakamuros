@@ -1,0 +1,13 @@
+{
+    "name": "HL7",
+    "alias": "hl7",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\HL7\\Providers\\HL7ServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

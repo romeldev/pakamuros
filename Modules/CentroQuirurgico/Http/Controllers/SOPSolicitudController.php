@@ -157,7 +157,7 @@ class SOPSolicitudController extends Controller
         $raw = $solicitud;
         $solicitud = (new SOPSolicitudResource($solicitud))->resolve();
         $diagnosticos = $solicitud['diagnosticos'];
-        $pdf_config = ["margin_top" => 18, "margin_bottom" => 15];
+        $pdf_config = ["margin_top" => 25, "margin_bottom" => 15];
         if (isset($request->tipo) && $request->tipo == 'consentimiento') {
             $pdf = mpdfclass($pdf_config);
             $pdf->loadHeaderView('pdf.common.header_landscape');

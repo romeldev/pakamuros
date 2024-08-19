@@ -5,6 +5,7 @@ namespace Modules\Facturacion\Models;
 use App\Models\ModelSIGH;
 use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
+use Modules\Farmacia\Models\Venta;
 
 class FacturacionBienFinanciamiento extends ModelSIGH {
     use Compoships, HasCompositePrimaryKey;
@@ -39,5 +40,9 @@ class FacturacionBienFinanciamiento extends ModelSIGH {
         'IdUsuarioAutoriza' => 'integer',
         'idEstadoFacturacion' => 'integer',
     ];
+
+    public function venta(){
+        return $this->belongsTo(Venta::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
+    }
 
 }
