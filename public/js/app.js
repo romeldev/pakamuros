@@ -70635,12 +70635,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Descripcion: null
       }),
       meta: {},
-      headers: [
-      //{ text: "ID", value: "IdMovimiento" },
-      {
-        text: "Cuenta",
-        value: "atencion"
-      }, {
+      headers: [{
         text: "Nro Archivo",
         value: "paciente.NroHistoriaClinica"
       }, {
@@ -70661,9 +70656,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: "Motivo",
         value: "motivo.Descripcion"
-      },
-      //{ text: "Observación", value: "Observacion" },
-      {
+      }, {
+        text: "Observación",
+        value: "Observacion"
+      }, {
         text: "Archivador",
         value: "empleadoArchivoNombres"
       }, {
@@ -199632,7 +199628,11 @@ var render = function render() {
       key: "item.destino.Nombre",
       fn: function fn(_ref4) {
         var item = _ref4.item;
-        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.destino.Nombre)) + "\n            ")];
+        return [_c("td", {
+          staticStyle: {
+            "background-color": "#dfe0e3"
+          }
+        }, [_vm._v("\n                    " + _vm._s(_vm._f("capitalize")(item.destino.Nombre)) + "\n                ")])];
       }
     }, {
       key: "item.atencion",

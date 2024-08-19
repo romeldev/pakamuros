@@ -69,7 +69,10 @@
                 </template>
 
                 <template v-slot:[`item.destino.Nombre`]="{ item }">
-                    {{ item.destino.Nombre | capitalize }}
+                    <td style="background-color: #dfe0e3">
+                        {{ item.destino.Nombre | capitalize }}
+                    </td>
+                        
                 </template>
 
                 <template v-slot:[`item.atencion`]="{ item }">
@@ -129,8 +132,6 @@ export default {
             },
 
             headers: [
-                //{ text: "ID", value: "IdMovimiento" },
-                { text: "Cuenta", value: "atencion" },
                 { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
                 { text: "Nro Historia", value: "paciente.NroDocumento" },
                 { text: "Paciente", value: "pacienteNombre" },
@@ -138,7 +139,7 @@ export default {
                 { text: "Origen", value: "origen.Nombre" },
                 { text: "Destino", value: "destino.Nombre" },
                 { text: "Motivo", value: "motivo.Descripcion" },
-                //{ text: "Observación", value: "Observacion" },
+                { text: "Observación", value: "Observacion" },
                 { text: "Archivador", value: "empleadoArchivoNombres" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
