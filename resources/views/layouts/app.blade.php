@@ -55,14 +55,15 @@
             display: flex;
             max-width: 25rem;
             /* background-color: white;*/
-            background-color: rgba(18, 74, 113, 0.8); 
+            /* background-color: rgba(18, 74, 113, 0.8);  */
+            background-color: rgba(18, 74, 113, 0.7);
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
             overflow: hidden;
             z-index: 2;
 
         }
- 
+     
         .login-section,
         .info-section {
             flex: 1;
@@ -90,6 +91,27 @@
             align-items: center; 
         }
         
+        .custom-logo {
+            /* display: block; */
+            display: inline; /* Hace que la imagen se comporte como texto en línea */
+            vertical-align: middle; /* Alinea la imagen verticalmente con el texto */
+
+            margin: 0 5px; /* Espaciado horizontal alrededor de la imagen */
+            font-family: 'Montserrat', Roboto;
+            transform: scale(0.4); /* Escala la imagen al 50% de su tamaño original */
+            transform-origin: center; /* Escala desde el centro */
+            top: -25px; /* Mueve la imagen hacia arriba */
+            height: auto;
+            position: relative;
+
+        }
+        .custom-logo {
+    display: inline; /* Hace que la imagen se comporte como texto en línea */
+    vertical-align: middle; /* Alinea la imagen verticalmente con el texto */
+    width: 20px; /* Ajusta el tamaño del logo según sea necesario */
+    height: auto; /* Mantiene la proporción del logo */
+}
+ 
       
         .login-section h2 {
              margin-left: 70px;

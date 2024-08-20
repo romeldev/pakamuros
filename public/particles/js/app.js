@@ -24,7 +24,8 @@ particlesJS('particles-js',
       },
       "color": {
         // "value": "#ffffff"
-        "value": "#6E7B8B" // color
+        // "value": "#6E7B8B" // color
+       "value": "#0F3B5A"
       },
       "shape": {
         "type": "circle",

@@ -2,14 +2,22 @@
 
 @section('content')
     <div class="login-section">
-
-        <img src="{{ asset('img/logo-pakamurosN.png') }}" alt="Logo">
-
- 
         
-        <h4 style="color: white;font-size: 20px; margin: 2px 0px">Iniciar Sesión</h4>
-        <span style="color: white; font-size: 14px;">Ingrese su usuario y contraseña</span>
-           
+  
+        {{-- <img src="{{ asset('img/logo-pakamuros-s.png') }}" alt="Logo" style="margin-top: 15px;">
+        <h4 style="color: white; font-size: 20px; margin: 0; position: relative; top: -13px; ">PAKAMUROS SOFT</h4> --}}
+        <div style="position: relative; top: 18px;">
+            <img src="{{ asset('img/logo-pakamuros-s.png') }}" alt="Logo" style="display: block; margin: 0 auto 5px; font-family: 'Montserrat', Roboto"/>
+            <h4 style="color: white; font-size: 17px; margin: 0; text-align: center;">PAKAMUROS SOFT</h4>
+          </div>
+
+        <div style="margin-top:20px">
+         <h4 style="color: white;font-size: 20px; margin: 2px 0px; font-family: 'Montserrat', Roboto; ">Iniciar Sesión</h4>
+        {{-- <p style="color: white;font-size: 20px;"> <b>Iniciar Sesión</b></p> --}}
+
+        {{-- <span style="color: white; font-size: 14px;  margin: 2px 0px;">Ingrese su usuario y contraseña</span> --}}
+        <p style="color: white;font-size: 14px; font-family: 'Montserrat', Roboto;">Ingrese su usuario y contraseña</p>
+        </div>
         {{-- <br> --}}
 
 
@@ -18,7 +26,7 @@
 
             <input id="email" placeholder="Usuario" type="text" class="username @error('email') is-invalid @enderror"
                 name="email" value="" required autocomplete="email" autofocus onfocus="this.select()"
-                style="padding-left: 40px; border-radius: 10px;">
+                style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', Roboto;">
 
             @error('email')
                 <span class="invalid-feedback" role="alert">
@@ -28,7 +36,7 @@
 
             <input id="password" placeholder="Contraseña" type="password" class=" @error('password') is-invalid @enderror"
                 name="password" required value="" autocomplete="current-password"
-                style="padding-left: 40px; border-radius: 10px;">
+                style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', Roboto;">
 
             @error('password')
                 <span class="invalid-feedback" role="alert">
@@ -40,7 +48,7 @@
             {{-- <input id="email" class="username" type="text" name="username" placeholder="Usuario" required> --}}
             {{-- <input id="password" type="password" name="password" placeholder="Contraseña" required> --}}
             <br>
-            <button type="submit">INICIAR SESIÓN</button>
+            <button type="submit"  style=" font-family: 'Montserrat', Roboto;">INICIAR SESIÓN</button>
 
 
             @if (Route::has('password.request'))
@@ -54,13 +62,17 @@
         </form>
         <div style="margin-top:20px">
 
-            <p style="color: white;font-size: 13px;"> Software de Gestión Hospitalaria
+            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto;"> Software de Gestión Hospitalaria
 
             </p>
-            <p style="color: white;font-size: 16px;"> <b>Pakamuros Soft Version 7.3.9</b>
+            <p style="color: white;font-size: 16px; font-family: 'Montserrat', Roboto;"> <b>V. 7.3.9</b>
             </p>
-            <p style="color: white;font-size: 13px;">Hospital II - 2 General - Jaén
+            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto;">Desarrollado por: Hospital II - 2 General - Jaén
             </p>
+            <img src="{{ asset('img/crght.png') }}" class="custom-logo"/> 
+            {{-- <b style="display: inline; vertical-align: middle;">Copy</b>
+            <img src="{{ asset('img/crght.png') }}" class="custom-logo" style="display: inline; vertical-align: middle;"/>
+            <b style="display: inline; vertical-align: middle;">ght</b> --}}
 
 
 
@@ -68,8 +80,6 @@
 
     </div>
     <div class="info-section">
-        <div class="login-section">
-            <img src="{{ asset('img/logoHospi.png') }}" alt="Logo">
-        </div>
+            <img src="{{ asset('img/logoHospi.png') }}" alt="Logo" style="width:200px">
     </div>
 @endsection
