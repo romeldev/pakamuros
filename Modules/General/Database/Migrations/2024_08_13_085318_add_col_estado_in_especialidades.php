@@ -20,7 +20,7 @@ class AddColEstadoInEspecialidades extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('Especialidades', function (Blueprint $table) {
-            if(!Schema::connection('sigh')->hasColumn('Especialidades','Estado')){
+            if(Schema::connection('sigh')->hasColumn('Especialidades','Estado')){
                 $table->dropColumn('Estado');
             }
         });

@@ -1,15 +1,24 @@
 <template>
     <v-dialog v-model="dialog" scrollable width="700" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
-            <v-card-title>
-                <v-icon left>{{icon}}</v-icon>
-                {{ title }}
+            <v-card-title class="d-flex align-center justify-space-between">
+                <div class="d-flex">
+                    <v-tabs v-model="tab" class="tabs-container">
+                    <v-tab class="tab-item">
+                        <v-icon left>{{ icon }}</v-icon>
+                        {{ title }}
+                    </v-tab>
+                    <v-tab v-if="form.Reportado" class="tab-item">REPORTADO</v-tab>
+                    </v-tabs>
+                </div>
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text>
+                <v-tabs-items v-model="tab">
+                    <v-tab-item>
                 <v-row>
                     <!-- DATOS HISTORIA -->
                     <v-col cols="12" sm="8">
@@ -391,8 +400,20 @@
                         />
                     </v-col>
                 </v-row>
+                </v-tab-item>
+                <v-tab-item>
+                    <v-col cols="12">
+                            <ReporteBloqueoPaciente v-if="form.IdPaciente" ref="reportePaciente" 
+                                :IdPaciente="form.IdPaciente"
+                                :Paciente="form.data()"
+                                :headers="headersReporte"
+                                @getPaciente="setPaciente" 
+                                 />
+                        </v-col>
+                </v-tab-item>
+                </v-tabs-items>
             </v-card-text>
-            <v-card-actions>
+            <v-card-actions v-if="tab==0">
                 <v-alert shaped color="orange lighten-1" dense class="text-caption mb-0 font-weight-bold" icon="mdi-eye">
                     Nota: Las consultas reniec estan siendo auditadas por usuario.
                 </v-alert>
@@ -423,6 +444,9 @@ import PacienteUbigeo from './PacienteUbigeo.vue'
 import PacienteTutor from './PacienteTutor.vue'
 
 export default {
+    props: {
+        closeModalSave: { type: Boolean, default: true },
+    },
     components: {
         PacienteUbigeo,
         PacienteTutor,
@@ -435,7 +459,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-
+            tab: 0,
             form: new Form({
                 IdPaciente: null,
 
@@ -518,6 +542,7 @@ export default {
 
                 Imagen: null,
                 Firma: null,
+                Reportado: null,
             }),
 
             meta: {
@@ -551,6 +576,17 @@ export default {
 
 
             updatingReniec: false,
+            headersReporte: [
+                { text: 'Fecha', value: 'FechaRegistro' },
+                { text: 'Observación', value: 'Observacion' },
+                //{ text: 'Solicita', value: 'UsuarioCrea' },
+                //{ text: 'Autoriza', value: 'UsuarioAutoriza' },
+                //{ text: 'Resuelve', value: 'UsuarioResuelve' },
+                { text: 'Respuesta', value: 'Respuesta' },
+                { text: 'Estado', value: 'Estado' },
+                { text: '', value: 'Atender' },
+                //{ text: '', value: 'actions' },
+            ],
         }
     },
 
@@ -707,6 +743,7 @@ export default {
         },
 
         open({action='create', item=null, payload=null}){
+            this.tab = 0
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -808,6 +845,11 @@ export default {
             } finally {
                 this.saving = false
             }
+        },
+
+        setPaciente(paciente){
+            this.form.Reportado = paciente.Reportado
+            this.$emit('submited', {action: this.action, item: paciente })
         }
     }
 }

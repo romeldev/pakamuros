@@ -61,6 +61,16 @@
                                 Tel:
                                 {{ Paciente.Telefono}}
                             </v-col>
+                            <v-col cols="12" v-if="Paciente.Reportado">
+                                <v-chip
+                                    text-color="white"
+                                    small
+                                    label
+                                    color="pink"
+                                    >
+                                    REPORTADO
+                                </v-chip>
+                            </v-col>
                         </v-row>
                     </v-col>
                     <v-col cols="12" sm="4">

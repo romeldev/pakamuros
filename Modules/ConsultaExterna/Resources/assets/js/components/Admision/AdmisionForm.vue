@@ -633,7 +633,7 @@
                 </div>
 
                 <v-btn color="primary"
-                    v-if="action=='create'"
+                    v-if="action=='create' && !form.Paciente.Reportado"
                     @click="onSubmit()"
                     :loading="saving"
                 >
@@ -745,6 +745,7 @@ export default {
                     NumeroArchivo: null,
                     Imagen: null,
                     Telefono: null,
+                    Reportado: null
                 },
 
                 Filiacion: {
@@ -969,7 +970,7 @@ export default {
             this.form.Filiacion.CodigoAsegurado = null
         },
 
-        setPaciente(data) {
+        setPaciente(data) {          
             const beforeIdPaciente = this.form.Paciente.IdPaciente
 
             this.form.Paciente.IdPaciente = data.IdPaciente
@@ -987,6 +988,7 @@ export default {
 
             this.form.IdTipoEdad = data.IdTipoEdad
             this.form.Edad = data.Edad
+            this.form.Paciente.Reportado = data.Reportado
             // TODO: consultar si tiene sis
             if(beforeIdPaciente!=data.IdPaciente){
                 this.form.Filiacion.IdSiaSis = null
@@ -1003,6 +1005,13 @@ export default {
             }
 
             this.getHistorial(this.form.Paciente.IdPaciente)
+            
+            if(data.Reportado){
+                this.$store.dispatch("SWAL_MESSAGE", {
+                    title: "PACIENTE REPORTADO",
+                    message: 'Para registrar la cita, primero resolver reportes',
+                    });
+            }
         },
 
         async open({action, item=null}) {

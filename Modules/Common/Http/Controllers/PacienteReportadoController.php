@@ -2,12 +2,14 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\PacienteReportadoRequest;
 use Modules\Common\Http\Resources\PacienteReportadoResource;
 use Modules\Common\Models\PacienteReportado;
+use Modules\Emergencia\Http\Resources\PacienteResource;
 
 class PacienteReportadoController extends Controller
 {
@@ -70,5 +72,19 @@ class PacienteReportadoController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function pacienteUpdate(Request $request){
+
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $paciente = tap(Paciente::find($request->IdPaciente))->update(['Reportado' => $request->Reportado]);
+            DB::connection('sigh')->commit();
+            return PacienteResource::make($paciente);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+
     }
 }

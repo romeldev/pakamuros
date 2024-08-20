@@ -63,7 +63,6 @@ class PacienteReportado extends ModelBase {
             $this->IdUsuarioCrea    = userId();
             $this->FechaRegistro    = now();
         }
-        
         $this->IdUsuarioAutoriza    = $request->IdUsuarioAutoriza;
         $this->IdUsuarioResuelve    = $request->IdUsuarioResuelve;
         $this->FechaResolucion      = $request->FechaResolucion;

@@ -1,20 +1,37 @@
 <template>
+    <div>
     <v-data-table
         :headers="headers"
         :items="items"
-        :items-per-page="5"
+        :items-per-page="10"
         class="elevation-1"
+        :loading="loading"
     >
         <template v-slot:[`item.Estado`]="{ item }" >
-            <v-icon v-if="!item.Estado" color="green" small>mdi-check-bold</v-icon>
-            <!--v-icon v-if="!item.Estado" color="red" small>mdi-close-thick</v-icon-->
+            <!--v-icon v-if="!item.Estado" color="green" small>mdi-check-bold</v-icon-->
+            <v-chip class="ma-2" small text-color="white"
+                :color=" item.Estado == '1' ? 'default' : (item.Estado == '2' ? 'green' : 'orange' )"
+            >
+               {{ item.Estado == '1' ? 'Registrado' : (item.Estado == '2' ? 'Resuelto' : 'No Resuelto' )}}
+            </v-chip>
         </template>
         <template v-slot:[`item.UsuarioCrea`]="{ item }" >
             {{ item.UsuarioCrea | capitalize }}
         </template>
-        <template v-slot:[`item.actions`]="{ item }">
+        <template v-slot:[`item.UsuarioAutoriza`]="{ item }" >
+            {{ item.UsuarioAutoriza | capitalize }}
+        </template>
+        <template v-slot:[`item.UsuarioResuelve`]="{ item }" >
+            {{ item.UsuarioResuelve | capitalize }}
+        </template>
+        <template v-slot:[`item.Atender`]="{ item }" >
+            <v-btn icon small @click="$refs.AtenderReporte.open(item)">
+                <v-icon small>mdi-account-edit</v-icon>
+            </v-btn>
+        </template>
+        <template v-slot:[`item.actions`]="{ item }" >
             <v-menu offset-y>
-                <template v-slot:activator="{ on, attrs }">
+                <template v-slot:activator="{ on, attrs }" v-if="item.IdUsuarioCrea == $user().IdEmpleado">
                     <v-btn icon small v-bind="attrs" v-on="on">
                         <v-icon small>mdi-cog</v-icon>
                     </v-btn>
@@ -23,7 +40,7 @@
                     <!--v-list-item @click="saveData('show', item)">
                         <v-list-item-title>Ver</v-list-item-title>
                     </v-list-item-->
-                    <v-list-item @click="saveData('edit', item)">
+                    <v-list-item @click="$emit('update',item)">
                         <v-list-item-title>Editar</v-list-item-title>
                     </v-list-item>
                     <v-list-item @click="saveData('delete', item)">
@@ -34,15 +51,20 @@
 
         </template>
     </v-data-table>
+    <AtenderReporte ref="AtenderReporte" @saveData="saveData" />
+</div>
 </template>
 
 <script>
+import AtenderReporte from '@moduleArchivo/components/Paciente/AtenderReporte.vue'
 export default {
-
+    components:{
+        AtenderReporte
+    },
     props: {
-        IdPaciente: {
-            type: Number,
-        },
+        IdPaciente: {type: Number},
+        headers: { type: Array, default: [] },
+        Paciente: { type: Object}
 
     },
 
@@ -56,7 +78,6 @@ export default {
             dialog: false,
             form: new Form({
                 Id: null,
-                TipoBusqueda: null,
                 IdPaciente: null, 
                 Observacion: null,
                 IdUsuarioAutoriza: null,
@@ -64,16 +85,6 @@ export default {
             }),
 
             items: [],
-
-            headers: [
-                { text: 'Fecha', value: 'FechaRegistro' },
-                { text: 'Observacion', value: 'Observacion' },
-                { text: 'Solicita', value: 'UsuarioCrea' },
-                { text: 'Resuelve', value: 'UsuarioResuelve' },
-                { text: 'Respuesta', value: 'Respuesta' },
-                { text: 'Estado', value: 'Estado' },
-                { text: '', value: 'actions' },
-            ],
             action: null,
         }
     },
@@ -88,70 +99,87 @@ export default {
                 this.loading = true
                 this.items = []
                 const params = {
-                    'IdPaciente': this.IdPaciente
+                    'IdPaciente': this.Paciente.IdPaciente
                 }
                 const {data} = await this.form.get('/common/paciente-reportado-historial', {params})
                 this.items = data.data
                 
             } catch (error) {
                 this.$toast('error', error.message)
+                //this.$refs
             } finally {
                 this.loading = false
             }
         },
 
-        /*action(action, item){
-
-            if (action == 'create') {
-                this.items.push(item)
-            }else if('edit'){
-                const index = this.items.findIndex(x => x.Id==item.Id)
-                this.items.splice(index, 1, item)
-            }else if('delete'){
-                const index = this.items.findIndex(x => x.Id==item.Id)
-                this.items.splice(index, 1)
-            }
-        },*/
-
         async saveData(action='create', item=null, form=null) {
+            
             try {
                 this.action = action
-                this.form = form ?? this.form
-                //console.log('action::'+this.action);
+                this.form = form ?? this.form                               
+                const Id = this.action == 'delete' ? item.Id : form.Id              
+                const method = this.action=='edit'? 'PATCH': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${Id}`
                 
-                const params = {
-                    ...this.form.data()
-                }
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${item.Id}`
                 const {data} = await this.form.submit(method, url)
-                //console.log('data::'+JSON.stringify(data));
-                
-                //this.$refs.reportePaciente.action(this.action, data.data)
 
                 if (this.action == "create") {
                     this.items.push(data.data)
                 }else if(this.action == "edit"){
-                    const index = this.items.findIndex(x => x.Id==item.Id)
-                    this.items.splice(index, 1, item) 
-                }else{
+                    const index = this.items.findIndex(x => x.Id==form.Id)
+                    this.items.splice(index, 1, data.data)
+                }else if(this.action == 'delete'){
                     const index = this.items.findIndex(x => x.Id==item.Id)
                     this.items.splice(index, 1)
+                }              
+                
+                if (!this.verificaReportes()) {
+                    if (this.Paciente.Reportado) {
+                        await this.updatePaciente(0)
+                    }
+                    
+                }else{
+                    if (!this.Paciente.Reportado) {
+                        await this.updatePaciente(1)
+                    }
                 }
                 
-                //const {data} = await this.form.post(this.apiResource,{params})
+                this.$emit('response',this.action,data.data)
+                
+                
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Error al obtener los meta datos')
+                if (error.response && error.response.status != 422) {
+                    this.$toast("error", error.message);
+                }
             } finally {
                 //this.loadingMeta = false
             }
         },
 
+        verificaReportes(){
+            return this.items.some(item => item.Estado == 1)
+        },
+
+        async updatePaciente(reportado){
+            try {
+                const params = {
+                    IdPaciente: this.Paciente.IdPaciente,
+                    Reportado: reportado
+                }
+                const {data} = await axios.post(this.apiResource+'/update', params)
+                this.$emit('getPaciente',data.data)
+                
+            } catch (error) {
+                this.$toast("error", 'Error al actualizar paciente: '+error.message);
+            }
+        }
+
     }
 }
 </script>
 
-<style>
-
+<style scoped>
+    /*th {
+        text-align: center !important;
+    }*/
 </style>

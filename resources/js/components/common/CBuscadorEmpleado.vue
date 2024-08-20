@@ -11,6 +11,8 @@
             @change="empleadoChange()"
             @keyup="buscarEmpleado($event)"
             prepend-inner-icon="mdi-account-search"
+            :error="error"
+            :error-messages="errorMessages"
         >
         </v-autocomplete>
     </v-card>
@@ -23,7 +25,9 @@ export default {
     props:{
         label: { type: String, default: '' },
         opcional: { type: String, default: '' },
-        empleado: { type: Array, default: []}
+        empleado: { type: Array, default: []},
+        error: { type: Boolean },
+        errorMessages: { type: String },
     },
 
     data() {

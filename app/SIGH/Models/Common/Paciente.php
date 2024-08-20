@@ -103,6 +103,7 @@ class Paciente extends ModelSIGH
         'IdCondicionMaterna',
         'FechaUltimaMenstruacion',
         'FechaProbableParto',
+        'Reportado',
 
     ];
 
@@ -139,6 +140,7 @@ class Paciente extends ModelSIGH
         'IdCondicionMaterna' => 'integer',
         'FechaUltimaMenstruacion' => 'date',
         'FechaProbableParto' => 'date',
+        'Reportado' => 'boolean'
     ];
 
     public function scopeDisplaySelect($builder)

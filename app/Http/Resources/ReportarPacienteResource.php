@@ -35,6 +35,7 @@ class ReportarPacienteResource extends JsonResource
             'Telefono' => $this->Telefono,
             'DireccionDomicilio' => $this->DireccionDomicilio,
             'NroHistoriaClinica' => $this->NroHistoriaClinica,
+            'Reportado' => $this->Reportado,
 
 
 

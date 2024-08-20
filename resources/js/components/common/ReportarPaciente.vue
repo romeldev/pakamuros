@@ -19,20 +19,20 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- TipoConsulta -->
-                    <v-col cols="12">
+                    <v-col cols="12" class="mt-1">
                         <CBuscadorPaciente @selected="selected" />
                     </v-col>
                     <!-- ApellidoPaterno -->
                     <v-col cols="12">
                         <v-card v-if="paciente" class="mx-auto" max-width="700"
                             style="background-color: #f3f3f3; margin-bottom: 12px; margin-top: 5px;">
-                            <v-icon
+                            <!--v-icon
                                 @click="cerrar"
                                 class="close-icon"
                                 style="position: absolute; top: 8px; right: 8px; cursor: pointer;"
                             >
                                 mdi-close
-                            </v-icon>
+                            </v-icon-->
                             <v-row class="ml-1">
                                 <v-col class="pb-1">
                                     <strong class="color">Paciente:</strong> {{ paciente.ApellidosNombres | capitalize }}
@@ -70,6 +70,8 @@
                                         v-model="form.Observacion"
                                         label="Observacion"
                                         hide-details="auto"
+                                        :error="form.errors.has('Observacion')"
+                                        :error-messages="form.errors.get('Observacion')"
                                     ></v-textarea>
                                 </v-col>
                             </v-row>
@@ -78,53 +80,31 @@
                         <v-col cols="6">
                             <v-row>
                                 <v-col cols="12" class="pb-0">
-                                    <CBuscadorEmpleado @selected="selectedAutoriza" 
+                                    <CBuscadorEmpleado @selected="selectedAutoriza"
+                                        v-model="form.IdUsuarioAutoriza"
                                         label="Autorizado por" 
                                         opcional="R"
-                                        :empleado="[]" />
+                                        :empleado="empleadoAutoriza"
+                                        :error="form.errors.has('IdUsuarioAutoriza')"
+                                        :error-messages="form.errors.get('IdUsuarioAutoriza')" 
+                                        />
                                 </v-col>
                                 <v-col cols="12">
                                     <v-btn block color="blue-grey" 
                                         class="ma-2 white--text"
-                                        @click="$refs.reportePaciente.saveData('create',null,form)">
-                                        Registrar
+                                        @click="$refs.reportePaciente.saveData(action,null,form)">
+                                        {{ action == 'edit' ? 'Actualizar' : 'Registrar' }}
                                     </v-btn>
                                 </v-col>
                             </v-row>                      
                         </v-col>
                         <v-col cols="12">
-                            <ReporteBloqueoPaciente v-if="paciente" ref="reportePaciente" :IdPaciente="form.IdPaciente" />
-                            <!--v-data-table
-                                :headers="headers"
-                                :items="items"
-                                :items-per-page="5"
-                                class="elevation-1"
-                            >
-                                <template v-slot:[`item.Estado`]="{ item }" >
-                                    <v-icon v-if="!item.Estado" color="green" small>mdi-check-bold</v-icon>
-                                </template>
-                                <template v-slot:[`item.UsuarioCrea`]="{ item }" >
-                                    {{ item.UsuarioCrea | capitalize }}
-                                </template>
-                                <template v-slot:[`item.actions`]="{ item }">
-                                    <v-menu offset-y>
-                                        <template v-slot:activator="{ on, attrs }">
-                                            <v-btn icon small v-bind="attrs" v-on="on">
-                                                <v-icon small>mdi-cog</v-icon>
-                                            </v-btn>
-                                        </template>
-                                        <v-list dense>
-                                            <v-list-item @click="saveData('edit', item)">
-                                                <v-list-item-title>Editar</v-list-item-title>
-                                            </v-list-item>
-                                            <v-list-item @click="saveData('delete', item)">
-                                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
-                                            </v-list-item>
-                                        </v-list>
-                                    </v-menu>
-
-                                </template>
-                            </v-data-table-->
+                            <ReporteBloqueoPaciente v-if="paciente" ref="reportePaciente" 
+                                :IdPaciente="form.IdPaciente"
+                                :Paciente="paciente" 
+                                @update="update"
+                                @response="response" 
+                                :headers="headers"/>
                         </v-col>
                         
 
@@ -167,16 +147,19 @@ export default {
                 
             }),
             paciente: null,
+            empleadoAutoriza: [],
 
             items: [],
+            action: 'create',
 
             headers: [
                 { text: 'Fecha', value: 'FechaRegistro' },
-                { text: 'Observacion', value: 'Observacion' },
+                { text: 'Observación', value: 'Observacion' },
                 { text: 'Solicita', value: 'UsuarioCrea' },
+                { text: 'Autoriza', value: 'UsuarioAutoriza' },
                 { text: 'Resuelve', value: 'UsuarioResuelve' },
                 { text: 'Respuesta', value: 'Respuesta' },
-                { text: 'Estado', value: 'Estado' },
+                { text: 'Estado', value: 'Estado', width: 100, align: 'center' },
                 { text: '', value: 'actions' },
             ],
         }
@@ -185,15 +168,19 @@ export default {
     methods: {
 
         async selected(idPaciente){
-
-            this.form.IdPaciente = idPaciente
-            this.form.TipoBusqueda = 'ID'
-            await this.getPaciente()
-            await this.getData()
-
+            
+            if (idPaciente) {
+                this.form.IdPaciente = idPaciente
+                this.form.TipoBusqueda = 'ID'
+                await this.getPaciente()
+            }else{
+                this.paciente = null
+                this.items = []
+            }
         },
         
         async getPaciente(){
+            this.paciente = null
             try {
                 const params = {
                     ...this.form.data(),
@@ -244,10 +231,34 @@ export default {
             }
         },
 
+        update(item){
+            this.form.fill(item)
+            this.empleadoAutoriza.push({value:item.IdUsuarioAutoriza,text:item.UsuarioAutoriza})
+            this.action= 'edit'
+        },
+
+        response(action,data){
+            if (action == 'create') {
+                this.$toast('success', 'Observación registrada') 
+            }
+            if (action == 'edit') {
+                this.action = 'create'
+                this.$toast('success', 'Observación actualizada') 
+            }
+            if (action == 'delete') {
+                this.$toast('success', 'Observación eliminada')
+            }
+            this.form.IdUsuarioAutoriza = null
+            this.empleadoAutoriza = []
+            this.form.Observacion = null
+        }
+
     }
 }
 </script>
 
-<style>
-
+<style scoped>
+    .text-center-header th {
+        text-align: center !important;
+    }
 </style>

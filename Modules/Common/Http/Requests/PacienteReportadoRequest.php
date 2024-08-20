@@ -16,6 +16,9 @@ class PacienteReportadoRequest extends FormRequest
             'IdPaciente'    => 'required|numeric',
             'IdUsuarioAutoriza'    => 'required|numeric'
         ];
+        if ($this->Estado == 3) {
+            $rules['Respuesta'] = 'required';
+        }
         return $rules;
     }
 
