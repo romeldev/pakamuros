@@ -90,8 +90,10 @@
 
 <body>
     <div id="app" class="bk_container">
-        <img id="background-image" class="bk-img" src="{{ asset('img/background.jpg') }}" alt="background" width="100vw" height="100vh">
+        <!-- Comentando la línea de imagen de fondo -->
+        <!--<img id="background-image" class="bk-img" src="{{ asset('img/background.jpg') }}" alt="background" width="100vw" height="100vh">-->
         <div class="bk_center">
+            <!--
             <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
                 <div class="container">
                     <a class="navbar-brand" href="{{ url('/') }}">
@@ -104,14 +106,14 @@
                     </button>
 
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <!-- Left Side Of Navbar -->
+                        
                         <ul class="navbar-nav mr-auto">
 
                         </ul>
 
-                        <!-- Right Side Of Navbar -->
+                      
                         <ul class="navbar-nav ml-auto">
-                            <!-- Authentication Links -->
+                       
                             @guest
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('login') }}"><b>INICIAR SESIÓN</b>  </a>
@@ -142,7 +144,7 @@
                     </div>
                 </div>
             </nav>
-
+         -->
             <main class="py-4" id="root_background">
                 @yield('content')
             </main>
