@@ -1,8 +1,8 @@
 <template>
-    <v-navigation-drawer style="height: calc(100%) !important; background-color: #343a40; " v-model="drawerLeft"
+    <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71; " v-model="drawerLeft"
         :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
         <!-- Imagen y texto en la parte superior del menú -->
-        <v-list-item class="drawer-header" style="background-color: #2f343a; color: #fff;">
+        <v-list-item class="drawer-header" style="background-color: #124A71; color: #fff;">
             <v-list-item-avatar>
                 <v-img src="/img/logo-pakamuros-s.png" max-width="100px" max-height="100px" ></v-img>
             </v-list-item-avatar>
@@ -11,101 +11,50 @@
                 <!-- <v-list-item-subtitle>Rol o descripción</v-list-item-subtitle> -->
             </v-list-item-content>
         </v-list-item>
+        <hr style="border-color: #ffffff;  border-width: 2px;">
         <v-list>
             <v-list-group v-for="(grupo, i) in _grupos" :key="i" :value="false" :no-action="noAction"
                 v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
                 :class="{ 'active-item': isActiveGroup(item), 'inactive-item': !isActiveGroup(item) }"
                 @click="setActiveGroup(grupo)">
-                <!-- <v-list-group --#343a40
-            v-for="(grupo, i) in _grupos"
-            :key="i"
-            :value="isActiveGroup(grupo)"  
-            @click="toggleGroup(grupo)"  
-
-            :no-action="noAction"
-            v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
-        > -->
+        
                 <template #prependIcon>
                     <!-- <VueIcon :icon="grupo.icon"></VueIcon> -->
                     <!-- <VueIcon :icon="grupo.icon" class="embossed-icon"></VueIcon>-->
-                    <VueIcon :icon="grupo.icon" style="margin-left: 5px;   color: #ffffff"></VueIcon>
+                     <VueIcon :icon="grupo.icon" style="margin: 5px; color: #ffffff"></VueIcon>
 
                 </template>
+ 
 
-                <!-- <template v-slot:activator>
-                    <v-list-item-content>
-                        <v-list-item-title style="color:#ffffff">
-                            <div class="text-wrap">
-                                {{ grupo.title }}
-                            </div>
-                        </v-list-item-title>
-                    </v-list-item-content>
-                </template> -->
+
                 <template v-slot:activator>
                     <v-list-item-content>
                         <v-list-item-title :style="{
-                            color: isActiveGroup(grupo) ? '#ffffff' : '#ffffff57', // Blanco cuando está activo, tono más bajo cuando está inactivo
+                            color: isActiveGroup(grupo) ? '#00ffff' : '#fff', // Cyan claro cuando está activo, blanco cuando está inactivo
                           }" class="v-list-item-title">
                             {{ grupo.title }}
-                            <!-- <v-list-item-title style="color: #1e3a8a;" > -->
-                            <!-- <div class="text-wrap">
-                                {{ grupo.title }}
-                            </div> -->
                         </v-list-item-title>
                     </v-list-item-content>
                 </template>
-                <!-- <v-list-item
-                    v-for="(item, j) in grupo.items"
-                    :key="j"
-                    :to="item.to"
-                    router
-                    exact
-                    v-if="barItem(item.clave)"
-                 style="margin-left: 10%; color:#ffffff;"
-                > -->
-                <!-- <v-list-item
-                v-for="(item, j) in grupo.items"
-                :key="j"
-                :to="item.to"
-                router
-                exact
-                v-if="barItem(item.clave)"
-                :class="{'white-background': isActive(item)}"
-                @click="setActive(item)"
-                style="margin-left: 10%; color: #ffffff;"
-            >
-             -->
-                <!-- <v-list-item
-             v-for="(item, j) in grupo.items"
-             :key="j"
-             :to="item.to"
-             router
-             exact
-             v-if="barItem(item.clave)"
-             :class="{'white-background': isActive(item)}"
-             @click="setActive(item)"
-             style="margin-left: 10%; color: #ffffff;"
-         > -->
+                 
                 <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" router exact class="primary--text"
-                    :class="{ 'active-item': isActive(item), 'inactive-item': !isActive(item) }"
-                    @click="setActive(item)">
-                    <!-- ml-3 -->
-                    <v-list-item-action>
-                        <!-- <VueIcon :icon="item.icon" style="color: #333;fill: #000;"></VueIcon> -->
-                        <!-- <v-icon class="embossed-icon2">{{ item.icon }}</v-icon> -->
+    :class="{ 'active-item': isActive(item), 'inactive-item': !isActive(item) }"
+    @click="setActive(item)"
+    style="margin-left: 8%; color: #ffffff;">
+    
+    <v-list-item-action>
+        <VueIcon :icon="item.icon" style="color: #ffffff; width: 5px"></VueIcon>
+    </v-list-item-action>
+    
+    <v-list-item-content>
+        <v-list-item-title :style="{ 
+            color: isActive(item) ? '#00ffff' : '#ffffff'
+          }" class="v-list-item-title">
+            {{ item.title }}
+        </v-list-item-title>
+    </v-list-item-content>
+</v-list-item>
 
-                    </v-list-item-action>
-                    <v-list-item-content>
-                        <v-list-item-title :style="{
-                            color: isActive(item) ? '#eff2f6' : 'rgba(5, 5, 5, 0.5)',
-                          }" class="v-list-item-title">
-                            <!-- <div class="text-wrap" style="width: 6rem">
-                                {{ item.title }}
-                            </div> -->
-                            {{ item.title }}
-                        </v-list-item-title>
-                    </v-list-item-content>
-                </v-list-item>
             </v-list-group>
         </v-list>
     </v-navigation-drawer>
@@ -164,7 +113,72 @@ export default {
 };
 </script>
 
-<style scoped>
+<style scoped> 
+
+
+/* Para la barra de desplazamiento completa */
+.drawer::-webkit-scrollbar {
+    width:1px !important;/* Ancho de la barra de desplazamiento */
+}
+
+/* Para la pista de la barra de desplazamiento (fondo) */
+.drawer::-webkit-scrollbar-track {
+    background: #0c3d5b; /* Color de fondo de la pista */
+    border-radius: 5px;
+}
+
+/* Para la "thumb" de la barra de desplazamiento (la parte que se mueve) */
+.drawer::-webkit-scrollbar-thumb {
+    background-color: #00ffff; /* Color de la "thumb" */
+    border-radius: 5px;
+    border: 2px solid #124A71; /* Añadir un borde para mejor contraste */
+}
+
+/* Opcional: Cambio de color al hacer hover */
+.drawer::-webkit-scrollbar-thumb:hover {
+    background-color: #008b8b; /* Cambia el color al pasar el cursor */
+}
+
+/* Opcional: Estilo del scroll en Firefox */
+.drawer {
+    scrollbar-width: thin;
+    scrollbar-color: #00ffff #0c3d5b; /* Color de la "thumb" y la pista */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .v-list-item:hover {
+    background-color: #0c3d5b; /* Un color un poco más oscuro al pasar el cursor */
+    color: #00ffff; /* Cambia el color del texto a negro */
+  }
+  .v-list-item:hover .v-list-item-title {
+    color: #00ffff !important; /* Forzar el color negro al hacer hover */
+}
+
+/* Para los sub-ítems */
+/* Asegurar que los sub-ítems también respondan al hover */
+.v-list-item-group .v-list-item:hover {
+    background-color: #0c3d5b;
+    color: #000000 !important;
+  }
+  
+  .v-list-item-group .v-list-item:hover .v-list-item-title,
+  .v-list-item-group .v-list-item:hover .v-list-item-subtitle {
+    color: #000000 !important;
+  }
+
 /* Eliminar el pseudo-elemento antes */
 /*.custom-list-item .v-list-item-title.active-title {
     color: #e8e4e4 !important;
@@ -207,11 +221,11 @@ export default {
 
 
  .v-application .v-list-item.active-item .v-list-item-title {
-    color: #fff !important;
+    color: #00ffff !important;
   }
 
    .v-application .v-list-item.inactive-item .v-list-item-title {
-    color: #ffffff57 !important;
+    color: #fff !important;
     color: #9e9e9e;
 
   }

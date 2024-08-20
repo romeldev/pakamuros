@@ -292,6 +292,7 @@ export default {
                     return
                 }
             }
+         
 
             this.$refs.AdmisionForm.open({ action: action, item: item})
         },

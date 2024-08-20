@@ -143,6 +143,7 @@
             <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img> -->
 
             <v-footer fixed app class="footer">
+                
                 <v-container>
                   <v-row align="center" justify="space-between">
                     <v-col class="d-flex align-center" cols="auto">
@@ -314,7 +315,7 @@ export default {
     width: 100%; /* Asegura que el footer ocupe todo el ancho */
     background-color: #f9f9f9; /* Color de fondo del footer */
     border-top: 1px solid #ddd; /* Borde superior opcional */
-    z-index: 1; /* Asegura que el footer esté detrás del contenido principal y el menú */
+    z-index: 10; /* Asegura que el footer esté detrás del contenido principal y el menú */
     padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */
     padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */
     height: 35px; /* Ajusta la altura para hacerlo más delgado */
@@ -322,6 +323,12 @@ export default {
   }
   .footer-image {
     margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */
+
   }
 
+ /*  .v-navigation-drawer {
+    z-index: 20; 
+    position: absolute; 
+  
+}*/
 </style>

@@ -17,18 +17,29 @@
 
     <link rel="stylesheet" media="screen" href="{{ asset('particles/css/style.css') }}">
 
+   
     <style>
+        *, ::before, ::after {
+            border: 0 solid #e5e7eb;
+            box-sizing: border-box;
+        }
+
+        h4{
+            font-size: 67px;
+        }
+        
         body,
         html {
             height: 100%;
             margin: 0;
-            font-family: 'Nunito', sans-serif;
+            font-family: 'Montserrat', Roboto;
             background-color: #f0f2f5;
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
             z-index: 1;
+            padding: 1rem;
         }
 
         #particles-js {
@@ -42,17 +53,14 @@
 
         .container {
             display: flex;
- 
-            width: 45%;
-            max-width: 80%;
-            min-height: 70vh; 
-            background-color: white;
+            max-width: 25rem;
+            /* background-color: white;*/
+            background-color: rgba(18, 74, 113, 0.8); 
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
             overflow: hidden;
             z-index: 2;
- 
-        
+
         }
  
         .login-section,
@@ -66,17 +74,18 @@
         }
 
         .login-section {
-            padding: 20px;
+            padding: 25px 40px;  
             flex-direction: column;
             text-align: center;
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 1rem;
+
         }
 
         .login-section img { 
-            width: 180px; 
-            margin-top: -40px;
+            width: 100px; 
             align-items: center; 
         }
         
@@ -109,15 +118,12 @@
 
         .login-section form {
             width: 100%;
-            max-width: 300px;
-            display: flex;
             flex-direction: column;
             align-items: center;
         }
 
         .login-section input {
     
-            width: 90%;
             border-width: initial;
             border-style: none;
             border-color: initial;
@@ -125,10 +131,11 @@
             padding: 12px 15px;
             margin: 8px 0px;
             background-color: rgb(238, 238, 238);
+            width: 100%;
          }
 
         .login-section button {
-            width: 70%;
+            width: 100%;
             padding: 10px;
             background-color: #ff5722;
             border: none;
@@ -140,7 +147,8 @@
         }
 
         .info-section { 
-            background: linear-gradient(to right, #ff7e5f, #feb47b); 
+            /* background: linear-gradient(to right, #ff7e5f, #feb47b);  */
+            background: linear-gradient(to right, #f0f2f5, #e5e7eb);
             color: white;
             flex-direction: column;
             justify-content: center;
@@ -158,24 +166,40 @@
         }
 
         /* Media Query para pantallas pequeñas */
-        @media (max-width: 768px) {
+        @media (min-width: 768px) {
             .container {
-                width: 90%;
+                max-width: 85%;
+                min-height: 520px;
+            }
+        }
+        @media (min-width: 1240px) {
+            .container {
+                max-width: 48rem;
+                min-height: 520px;
+
+            }
+        }
+        @media (min-width: 1240px) {
+            .login-section {
+                padding: 30px 50px;
+            }
+        }
+        @media (max-width: 767px) {
+            .container {
                 flex-direction: column;
                 height: auto;
+                min-height: 300px;
+
             }
 
             .info-section {
                 display: none;
             }
 
-            .login-section {
-                padding: 40px;
-            }
+           
 
             .login-section img {
                 width: 120px;
-                margin-bottom: 15px;
             }
          
 
