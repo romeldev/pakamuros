@@ -153,6 +153,11 @@ class NotaIngresoController extends Controller
         isset($request->idCuenta) && $query->whereHas('notaIngreso', function ($q) use ($request) {
             $q->where('idCuentaAtencion', $request->idCuenta);
         });
+        isset($request->NroDocumento) && $query->whereHas('notaIngreso', function ($q) use ($request) {
+            $q->whereHas('paciente', function ($q) use ($request) {
+                $q->where('NroDocumento', $request->NroDocumento);
+            });
+        });
         isset($request->comprobante) && $query->whereHas('detalles', function ($q) use ($request) {
             $q->where('DocumentoNumero', 'like', "%{$request->comprobante}%");
         });

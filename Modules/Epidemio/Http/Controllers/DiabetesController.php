@@ -46,6 +46,11 @@ class DiabetesController extends Controller
         return response()->json(DiabetesShowResource::make($diabetes));
     }
 
+    public function update(Seguimiento $diabetes)
+    {
+        return response()->json(DiabetesListResource::make($diabetes));
+    }
+
     public function atencion(EpiCuentaAtencion $cuenta)
     {
         if ($cuenta->SeguimientoDiabetes->IdSeguimiento) {
@@ -98,42 +103,56 @@ class DiabetesController extends Controller
     {
         $request->merge(['IdCuentaAtencion' => $cuenta->IdCuentaAtencion]);
         $record = $cuenta->seguimientoDiabetes->saveData($request);
+        $cuenta->seguimientoDiabetes->Enviado = 0;
+        $cuenta->seguimientoDiabetes->save();
         return response(SeguimientoShowResource::make($record));
     }
 
     public function captacion(CaptacionRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->captacion->saveData($request);
+        $cuenta->seguimientoDiabetes->Enviado = 0;
+        $cuenta->seguimientoDiabetes->save();
         return response(CaptacionShowResource::make($record));
     }
 
     public function laboratorio(LaboratorioRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->laboratorio->saveData($request);
+        $cuenta->seguimientoDiabetes->Enviado = 0;
+        $cuenta->seguimientoDiabetes->save();
         return response(LaboratorioShowResource::make($record));
     }
 
     public function comorbilidad(ComorbilidadRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->comorbilidad->saveData($request);
+        $cuenta->seguimientoDiabetes->Enviado = 0;
+        $cuenta->seguimientoDiabetes->save();
         return response(ComorbilidadShowResource::make($record));
     }
 
     public function complicacion(ComplicacionRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->complicacion->saveData($request);
+        $cuenta->seguimientoDiabetes->Enviado = 0;
+        $cuenta->seguimientoDiabetes->save();
         return response(ComplicacionShowResource::make($record));
     }
 
     public function tratamiento(TratamientoRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->tratamiento->saveData($request);
+        $cuenta->seguimientoDiabetes->Enviado = 0;
+        $cuenta->seguimientoDiabetes->save();
         return response(TratamientoShowResource::make($record));
     }
 
     public function datosAdicionales(DatosAdicionalesRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->datosAdicionales->saveData($request);
+        $cuenta->seguimientoDiabetes->Enviado = 0;
+        $cuenta->seguimientoDiabetes->save();
         return response(DatosAdicionalesShowResource::make($record));
     }
 

@@ -126,8 +126,10 @@ export default {
             return _return;
         }
         Vue.prototype.$canPermissions = function (rawValue) {
+            console.log(rawValue);
             let value = rawValue.trim().toUpperCase();
             const _permissions = store.getters.GET_SPECIAL_PERMISSIONS;
+            console.log(_permissions.find((x) => x.Descripcion == "CDC-Enviar Diabetes"),'pass');
             let permissions = _permissions.map(function (item) {
                 return item.Descripcion.toUpperCase();
             });

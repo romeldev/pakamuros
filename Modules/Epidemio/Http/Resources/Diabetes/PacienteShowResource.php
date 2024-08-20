@@ -14,6 +14,7 @@ class PacienteShowResource extends JsonResource
      */
     public function toArray($request)
     {
+        // dd($this->IdDistritoDomicilio, $this->distritoDomicilio->toArray());
         return [
             'IdPaciente' => $this->IdPaciente,
             'ApellidoPaterno' => $this->ApellidoPaterno,
@@ -31,8 +32,6 @@ class PacienteShowResource extends JsonResource
             'IdEstadoCivil' => $this->IdEstadoCivil,
             'IdDocIdentidad' => $this->IdDocIdentidad,
             'IdTipoOcupacion' => $this->IdTipoOcupacion,
-            'IdCentroPobladoNacimiento' => $this->IdCentroPobladoNacimiento,
-            'IdCentroPobladoDomicilio' => $this->IdCentroPobladoDomicilio,
             'NombrePadre' => $this->NombrePadre,
             'NombreMadre' => $this->NombreMadre,
             'NroHistoriaClinica' => $this->NroHistoriaClinica,
@@ -42,9 +41,16 @@ class PacienteShowResource extends JsonResource
             'IdPaisDomicilio' => $this->IdPaisDomicilio,
             'IdPaisProcedencia' => $this->IdPaisProcedencia,
             'IdPaisNacimiento' => $this->IdPaisNacimiento,
+
             'IdDistritoProcedencia' => $this->IdDistritoProcedencia,
             'IdDistritoDomicilio' => $this->IdDistritoDomicilio,
             'IdDistritoNacimiento' => $this->IdDistritoNacimiento,
+
+            'IdProvinciaDomicilio' => (int)optional($this->DistritoDomicilio)->IdProvincia,
+            'IdDepartamentoDomicilio' => optional(optional($this->DistritoDomicilio)->Provincia)->IdDepartamento,
+
+            'IdCentroPobladoNacimiento' => $this->IdCentroPobladoNacimiento,
+            'IdCentroPobladoDomicilio' => $this->IdCentroPobladoDomicilio,
             'FichaFamiliar' => $this->FichaFamiliar,
             'IdEtnia' => $this->IdEtnia,
             'GrupoSanguineo' => $this->GrupoSanguineo,
@@ -64,8 +70,6 @@ class PacienteShowResource extends JsonResource
             'Etnia' => trim($this->Etnia->desetni),
             'Idioma' => trim($this->Idioma->Lengua),
             'Sexo' => $this->sexo->Descripcion,
-            'IdProvinciaDomicilio' => (int)$this->DistritoProcedencia->IdProvincia,
-            'IdDepartamentoDomicilio' => optional(optional($this->DistritoProcedencia)->provincia)->IdDepartamento,
             'TipoFinanciamiento' => $this->tipoFinanciamiento,
             'TipoFinanciamientoGeneraPago' =>optional($this->tipoFinanciamiento)->GeneraPago,
 

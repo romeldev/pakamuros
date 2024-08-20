@@ -35,6 +35,9 @@
             <Diabetes :data-form="form.Diabetes"  @update="updateDiabetes" />
         </v-col>
         <v-col cols="12" sm="6">
+            <Migraciones :data-form="form.Migraciones"  @update="updateMigraciones" />
+        </v-col>
+        <v-col cols="12" sm="6">
             <SystemUpdate />
         </v-col>
     </v-row>
@@ -53,6 +56,7 @@ import PkCenter from '../components/Sistema/PkCenter.vue'
 import Arfsis from '../components/Sistema/Arfsis.vue'
 import Diabetes from '../components/Sistema/Diabetes.vue'
 import SystemUpdate from '../components/Sistema/SystemUpdate.vue'
+import Migraciones from '../components/Sistema/Migraciones.vue'
 
 export default {
     components: {
@@ -68,6 +72,7 @@ export default {
         Arfsis,
         Diabetes,
         SystemUpdate,
+        Migraciones,
     },
 
     data() {
@@ -83,6 +88,7 @@ export default {
                 PkCenter: {},
                 Arfsis: {},
                 Diabetes: {},
+                Migraciones: {},
             })
         }
     },
@@ -126,6 +132,10 @@ export default {
 
         updateDiabetes(data) {
             this.form.Diabetes = data
+        },
+
+        updateMigraciones(data){
+            this.form.Migraciones = data
         },
 
         async getData() {

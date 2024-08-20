@@ -30,14 +30,16 @@ class MovSalida extends FarmMovimiento
         foreach ($detalles as $key => $detalle) {
             //farmMovimientoDetalleAgregar
             $saldos = $detalle['DBSaldos'];
-            $fechaMinDespacho = Carbon::now()->addDays($param220);
-            if (isset($detalle['FechaVencimiento']) && $detalle['FechaVencimiento'] < $fechaMinDespacho->format('Y-m-d')) {
-                throw ValidationException::withMessages([
-                    "Detalles.$key.FechaVencimiento" => "La Fecha de Vencimiento del Producto({$detalle['Codigo']}) debe ser mayor o igual a {$fechaMinDespacho->format('d-m-Y')}"
-                ]);
+            if ($this->tipoConcepto->codigoMINSA != '05') {
+                $fechaMinDespacho = Carbon::now()->addDays($param220);
+                if (isset($detalle['FechaVencimiento']) && $detalle['FechaVencimiento'] < $fechaMinDespacho->format('Y-m-d')) {
+                    throw ValidationException::withMessages([
+                        "Detalles.$key.FechaVencimiento" => "La Fecha de Vencimiento del Producto({$detalle['Codigo']}) debe ser mayor o igual a {$fechaMinDespacho->format('d-m-Y')}"
+                    ]);
+                }
+                $saldos = $saldos->where('FechaVencimiento', '>=', $fechaMinDespacho->format('Y-m-d'))
+                    ->where("Cantidad", ">", 0);
             }
-            $saldos = $saldos->where('FechaVencimiento', '>=', $fechaMinDespacho->format('Y-m-d'))
-                ->where("Cantidad", ">", 0);
             $stockTotal = $saldos->sum('Cantidad');
             if ($stockTotal < $detalle['Cantidad']) {
                 $almacenDesc = $this->origen->descripcion;

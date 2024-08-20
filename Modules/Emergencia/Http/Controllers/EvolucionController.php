@@ -239,4 +239,28 @@ class EvolucionController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+    public function reporteEnfermedad(Request $request, Evolucion $evolucion)
+    {
+        $atencion = $evolucion->atencion;
+
+        $evolucion->load([
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+            'RecetasDetallesServ.Item',
+            'RecetasDetallesServ.Diagnostico',
+        ]);
+        $title = 'ENFERMEDAD ACTUAL';
+        $view = view('emergencia::reports.enfermedadActual', compact('title', 'atencion', 'evolucion'))->render();
+        
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $evolucion->Medico->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
 }

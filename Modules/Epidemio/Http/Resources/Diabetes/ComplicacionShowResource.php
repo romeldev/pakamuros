@@ -16,7 +16,7 @@ class ComplicacionShowResource extends JsonResource
         return [
             'IdComplicacion' => $this->IdComplicacion,
             'IdSeguimiento' => $this->IdSeguimiento,
-            'Evaluado' => $this->Evaluado,
+            'Evaluado' => $this->Evaluado ?? 2,
             'Neuropatia' => $this->Neuropatia,
             'NoProliferativa' => $this->NoProliferativa,
             'Proliferativa' => $this->Proliferativa,

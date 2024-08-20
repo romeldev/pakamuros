@@ -33,6 +33,10 @@
                             v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
+                        <v-text-field label="N° Documento Paciente" v-model="form.NroDocumento" hide-details dense outlined clearable
+                            v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -97,7 +101,7 @@ export default {
         apiUrl: "/farmacia/nota/ingreso",
         title: "FARMACIA-NOTA-INGRESO",
         icon: "mdi-clipboard-arrow-down-outline",
-        permissions: "NI",
+        permissions: "NIF",
         form: new Form({
             almacenId: null,
             conceptoId: null,
@@ -105,6 +109,7 @@ export default {
             movNumero: null,
             documentoNumero: null,
             idCuenta: null,
+            NroDocumento: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),

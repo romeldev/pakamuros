@@ -13,6 +13,8 @@ use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
 use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
+use Modules\His\Http\Resources\OtraActividadResource;
+use Modules\His\Models\OtraActividad;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource;
 use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 
@@ -147,6 +149,10 @@ class AtencionShowResource extends JsonResource
             'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
             'OdontoEvaluacion' => EvaluacionShowResource::make($this->ultimaOdontoEvaluacion),
+
+            //OTRAS ACTIVIDADES HIS
+            'OtrasActividades' => OtraActividadResource::collection($this->OtrasActividades),
+            'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
         ];
     }
 }

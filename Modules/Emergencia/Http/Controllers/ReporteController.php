@@ -167,7 +167,10 @@ class ReporteController extends Controller
                                 'atencionDiagnosticosEgreso.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
                                 'estancias',
                                 'estancias.servicio:IdServicio,Nombre',
-                                'estancias.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10'])
+                                'estancias.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
+                                'estancias.medicoEnvia.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
+                                'estancias.medicoRecibe.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres'
+                            ])
                     ->where('idEstadoAtencion','!=',0)
                     ->when($request->archivo, function($q,$value){
                         $q->whereHas('paciente', function($q) use($value){

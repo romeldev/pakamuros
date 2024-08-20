@@ -15,7 +15,7 @@
                 </v-col>
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
-                        item-text="ApellidosNombres" label="Medico" v-model="form.IdMedico" hide-details="auto"
+                        item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.IdMedico" hide-details="auto"
                         clearable :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')"
                         @change="changeMedico()">
                     </v-autocomplete>

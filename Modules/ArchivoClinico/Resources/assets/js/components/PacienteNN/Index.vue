@@ -51,7 +51,7 @@
                     <v-col class="pt-1 pb-0" cols="12"> 
                         <v-text-field
                         v-model="form.Financiamiento"
-                        label="Financiamiento"
+                        label="Financiamineto"
                         hide-details="auto"
                         dense
                         outlined 

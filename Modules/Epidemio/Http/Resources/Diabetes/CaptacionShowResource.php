@@ -15,10 +15,10 @@ class CaptacionShowResource extends JsonResource
     {
         return [
             'IdCaptacion'       => $this->IdCaptacion,
-            'FechaCaptacion'    => $this->FechaCaptacion,
+            'FechaCaptacion'    => optional($this->FechaCaptacion)->format('Y-m-d'),
             'IdTipoCaso'        => $this->IdTipoCaso,
-            'TiempoEnfAnios'    => $this->TiempoEnfAnios,
-            'TiempoEnfMeses'    => $this->TiempoEnfMeses,
+            'TiempoEnfAnios'    => $this->TiempoEnfAnios ?? 0,
+            'TiempoEnfMeses'    => $this->TiempoEnfMeses ?? 0,
             'IdTipoDiabetes'    => $this->IdTipoDiabetes,
             'OtroTipoDiabetes'  => $this->OtroTipoDiabetes,
             'Peso'              => $this->Peso,

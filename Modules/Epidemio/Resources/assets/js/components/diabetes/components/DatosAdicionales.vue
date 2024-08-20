@@ -32,7 +32,7 @@
                     <v-row dense>
                         <v-col cols="12">
                             <v-select label="PROFESIONAL COMPLETO LA FICHA" hide-details="auto"
-                                v-model="data.IdUsuarioCompleto" :items="medicos"
+                                v-model="data.IdUsuarioCompleto" :items="medicos" @change="changeMedicoCompleto()"
                                 :error-messages="errors.get('IdUsuarioCompleto')" :readonly="readonly || busy" dense
                                 outlined />
                         </v-col>
@@ -87,6 +87,13 @@ export default {
             this.data.CmpMedicoTratante = null;
             if (!medico) return;
             this.data.CmpMedicoTratante = medico.Colegiatura
+
+        },
+        changeMedicoCompleto() {
+            let medico = this.medicos.find(m => m.value === this.data.IdUsuarioCompleto)
+            this.data.ColegioUsuario = null;
+            if (!medico) return;
+            this.data.ColegioUsuario = medico.Colegiatura
 
         },
         async onSave() {

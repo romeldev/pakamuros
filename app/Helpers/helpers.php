@@ -6,7 +6,9 @@ use App\Exports\CommonExport;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
+use App\Models\Authorization\UsuarioRol;
 use App\SIGH\Models\Common\Auditoria as CommonAuditoria;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Parametro;
 use App\User;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -592,4 +594,20 @@ function handleThrowable(\Throwable $exception){
         ], 422);
     }
     return response()->json(['message' => $exception->getMessage()], 500);
+}
+
+function hasRol($search){
+    return UsuarioRol::where('IdEmpleado', auth()->id())
+                        ->when(is_numeric($search), function ($query) use ($search) {
+                            return $query->where('IdRol', $search);
+                        }, function ($query) use ($search) {
+                            return $query->whereHas('rol', function ($query) use ($search) {
+                                $query->where('Nombre', $search);
+                            });
+                        })
+                        ->first();
+}
+
+function isMedico(){
+    return Medico::where('IdEmpleado',auth()->id())->first();
 }

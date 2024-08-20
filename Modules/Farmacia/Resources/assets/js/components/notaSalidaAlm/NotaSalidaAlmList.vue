@@ -93,7 +93,7 @@ export default {
         apiUrl: "/farmacia/almacen/nota/salida",
         title: "ALMACEN-NOTA-SALIDA",
         icon: "mdi-auto-upload",
-        permissions: "NSF",
+        permissions: "NS",
         form: new Form({
             almacenId: null,
             conceptoId: null,

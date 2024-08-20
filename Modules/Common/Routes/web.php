@@ -97,7 +97,8 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/departamento','DepartamentoHospitalController')
     ->parameters(['departamento' => 'UpsDepartamentoHospital']);
 
-    Route::apiResource('/servicio','ServicioController');
+    Route::apiResource('/servicio','ServicioController')
+    ->parameters(['servicio' => 'servicio']);
     Route::apiResource('/servcicioCE','EspecialidadCEController');
     Route::apiResource('/catalogoServicio','CatalogoServicioController');
     Route::apiResource('/ups','UpsDepartamentoHospitalController');
@@ -120,6 +121,7 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/pkcenter','SistemaController@updatePkCenter');
     Route::put('/sistema/arfsis','SistemaController@updateArfsis');
     Route::put('/sistema/diabetes','SistemaController@updateDiabetes');
+    Route::put('/sistema/migraciones','SistemaController@updateMigraciones');
 
     Route::get('/sistema/check-updates','SistemaController@checkUpdates');
     Route::post('/sistema/make-updates','SistemaController@makeUpdates');

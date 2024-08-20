@@ -134,6 +134,21 @@ export default [
                 name: "farmacia.reporte.producto_vencido",
                 component: require('@moduleFarm/views/ProductoVencidoView').default,
             },
+            {
+                path: "concepto",
+                name: "farmacia.reporte.concepto",
+                component: require('@moduleFarm/views/ConceptoView').default,
+            },
+            {
+                path: "ici-calc",
+                name: "farmacia.reporte.informeconsumointegrado",
+                component: require('@moduleFarm/views/InformeConsumoIntegradoView').default,
+            },
+            {
+                path: "ici-pecoseo",
+                name: "farmacia.reporte.ici-pecoseo",
+                component: require('@moduleFarm/views/ICIPecoseoView').default,
+            },
         ],
     },
 

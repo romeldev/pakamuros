@@ -40,7 +40,7 @@
                 <template #Envio="{ item }">
                     <v-btn-toggle dense>
                         <v-btn @click="send(item)" small title="Enviar" :loading="form.busy"
-                            :disabled="!item.PuedeEnviar">
+                            :disabled="!(item.PuedeEnviar && $canPermissions('CDC-Enviar Diabetes'))">
                             <v-icon>mdi-send</v-icon>
                         </v-btn>
                         <v-btn small color="error" title="MENSAJES" v-if="isNull(item.HashResponse) && item.ApiResponse"
@@ -139,6 +139,7 @@ export default {
                 this.$refs.dataTable.records.splice(foundIndex, 1, data)
             } catch (error) {
                 this.$toast2('error', error)
+                this.find(item.IdSeguimiento)
             } finally {
                 this.form.busy = false
             }
@@ -170,6 +171,18 @@ export default {
                 console.log(resp)
             } catch (error) {
                 this.$toast2('error', error)
+            }
+        },
+        async find(id) {
+            try {
+                this.form.busy = true;
+                let { data } = await this.form.put(`${this.apiUrl}/${id}`);
+                const foundIndex = this.$refs.dataTable.records.findIndex(x => x.IdSeguimiento == id)
+                this.$refs.dataTable.records.splice(foundIndex, 1, data)
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
             }
         },
     },

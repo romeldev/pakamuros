@@ -51,5 +51,11 @@ export default {
             to: { name: "archivo.pacienteNN" },
             clave:"MovimientoHistoria",
         },
+        {
+            icon: "mdi-compare",
+            title: "Seguimiento",
+            to: { name: "archivo.seguimiento" },
+            clave:"KA.RI",
+        },
     ],
 };

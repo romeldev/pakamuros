@@ -34,7 +34,7 @@ class TratamientoShowResource extends JsonResource
             'OtroTratamiento' => $this->OtroTratamiento,
             'TiempoAnios' => $this->TiempoAnios,
             'TiempoMeses' => $this->TiempoMeses,
-            'Educacion' => $this->Educacion,
+            'Educacion' => $this->Educacion ?? 2,
             'IdIndicador' => $this->IdIndicador,
         ];
     }

@@ -87,6 +87,7 @@ class SolicitadoController extends Controller
         $date_btw = isset($date_start) && isset($date_end);
         $time_start = $request['time_start'];
         $time_end = $request['time_end'];
+        $especialidadId = $request['especialidadId'];
         $columns = [
             DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
             "c.HoraInicio",
@@ -155,6 +156,7 @@ class SolicitadoController extends Controller
 
         isset($serviciosId) && $query->whereIn("c.IdServicio", $serviciosId);
         isset($medicoId) && $query->where("c.IdMedico",  $medicoId);
+        isset($especialidadId) && $query->where("c.IdEspecialidad",  $especialidadId);
         isset($time_start) && isset($time_end) && $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
         isset($request['hc']) && $query->where("p.NroHistoriaClinica",  $request['hc']);
         isset($request['idCuenta']) && $query->where("at.IdCuentaAtencion",  $request['idCuenta']);

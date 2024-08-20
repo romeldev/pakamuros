@@ -23,7 +23,7 @@
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-autocomplete :items="servicios" outlined multiple chips dense hide-details clearable
+                        <v-autocomplete :items="_servicios" outlined multiple chips dense hide-details clearable
                             label="SERVICIOS" v-model="serviciosSelected" @change="getData()" @keydown.enter="getData()">
                             <template v-slot:selection="{ item, index }">
                                 <v-chip v-if="index === 0">
@@ -79,17 +79,22 @@
             </CDataFilter>
         </v-card-title>
         <v-card-text class="py-1">
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="form.data()" :donwload.sync="donwload"
-                ref="dataTable">
-                <template slot="ApellidoPaterno" slot-scope="{ item }">
-                    <div>
-                        {{
-                            `${item.ApellidoPaterno} ${item.ApellidoMaterno} ${item.PrimerNombre}`
-                        }}
-                    </div>
+            <v-data-table  :headers="headers" :items="records" :loading="loading" disable-sort disable-filtering
+            hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
+                
+                <template v-slot:[`item.ApellidoPaterno`]="{ item }">
+                    {{ item.ApellidoPaterno +' '+item.ApellidoMaterno +' '+item.PrimerNombre }}
                 </template>
-            </c-simple-data-table>
+            </v-data-table>
         </v-card-text>
+        <v-card-actions>
+            <div style="width: 180px">
+                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
+                    hide-details="auto" @change="getData()"></v-select>
+            </div>
+            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
+                @input="getData(false)"></v-pagination>
+        </v-card-actions>
         <v-dialog v-model="dialogInformationCallCenter" max-width="500">
             <v-card>
                 <v-card-title class="text-h5">
@@ -141,7 +146,17 @@ export default {
             especialidadId: null,
             servicioId: null,
         }),
+        records: [],
+        page: 1,
+            pageCount: 0,
+            itemsPerPage: 10,
+            pageOptions: [10, 25, 50, 100],
+        loading: false,
+        
     }),
+    created(){
+        this.getData()
+    },
     computed: {
         ...mapState({
             medicos: state => state.repo.maestras.medicos,
@@ -160,6 +175,10 @@ export default {
                 }
             },
         },
+
+        _servicios(){
+            return this.form.especialidadId ? this.servicios.filter(item => item.IdEspecialidad == this.form.especialidadId) : this.servicios
+        }
     },
     mounted() {
         this.headers = [
@@ -182,7 +201,7 @@ export default {
                 value: "FuenteFinanciamiento",
             },
             {
-                text: "Doctor",
+                text: "Médico",
                 align: "start",
                 sortable: false,
                 value: "Doctor",
@@ -200,7 +219,7 @@ export default {
                 value: "ApellidoPaterno",
             },
             {
-                text: "N° Doc.",
+                text: "Nro Historia",
                 align: "start",
                 sortable: false,
                 value: "NroDocumento",
@@ -212,7 +231,7 @@ export default {
                 value: "IdCuentaAtencion",
             },
             {
-                text: "H.C.",
+                text: "Nro Archivo",
                 align: "start",
                 sortable: false,
                 value: "NroHistoriaClinica",
@@ -301,8 +320,31 @@ export default {
             this.form.nro_documento = null;
             this.form.hc = null;
         },
-        getData() {
-            this.$refs.dataTable.getRecordsByFilter(true);
+        getData(resetPage=true) {
+            if(resetPage) this.page = 1
+            this.loading = true;
+            let url = `/${this.apiResource}/records?`;
+            return new Form()
+                .get(`${url}${this.getQueryParameters()}`)
+                .then(({ data }) => {
+                    this.records = data.data;
+                    this.totalItems = data.total;        
+                    this.pageCount = data.last_page;
+                }).catch((error) => {
+                    this.$store.dispatch('SHOW_ERROR', error)
+                }).finally(() => {
+                    this.loading_submit = false;
+                    this.loading = false;
+                });
+            
+        },
+
+        getQueryParameters() {
+            return QueryString.stringify({
+                page: this.page,
+                per_page: this.itemsPerPage,
+                ...this.form.data(),
+            });
         },
     },
 };

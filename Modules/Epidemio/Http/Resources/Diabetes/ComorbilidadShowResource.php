@@ -16,7 +16,7 @@ class ComorbilidadShowResource extends JsonResource
         return [
             'IdComorbilidad' => $this->IdComorbilidad,
             'IdSeguimiento' => $this->IdSeguimiento,
-            'HipertensionArt' => $this->HipertensionArt,
+            'HipertensionArt' => $this->HipertensionArt ?? 0,
             'Obesidad' => $this->Obesidad,
             'Dislipidemia' => $this->Dislipidemia,
             'Anemia' => $this->Anemia,
@@ -26,7 +26,7 @@ class ComorbilidadShowResource extends JsonResource
             'Tabaquismo' => $this->Tabaquismo,
             'Cancer' => $this->Cancer,
             'OtroCancer' => $this->OtroCancer,
-            'Otros' => $this->Otros,
+            'Otros' => $this->Otros ?? 0,
             'OtraComorbilidad' => $this->OtraComorbilidad,
         ];
     }

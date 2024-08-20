@@ -24,5 +24,5 @@ Route::prefix('epidemio')->group(function() {
     Route::put('/diabetes/{cuenta}/tratamiento', 'DiabetesController@tratamiento');
     Route::put('/diabetes/{cuenta}/adicionales', 'DiabetesController@datosAdicionales');
     Route::put('/diabetes/{cuenta}/send', 'DiabetesController@send');
-    Route::apiResource('diabetes', 'DiabetesController')->only(['index', 'show', 'store', 'destroy'])->parameters(['diabetes' => 'diabetes']);
+    Route::apiResource('diabetes', 'DiabetesController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['diabetes' => 'diabetes']);
 });

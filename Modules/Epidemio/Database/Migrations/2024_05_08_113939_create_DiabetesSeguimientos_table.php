@@ -18,6 +18,7 @@ class CreateDiabetesSeguimientosTable extends Migration
             $table->boolean('EsControl')->default(true);
             $table->string('EESS');
             $table->unsignedBigInteger('IdPaciente');
+            $table->unsignedBigInteger('IdDistrito');
             $table->unsignedBigInteger('IdCuentaAtencion');
             $table->unsignedMediumInteger('Edad');
             $table->string('TelefonoAcompanante')->nullable();

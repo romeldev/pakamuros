@@ -218,12 +218,17 @@ class NotaIngreso extends ModelSIGH
         $new->IdComprobantePago = 0;
         $new->IdUsuarioAutoriza = auth()->id();
         $new->FechaAutoriza = Carbon::now()->format('Y-m-d H:i:s');
+        $new->LockWeb = 1;
         $temps = collect();
         foreach ($detalles as $key => $item) {
             $temp = clone $new;
             $temp->MovNumero = $item['MovNumero'];
             $temp->MovTipo = $item['MovTipo'];
             $temp->idProducto = $item['IdProducto'];
+            $temp->IdTipoSalidaBienInsumo = $item['IdTipoSalidaBienInsumo'];
+            $temp->Lote = $item['Lote'];
+            $temp->FechaVencimiento = $item['FechaVencimiento'];
+            $temp->RegistroSanitario = $item['RegistroSanitario'];
             $temp->CantidadAdevolver = $item['Cantidad'];
             $temp->save();
 

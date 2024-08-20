@@ -9,7 +9,8 @@ class EstadoPaquete extends ModelSISPRO
     protected $table = 'm_estados_paquetes';
 
     protected $primaryKey =  'IdEstado';
-
+    
+    const LOCAL = -1; // Registrado Localmente aun no se envia al servicio web #registrarFua
     const REGISTRADO = 0;
     const ENVIADO = 1;
 

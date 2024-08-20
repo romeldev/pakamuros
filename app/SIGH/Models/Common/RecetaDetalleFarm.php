@@ -46,6 +46,11 @@ class RecetaDetalleFarm extends RecetaDetalle {
         return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
     }
 
+    public function frecuenciaModel()
+    {
+        return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
+    }
+
     public function kardexRegistros()
     {
         return $this->hasMany(KardexRegistro::class,

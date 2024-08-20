@@ -152,6 +152,15 @@ class Sistema extends ModelSIGH {
         $this->updateValue('CDC_DIABETES.UrlService', $request->UrlService);
     }
 
+    public function saveMigraciones($request)
+    {
+        $this->updateValue('MIGRACIONES.URL', $request->Url);
+        $this->updateValue('MIGRACIONES.USERNAME', $request->Username);
+        $this->updateValue('MIGRACIONES.PASSWORD', $request->Password);
+        $this->updateValue('MIGRACIONES.IP', $request->Ip);
+        $this->updateValue('MIGRACIONES.NIVELACCESO', $request->NivelAcceso);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -249,6 +258,17 @@ class Sistema extends ModelSIGH {
             'GrantType' => $this->getValue('CDC_DIABETES.GrantType'),
             'UrlAuth' => $this->getValue('CDC_DIABETES.UrlAuth'),
             'UrlService' => $this->getValue('CDC_DIABETES.UrlService'),
+        ];
+    }
+
+    public function getMigracionesAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('MIGRACIONES.URL'),
+            'Username' => $this->getValue('MIGRACIONES.USERNAME'),
+            'Password' => $this->getValue('MIGRACIONES.PASSWORD'),
+            'Ip' => $this->getValue('MIGRACIONES.IP'),
+            'NivelAcceso' => $this->getValue('MIGRACIONES.NIVELACCESO'),
         ];
     }
 

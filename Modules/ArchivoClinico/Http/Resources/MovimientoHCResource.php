@@ -30,7 +30,7 @@ class MovimientoHCResource extends JsonResource
             'IdGrupoMovimiento'=> $this->IdGrupoMovimiento,
             'IdAtencion'=> $this->IdAtencion,
             'paciente'  => $this->paciente,
-            'pacienteNombre' => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
+            'pacienteNombre' => $this->paciente->FullName,
             'origen'    => $this->origen,
             'destino'   => $this->destino,
             'motivo'    => $this->motivo,
@@ -41,17 +41,17 @@ class MovimientoHCResource extends JsonResource
             'empleadoTransporte' => [
                                         [
                                         'value' => $this->empleadoTransporte->IdEmpleado,
-                                        'text' => $this->empleadoTransporte->ApellidoPaterno . ' ' . $this->empleadoTransporte->ApellidoMaterno .' '.$this->empleadoTransporte->Nombres,
+                                        'text' => $this->empleadoTransporte->ApellidosNombres,
                                         ]
                                     ],
             'empleadoRecepcion' => [
                                         [
                                         'value' => $this->empleadoRecepcion->IdEmpleado,
-                                        'text' => $this->empleadoRecepcion->ApellidoPaterno . ' ' . $this->empleadoRecepcion->ApellidoMaterno .' '.$this->empleadoRecepcion->Nombres,
+                                        'text' => $this->empleadoRecepcion->ApellidosNombres,
                                         ]
                                     ],
             'empleadoArchivo' =>$this->empleadoArchivo,
-            'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidoPaterno.' '.$this->empleadoArchivo->ApellidoMaterno.' '.$this->empleadoArchivo->Nombres,
+            'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidosNombres,
 
             
 
