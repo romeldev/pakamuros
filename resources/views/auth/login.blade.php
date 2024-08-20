@@ -80,6 +80,6 @@
 
     </div>
     <div class="info-section">
-            <img src="{{ asset('img/logoHospi.png') }}" alt="Logo" style="width:200px">
+            <img src="{{ asset('img/logoHospi.png') }}" alt="Logo" style="width:65%">
     </div>
 @endsection

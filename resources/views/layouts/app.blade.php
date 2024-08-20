@@ -87,7 +87,7 @@
         }
 
         .login-section img { 
-            width: 100px; 
+            width: 75px; 
             align-items: center; 
         }
         
@@ -96,7 +96,7 @@
             display: inline; /* Hace que la imagen se comporte como texto en línea */
             vertical-align: middle; /* Alinea la imagen verticalmente con el texto */
 
-            margin: 0 5px; /* Espaciado horizontal alrededor de la imagen */
+            margin: 0; /* Espaciado horizontal alrededor de la imagen */
             font-family: 'Montserrat', Roboto;
             transform: scale(0.4); /* Escala la imagen al 50% de su tamaño original */
             transform-origin: center; /* Escala desde el centro */
@@ -105,13 +105,7 @@
             position: relative;
 
         }
-        .custom-logo {
-    display: inline; /* Hace que la imagen se comporte como texto en línea */
-    vertical-align: middle; /* Alinea la imagen verticalmente con el texto */
-    width: 20px; /* Ajusta el tamaño del logo según sea necesario */
-    height: auto; /* Mantiene la proporción del logo */
-}
- 
+
       
         .login-section h2 {
              margin-left: 70px;
