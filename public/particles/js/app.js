@@ -23,7 +23,8 @@ particlesJS('particles-js',
         }
       },
       "color": {
-        "value": "#ffffff"
+        // "value": "#ffffff"
+        "value": "#6E7B8B" // color
       },
       "shape": {
         "type": "circle",
@@ -63,7 +64,7 @@ particlesJS('particles-js',
       "line_linked": {
         "enable": true,
         "distance": 150,
-        "color": "#ffffff",
+        "color": "#6E7B8B",//color de las lineas
         "opacity": 0.4,
         "width": 1
       },
