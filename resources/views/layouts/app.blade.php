@@ -156,8 +156,11 @@
 
         .info-section { 
             /* background: linear-gradient(to right, #ff7e5f, #feb47b);  */
-            background: linear-gradient(to right, #f0f2f5, #e5e7eb);
+            /* background: linear-gradient(to right, #f0f2f5, #e5e7eb); */
+            background: linear-gradient(to right, #ffffff, #ffffff);
+
             color: white;
+           
             flex-direction: column;
             justify-content: center;
             text-align: center;
