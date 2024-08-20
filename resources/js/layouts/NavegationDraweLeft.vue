@@ -40,10 +40,10 @@
                 <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" router exact class="primary--text"
     :class="{ 'active-item': isActive(item), 'inactive-item': !isActive(item) }"
     @click="setActive(item)"
-    style="margin-left: 8%; color: #ffffff;">
+    style="margin-left: 5%; color: #ffffff;">
     
     <v-list-item-action>
-        <VueIcon :icon="item.icon" style="color: #ffffff; width: 5px"></VueIcon>
+        <!-- <VueIcon :icon="item.icon" style="color: #ffffff; width: 5px"></VueIcon> -->
     </v-list-item-action>
     
     <v-list-item-content>
@@ -129,7 +129,8 @@ export default {
 
 /* Para la "thumb" de la barra de desplazamiento (la parte que se mueve) */
 .drawer::-webkit-scrollbar-thumb {
-    background-color: #00ffff; /* Color de la "thumb" */
+   /*  background-color: #00ffff; */
+    background-color: #e9eded;/* Color de la "thumb" */
     border-radius: 5px;
     border: 2px solid #124A71; /* Añadir un borde para mejor contraste */
 }
@@ -142,7 +143,7 @@ export default {
 /* Opcional: Estilo del scroll en Firefox */
 .drawer {
     scrollbar-width: thin;
-    scrollbar-color: #00ffff #0c3d5b; /* Color de la "thumb" y la pista */
+    scrollbar-color: #fff #0c3d5b; /* Color de la "thumb" y la pista */
 }
 
 

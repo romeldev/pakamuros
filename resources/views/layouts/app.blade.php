@@ -74,7 +74,8 @@
         }
 
         .login-section {
-            padding: 25px 40px;  
+            /* padding: 25px 40px;   */
+            padding: 30px 50px;  
             flex-direction: column;
             text-align: center;
             display: flex;
@@ -135,15 +136,22 @@
          }
 
         .login-section button {
-            width: 100%;
-            padding: 10px;
+          
+            /* padding: 10px; */
+            padding: 12px 45px;
             background-color: #ff5722;
-            border: none;
+            /* border: none; */
+            border: 1px #ff5722;
+
             color: white;
             font-weight: bold;
+            font-size: 12px;
             border-radius: 20px;
             cursor: pointer;
             margin-top: 10px;  
+            text-transform: uppercase;
+            letter-spacing: 1px;
+           
         }
 
         .info-section { 

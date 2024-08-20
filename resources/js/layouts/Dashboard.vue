@@ -145,8 +145,10 @@
             <v-footer fixed app class="footer">
                 
                 <v-container>
-                  <v-row align="center" justify="space-between">
-                    <v-col class="d-flex align-center" cols="auto">
+                  <!-- <v-row align="center" justify="space-between"> -->
+                    <v-row align="center" justify="center">
+                        <v-col class="d-flex justify-center" cols="auto">
+                    <!-- <v-col class="d-flex align-center" cols="auto"> -->
                       <strong>{{ new Date().getFullYear() }} - Pakamuros Soft</strong>
                     </v-col>
                     <!-- <v-col class="d-flex justify-end" cols="auto">
@@ -154,10 +156,10 @@
                       <v-img class="footer-image" src="/img/PcmLogo.png" max-width="9rem" max-height="2rem"></v-img>
                     </v-col> -->
                     <v-col class="d-flex justify-end" cols="auto">
-                        <v-img class="footer-image" src="/img/BuenasPracticasServir.png" 
+                        <!-- <v-img class="footer-image" src="/img/BuenasPracticasServir.png" 
                                style="width: 9rem; height: auto; object-fit: contain;"></v-img>
                         <v-img class="footer-image" src="/img/PcmLogo.png" 
-                               style="width: 9rem; height: auto; object-fit: contain;"></v-img>
+                               style="width: 9rem; height: auto; object-fit: contain;"></v-img> -->
                       </v-col>
                   </v-row>
                 </v-container>

@@ -1,5 +1,6 @@
 export default {
-    icon: "img-archivador",
+    // icon: "img-archivador",
+    icon: "mdi-folder",
     clave: "KA",
     title: "Archivo Clínico",
     items: [

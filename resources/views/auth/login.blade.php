@@ -3,12 +3,12 @@
 @section('content')
     <div class="login-section">
 
-        <img src="{{ asset('img/logo-pakamuros1.png') }}" alt="Logo">
+        <img src="{{ asset('img/logo-pakamurosN.png') }}" alt="Logo">
 
  
         
-        <h4 style="color: white;font-size: 20px; margin: 0">Iniciar Sesión</h4>
-        <span style="color: white; font-size: 16px;">Ingrese su usuario y contraseña</span>
+        <h4 style="color: white;font-size: 20px; margin: 2px 0px">Iniciar Sesión</h4>
+        <span style="color: white; font-size: 14px;">Ingrese su usuario y contraseña</span>
            
         {{-- <br> --}}
 
@@ -54,12 +54,12 @@
         </form>
         <div style="margin-top:20px">
 
-            <p style="color: white;font-size: 16px;"> Software de Gestión Hospitalaria
+            <p style="color: white;font-size: 13px;"> Software de Gestión Hospitalaria
 
             </p>
             <p style="color: white;font-size: 16px;"> <b>Pakamuros Soft Version 7.3.9</b>
             </p>
-            <p style="color: white;font-size: 16px;">Hospital II - 2 General - Jaén
+            <p style="color: white;font-size: 13px;">Hospital II - 2 General - Jaén
             </p>
 
 
