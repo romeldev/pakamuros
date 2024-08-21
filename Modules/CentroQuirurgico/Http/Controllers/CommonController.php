@@ -230,7 +230,7 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    private function getAtencionesV2(Request $request)
+    private function getAtenciones(Request $request)
     {
         $hideFutures = $request->hideFutures;
         $query = \App\SIGH\Models\Common\Atencion::with([
