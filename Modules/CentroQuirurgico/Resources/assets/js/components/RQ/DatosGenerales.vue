@@ -9,7 +9,7 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12" md="4">
-                    <v-text-field  dense outlined label="Diagnostico" hide-details="auto" v-model="form.Diagnostico"
+                    <v-text-field  dense outlined label="Diagnóstico pre-SOP" hide-details="auto" v-model="form.Diagnostico"
                         :loading="form.busy" :readonly="readonly || !isNull(form.IdDiagnostico)"
                         @keydown.enter="buscarDiagnostico" :error-messages="form.errors.get('IdDiagnostico')">
                         <template #append>
@@ -25,7 +25,7 @@
                     <BuscarDiagnostico ref="BuscarDiagnostico" closeAfterSelect @click:select="handleBuscarDiagnostico" />
                 </v-col>
                 <v-col cols="12" md="4">
-                    <v-text-field  dense outlined label="Procedimiento" hide-details="auto" v-model="form.Procedimiento"
+                    <v-text-field  dense outlined label="Procedimiento Propuesto" hide-details="auto" v-model="form.Procedimiento"
                         :loading="form.busy" :readonly="readonly || !isNull(form.IdProcedimiento)"
                         @keydown.enter="buscarProcedimiento" :error-messages="form.errors.get('IdProcedimiento')">
                         <template #append>

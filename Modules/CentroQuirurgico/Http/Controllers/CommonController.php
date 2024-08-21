@@ -225,8 +225,7 @@ class CommonController extends Controller
     }
 
     public function metaRQCardio(){
-        $data['procedimientos'] = \App\SIGH\Models\Facturacion\CatalogoServicio::where('idEstado', 1)->get();
-        $data['diagnosticos'] = \App\SIGH\Models\Common\Diagnostico::where('EsActivo', 1)->get();
+        $data['tiposRiesgos'] = \Modules\CentroQuirurgico\Models\RQTipoRiesgo::DisplaySelect();
 
         return response()->json($data);
     }

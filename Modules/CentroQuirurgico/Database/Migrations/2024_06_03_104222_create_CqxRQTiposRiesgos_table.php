@@ -20,9 +20,9 @@ class CreateCqxRQTiposRiesgosTable extends Migration
             $table->string('Color');
         });
         RQTipoRiesgo::insert([
-            ['Descripcion' => 'BAJO', 'Color' => 'success'],
-            ['Descripcion' => 'MODERADO', 'Color' => 'warning'],
-            ['Descripcion' => 'ALTO', 'Color' => 'error'],
+            ['Descripcion' => 'BAJO', 'Color' => '#77C97A'],
+            ['Descripcion' => 'MODERADO', 'Color' => '#F7D468'],
+            ['Descripcion' => 'ALTO', 'Color' => '#FC928B'],
         ]);
     }
 

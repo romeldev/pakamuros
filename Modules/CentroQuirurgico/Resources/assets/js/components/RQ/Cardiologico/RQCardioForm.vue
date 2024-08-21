@@ -19,6 +19,12 @@
                 <v-col cols="12" class="col-border-top">
                     <ExamenLaboratorio :form="form" :readonly="readonly" />
                 </v-col>
+                <v-col cols="12" md="6" class="col-border-top">
+                    <Riesgo :form="form" :readonly="readonly" />
+                </v-col>
+                <v-col cols="12" md="6" class="col-border-top">
+                    <Indicaciones :form="form" :readonly="readonly" />
+                </v-col>
             </v-row>
         </template>
     </CDataForm>
@@ -30,6 +36,8 @@ import ExamenFisico from '../ExamenFisico.vue'
 import DatosGenerales from '../DatosGenerales.vue'
 import ExamenLaboratorio from '../ExamenLaboratorio.vue'
 import DescripcionEKG from './DescripcionEKG.vue'
+import Riesgo from '../Riesgo.vue'
+import Indicaciones from '../Indicaciones.vue'
 import { mapActions, mapState } from "vuex";
 import moment from "moment";
 export default {
@@ -39,6 +47,8 @@ export default {
         DescripcionEKG,
         ExamenLaboratorio,
         DatosGenerales,
+        Riesgo,
+        Indicaciones,
     },
     data: () => ({
         tab: 'tab-1',
@@ -55,6 +65,8 @@ export default {
             IdDiagnostico: null,
             IdProcedimiento: null,
             DescripcionEKG: null,
+            IdTipoRiesgo: null,
+            Apto: false,
             Antecedentes: {
                 Quirurgicos: null,
                 Patologicos: null,

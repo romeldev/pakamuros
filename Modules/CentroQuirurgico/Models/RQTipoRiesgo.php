@@ -18,7 +18,8 @@ class RQTipoRiesgo extends ModelBase
         return $query->get()->transform(function ($row) {
             return [
                 'value' => $row->IdTipoRiesgo,
-                'text' =>  $row->Descripcion,
+                'text'  =>  $row->Descripcion,
+                'color' => $row->Color,
             ];
         });
     }

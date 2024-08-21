@@ -24,6 +24,7 @@ class CreateCqxRQSeguimientosTable extends Migration
             $table->foreignId('IdTipoRiesgo')->constrained('CqxRQTiposRiesgos','IdTipoRiesgo')->nullable();
             $table->boolean('Apto')->default(0);
             $table->longText('DescripcionEKG')->nullable();
+            $table->longText('Indicaciones')->nullable();
             $table->timestamps();
         });
     }
