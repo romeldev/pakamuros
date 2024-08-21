@@ -9,7 +9,7 @@ class PacienteReportadoRequest extends FormRequest
 
     public function rules()
     {   
-        $id  = ($model = $this->route('pacienteReportado'))? $model->Id: 'NULL';
+       // $id  = ($model = $this->route('pacienteReportado'))? $model->Id: 'NULL';
         $rules = [
             //'Id' => 'required|numeric|unique:PacientesReportados,Id,' . $id.',Id',
             'Observacion'   => 'required',

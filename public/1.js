@@ -127,7 +127,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }),
       paciente: null,
       empleadoAutoriza: [],
-      items: [],
       action: 'create',
       headers: [{
         text: 'Fecha',
@@ -174,12 +173,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context.next = 5;
               return _this.getPaciente();
             case 5:
-              _context.next = 9;
+              _context.next = 8;
               break;
             case 7:
               _this.paciente = null;
-              _this.items = [];
-            case 9:
+            case 8:
             case "end":
               return _context.stop();
           }
@@ -197,7 +195,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context2.prev = 1;
               params = _objectSpread({}, _this2.form.data());
               _context2.next = 5;
-              return _this2.form.get("/buscar/paciente-t", {
+              return _this2.form.get(_this2.apiResource + "/buscar-paciente", {
                 params: params
               });
             case 5:
@@ -220,28 +218,22 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     selectedAutoriza: function selectedAutoriza(idEmpleado) {
       this.form.IdUsuarioAutoriza = idEmpleado;
     },
-    cerrar: function cerrar() {},
     open: function open() {
-      var _arguments = arguments,
-        _this3 = this;
+      var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var payload;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              payload = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : null;
               _this3.form.clear();
               _this3.form.reset();
               _this3.dialog = true;
               _this3.action = 'create';
               _this3.paciente = null;
-              _this3.items = [];
               _this3.empleadoAutoriza = [];
               _this3.$nextTick(function () {
                 _this3.$refs.buscadorPaciente.limpiarRegistro();
               });
-              //this.refs.buscadorPaciente.limpiarRegistro()
-            case 9:
+            case 7:
             case "end":
               return _context3.stop();
           }
@@ -252,44 +244,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.clear();
       this.form.reset();
       this.dialog = false;
-    },
-    getData: function getData() {
-      var _this4 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var params, _yield$_this4$form$ge, data;
-        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
-            case 0:
-              _context4.prev = 0;
-              _this4.loading = true;
-              _this4.items = [];
-              params = {
-                'IdPaciente': _this4.form.IdPaciente
-              };
-              _context4.next = 6;
-              return _this4.form.get('/common/paciente-reportado-historial', {
-                params: params
-              });
-            case 6:
-              _yield$_this4$form$ge = _context4.sent;
-              data = _yield$_this4$form$ge.data;
-              _this4.items = data.data;
-              _context4.next = 14;
-              break;
-            case 11:
-              _context4.prev = 11;
-              _context4.t0 = _context4["catch"](0);
-              _this4.$toast('error', _context4.t0.message);
-            case 14:
-              _context4.prev = 14;
-              _this4.loading = false;
-              return _context4.finish(14);
-            case 17:
-            case "end":
-              return _context4.stop();
-          }
-        }, _callee4, null, [[0, 11, 14, 17]]);
-      }))();
     },
     update: function update(item) {
       this.form.fill(item);

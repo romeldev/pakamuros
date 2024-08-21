@@ -156,8 +156,12 @@ Route::prefix('common')->group(function() {
     Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
     Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
 
-    Route::apiResource('/paciente-reportado','PacienteReportadoController')
-        ->parameters(['paciente-resportado' => 'pacienteReportado']);
-    Route::get('paciente-reportado-historial','PacienteReportadoController@historialPaciente');
-    Route::post('paciente-reportado/update','PacienteReportadoController@pacienteUpdate');
+    Route::prefix('paciente-reportado')->group(function() {
+        Route::apiResource('crud','PacienteReportadoController')
+            ->parameters(['crud' => 'pacienteReportado']);
+        Route::get('historial','PacienteReportadoController@historialPaciente');
+        Route::post('update','PacienteReportadoController@pacienteUpdate');
+        Route::get('buscar-paciente', 'PacienteReportadoController@buscarPaciente');
+    });
+
 });

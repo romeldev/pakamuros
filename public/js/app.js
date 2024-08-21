@@ -71290,7 +71290,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       icon: 'mdi-magnify',
       title: 'REPORTAR - PACIENTE',
       apiResource: '/common/paciente-reportado',
-      apiCommon: '/refcon/common?service=getMetaConsultaReferenciaForm',
       loading: false,
       dialog: false,
       form: new Form({
@@ -71322,7 +71321,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 'AllRecords': _this.allRecords
               };
               _context.next = 6;
-              return _this.form.get('/common/paciente-reportado-historial', {
+              return _this.form.get(_this.apiResource + '/historial', {
                 params: params
               });
             case 6:
@@ -71362,8 +71361,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this2.action = action;
               _this2.form = form !== null && form !== void 0 ? form : _this2.form;
               Id = _this2.action == 'delete' ? item.Id : form.Id;
-              method = _this2.action == 'edit' ? 'PATCH' : _this2.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this2.apiResource) : "".concat(_this2.apiResource, "/").concat(Id);
+              method = _this2.action == 'edit' ? 'PUT' : _this2.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this2.apiResource, "/crud") : "".concat(_this2.apiResource, "/crud/").concat(Id);
               _context2.next = 11;
               return _this2.form.submit(method, url);
             case 11:

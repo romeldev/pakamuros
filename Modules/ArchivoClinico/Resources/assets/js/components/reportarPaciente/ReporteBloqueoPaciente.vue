@@ -72,7 +72,6 @@ export default {
             icon: 'mdi-magnify',
             title: 'REPORTAR - PACIENTE',
             apiResource: '/common/paciente-reportado',
-            apiCommon: '/refcon/common?service=getMetaConsultaReferenciaForm',
             loading: false,
             dialog: false,
             form: new Form({
@@ -101,7 +100,7 @@ export default {
                     'IdPaciente': this.Paciente.IdPaciente,
                     'AllRecords': this.allRecords
                 }
-                const {data} = await this.form.get('/common/paciente-reportado-historial', {params})
+                const {data} = await this.form.get(this.apiResource+'/historial', {params})
                 this.items = data.data
                 
             } catch (error) {
@@ -118,8 +117,8 @@ export default {
                 this.action = action
                 this.form = form ?? this.form                               
                 const Id = this.action == 'delete' ? item.Id : form.Id              
-                const method = this.action=='edit'? 'PATCH': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${Id}`
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST' ? `${this.apiResource}/crud`: `${this.apiResource}/crud/${Id}`
                 
                 const {data} = await this.form.submit(method, url)
 

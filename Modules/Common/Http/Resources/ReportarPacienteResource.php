@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Resources;
+namespace Modules\Common\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 

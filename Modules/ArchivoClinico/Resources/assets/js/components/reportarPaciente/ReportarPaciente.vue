@@ -141,7 +141,6 @@ export default {
             paciente: null,
             empleadoAutoriza: [],
 
-            items: [],
             action: 'create',
 
             headers: [
@@ -167,7 +166,6 @@ export default {
                 await this.getPaciente()
             }else{
                 this.paciente = null
-                this.items = []
             }
         },
         
@@ -177,34 +175,28 @@ export default {
                 const params = {
                     ...this.form.data(),
                 }
-                const {data} = await this.form.get("/buscar/paciente-t",{params})
+                const {data} = await this.form.get(this.apiResource+"/buscar-paciente",{params})
                 this.paciente = data.data
   
             } catch (error) {
                 this.$toast('error', error.message)
             }
         },
+
         selectedAutoriza(idEmpleado){
             this.form.IdUsuarioAutoriza = idEmpleado
         },
 
-        cerrar(){
-
-        },
-
-
-        async open(payload=null) {
+        async open() {
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = 'create'
             this.paciente = null
-            this.items = []
             this.empleadoAutoriza = []
             this.$nextTick(() => {
                 this.$refs.buscadorPaciente.limpiarRegistro()
             })
-            //this.refs.buscadorPaciente.limpiarRegistro()
 
         },
 
@@ -212,23 +204,6 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
-        },
-
-        async getData() {
-            try {
-                this.loading = true
-                this.items = []
-                const params = {
-                    'IdPaciente': this.form.IdPaciente
-                }
-                const {data} = await this.form.get('/common/paciente-reportado-historial', {params})
-                this.items = data.data
-                
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
         },
 
         update(item){

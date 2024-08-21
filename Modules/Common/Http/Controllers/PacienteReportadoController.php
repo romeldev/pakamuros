@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\PacienteReportadoRequest;
 use Modules\Common\Http\Resources\PacienteReportadoResource;
+use Modules\Common\Http\Resources\ReportarPacienteResource;
 use Modules\Common\Models\PacienteReportado;
 use Modules\Emergencia\Http\Resources\PacienteResource;
 
@@ -89,5 +90,19 @@ class PacienteReportadoController extends Controller
             return response()->json($e->getMessage(), 500);
         }
 
+    }
+
+    public function buscarPaciente(Request $request){
+
+        $tipo = $request->TipoBusqueda;
+        
+        $paciente = Paciente::query();
+        if ($tipo == 'ID') {
+            $searchText = $request->IdPaciente;
+            $data = $paciente->find($searchText);
+            return ReportarPacienteResource::make($data);
+        }
+        
+        
     }
 }
