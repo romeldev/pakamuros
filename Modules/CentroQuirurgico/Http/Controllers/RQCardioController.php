@@ -5,6 +5,7 @@ namespace Modules\CentroQuirurgico\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\CentroQuirurgico\Http\Requests\RQCardioRequest;
 use Modules\CentroQuirurgico\Http\Resources\RQCardiologicoListResource;
 use Modules\CentroQuirurgico\Models\RQCardiologico;
 
@@ -22,9 +23,9 @@ class RQCardioController extends Controller
         return RQCardiologicoListResource::collection($query->paginate($perPage));
     }
 
-    public function store(Request $request)
+    public function store(RQCardioRequest $request)
     {
-        //
+        dd($request->all());
     }
 
     public function show($id)

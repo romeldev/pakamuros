@@ -2,6 +2,12 @@
     <v-card outlined>
         <v-card-text>
             <v-row>
+                <v-col cols="12">
+                    <v-text-field dense outlined label="Información de la Cuenta" v-model="form.CuentaInfo"
+                        hide-details="auto" :error="form.errors.has('CuentaInfo')"
+                        :error-messages="form.errors.get('CuentaInfo')" readonly>
+                    </v-text-field>
+                </v-col>
                 <v-col cols="12" md="4">
                     <v-autocomplete dense outlined label="ESPECIALIDAD QUIRÚRGICA" :items="especialidades"
                         v-model="form.IdEspecialidad" hide-details="auto" :error="form.errors.has('IdEspecialidad')"
@@ -9,9 +15,10 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12" md="4">
-                    <v-text-field  dense outlined label="Diagnóstico pre-SOP" hide-details="auto" v-model="form.Diagnostico"
-                        :loading="form.busy" :readonly="readonly || !isNull(form.IdDiagnostico)"
-                        @keydown.enter="buscarDiagnostico" :error-messages="form.errors.get('IdDiagnostico')">
+                    <v-text-field dense outlined label="Diagnóstico pre-SOP" hide-details="auto"
+                        v-model="form.Diagnostico" :loading="form.busy"
+                        :readonly="readonly || !isNull(form.IdDiagnostico)" @keydown.enter="buscarDiagnostico"
+                        :error-messages="form.errors.get('IdDiagnostico')">
                         <template #append>
                             <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
                                 @click="$refs.BuscarDiagnostico.openForm()" :disabled="readonly">
@@ -22,12 +29,14 @@
                             </v-btn>
                         </template>
                     </v-text-field>
-                    <BuscarDiagnostico ref="BuscarDiagnostico" closeAfterSelect @click:select="handleBuscarDiagnostico" />
+                    <BuscarDiagnostico ref="BuscarDiagnostico" closeAfterSelect
+                        @click:select="handleBuscarDiagnostico" />
                 </v-col>
                 <v-col cols="12" md="4">
-                    <v-text-field  dense outlined label="Procedimiento Propuesto" hide-details="auto" v-model="form.Procedimiento"
-                        :loading="form.busy" :readonly="readonly || !isNull(form.IdProcedimiento)"
-                        @keydown.enter="buscarProcedimiento" :error-messages="form.errors.get('IdProcedimiento')">
+                    <v-text-field dense outlined label="Procedimiento Propuesto" hide-details="auto"
+                        v-model="form.Procedimiento" :loading="form.busy"
+                        :readonly="readonly || !isNull(form.IdProcedimiento)" @keydown.enter="buscarProcedimiento"
+                        :error-messages="form.errors.get('IdProcedimiento')">
                         <template #append>
                             <v-btn v-if="isNull(form.IdProcedimiento)" icon color="primary"
                                 @click="$refs.BuscarProcedimiento.openForm()" :disabled="readonly">
@@ -38,7 +47,8 @@
                             </v-btn>
                         </template>
                     </v-text-field>
-                    <BuscarProcedimiento ref="BuscarProcedimiento" closeAfterSelect @click:select="handleBuscarProcedimiento" />
+                    <BuscarProcedimiento ref="BuscarProcedimiento" closeAfterSelect
+                        @click:select="handleBuscarProcedimiento" />
                 </v-col>
             </v-row>
         </v-card-text>
@@ -58,7 +68,7 @@ export default {
     },
     computed: {
         ...mapState({
-            especialidades: state => state.repo.maestras.especialidades || [],
+            especialidades: (state) => state.repo.maestras.especialidades || [],
         }),
     },
     methods: {
@@ -68,8 +78,8 @@ export default {
         },
         handleBuscarDiagnostico(item) {
             this.form.IdDiagnostico = item.IdDiagnostico;
-            this.form.Diagnostico = '(' + item.CodigoCIE10 + ')' + item.Descripcion;
-            this.$toast2('success', item.Descripcion + ' agregado correctamente');
+            this.form.Diagnostico = "(" + item.CodigoCIE10 + ")" + item.Descripcion;
+            this.$toast2("success", item.Descripcion + " agregado correctamente");
         },
         clearDiagnostico() {
             this.form.IdDiagnostico = null;
@@ -81,15 +91,15 @@ export default {
         },
         handleBuscarProcedimiento(item) {
             this.form.IdProcedimiento = item.IdProcedimiento;
-            this.form.Procedimiento = '(' + item.CodigoCIE10 + ')' + item.Descripcion;
-            this.$toast2('success', item.Descripcion + ' agregado correctamente');
+            this.form.Procedimiento = "(" + item.CodigoCIE10 + ")" + item.Descripcion;
+            this.$toast2("success", item.Descripcion + " agregado correctamente");
         },
         clearProcedimiento() {
             this.form.IdProcedimiento = null;
             this.form.Procedimiento = null;
         },
-    }
-}
+    },
+};
 </script>
 
 <style></style>
