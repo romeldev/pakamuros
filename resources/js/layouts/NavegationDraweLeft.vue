@@ -251,10 +251,12 @@ export default {
 }
 .v-list-item-title {
     white-space: normal; /* Permite el ajuste del texto en varias líneas */
-    word-break: break-word; /* Rompe palabras largas para evitar el desbordamiento */
+  /*  word-break: break-word; */
     overflow: visible; /* Asegura que el contenido no esté oculto */
-    line-height: 1;
+    line-height: 1.5;
     margin-left: 0px; /* Asegúrate de que el contenido no tenga margen izquierdo adicional */
+    min-height: 0 5px;
+    font-family:"Roboto", sans-serif;
 
 
 }
