@@ -93,7 +93,8 @@ class PacienteController extends Controller
             $paciente->saveData($request);
             // return new PacienteResource($paciente);s
             DB::connection('sigh')->commit();
-            return new PacienteResource($paciente);
+            //return new PacienteResource($paciente);
+            return new PacienteShowResource($paciente);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

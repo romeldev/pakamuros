@@ -20,7 +20,7 @@
                 <v-row>
                     <!-- TipoConsulta -->
                     <v-col cols="12" class="mt-1">
-                        <CBuscadorPaciente @selected="selected" />
+                        <CBuscadorPaciente ref="buscadorPaciente" @selected="selected" />
                     </v-col>
                     <!-- ApellidoPaterno -->
                     <v-col cols="12">
@@ -100,7 +100,6 @@
                         </v-col>
                         <v-col cols="12">
                             <ReporteBloqueoPaciente v-if="paciente" ref="reportePaciente" 
-                                :IdPaciente="form.IdPaciente"
                                 :Paciente="paciente" 
                                 @update="update"
                                 @response="response" 
@@ -117,18 +116,11 @@
 </template>
 
 <script>
+import ReporteBloqueoPaciente from '@moduleArchivo/components/reportarPaciente/ReporteBloqueoPaciente.vue'
 export default {
 
-    props: {
-        canSelect: {
-            type: Boolean,
-            default: false
-        },
-
-        closeOnSelect: {
-            type: Boolean,
-            default: true
-        },
+    components:{
+        ReporteBloqueoPaciente
     },
 
     data() {
@@ -206,6 +198,14 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = 'create'
+            this.paciente = null
+            this.items = []
+            this.empleadoAutoriza = []
+            this.$nextTick(() => {
+                this.$refs.buscadorPaciente.limpiarRegistro()
+            })
+            //this.refs.buscadorPaciente.limpiarRegistro()
+
         },
 
         close() {

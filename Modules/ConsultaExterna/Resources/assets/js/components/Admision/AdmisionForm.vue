@@ -24,6 +24,7 @@
                             :Paciente="form.Paciente"
                             @change="setPaciente($event)"
                             @remove="removePaciente()"
+                            :closeModalSave="false"
                         />
                         <error-message class="ml-2" :message="this.form.errors.get('Paciente.IdPaciente')"></error-message>
                     </v-col>
@@ -990,7 +991,7 @@ export default {
             this.form.Edad = data.Edad
             this.form.Paciente.Reportado = data.Reportado
             // TODO: consultar si tiene sis
-            if(beforeIdPaciente!=data.IdPaciente){
+            if(beforeIdPaciente!=data.IdPaciente){                
                 this.form.Filiacion.IdSiaSis = null
                 this.form.Filiacion.CodigoAsegurado = null
                 this.form.Filiacion.CodigoEstab = null
@@ -1002,16 +1003,15 @@ export default {
                 this.form.IdFuenteFinanciamiento = null
                 this.form.IdTipoFinanciamiento = null
                 this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
-            }
 
-            this.getHistorial(this.form.Paciente.IdPaciente)
-            
-            if(data.Reportado){
-                this.$store.dispatch("SWAL_MESSAGE", {
-                    title: "PACIENTE REPORTADO",
-                    message: 'Para registrar la cita, primero resolver reportes',
-                    });
+                if(data.Reportado){
+                    this.$store.dispatch("SWAL_MESSAGE", {
+                        title: "PACIENTE REPORTADO",
+                        message: 'Para registrar la cita, primero resolver reportes',
+                        });
+                }
             }
+            this.getHistorial(this.form.Paciente.IdPaciente)    
         },
 
         async open({action, item=null}) {

@@ -158,6 +158,6 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/paciente-reportado','PacienteReportadoController')
         ->parameters(['paciente-resportado' => 'pacienteReportado']);
-    Route::get('paciente-reportado-historial','PacienteReportadoController@showPaciente');
+    Route::get('paciente-reportado-historial','PacienteReportadoController@historialPaciente');
     Route::post('paciente-reportado/update','PacienteReportadoController@pacienteUpdate');
 });

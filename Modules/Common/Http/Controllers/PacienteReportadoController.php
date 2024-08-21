@@ -26,9 +26,12 @@ class PacienteReportadoController extends Controller
         return PacienteReportadoResource::make($pacienteReportado);
     }*/
 
-    public function showPaciente(Request $request ){
-        $IdPaciente = $request->IdPaciente;
-        $historial = PacienteReportado::where('IdPaciente',$IdPaciente)
+    public function historialPaciente(Request $request ){
+        //dd( $request->AllRecords);
+        $idPaciente = $request->IdPaciente;
+        $estado = strtolower($request->AllRecords) == 'true' ? [1,2,3] : [1];
+        $historial = PacienteReportado::where('IdPaciente',$idPaciente)
+                                        ->whereIn('Estado',$estado)
                                         ->get();
         
         return PacienteReportadoResource::collection($historial);

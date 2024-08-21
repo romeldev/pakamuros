@@ -404,10 +404,10 @@
                 <v-tab-item>
                     <v-col cols="12">
                             <ReporteBloqueoPaciente v-if="form.IdPaciente" ref="reportePaciente" 
-                                :IdPaciente="form.IdPaciente"
                                 :Paciente="form.data()"
                                 :headers="headersReporte"
-                                @getPaciente="setPaciente" 
+                                @getPaciente="setPaciente"
+                                :allRecords="false" 
                                  />
                         </v-col>
                 </v-tab-item>
@@ -442,6 +442,7 @@
 <script>
 import PacienteUbigeo from './PacienteUbigeo.vue'
 import PacienteTutor from './PacienteTutor.vue'
+import ReporteBloqueoPaciente from '@moduleArchivo/components/reportarPaciente/ReporteBloqueoPaciente.vue'
 
 export default {
     props: {
@@ -450,6 +451,7 @@ export default {
     components: {
         PacienteUbigeo,
         PacienteTutor,
+        ReporteBloqueoPaciente
     },
 
     data() {
@@ -835,7 +837,14 @@ export default {
                     this.$toast('info', 'Paciente Eliminado!')
                     this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
-                this.close()
+                //this.close()
+                this.form.clear()
+                this.form.reset()
+                if(this.closeModalSave)this.dialog = false
+                else {
+                    if(this.action != 'delete')this.form.fill(data.data)
+                    else this.dialog = true
+                }
             } catch (error) {
                 if(error.response && error.response.status == 422){
                     if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))

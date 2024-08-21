@@ -119,6 +119,7 @@ export default {
             this.form.IdUsuarioResuelve = this.$user().IdEmpleado,
             this.form.FechaResolucion = this.$moment().format('YYYY-MM-DD HH:mm:ss')
             this.$emit('saveData','edit',null,this.form)
+            this.$toast("success", 'Atendido');
             this.dialog = false
             
         }

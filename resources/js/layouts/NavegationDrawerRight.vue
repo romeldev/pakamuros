@@ -42,6 +42,7 @@ import { mapState } from 'vuex';
 import ZoomPicker from '../components/Tools/ZoomPicker.vue'
 import ClearCache from '../components/Tools/ClearCache.vue'
 import ModoTema from '../components/Tools/ModoTema.vue'
+import ReportarPaciente from '@moduleArchivo/components/reportarPaciente/ReportarPaciente.vue'
 
 export default {
     props: ["rightDrawer", "right"],
@@ -50,6 +51,7 @@ export default {
         ZoomPicker,
         ClearCache,
         ModoTema,
+        ReportarPaciente
     },
 
     data() {

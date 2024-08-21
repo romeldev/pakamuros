@@ -8,11 +8,10 @@
         :loading="loading"
     >
         <template v-slot:[`item.Estado`]="{ item }" >
-            <!--v-icon v-if="!item.Estado" color="green" small>mdi-check-bold</v-icon-->
             <v-chip class="ma-2" small text-color="white"
-                :color=" item.Estado == '1' ? 'default' : (item.Estado == '2' ? 'green' : 'orange' )"
+                :color=" item.Estado == 1 ? 'default' : (item.Estado == 2 ? 'green' : 'orange' )"
             >
-               {{ item.Estado == '1' ? 'Registrado' : (item.Estado == '2' ? 'Resuelto' : 'No Resuelto' )}}
+               {{ item.Estado == 1 ? 'Registrado' : (item.Estado == 2 ? 'Resuelto' : 'No Resuelto' )}}
             </v-chip>
         </template>
         <template v-slot:[`item.UsuarioCrea`]="{ item }" >
@@ -31,7 +30,7 @@
         </template>
         <template v-slot:[`item.actions`]="{ item }" >
             <v-menu offset-y>
-                <template v-slot:activator="{ on, attrs }" v-if="item.IdUsuarioCrea == $user().IdEmpleado">
+                <template v-slot:activator="{ on, attrs }" v-if="item.IdUsuarioCrea == $user().IdEmpleado && item.Estado == 1">
                     <v-btn icon small v-bind="attrs" v-on="on">
                         <v-icon small>mdi-cog</v-icon>
                     </v-btn>
@@ -62,9 +61,9 @@ export default {
         AtenderReporte
     },
     props: {
-        IdPaciente: {type: Number},
         headers: { type: Array, default: [] },
-        Paciente: { type: Object}
+        Paciente: { type: Object},
+        allRecords:{ type: Boolean, default:true}
 
     },
 
@@ -99,7 +98,8 @@ export default {
                 this.loading = true
                 this.items = []
                 const params = {
-                    'IdPaciente': this.Paciente.IdPaciente
+                    'IdPaciente': this.Paciente.IdPaciente,
+                    'AllRecords': this.allRecords
                 }
                 const {data} = await this.form.get('/common/paciente-reportado-historial', {params})
                 this.items = data.data
@@ -134,14 +134,9 @@ export default {
                 }              
                 
                 if (!this.verificaReportes()) {
-                    if (this.Paciente.Reportado) {
-                        await this.updatePaciente(0)
-                    }
-                    
+                    if (this.Paciente.Reportado) await this.updatePaciente(0)              
                 }else{
-                    if (!this.Paciente.Reportado) {
-                        await this.updatePaciente(1)
-                    }
+                    if (!this.Paciente.Reportado) await this.updatePaciente(1)
                 }
                 
                 this.$emit('response',this.action,data.data)

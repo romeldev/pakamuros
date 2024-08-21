@@ -8,7 +8,7 @@
             v-model="pacienteId"
             hide-details="auto"
             class="input-prepend"
-            @change="pacienteChange()"
+            @change="change()"
             @keyup="buscarPaciente($event)"
             prepend-inner-icon="mdi-account-search"
         >
@@ -51,7 +51,7 @@ export default {
   
         },
 
-        pacienteChange(){
+        change(){
             if (!this.pacienteId) {
                 this.pacientes = []
             }
@@ -61,6 +61,7 @@ export default {
 
         limpiarRegistro(){
             this.pacienteId = null
+            this.pacientes = []
         },
 
     }
