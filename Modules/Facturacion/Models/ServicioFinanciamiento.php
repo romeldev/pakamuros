@@ -3,6 +3,7 @@
 namespace Modules\Facturacion\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\ServicioDespacho;
 use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
 

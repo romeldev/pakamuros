@@ -10,15 +10,18 @@
                     <v-data-table :headers="headers" :items="items" :loading="loading" :items-per-page="5" sort-desc
                         loading-text="Consultando Atenciones..." class="elevation-1">
                         <template v-for="head in headers" v-slot:[`item.${head.value}`]="{ item }">
-                            <slot :name="head.value" :item="item">{{
-                                item[head.value]
-                            }}</slot>
+                            <slot :name="head.value" :item="item">
+                                {{ item[head.value] }}
+                            </slot>
                         </template>
 
                         <template v-slot:item.estadoCuentaText="{ item }">
                             <v-chip label x-small :color="item.id_estado_cuenta == 1 ? 'success' : 'error'"
                                 v-text="item.estadoCuentaText">
                             </v-chip>
+                        </template>
+                        <template v-slot:item.servicioIngresoText="{ item }">
+                            {{ item.ServicioActual ? item.ServicioActual : item.servicioIngresoText }}
                         </template>
                         <template v-slot:item.actions="{ item }">
                             <v-btn color="primary" fab x-small

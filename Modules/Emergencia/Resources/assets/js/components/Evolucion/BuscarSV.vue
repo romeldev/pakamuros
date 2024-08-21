@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="700"
+        scrollable width="900"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -9,6 +9,12 @@
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
+
+                <v-btn class="enfermeria ml-3" rounded x-small @click="openSignoVitalForm()">
+                    <v-icon left>mdi-plus</v-icon>
+                    Nueva Toma
+                </v-btn>
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -19,9 +25,7 @@
                     :headers="headers"
                     :items="items"
                     disable-filtering
-                    disable-pagination
                     disable-sort
-                    hide-default-footer
                     :loading="loading"
                 >
                     <template v-slot:[`item.Fecha`]="{ item }" >
@@ -43,11 +47,19 @@
                 </v-data-table>
             </v-card-text>
         </v-card>
+        <SignoVitalForm ref="SignoVitalForm" @submited="handleSignoVitalForm" />
     </v-dialog>
 </template>
 
 <script>
+import SignoVitalForm from '@moduleEnfermeria/components/SignoVital/SignoVitalForm.vue'
+import { mapState } from 'vuex';
+
 export default {
+    components: {
+        SignoVitalForm,
+    },
+
     data() {
         return {
             icon: 'mdi-heart-pulse',
@@ -78,8 +90,46 @@ export default {
         }
     },
 
+    computed: {
+        ...mapState({
+            atencion: state => state.emergencia.atencion.atencion,
+            paciente: state => state.emergencia.atencion.paciente,
+        })
+    },
 
     methods: {
+
+        openSignoVitalForm(action='create', item=null){
+            const ingreso = {
+                Edad: this.atencion.Edad,
+                IdTipoEdad: this.atencion.IdTipoEdad,
+                IdTipoSexo: this.paciente.IdTipoSexo,
+            }
+
+            if(action=='create'){
+                const tomaAnterior = this.items[0]
+                item = {
+                    IdAtencion: this.atencion.IdAtencion,
+                    Peso: tomaAnterior? tomaAnterior.Peso: null,
+                    Talla: tomaAnterior? tomaAnterior.Talla: null,
+                    Sato2: tomaAnterior? tomaAnterior.Sato2: null,
+                }
+            }
+
+            this.$refs.SignoVitalForm.open({
+                action: action,
+                item: item,
+                index: null,
+                ingreso: ingreso,
+            })
+        },
+
+        handleSignoVitalForm({action, item}) {
+            if(action=='create') {
+                this.items.unshift(item)
+            }
+        },
+
         open(IdAtencion){
             this.form.clear()
             this.form.reset()

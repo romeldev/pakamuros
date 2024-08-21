@@ -16,7 +16,8 @@ class TriajeCe extends AtencionCe {
     }
 
     public function saveData($request)
-    {
+    {   
+         
         if($this->Atencion) {
             $this->NroHistoriaClinica = $this->Atencion->Paciente->NroHistoria;
             $this->TriajeEdad = $this->Atencion->EdadAnios;

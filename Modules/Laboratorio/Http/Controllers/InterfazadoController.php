@@ -5,7 +5,6 @@ namespace Modules\Laboratorio\Http\Controllers;
 use App\Http\Resources\LabResources\ExamResource;
 use App\Models\Examen;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;

@@ -110,9 +110,7 @@ export default {
                 IdPuntoCarga: null,
                 Descripcion: null,
                 IdUPS: null,
-                idServicio: null,
-                NombreUps: null, //aux
-                NombreServicio: null, // aux        
+                idServicio: null,    
             }),
             meta: {
                 servicioOptions: [],       
@@ -141,40 +139,39 @@ export default {
         };
     },
     mounted() {
-    this.getData();
-    this.getMeta();
-  },
-  methods: {
-    clickCrud(action='create', item=null) {
+        this.getData();
+        this.getMeta();
+    },
+    methods: {
+        clickCrud(action='create', item=null) {
             this.$emit('click:crud', {action, item})
         },
-    async getData(resetPage=true) {
-        if(resetPage) this.page = 1
-     try {
-        this.loading = true;
-        this.form.clear();
-        const params = {
-          ...this.form.data(),
-          page: this.page,
-          itemsPerPage: this.itemsPerPage,
-        };
-        const { data } = await this.form.get("/common/punto-carga", {
-          params,
-        });
-        this.items = data.data;
-        this.totalItems = data.meta.total;        
-        this.pageCount = data.meta.last_page;
-        
-      } catch (error) {
-        this.$toast("error", error.message);
-      } finally {
-        this.loading = false;
-      }
-    },
-    test(item) {
-      //console.log(item);
-    },
-    updateItem({action, item}){
+
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
+            try {
+                this.loading = true;
+                this.form.clear();
+                const params = {
+                ...this.form.data(),
+                page: this.page,
+                itemsPerPage: this.itemsPerPage,
+                };
+                const { data } = await this.form.get("/common/punto-carga", {
+                params,
+                });
+                this.items = data.data;
+                this.totalItems = data.meta.total;        
+                this.pageCount = data.meta.last_page;
+            
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loading = false;
+            }
+        },
+
+        updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdPuntoCarga==item.IdPuntoCarga)
                 this.items.splice(index, 1, item)                                
@@ -199,8 +196,7 @@ export default {
                 this.loadingMeta = false;
             }
         },
-   
-  },
+    },
 }
 
 </script>

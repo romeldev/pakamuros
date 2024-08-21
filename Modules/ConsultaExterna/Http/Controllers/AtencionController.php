@@ -22,6 +22,7 @@ use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
@@ -153,8 +154,6 @@ class AtencionController extends Controller
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
             'odontoEvaluaciones',
-
-            
         ]);
 
         return new AtencionShowResource($atencion);
@@ -238,16 +237,18 @@ class AtencionController extends Controller
     }
 
     public function reporteHis(Request $request)
-    {
-        $incluyeCpt = false;
+    {   
+        $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;
+        $incuyeOm       = $request->Ordenes == 'true' ? true : false;
+        $incuyeTriaje   = $request->Triaje == 'true' ? true : false;
+        
+
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico; // Empleado: 1963
 
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
-
-        // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
 
         $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
 
@@ -262,15 +263,26 @@ class AtencionController extends Controller
             ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
+                'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.HisLab',
+                'AtencionDiagnosticos.HisLab2',
+                'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
-                'RecetasDetallesServ.Item',
-            ]);
+            ])
+            ->when($incuyeOm == true, function($q){
+                $q->with('RecetasDetallesServ.Item');
+            })
+            ->when($incluyeCpt == true, function($q){
+                $q->with(['Procedimientos',
+                            'Procedimientos.HisLab',
+                            'Procedimientos.HisLab2',
+                            'Procedimientos.HisLab3',
+                            ]);
+            });
 
         $atenciones = $query->get();
-
-        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt'));
-
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
         if ($request->format == 'html') {
             return $view;
         }
@@ -278,7 +290,10 @@ class AtencionController extends Controller
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
         $pdf->loadHTML($view);
         return $pdf->stream("HIS.pdf");
+        return $view;
     }
+
+
 
     public function ticket(Request $request, Atencion $atencion)
     {
@@ -323,7 +338,8 @@ class AtencionController extends Controller
     }
 
     public function updateSincronizaLab(Request $request, Atencion $atencion){
-        $query="select  ol.IdOrdenLaboratorio, ol.TipoReferencia, 	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta,	e.IdExamen, 
+        
+        $query="select  ol.IdOrdenLaboratorio, ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta,	e.IdExamen, 
         e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion, 	ep.codigo, s.IdProducto, cf.MuestraResultado, 
         STUFF(( SELECT  ' / ' + p.Resultado
                 FROM sisjaen..Pruebas p inner join
@@ -341,14 +357,16 @@ class AtencionController extends Controller
         sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPrueba=p.clave_p
         
     where
-        ol.IdReceta=?
+        ol.IdReceta=? or ol.id_atencion=?
     GROUP BY 
-        ol.IdOrdenLaboratorio,	ol.TipoReferencia, 	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta, 	e.IdExamen, 
+        ol.IdOrdenLaboratorio,	ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta, 	e.IdExamen, 
         e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion,  ep.codigo,s.idproducto,cf.MuestraResultado";
 
         DB::beginTransaction();
         try{
-            $resultados=DB::select($query,[$request->IdRecetaV]) ; 
+            $resultados=DB::select($query,[$request->IdRecetaV, $request->IdAtencion]);
+            
+            
             foreach ($atencion->procedimientos as $procedimiento) {
                 $ejecuciones =0;
                 $ultima=-1;          
@@ -382,20 +400,16 @@ class AtencionController extends Controller
         }
     }
 
-
     public function historia(Request $request, Atencion $atencion)
     {
-        // return view('reports.common.header-oficio')->render();
+        $viewHeader = view('reports.common.header-oficio')->render();
 
         $atencion->load([
             'Diagnosticos.SubClasificacionDx',
             'Diagnosticos.Diagnostico',
-
             'Procedimientos.Producto',
-
             'RecetasServ.Detalles.Item',
             'RecetasFarm.Detalles.Item',
-
             'AtencionInterconsultas.EspecialidadSolicitada',
             'AtencionInterconsultas.MotivoInterconsulta',
             'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
@@ -412,7 +426,7 @@ class AtencionController extends Controller
         $pdf->setOption('margin-right', '10mm');
         $pdf->setOption('margin-bottom', '30mm');
         $pdf->setOption('footer-left', $atencion->MedicoIngreso->Empleado->ApellidosNombres);
-        $pdf->setOption('header-html', view('reports.common.header-oficio')->render());
+        $pdf->setOption('header-html', $viewHeader);
         $pdf->loadHTML($view);
         return $pdf->inline();
 

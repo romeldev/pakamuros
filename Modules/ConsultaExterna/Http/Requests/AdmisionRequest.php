@@ -9,15 +9,13 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
-use App\SIGH\Models\Maestra\Edad;
-use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
-use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\ConsultaExterna\Models\Cita;
+use Modules\ConsultaExterna\Models\ProgramacionMedica;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
@@ -104,11 +102,22 @@ class AdmisionRequest extends FormRequest
             
             $rules['IdRecetaV'] = 'required';
             if ($this->OrdenExterna == '1') {
+
                 $rules['IdRecetaV'] = 'nullable';
+                $rules = array_merge($rules,[
+                    'Diagnosticos' => 'required|array',
+                    'Diagnosticos.*.IdDiagnostico' => 'required',
+                    'Diagnosticos.*.IdSubClasificacionDx' => 'required',
+    
+                    'Procedimientos' => 'required|array',
+                    'Procedimientos.*.IdProducto' => 'required',
+                    'Procedimientos.*.IdDiagnostico' => 'required',
+                    'Procedimientos.*.Cantidad' => 'required',
+                ]);
             }
         }
         if($servicio->SincronizaLab == 1){
-            
+
             $rules['IdEmpleadoPrueba'] = 'required';
             $rules['EsPrograma'] = 'required';
         }
@@ -128,6 +137,8 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
+                if( !$this->validarCitaAdicionalSiguienteDia($validator)) return;
 
                 if( !$this->validarCuentaVinculadaYOrden($validator)) return;
 
@@ -302,16 +313,7 @@ class AdmisionRequest extends FormRequest
             // validamos si orden pertenece al paciente
             $receta = Receta::find($this->IdRecetaV);
             if ($receta) {
-
-
-                $servicio = Servicio::find($this->IdServicioIngreso);
-                if($servicio->SincronizaLab == 1){
-                    if($receta->IdPuntoCarga != 2){ // punto carga patologia clinica
-                        $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
-                        return false;
-                    }
-                }
-                
+                                              
                 $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
                 
                 if(!$cuenta){
@@ -324,7 +326,15 @@ class AdmisionRequest extends FormRequest
                     return false;
                 }
 
-                if(Atencion::where('IdRecetaV',$this->IdRecetaV)->first()){
+                $servicio = Servicio::find($this->IdServicioIngreso);
+                if($servicio->SincronizaLab == 1){
+                    if($receta->IdPuntoCarga != 2){ // punto carga patologia clinica
+                        $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
+                        return false;
+                    }
+                }
+
+                if(Atencion::where('IdRecetaV',$this->IdRecetaV)->where('FechaEgreso','<>', null)->first()){
                     $validator->errors()->add('IdRecetaV', 'Orden ya fue vinculada');
                     return false;
                 }
@@ -345,7 +355,6 @@ class AdmisionRequest extends FormRequest
 
     public function validarQuienAtiendeConsultorio($validator){
 
-        //dd($this->Paciente);
         $servicio = Servicio::find($this->IdServicioIngreso);
         $resp = true;
         
@@ -373,5 +382,25 @@ class AdmisionRequest extends FormRequest
 
         return $resp;
 
+    }
+
+    public function validarCitaAdicionalSiguienteDia($validator){
+        
+        $citaAdicional = $this->EsCitaAdicional?? false;
+
+        if($citaAdicional){
+
+            $programacion = ProgramacionMedica::find($this->IdProgramacion);
+            $inicio = Carbon::parse($programacion->HoraInicio);
+            $fin = Carbon::parse($this->HoraFin);
+            
+            if ($fin->lessThan($inicio)) {
+                $message = "La cita toma el siguiente día";
+                $validator->errors()->add('Paciente.IdPaciente', $message);
+                return false;
+            }
+        }
+
+        return true;
     }
 }

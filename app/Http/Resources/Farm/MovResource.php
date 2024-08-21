@@ -20,6 +20,7 @@ class MovResource extends JsonResource
             'movNumero'  => $this->MovNumero,
             'tipoMov'  => $this->MovTipo,
             'DocumentoNumero'  => $this->nroDoc,
+            'IdTipoConcepto'  => $this->idTipoConcepto,
             'fechaCreacion'  => dateformat($this->fechaCreacion, 'd-m-Y H:i'),
             'pacienteName' => $this->paciente,
             'idAtencion'  => $this->idCuentaAtencion,

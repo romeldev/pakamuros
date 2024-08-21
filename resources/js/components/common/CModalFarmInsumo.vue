@@ -59,12 +59,14 @@ export default {
     props: {
         apiResource: { type: String, default: "common" },
         metaService: { type: String, default: "getFarmInsumos" },
+        withMov: { type: Boolean, default: false },
     },
     data: () => ({
         showModal: false,
         loading: false,
         filters: new Form({
             Parametro: null,
+            Codigo: null,
         }),
         pagination: new Form({
             page: 1,
@@ -126,6 +128,9 @@ export default {
                     this.items = data.data;
                     this.pagination.fillForce(data.meta);
                     this.pagination.per_page = parseInt(data.meta.per_page);
+                    if (this.items.length === 1) {
+                        this.addItem(this.items[0]);
+                    }
                 })
                 .finally(() => {
                     this.loading = false;
@@ -136,6 +141,7 @@ export default {
                 ...this.pagination.data(),
                 ...this.filters.data(),
                 service: this.metaService,
+                withMov: this.withMov ? 1 : 0,
             });
         },
         openModal() {
@@ -147,8 +153,10 @@ export default {
             this.close();
         },
         close() {
-            this.showModal = false;
             this.initialForm();
+            this.filters.clear();
+            this.filters.reset();
+            this.showModal = false;
         },
         swalMessage(message, title = "Advertencia!", icon = "warning") {
             Swal.fire({

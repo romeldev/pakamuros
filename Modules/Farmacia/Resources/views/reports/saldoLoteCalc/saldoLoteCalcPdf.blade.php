@@ -45,6 +45,7 @@
             <th>Codigo</th>
             <th>Insumo</th>
             <th>Lote</th>
+            <th>TipoSalida</th>
             <th>Ingreso</th>
             <th>Egreso</th>
             <th>Saldo</th>
@@ -62,6 +63,7 @@
                 <td>{{ $record['Codigo'] }}</td>
                 <td>{{ $record['Insumo'] }}</td>
                 <td>{{ $record['Lote'] }}</td>
+                <td>{{ $record['TipoSalida'] }}</td>
                 <td>{{ $record['Ingreso'] }}</td>
                 <td>{{ $record['Egreso'] }}</td>
                 <td>{{ $record['Saldo'] }}</td>

@@ -12,7 +12,7 @@
                 <tbody>
                     <tr>
                         <th width="100">Especialidad</th>
-                        <td>{{ cama.EspecialidadServicioActual }}</td>
+                        <td>{{ cama.EspecialidadActual }}</td>
                     </tr>
                     <tr>
                         <th>Cama</th>
@@ -20,26 +20,17 @@
                     </tr>
                     <tr>
                         <th>Tipo</th>
-                        <td>{{ cama.TipoCama }}</td>
+                        <td>{{ cama.Tipo?.Descripcion }}</td>
                     </tr>
                     <tr>
                         <th>Estado</th>
                         <td>
                             <v-chip x-small dark
-                                :color="cama.EstadoCamaColor"
-                                v-html="cama.EstadoCama"
-                                v-if="cama.IdCama"
-                            ></v-chip>
+                                v-if="cama.Estado?.IdEstadoCama"
+                                :color="cama.Estado?.Color"
+                            >{{ cama.Estado?.Descripcion }}</v-chip>
                         </td>
                     </tr>
-                    <!-- <tr>
-                        <th>Habitacion</th>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <th>Oxigeno</th>
-                        <td></td>
-                    </tr> -->
                 </tbody>
             </template>
         </v-simple-table>
@@ -56,7 +47,7 @@ export default {
 
     data() {
         return {
-            title: 'III.- INFORMACION - CAMA',
+            title: 'III.- INFORMACIÓN - CAMA',
         }
     },
 }

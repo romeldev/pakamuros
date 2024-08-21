@@ -16,7 +16,7 @@
 
                 <v-col cols="12" sm="4">
                     
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="servicios"
                         item-value="IdServicio"
                         item-text="Nombre"
@@ -24,7 +24,7 @@
                         v-model="filtro.IdServicio"
                         hide-details="auto"
                         :disabled="loadingMeta"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
 
                 <v-col cols="12" sm="4">

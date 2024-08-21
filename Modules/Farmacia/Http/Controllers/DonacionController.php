@@ -55,7 +55,7 @@ class DonacionController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -71,7 +71,7 @@ class DonacionController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -88,6 +88,7 @@ class DonacionController extends Controller
             "Empleado",
             "TipoDocumento",
         ]);
+        $salida->Detalles = $salida->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.donacion.ticket', compact('salida'))->render();
             //return MPDFClass::makeTicket($html,  70);
@@ -123,7 +124,7 @@ class DonacionController extends Controller
         isset($request->fechaFin) && $query->whereDate('fechaCreacion', '<=', $request->fechaFin);
         isset($request->almacenId) && $query->where('idAlmacenOrigen', $request->almacenId);
         isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
-        isset($request->documentoNumero) && $query->where('DocumentoNumero', $request->documentoNumero);
+        isset($request->documentoNumero) && $query->whereNroDocumento($request->documentoNumero);
 
         return $query;
     }

@@ -6,7 +6,9 @@ use App\Exports\CommonExport;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
+use App\Models\Authorization\UsuarioRol;
 use App\SIGH\Models\Common\Auditoria as CommonAuditoria;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Parametro;
 use App\User;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -569,8 +571,43 @@ if (!function_exists('capitalize')) {
     }
 }
 
-
 function writeHtml($value)
 {
     return nl2br($value ?? '');
+}
+
+function interpolar($x1, $y1, $x2, $y2, $x)
+{
+    return $y1 + ((($y2 - $y1) / ($x2 - $x1)) * ($x - $x1));
+}
+
+
+function esEntero($texto) {
+    return preg_match('/^-?\d+$/', $texto) === 1;
+}
+
+function handleThrowable(\Throwable $exception){
+    if ($exception instanceof \Illuminate\Validation\ValidationException) {
+        return response()->json([
+            'message' => 'Los datos proporcionados no son validos',
+            'errors' => $exception->errors(),
+        ], 422);
+    }
+    return response()->json(['message' => $exception->getMessage()], 500);
+}
+
+function hasRol($search){
+    return UsuarioRol::where('IdEmpleado', auth()->id())
+                        ->when(is_numeric($search), function ($query) use ($search) {
+                            return $query->where('IdRol', $search);
+                        }, function ($query) use ($search) {
+                            return $query->whereHas('rol', function ($query) use ($search) {
+                                $query->where('Nombre', $search);
+                            });
+                        })
+                        ->first();
+}
+
+function isMedico(){
+    return Medico::where('IdEmpleado',auth()->id())->first();
 }

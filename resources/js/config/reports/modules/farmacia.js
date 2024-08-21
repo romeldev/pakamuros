@@ -20,6 +20,20 @@ export default {
         },
         {
             icon: "mdi-file-document",
+            title: "Informe Consumo Integrado (CALC)",
+            to: { name: "farmacia.reporte.informeconsumointegrado" },
+            clave: "ID_FormatoICI",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "ICI Pecoseo (TEST)",
+            to: { name: "farmacia.reporte.ici-pecoseo" },
+            clave: "ID_FormatoICI",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
             title: "Saldos por almacén",
             to: { name: "farmacia.reporte.saldo_almacen" },
             clave: "id_saldos",
@@ -27,7 +41,7 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "Saldos Calculados",
+            title: "Saldos (CALC)",
             to: { name: "farmacia.reporte.saldo" },
             clave: "id_saldos",
             color: "",
@@ -100,6 +114,13 @@ export default {
             title: "Devoluciones Paciente",
             to: { name: "farmacia.reporte.devoluciones.paciente" },
             clave: "id_saldos",
+            color: "error",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Productos Vencidos",
+            to: { name: "farmacia.reporte.producto_vencido" },
+            clave: "ID_ProductosporVencer",
             color: "error",
         },
     ],

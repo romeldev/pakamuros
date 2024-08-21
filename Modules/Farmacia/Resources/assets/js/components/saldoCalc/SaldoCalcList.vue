@@ -28,9 +28,19 @@
                             :error-messages="form.errors.get('codigo')" v-model="form.codigo" label="Codigo Insumo">
                         </v-text-field>
                     </v-col>
+                    <v-col md="2">
+                        <v-autocomplete label="Tipo Salida" :items="meta['TiposSalidas']" v-model="form.IdTipoSalida"
+                            hide-details="auto" dense outlined clearable :error-messages="form.errors.get('IdTipoSalida')">
+                        </v-autocomplete>
+                    </v-col>
                     <v-col cols="12" md="2">
                         <v-checkbox dense label="Solo Negativos" hide-details="auto" class="fix-check-lbl"
                             v-model="form.negativos">
+                        </v-checkbox>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-checkbox dense label="Ocultar Stock Zero" hide-details="auto" class="fix-check-lbl" true-value="1" false-value="0"
+                            v-model="form.hideStockZero">
                         </v-checkbox>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -47,13 +57,6 @@
 
                 <template slot="Paciente" slot-scope="{ item }">
                     {{ item.Paciente | capitalize }}
-                </template>
-
-                <template #FechaVencimiento="{ item }">
-                    {{ $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") }}
-                </template>
-                <template #FechaCreacion="{ item }">
-                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
@@ -77,7 +80,9 @@ export default {
         form: new Form({
             almacenId: null,
             codigo: null,
+            IdTipoSalida: null,
             negativos: false,
+            hideStockZero: 0,
         }),
         meta: [],
         headers: [
@@ -85,6 +90,8 @@ export default {
             { text: 'Codigo', value: 'Codigo' },
             { text: 'Insumo', value: 'Insumo' },
             { text: 'Lote', value: 'Lote' },
+            { text: 'TipoSalida', value: 'TipoSalida' },
+            { text: 'FechaVencimiento', value: 'FechaVencimiento' },
             { text: 'Ingreso', value: 'Ingreso' },
             { text: 'Egreso', value: 'Egreso' },
             { text: 'Saldo', value: 'Saldo' },

@@ -9,6 +9,7 @@ class Rol extends ModelSIGH
     protected $table = 'Roles';
     protected $primaryKey = 'IdRol';
 
+    const ID_ADMINISTRADOR = 1;
     public function items()
     {
         return $this->belongsToMany(ListItem::class, 'RolesItems', 'IdRol', 'IdListItem')

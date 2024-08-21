@@ -1,4 +1,4 @@
-FROM ubuntu:20.04
+FROM  --platform=linux/amd64 ubuntu:20.04
 
 ENV    DEBIAN_FRONTEND=noninteractive
 
@@ -68,6 +68,13 @@ RUN service apache2 restart
 
 RUN mkdir /var/www/html/pakamuros
 WORKDIR /var/www/html/pakamuros
+
+# Instalar Net Tools
+RUN apt-get update -qq && \
+    apt-get install -qq -y net-tools
+
+RUN apt-get install nano -y
+
 
 CMD bash -c "composer install && \
             cp ./bin/sqljdbc41.jar ./vendor/geekcom/phpjasper/bin/jasperstarter/jdbc/ && \

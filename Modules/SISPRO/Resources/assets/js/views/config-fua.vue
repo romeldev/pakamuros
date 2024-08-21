@@ -21,6 +21,7 @@
                             <v-row>
                                 <v-col cols="12">
                                     <v-text-field dense outlined
+                                        type="number"
                                         label="Inicial"
                                         v-model="form.CorreWeb.Inicial"
                                         hide-details="auto"
@@ -31,6 +32,7 @@
                                 </v-col>
                                 <v-col cols="12">
                                     <v-text-field dense outlined
+                                        type="number"
                                         label="Final"
                                         v-model="form.CorreWeb.Final"
                                         hide-details="auto"
@@ -41,6 +43,7 @@
                                 </v-col>
                                 <v-col cols="12">
                                     <v-text-field dense outlined
+                                        type="number"
                                         label="Actual"
                                         v-model="form.CorreWeb.Actual"
                                         hide-details="auto"

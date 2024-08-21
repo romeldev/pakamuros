@@ -20,7 +20,6 @@ trait FuaSync
 {
     public function syncDiagnosticos()
     {
-
         //diagnosticos usandos en recetas (farm, serv) apoyo dx y procedimientos
         $atencionDiagnosticos = AtencionDiagnostico::with('Diagnostico')->whereIn('IdAtencion', $this->Atenciones->pluck('IdAtencion'))->get();
 
@@ -38,6 +37,8 @@ trait FuaSync
         $items = collect([]);
 
         $counterDx = 0;
+
+        
 
         foreach($atencionDiagnosticos as $atencionDiagnostico)
         {
@@ -65,7 +66,25 @@ trait FuaSync
             }
         }
 
-        // dd($items->toArray());
+        // para el fua 071 evaluar si ya tiene el CodigoPrestacional 071. Si ya lo tiene asegurarse de que vaya al inicio de la lista y si no lo tiene agreagar al inicio
+        // if($this->CodigoPrestacion=='071') {
+        //     $indexDefaulDx = $items->search(function($item, $key) {
+        //         return $item->CodigoDx=='Z017';
+        //     });
+
+        //     if($indexDefaulDx===false) {
+        //         $items->prepend(new FuaDiagnostico([
+        //             'NumeroDx' => ++$counterDx,
+        //             'CodigoDx' => 'Z017',
+        //             'TipoIE' => 'I',
+        //             'TipoDPR' => 'D',
+        //         ]));
+        //     }
+        //     $items->map(function($item, $key) {
+        //         $item->NumeroDx = $key+1;
+        //         return $item;
+        //     });
+        // }
 
         $this->FuaDiagnosticos()->delete();
         $this->FuaDiagnosticos()->saveMany($items);

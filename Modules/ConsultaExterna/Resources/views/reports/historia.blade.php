@@ -1,13 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Historia - CE</title>
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-</head>
-<body>
+@extends('layouts.oficio')
+
+@section('content')
+
     @php
         $paciente = $atencion->Paciente;
         $filiacion = $atencion->DatosAdicionales->SisFiliacion;
@@ -34,7 +28,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <h2>HISTORIA - CONSULTA EXTERNA</h2>
+        <div class="text-bold" style="font-size: 18px;">HISTORIA - CONSULTA EXTERNA</div>
     </div>
     
     <br>
@@ -305,5 +299,5 @@
             </div>
         </div>
     </div>
-</body>
-</html>
+
+@endsection

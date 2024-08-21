@@ -83,10 +83,16 @@ class Sistema extends ModelSIGH {
         if($request->Hospital) {
             $pathHospital = $this->saveImage($request->Hospital, 'hospital');
             $this->updateValue('IMAGEN.HOSPITAL', $pathHospital);
+
+            // $path = $this->saveImageLogo($request->Hospital, 'hospital');
+            // $this->updateValue('IMAGEN.LOGO_HOSPITAL', $path);
         }
         if($request->Region) {
             $pathRegion = $this->saveImage($request->Region, 'region');
             $this->updateValue('IMAGEN.REGION', $pathRegion);
+
+            // $path = $this->saveImageLogo($request->Region, 'region');
+            // $this->updateValue('IMAGEN.LOGO_REGION', $path);
         }
     }
 
@@ -135,6 +141,15 @@ class Sistema extends ModelSIGH {
         $this->updateValue('ARFSIS.ACTIVO', $request->Activo);
         $this->updateValue('ARFSIS.PKOC_ACTIVO', $request->PkocActivo);
         $this->updateValue('ARFSIS.PKOC_URL', $request->PkocUrl);
+    }
+
+    public function saveMigraciones($request)
+    {
+        $this->updateValue('MIGRACIONES.URL', $request->Url);
+        $this->updateValue('MIGRACIONES.USERNAME', $request->Username);
+        $this->updateValue('MIGRACIONES.PASSWORD', $request->Password);
+        $this->updateValue('MIGRACIONES.IP', $request->Ip);
+        $this->updateValue('MIGRACIONES.NIVELACCESO', $request->NivelAcceso);
     }
 
     public function getLogosAttribute()
@@ -226,6 +241,17 @@ class Sistema extends ModelSIGH {
         ];
     }
 
+    public function getMigracionesAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('MIGRACIONES.URL'),
+            'Username' => $this->getValue('MIGRACIONES.USERNAME'),
+            'Password' => $this->getValue('MIGRACIONES.PASSWORD'),
+            'Ip' => $this->getValue('MIGRACIONES.IP'),
+            'NivelAcceso' => $this->getValue('MIGRACIONES.NIVELACCESO'),
+        ];
+    }
+
     public function getImageB64($path)
     {
         if( trim($path)!=="" && Storage::disk('public')->exists($path)){
@@ -240,6 +266,28 @@ class Sistema extends ModelSIGH {
     public function saveImage($base64Image, $name)
     {
         if(!$name) $name = 'image_' . time();
+
+        $ext = explode('/', mime_content_type($base64Image))[1];
+
+        $content64 = explode(',', $base64Image)[1];
+
+        $filename = "{$name}.{$ext}";
+
+        $path = "logo/{$filename}";
+
+        Storage::disk('public')->put($path, base64_decode($content64));
+
+        return $path;
+    }
+
+
+    public function saveImageLogo($base64Image, $name)
+    {
+        // eliminar logo anterior
+        $path = $this->getValue('IMAGEN.LOGO_'.strtoupper($name));
+        if(Storage::disk('public')->exists($path)) Storage::disk('public')->delete($path);
+
+        $name = $name.'_'. time();
 
         $ext = explode('/', mime_content_type($base64Image))[1];
 

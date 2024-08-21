@@ -23,7 +23,12 @@ class FacturacionBienesDevoluciones extends ModelSIGH
         'IdEstadoDevolucion',
         'FechaAutoriza',
         'IdUsuarioAutoriza',
-        'MovTipoE'
+        'MovTipoE',
+        'IdTipoSalidaBienInsumo',
+        'Lote',
+        'FechaVencimiento',
+        'RegistroSanitario',
+        'LockWeb',
     ];
 
     protected $casts = [
@@ -33,6 +38,11 @@ class FacturacionBienesDevoluciones extends ModelSIGH
         'IdEstadoDevolucion' => 'integer',
         'FechaAutoriza' => 'datetime',
         'IdUsuarioAutoriza' => 'integer',
+        'Lote' => 'string',
+        'FechaVencimiento' => 'date',
+        'IdTipoSalidaBienInsumo' => 'integer',
+        'RegistroSanitario' => 'string',
+        'LockWeb' => 'boolean',
     ];
 
     public function detalles()

@@ -29,6 +29,9 @@
             <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
         </v-col>
         <v-col cols="12" sm="6">
+            <Migraciones :data-form="form.Migraciones"  @update="updateMigraciones" />
+        </v-col>
+        <v-col cols="12" sm="6">
             <SystemUpdate />
         </v-col>
     </v-row>
@@ -46,6 +49,7 @@ import Refcon from '../components/Sistema/Refcon.vue'
 import PkCenter from '../components/Sistema/PkCenter.vue'
 import Arfsis from '../components/Sistema/Arfsis.vue'
 import SystemUpdate from '../components/Sistema/SystemUpdate.vue'
+import Migraciones from '../components/Sistema/Migraciones.vue'
 
 export default {
     components: {
@@ -60,6 +64,7 @@ export default {
         PkCenter,
         Arfsis,
         SystemUpdate,
+        Migraciones,
     },
 
     data() {
@@ -74,6 +79,7 @@ export default {
                 Refcon: {},
                 PkCenter: {},
                 Arfsis: {},
+                Migraciones: {},
             })
         }
     },
@@ -117,6 +123,10 @@ export default {
 
         updateArfsis(data) {
             this.form.Arfsis = data
+        },
+
+        updateMigraciones(data){
+            this.form.Migraciones = data
         },
 
         async getData() {

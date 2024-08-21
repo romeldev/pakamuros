@@ -14,14 +14,14 @@ class MovDetalleVentaViewResource extends JsonResource
      */
     public function toArray($request)
     {
-        $devoluciones = $this->Devoluciones->where('idProducto', $this->idProducto);
-        $devoluciones = $devoluciones->map(function ($item) {
-            $item->Detalles = $item->Detalles->where('Lote', $this->Lote);
-            return $item;
-        });
-        $cantDevuelta = $devoluciones->sum(function ($item) {
-            return $item->Detalles->sum('Cantidad');
-        });
+        $devoluciones = $this->Devoluciones
+            ->where('idProducto', $this->idProducto)
+            ->where('FechaVencimiento', $this->FechaVencimiento)
+            ->where('IdTipoSalidaBienInsumo', $this->IdTipoSalidaBienInsumo)
+            ->where('IdEstadoDevolucion', 2)
+            ->where('Lote', $this->Lote);
+
+        $cantDevuelta = $devoluciones->sum('CantidadAdevolver');
         return [
             'Item'          => $this->Item,
             'MovNumero'     => $this->MovNumero,
@@ -36,7 +36,7 @@ class MovDetalleVentaViewResource extends JsonResource
             'FechaDocumento'    => $this->fechaCreacion->format('Y-m-d H:i'),
             'IdProducto'        => $this->idProducto,
             'AlmacenOrigen'     => $this->Origen->descripcion,
-            'IdAlmanceOrigen'   => $this->IdAlmanceOrigen,
+            'IdAlmacenOrigen'   => $this->idAlmacenOrigen,
             'IdTipoSalidaBienInsumo'    => $this->IdTipoSalidaBienInsumo,
             'TipoSalidaBienInsumo'      => $this->TipoSalida->tipo,
             //Relaciones
@@ -46,17 +46,7 @@ class MovDetalleVentaViewResource extends JsonResource
             'IdOrden'       => $this->idOrden ?? null,
             // 'BienesFinanciados' => $this->BienesFinanciados,
             'CantidadDevuelta'  => $cantDevuelta,
-            'DevolucionDetalles' => $this->devolucionesDetalles($devoluciones),
+            'DevolucionDetalles' => MovDetalleValueResource::collection($devoluciones),
         ];
-    }
-
-    public function devolucionesDetalles($devoluciones)
-    {
-        $items = [];
-        foreach ($devoluciones as $key => $item) {
-            $values = MovDetalleValueResource::collection($item->Detalles)->resolve();
-            $items = array_merge($items, $values);
-        }
-        return $items;
     }
 }

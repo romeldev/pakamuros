@@ -1,0 +1,13 @@
+{
+    "name": "His",
+    "alias": "his",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\His\\Providers\\HisServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

@@ -1,11 +1,28 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
-                clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
+            <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
+                @click:clean="clearForm()" filter clearable :crud="$can('Ventas', 'A')">
+                <template #crud>
+                    <v-col cols="auto">
+                        <v-spacer></v-spacer>
+                        <v-btn color="#107D42" dark small @click="print('excel')" :loading="form.busy">
+                            <v-icon left>mdi-microsoft-excel</v-icon>
+                            EXPORTAR EXCEL
+                        </v-btn>
+                        <v-btn color="primary" small outlined @click="$emit('click:crud')">
+                            <v-icon left>mdi-plus</v-icon>
+                            Nuevo
+                        </v-btn>
+                    </v-col>
+                </template>
                 <template #body.append>
                     <v-col md="2">
                         <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
+                            outlined clearable></v-autocomplete>
+                    </v-col>
+                    <v-col md="2">
+                        <v-autocomplete label="Vendedor" :items="vendedores" v-model="form.IdEmpleado" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -14,10 +31,18 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
-                        v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                            v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N° Comprobante" v-model="form.docNumero" hide-details dense outlined clearable
+                        <v-text-field label="N° Comprobante" v-model="form.docNumero" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2" v-if="!form.preventa">
+                        <v-text-field label="N° Mov" v-model="form.movimiento" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2" v-if="form.preventa">
+                        <v-text-field label="DocIdentidadExt" v-model="form.DocIdentidadExt" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -31,9 +56,10 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2" v-if="!form.preventa">
-                        <v-select label="Tipo Financiamiento" :items="financiamientos" v-model="form.idFuenteFinanciamiento"
-                            item-text="Descripcion" item-value="IdFuenteFinanciamiento" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
+                        <v-select label="Tipo Financiamiento" :items="financiamientos"
+                            v-model="form.idFuenteFinanciamiento" item-text="Descripcion"
+                            item-value="IdFuenteFinanciamiento" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -49,15 +75,15 @@
                 :filters="form" @dblclick:row="ticket">
 
                 <template slot="Paciente" slot-scope="{ item }">
-                    {{ item.Paciente | capitalize}}
+                    {{ item.Paciente | capitalize }}
                 </template>
 
                 <template slot="Usuario" slot-scope="{ item }">
-                    {{ item.Usuario | capitalize}}
+                    {{ item.Usuario | capitalize }}
                 </template>
 
                 <template slot="FarmaciaOrigen" slot-scope="{ item }">
-                    {{ item.FarmaciaOrigen | capitalize}}
+                    {{ item.FarmaciaOrigen | capitalize }}
                 </template>
 
                 <template #FechaCreacion="{ item }">
@@ -67,7 +93,7 @@
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit || true"
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit"
                         :hiddeDelete="!item.CanDelete" :permissions="permissions">
                         <template #body.prepend>
                             <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">
@@ -78,6 +104,7 @@
                 </template>
             </CDataTable>
             <CPrintTicket ref="PrintTicket" />
+            <ModalProductoVencido ref="ProductoVencido" />
         </v-card-text>
     </v-card>
 </template>
@@ -97,8 +124,11 @@ export default {
             almacenId: null,
             idCuenta: null,
             docNumero: null,
+            movimiento: null,
+            DocIdentidadExt: null,
             idFuenteFinanciamiento: null,
-            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            IdEmpleado: null,
+            fechaInicio: moment().format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
@@ -120,6 +150,7 @@ export default {
         ...mapState({
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             financiamientos: state => state.farmacia.maestras.meta.financiamientos || [],
+            vendedores: state => state.farmacia.maestras.meta.vendedores || [],
         }),
         headersComp() {
             let headers = this.headers;
@@ -165,14 +196,28 @@ export default {
             let url = `${this.apiUrl}/${this.form.preventa ? item.IdPreVenta : item.MovNumero}/ticket`
             this.$refs.PrintTicket.open(url)
         },
-        async onPrint(mode){
+        async onPrint(mode) {
             await this.$refs.PrintTicket.onPrint(mode)
-        }
+        },
+        print(formato) {
+            let params = QueryString.stringify(this.form.data());
+            let url = `/farmacia/venta/export/${formato}?${params}`;
+            if (formato === 'pdf') {
+                this.$refs.PrintTicket.open(url);
+            } else {
+                window.open(url, '_blank');
+            }
+        },
     },
 };
 </script>
 <style scoped>
+.fix-check-lbl {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+}
 .fix-check-lbl>>>label {
+    margin-top: 0px !important;
     margin-bottom: 0px !important;
 }
 </style>

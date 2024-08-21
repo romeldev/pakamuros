@@ -101,6 +101,15 @@ class AtencionShowResource extends JsonResource
                     'Prescripcion' => $evolucion->Prescripcion,
                 ];
             })->sortByDesc('IdEvolucion')->values()->all(),
+
+            'EstanciaActual' => [
+                'Secuencia' => $this->EstanciaActual->Secuencia,
+                'IdServicio' => $this->EstanciaActual->IdServicio,
+                'IdCama' => $this->EstanciaActual->IdCama,
+                'LlegoAlServicio' => $this->EstanciaActual->LlegoAlServicio,
+                'Servicio' => $this->EstanciaActual->Servicio->Nombre,
+                'IdEstancia' => $this->EstanciaActual->IdEstanciaHospitalaria,
+            ],
         ];
     }
 }

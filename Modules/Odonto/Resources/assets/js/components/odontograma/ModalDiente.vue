@@ -33,6 +33,7 @@
                                                 :raiz="form.tipo_raiz" :oclusal="form.tipo_oclusal"
                                                 :condiciones="condiciones" @seccionClick="seccionSelected"
                                                 class="svg-hover svg-odonto-container">
+                                                {{ `${form.cuadrante}${form.posicion}` }}
                                             </component>
                                         </div>
                                     </div>
@@ -202,4 +203,3 @@ export default {
     width: 10rem !important;
 }
 </style>
-

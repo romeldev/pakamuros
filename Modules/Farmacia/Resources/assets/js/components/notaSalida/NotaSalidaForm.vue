@@ -118,11 +118,7 @@
                                 <strong class="primary--text">({{ item.Item ?? index + 1 }})
                                 </strong> {{ item.Nombre }}
                             </span><br>
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
-                            <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                v-model="item.Nombre">
-                            </v-text-field> -->
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                         </template>
 
                         <template #TipoSalidaBienInsumo="{ item }">
@@ -236,7 +232,7 @@ export default {
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "Nombre", sortable: false },
+                { text: "Nombre Producto", value: "Nombre", sortable: true },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
@@ -259,6 +255,7 @@ export default {
             if (!this.form.IdAlmacenOrigen) return [];
             if (!this.meta['conceptos']) return [];
             let almacen = this.almacenes.find(x => x.value === this.form.IdAlmacenOrigen);
+            if (!almacen) return [];
             return this.meta['conceptos'].filter(x => x.TipoMov === 'S'
                 && x.TipoAlmacen === almacen.TipoAlmacen
                 && x.TipoSuministro === almacen.TipoSuministro
@@ -311,6 +308,7 @@ export default {
         async openForm(action = 'create', data) {
             this.action = action;
             this.dialog = true;
+            await this.getResources();
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
@@ -373,7 +371,6 @@ export default {
             }
         },
         async getResources() {
-            if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
                 let { data } = await this.fetchCommon('CRUDNotaSalida');
@@ -477,7 +474,6 @@ export default {
             if (!this.form.IdTipoConcepto) return;
             if (!this.concepto) return;
             let item = this.concepto;
-            console.log(item);
             this.disable.Detalles = false;
             this.form.DocumentoIdTipo = item.DocumentoId;
             await this.getAlmacenesByConcept();
@@ -541,6 +537,15 @@ export default {
                 pass = false;
             }
             return pass;
+        },
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.FechaVencimiento`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
         },
     },
 }

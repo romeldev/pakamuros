@@ -21,6 +21,11 @@ class ListBarGrupo extends ModelSIGH
         'Indice' => 'integer',
     ];
 
+    public static function findByKey($key)
+    {
+        return static::where('Clave', $key)->first();
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

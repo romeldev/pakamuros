@@ -33,6 +33,16 @@ class AtencionProcedimientoResource extends JsonResource
 
             'CodigoDx' => $this->Diagnostico->Codigo,
             'DescripcionDx' => $this->Diagnostico->Descripcion,
+            'IdSubclasificacionDx' => $this->IdSubclasificacionDx,
+            'SubClasificacionDx' => $this->SubClasificacionDx->Descripcion,
+
+            'IdHisLab' => $this->IdHisLab,
+            'IdHisLab2' => $this->IdHisLab2,
+            'IdHisLab3' => $this->IdHisLab3,
+
+            'HisLab' => $this->HisLab,
+            'HisLab2' => $this->HisLab2,
+            'HisLab3' => $this->HisLab3,
         ];
     }
 }

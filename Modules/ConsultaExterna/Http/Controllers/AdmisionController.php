@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Receta;
@@ -21,7 +22,10 @@ use Modules\ConsultaExterna\Http\Resources\AdmisionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\BuscarCitaResource;
 use Modules\ConsultaExterna\Http\Resources\RecetaVinculadaResource;
 use Modules\ConsultaExterna\Models\Admision;
+use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
+use Modules\ConsultaExterna\Models\CuposTemp;
 use Modules\Laboratorio\Models\v1\Orden;
+use Modules\SISPRO\Models\Rc\Rc24;
 
 class AdmisionController extends Controller
 {
@@ -72,7 +76,7 @@ class AdmisionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $cita = $admision->Cita->load('Atencion.Cuenta');
+            $cita = $admision->Cita->load('Atencion.Cuenta','Atencion.AdmisionDiagnosticos','Atencion.AdmisionProcedimientos');
             $data['success'] = $admision->deleteAdmision($request);
 
             $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
@@ -101,35 +105,22 @@ class AdmisionController extends Controller
 
     public function eventoCita(Request $request){
 
+        DB::connection('sigh')->beginTransaction();
         $nombreEmpleado = $request->user()->ApellidoPaterno.' '.$request->user()->Nombres;
-        $data = $request->formData;
         try {
-            if ($data['action']=='abrir') {
-                $existe = DB::connection('sigh')->table('CuposTemp')
-                                        ->where('IdProgramacion',$data['IdProgramacion'])
-                                        ->where('Fecha',$data['Fecha'])
-                                        ->where('HoraInicio',$data['HoraInicio'])
-                                        ->where('HoraFin',$data['HoraFin'])
+            if ($request->action == 'abrir') {
+                $existe = CuposTemp::where('IdProgramacion',$request->IdProgramacion)
+                                        ->where('Fecha',$request->Fecha)
+                                        ->where('HoraInicio',$request->HoraInicio)
+                                        ->where('HoraFin',$request->HoraFin)
                                         ->first();
-                if ($existe) {
-                    return response(['message' => false]);
-                }
+                if ($existe) return response(['message' => false]);
 
-                DB::connection('sigh')->table('CuposTemp')->insert([
-                    'IdProgramacion'    => $data['IdProgramacion'],
-                    'Fecha'             => $data['Fecha'],
-                    'HoraInicio'        => $data['HoraInicio'],
-                    'HoraFin'           => $data['HoraFin'],
-                    'IdEmpleado'        => $request->user()->id,
-                    'NombreEmpleado'    => $nombreEmpleado,
-                    'FechaRegistro'    => now()->format('Y-m-d'),
-                    'HoraRegistro'     => now()->format('H:i'),
-                ]);
-
-            }else if($data['action']=='cerrar'){
-                $this->deleteCupoOcupado($data['IdProgramacion'],$data['Fecha'],$data['HoraInicio'],$data['HoraFin'],$request->user()->id);
+                (new CuposTemp())->saveData($request);
+            }else if($request->action == 'cerrar'){
+                $this->deleteCupoOcupado($request->IdProgramacion ,$request->Fecha, $request->HoraInicio, $request->HoraFin, userId());
             }
-            event(new CupoEvent($data,$request->user()->id,$nombreEmpleado));
+            event(new CupoEvent($request, userId(),$nombreEmpleado));
             DB::connection('sigh')->commit();
             return response(['message' => true]);
         }catch (\Exception $e) {
@@ -140,23 +131,45 @@ class AdmisionController extends Controller
     }
 
     public function deleteCupoOcupado($idProgramacion, $fecha, $horaInicio, $horaFin, $idEmpleado){
-        return DB::connection('sigh')->table('CuposTemp')
-                                    ->where('IdProgramacion', $idProgramacion)
-                                    ->where('Fecha',$fecha)
-                                    ->where('HoraInicio',$horaInicio)
-                                    ->where('HoraFin',$horaFin)
-                                    ->where('IdEmpleado',$idEmpleado)
-                                    ->delete();
+
+        $cupo = CuposTemp::where('IdProgramacion', $idProgramacion)
+                            ->where('Fecha',$fecha)
+                            ->where('HoraInicio',$horaInicio)
+                            ->where('HoraFin',$horaFin)
+                            ->where('IdEmpleado',$idEmpleado)
+                            ->first();
+
+        if($cupo) $cupo->delete();
     }
 
     public function listarRecetaVinculada(RecetaVinculadaRequest $request){
 
-            $receta = Receta::find($request->IdRecetaV);
-            $paciente = Paciente::find($receta->Atencion->IdPaciente);
-            $data['Paciente'] = $paciente->NombreCompleto;
-            $detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)->get();
+        $receta = Receta::find($request->IdRecetaV);
+        $paciente = Paciente::find($receta->Atencion->IdPaciente);
+        $data['Paciente'] = $paciente->NombreCompleto;
+        $data['Cuenta'] = $receta->idCuentaAtencion;
+
+        if($request->action =='ver'){
+
+            $detalle = AdmisionProcedimiento::where('IdAtencion',$request->IdAtencion)->get();
             $data['Detalle'] = RecetaVinculadaResource::collection($detalle);
-            $data['Cuenta'] = $receta->idCuentaAtencion;
+
+        }else {
+            $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->idCuentaAtencion);
+            $atencionCodigosPrestacion = $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
+            $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
+            if ($aplicaRC24) {
+
+                 // Obtengo los productos que no esten en la tabla Rc24
+                 $detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)
+                 ->whereHas('producto', function($q){
+                     $q->whereNotIn('Codigo',Rc24::pluck('CodigoCpms')->toArray());
+                 })->get();
+
+            } else $detalle = [];
+            $data['Detalle'] = RecetaVinculadaResource::collection($detalle);
+           
+        }
 
         return $data;
     }

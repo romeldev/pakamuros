@@ -11,6 +11,7 @@
                     Peso: {{ form.Peso }} kg.<br>
                     Talla: {{ form.Talla }} cm.<br>
                     Pulso: {{ form.Pulso }} <br>
+                    PAB: {{ form.Pab }} cm<br>
                 </v-col>
                 <v-col cols="6">
                     PA: {{ form.Presion }}<br>
@@ -44,6 +45,7 @@ export default {
                 Sato2: null,
                 Fc: null,
                 Fr: null,
+                Pab: null,
             }),
         }
     },

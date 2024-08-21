@@ -1,16 +1,25 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Core\DBase;
 use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Maatwebsite\Excel\Facades\Excel;
-use App\Imports\ReadImport;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\EstanciaActual;
+use App\SIGH\Models\Common\EstanciaActual2;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
-use Modules\Common\Models\Establecimiento;
+use Modules\Emergencia\Models\EvolucionActual;
+use Modules\Emergencia\Models\Triaje;
+use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Modules\Enfermeria\Models\Egreso24;
+use Modules\Enfermeria\Models\Egreso24Detalle;
+use Modules\Enfermeria\Models\SignoVital;
+use Modules\Enfermeria\Models\Turno;
 use Modules\OpenClinic\Models\SisTrama;
+use Modules\Pkcenter\Http\Services\TramaAtencionCentral;
+use Modules\Pkcenter\Jobs\AtencionCreated;
 use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
@@ -19,21 +28,114 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $atencion = Atencion::query()
-        //     ->where('IdTipoServicio', 1)
-        //     ->has('Diagnosticos', '>', 3)
-        //     ->has('RecetasFarm', '>', 1)
-        //     ->has('AtencionInterconsultas', '>', 1)
-        //     ->first();
+        $data = TramaAtencionCentral::build('793709');
+
+        dd('final trama', $data);
+
+        $atencion = AtencionCreated::dispatch($data);
+    }
 
 
-        // dd($atencion->toArray());
+    public function testSem()
+    {
+        $path = "C:\\sem_vfp\\romel\\emergencias.DBF";
 
-        for ($i=0; $i < 3 ; $i+=2) { 
-            echo "linea $i <br>";
+        $dbase = new DBase($path);
+        $dbase->open();
+        $headers = $dbase->getHeaders('');
+        $dbase->close();
+        dd($headers);
+
+    }
+
+    function generaSignosVitales($IdAtencion, $Fecha)
+    {
+        return [
+            'IdAtencion' => $IdAtencion,
+            'Presion' => rand(95, 131).'/'.rand(45, 85),
+            'Temp' => rand(35, 41),
+            'Peso' => rand(40, 80),
+            'Talla' => rand(140, 190),
+            'Pulso' => rand(60, 100),
+            'Sato2' => rand(85, 100),
+            'Fc' => rand(40, 180),
+            'Fr' => rand(10, 70),
+            'Fecha' => $Fecha,
+            'IdUsuario' => auth()->id(),
+        ];
+    }
+
+    function generarEgreso24($atencion, $estancia, $Fecha)
+    {
+        $data = [
+            'IdAtencion' => $atencion->IdAtencion,
+            'IdEstancia' => $estancia->IdEstancia,
+            'SecEstancia' => $estancia->Secuencia,
+            'IdResponsable' => auth()->id(),
+            'FechaRegistro' => $Fecha,
+        ];
+
+        $egreso = Egreso24::create($data);
+
+        $bhParametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
+        $codigosParams = ['DIUR','DEP','VOM','ASP','DRE01','OE01','OE02'];
+        $detalles = [];
+        foreach($codigosParams as $codigo)
+        {
+            $item = $bhParametros->where('Codigo', $codigo)->first();
+            $detalles[] = [
+                'IdEgreso' => $egreso->IdEgreso,
+                'Codigo' => $item->Codigo,
+                'Descripcion' => $item->Nombre,
+                'Valor' => rand(0, 100),
+            ];
         }
 
-        
+        Egreso24Detalle::insert($detalles);
+    }
+
+    public function generarSignosVitalesYEgresos24()
+    {
+        $IdAtencion = '409690';
+        $atencion = Atencion::find($IdAtencion);
+        $estancia = $atencion->Estancias->last();
+
+        SignoVital::where('IdAtencion', $IdAtencion)->delete();
+        Egreso24::where('IdAtencion', $IdAtencion)->delete();
+
+        // TURNOS:
+        // M=Mañana: 7:30 a 13:29
+        // M=Mañana: 13:30 a 19:29
+        // N=Noche: 19:30 a 7:29
+
+        $dias = 17;
+        $fechaInicio = $atencion->FechaIngreso;
+        // dd($fechaInicio->format('Y-m-d'));
+
+        for($dia=1; $dia <= $dias; $dia++)
+        {
+            $fecha = $fechaInicio->clone()->addDays($dia);
+
+            // Generar signos vitales 3 veces al dia (uno por cada turno)
+            $horaM = Turno::generarHoraAleatoria($fecha, 'M');
+            $horaT = Turno::generarHoraAleatoria($fecha, 'T');
+            $horaN = Turno::generarHoraAleatoria($fecha, 'N');
+
+            $svM = $this->generaSignosVitales($atencion->IdAtencion, $horaM);
+            $svT = $this->generaSignosVitales($atencion->IdAtencion, $horaT);
+            $svN = $this->generaSignosVitales($atencion->IdAtencion, $horaN);
+
+            SignoVital::create($svM);
+            SignoVital::create($svT);
+            SignoVital::create($svN);
+
+            // Generar Egresos24 por cada dia
+            $horaE24 = Turno::generarHoraAleatoria($fecha, 'T');
+            $this->generarEgreso24($atencion, $estancia, $horaE24);
+
+        }
+
+        dd('Signos vitales y Egresos24 generados');
     }
 
     public function testPdfWriteText()

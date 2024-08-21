@@ -80,6 +80,7 @@
                 </template>
             </CDataTable>
             <CPrintTicket ref="PrintTicket" />
+            <ModalProductoVencido ref="ProductoVencido" />
         </v-card-text>
     </v-card>
 </template>
@@ -92,7 +93,7 @@ export default {
         apiUrl: "/farmacia/nota/salida",
         title: "FARMACIA-NOTA-SALIDA",
         icon: "mdi-clipboard-arrow-up-outline",
-        permissions: "NS",
+        permissions: "NSF",
         form: new Form({
             almacenId: null,
             conceptoId: null,

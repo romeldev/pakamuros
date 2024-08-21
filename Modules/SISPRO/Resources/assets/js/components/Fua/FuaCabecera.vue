@@ -290,7 +290,7 @@
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
-                            <v-select dense outlined
+                            <v-autocomplete dense outlined
                                 :items="meta.ups"
                                 :label="`UPS ${form.CodigoUps}`"
                                 v-model="form.CodigoUps"
@@ -298,7 +298,7 @@
                                 :error="form.errors.has('CodigoUps')"
                                 :error-messages="form.errors.get('CodigoUps')"
                                 :readonly="readonly"
-                            ></v-select>
+                            ></v-autocomplete>
                         </v-col>
                         <!-- CodigoAutorizacion -->
                         <v-col cols="6">

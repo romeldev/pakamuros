@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Facturacion;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Servicio;
 use Modules\Common\Models\Ups;
+use Modules\Facturacion\Models\PuntoCargaHL7Type;
 use Modules\Programacion\Models\Consultorio;
 
 class PuntoCarga extends ModelSIGH {
@@ -26,6 +27,7 @@ class PuntoCarga extends ModelSIGH {
         'IdUPS',
         'idServicio',
         'GeneraOrdenMedica', // (new)
+        'HL7DefaultType', // (new)
     ];
 
     protected $casts = [
@@ -86,18 +88,22 @@ class PuntoCarga extends ModelSIGH {
         return $this->hasMany(CatalogoPaquete::class, 'IdPuntoCarga', 'IdPuntoCarga');
     }
 
+    public function hl7Types(){
+        return $this->hasMany(PuntoCargaHL7Type::class, 'IdPuntoCarga', 'IdPuntoCarga');
+    }
+
     public function getDescripcionAttribute()
     {
         return trim($this->attributes['Descripcion']);
     }
-    public function saveData($request){                  
-        $this->GeneraOrdenMedica = $request->GeneraOrdenMedica?? false;   
-        $this->IdPuntoCarga = $request->IdPuntoCarga;   
+    public function saveData($request){
+        $this->GeneraOrdenMedica = $request->GeneraOrdenMedica?? false;
+        $this->IdPuntoCarga = $request->IdPuntoCarga;
         $this->Descripcion=$request->Descripcion;
-        $this->TipoPunto=$request->TipoPunto;                     
+        $this->TipoPunto=$request->TipoPunto;
         $this->IdUPS=$request->IdUPS;
-        $this->idServicio = $request->idServicio;                  
-        $this->save();   
+        $this->idServicio = $request->idServicio;
+        $this->save();
         return $this;
-    } 
+    }
 }

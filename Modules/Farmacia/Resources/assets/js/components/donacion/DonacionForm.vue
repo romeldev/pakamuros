@@ -26,8 +26,9 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="5">
-                    <v-autocomplete label="Motivo Anulación" hide-details="auto" dense outlined :readonly="readonly && action !== 'delete'"
-                        v-model="form.IdMotivoAnulacion" :items="meta['motivosAnulacion'] || []" :loading="form.busy"
+                    <v-autocomplete label="Motivo Anulación" hide-details="auto" dense outlined
+                        :readonly="readonly && action !== 'delete'" v-model="form.IdMotivoAnulacion"
+                        :items="meta['motivosAnulacion'] || []" :loading="form.busy"
                         :error-messages="form.errors.get('IdMotivoAnulacion')">
                     </v-autocomplete>
                 </v-col>
@@ -69,7 +70,8 @@
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="Diagnostico" hide-details="auto" dense outlined v-model="form.Diagnostico"
-                        :loading="form.busy" :readonly="readonly" :error-messages="form.errors.get('IdDiagnostico')">
+                        :loading="form.busy" :readonly="readonly" @keydown.enter="buscarDiagnostico"
+                        :error-messages="form.errors.get('IdDiagnostico')">
                         <template #append>
                             <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
                                 @click="$refs.BuscarDiagnostico.openForm()" :disabled="readonly">
@@ -349,9 +351,13 @@ export default {
             this.form.errors.clear(`Detalles.${rm[0].idx_xyz}.Cantidad`);
             this.$emit("removed", rm[0]);
         },
+        async buscarDiagnostico() {
+            this.$refs.BuscarDiagnostico.form.Codigo = this.form.Diagnostico;
+            await this.$refs.BuscarDiagnostico.getData();
+        },
         handleBuscarDiagnostico(item) {
+            this.form.Diagnostico = `(${item.CodigoCIE10}) ${item.Descripcion}`;
             this.form.IdDiagnostico = item.IdDiagnostico;
-            this.form.Diagnostico = item.Descripcion;
         },
         clearDiagnostico() {
             this.form.IdDiagnostico = null;

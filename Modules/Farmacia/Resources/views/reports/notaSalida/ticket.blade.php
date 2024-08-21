@@ -30,7 +30,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($salida->detalles as $detalle)
+            @foreach ($salida->Detalles as $detalle)
                 <tr>
                     <td class="style-detalles text-left" width="13%">{{ $detalle->bien->Codigo }}</td>
                     <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
@@ -47,7 +47,7 @@
                     TOTAL:
                 </td>
                 <td colspan="4" class="style-detalles  align-top text-right border-top">
-                    {{ formatMoney($salida->detalles->sum('Total')) }}
+                    {{ formatMoney($salida->Detalles->sum('Total')) }}
                 </td>
             </tr>
         </tbody>

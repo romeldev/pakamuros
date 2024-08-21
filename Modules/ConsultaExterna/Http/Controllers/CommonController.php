@@ -12,6 +12,7 @@ use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\User;
@@ -20,6 +21,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Validator;
 use Modules\ConsultaExterna\Http\Resources\CitaProgramacionMedicaResource;
+use Modules\ConsultaExterna\Models\HisLab;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
 use Modules\ConsultaExterna\Models\Odonto\NivelConsAzucar;
@@ -130,6 +132,9 @@ class CommonController extends Controller
             });
         
         $data['empleados'] = Empleado::DisplaySelect();
+        
+        $data['subClasificacionDx'] = SubClasificacionDx::DisplaySelect();
+        
 
         return response()->json(['data' => $data]);
     }
@@ -345,5 +350,10 @@ class CommonController extends Controller
     public function getMetaCuposOcupados($request){
         $data['especialidades'] = Especialidad::DisplaySelect();
         return $data;
+    }
+
+    public function getMetaLabList(){
+        $meta['hisLab']       = HisLab::where('Estado','1')->displaySelect();
+        return response()->json($meta);
     }
 }
