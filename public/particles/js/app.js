@@ -25,7 +25,7 @@ particlesJS('particles-js',
       "color": {
         // "value": "#ffffff"
         // "value": "#6E7B8B" // color
-       "value": "#0F3B5A"
+       "value": "#1ba2ff"
       },
       "shape": {
         "type": "circle",
@@ -65,9 +65,11 @@ particlesJS('particles-js',
       "line_linked": {
         "enable": true,
         "distance": 150,
-        "color": "#6E7B8B",//color de las lineas
+        // "color": "#6E7B8B",//color de las lineas
+        "color": "#09315a",//color de las lineas
         "opacity": 0.4,
-        "width": 1
+        // "width": 1
+        "width": 2
       },
       "move": {
         "enable": true,

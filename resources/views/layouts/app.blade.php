@@ -87,7 +87,7 @@
         }
 
         .login-section img { 
-            width: 75px; 
+            width: 30%; 
             align-items: center; 
         }
         
@@ -98,9 +98,9 @@
 
             margin: 0; /* Espaciado horizontal alrededor de la imagen */
             font-family: 'Montserrat', Roboto;
-            transform: scale(0.4); /* Escala la imagen al 50% de su tamaño original */
+            transform: scale(0.6); /* Escala la imagen al 50% de su tamaño original */
             transform-origin: center; /* Escala desde el centro */
-            top: -25px; /* Mueve la imagen hacia arriba */
+            top: 7px; /* Mueve la imagen hacia arriba */
             height: auto;
             position: relative;
 
@@ -132,6 +132,7 @@
             unicode-bidi: isolate;
         
         }
+      
 
         .login-section form {
             width: 100%;

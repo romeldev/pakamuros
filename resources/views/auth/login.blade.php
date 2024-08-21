@@ -6,17 +6,24 @@
   
         {{-- <img src="{{ asset('img/logo-pakamuros-s.png') }}" alt="Logo" style="margin-top: 15px;">
         <h4 style="color: white; font-size: 20px; margin: 0; position: relative; top: -13px; ">PAKAMUROS SOFT</h4> --}}
-        <div style="position: relative; top: 18px;">
-            <img src="{{ asset('img/logo-pakamuros-s.png') }}" alt="Logo" style="display: block; margin: 0 auto 5px; font-family: 'Montserrat', Roboto"/>
-            <h4 style="color: white; font-size: 17px; margin: 0; text-align: center;">PAKAMUROS SOFT</h4>
+        <div style="position: relative; top:35px;">
+            <img src="{{ asset('img/logo-pakamuros-s.png') }}"  style="display: block; margin: 0 auto 7px; font-family: 'Montserrat', Roboto"/>
+                        <h4 style="color: white; font-size: 15px; margin: 0; text-align: center;">PAKAMUROS SOFT</h4>
+
+                      <p style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; "> 
+                        <b>V. 7.3.9</b>
+                        <b style="color: #1cd31c;">✔</b>
+                      </p>
+
+            {{-- <h4 style="color: white; font-size: 15px; margin: 0; text-align: center;">PAKAMUROS SOFT</h4> --}}
           </div>
 
-        <div style="margin-top:20px">
-         <h4 style="color: white;font-size: 20px; margin: 2px 0px; font-family: 'Montserrat', Roboto; ">Iniciar Sesión</h4>
+        <div style="margin-top:40px">
+         <h4 style="color: white;font-size: 20px; margin: 0 auto -8px; font-family: 'Montserrat', Roboto; ">Iniciar Sesión</h4>
         {{-- <p style="color: white;font-size: 20px;"> <b>Iniciar Sesión</b></p> --}}
 
         {{-- <span style="color: white; font-size: 14px;  margin: 2px 0px;">Ingrese su usuario y contraseña</span> --}}
-        <p style="color: white;font-size: 14px; font-family: 'Montserrat', Roboto;">Ingrese su usuario y contraseña</p>
+        <p style="color: white;font-size: 14px; font-family: 'Montserrat', Roboto; margin-top: 15px;">Ingrese su usuario y contraseña</p>
         </div>
         {{-- <br> --}}
 
@@ -62,18 +69,17 @@
         </form>
         <div style="margin-top:20px">
 
-            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto;"> Software de Gestión Hospitalaria
+            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto; "> Software de Gestión Hospitalaria
 
             </p>
-            <p style="color: white;font-size: 16px; font-family: 'Montserrat', Roboto;"> <b>V. 7.3.9</b>
+            {{-- <p style="color: white;font-size: 16px; font-family: 'Montserrat', Roboto; "> <b>V. 7.3.9</b> --}}
             </p>
-            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto;">Desarrollado por: Hospital II - 2 General - Jaén
+            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto; ">Desarrollado por: Hospital II - 2 General - Jaén
             </p>
-            <img src="{{ asset('img/crght.png') }}" class="custom-logo"/> 
+            <img src="{{ asset('img/copyr.png') }}" class="custom-logo"/> 
             {{-- <b style="display: inline; vertical-align: middle;">Copy</b>
             <img src="{{ asset('img/crght.png') }}" class="custom-logo" style="display: inline; vertical-align: middle;"/>
             <b style="display: inline; vertical-align: middle;">ght</b> --}}
-
 
 
         </div>
