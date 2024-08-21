@@ -160599,6 +160599,11 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   methods: {
+    changeTipoDoc: function changeTipoDoc() {
+      if (this.form.IdTipoDocumento === 2) {
+        this.form.NumeroDocumento = null;
+      }
+    },
     openBuscarEstablecimiento: function openBuscarEstablecimiento() {
       this.$refs.BuscarEstablecimiento.openForm();
     },
@@ -307947,6 +307952,9 @@ var render = function render() {
       error: _vm.form.errors.has("IdTipoDocumento"),
       "error-messages": _vm.form.errors.get("IdTipoDocumento"),
       readonly: _vm.readonly
+    },
+    on: {
+      change: _vm.changeTipoDoc
     },
     model: {
       value: _vm.form.IdTipoDocumento,
