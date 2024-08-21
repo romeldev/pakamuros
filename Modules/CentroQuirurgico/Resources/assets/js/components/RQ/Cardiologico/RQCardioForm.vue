@@ -55,7 +55,7 @@ export default {
         title: "FORMULARIO RIESGO CARDIOLOGICO",
         dialog: false,
         action: "create",
-        apiUrl: "/farmacia/venta",
+        apiUrl: "/cqx/rq/cardiologico",
         srv_id: null,
         meta: [],
         form: new Form({
@@ -67,6 +67,7 @@ export default {
             DescripcionEKG: null,
             IdTipoRiesgo: null,
             Apto: false,
+            Indicaciones: null,
             Antecedentes: {
                 Quirurgicos: null,
                 Patologicos: null,
