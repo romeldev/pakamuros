@@ -10,17 +10,29 @@
                 <v-list-item-title style="color: white; font-size: 13px; ">PAKAMUROS SOFT</v-list-item-title>
             </v-list-item-content>
         </v-list-item> -->
+
+        <!-- <v-list-item class="drawer-header" style="background-color: #124A71; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <v-list-item-avatar style="margin-bottom: 4px; "> 
+                <v-img src="/img/logo-pakamuros-s.png" max-width="100px" max-height="100px"></v-img>
+            </v-list-item-avatar>
+            <v-list-item-content style="position: relative; top: -8px;"> 
+                <v-list-item-title class="v-list-item-title" style="color: white; font-size: 13px;  font-family: 'Roboto, sans-serif'; ">PAKAMUROS SOFT</v-list-item-title>
+            </v-list-item-content>
+        </v-list-item> -->
         <v-list-item class="drawer-header" style="background-color: #124A71; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center;">
-            <v-list-item-avatar style="margin-bottom: 4px; "> <!-- Reduce el margen inferior -->
+            <v-list-item-avatar style="margin-bottom: 4px;"> <!-- Reduce el margen inferior -->
                 <v-img src="/img/logo-pakamuros-s.png" max-width="100px" max-height="100px"></v-img>
             </v-list-item-avatar>
             <v-list-item-content style="position: relative; top: -8px;"> <!-- Sube el texto -->
-                <v-list-item-title class="v-list-item-title" style="color: white; font-size: 13px;  font-family: 'Roboto, sans-serif'; ">PAKAMUROS SOFT</v-list-item-title>
+                <v-list-item-title class="v-list-item-title" style="color: white; font-size: 13px; font-family: 'Roboto', sans-serif;">PAKAMUROS SOFT</v-list-item-title>
                 <!-- <v-list-item-subtitle>Rol o descripción</v-list-item-subtitle> -->
             </v-list-item-content>
         </v-list-item>
         <hr style="border-color: #ffffff; position: relative; top: -21px;">
         <v-list>
+            <v-list-item class="menu-item" style="margin-top: -90px;"> <!-- Ajusta el margen superior -->
+                <!-- Contenido del menú -->
+            </v-list-item>
             <v-list-group v-for="(grupo, i) in _grupos" :key="i" :value="false" :no-action="noAction"
                 v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
                 :class="{ 'active-item': isActiveGroup(item), 'inactive-item': !isActiveGroup(item) }"
@@ -257,8 +269,6 @@ export default {
     margin-left: 0px; /* Asegúrate de que el contenido no tenga margen izquierdo adicional */
     min-height: 0 5px;
     font-family:"Roboto", sans-serif;
-
-
 }
 .v-list-item__icon {
     color: #ffffff !important; /* Esto forzará que todos los íconos sean blancos */
@@ -267,5 +277,5 @@ export default {
   .theme--light.v-icon {
     color: rgba(255, 255, 255, 0.7) !important;
 }
- 
+
 </style>
