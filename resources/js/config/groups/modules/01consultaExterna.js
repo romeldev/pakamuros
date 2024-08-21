@@ -12,7 +12,8 @@ export default {
             clave: "AdmisionCE",
         },
         {
-            icon: "mdi-clipboard-account-outline",
+            // icon: "mdi-clipboard-account-outline",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "Atenciones",
             to: {name: "externa.atenciones"},
             clave: "AtencionesCE",
@@ -24,7 +25,8 @@ export default {
         //     clave: "AtencionesCE",
         // },
         {
-            icon: "mdi-heart-pulse",
+            // icon: "mdi-heart-pulse",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "Triajes",
             to: {name: "ce.triajes"},
             clave: "AtencionesTriaje",

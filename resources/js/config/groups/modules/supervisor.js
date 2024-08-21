@@ -4,7 +4,8 @@ export default {
     title: "Supervisor",
     items: [
         {
-            icon: "mdi-shield-key-outline",
+            // icon: "mdi-shield-key-outline",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "Tokens",
             to: { name: "supervisor.tokens" },
             clave: "EmpleadoX",

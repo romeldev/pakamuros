@@ -4,7 +4,8 @@ export default {
     title: "Laboratorio",
     items: [
         {
-            icon: "mdi-clipboard-edit-outline",
+            // icon: "mdi-clipboard-edit-outline",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "Ordenes",
             to: { name: "laboratorio.orden.index" },
             clave: "OrdenesPatologia",
@@ -22,25 +23,29 @@ export default {
             clave: "specialItem",
         }, */
         {
-            icon: "mdi-account-outline",
+            // icon: "mdi-account-outline",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "Personal",
             to: { name: "personal-index" },
             clave: "restringido",
         },
         {
-            icon: "mdi-notebook-outline",
+            // icon: "mdi-notebook-outline",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "Plantillas",
             to: { name: "examen-plantillas" },
             clave: "LabPlantillas",
         },
         {
-            icon: "mdi-test-tube",
+            // icon: "mdi-test-tube",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "Pruebas",
             to: { name: "items-plantilla" },
             clave: "LabPlantillas",
         },
         {
-            icon: "mdi-cogs",
+            // icon: "mdi-cogs",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "CargaFua",   
             to: {name:"laboratorio.cargafua"},        
             clave: "LabPlantillas",

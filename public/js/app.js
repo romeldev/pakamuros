@@ -298947,7 +298947,7 @@ var render = function render() {
   return _c("div", [_c("v-tabs", {
     attrs: {
       "fixed-tabs": "",
-      "background-color": "#3490dc",
+      "background-color": "#124A71",
       dark: ""
     },
     model: {
@@ -547238,7 +547238,8 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "AdmisionCE"
   }, {
-    icon: "mdi-clipboard-account-outline",
+    // icon: "mdi-clipboard-account-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Atenciones",
     to: {
       name: "externa.atenciones"
@@ -547252,7 +547253,8 @@ __webpack_require__.r(__webpack_exports__);
   //     clave: "AtencionesCE",
   // },
   {
-    icon: "mdi-heart-pulse",
+    // icon: "mdi-heart-pulse",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Triajes",
     to: {
       name: "ce.triajes"
@@ -547280,7 +547282,8 @@ __webpack_require__.r(__webpack_exports__);
   title: "Emergencia",
   items: [{
     // icon: "mdi-stethoscope",
-    icon: "img-hospital-ingreso",
+    // icon: "img-hospital-ingreso",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Ingresos",
     // title: "Ingreso Triaje",
     to: {
@@ -547289,7 +547292,8 @@ __webpack_require__.r(__webpack_exports__);
     clave: "IngresoTriajeE"
   }, {
     // icon: "mdi-file-document-outline",
-    icon: "img-recepcion",
+    // icon: "img-recepcion",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Admisión",
     to: {
       name: "emer.admisiones"
@@ -547297,7 +547301,8 @@ __webpack_require__.r(__webpack_exports__);
     clave: "AdmisionConsultorioEmerg"
   }, {
     // icon: "mdi-clipboard-file-outline ",
-    icon: "img-registro-medico",
+    // icon: "img-registro-medico",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Atenciones",
     to: {
       name: "emer.atenciones"
@@ -547305,7 +547310,8 @@ __webpack_require__.r(__webpack_exports__);
     clave: "AtencionesE"
   }, {
     // icon: "mdi-folder-account-outline",
-    icon: "img-folder-paciente",
+    // icon: "img-folder-paciente",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Pacientes",
     to: {
       name: "emer.pacientes"
@@ -547337,14 +547343,16 @@ __webpack_require__.r(__webpack_exports__);
   clave: "RC",
   title: "Refcon",
   items: [{
-    icon: "mdi-cloud-arrow-left",
+    // icon: "mdi-cloud-arrow-left",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Referencias",
     to: {
       name: "refcon.referencias"
     },
     clave: "Referencias"
   }, {
-    icon: "mdi-cloud-arrow-right",
+    // icon: "mdi-cloud-arrow-right",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Contrareferencias",
     to: {
       name: "refcon.contrareferencias"
@@ -547369,28 +547377,32 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KH",
   title: "Hospitalización",
   items: [{
-    icon: "img-solicitud-hosp",
+    // icon: "img-solicitud-hosp",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Solicitudes Hosp.",
     to: {
       name: "hospitalizacion.orden"
     },
     clave: "KH.OH"
   }, {
-    icon: "mdi-file-document-outline",
+    // icon: "mdi-file-document-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Admisión",
     to: {
       name: "hospitalizacion.admision"
     },
     clave: "AdmisionHospitalizacion"
   }, {
-    icon: "mdi-doctor",
+    // icon: "mdi-doctor",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Enfermería",
     to: {
       name: "hospitalizacion.enfermeria"
     },
     clave: "EnfermeriaHospitalizacion"
   }, {
-    icon: "mdi-bed",
+    // icon: "mdi-bed",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Camas",
     to: {
       name: "hospitalizacion.camas"
@@ -547416,7 +547428,8 @@ __webpack_require__.r(__webpack_exports__);
   clave: "CQ",
   title: "Centro Quirúrgico",
   items: [{
-    icon: "mdi-file-document-outline",
+    // icon: "mdi-file-document-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Solicitud SOP",
     to: {
       name: "CQ.solicitudSOP"
@@ -547430,7 +547443,8 @@ __webpack_require__.r(__webpack_exports__);
   //     clave: "SalaOp",
   // },
   {
-    icon: "mdi-calendar-account-outline",
+    // icon: "mdi-calendar-account-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Programaciones",
     to: {
       name: "cqx.programaciones"
@@ -547455,7 +547469,8 @@ __webpack_require__.r(__webpack_exports__);
   clave: "LA",
   title: "Laboratorio",
   items: [{
-    icon: "mdi-clipboard-edit-outline",
+    // icon: "mdi-clipboard-edit-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Ordenes",
     to: {
       name: "laboratorio.orden.index"
@@ -547475,28 +547490,32 @@ __webpack_require__.r(__webpack_exports__);
       clave: "specialItem",
   }, */
   {
-    icon: "mdi-account-outline",
+    // icon: "mdi-account-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Personal",
     to: {
       name: "personal-index"
     },
     clave: "restringido"
   }, {
-    icon: "mdi-notebook-outline",
+    // icon: "mdi-notebook-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Plantillas",
     to: {
       name: "examen-plantillas"
     },
     clave: "LabPlantillas"
   }, {
-    icon: "mdi-test-tube",
+    // icon: "mdi-test-tube",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Pruebas",
     to: {
       name: "items-plantilla"
     },
     clave: "LabPlantillas"
   }, {
-    icon: "mdi-cogs",
+    // icon: "mdi-cogs",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "CargaFua",
     to: {
       name: "laboratorio.cargafua"
@@ -547522,70 +547541,80 @@ __webpack_require__.r(__webpack_exports__);
   clave: "FA",
   title: "Farmacia",
   items: [{
-    icon: "mdi-auto-download",
+    // icon: "mdi-auto-download",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Nota Ingreso Almacén",
     to: {
       name: "farmacia.almacen.nota.ingreso"
     },
     clave: "NI"
   }, {
-    icon: "mdi-auto-upload",
+    // icon: "mdi-auto-upload",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Nota Salida Almacén",
     to: {
       name: "farmacia.almacen.nota.salida"
     },
     clave: "NS"
   }, {
-    icon: "img-ventas",
+    // icon: "img-ventas",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Ventas",
     to: {
       name: "farmacia.ventas"
     },
     clave: "Ventas"
   }, {
-    icon: "img-informe-medico",
+    // icon: "img-informe-medico",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Intervenciones Sanitarias",
     to: {
       name: "farmacia.intervencion_sanitaria"
     },
     clave: "IntervencionS"
   }, {
-    icon: "mdi-clipboard-arrow-down-outline",
+    // icon: "mdi-clipboard-arrow-down-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Nota Ingreso Farmacia",
     to: {
       name: "farmacia.nota.ingreso"
     },
     clave: "NIF"
   }, {
-    icon: "mdi-clipboard-arrow-up-outline",
+    // icon: "mdi-clipboard-arrow-up-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Nota Salida Farmacia",
     to: {
       name: "farmacia.nota.salida"
     },
     clave: "NSF"
   }, {
-    icon: "mdi-clipboard-arrow-up-outline",
+    // icon: "mdi-clipboard-arrow-up-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Inventario",
     to: {
       name: "farmacia.inventario"
     },
     clave: "NI"
   }, {
-    icon: "mdi-home-outline",
+    // icon: "mdi-home-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Dependencias Externas",
     to: {
       name: "farmacia.dependencia"
     },
     clave: "DependenciaExt"
   }, {
-    icon: "img-corazon",
+    // icon: "img-corazon",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Despacho Donanciones",
     to: {
       name: "farmacia.donacion"
     },
     clave: "DespachoDonaciones"
   }, {
-    icon: "img-farmacia",
+    // icon: "img-farmacia",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Farmacias",
     to: {
       name: "farmacia"
@@ -547611,14 +547640,16 @@ __webpack_require__.r(__webpack_exports__);
   clave: "bs",
   title: "Banco Sangre",
   items: [{
-    icon: "img-consentimiento",
+    // icon: "img-consentimiento",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Selección de Donante",
     to: {
       name: "bs.seleccion"
     },
     clave: "bs.seleccion"
   }, {
-    icon: "img-gota-de-sangre",
+    // icon: "img-gota-de-sangre",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Banco Sangre",
     to: {
       name: "bs.ordenes"
@@ -547643,35 +547674,40 @@ __webpack_require__.r(__webpack_exports__);
   clave: "CA",
   title: "Caja",
   items: [{
-    icon: "mdi-account-cash-outline",
+    // icon: "mdi-account-cash-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Gestión",
     to: {
       name: "caja.gestion"
     },
     clave: "GestionCaja"
   }, {
-    icon: "mdi-cash",
+    // icon: "mdi-cash",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Nota de crédito",
     to: {
       name: "caja-notacredito"
     },
     clave: "NotaCredito"
   }, {
-    icon: "mdi-file-document",
+    // icon: "mdi-file-document",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Reporte caja diario",
     to: {
       name: "caja-reporte"
     },
     clave: "GestionCaja"
   }, {
-    icon: "mdi-file-document",
+    // icon: "mdi-file-document",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Reporte detallado",
     to: {
       name: "caja.comprobante.detalle"
     },
     clave: "GestionCaja"
   }, {
-    icon: "gif-recibo",
+    // icon: "gif-recibo",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Fact control",
     to: {
       name: "caja.fact.control"
@@ -547692,19 +547728,20 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
-  // icon: "img-nurse",
-  icon: "mdi-stethoscope",
+  icon: "img-nurse",
   clave: "EN",
   title: "Enfermería",
   items: [{
-    icon: "mdi-bed",
+    // icon: "mdi-bed",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Recepcion Camas",
     to: {
       name: "enfermeria.camas"
     },
     clave: "GestionCama"
   }, {
-    icon: "mdi-clipboard-account-outline",
+    // icon: "mdi-clipboard-account-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Atenciones",
     to: {
       name: "enfermeria.atenciones"
@@ -547730,7 +547767,8 @@ __webpack_require__.r(__webpack_exports__);
   clave: "RE",
   title: "Rehabilitación",
   items: [{
-    icon: "mdi-file",
+    // icon: "mdi-file",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Ordenes Terapia",
     to: {
       name: "rehabilitacion.ordenes-terapias"
@@ -547755,19 +547793,22 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KP",
   title: "Programación",
   items: [{
-    icon: "mdi-clipboard-check",
+    // icon: "mdi-clipboard-check",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Gestión de Turnos",
     to: {
       name: "prog.turnos"
     }
   }, {
-    icon: "mdi-calendar-plus-outline",
+    // icon: "mdi-calendar-plus-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Calendarizar",
     to: {
       name: "prog.programacion"
     }
   }, {
-    icon: "mdi-calendar",
+    // icon: "mdi-calendar",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Periodos",
     to: {
       name: "prog.periodos"
@@ -547792,56 +547833,64 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KA",
   title: "Archivo Clínico",
   items: [{
-    icon: "img-folder-paciente",
+    // icon: "img-folder-paciente",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Pacientes",
     to: {
       name: "archivo.pacientes"
     },
     clave: "PacienteCE"
   }, {
-    icon: "mdi-text-box-check-outline",
+    // icon: "mdi-text-box-check-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Asignación de HC",
     to: {
       name: "archivo.archivero"
     },
     clave: "Archivero"
   }, {
-    icon: "mdi-text-box-check-outline",
+    // icon: "mdi-text-box-check-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Citas Asignadas",
     to: {
       name: "archivo.cita-asignada"
     },
     clave: "MovimientoHistoria"
   }, {
-    icon: "mdi-folder-move",
+    // icon: "mdi-folder-move",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Movimiento HC",
     to: {
       name: "archivo.movimientohc"
     },
     clave: "MovimientoHistoria"
   }, {
-    icon: "mdi-account-box",
+    // icon: "mdi-account-box",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Archivero",
     to: {
       name: "archivo.archiverohc"
     },
     clave: "MovimientoHistoria"
   }, {
-    icon: "img-pergamino",
+    // icon: "img-pergamino",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Repositorio S/Cuenta",
     to: {
       name: "archivo.antiguas"
     },
     clave: "KA.RISC"
   }, {
-    icon: "img-tableta",
+    // icon: "img-tableta",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Repositorio Informatizado",
     to: {
       name: "archivo.informatizado"
     },
     clave: "KA.RI"
   }, {
-    icon: "mdi-account-arrow-right",
+    // icon: "mdi-account-arrow-right",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Actualizar Paciente NN",
     to: {
       name: "archivo.pacienteNN"
@@ -547866,7 +547915,8 @@ __webpack_require__.r(__webpack_exports__);
   clave: "IN",
   title: "Interconsulta",
   items: [{
-    icon: "mdi-folder-arrow-left-outline",
+    // icon: "mdi-folder-arrow-left-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Solicitudes",
     to: {
       name: "interconsultas"
@@ -547891,63 +547941,72 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SI",
   title: "SIS",
   items: [{
-    icon: "mdi-file-document-edit-outline",
+    // icon: "mdi-file-document-edit-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Registro",
     to: {
       name: "sis.fua.registros"
     },
     clave: "Fuas"
   }, {
-    icon: "mdi-package",
+    // icon: "mdi-package",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Paquetes",
     to: {
       name: "sis.fua.paquetes"
     },
     clave: "SisPaquetes"
   }, {
-    icon: "mdi-file-check-outline",
+    // icon: "mdi-file-check-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Fuas Enviados",
     to: {
       name: "sis.fua.enviados"
     },
     clave: "SisEnviados"
   }, {
-    icon: "mdi-file-cancel-outline",
+    // icon: "mdi-file-cancel-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Fuas Observados",
     to: {
       name: "sis.fua.observados"
     },
     clave: "SisObservados"
   }, {
-    icon: "mdi-calendar",
+    // icon: "mdi-calendar",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Periodos",
     to: {
       name: "sis.periodos"
     },
     clave: "SisPeriodos"
   }, {
-    icon: "mdi-database",
+    // icon: "mdi-database",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Sincronizar Catalogo",
     to: {
       name: "sis.sync-catalogo"
     },
     clave: "SyncCatalogos"
   }, {
-    icon: "mdi-layers-triple",
+    // icon: "mdi-layers-triple",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Fua Masivo",
     to: {
       name: "sis.masivo"
     },
     clave: "SisMasivo"
   }, {
-    icon: "mdi-database",
+    // icon: "mdi-database",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Configuración FUA",
     to: {
       name: "sis.config-fua"
     },
     clave: "SisConfigFua"
   }, {
-    icon: "mdi-database",
+    // icon: "mdi-database",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Maestros",
     to: {
       name: "sis.maestros"
@@ -547973,7 +548032,8 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KG",
   title: "General",
   items: [{
-    icon: "mdi-loupe",
+    // icon: "mdi-loupe",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Diagnosticos",
     to: {
       name: "general.diagnosticos"
@@ -547982,14 +548042,16 @@ __webpack_require__.r(__webpack_exports__);
   },
   // Fact - Config
   {
-    icon: "mdi-table",
+    // icon: "mdi-table",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Bienes e Insumos",
     to: {
       name: "general.bienes-insumos"
     },
     clave: "CatalogoBienes"
   }, {
-    icon: "mdi-table",
+    // icon: "mdi-table",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Catalogo de Servicios",
     to: {
       name: "general.catalogo-servicios"
@@ -547998,112 +548060,128 @@ __webpack_require__.r(__webpack_exports__);
   },
   // General
   {
-    icon: "mdi-table",
+    // icon: "mdi-table",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Parametros",
     to: {
       name: "general.parametros"
     },
     clave: "Parametros"
   }, {
-    icon: "mdi-shopping",
+    // icon: "mdi-shopping",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Ups Hospital",
     to: {
       name: "common.ups"
     },
     clave: "Especialidades"
   }, {
-    icon: "mdi-store-cog-outline",
+    // icon: "mdi-store-cog-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Servicios Hospital",
     to: {
       name: "common.servicio"
     },
     clave: "Especialidades"
   }, {
-    icon: "mdi-package-up",
+    // icon: "mdi-package-up",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Punto Carga",
     to: {
       name: "common.puntoCarga"
     },
     clave: "Especialidades"
   }, {
-    icon: "mdi-package",
+    // icon: "mdi-package",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Producto / Plan",
     to: {
       name: "common.productoPlan"
     },
     clave: "Especialidades"
   }, {
-    icon: "mdi-clipboard-account",
+    // icon: "mdi-clipboard-account",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Fuente Financiamiento",
     to: {
       name: "common.fuenteFinanciamiento"
     },
     clave: "Especialidades"
   }, {
-    icon: "mdi-store-cog-outline",
+    // icon: "mdi-store-cog-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Consultorios",
     to: {
       name: "general.consultorios"
     },
     clave: "Especialidades"
   }, {
-    icon: "img-farmacia",
+    // icon: "img-farmacia",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Establecimientos",
     to: {
       name: "general.establecimientos"
     },
     clave: "Especialidades" //???
   }, {
-    icon: "img-farmacia",
+    // icon: "img-farmacia",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Departamentos",
     to: {
       name: "general.departamentos"
     },
     clave: "Especialidades" //???
   }, {
-    icon: "mdi-monitor",
+    // icon: "mdi-monitor",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Sistema",
     to: {
       name: "general.sistema"
     },
     clave: "Sistema"
   }, {
-    icon: "img-comando",
+    // icon: "img-comando",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Tareas Programadas",
     to: {
       name: "general.tareas-programadas"
     },
     clave: "Sistema"
   }, {
-    icon: "mdi-table",
+    // icon: "mdi-table",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Catalogo de Profesiones",
     to: {
       name: "general.catalogo-profesiones"
     },
     clave: "CatalogoProfesiones"
   }, {
-    icon: "mdi-table",
+    // icon: "mdi-table",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Catalogo de Especialidades",
     to: {
       name: "general.catalogo-especialidades"
     },
     clave: "CatalogoEspecialidades"
   }, {
-    icon: "mdi-table",
+    // icon: "mdi-table",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Tipos de Empleados",
     to: {
       name: "general.tipos-empleados"
     },
     clave: "TiposEmpleado"
   }, {
-    icon: "mdi-monitor",
+    // icon: "mdi-monitor",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Transacciones DB",
     to: {
       name: "general.transacciones"
     },
     clave: "Sistema"
   }, {
-    icon: "mdi-folder-lock",
+    // icon: "mdi-folder-lock",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Cupos Ocupados",
     to: {
       name: "externa.cupos.ocupados"
@@ -548128,21 +548206,24 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SG",
   title: "Seguridad",
   items: [{
-    icon: "mdi-account-group",
+    // icon: "mdi-account-group",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Empleados",
     to: {
       name: "common.seguridad.empleados"
     },
     clave: "Empleado"
   }, {
-    icon: "mdi-tag-multiple",
+    // icon: "mdi-tag-multiple",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Roles",
     to: {
       name: "common.seguridad.roles"
     },
     clave: "Roles"
   }, {
-    icon: "mdi-database-eye",
+    // icon: "mdi-database-eye",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Auditoria",
     to: {
       name: "common.seguridad.auditoria"
@@ -548167,14 +548248,16 @@ __webpack_require__.r(__webpack_exports__);
   clave: "INVGEN",
   title: "Inventario",
   items: [{
-    icon: "mdi-warehouse",
+    // icon: "mdi-warehouse",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Almacenes",
     to: {
       name: "invent.almacen"
     },
     clave: "INVGENALM"
   }, {
-    icon: "mdi-database-import",
+    // icon: "mdi-database-import",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Migración SIGA",
     to: {
       name: "invent.migracion"
@@ -548199,56 +548282,64 @@ __webpack_require__.r(__webpack_exports__);
   clave: "OX",
   title: "Oxígeno",
   items: [{
-    icon: "mdi-file-document-edit-outline",
+    // icon: "mdi-file-document-edit-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Prescripción",
     to: {
       name: "prescripcion"
     },
     clave: "OXPRESC"
   }, {
-    icon: "mdi-swap-horizontal",
+    // icon: "mdi-swap-horizontal",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Movimiento contenedores",
     to: {
       name: "ox-movimiento-contenedor"
     },
     clave: "OXMC"
   }, {
-    icon: "mdi-clipboard-edit-outline",
+    // icon: "mdi-clipboard-edit-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Bienes contenedores",
     to: {
       name: "gestion-contenedor"
     },
     clave: "OXBC"
   }, {
-    icon: "mdi-transfer",
+    // icon: "mdi-transfer",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Trasiego",
     to: {
       name: "trasiego"
     },
     clave: "OXTR"
   }, {
-    icon: "mdi-water-minus",
+    // icon: "mdi-water-minus",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Registro de consumo",
     to: {
       name: "registro-consumo"
     },
     clave: "OXCO"
   }, {
-    icon: "mdi-water-plus",
+    // icon: "mdi-water-plus",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Registro de ingresos",
     to: {
       name: "registro-ingreso"
     },
     clave: "OXIN"
   }, {
-    icon: "mdi-shape-circle-plus",
+    // icon: "mdi-shape-circle-plus",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Producción",
     to: {
       name: "produccion"
     },
     clave: "OXPR"
   }, {
-    icon: "mdi-file-document",
+    // icon: "mdi-file-document",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Reportes",
     to: {
       name: "reportes"
@@ -548273,40 +548364,46 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SOP",
   title: "Soporte",
   items: [{
-    icon: "mdi-calendar",
+    // icon: "mdi-calendar",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Reprog. citas",
     to: {
       name: "soporte.reprogramacion"
     },
     clave: "SORC"
   }, {
-    icon: "mdi-file-document",
+    // icon: "mdi-file-document",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Corregir SIS",
     to: {
       name: "mantenimiento-asegurado"
     },
     clave: "SOSIS"
   }, {
-    icon: "mdi-account-voice",
+    // icon: "mdi-account-voice",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Solicitudes",
     to: {
       name: "soporte.solicitud"
     },
     clave: "SOSOL"
   }, {
-    icon: "mdi-printer-wireless",
+    // icon: "mdi-printer-wireless",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Printers",
     to: {
       name: "soporte.impresoras"
     }
   }, {
-    icon: "mdi-progress-wrench",
+    // icon: "mdi-progress-wrench",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Fix Atención SIS",
     to: {
       name: "soporte.sis_atencion_fix"
     }
   }, {
-    icon: "mdi-pill",
+    // icon: "mdi-pill",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Discriminar Med/Ins",
     to: {
       name: "soporte.discriminar_med_ins"
@@ -548330,7 +548427,8 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SG",
   title: "Supervisor",
   items: [{
-    icon: "mdi-shield-key-outline",
+    // icon: "mdi-shield-key-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Tokens",
     to: {
       name: "supervisor.tokens"
@@ -548355,42 +548453,48 @@ __webpack_require__.r(__webpack_exports__);
   clave: "ALM",
   title: "Almacén",
   items: [{
-    icon: "mdi-warehouse",
+    // icon: "mdi-warehouse",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Almacenes",
     to: {
       name: "alm.almacen"
     },
     clave: "ALMALM"
   }, {
-    icon: "mdi-clipboard-edit-outline",
+    // icon: "mdi-clipboard-edit-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Inventario",
     to: {
       name: "alm.inventario"
     },
     clave: "ALMINV"
   }, {
-    icon: "mdi-home-import-outline",
+    // icon: "mdi-home-import-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Ingresos",
     to: {
       name: "alm.ingresos"
     },
     clave: "ALMING"
   }, {
-    icon: "mdi-file-document-outline",
+    // icon: "mdi-file-document-outline",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Solicitudes",
     to: {
       name: "alm.solicitudes"
     },
     clave: "ALMSOL"
   }, {
-    icon: "mdi-swap-horizontal",
+    // icon: "mdi-swap-horizontal",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Movimientos",
     to: {
       name: "alm.movimientos"
     },
     clave: "ALMMOV"
   }, {
-    icon: "mdi-merge",
+    // icon: "mdi-merge",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Saldos",
     to: {
       name: "alm.saldos"
@@ -548415,7 +548519,8 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SO",
   title: "Ajustes SGP",
   items: [{
-    icon: "mdi-database-import",
+    // icon: "mdi-database-import",
+    icon: "mdi-checkbox-blank-circle-outline",
     title: "Migración tarifario",
     to: {
       name: "migracion-tarifario"

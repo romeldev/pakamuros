@@ -5,7 +5,8 @@ export default {
     title: "Centro Quirúrgico",
     items: [
         {
-            icon: "mdi-file-document-outline",
+            // icon: "mdi-file-document-outline",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "Solicitud SOP",
             to: { name: "CQ.solicitudSOP" },
             clave: "SalaOp",
@@ -17,7 +18,8 @@ export default {
         //     clave: "SalaOp",
         // },
         {
-            icon: "mdi-calendar-account-outline",
+            // icon: "mdi-calendar-account-outline",
+            icon: "mdi-checkbox-blank-circle-outline",
             title: "Programaciones",
             to: { name: "cqx.programaciones" },
             clave: "ProgramacionCqx",

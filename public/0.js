@@ -1215,28 +1215,7 @@ var render = function render() {
         _vm.returnPassForm = $event;
       }
     }
-  }), _vm._v(" "), _c("v-footer", {
-    staticClass: "footer",
-    attrs: {
-      fixed: "",
-      app: ""
-    }
-  }, [_c("v-container", [_c("v-row", {
-    attrs: {
-      align: "center",
-      justify: "center"
-    }
-  }, [_c("v-col", {
-    staticClass: "d-flex justify-center",
-    attrs: {
-      cols: "auto"
-    }
-  }, [_c("strong", [_vm._v(_vm._s(new Date().getFullYear()) + " - Pakamuros Soft")])]), _vm._v(" "), _c("v-col", {
-    staticClass: "d-flex justify-end",
-    attrs: {
-      cols: "auto"
-    }
-  })], 1)], 1)], 1)], 1);
+  })], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -1281,18 +1260,39 @@ var render = function render() {
     staticClass: "drawer-header",
     staticStyle: {
       "background-color": "#124A71",
-      color: "#fff"
+      color: "#fff",
+      display: "flex",
+      "flex-direction": "column",
+      "align-items": "center",
+      "text-align": "center"
     }
-  }, [_c("v-list-item-avatar", [_c("v-img", {
+  }, [_c("v-list-item-avatar", {
+    staticStyle: {
+      "margin-bottom": "4px"
+    }
+  }, [_c("v-img", {
     attrs: {
       src: "/img/logo-pakamuros-s.png",
       "max-width": "100px",
       "max-height": "100px"
     }
-  })], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("PAKAMUROS SOFT")])], 1)], 1), _vm._v(" "), _c("hr", {
+  })], 1), _vm._v(" "), _c("v-list-item-content", {
+    staticStyle: {
+      position: "relative",
+      top: "-8px"
+    }
+  }, [_c("v-list-item-title", {
+    staticClass: "v-list-item-title",
+    staticStyle: {
+      color: "white",
+      "font-size": "13px",
+      "font-family": "'Roboto, sans-serif'"
+    }
+  }, [_vm._v("PAKAMUROS SOFT")])], 1)], 1), _vm._v(" "), _c("hr", {
     staticStyle: {
       "border-color": "#ffffff",
-      "border-width": "2px"
+      position: "relative",
+      top: "-21px"
     }
   }), _vm._v(" "), _c("v-list", _vm._l(_vm._grupos, function (grupo, i) {
     return grupo.items.length > 0 && _vm.barGroup(grupo.clave) ? _c("v-list-group", {
@@ -1316,7 +1316,7 @@ var render = function render() {
           return [_c("VueIcon", {
             staticStyle: {
               margin: "5px",
-              color: "#ffffff"
+              color: "#fff"
             },
             attrs: {
               icon: grupo.icon
@@ -1330,7 +1330,9 @@ var render = function render() {
           return [_c("v-list-item-content", [_c("v-list-item-title", {
             staticClass: "v-list-item-title",
             style: {
-              color: _vm.isActiveGroup(grupo) ? "#00ffff" : "#fff" // Cyan claro cuando está activo, blanco cuando está inactivo
+              color: _vm.isActiveGroup(grupo) ? "#fff" : "#fff",
+              fontFamily: "Roboto, sans-serif",
+              fontSize: "1rem" // Cyan claro cuando está activo, blanco cuando está inactivo
             }
           }, [_vm._v("\n                            " + _vm._s(grupo.title) + "\n                        ")])], 1)];
         },
@@ -1358,7 +1360,32 @@ var render = function render() {
             return _vm.setActive(item);
           }
         }
-      }, [_c("v-list-item-action"), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", {
+      }, [_c("v-list-item-action", {
+        staticStyle: {
+          display: "flex",
+          "align-items": "center",
+          padding: "0"
+        }
+      }, [_c("VueIcon", {
+        staticStyle: {
+          color: "#fff",
+          width: "16px",
+          "margin-right": "2px",
+          "line-height": "1",
+          "font-size": "0.80rem",
+          position: "relative",
+          top: "6px"
+        },
+        attrs: {
+          icon: item.icon
+        }
+      }), _vm._v(" "), _c("span", {
+        staticStyle: {
+          "font-family": "'Roboto', sans-serif",
+          "font-size": "0.80rem",
+          "line-height": "1"
+        }
+      }, [_vm._v(_vm._s(item.text))])], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", {
         staticClass: "v-list-item-title",
         style: {
           color: _vm.isActive(item) ? "#00ffff" : "#ffffff"
@@ -1529,7 +1556,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, " \r\n\r\n\r\n/* Para la barra de desplazamiento completa */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar {\r\n    width:1px !important;/* Ancho de la barra de desplazamiento */\n}\r\n\r\n/* Para la pista de la barra de desplazamiento (fondo) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-track {\r\n    background: #0c3d5b; /* Color de fondo de la pista */\r\n    border-radius: 5px;\n}\r\n\r\n/* Para la \"thumb\" de la barra de desplazamiento (la parte que se mueve) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb {\r\n   /*  background-color: #00ffff; */\r\n    background-color: #e9eded;/* Color de la \"thumb\" */\r\n    border-radius: 5px;\r\n    border: 2px solid #124A71; /* Añadir un borde para mejor contraste */\n}\r\n\r\n/* Opcional: Cambio de color al hacer hover */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb:hover {\r\n    background-color: #008b8b; /* Cambia el color al pasar el cursor */\n}\r\n\r\n/* Opcional: Estilo del scroll en Firefox */\n.drawer[data-v-3a6d5138] {\r\n    scrollbar-width: thin;\r\n    scrollbar-color: #fff #0c3d5b; /* Color de la \"thumb\" y la pista */\n}\n.v-list-item[data-v-3a6d5138]:hover {\r\n    background-color: #0c3d5b; /* Un color un poco más oscuro al pasar el cursor */\r\n    color: #00ffff; /* Cambia el color del texto a negro */\n}\n.v-list-item:hover .v-list-item-title[data-v-3a6d5138] {\r\n    color: #00ffff !important; /* Forzar el color negro al hacer hover */\n}\r\n\r\n/* Para los sub-ítems */\r\n/* Asegurar que los sub-ítems también respondan al hover */\n.v-list-item-group .v-list-item[data-v-3a6d5138]:hover {\r\n    background-color: #0c3d5b;\r\n    color: #000000 !important;\n}\n.v-list-item-group .v-list-item:hover .v-list-item-title[data-v-3a6d5138],\r\n  .v-list-item-group .v-list-item:hover .v-list-item-subtitle[data-v-3a6d5138] {\r\n    color: #000000 !important;\n}\r\n\r\n/* Eliminar el pseudo-elemento antes */\r\n/*.custom-list-item .v-list-item-title.active-title {\r\n    color: #e8e4e4 !important;\r\n    font-weight: bold;\r\n  }\r\n  \r\n  .custom-list-item .v-list-item-title.inactive-title {\r\n    color: rgba(62, 61, 61, 0.5) !important; \r\n  }\r\n.drawer {\r\n    z-index: 10; \r\n  }\r\n\r\n  .theme--light.v-list-item:not(.v-list-item--active):not(.v-list-item--disabled) {\r\n    color: rgba(30, 28, 28, 0.52);\r\n}\r\n.v-application .custom-primary-text {\r\n    color: var(--v-primary-base) !important; \r\n    caret-color: var(--v-primary-darken1) !important; \r\n  }\r\n  .v-application .primary--text {\r\n    color: #eff2f6 !important;\r\n    caret-color: #1976d2 !important;\r\n}\r\n.inactive-item .v-list-item-title {\r\n    color: rgba(5, 5, 5, 0.5); \r\n  }\r\n  .active-item .v-list-item-title {\r\n    color: #eff2f6 !important;\r\n    font-weight: bold; \r\n  }\r\n  .theme--light.v-application {\r\n    background: #4b545c;\r\n    color: rgba(0, 0, 0, 0.87);\r\n}\r\n.theme--light.v-application[data-v-3a6d5138] {\r\n    background: #384047;\r\n    color: rgba(0, 0, 0, 0.87);\r\n}*/\n.v-application .v-list-item.active-item .v-list-item-title[data-v-3a6d5138] {\r\n    color: #00ffff !important;\n}\n.v-application .v-list-item.inactive-item .v-list-item-title[data-v-3a6d5138] {\r\n    color: #fff !important;\r\n    color: #9e9e9e;\n}\n.v-application .primary--text[data-v-3a6d5138] {\r\n    color: #4b545c !important;\r\n    caret-color: #1976d2 !important;\n}\n.v-list-item-title[data-v-3a6d5138] {\r\n    white-space: normal; /* Permite el ajuste del texto en varias líneas */\r\n    word-break: break-word; /* Rompe palabras largas para evitar el desbordamiento */\r\n    overflow: visible; /* Asegura que el contenido no esté oculto */\r\n    font-family: \"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\";\r\n    line-height: 1;\r\n    margin-left: 0px; /* Asegúrate de que el contenido no tenga margen izquierdo adicional */\n}\n.v-list-item__icon[data-v-3a6d5138] {\r\n    color: #ffffff !important; /* Esto forzará que todos los íconos sean blancos */\n}\n.theme--light.v-icon[data-v-3a6d5138] {\r\n    color: rgba(255, 255, 255, 0.7) !important;\n}\r\n \r\n", ""]);
+exports.push([module.i, " \r\n\r\n\r\n/* Para la barra de desplazamiento completa */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar {\r\n    width:1px !important;/* Ancho de la barra de desplazamiento */\n}\r\n\r\n/* Para la pista de la barra de desplazamiento (fondo) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-track {\r\n    background: #0c3d5b; /* Color de fondo de la pista */\r\n    border-radius: 5px;\n}\r\n\r\n/* Para la \"thumb\" de la barra de desplazamiento (la parte que se mueve) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb {\r\n   /*  background-color: #00ffff; */\r\n    background-color: #e9eded;/* Color de la \"thumb\" */\r\n    border-radius: 5px;\r\n    border: 2px solid #124A71; /* Añadir un borde para mejor contraste */\n}\r\n\r\n/* Opcional: Cambio de color al hacer hover */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb:hover {\r\n    background-color: #008b8b; /* Cambia el color al pasar el cursor */\n}\r\n\r\n/* Opcional: Estilo del scroll en Firefox */\n.drawer[data-v-3a6d5138] {\r\n    scrollbar-width: thin;\r\n    scrollbar-color: #2c6297 #0c3d5b; /* Color de la \"thumb\" y la pista */\n}\n.v-list-item[data-v-3a6d5138]:hover {\r\n    background-color: #0c3d5b; /* Un color un poco más oscuro al pasar el cursor */\r\n    color: #00ffff; /* Cambia el color del texto a negro */\n}\n.v-list-item:hover .v-list-item-title[data-v-3a6d5138] {\r\n    color: #00ffff !important; /* Forzar el color negro al hacer hover */\n}\r\n\r\n/* Para los sub-ítems */\r\n/* Asegurar que los sub-ítems también respondan al hover */\n.v-list-item-group .v-list-item[data-v-3a6d5138]:hover {\r\n    background-color: #0c3d5b;\r\n    color: #000000 !important;\n}\n.v-list-item-group .v-list-item:hover .v-list-item-title[data-v-3a6d5138],\r\n  .v-list-item-group .v-list-item:hover .v-list-item-subtitle[data-v-3a6d5138] {\r\n    color: #000000 !important;\n}\r\n\r\n/* Eliminar el pseudo-elemento antes */\r\n/*.custom-list-item .v-list-item-title.active-title {\r\n    color: #e8e4e4 !important;\r\n    font-weight: bold;\r\n  }\r\n  \r\n  .custom-list-item .v-list-item-title.inactive-title {\r\n    color: rgba(62, 61, 61, 0.5) !important; \r\n  }\r\n.drawer {\r\n    z-index: 10; \r\n  }\r\n\r\n  .theme--light.v-list-item:not(.v-list-item--active):not(.v-list-item--disabled) {\r\n    color: rgba(30, 28, 28, 0.52);\r\n}\r\n.v-application .custom-primary-text {\r\n    color: var(--v-primary-base) !important; \r\n    caret-color: var(--v-primary-darken1) !important; \r\n  }\r\n  .v-application .primary--text {\r\n    color: #eff2f6 !important;\r\n    caret-color: #1976d2 !important;\r\n}\r\n.inactive-item .v-list-item-title {\r\n    color: rgba(5, 5, 5, 0.5); \r\n  }\r\n  .active-item .v-list-item-title {\r\n    color: #eff2f6 !important;\r\n    font-weight: bold; \r\n  }\r\n  .theme--light.v-application {\r\n    background: #4b545c;\r\n    color: rgba(0, 0, 0, 0.87);\r\n}\r\n.theme--light.v-application[data-v-3a6d5138] {\r\n    background: #384047;\r\n    color: rgba(0, 0, 0, 0.87);\r\n}*/\n.v-application .v-list-item.active-item .v-list-item-title[data-v-3a6d5138] {\r\n    color: #00ffff !important;\n}\n.v-application .v-list-item.inactive-item .v-list-item-title[data-v-3a6d5138] {\r\n    color: #fff !important;\r\n    color: #9e9e9e;\n}\n.v-application .primary--text[data-v-3a6d5138] {\r\n    color: #ffffff !important;\r\n    caret-color: #1976d2 !important;\n}\n.v-list-item-title[data-v-3a6d5138] {\r\n    white-space: normal; /* Permite el ajuste del texto en varias líneas */\r\n    word-break: break-word; /* Rompe palabras largas para evitar el desbordamiento */\r\n    overflow: visible; /* Asegura que el contenido no esté oculto */\r\n    line-height: 1;\r\n    margin-left: 0px; /* Asegúrate de que el contenido no tenga margen izquierdo adicional */\n}\n.v-list-item__icon[data-v-3a6d5138] {\r\n    color: #ffffff !important; /* Esto forzará que todos los íconos sean blancos */\n}\n.theme--light.v-icon[data-v-3a6d5138] {\r\n    color: rgba(255, 255, 255, 0.7) !important;\n}\r\n \r\n", ""]);
 
 // exports
 

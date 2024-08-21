@@ -2,16 +2,24 @@
     <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71; " v-model="drawerLeft"
         :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
         <!-- Imagen y texto en la parte superior del menú -->
-        <v-list-item class="drawer-header" style="background-color: #124A71; color: #fff;">
+        <!-- <v-list-item class="drawer-header" style="background-color: #124A71; color: #fff;">
             <v-list-item-avatar>
                 <v-img src="/img/logo-pakamuros-s.png" max-width="100px" max-height="100px" ></v-img>
             </v-list-item-avatar>
             <v-list-item-content>
-                <v-list-item-title>PAKAMUROS SOFT</v-list-item-title>
+                <v-list-item-title style="color: white; font-size: 13px; ">PAKAMUROS SOFT</v-list-item-title>
+            </v-list-item-content>
+        </v-list-item> -->
+        <v-list-item class="drawer-header" style="background-color: #124A71; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <v-list-item-avatar style="margin-bottom: 4px; "> <!-- Reduce el margen inferior -->
+                <v-img src="/img/logo-pakamuros-s.png" max-width="100px" max-height="100px"></v-img>
+            </v-list-item-avatar>
+            <v-list-item-content style="position: relative; top: -8px;"> <!-- Sube el texto -->
+                <v-list-item-title class="v-list-item-title" style="color: white; font-size: 13px;  font-family: 'Roboto, sans-serif'; ">PAKAMUROS SOFT</v-list-item-title>
                 <!-- <v-list-item-subtitle>Rol o descripción</v-list-item-subtitle> -->
             </v-list-item-content>
         </v-list-item>
-        <hr style="border-color: #ffffff;  border-width: 2px;">
+        <hr style="border-color: #ffffff; position: relative; top: -21px;">
         <v-list>
             <v-list-group v-for="(grupo, i) in _grupos" :key="i" :value="false" :no-action="noAction"
                 v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
@@ -21,7 +29,7 @@
                 <template #prependIcon>
                     <!-- <VueIcon :icon="grupo.icon"></VueIcon> -->
                     <!-- <VueIcon :icon="grupo.icon" class="embossed-icon"></VueIcon>-->
-                     <VueIcon :icon="grupo.icon" style="margin: 5px; color: #ffffff"></VueIcon>
+                     <VueIcon :icon="grupo.icon" style="margin: 5px; color: #fff;  "  ></VueIcon>
 
                 </template>
  
@@ -30,7 +38,7 @@
                 <template v-slot:activator>
                     <v-list-item-content>
                         <v-list-item-title :style="{
-                            color: isActiveGroup(grupo) ? '#00ffff' : '#fff', // Cyan claro cuando está activo, blanco cuando está inactivo
+                            color: isActiveGroup(grupo) ? '#fff' : '#fff', fontFamily: 'Roboto, sans-serif',fontSize: '1rem' // Cyan claro cuando está activo, blanco cuando está inactivo
                           }" class="v-list-item-title">
                             {{ grupo.title }}
                         </v-list-item-title>
@@ -42,10 +50,15 @@
     @click="setActive(item)"
     style="margin-left: 5%; color: #ffffff;">
     
-    <v-list-item-action>
-        <!-- <VueIcon :icon="item.icon" style="color: #ffffff; width: 5px"></VueIcon> -->
+     <!-- <v-list-item-action>
+        <VueIcon :icon="item.icon" style="color: #ffffff; width: 16px; margin-right: 2px; line-height: 1; font-size: 0.80rem;"></VueIcon>
+        <span style="font-family: 'Roboto', sans-serif; font-size: 0.80rem; line-height: 1;">{{ item.text }}</span>
+    </v-list-item-action>  -->
+    <v-list-item-action style="display: flex; align-items: center; padding: 0;">
+        <VueIcon :icon="item.icon" style="color: #fff; width: 16px; margin-right: 2px; line-height: 1; font-size: 0.80rem; position: relative; top: 6px;"></VueIcon>
+        <span style="font-family: 'Roboto', sans-serif; font-size: 0.80rem; line-height: 1;">{{ item.text }}</span>
     </v-list-item-action>
-    
+
     <v-list-item-content>
         <v-list-item-title :style="{ 
             color: isActive(item) ? '#00ffff' : '#ffffff'
@@ -143,7 +156,7 @@ export default {
 /* Opcional: Estilo del scroll en Firefox */
 .drawer {
     scrollbar-width: thin;
-    scrollbar-color: #fff #0c3d5b; /* Color de la "thumb" y la pista */
+    scrollbar-color: #2c6297 #0c3d5b; /* Color de la "thumb" y la pista */
 }
 
 
@@ -233,16 +246,16 @@ export default {
    
 
 .v-application .primary--text {
-    color: #4b545c !important;
+    color: #ffffff !important;
     caret-color: #1976d2 !important;
 }
 .v-list-item-title {
     white-space: normal; /* Permite el ajuste del texto en varias líneas */
     word-break: break-word; /* Rompe palabras largas para evitar el desbordamiento */
     overflow: visible; /* Asegura que el contenido no esté oculto */
-    font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     line-height: 1;
     margin-left: 0px; /* Asegúrate de que el contenido no tenga margen izquierdo adicional */
+
 
 }
 .v-list-item__icon {
