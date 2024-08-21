@@ -10,6 +10,7 @@ use Modules\Epidemio\Models\Diabetes\ConfigComorbilidad;
 use Modules\Epidemio\Models\Diabetes\ConfigComplicacion;
 use Modules\Epidemio\Models\Diabetes\ConfigLab;
 use Modules\Epidemio\Models\Diabetes\ConfigTratamiento;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class AtencionShowResource extends JsonResource
 {
@@ -57,17 +58,22 @@ class AtencionShowResource extends JsonResource
         $values = [];
         $configsLab = ConfigLab::all();
         $codigos = $configsLab->pluck('Codigo');
-        $recetasLab = $this->Atencion->RecetasServ->where('IdPuntoCarga', 2);
-        $recetasLab->load(['OrdenLab.Examenes' => function ($query) use ($codigos) {
-            $query->whereHas('Plantilla', function ($query) use ($codigos) {
-                $query->whereIn('codigo', $codigos->toArray());
-            })->with(['Pruebas', 'Plantilla']);
-        }]);
+        $ordenesLab = Orden::query()
+            ->where('IdPaciente', $this->IdPaciente)
+            ->whereHas('Examenes', function ($query) use ($codigos) {
+                $query->whereHas('Plantilla', function ($query) use ($codigos) {
+                    $query->whereIn('codigo', $codigos->toArray());
+                });
+            })
+            ->with(['Examenes' => function ($query) use ($codigos) {
+                $query->whereHas('Plantilla', function ($query) use ($codigos) {
+                    $query->whereIn('codigo', $codigos->toArray());
+                })->with(['Pruebas', 'Plantilla']);
+            }])
+            ->get();
 
-        foreach ($recetasLab as $value) {
-            $ordenLab = $value->OrdenLab;
-            if (!$ordenLab)  continue;
-            foreach ($ordenLab->Examenes as $examen) {
+        foreach ($ordenesLab as $value) {
+            foreach ($value->Examenes as $examen) {
                 $config = $configsLab->where('Codigo', $examen->Plantilla->codigo)->first();
                 if (!$config)  continue;
                 foreach ($examen->Pruebas as $prueba) {
@@ -78,6 +84,32 @@ class AtencionShowResource extends JsonResource
         }
         return $values;
     }
+    // public function laboratorio(): array
+    // {
+    //     $values = [];
+    //     $configsLab = ConfigLab::all();
+    //     $codigos = $configsLab->pluck('Codigo');
+    //     $recetasLab = $this->Atencion->RecetasServ->where('IdPuntoCarga', 2);
+    //     $recetasLab->load(['OrdenLab.Examenes' => function ($query) use ($codigos) {
+    //         $query->whereHas('Plantilla', function ($query) use ($codigos) {
+    //             $query->whereIn('codigo', $codigos->toArray());
+    //         })->with(['Pruebas', 'Plantilla']);
+    //     }]);
+
+    //     foreach ($recetasLab as $value) {
+    //         $ordenLab = $value->OrdenLab;
+    //         if (!$ordenLab)  continue;
+    //         foreach ($ordenLab->Examenes as $examen) {
+    //             $config = $configsLab->where('Codigo', $examen->Plantilla->codigo)->first();
+    //             if (!$config)  continue;
+    //             foreach ($examen->Pruebas as $prueba) {
+    //                 $values[$config->Parametro] = $prueba->Resultado;
+    //                 continue;
+    //             }
+    //         }
+    //     }
+    //     return $values;
+    // }
 
     public function comorbilidades(): array
     {
