@@ -78,9 +78,9 @@ export default {
                 IdUsuarioResuelve: null,
             }),
             estados: [
-                { text: 'Registrado', value: '1' },
-                { text: 'Resuelto', value: '2' },
-                { text: 'No Resuelto', value: '3' },
+                //{ text: 'Registrado', value: '1' },
+                { text: 'Resuelto', value: 2 },
+                { text: 'No Resuelto', value: 3 },
             ],
             loadingForm: false,
             saving: false,
@@ -90,11 +90,6 @@ export default {
     },
 
     methods: {
-
-        handleChange(action) {
-            this.$emit('change', {action, ubigeo: this.ubigeo})
-            this.$refs.autocomplete2.reset()
-        },
 
         open(item){
             this.form.errors.clear();
@@ -109,7 +104,11 @@ export default {
         },
 
         onSubmit(){
-
+            this.form.errors.clear();
+            if(this.form.Estado == 1){
+                this.form.errors.set('Estado', 'El campo estado es obligatorio.');
+                return
+            }
             if(this.form.Estado == 3){
                 if(this.form.Respuesta == '' || this.form.Respuesta == null){
                     this.form.errors.set('Respuesta', 'El campo respuesta es obligatorio.');

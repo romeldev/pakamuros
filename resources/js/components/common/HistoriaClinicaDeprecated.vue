@@ -31,6 +31,9 @@
                                     v-for="child in item.items"
                                     :key="child.title"
                                     link
+                                    no-action
+                                    :class="{ 'active-list-item': child.active }"
+                                    @click="setActiveItem(item, child)"
                                 >
                                     <v-list-item-content>
                                         <v-list-item-title v-text="child.title"></v-list-item-title>
@@ -60,16 +63,16 @@ export default {
             items: [
                 {
                     action: 'mdi-hospital-building',
-                    items: [{ title: 'List Item',active: false }],
+                    items: [{ title: 'List Item', active: false }],
                     title: 'Establecimiento 01',
                 },
                 {
                     action: 'mdi-hospital-building',
                     active: true,
                     items: [
-                        { title: 'Breakfast & brunch',active: false },
-                        { title: 'New American' },
-                        { title: 'Sushi' },
+                        { title: 'Breakfast & brunch', active: false },
+                        { title: 'New American', active: false },
+                        { title: 'Sushi', active: false },
                     ],
                     title: 'Establecimiento 02',
                 },
@@ -105,14 +108,15 @@ export default {
         },
 
         setActiveItem(group, item) {
+            /*group.items.forEach(child => {
+                if (typeof child.active === 'undefined') {
+                    this.$set(child, 'active', false)
+                }
+            });*/
             // Desactivar todos los items primero
-            group.items.forEach((child) => (child.active = false));
-
-            // Activar el item seleccionado
-            item.active = true;
-
-            // Asegurarse de que el grupo está activo
-            group.active = true;
+            group.items.forEach(child => this.$set(child, 'active', false))
+            this.$set(item, 'active', true)
+            this.$set(group, 'active', true)
         },
 
     }
@@ -126,5 +130,10 @@ export default {
 
     .v-expansion-panel-content__wrap {
         padding: 0 !important;
+    }
+    .active-list-item {
+        background-color: #f0f0f0; 
+        /*font-weight: bold;         
+        color: #000;*/              
     }
 </style>

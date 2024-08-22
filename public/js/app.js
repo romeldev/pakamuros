@@ -67481,15 +67481,14 @@ __webpack_require__.r(__webpack_exports__);
         Respuesta: null,
         IdUsuarioResuelve: null
       }),
-      estados: [{
-        text: 'Registrado',
-        value: '1'
-      }, {
+      estados: [
+      //{ text: 'Registrado', value: '1' },
+      {
         text: 'Resuelto',
-        value: '2'
+        value: 2
       }, {
         text: 'No Resuelto',
-        value: '3'
+        value: 3
       }],
       loadingForm: false,
       saving: false,
@@ -67498,13 +67497,6 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   methods: {
-    handleChange: function handleChange(action) {
-      this.$emit('change', {
-        action: action,
-        ubigeo: this.ubigeo
-      });
-      this.$refs.autocomplete2.reset();
-    },
     open: function open(item) {
       this.form.errors.clear();
       this.form.reset();
@@ -67515,6 +67507,11 @@ __webpack_require__.r(__webpack_exports__);
       this.dialog = false;
     },
     onSubmit: function onSubmit() {
+      this.form.errors.clear();
+      if (this.form.Estado == 1) {
+        this.form.errors.set('Estado', 'El campo estado es obligatorio.');
+        return;
+      }
       if (this.form.Estado == 3) {
         if (this.form.Respuesta == '' || this.form.Respuesta == null) {
           this.form.errors.set('Respuesta', 'El campo respuesta es obligatorio.');
@@ -176505,9 +176502,11 @@ __webpack_require__.r(__webpack_exports__);
           title: 'Breakfast & brunch',
           active: false
         }, {
-          title: 'New American'
+          title: 'New American',
+          active: false
         }, {
-          title: 'Sushi'
+          title: 'Sushi',
+          active: false
         }],
         title: 'Establecimiento 02'
       }, {
@@ -176546,16 +176545,18 @@ __webpack_require__.r(__webpack_exports__);
       this.dialog = true;
     },
     setActiveItem: function setActiveItem(group, item) {
+      var _this = this;
+      /*group.items.forEach(child => {
+          if (typeof child.active === 'undefined') {
+              this.$set(child, 'active', false)
+          }
+      });*/
       // Desactivar todos los items primero
       group.items.forEach(function (child) {
-        return child.active = false;
+        return _this.$set(child, 'active', false);
       });
-
-      // Activar el item seleccionado
-      item.active = true;
-
-      // Asegurarse de que el grupo está activo
-      group.active = true;
+      this.$set(item, 'active', true);
+      this.$set(group, 'active', true);
     }
   }
 });
@@ -327035,8 +327036,17 @@ var render = function render() {
     }, [_vm._v(" "), _vm._l(item.items, function (child) {
       return _c("v-list-item", {
         key: child.title,
+        "class": {
+          "active-list-item": child.active
+        },
         attrs: {
-          link: ""
+          link: "",
+          "no-action": ""
+        },
+        on: {
+          click: function click($event) {
+            return _vm.setActiveItem(item, child);
+          }
         }
       }, [_c("v-list-item-content", [_c("v-list-item-title", {
         domProps: {
@@ -369096,7 +369106,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.theme--light.v-expansion-panels .v-expansion-panel[data-v-43ee97b6] {\n    background-color: transparent !important;\n}\n.v-expansion-panel-content__wrap[data-v-43ee97b6] {\n    padding: 0 !important;\n}\n", ""]);
+exports.push([module.i, "\n.theme--light.v-expansion-panels .v-expansion-panel[data-v-43ee97b6] {\n    background-color: transparent !important;\n}\n.v-expansion-panel-content__wrap[data-v-43ee97b6] {\n    padding: 0 !important;\n}\n.active-list-item[data-v-43ee97b6] {\n    background-color: #f0f0f0; \n    /*font-weight: bold;         \n    color: #000;*/\n}\n", ""]);
 
 // exports
 
