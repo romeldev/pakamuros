@@ -6,6 +6,7 @@ use App\Models\Admision\TipoEdad;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Paciente;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\Diagnostico;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -201,11 +202,11 @@ class CommonController extends Controller
     public function getDisponibilidadSala($request)
     {
         $data = [];
-        if($request->Fecha && $request->IdSala){
+        if ($request->Fecha && $request->IdSala) {
 
             $programaciones = Programacion::whereDate('FechaProg', $request->Fecha)
                 ->where('IdSala', $request->IdSala)
-                ->when($request->IdProgramacion, function($q, $value){
+                ->when($request->IdProgramacion, function ($q, $value) {
                     return $q->where('IdProgramacion', '<>', $value);
                 })
                 ->get();
@@ -215,8 +216,8 @@ class CommonController extends Controller
                 $programacion = $programaciones->firstWhere('Orden', $i);
                 $data[] = [
                     'Orden' => $i,
-                    'Disponible' => $programacion==null,
-                    'IdProgramacion' => $programacion? $programacion->IdProgramacion : null,
+                    'Disponible' => $programacion == null,
+                    'IdProgramacion' => $programacion ? $programacion->IdProgramacion : null,
                 ];
             }
         }
@@ -224,10 +225,47 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function metaRQCardio(){
+    public function metaRQCardio()
+    {
         $data['tiposRiesgos'] = \Modules\CentroQuirurgico\Models\RQTipoRiesgo::DisplaySelect();
 
         return response()->json($data);
+    }
+
+    public function diagnosticos(Request $request)
+    {
+        $itemsPerPage = $request->itemsPerPage?? -1;
+        $query = Diagnostico::select('IdDiagnostico','Descripcion', 'CodigoCIE10', 'EsActivo')
+            ->when($request->search, function ($query) use ($request) {
+                $search = trim($request->search);
+                return $query->where(function ($q) use ($search) {
+                    return $q->where('Descripcion', 'like', "%{$search}%")
+                        ->orWhere('CodigoCIE10', 'like', "{$search}%")
+                    ;
+                });
+            })
+            ->orderBy('Descripcion', 'asc');
+
+        $data = $query->paginate($itemsPerPage);
+        return \Modules\CentroQuirurgico\Http\Resources\DiagnosticoResource::collection($data);
+    }
+
+    public function servicios(Request $request)
+    {
+        $itemsPerPage = $request->itemsPerPage?? -1;
+        $query = \App\SIGH\Models\Facturacion\CatalogoServicio::select('IdProducto','Nombre', 'Codigo', 'idEstado')
+            ->when($request->search, function ($query) use ($request) {
+                $search = trim($request->search);
+                return $query->where(function ($q) use ($search) {
+                    return $q->where('Nombre', 'like', "%{$search}%")
+                        ->orWhere('Codigo', 'like', "{$search}%")
+                    ;
+                });
+            })
+            ->orderBy('Nombre', 'asc');
+
+        $data = $query->paginate($itemsPerPage);
+        return \Modules\CentroQuirurgico\Http\Resources\ServicioResource::collection($data);
     }
 
     private function getAtenciones(Request $request)

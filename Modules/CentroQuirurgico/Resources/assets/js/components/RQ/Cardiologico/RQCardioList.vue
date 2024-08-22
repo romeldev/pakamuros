@@ -29,28 +29,11 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form" @dblclick:row="ticket">
-
-                <template slot="Paciente" slot-scope="{ item }">
-                    {{ item.Paciente | capitalize}}
-                </template>
-
-                <template slot="Usuario" slot-scope="{ item }">
-                    {{ item.Usuario | capitalize}}
-                </template>
-
-                <template slot="FarmaciaOrigen" slot-scope="{ item }">
-                    {{ item.FarmaciaOrigen | capitalize}}
-                </template>
-
-                <template #FechaCreacion="{ item }">
-                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
-                </template>
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit || true"
-                        :hiddeDelete="!item.CanDelete" :permissions="permissions">
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions">
                         <template #body.prepend>
                             <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">
                                 <v-icon>mdi-file-document </v-icon>
@@ -81,23 +64,19 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: 'N° Comprobante', value: 'DocumentoNumero' },
-            { text: 'Estado', value: 'Estado' },
-            { text: 'Tipo Financiamiento', value: 'TipoFinanciamiento' },
             { text: 'N° Cuenta', value: 'IdCuenta' },
-            { text: 'Total', value: 'Total' },
             { text: 'Paciente', value: 'Paciente' },
             { text: 'N° Archivo', value: 'NroHistoriaClinica' },
-            { text: 'IdPreVenta', value: 'IdPreVenta' },
-            { text: 'Usuario', value: 'Usuario' },
-            { text: 'Farmacia Origen', value: 'FarmaciaOrigen' },
+            { text: 'Diagnostico', value: 'Diagnostico' },
+            { text: 'Procedimiento', value: 'Procedimiento' },
+            { text: 'TipoRiesgo', value: 'TipoRiesgo' },
+            { text: 'Estado', value: 'Estado' },
             { text: 'Fecha', value: 'FechaCreacion' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),
     computed: {
         ...mapState({
-            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             financiamientos: state => state.farmacia.maestras.meta.financiamientos || [],
         }),
     },
@@ -108,9 +87,6 @@ export default {
         clearForm() {
             this.form.reset();
             this.getData();
-        },
-        handlePaciente(data) {
-            this.form.hc = data.NroHistoriaClinica;
         },
         getData(reset = true) {
             this.$nextTick(() => {

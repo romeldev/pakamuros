@@ -10,7 +10,7 @@ class RQAntecedente extends ModelBase
     public $primaryKey = 'IdAntecedente';
 
     protected $fillable = [
-        'Quirugicos',
+        'Quirurgicos',
         'Alergicos',
         'Patologicos',
         'Obstetricos',

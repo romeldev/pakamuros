@@ -4,7 +4,7 @@ namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
 
-class CqxRQExameneLaboratorio extends ModelBase
+class RQExameneLaboratorio extends ModelBase
 {
     protected $table = 'CqxRQExamenesLaboratorio';
     public $primaryKey = 'IdExamenLab';

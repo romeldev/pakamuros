@@ -21,10 +21,12 @@ class AtencionShowResource extends JsonResource
             // ATENCION
             'IdAtencion'        => $this->IdAtencion,
             'IdCuenta'          => $this->IdCuenta,
-            'InfoText'          => $this->InfoText,
+            'IdPaciente'        => $this->IdPaciente,
+            'CuentaInfo'        => $this->InfoText,
+            'CuentaColor'       => $this->Cuenta->Estado->Color,
             'Antecedentes'      => $this->antecedentes(),
             'EF'                => $this->examenFisico(),
-            'Lab'                => $this->laboratorio(),
+            'Laboratorio'       => $this->laboratorio(),
         ];
     }
 
@@ -83,17 +85,24 @@ class AtencionShowResource extends JsonResource
                 $query->whereIn('codigo', $codigos);
             });
         };
-
         $ordenes = Orden::where('id_atencion', $this->IdAtencion)
             ->whereHas('Examenes', $condition)
             ->with(['Examenes' => $condition])
             ->get();
 
+        $values = [];
         foreach ($ordenes as $orden) {
             foreach ($orden->Examenes as $examen) {
-
+                $config = $data->filter(function ($item) use ($examen) {
+                    return in_array($examen->Plantilla->codigo, $item['codigo']);
+                })->first();
+                if (!$config)  continue;
+                foreach ($examen->Pruebas as $prueba) {
+                    $values[$config['text']] = $prueba->Resultado;
+                    continue;
+                }
             }
         }
-
+        return $values;
     }
 }

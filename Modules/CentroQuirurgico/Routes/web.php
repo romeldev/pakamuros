@@ -81,6 +81,6 @@ Route::prefix('cqx')->group(function () {
     Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
 
     Route::prefix('rq')->group(function () {
-        Route::apiResource('cardiologico', 'RQCardioController')->parameters(['cardiologico' => 'seguimiento']);
+        Route::apiResource('cardiologico', 'RQCardioController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['cardiologico' => 'seguimiento']);
     });
 });

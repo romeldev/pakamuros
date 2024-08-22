@@ -16,12 +16,13 @@ class CreateCqxRQAntecedentesTable extends Migration
         Schema::create('CqxRQAntecedentes', function (Blueprint $table) {
             $table->id('IdAntecedente');
             $table->foreignId('IdSeguimiento')->constrained('CqxRQSeguimientos','IdSeguimiento');
-            $table->longText('Quirugicos')->nullable();
+            $table->longText('Quirurgicos')->nullable();
             $table->longText('Alergicos')->nullable();
             $table->longText('Patologicos')->nullable();
             $table->longText('Obstetricos')->nullable();
             $table->longText('Familiares')->nullable();
             $table->longText('Otros')->nullable();
+            $table->timestamps();
         });
     }
 

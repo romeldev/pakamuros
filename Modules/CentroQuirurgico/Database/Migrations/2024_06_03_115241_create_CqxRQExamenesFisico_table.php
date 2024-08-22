@@ -16,19 +16,14 @@ class CreateCqxRQExamenesFisicoTable extends Migration
         Schema::create('CqxRQExamenesFisico', function (Blueprint $table) {
             $table->id('IdExamenFisico');
             $table->foreignId('IdSeguimiento')->constrained('CqxRQSeguimientos','IdSeguimiento');
-            $table->longText('CitaExamenClinico')->nullable();
-            $table->string('TriajeEdad')->nullable();
-            $table->string('TriajePresion')->nullable();
-            $table->string('TriajeTalla')->nullable();
-            $table->string('TriajeTemperatura')->nullable();
-            $table->string('TriajePeso')->nullable();
-            $table->dateTime('TriajeFecha')->nullable();
-            $table->string('TriajePulso')->nullable();
-            $table->string('TriajeFrecRespiratoria')->nullable();
-            $table->string('TriajePerimCefalico')->nullable();
-            $table->string('TriajeFrecCardiaca')->nullable();
-            $table->string('TriajeSaturacion')->nullable();
-            $table->unsignedBigInteger('CondicionMaterna')->default(0);
+            $table->longText('General')->nullable();
+            $table->longText('Cardiovascular')->nullable();
+            $table->longText('Neurologico')->nullable();
+            $table->longText('Locomotor')->nullable();
+            $table->longText('Respiratorio')->nullable();
+            $table->longText('Abdomen')->nullable();
+            $table->longText('Genitourinario')->nullable();
+            $table->longText('Otros')->nullable();
             $table->timestamps();
         });
     }

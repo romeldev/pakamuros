@@ -10,18 +10,14 @@ class RQExamenFisico extends ModelBase
     public $primaryKey = 'IdExamenFisico';
 
     protected $fillable = [
-        'CitaExamenClinico',
-        'TriajeEdad',
-        'TriajePresion',
-        'TriajeTalla',
-        'TriajeTemperatura',
-        'TriajePeso',
-        'TriajeFecha',
-        'TriajePulso',
-        'TriajeFrecRespiratoria',
-        'TriajePerimCefalico',
-        'TriajeFrecCardiaca',
-        'TriajeSaturacion',
-        'CondicionMaterna',
+        'IdSeguimiento',
+        'General',
+        'Cardiovascular',
+        'Neurologico',
+        'Locomotor',
+        'Respiratorio',
+        'Abdomen',
+        'Genitourinario',
+        'Otros',
     ];
 }

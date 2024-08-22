@@ -15,6 +15,7 @@ class CreateCqxRQExamenesLaboratorioTable extends Migration
     {
         Schema::create('CqxRQExamenesLaboratorio', function (Blueprint $table) {
             $table->id('IdExamenLab');
+            $table->foreignId('IdSeguimiento')->constrained('CqxRQSeguimientos','IdSeguimiento');
             $table->string('Hemoglobina')->nullable();
             $table->string('Hematocrito')->nullable();
             $table->string('Plaquetas')->nullable();
@@ -30,9 +31,11 @@ class CreateCqxRQExamenesLaboratorioTable extends Migration
             $table->string('Potasio')->nullable();
             $table->string('Cloro')->nullable();
             $table->string('VIH')->nullable();
-            $table->string('HeptatitisB')->nullable();
+            $table->string('HepatitisB')->nullable();
             $table->string('Sifilis')->nullable();
             $table->longText('Otros')->nullable();
+
+            $table->timestamps();
         });
     }
 
