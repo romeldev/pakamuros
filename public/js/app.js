@@ -71277,8 +71277,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       type: Array,
       "default": []
     },
-    Paciente: {
-      type: Object
+    //Paciente: { type: Object},
+    IdPaciente: {
+      type: Number
     },
     allRecords: {
       type: Boolean,
@@ -71299,7 +71300,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdUsuarioAutoriza: null
       }),
       items: [],
-      action: null
+      action: null,
+      paciente: null
     };
   },
   mounted: function mounted() {
@@ -71317,7 +71319,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this.loading = true;
               _this.items = [];
               params = {
-                'IdPaciente': _this.Paciente.IdPaciente,
+                'IdPaciente': _this.IdPaciente,
+                //this.Paciente.IdPaciente,
                 'AllRecords': _this.allRecords
               };
               _context.next = 6;
@@ -71362,7 +71365,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this2.form = form !== null && form !== void 0 ? form : _this2.form;
               Id = _this2.action == 'delete' ? item.Id : form.Id;
               method = _this2.action == 'edit' ? 'PUT' : _this2.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this2.apiResource, "/crud") : "".concat(_this2.apiResource, "/crud/").concat(Id);
+              url = method == 'POST' ? "".concat(_this2.apiResource, "/action") : "".concat(_this2.apiResource, "/action/").concat(Id);
               _context2.next = 11;
               return _this2.form.submit(method, url);
             case 11:
@@ -71381,44 +71384,48 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 });
                 _this2.items.splice(_index, 1);
               }
+              _context2.next = 16;
+              return _this2.getPaciente();
+            case 16:
               if (_this2.verificaReportes()) {
+                _context2.next = 22;
+                break;
+              }
+              if (!_this2.paciente.Reportado) {
                 _context2.next = 20;
                 break;
               }
-              if (!_this2.Paciente.Reportado) {
-                _context2.next = 18;
-                break;
-              }
-              _context2.next = 18;
+              _context2.next = 20;
               return _this2.updatePaciente(0);
-            case 18:
-              _context2.next = 23;
-              break;
             case 20:
-              if (_this2.Paciente.Reportado) {
-                _context2.next = 23;
+              _context2.next = 25;
+              break;
+            case 22:
+              if (_this2.paciente.Reportado) {
+                _context2.next = 25;
                 break;
               }
-              _context2.next = 23;
+              _context2.next = 25;
               return _this2.updatePaciente(1);
-            case 23:
+            case 25:
               _this2.$emit('response', _this2.action, data.data);
-              _context2.next = 29;
+              _context2.next = 32;
               break;
-            case 26:
-              _context2.prev = 26;
+            case 28:
+              _context2.prev = 28;
               _context2.t0 = _context2["catch"](3);
               if (_context2.t0.response && _context2.t0.response.status != 422) {
                 _this2.$toast("error", _context2.t0.message);
               }
-            case 29:
-              _context2.prev = 29;
-              return _context2.finish(29);
-            case 31:
+              _this2.$emit('response', 'error', _context2.t0);
+            case 32:
+              _context2.prev = 32;
+              return _context2.finish(32);
+            case 34:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[3, 26, 29, 31]]);
+        }, _callee2, null, [[3, 28, 32, 34]]);
       }))();
     },
     verificaReportes: function verificaReportes() {
@@ -71435,7 +71442,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 0:
               _context3.prev = 0;
               params = {
-                IdPaciente: _this3.Paciente.IdPaciente,
+                IdPaciente: _this3.paciente.IdPaciente,
                 Reportado: reportado
               };
               _context3.next = 4;
@@ -71455,6 +71462,40 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               return _context3.stop();
           }
         }, _callee3, null, [[0, 9]]);
+      }))();
+    },
+    getPaciente: function getPaciente() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var params, _yield$_this4$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              _this4.paciente = null;
+              _context4.prev = 1;
+              params = {
+                IdPaciente: _this4.IdPaciente,
+                TipoBusqueda: 'ID'
+              };
+              _context4.next = 5;
+              return _this4.form.get(_this4.apiResource + "/buscar-paciente", {
+                params: params
+              });
+            case 5:
+              _yield$_this4$form$ge = _context4.sent;
+              data = _yield$_this4$form$ge.data;
+              _this4.paciente = data.data;
+              _context4.next = 13;
+              break;
+            case 10:
+              _context4.prev = 10;
+              _context4.t0 = _context4["catch"](1);
+              _this4.$toast('error', _context4.t0.message);
+            case 13:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4, null, [[1, 10]]);
       }))();
     }
   }
@@ -195930,7 +195971,7 @@ var render = function render() {
   }, [_vm.form.IdPaciente ? _c("ReporteBloqueoPaciente", {
     ref: "reportePaciente",
     attrs: {
-      Paciente: _vm.form.data(),
+      IdPaciente: _vm.form.IdPaciente,
       headers: _vm.headersReporte,
       allRecords: false
     },

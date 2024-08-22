@@ -62,7 +62,8 @@ export default {
     },
     props: {
         headers: { type: Array, default: [] },
-        Paciente: { type: Object},
+        //Paciente: { type: Object},
+        IdPaciente: { type: Number},
         allRecords:{ type: Boolean, default:true}
 
     },
@@ -84,6 +85,7 @@ export default {
 
             items: [],
             action: null,
+            paciente: null,
         }
     },
 
@@ -97,7 +99,7 @@ export default {
                 this.loading = true
                 this.items = []
                 const params = {
-                    'IdPaciente': this.Paciente.IdPaciente,
+                    'IdPaciente': this.IdPaciente,//this.Paciente.IdPaciente,
                     'AllRecords': this.allRecords
                 }
                 const {data} = await this.form.get(this.apiResource+'/historial', {params})
@@ -118,7 +120,7 @@ export default {
                 this.form = form ?? this.form                               
                 const Id = this.action == 'delete' ? item.Id : form.Id              
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST' ? `${this.apiResource}/crud`: `${this.apiResource}/crud/${Id}`
+                const url = method=='POST' ? `${this.apiResource}/action`: `${this.apiResource}/action/${Id}`
                 
                 const {data} = await this.form.submit(method, url)
 
@@ -130,12 +132,14 @@ export default {
                 }else if(this.action == 'delete'){
                     const index = this.items.findIndex(x => x.Id==item.Id)
                     this.items.splice(index, 1)
-                }              
+                }
+                
+                await this.getPaciente()
                 
                 if (!this.verificaReportes()) {
-                    if (this.Paciente.Reportado) await this.updatePaciente(0)              
+                    if (this.paciente.Reportado) await this.updatePaciente(0)            
                 }else{
-                    if (!this.Paciente.Reportado) await this.updatePaciente(1)
+                    if (!this.paciente.Reportado) await this.updatePaciente(1)
                 }
                 
                 this.$emit('response',this.action,data.data)
@@ -145,6 +149,7 @@ export default {
                 if (error.response && error.response.status != 422) {
                     this.$toast("error", error.message);
                 }
+                this.$emit('response','error',error)
             } finally {
                 //this.loadingMeta = false
             }
@@ -154,10 +159,10 @@ export default {
             return this.items.some(item => item.Estado == 1)
         },
 
-        async updatePaciente(reportado){
+        async updatePaciente(reportado){            
             try {
                 const params = {
-                    IdPaciente: this.Paciente.IdPaciente,
+                    IdPaciente: this.paciente.IdPaciente,
                     Reportado: reportado
                 }
                 const {data} = await axios.post(this.apiResource+'/update', params)
@@ -166,7 +171,22 @@ export default {
             } catch (error) {
                 this.$toast("error", 'Error al actualizar paciente: '+error.message);
             }
-        }
+        },
+
+        async getPaciente(){
+            this.paciente = null
+            try {
+                const params = {
+                    IdPaciente : this.IdPaciente,
+                    TipoBusqueda : 'ID'
+                }
+                const {data} = await this.form.get(this.apiResource+"/buscar-paciente",{params})
+                this.paciente = data.data
+  
+            } catch (error) {
+                this.$toast('error', error.message)
+            }
+        },
 
     }
 }

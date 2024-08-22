@@ -118,6 +118,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       apiResource: '/common/paciente-reportado',
       apiCommon: '/refcon/common?service=getMetaConsultaReferenciaForm',
       loading: false,
+      loadingForm: false,
       dialog: false,
       form: new Form({
         Id: null,
@@ -253,7 +254,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       });
       this.action = 'edit';
     },
+    saveData: function saveData() {
+      this.loadingForm = true;
+      this.$refs.reportePaciente.saveData(this.action, null, this.form);
+    },
     response: function response(action, data) {
+      this.loadingForm = false;
       if (action == 'create') {
         this.$toast('success', 'Observación registrada');
       }
@@ -1024,11 +1030,12 @@ var render = function render() {
     staticClass: "ma-2 white--text",
     attrs: {
       block: "",
-      color: "blue-grey"
+      color: "blue-grey",
+      disabled: _vm.loadingForm
     },
     on: {
       click: function click($event) {
-        return _vm.$refs.reportePaciente.saveData(_vm.action, null, _vm.form);
+        return _vm.saveData();
       }
     }
   }, [_vm._v("\n                                    " + _vm._s(_vm.action == "edit" ? "Actualizar" : "Registrar") + "\n                                ")])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
@@ -1038,7 +1045,7 @@ var render = function render() {
   }, [_vm.paciente ? _c("ReporteBloqueoPaciente", {
     ref: "reportePaciente",
     attrs: {
-      Paciente: _vm.paciente,
+      IdPaciente: _vm.paciente.IdPaciente,
       headers: _vm.headers
     },
     on: {

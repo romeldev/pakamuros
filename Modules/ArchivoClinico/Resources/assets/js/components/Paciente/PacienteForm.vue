@@ -404,7 +404,7 @@
                 <v-tab-item>
                     <v-col cols="12">
                             <ReporteBloqueoPaciente v-if="form.IdPaciente" ref="reportePaciente" 
-                                :Paciente="form.data()"
+                                :IdPaciente="form.IdPaciente"
                                 :headers="headersReporte"
                                 @getPaciente="setPaciente"
                                 :allRecords="false" 

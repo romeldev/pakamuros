@@ -92,7 +92,8 @@
                                 <v-col cols="12">
                                     <v-btn block color="blue-grey" 
                                         class="ma-2 white--text"
-                                        @click="$refs.reportePaciente.saveData(action,null,form)">
+                                        :disabled="loadingForm"
+                                        @click="saveData()">
                                         {{ action == 'edit' ? 'Actualizar' : 'Registrar' }}
                                     </v-btn>
                                 </v-col>
@@ -100,7 +101,7 @@
                         </v-col>
                         <v-col cols="12">
                             <ReporteBloqueoPaciente v-if="paciente" ref="reportePaciente" 
-                                :Paciente="paciente" 
+                                :IdPaciente="paciente.IdPaciente" 
                                 @update="update"
                                 @response="response" 
                                 :headers="headers"/>
@@ -130,6 +131,7 @@ export default {
             apiResource: '/common/paciente-reportado',
             apiCommon: '/refcon/common?service=getMetaConsultaReferenciaForm',
             loading: false,
+            loadingForm: false,
             dialog: false,
             form: new Form({
                 Id: null,
@@ -212,7 +214,14 @@ export default {
             this.action= 'edit'
         },
 
-        response(action,data){
+        saveData(){
+            this.loadingForm = true
+            this.$refs.reportePaciente.saveData(this.action,null,this.form)
+            
+        },
+
+        response(action,data){  
+            this.loadingForm = false                
             if (action == 'create') {
                 this.$toast('success', 'Observación registrada') 
             }
