@@ -10,6 +10,7 @@ class Permiso extends ModelSIGH {
     protected $primaryKey = 'IdPermiso';
 
     protected $fillable = [
+        'IdPermiso',
         'Descripcion',
         'Modulo',
     ];

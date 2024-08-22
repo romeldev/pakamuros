@@ -67640,8 +67640,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     closeModalSave: {
       type: Boolean,
       "default": true
-    }
+    } // no se usa
   },
+
   components: {
     PacienteUbigeo: _PacienteUbigeo_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
     PacienteTutor: _PacienteTutor_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -68127,31 +68128,33 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   item: _this6.form.data()
                 });
               }
-              //this.close()
-              _this6.form.clear();
-              _this6.form.reset();
-              if (_this6.closeModalSave) _this6.dialog = false;else {
+              if (_this6.$canPermissions("SOLUCIONAR-REPORTE") && _this6.form.Reportado) {
                 if (_this6.action != 'delete') _this6.form.fill(data.data);else _this6.dialog = true;
-              }
-              _context5.next = 18;
+              } else _this6.dialog = false;
+              /*if(this.closeModalSave)this.dialog = false
+              else {
+                  if(this.action != 'delete')this.form.fill(data.data)
+                  else this.dialog = true
+              }*/
+              _context5.next = 16;
               break;
-            case 15:
-              _context5.prev = 15;
+            case 13:
+              _context5.prev = 13;
               _context5.t0 = _context5["catch"](0);
               if (_context5.t0.response && _context5.t0.response.status == 422) {
                 if (_this6.form.errors.has('autogenerado')) _this6.$toast('error', _this6.form.errors.get('autogenerado'));
               } else {
                 _this6.$toast('error', _context5.t0.message);
               }
-            case 18:
-              _context5.prev = 18;
+            case 16:
+              _context5.prev = 16;
               _this6.saving = false;
-              return _context5.finish(18);
-            case 21:
+              return _context5.finish(16);
+            case 19:
             case "end":
               return _context5.stop();
           }
-        }, _callee5, null, [[0, 15, 18, 21]]);
+        }, _callee5, null, [[0, 13, 16, 19]]);
       }))();
     },
     setPaciente: function setPaciente(paciente) {
@@ -176464,6 +176467,101 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    evoluciones: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    IdEvolucion: {
+      type: Number
+    }
+  },
+  data: function data() {
+    return {
+      dialog: false,
+      items: [{
+        action: 'mdi-hospital-building',
+        items: [{
+          title: 'List Item',
+          active: false
+        }],
+        title: 'Establecimiento 01'
+      }, {
+        action: 'mdi-hospital-building',
+        active: true,
+        items: [{
+          title: 'Breakfast & brunch',
+          active: false
+        }, {
+          title: 'New American'
+        }, {
+          title: 'Sushi'
+        }],
+        title: 'Establecimiento 02'
+      }, {
+        action: 'mdi-hospital-building',
+        items: [{
+          title: 'List Item',
+          active: false
+        }],
+        title: 'Establecimiento 03'
+      }, {
+        action: 'mdi-hospital-building',
+        items: [{
+          title: 'List Item',
+          active: false
+        }],
+        title: 'Establecimiento 04'
+      }, {
+        action: 'mdi-hospital-building',
+        items: [{
+          title: 'List Item',
+          active: false
+        }],
+        title: 'Establecimiento 05'
+      }, {
+        action: 'mdi-hospital-building',
+        items: [{
+          title: 'List Item',
+          active: false
+        }],
+        title: 'Establecimiento 06'
+      }]
+    };
+  },
+  methods: {
+    open: function open() {
+      this.dialog = true;
+    },
+    setActiveItem: function setActiveItem(group, item) {
+      // Desactivar todos los items primero
+      group.items.forEach(function (child) {
+        return child.active = false;
+      });
+
+      // Activar el item seleccionado
+      item.active = true;
+
+      // Asegurarse de que el grupo está activo
+      group.active = true;
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/IframeConsultaSIS.vue?vue&type=script&lang=js&":
 /*!***********************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/IframeConsultaSIS.vue?vue&type=script&lang=js& ***!
@@ -195320,7 +195418,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                    " + _vm._s(_vm.title) + "\n                ")], 1), _vm._v(" "), _vm.form.Reportado ? _c("v-tab", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                    " + _vm._s(_vm.title) + "\n                ")], 1), _vm._v(" "), _vm.form.Reportado && _vm.$canPermissions("SOLUCIONAR-REPORTE") ? _c("v-tab", {
     staticClass: "tab-item"
   }, [_vm._v("REPORTADO")]) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
@@ -326854,6 +326952,106 @@ render._withStripped = true;
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=template&id=43ee97b6&scoped=true&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=template&id=43ee97b6&scoped=true& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-dialog", {
+    attrs: {
+      width: "1200",
+      scrollable: "",
+      persistent: ""
+    },
+    model: {
+      value: _vm.dialog,
+      callback: function callback($$v) {
+        _vm.dialog = $$v;
+      },
+      expression: "dialog"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-timeline")]), _vm._v("\n            HISTORIAL\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      icon: "",
+      "x-small": ""
+    },
+    on: {
+      click: function click($event) {
+        _vm.dialog = false;
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pl-0"
+  }, [[_c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-list", _vm._l(_vm.items, function (item) {
+    return _c("v-list-group", {
+      key: item.title,
+      attrs: {
+        "prepend-icon": item.action,
+        "no-action": ""
+      },
+      scopedSlots: _vm._u([{
+        key: "activator",
+        fn: function fn() {
+          return [_c("v-list-item-content", [_c("v-list-item-title", {
+            domProps: {
+              textContent: _vm._s(item.title)
+            }
+          })], 1)];
+        },
+        proxy: true
+      }], null, true),
+      model: {
+        value: item.active,
+        callback: function callback($$v) {
+          _vm.$set(item, "active", $$v);
+        },
+        expression: "item.active"
+      }
+    }, [_vm._v(" "), _vm._l(item.items, function (child) {
+      return _c("v-list-item", {
+        key: child.title,
+        attrs: {
+          link: ""
+        }
+      }, [_c("v-list-item-content", [_c("v-list-item-title", {
+        domProps: {
+          textContent: _vm._s(child.title)
+        }
+      })], 1)], 1);
+    })], 2);
+  }), 1)], 1)]], 2)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/IframeConsultaSIS.vue?vue&type=template&id=1a84a96b&":
 /*!*********************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/IframeConsultaSIS.vue?vue&type=template&id=1a84a96b& ***!
@@ -368880,6 +369078,25 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 // module
 exports.push([module.i, "\n.color[data-v-62ca8baa] {\r\n    color: #707070;\n}\nv-avatar v-list-item__avatar rounded-0 v-avatar--tile grey[data-v-62ca8baa] {\r\n    height: 160px !important;\r\n    min-width: 120px;\r\n    width: 120px;\n}\r\n\r\n/*.v-image__image, .v-image__placeholder {\r\n    z-index: -1;\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    width: 80%;\r\n    height: 100%;\r\n}*/\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.theme--light.v-expansion-panels .v-expansion-panel[data-v-43ee97b6] {\n    background-color: transparent !important;\n}\n.v-expansion-panel-content__wrap[data-v-43ee97b6] {\n    padding: 0 !important;\n}\n", ""]);
 
 // exports
 
@@ -445243,6 +445460,36 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./ConsultaReniec.vue?vue&type=style&index=0&id=62ca8baa&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/ConsultaReniec.vue?vue&type=style&index=0&id=62ca8baa&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -575293,6 +575540,7 @@ var map = {
 	"./ErrorMessage.vue": "./resources/js/components/common/ErrorMessage.vue",
 	"./Firma.vue": "./resources/js/components/common/Firma.vue",
 	"./FirmaOld.vue": "./resources/js/components/common/FirmaOld.vue",
+	"./HistoriaClinicaDeprecated.vue": "./resources/js/components/common/HistoriaClinicaDeprecated.vue",
 	"./IframeConsultaSIS.vue": "./resources/js/components/common/IframeConsultaSIS.vue",
 	"./InfoFiliacion.vue": "./resources/js/components/common/InfoFiliacion.vue",
 	"./InfoPaciente.vue": "./resources/js/components/common/InfoPaciente.vue",
@@ -580348,6 +580596,93 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FirmaOld_vue_vue_type_template_id_4545ece6___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FirmaOld_vue_vue_type_template_id_4545ece6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/common/HistoriaClinicaDeprecated.vue":
+/*!**********************************************************************!*\
+  !*** ./resources/js/components/common/HistoriaClinicaDeprecated.vue ***!
+  \**********************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _HistoriaClinicaDeprecated_vue_vue_type_template_id_43ee97b6_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./HistoriaClinicaDeprecated.vue?vue&type=template&id=43ee97b6&scoped=true& */ "./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=template&id=43ee97b6&scoped=true&");
+/* harmony import */ var _HistoriaClinicaDeprecated_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HistoriaClinicaDeprecated.vue?vue&type=script&lang=js& */ "./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _HistoriaClinicaDeprecated_vue_vue_type_style_index_0_id_43ee97b6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css& */ "./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _HistoriaClinicaDeprecated_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _HistoriaClinicaDeprecated_vue_vue_type_template_id_43ee97b6_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _HistoriaClinicaDeprecated_vue_vue_type_template_id_43ee97b6_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "43ee97b6",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/common/HistoriaClinicaDeprecated.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************!*\
+  !*** ./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./HistoriaClinicaDeprecated.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************!*\
+  !*** ./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_style_index_0_id_43ee97b6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=style&index=0&id=43ee97b6&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_style_index_0_id_43ee97b6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_style_index_0_id_43ee97b6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_style_index_0_id_43ee97b6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_style_index_0_id_43ee97b6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=template&id=43ee97b6&scoped=true&":
+/*!*****************************************************************************************************************!*\
+  !*** ./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=template&id=43ee97b6&scoped=true& ***!
+  \*****************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_template_id_43ee97b6_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../node_modules/vue-loader/lib??vue-loader-options!./HistoriaClinicaDeprecated.vue?vue&type=template&id=43ee97b6&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/HistoriaClinicaDeprecated.vue?vue&type=template&id=43ee97b6&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_template_id_43ee97b6_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaClinicaDeprecated_vue_vue_type_template_id_43ee97b6_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

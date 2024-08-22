@@ -8,7 +8,7 @@
                         <v-icon left>{{ icon }}</v-icon>
                         {{ title }}
                     </v-tab>
-                    <v-tab v-if="form.Reportado" class="tab-item">REPORTADO</v-tab>
+                    <v-tab v-if="form.Reportado && $canPermissions('SOLUCIONAR-REPORTE')" class="tab-item">REPORTADO</v-tab>
                     </v-tabs>
                 </div>
                 <v-spacer></v-spacer>
@@ -446,7 +446,7 @@ import ReporteBloqueoPaciente from '@moduleArchivo/components/reportarPaciente/R
 
 export default {
     props: {
-        closeModalSave: { type: Boolean, default: true },
+        closeModalSave: { type: Boolean, default: true }, // no se usa
     },
     components: {
         PacienteUbigeo,
@@ -837,14 +837,16 @@ export default {
                     this.$toast('info', 'Paciente Eliminado!')
                     this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
-                //this.close()
-                this.form.clear()
-                this.form.reset()
-                if(this.closeModalSave)this.dialog = false
+                
+                if(this.$canPermissions("SOLUCIONAR-REPORTE") && this.form.Reportado){
+                    if(this.action != 'delete')this.form.fill(data.data)
+                    else this.dialog = true
+                } else this.dialog = false
+                /*if(this.closeModalSave)this.dialog = false
                 else {
                     if(this.action != 'delete')this.form.fill(data.data)
                     else this.dialog = true
-                }
+                }*/
             } catch (error) {
                 if(error.response && error.response.status == 422){
                     if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))

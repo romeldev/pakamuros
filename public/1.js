@@ -1844,7 +1844,7 @@ var render = function render() {
     }
   }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-magnify")]), _vm._v("\n                Colegio Médico\n            ")], 1), _vm._v(" "), _c("ConsultaColegioMedico", {
     ref: "ConsultaColegioMedico"
-  })], 1), _vm._v(" "), _c("v-list-item", {
+  })], 1), _vm._v(" "), _vm.$canItem("FuaObservaciones", "Agregar") ? _c("v-list-item", {
     on: {
       click: function click($event) {
         $event.preventDefault();
@@ -1853,7 +1853,7 @@ var render = function render() {
     }
   }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-account-search")]), _vm._v("\n                Reportar Paciente\n            ")], 1), _vm._v(" "), _c("ReportarPaciente", {
     ref: "ReportarPaciente"
-  })], 1)], 1)], 1);
+  })], 1) : _vm._e()], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

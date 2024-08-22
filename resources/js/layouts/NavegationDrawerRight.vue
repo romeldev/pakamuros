@@ -24,13 +24,22 @@
                 </v-list-item-title>
                 <ConsultaColegioMedico ref="ConsultaColegioMedico" />
             </v-list-item>
-            <v-list-item @click.prevent="$refs.ReportarPaciente.open()">
+            <v-list-item v-if="$canItem('FuaObservaciones', 'Agregar')" @click.prevent="$refs.ReportarPaciente.open()">
                 <v-list-item-title>
                     <v-icon>mdi-account-search</v-icon>
                     Reportar Paciente
                 </v-list-item-title>
                 <ReportarPaciente ref="ReportarPaciente" />
             </v-list-item>
+            <!-- provicional -->
+            <!--v-list-item @click.prevent="$refs.Historia.open()">
+                <v-list-item-title>
+                    <v-icon>mdi-account-search</v-icon>
+                    Historia
+                </v-list-item-title>
+                <HistoriaClinicaDeprecated ref="Historia" />
+            </v-list-item-->
+            <!-- provicional -->
 
         </v-list>
     </v-navigation-drawer>
