@@ -68,6 +68,13 @@ class RQCardioController extends Controller
         }
     }
 
+    public function export(RQCardiologico $seguimiento, $format)
+    {
+        dd($seguimiento->toArray());
+        $data = RQCardioShowResource::make($seguimiento);
+        return $data;
+    }
+
     private function getData($request)
     {
         $query = RQCardiologico::with([

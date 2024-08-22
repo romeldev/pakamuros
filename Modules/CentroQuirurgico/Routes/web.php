@@ -82,5 +82,9 @@ Route::prefix('cqx')->group(function () {
 
     Route::prefix('rq')->group(function () {
         Route::apiResource('cardiologico', 'RQCardioController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['cardiologico' => 'seguimiento']);
+        Route::get('cardiologico/{seguimiento}/{format}', 'RQCardioController@export');
+
+        Route::apiResource('anestesiologico', 'RQAnestesioController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['anestesiologico' => 'seguimiento']);
+        Route::get('anestesiologico/{seguimiento}/{format}', 'RQAnestesioController@export');
     });
 });

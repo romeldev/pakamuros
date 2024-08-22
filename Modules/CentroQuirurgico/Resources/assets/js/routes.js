@@ -67,7 +67,7 @@ export default [
     {
         path: "/spa/cqx/rq/anestesio",
         name: "cqx.rq.anestesio",
-        component: require('./views/programaciones').default,
+        component: require('./views/RQAnestesioView').default,
     },
 
     {

@@ -23,13 +23,13 @@ export default {
         },
         {
             icon: "mdi-account-heart-outline",
-            title: "RQ Cardiológico",
+            title: "RQ Cardio",
             to: { name: "cqx.rq.cardio" },
             clave: "ProgramacionCqx",
         },
         {
             icon: "mdi-alarm-plus",
-            title: "RQ Anestesiológico",
+            title: "RQ Anestesio",
             to: { name: "cqx.rq.anestesio" },
             clave: "ProgramacionCqx",
         },

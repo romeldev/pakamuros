@@ -34,11 +34,11 @@
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions">
-                        <template #body.prepend>
+                        <!-- <template #body.prepend>
                             <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
-                        </template>
+                        </template> -->
                     </CDataActionsDial>
                 </template>
             </CDataTable>
@@ -94,7 +94,7 @@ export default {
             });
         },
         ticket(item) {
-            let url = `${this.apiUrl}/${this.form.preventa ? item.IdPreVenta : item.MovNumero}/ticket`
+            let url = `${this.apiUrl}/${item.IdSeguimiento}/ticket`
             this.$refs.PrintTicket.open(url)
         },
         async onPrint(mode){
