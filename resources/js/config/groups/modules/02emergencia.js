@@ -8,7 +8,8 @@ export default {
         {
             // icon: "mdi-stethoscope",
             // icon: "img-hospital-ingreso",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Ingresos",
             // title: "Ingreso Triaje",
             to: { name: "emer.ingresos" },
@@ -17,7 +18,8 @@ export default {
         {
             // icon: "mdi-file-document-outline",
             // icon: "img-recepcion",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Admisión",
             to: { name: "emer.admisiones" },
             clave: "AdmisionConsultorioEmerg",
@@ -25,7 +27,8 @@ export default {
         {
             // icon: "mdi-clipboard-file-outline ",
             // icon: "img-registro-medico",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Atenciones",
             to: { name: "emer.atenciones" },
             clave: "AtencionesE",
@@ -33,7 +36,8 @@ export default {
         {
             // icon: "mdi-folder-account-outline",
             // icon: "img-folder-paciente",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Pacientes",
             to: { name: "emer.pacientes" },
             clave: "PacienteEmerg",

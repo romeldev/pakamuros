@@ -6,7 +6,8 @@ export default {
     items: [
         {
             // icon: "mdi-file-document-outline",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Solicitud SOP",
             to: { name: "CQ.solicitudSOP" },
             clave: "SalaOp",
@@ -19,7 +20,8 @@ export default {
         // },
         {
             // icon: "mdi-calendar-account-outline",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Programaciones",
             to: { name: "cqx.programaciones" },
             clave: "ProgramacionCqx",

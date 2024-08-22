@@ -5,14 +5,16 @@ export default {
     items: [
         {
             // icon: "mdi-bed",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Recepcion Camas",
             to: { name: "enfermeria.camas" },
             clave: "GestionCama",
         },
         {
             // icon: "mdi-clipboard-account-outline",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Atenciones",
             to: { name: "enfermeria.atenciones" },
             clave: "GestionCama",

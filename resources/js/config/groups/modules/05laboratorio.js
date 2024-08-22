@@ -5,7 +5,8 @@ export default {
     items: [
         {
             // icon: "mdi-clipboard-edit-outline",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Ordenes",
             to: { name: "laboratorio.orden.index" },
             clave: "OrdenesPatologia",
@@ -24,28 +25,32 @@ export default {
         }, */
         {
             // icon: "mdi-account-outline",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Personal",
             to: { name: "personal-index" },
             clave: "restringido",
         },
         {
             // icon: "mdi-notebook-outline",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Plantillas",
             to: { name: "examen-plantillas" },
             clave: "LabPlantillas",
         },
         {
             // icon: "mdi-test-tube",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Pruebas",
             to: { name: "items-plantilla" },
             clave: "LabPlantillas",
         },
         {
             // icon: "mdi-cogs",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "CargaFua",   
             to: {name:"laboratorio.cargafua"},        
             clave: "LabPlantillas",

@@ -9,15 +9,16 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
-    <title>particles.js</title>
+    <title>PAKAMUROS</title>
+
     <meta name="description" content="particles.js is a lightweight JavaScript library for creating particles.">
     <meta name="author" content="Vincent Garreau" />
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
     <link rel="stylesheet" media="screen" href="{{ asset('particles/css/style.css') }}">
+    
 
-   
     <style>
         *, ::before, ::after {
             border: 0 solid #e5e7eb;
@@ -82,7 +83,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 1rem;
+            /* gap: 1rem; */
+            overflow: hidden; /* Evita el desbordamiento */
+            
+
 
         }
 
@@ -93,18 +97,26 @@
         
         .custom-logo {
             /* display: block; */
-            display: inline; /* Hace que la imagen se comporte como texto en línea */
+            display: inline-block; /* Hace que la imagen se comporte como texto en línea */
             vertical-align: middle; /* Alinea la imagen verticalmente con el texto */
 
-            margin: 0; /* Espaciado horizontal alrededor de la imagen */
+            /* margin: 0;  */
+            margin-right: 430px; /* Espacio entre el logo y el texto */
+
             font-family: 'Montserrat', Roboto;
-            transform: scale(0.6); /* Escala la imagen al 50% de su tamaño original */
+            transform: scale(0.2); /* Escala la imagen al 50% de su tamaño original */
             transform-origin: center; /* Escala desde el centro */
-            top: 7px; /* Mueve la imagen hacia arriba */
+            top: 0px; /* Mueve la imagen hacia arriba */
             height: auto;
-            position: relative;
+            max-width: 100%; /* Limita el ancho máximo para no desbordar el contenedor */
+            position: relative; /* Mantiene la posición relativa */
 
         }
+                p {
+            /* Ajusta el valor según sea necesario */
+
+        }
+        
 
       
         .login-section h2 {
@@ -209,7 +221,8 @@
         }
         @media (min-width: 1240px) {
             .login-section {
-                padding: 30px 50px;
+                /* padding: 30px 50px; */
+                padding: 1px 50px;
             }
         }
         @media (max-width: 767px) {

@@ -6,14 +6,16 @@ export default {
     items: [
         {
             // icon: "img-consentimiento",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Selección de Donante",
             to: { name: "bs.seleccion" },
             clave: "bs.seleccion",
         },
         {
             // icon: "img-gota-de-sangre",
-            icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Banco Sangre",
             to: { name: "bs.ordenes" },
             clave: "BS",
