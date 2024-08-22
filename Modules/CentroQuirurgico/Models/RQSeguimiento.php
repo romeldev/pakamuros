@@ -21,10 +21,16 @@ class RQSeguimiento extends ModelBase
         'IdEspecialidad',
         'IdDiagnostico',
         'IdProcedimiento',
+        'IdTipoRiesgoCardio',
+        'IdTipoRiesgoEndocrino',
+        'IdTipoRiesgoNeumo',
         'IdTipoRiesgo',
         'Apto',
+        'ProtesisDental',
         'DescripcionEKG',
+        'IdPlanAnestesico',
         'Indicaciones',
+        'ASA',
     ];
 
     protected $casts = [
@@ -34,8 +40,13 @@ class RQSeguimiento extends ModelBase
         'IdEspecialidad' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdProcedimiento' => 'integer',
+        'IdTipoRiesgoCardio' => 'integer',
+        'IdTipoRiesgoEndocrino' => 'integer',
+        'IdTipoRiesgoNeumo' => 'integer',
         'IdTipoRiesgo' => 'integer',
         'Apto' => 'boolean',
+        'ProtesisDental' => 'boolean',
+        'IdPlanAnestesico' => 'integer',
     ];
 
     public function atencion(){
@@ -95,6 +106,13 @@ class RQSeguimiento extends ModelBase
         $this->Apto = $data['Apto'];
         $this->DescripcionEKG = $data['DescripcionEKG'];
         $this->Indicaciones = $data['Indicaciones'];
+        //anesteologico
+        $this->IdTipoRiesgoCardio = $data['IdTipoRiesgoCardio'] ?? null;
+        $this->IdTipoRiesgoEndocrino = $data['IdTipoRiesgoEndocrino'] ?? null;
+        $this->IdTipoRiesgoNeumo = $data['IdTipoRiesgoNeumo'] ?? null;
+        $this->IdPlanAnestesico = $data['IdPlanAnestesico'] ?? null;
+        $this->ASA = $data['ASA'] ?? null;
+        $this->ProtesisDental = $data['ProtesisDental'] ?? null;
         $this->save();
         //examen fisico
         $this->fisico->General = $data['EF']['General'];

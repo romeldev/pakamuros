@@ -21,10 +21,16 @@ class CreateCqxRQSeguimientosTable extends Migration
             $table->unsignedBigInteger('IdEspecialidad');
             $table->unsignedBigInteger('IdDiagnostico');
             $table->unsignedBigInteger('IdProcedimiento');
+            $table->foreignId('IdTipoRiesgoCardio')->nullable()->constrained('CqxRQTiposRiesgos','IdTipoRiesgo');
+            $table->foreignId('IdTipoRiesgoEndocrino')->nullable()->constrained('CqxRQTiposRiesgos','IdTipoRiesgo');
+            $table->foreignId('IdTipoRiesgoNeumo')->nullable()->constrained('CqxRQTiposRiesgos','IdTipoRiesgo');
             $table->foreignId('IdTipoRiesgo')->nullable()->constrained('CqxRQTiposRiesgos','IdTipoRiesgo');
             $table->boolean('Apto')->default(0);
+            $table->boolean('ProtesisDental')->nullable();
             $table->longText('DescripcionEKG')->nullable();
+            $table->foreignId('IdPlanAnestesico')->nullable()->constrained('CqxRQPlanesAnestesicos','IdPlan');
             $table->longText('Indicaciones')->nullable();
+            $table->string('ASA')->nullable();
             $table->timestamps();
         });
     }

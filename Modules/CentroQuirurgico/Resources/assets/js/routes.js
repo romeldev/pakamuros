@@ -73,6 +73,6 @@ export default [
     {
         path: "/spa/cqx/rq/otros",
         name: "cqx.rq.otros",
-        component: require('./views/programaciones').default,
+        component: require('./views/RQOtroView').default,
     },
 ];

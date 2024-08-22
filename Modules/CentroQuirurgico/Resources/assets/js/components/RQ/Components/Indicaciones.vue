@@ -11,7 +11,6 @@
             dense
             outlined
             rows="3"
-            background-color="grey lighten-3"
             hide-details="auto"
             v-model="form.Indicaciones"
             :error="form.errors.has('Indicaciones')"

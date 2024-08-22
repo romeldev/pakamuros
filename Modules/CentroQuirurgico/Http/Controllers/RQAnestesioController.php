@@ -7,7 +7,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\CentroQuirurgico\Http\Requests\RQCardioRequest;
 use Modules\CentroQuirurgico\Http\Resources\RQCardioListResource;
-use Modules\CentroQuirurgico\Http\Resources\RQCardioShowResource;
+use Modules\CentroQuirurgico\Http\Resources\RQAnestesioShowResource;
 use Modules\CentroQuirurgico\Models\RQAnestesiologico;
 
 class RQAnestesioController extends Controller
@@ -35,7 +35,7 @@ class RQAnestesioController extends Controller
 
     public function show(RQAnestesiologico $seguimiento)
     {
-        return response()->json(RQCardioShowResource::make($seguimiento));
+        return response()->json(RQAnestesioShowResource::make($seguimiento));
     }
 
     public function update(Request $request, RQAnestesiologico $seguimiento)
@@ -70,7 +70,7 @@ class RQAnestesioController extends Controller
     public function export(RQAnestesiologico $seguimiento, $format)
     {
         dd($seguimiento->toArray());
-        $data = RQCardioShowResource::make($seguimiento);
+        $data = RQAnestesioShowResource::make($seguimiento);
         return $data;
     }
 

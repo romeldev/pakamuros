@@ -30,13 +30,23 @@
                         <ExamenFisico :form="form" :readonly="readonly" />
                     </v-col>
                     <v-col cols="12" md="6" class="col-border-top">
-                        <ExamenClinico :form="form" :readonly="readonly" />
-                    </v-col>
-                    <v-col cols="12" md="6"  class="col-border-top">
-                        <ExamenLaboratorio :form="form" :readonly="readonly" />
+                        <v-row dense>
+                            <v-col cols="12">
+                                <ExamenClinico :form="form" :readonly="readonly" />
+                            </v-col>
+                            <v-col cols="12">
+                                <ProtesisDental :form="form" :readonly="readonly" />
+                            </v-col>
+                        </v-row>
                     </v-col>
                     <v-col cols="12" md="6" class="col-border-top">
-                        <Riesgo :form="form" :readonly="readonly" />
+                        <ExamenLaboratorio :form="form" :readonly="readonly" />
+                    </v-col>
+                    <v-col cols="12" class="col-border-top">
+                        <Riesgos :form="form" :readonly="readonly" />
+                    </v-col>
+                    <v-col cols="12" md="6" class="col-border-top">
+                        <PlanAnestesico :form="form" :readonly="readonly" />
                     </v-col>
                     <v-col cols="12" md="6" class="col-border-top">
                         <Indicaciones :form="form" :readonly="readonly" />
@@ -59,8 +69,10 @@ import ExamenFisico from "../Components/ExamenFisico.vue";
 import DatosGenerales from "../Components/DatosGenerales.vue";
 import ExamenLaboratorio from "../Components/ExamenLaboratorio.vue";
 import ExamenClinico from "./ExamenClinico.vue";
-import Riesgo from "../Components/Riesgo.vue";
+import Riesgos from "./Riesgos.vue";
 import Indicaciones from "../Components/Indicaciones.vue";
+import PlanAnestesico from "./PlanAnestesico.vue";
+import ProtesisDental from "./ProtesisDental.vue";
 import { mapActions, mapState } from "vuex";
 import moment from "moment";
 export default {
@@ -70,8 +82,10 @@ export default {
         ExamenClinico,
         ExamenLaboratorio,
         DatosGenerales,
-        Riesgo,
+        Riesgos,
         Indicaciones,
+        ProtesisDental,
+        PlanAnestesico,
     },
     data: () => ({
         title: "FORMULARIO RIESGO ANESTESIOLÓGICO",
@@ -82,7 +96,7 @@ export default {
         meta: [],
         form: new Form({
             IdSeguimiento: null,
-            IdTipo: 1,
+            IdTipo: 2,
             IdCuenta: null,
             CuentaInfo: null,
             CuentaColor: null,
@@ -104,9 +118,13 @@ export default {
                 Familiares: null,
                 Otros: null,
             },
-            Clinico:{
+            Clinico: {
                 AperturaBucal: false,
                 ProfusionMandibular: null,
+                DistanciaTiromentoniana: false,
+                Retrognatia: false,
+                MovilidadCervical: false,
+                Mallampati: null,
             },
             EF: {
                 General: null,

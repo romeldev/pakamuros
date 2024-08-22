@@ -3,9 +3,8 @@
         <v-menu v-model="menu" offset-y :top="top" :close-on-content-click="false" :close-on-press-espace="true"
             ref="menu">
             <template v-slot:activator="{ on, attrs }">
-                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
-                    :outlined="outlined" :background-color="true ? 'blue lighten-5' : 'error lighten-4'"
-                    :readonly="readonly || !search" v-bind="attrs">
+                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef" :placeholder="title"
+                    :outlined="outlined" :readonly="readonly || !search" v-bind="attrs">
                     <template #append>
                         <v-btn v-if="isNull(value)" @click="clickClear()" icon dark color="primary" :disabled="readonly"
                             tabindex="-1">
@@ -138,7 +137,7 @@ export default {
         },
 
         async onSearch() {
-            if (!(!this.isNull(this.value) && this.search)){
+            if (!(!this.isNull(this.value) && this.search)) {
                 this.menu = false;
                 return;
             };

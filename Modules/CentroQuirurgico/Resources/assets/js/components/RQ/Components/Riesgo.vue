@@ -10,7 +10,7 @@
           <v-select
             dense
             outlined
-            label="Procedimiento Propuesto"
+            label="Nivel de Riesgo"
             hide-details="auto"
             :items="meta['tiposRiesgos']"
             v-model="form.IdTipoRiesgo"
@@ -20,16 +20,7 @@
           />
         </v-col>
         <v-col cols="12">
-          <v-switch
-            inset
-            v-model="form.Apto"
-            class="fix-switch"
-            :label="form.Apto ? 'APTO' : 'NO APTO'"
-            hide-details="auto"
-            :error="form.errors.has('Apto')"
-            :error-messages="form.errors.get('Apto')"
-            :style="`background: ${color}`"
-          ></v-switch>
+            <VSwitch v-model="form.Apto" labelFalse="NO APTO" labelTrue="APTO" />
         </v-col>
       </v-row>
     </v-card-text>
@@ -72,19 +63,3 @@ export default {
   },
 };
 </script>
-<style scoped>
-.fix-switch {
-  margin-top: 0px;
-}
-
-.fix-switch >>> label {
-  margin-bottom: 0px;
-}
-
-@media (min-width: 600px) {
-  .fix-switch {
-    margin-top: 0px;
-    margin-left: 10px;
-  }
-}
-</style>

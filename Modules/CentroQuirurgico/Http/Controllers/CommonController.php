@@ -17,6 +17,7 @@ use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Models\DestinoPaciente;
 use Modules\CentroQuirurgico\Models\Programacion;
+use Modules\CentroQuirurgico\Models\RQPlanAnestesico;
 use Modules\CentroQuirurgico\Models\Sala;
 use Modules\CentroQuirurgico\Models\SOPPEstado;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
@@ -228,6 +229,14 @@ class CommonController extends Controller
     public function metaRQCardio()
     {
         $data['tiposRiesgos'] = \Modules\CentroQuirurgico\Models\RQTipoRiesgo::DisplaySelect();
+
+        return response()->json($data);
+    }
+
+    public function metaRQAnestesio()
+    {
+        $data['tiposRiesgos'] = \Modules\CentroQuirurgico\Models\RQTipoRiesgo::DisplaySelect();
+        $data['planesAnestesicos'] = RQPlanAnestesico::DisplaySelect();
 
         return response()->json($data);
     }
