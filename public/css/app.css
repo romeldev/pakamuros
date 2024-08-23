@@ -819,6 +819,16 @@ legend {
   content: none !important;
 }
 
+.v-data table footer {
+  color: #ca5e5e;
+}
+
+.theme--light.v-data-table .v-data-table__wrapper th {
+  background: #124A71;
+  /* Color de  124A71 fondo oscuro */
+  color: white !important;
+}
+
 /*!
  * Bootstrap v4.6.2 (https://getbootstrap.com/)
  * Copyright 2011-2022 The Bootstrap Authors
