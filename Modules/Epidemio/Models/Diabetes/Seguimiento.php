@@ -8,6 +8,7 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Distrito;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Parametro;
+use Modules\Epidemio\Events\SaveDiabetesEvent;
 
 class Seguimiento extends ModelBase
 {
@@ -379,9 +380,16 @@ class Seguimiento extends ModelBase
         ])->post($url, $data);
 
         $dataResp = $resp->json();
+        if(!isset($dataResp)){
+            $this->ApiResponse = json_encode("Error en la respuesta del servidor CDC");
+            $this->save();
+            event(new SaveDiabetesEvent($this, 'U'));
+            throw new \Exception("Error en la respuesta del servicio");
+        }
         if ($resp->failed()) {
             $this->ApiResponse = json_encode($dataResp);
             $this->save();
+            event(new SaveDiabetesEvent($this, 'U'));
             if (is_array($dataResp['mensaje'])) {
                 $this->processValidator($dataResp['mensaje']);
             } else {

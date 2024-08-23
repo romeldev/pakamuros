@@ -107,12 +107,21 @@ export default {
     }),
     created() {
         this.getMaestras();
+        this.connectSocket();
         // this.getResources();
+    },
+    beforeDestroy() {
+        Echo.leave("epidemio");
     },
     methods: {
         ...mapActions({
             getMaestras: "epidemio/diabetes/FETCH_MAESTRAS",
         }),
+        connectSocket() {
+            Echo.private("epidemio").listen(".save-diabetes", (e) => {
+                this.echoAction(e);
+            });
+        },
         clearForm() {
             this.form.reset();
             this.getData();
@@ -139,7 +148,6 @@ export default {
                 this.$refs.dataTable.records.splice(foundIndex, 1, data)
             } catch (error) {
                 this.$toast2('error', error)
-                this.find(item.IdSeguimiento)
             } finally {
                 this.form.busy = false
             }
@@ -165,26 +173,23 @@ export default {
                 });
                 if (!isConfirmed) return;
                 let resp = await axios.delete(`${this.apiUrl}/${item.IdSeguimiento}`)
-                //remove
-                const foundIndex = this.$refs.dataTable.records.findIndex(x => x.IdSeguimiento == item.IdSeguimiento)
-                this.$refs.dataTable.records.splice(foundIndex, 1)
-                console.log(resp)
             } catch (error) {
                 this.$toast2('error', error)
             }
         },
-        async find(id) {
-            try {
-                this.form.busy = true;
-                let { data } = await this.form.put(`${this.apiUrl}/${id}`);
-                const foundIndex = this.$refs.dataTable.records.findIndex(x => x.IdSeguimiento == id)
-                this.$refs.dataTable.records.splice(foundIndex, 1, data)
-            } catch (error) {
-                this.$toast2('error', error);
-            } finally {
-                this.form.busy = false;
+        echoAction({ registro, evento }) {
+            let foundIndex = this.$refs.dataTable.records.findIndex(x => x.IdSeguimiento == registro.IdSeguimiento)
+            if (evento == 'D') {
+                if (foundIndex < 0) return;
+                this.$refs.dataTable.records.splice(foundIndex, 1)
+            } else {
+                if (foundIndex < 0) {
+                    this.$refs.dataTable.records.unshift(registro)
+                } else {
+                    this.$refs.dataTable.records.splice(foundIndex, 1, registro)
+                }
             }
-        },
+        }
     },
 };
 </script>

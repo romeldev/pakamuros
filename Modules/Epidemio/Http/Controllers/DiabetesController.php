@@ -5,6 +5,7 @@ namespace Modules\Epidemio\Http\Controllers;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
 use Illuminate\Validation\ValidationException;
+use Modules\Epidemio\Events\SaveDiabetesEvent;
 use Modules\Epidemio\Http\Requests\Diabetes\CaptacionRequest;
 use Modules\Epidemio\Http\Requests\Diabetes\ComorbilidadRequest;
 use Modules\Epidemio\Http\Requests\Diabetes\ComplicacionRequest;
@@ -46,11 +47,6 @@ class DiabetesController extends Controller
         return response()->json(DiabetesShowResource::make($diabetes));
     }
 
-    public function update(Seguimiento $diabetes)
-    {
-        return response()->json(DiabetesListResource::make($diabetes));
-    }
-
     public function atencion(EpiCuentaAtencion $cuenta)
     {
         if ($cuenta->SeguimientoDiabetes->IdSeguimiento) {
@@ -72,6 +68,7 @@ class DiabetesController extends Controller
 
     public function destroy(Seguimiento $diabetes)
     {
+        $event = new SaveDiabetesEvent($diabetes, 'D');
         $diabetes->Captacion->delete();
         $diabetes->Laboratorio->delete();
         $diabetes->Comorbilidad->delete();
@@ -79,6 +76,8 @@ class DiabetesController extends Controller
         $diabetes->Tratamiento->delete();
         $diabetes->DatosAdicionales->delete();
         $diabetes->delete();
+
+        event($event);
         return response()->json(['message' => 'Registro eliminado']);
     }
 
@@ -105,6 +104,7 @@ class DiabetesController extends Controller
         $record = $cuenta->seguimientoDiabetes->saveData($request);
         $cuenta->seguimientoDiabetes->Enviado = 0;
         $cuenta->seguimientoDiabetes->save();
+        event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(SeguimientoShowResource::make($record));
     }
 
@@ -113,6 +113,7 @@ class DiabetesController extends Controller
         $record = $cuenta->seguimientoDiabetes->captacion->saveData($request);
         $cuenta->seguimientoDiabetes->Enviado = 0;
         $cuenta->seguimientoDiabetes->save();
+        event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(CaptacionShowResource::make($record));
     }
 
@@ -121,6 +122,7 @@ class DiabetesController extends Controller
         $record = $cuenta->seguimientoDiabetes->laboratorio->saveData($request);
         $cuenta->seguimientoDiabetes->Enviado = 0;
         $cuenta->seguimientoDiabetes->save();
+        event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(LaboratorioShowResource::make($record));
     }
 
@@ -129,6 +131,7 @@ class DiabetesController extends Controller
         $record = $cuenta->seguimientoDiabetes->comorbilidad->saveData($request);
         $cuenta->seguimientoDiabetes->Enviado = 0;
         $cuenta->seguimientoDiabetes->save();
+        event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(ComorbilidadShowResource::make($record));
     }
 
@@ -137,6 +140,7 @@ class DiabetesController extends Controller
         $record = $cuenta->seguimientoDiabetes->complicacion->saveData($request);
         $cuenta->seguimientoDiabetes->Enviado = 0;
         $cuenta->seguimientoDiabetes->save();
+        event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(ComplicacionShowResource::make($record));
     }
 
@@ -145,6 +149,7 @@ class DiabetesController extends Controller
         $record = $cuenta->seguimientoDiabetes->tratamiento->saveData($request);
         $cuenta->seguimientoDiabetes->Enviado = 0;
         $cuenta->seguimientoDiabetes->save();
+        event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(TratamientoShowResource::make($record));
     }
 
@@ -153,6 +158,7 @@ class DiabetesController extends Controller
         $record = $cuenta->seguimientoDiabetes->datosAdicionales->saveData($request);
         $cuenta->seguimientoDiabetes->Enviado = 0;
         $cuenta->seguimientoDiabetes->save();
+        event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(DatosAdicionalesShowResource::make($record));
     }
 
@@ -160,6 +166,7 @@ class DiabetesController extends Controller
     {
         // return $cuenta->seguimientoDiabetes->send();
         $record = $cuenta->seguimientoDiabetes->send();
+        event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(DiabetesListResource::make($record));
     }
 }
