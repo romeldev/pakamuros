@@ -25,6 +25,7 @@ class DiabetesListResource extends JsonResource
             'FechaCreacion' => $this->created_at->format('Y-m-d H:i:s'),
             'UltimaActualizacion' => $this->updated_at->format('Y-m-d H:i:s'),
             'PuedeEnviar' => $this->PuedeEnviar,
+            'Enviado' => $this->Enviado,
             'CodigoRespuesta' => $this->CodigoRespuesta,
             'HashResponse' => $this->HashResponse,
             'ApiResponse' => $this->ApiResponse,
@@ -40,7 +41,7 @@ class DiabetesListResource extends JsonResource
         $progreso += $this->complicacion->exists ? 15 : 0;
         $progreso += $this->tratamiento->exists ? 15 : 0;
         $progreso += $this->datosAdicionales->exists ? 15 : 0;
-        $progreso += $this->HashResponse ? 10 : 0;
+        $progreso += $this->PuedeEnviar ? 10 : 0;
         return $progreso;
     }
 }

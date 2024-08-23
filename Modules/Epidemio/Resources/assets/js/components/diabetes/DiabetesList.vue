@@ -47,6 +47,9 @@
                             @click="showMessage(item)">
                             <v-icon>mdi-alert-decagram-outline </v-icon>
                         </v-btn>
+                        <v-btn small color="success" title="ENVIADO" v-if="item.Enviado">
+                            <v-icon>mdi-check-decagram-outline" </v-icon>
+                        </v-btn>
                     </v-btn-toggle>
                 </template>
                 <template #actions="{ item }">
