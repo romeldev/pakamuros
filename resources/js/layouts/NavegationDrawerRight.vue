@@ -32,13 +32,13 @@
                 <ReportarPaciente ref="ReportarPaciente" />
             </v-list-item>
             <!-- provicional -->
-            <!--v-list-item @click.prevent="$refs.Historia.open()">
+            <v-list-item @click.prevent="$refs.Historia.open()">
                 <v-list-item-title>
                     <v-icon>mdi-account-search</v-icon>
                     Historia
                 </v-list-item-title>
                 <HistoriaClinicaDeprecated ref="Historia" />
-            </v-list-item-->
+            </v-list-item>
             <!-- provicional -->
 
         </v-list>

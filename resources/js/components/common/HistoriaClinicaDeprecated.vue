@@ -114,7 +114,12 @@ export default {
                 }
             });*/
             // Desactivar todos los items primero
-            group.items.forEach(child => this.$set(child, 'active', false))
+            //group.items.forEach(child => this.$set(child, 'active', false))
+            this.items.forEach(group => {
+                group.items.forEach(child => {
+                    this.$set(child, 'active', false)
+                });
+            });
             this.$set(item, 'active', true)
             this.$set(group, 'active', true)
         },

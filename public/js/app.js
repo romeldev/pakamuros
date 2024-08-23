@@ -176552,8 +176552,11 @@ __webpack_require__.r(__webpack_exports__);
           }
       });*/
       // Desactivar todos los items primero
-      group.items.forEach(function (child) {
-        return _this.$set(child, 'active', false);
+      //group.items.forEach(child => this.$set(child, 'active', false))
+      this.items.forEach(function (group) {
+        group.items.forEach(function (child) {
+          _this.$set(child, 'active', false);
+        });
       });
       this.$set(item, 'active', true);
       this.$set(group, 'active', true);
