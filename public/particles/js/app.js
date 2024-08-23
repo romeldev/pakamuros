@@ -20,7 +20,7 @@ particlesJS('particles-js',
         "density": {
           "enable": true,
           // "value_area": 800
-          "value_area": 2000
+          "value_area": 800
 
         }
       },
@@ -34,7 +34,7 @@ particlesJS('particles-js',
         "stroke": {
           // "width": 1,
           "width": 7,
-          "color": "#CDEEFF",
+          "color": "#B0E2FF",
         },
         "polygon": {
           "nb_sides": 5

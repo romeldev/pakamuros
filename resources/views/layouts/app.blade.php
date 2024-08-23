@@ -161,14 +161,14 @@
             padding: 12px 15px;
             margin: 8px 0px;
             background-color: rgb(238, 238, 238);
-            width: 100%;
+            width: 90%;
          }
 
         .login-section button {
           
             /* padding: 10px; */
             padding: 12px 45px;
-            background-color: #ff5722;
+            background-color: #4bafe9;
             /* border: none; */
             border: 1px #ff5722;
 

@@ -88,15 +88,15 @@ canvas{
 #particles-js{
   width: 100%;
   height: 100%;
-  /* background-color: #0c71d6; */
+  /* background-color: #0c71d6; 3f7dbb*/
    /*background-color: #4bafe9;  */
   /* background-color: rgba(227, 238, 249, 0.2);  */
 
   background: radial-gradient(circle, 
-  #6baae9 -20%,  
-  #ffffff 20%, 
-  #ffffff 40%,  
-  #6baae9 150%);
+  #003c79 -20%,  
+  #ffffff 5%, 
+  #ffffff 1%,  
+  #003c79 150%);
 
   /* background-image: url(''); */
   background-size: cover;
