@@ -7,10 +7,10 @@
         {{-- <img src="{{ asset('img/logo-pakamuros-s.png') }}" alt="Logo" style="margin-top: 15px;">
         <h4 style="color: white; font-size: 20px; margin: 0; position: relative; top: -13px; ">PAKAMUROS SOFT</h4> --}}
         <div style="position: relative; top:35px;">
-            <img src="{{ asset('img/logo-pakamuros-s.png') }}"  style="display: block; margin: 0 auto 7px;transform: translateY(5px); font-family: 'Montserrat', Roboto"/>
-                        <h4 style="color: white; font-size: 15px; margin: 0; text-align: center; transform: translateY(5px)">PAKAMUROS SOFT</h4>
+            <img src="{{ asset('img/logo-pakamuros-s.png') }}"  style="display: block; margin: 0 auto 7px;transform: translateY(-27px); font-family: 'Montserrat', Roboto"/>
+                        <h4 style="color: white; font-size: 15px; margin: 0; text-align: center; transform: translateY(-27px)">PAKAMUROS SOFT</h4>
 
-                      <p style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; transform: translateY(5px) "> 
+                      <p style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; transform: translateY(-27px) "> 
                         <b>V. 7.3.9</b>
                         <b style="color: #1cd31c; ">✔</b>
                       </p>
@@ -19,11 +19,11 @@
           </div>
 
         <div style="margin-top:40px">
-         <h4 style="color: white;font-size: 20px; margin: 0 auto -8px; font-family: 'Montserrat', Roboto;transform: translateY(20px) ">Iniciar Sesión</h4>
+         <h4 style="color: white;font-size: 20px; margin: 0 auto -8px; font-family: 'Montserrat', Roboto;transform: translateY(-15px) ">Iniciar Sesión</h4>
         {{-- <p style="color: white;font-size: 20px;"> <b>Iniciar Sesión</b></p> --}}
 
         {{-- <span style="color: white; font-size: 14px;  margin: 2px 0px;">Ingrese su usuario y contraseña</span> --}}
-        <p style="color: white;font-size: 14px; font-family: 'Montserrat', Roboto; margin-top: 15px; transform: translateY(20px)">Ingrese su usuario y contraseña</p>
+        <p style="color: white;font-size: 14px; font-family: 'Montserrat', Roboto; margin-top: 15px; transform: translateY(-15px)">Ingrese su usuario y contraseña</p>
         </div>
         {{-- <br> --}}
 
@@ -33,7 +33,7 @@
 
             <input id="email" placeholder="Usuario" type="text" class="username @error('email') is-invalid @enderror"
                 name="email" value="" required autocomplete="email" autofocus onfocus="this.select()"
-                style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', Roboto; transform: translateY(40px)">
+                style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', Roboto; transform: translateY(-8px)">
 
             @error('email')
                 <span class="invalid-feedback" role="alert">
@@ -43,7 +43,7 @@
 
             <input id="password" placeholder="Contraseña" type="password" class=" @error('password') is-invalid @enderror"
                 name="password" required value="" autocomplete="current-password"
-                style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', Roboto; transform: translateY(40px)">
+                style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', Roboto; transform: translateY(-8px)">
 
             @error('password')
                 <span class="invalid-feedback" role="alert">
@@ -55,7 +55,7 @@
             {{-- <input id="email" class="username" type="text" name="username" placeholder="Usuario" required> --}}
             {{-- <input id="password" type="password" name="password" placeholder="Contraseña" required> --}}
             <br>
-            <button type="submit"  style=" font-family: 'Montserrat', Roboto; transform: translateY(40px)">INICIAR SESIÓN</button>
+            <button type="submit"  style=" font-family: 'Montserrat', Roboto; transform: translateY(-8px)">INICIAR SESIÓN</button>
 
 
             @if (Route::has('password.request'))
@@ -69,16 +69,16 @@
         </form>
         <div style="margin-top:20px">
 
-            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto; transform: translateY(60px);"> Software de Gestión Hospitalaria
+            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto; transform: translateY(-10px);"> Software de Gestión Hospitalaria
 
             </p>
             {{-- <p style="color: white;font-size: 16px; font-family: 'Montserrat', Roboto; "> <b>V. 7.3.9</b> --}}
             </p>
-            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto; transform: translateY(60px);  ">Desarrollado por: Hospital II - 2 General - Jaén
+            <p style="color: white;font-size: 13px; font-family: 'Montserrat', Roboto; transform: translateY(-10px);  ">Desarrollado por: Hospital II - 2 General - Jaén
             </p>
-            <img src="{{ asset('img/copyy.png') }}" class="custom-logo"/> 
-            <p style="color: white; font-size: 11px; font-family: 'Montserrat', Roboto; text-indent: 32px;  transform: translateY(-70px);   ">
-                Hospital General de Jaén. Todos los derechos reservados por el autor.
+            {{-- <img src="{{ asset('img/copyy.png') }}" class="custom-logo"/>text-indent: 32px;  --}}
+            <p style="color: white; font-size: 11px; font-family: 'Montserrat', Roboto;   transform: translateY(-8px);   ">
+                © Hospital General de Jaén. Todos los derechos reservados.
             </p>
             {{-- <b style="display: inline; vertical-align: middle;">Copy</b>
             <img src="{{ asset('img/crght.png') }}" class="custom-logo" style="display: inline; vertical-align: middle;"/>
