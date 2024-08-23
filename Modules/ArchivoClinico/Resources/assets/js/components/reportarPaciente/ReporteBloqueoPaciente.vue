@@ -138,7 +138,7 @@ export default {
                 this.loading = true
                 this.items = []
                 const params = {
-                    'IdPaciente': this.IdPaciente,//this.Paciente.IdPaciente,
+                    'IdPaciente': this.IdPaciente,
                     'AllRecords': this.allRecords
                 }
                 const {data} = await this.form.get(this.apiResource+'/historial', {params})
@@ -146,7 +146,6 @@ export default {
                 
             } catch (error) {
                 this.$toast('error', error.message)
-                //this.$refs
             } finally {
                 this.loading = false
             }
@@ -177,10 +176,8 @@ export default {
                 
                 if (this.verificaReportes){
                     if (!this.paciente.Reportado) await this.updatePaciente(1)
-                }/*else{
-                    if (this.paciente.Reportado) await this.updatePaciente(0)
-                }*/
-               if(!this.verificaResueltos){
+                }
+                if(!this.verificaResueltos){
                     if (this.paciente.Reportado) await this.updatePaciente(0)
                }
                 this.$emit('response',this.action,data.data)
@@ -231,7 +228,4 @@ export default {
 </script>
 
 <style scoped>
-    /*th {
-        text-align: center !important;
-    }*/
 </style>
