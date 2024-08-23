@@ -134,6 +134,7 @@
                                 :error="form.errors.has('IdTipoDocumento')"
                                 :error-messages="form.errors.get('IdTipoDocumento')"
                                 :readonly="readonly"
+                                @change="changeTipoDoc"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -544,6 +545,13 @@ export default {
     },
 
     methods: {
+
+        changeTipoDoc() {
+            if(this.form.IdTipoDocumento===2) {
+                this.form.NumeroDocumento = null
+            }
+        },
+        
         openBuscarEstablecimiento() {
             this.$refs.BuscarEstablecimiento.openForm()
         },

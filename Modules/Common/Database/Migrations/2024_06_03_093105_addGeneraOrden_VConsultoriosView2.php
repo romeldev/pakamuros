@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-class AddGeneraOrdenVConsultoriosView extends Migration
+class AddGeneraOrdenVConsultoriosView2 extends Migration
 {
     /**
      * Run the migrations.
