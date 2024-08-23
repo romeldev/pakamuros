@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <v-simple-table dense class="custom-table">
+        <v-simple-table dense class="theme--light.v-data-table">
             <template v-slot:default>
                 <thead>
                     <tr>
@@ -136,10 +136,10 @@ export default {
 
 <style scoped>
 /* Estilo para los encabezados de la tabla específica */
-.custom-table  th {
-    background: #e2bcbc !important; /* Color de fondo claro */
-    color: #4a4a4a !important; /* Color del texto */
-    font-weight: bold; /* Asegura que el texto sea negrita si es necesario */
+
+.theme--light.v-data-table .v-data-table__wrapper th {
+    background: #fff; /* Color de  124A71 fondo oscuro */
+    color: rgb(15, 14, 14) !important;
 }
 
 /* Estilo para el cuerpo de la tabla (por defecto) */

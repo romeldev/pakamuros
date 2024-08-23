@@ -222485,7 +222485,7 @@ var render = function render() {
       outlined: ""
     }
   }, [_c("v-simple-table", {
-    staticClass: "custom-table",
+    staticClass: "theme--light.v-data-table",
     attrs: {
       dense: ""
     },
@@ -222541,7 +222541,7 @@ var render = function render() {
       outlined: ""
     }
   }, [_c("v-simple-table", {
-    staticClass: "custom-table",
+    staticClass: "theme--light.v-data-table",
     attrs: {
       dense: ""
     },
@@ -222609,7 +222609,7 @@ var render = function render() {
       outlined: ""
     }
   }, [_c("v-simple-table", {
-    staticClass: "custom-table",
+    staticClass: "theme--light.v-data-table",
     attrs: {
       dense: ""
     },
@@ -332330,7 +332330,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.custom-table  th[data-v-6555d123] {\r\n    background: #e2bcbc !important; /* Color de fondo claro */\r\n    color: #4a4a4a !important; /* Color del texto */\r\n    font-weight: bold; /* Asegura que el texto sea negrita si es necesario */\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-6555d123] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-6555d123]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-6555d123]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
+exports.push([module.i, "\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-6555d123] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-6555d123] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-6555d123]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-6555d123]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
 
 // exports
 
@@ -332349,7 +332349,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\r\n/* Estilo para los encabezados de la tabla específica */\n.custom-table  th[data-v-26f93510] {\r\n    background: #e2bcbc !important; /* Color de fondo claro */\r\n    color: #4a4a4a !important; /* Color del texto */\r\n    font-weight: bold; /* Asegura que el texto sea negrita si es necesario */\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-26f93510] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-26f93510]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-26f93510]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
+exports.push([module.i, "\r\n/* Estilo para los encabezados de la tabla específica */\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-26f93510] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-26f93510] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-26f93510]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-26f93510]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
 
 // exports
 
@@ -332368,7 +332368,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.custom-table  th[data-v-59cd9e22] {\r\n    background: #e2bcbc !important; /* Color de fondo claro */\r\n    color: #4a4a4a !important; /* Color del texto */\r\n    font-weight: bold; /* Asegura que el texto sea negrita si es necesario */\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-59cd9e22] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
+exports.push([module.i, "\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-59cd9e22] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-59cd9e22] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
 
 // exports
 
