@@ -24369,9 +24369,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _FiliacionCama_vue_vue_type_template_id_6555d123__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FiliacionCama.vue?vue&type=template&id=6555d123 */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123");
+/* harmony import */ var _FiliacionCama_vue_vue_type_template_id_6555d123_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FiliacionCama.vue?vue&type=template&id=6555d123&scoped=true */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123&scoped=true");
 /* harmony import */ var _FiliacionCama_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FiliacionCama.vue?vue&type=script&lang=js */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=script&lang=js");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _FiliacionCama_vue_vue_type_style_index_0_id_6555d123_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -24379,13 +24381,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _FiliacionCama_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
-  _FiliacionCama_vue_vue_type_template_id_6555d123__WEBPACK_IMPORTED_MODULE_0__["render"],
-  _FiliacionCama_vue_vue_type_template_id_6555d123__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _FiliacionCama_vue_vue_type_template_id_6555d123_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FiliacionCama_vue_vue_type_template_id_6555d123_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "6555d123",
   null
   
 )
@@ -24411,19 +24413,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123":
-/*!*********************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123 ***!
-  \*********************************************************************************************************************/
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css":
+/*!***********************************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css ***!
+  \***********************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_style_index_0_id_6555d123_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_style_index_0_id_6555d123_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_style_index_0_id_6555d123_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_style_index_0_id_6555d123_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_style_index_0_id_6555d123_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123&scoped=true":
+/*!*********************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123&scoped=true ***!
+  \*********************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_template_id_6555d123__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionCama.vue?vue&type=template&id=6555d123 */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_template_id_6555d123__WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_template_id_6555d123_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionCama.vue?vue&type=template&id=6555d123&scoped=true */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123&scoped=true");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_template_id_6555d123_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_template_id_6555d123__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionCama_vue_vue_type_template_id_6555d123_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -24438,9 +24456,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _FiliacionIngreso_vue_vue_type_template_id_26f93510__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FiliacionIngreso.vue?vue&type=template&id=26f93510 */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510");
+/* harmony import */ var _FiliacionIngreso_vue_vue_type_template_id_26f93510_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FiliacionIngreso.vue?vue&type=template&id=26f93510&scoped=true */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510&scoped=true");
 /* harmony import */ var _FiliacionIngreso_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FiliacionIngreso.vue?vue&type=script&lang=js */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=script&lang=js");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _FiliacionIngreso_vue_vue_type_style_index_0_id_26f93510_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -24448,13 +24468,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _FiliacionIngreso_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
-  _FiliacionIngreso_vue_vue_type_template_id_26f93510__WEBPACK_IMPORTED_MODULE_0__["render"],
-  _FiliacionIngreso_vue_vue_type_template_id_26f93510__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _FiliacionIngreso_vue_vue_type_template_id_26f93510_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FiliacionIngreso_vue_vue_type_template_id_26f93510_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "26f93510",
   null
   
 )
@@ -24480,19 +24500,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510":
-/*!************************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510 ***!
-  \************************************************************************************************************************/
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css":
+/*!**************************************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css ***!
+  \**************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_style_index_0_id_26f93510_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_style_index_0_id_26f93510_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_style_index_0_id_26f93510_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_style_index_0_id_26f93510_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_style_index_0_id_26f93510_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510&scoped=true":
+/*!************************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510&scoped=true ***!
+  \************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_template_id_26f93510__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionIngreso.vue?vue&type=template&id=26f93510 */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_template_id_26f93510__WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_template_id_26f93510_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionIngreso.vue?vue&type=template&id=26f93510&scoped=true */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510&scoped=true");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_template_id_26f93510_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_template_id_26f93510__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_template_id_26f93510_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -24507,9 +24543,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _FiliacionPaciente_vue_vue_type_template_id_59cd9e22__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FiliacionPaciente.vue?vue&type=template&id=59cd9e22 */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22");
+/* harmony import */ var _FiliacionPaciente_vue_vue_type_template_id_59cd9e22_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FiliacionPaciente.vue?vue&type=template&id=59cd9e22&scoped=true */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22&scoped=true");
 /* harmony import */ var _FiliacionPaciente_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FiliacionPaciente.vue?vue&type=script&lang=js */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=script&lang=js");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _FiliacionPaciente_vue_vue_type_style_index_0_id_59cd9e22_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css */ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -24517,13 +24555,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _FiliacionPaciente_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
-  _FiliacionPaciente_vue_vue_type_template_id_59cd9e22__WEBPACK_IMPORTED_MODULE_0__["render"],
-  _FiliacionPaciente_vue_vue_type_template_id_59cd9e22__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _FiliacionPaciente_vue_vue_type_template_id_59cd9e22_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FiliacionPaciente_vue_vue_type_template_id_59cd9e22_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "59cd9e22",
   null
   
 )
@@ -24549,19 +24587,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22":
-/*!*************************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22 ***!
-  \*************************************************************************************************************************/
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css":
+/*!***************************************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css ***!
+  \***************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_style_index_0_id_59cd9e22_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_style_index_0_id_59cd9e22_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_style_index_0_id_59cd9e22_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_style_index_0_id_59cd9e22_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_style_index_0_id_59cd9e22_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22&scoped=true":
+/*!*************************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22&scoped=true ***!
+  \*************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_template_id_59cd9e22__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionPaciente.vue?vue&type=template&id=59cd9e22 */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_template_id_59cd9e22__WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_template_id_59cd9e22_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionPaciente.vue?vue&type=template&id=59cd9e22&scoped=true */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22&scoped=true");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_template_id_59cd9e22_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_template_id_59cd9e22__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionPaciente_vue_vue_type_template_id_59cd9e22_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -222412,10 +222466,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123":
-/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123 ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123&scoped=true":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=template&id=6555d123&scoped=true ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -222431,6 +222485,7 @@ var render = function render() {
       outlined: ""
     }
   }, [_c("v-simple-table", {
+    staticClass: "theme--light.v-data-table",
     attrs: {
       dense: ""
     },
@@ -222467,10 +222522,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510":
-/*!************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510 ***!
-  \************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510&scoped=true":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=template&id=26f93510&scoped=true ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -222486,6 +222541,7 @@ var render = function render() {
       outlined: ""
     }
   }, [_c("v-simple-table", {
+    staticClass: "theme--light.v-data-table",
     attrs: {
       dense: ""
     },
@@ -222534,10 +222590,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22":
-/*!*************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22 ***!
-  \*************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22&scoped=true":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=template&id=59cd9e22&scoped=true ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -222553,6 +222609,7 @@ var render = function render() {
       outlined: ""
     }
   }, [_c("v-simple-table", {
+    staticClass: "theme--light.v-data-table",
     attrs: {
       dense: ""
     },
@@ -332261,6 +332318,63 @@ exports.push([module.i, "\n.input-cell[data-v-ab1b1b80] {\n    width: 100% !impo
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-6555d123] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-6555d123] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-6555d123]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-6555d123]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\r\n/* Estilo para los encabezados de la tabla específica */\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-26f93510] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-26f93510] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-26f93510]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-26f93510]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-59cd9e22] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-59cd9e22] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Ingreso/TriajeDiagnosticos.vue?vue&type=style&index=0&id=5bf6c3f6&scoped=true&lang=css":
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Ingreso/TriajeDiagnosticos.vue?vue&type=style&index=0&id=5bf6c3f6&scoped=true&lang=css ***!
@@ -406686,6 +406800,96 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./EvolucionSV.vue?vue&type=style&index=0&id=ab1b1b80&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Evolucion/EvolucionSV.vue?vue&type=style&index=0&id=ab1b1b80&scoped=true&lang=css");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionCama.vue?vue&type=style&index=0&id=6555d123&scoped=true&lang=css");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionIngreso.vue?vue&type=style&index=0&id=26f93510&scoped=true&lang=css");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Filiacion/FiliacionPaciente.vue?vue&type=style&index=0&id=59cd9e22&scoped=true&lang=css");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -557880,7 +558084,7 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-// removed by extract-text-webpack-plugin
+throw new Error("Module build failed (from ./node_modules/css-loader/index.js):\nModuleBuildError: Module build failed (from ./node_modules/sass-loader/dist/cjs.js):\nSassError: expected \":\".\n   ╷\n30 │ .theme--light.v-data-table .v-data-table__wrapper th {\r\n   │              ^\n   ╵\n  resources\\sass\\custom_frontend.css 30:14  @import\n  C:\\laragon\\www\\pakamuros\\resources\\sass\\app.scss 14:9                                root stylesheet\n    at C:\\laragon\\www\\pakamuros\\node_modules\\webpack\\lib\\NormalModule.js:316:20\n    at C:\\laragon\\www\\pakamuros\\node_modules\\loader-runner\\lib\\LoaderRunner.js:367:11\n    at C:\\laragon\\www\\pakamuros\\node_modules\\loader-runner\\lib\\LoaderRunner.js:233:18\n    at context.callback (C:\\laragon\\www\\pakamuros\\node_modules\\loader-runner\\lib\\LoaderRunner.js:111:13)\n    at C:\\laragon\\www\\pakamuros\\node_modules\\sass-loader\\dist\\index.js:73:7\n    at Function.call$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:117836:16)\n    at render_closure1.call$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:101433:12)\n    at _RootZone.runBinary$3$3 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:35588:18)\n    at _FutureListener.handleError$1 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34113:21)\n    at _Future__propagateToListeners_handleError.call$0 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34419:49)\n    at Object._Future__propagateToListeners (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:4203:77)\n    at _Future._completeError$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34270:9)\n    at _AsyncAwaitCompleter.completeError$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33895:12)\n    at Object._asyncRethrow (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:3997:17)\n    at C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:24506:20\n    at _wrapJsFunctionForAsync_closure.$protected (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:4022:15)\n    at _wrapJsFunctionForAsync_closure.call$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33914:12)\n    at _awaitOnObject_closure0.call$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33908:25)\n    at _RootZone.runBinary$3$3 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:35588:18)\n    at _FutureListener.handleError$1 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34113:21)\n    at _Future__propagateToListeners_handleError.call$0 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34419:49)\n    at Object._Future__propagateToListeners (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:4203:77)\n    at _Future._completeError$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34270:9)\n    at _AsyncAwaitCompleter.completeError$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33895:12)\n    at Object._asyncRethrow (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:3997:17)\n    at C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:18104:20\n    at _wrapJsFunctionForAsync_closure.$protected (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:4022:15)\n    at _wrapJsFunctionForAsync_closure.call$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33914:12)\n    at _awaitOnObject_closure0.call$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33908:25)\n    at _RootZone.runBinary$3$3 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:35588:18)\n    at _FutureListener.handleError$1 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34113:21)\n    at _Future__propagateToListeners_handleError.call$0 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34419:49)\n    at Object._Future__propagateToListeners (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:4203:77)\n    at _Future._completeError$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34270:9)\n    at _AsyncAwaitCompleter.completeError$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33895:12)\n    at Object._asyncRethrow (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:3997:17)\n    at C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:18139:20\n    at _wrapJsFunctionForAsync_closure.$protected (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:4022:15)\n    at _wrapJsFunctionForAsync_closure.call$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33914:12)\n    at _awaitOnObject_closure0.call$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33908:25)\n    at _RootZone.runBinary$3$3 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:35588:18)\n    at _FutureListener.handleError$1 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34113:21)\n    at _Future__propagateToListeners_handleError.call$0 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34419:49)\n    at Object._Future__propagateToListeners (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:4203:77)\n    at _Future._completeError$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:34270:9)\n    at _AsyncAwaitCompleter.completeError$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33895:12)\n    at Object._asyncRethrow (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:3997:17)\n    at C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:80465:24\n    at _wrapJsFunctionForAsync_closure.$protected (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:4022:15)\n    at _wrapJsFunctionForAsync_closure.call$2 (C:\\laragon\\www\\pakamuros\\node_modules\\sass\\sass.dart.js:33914:12)");
 
 /***/ }),
 
