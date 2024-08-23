@@ -92,13 +92,14 @@ canvas{
   /* background-color: #848586; */
   /* background-color: rgba(227, 238, 249, 0.2);  */
 
-  background: linear-gradient(to right, 
-  #0c71d6 -20%,  /*  Comienza más oscuro 6b6a6a*/
-  #d3d3d3 30%, /*  Transición a un plomo más claro*/ 
-  #f5f5f5 70%,  /* Aún más claro */
-  #0c71d6 150% ); /* Vuelve a oscurecerse 6b6a6a */
-  /* background-image: url('/img/hospital.jpg');
-  background-image: url('');
+  background: conic-gradient(
+    from 0deg,
+    #6baae9,
+    #ffffff 25%,
+    #6baae9 50%,
+    #ffffff 75%,
+    #6baae9 100%
+  );
 
 
   /* background-image: url(''); */
