@@ -27,14 +27,14 @@ particlesJS('particles-js',
       "color": {
         // "value": "#ffffff"
         // "value": "#6E7B8B" // color
-       "value": "#124A71"
+       "value": "#0c71d6"
       },
       "shape": {
         "type": "circle",
         "stroke": {
           // "width": 1,
           "width": 12,
-          "color": "#124A71"
+          "color": "#0c71d6"
         },
         "polygon": {
           "nb_sides": 5
