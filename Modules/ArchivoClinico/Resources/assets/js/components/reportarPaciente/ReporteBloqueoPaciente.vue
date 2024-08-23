@@ -24,7 +24,7 @@
             {{ item.UsuarioResuelve | capitalize }}
         </template>
         <template v-slot:[`item.Atender`]="{ item }" >
-            <v-btn icon small @click="$refs.AtenderReporte.open(item)">
+            <v-btn icon small @click="$refs.AtenderReporte.open(item)" v-if="item.Estado == 1 || item.Estado == 3">
                 <v-icon small>mdi-account-edit</v-icon>
             </v-btn>
         </template>
@@ -50,6 +50,19 @@
 
         </template>
     </v-data-table>
+    <v-col cols="3" v-if="items.length>0 && showSelectReport">
+        <v-switch dense inset
+            class="mt-1"
+            true-value="1"
+            false-value="0"
+            label="Bloqueado"
+            v-model="Reportado"
+            hide-details="auto"
+            @change="updatePaciente(Reportado)"
+            :disabled="verificaReportes"
+        ></v-switch>
+    </v-col>
+    
     <AtenderReporte ref="AtenderReporte" @saveData="saveData" />
 </div>
 </template>
@@ -64,7 +77,8 @@ export default {
         headers: { type: Array, default: [] },
         //Paciente: { type: Object},
         IdPaciente: { type: Number},
-        allRecords:{ type: Boolean, default:true}
+        allRecords:{ type: Boolean, default:true},
+        showSelectReport: { type: Boolean, default:false}
 
     },
 
@@ -86,11 +100,36 @@ export default {
             items: [],
             action: null,
             paciente: null,
+            Reportado: null,
+
+            metaReportado:[
+                {
+                    text : 'Pendiente',
+                    value: 1
+                },
+                {
+                    text : 'Atendido',
+                    value: 0
+                }
+
+            ]
         }
     },
 
     mounted(){
+        this.Reportado = '1'
         this.getData()
+    },
+
+    computed:{
+
+        verificaReportes(){
+            return this.items.some(item => item.Estado == 1)
+        },
+
+        verificaResueltos(){
+            return this.items.some(item => item.Estado == 1 || item.Estado == 3)
+        },
     },
 
     methods: {
@@ -136,12 +175,14 @@ export default {
                 
                 await this.getPaciente()
                 
-                if (!this.verificaReportes()) {
-                    if (this.paciente.Reportado) await this.updatePaciente(0)            
-                }else{
+                if (this.verificaReportes){
                     if (!this.paciente.Reportado) await this.updatePaciente(1)
-                }
-                
+                }/*else{
+                    if (this.paciente.Reportado) await this.updatePaciente(0)
+                }*/
+               if(!this.verificaResueltos){
+                    if (this.paciente.Reportado) await this.updatePaciente(0)
+               }
                 this.$emit('response',this.action,data.data)
                 
                 
@@ -155,19 +196,16 @@ export default {
             }
         },
 
-        verificaReportes(){
-            return this.items.some(item => item.Estado == 1)
-        },
-
-        async updatePaciente(reportado){            
+        async updatePaciente(reportado=null){            
             try {
+
                 const params = {
-                    IdPaciente: this.paciente.IdPaciente,
+                    IdPaciente: this.IdPaciente,
                     Reportado: reportado
                 }
                 const {data} = await axios.post(this.apiResource+'/update', params)
                 this.$emit('getPaciente',data.data)
-                
+                this.$toast("info", 'Se cambió estado del Paciente');
             } catch (error) {
                 this.$toast("error", 'Error al actualizar paciente: '+error.message);
             }

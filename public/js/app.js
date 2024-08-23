@@ -71284,6 +71284,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     allRecords: {
       type: Boolean,
       "default": true
+    },
+    showSelectReport: {
+      type: Boolean,
+      "default": false
     }
   },
   data: function data() {
@@ -71301,11 +71305,32 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }),
       items: [],
       action: null,
-      paciente: null
+      paciente: null,
+      Reportado: null,
+      metaReportado: [{
+        text: 'Pendiente',
+        value: 1
+      }, {
+        text: 'Atendido',
+        value: 0
+      }]
     };
   },
   mounted: function mounted() {
+    this.Reportado = '1';
     this.getData();
+  },
+  computed: {
+    verificaReportes: function verificaReportes() {
+      return this.items.some(function (item) {
+        return item.Estado == 1;
+      });
+    },
+    verificaResueltos: function verificaResueltos() {
+      return this.items.some(function (item) {
+        return item.Estado == 1 || item.Estado == 3;
+      });
+    }
   },
   methods: {
     getData: function getData() {
@@ -71387,81 +71412,80 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context2.next = 16;
               return _this2.getPaciente();
             case 16:
-              if (_this2.verificaReportes()) {
-                _context2.next = 22;
+              if (!_this2.verificaReportes) {
+                _context2.next = 20;
                 break;
               }
-              if (!_this2.paciente.Reportado) {
+              if (_this2.paciente.Reportado) {
                 _context2.next = 20;
                 break;
               }
               _context2.next = 20;
-              return _this2.updatePaciente(0);
+              return _this2.updatePaciente(1);
             case 20:
-              _context2.next = 25;
-              break;
-            case 22:
-              if (_this2.paciente.Reportado) {
-                _context2.next = 25;
+              if (_this2.verificaResueltos) {
+                _context2.next = 24;
                 break;
               }
-              _context2.next = 25;
-              return _this2.updatePaciente(1);
-            case 25:
+              if (!_this2.paciente.Reportado) {
+                _context2.next = 24;
+                break;
+              }
+              _context2.next = 24;
+              return _this2.updatePaciente(0);
+            case 24:
               _this2.$emit('response', _this2.action, data.data);
-              _context2.next = 32;
+              _context2.next = 31;
               break;
-            case 28:
-              _context2.prev = 28;
+            case 27:
+              _context2.prev = 27;
               _context2.t0 = _context2["catch"](3);
               if (_context2.t0.response && _context2.t0.response.status != 422) {
                 _this2.$toast("error", _context2.t0.message);
               }
               _this2.$emit('response', 'error', _context2.t0);
-            case 32:
-              _context2.prev = 32;
-              return _context2.finish(32);
-            case 34:
+            case 31:
+              _context2.prev = 31;
+              return _context2.finish(31);
+            case 33:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[3, 28, 32, 34]]);
+        }, _callee2, null, [[3, 27, 31, 33]]);
       }))();
     },
-    verificaReportes: function verificaReportes() {
-      return this.items.some(function (item) {
-        return item.Estado == 1;
-      });
-    },
-    updatePaciente: function updatePaciente(reportado) {
-      var _this3 = this;
+    updatePaciente: function updatePaciente() {
+      var _arguments2 = arguments,
+        _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var params, _yield$axios$post, data;
+        var reportado, params, _yield$axios$post, data;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              _context3.prev = 0;
+              reportado = _arguments2.length > 0 && _arguments2[0] !== undefined ? _arguments2[0] : null;
+              _context3.prev = 1;
               params = {
-                IdPaciente: _this3.paciente.IdPaciente,
+                IdPaciente: _this3.IdPaciente,
                 Reportado: reportado
               };
-              _context3.next = 4;
+              _context3.next = 5;
               return axios.post(_this3.apiResource + '/update', params);
-            case 4:
+            case 5:
               _yield$axios$post = _context3.sent;
               data = _yield$axios$post.data;
               _this3.$emit('getPaciente', data.data);
-              _context3.next = 12;
+              _this3.$toast("info", 'Se cambió estado del Paciente');
+              _context3.next = 14;
               break;
-            case 9:
-              _context3.prev = 9;
-              _context3.t0 = _context3["catch"](0);
+            case 11:
+              _context3.prev = 11;
+              _context3.t0 = _context3["catch"](1);
               _this3.$toast("error", 'Error al actualizar paciente: ' + _context3.t0.message);
-            case 12:
+            case 14:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 9]]);
+        }, _callee3, null, [[1, 11]]);
       }))();
     },
     getPaciente: function getPaciente() {
@@ -196075,7 +196099,8 @@ var render = function render() {
     attrs: {
       IdPaciente: _vm.form.IdPaciente,
       headers: _vm.headersReporte,
-      allRecords: false
+      allRecords: false,
+      showSelectReport: true
     },
     on: {
       getPaciente: _vm.setPaciente
@@ -200435,7 +200460,7 @@ var render = function render() {
       key: "item.Atender",
       fn: function fn(_ref5) {
         var item = _ref5.item;
-        return [_c("v-btn", {
+        return [item.Estado == 1 || item.Estado == 3 ? _c("v-btn", {
           attrs: {
             icon: "",
             small: ""
@@ -200449,7 +200474,7 @@ var render = function render() {
           attrs: {
             small: ""
           }
-        }, [_vm._v("mdi-account-edit")])], 1)];
+        }, [_vm._v("mdi-account-edit")])], 1) : _vm._e()];
       }
     }, {
       key: "item.actions",
@@ -200497,7 +200522,34 @@ var render = function render() {
         }, [_vm._v("Eliminar")])], 1)], 1)], 1)];
       }
     }], null, true)
-  }), _vm._v(" "), _c("AtenderReporte", {
+  }), _vm._v(" "), _vm.items.length > 0 && _vm.showSelectReport ? _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-switch", {
+    staticClass: "mt-1",
+    attrs: {
+      dense: "",
+      inset: "",
+      "true-value": "1",
+      "false-value": "0",
+      label: "Bloqueado",
+      "hide-details": "auto",
+      disabled: _vm.verificaReportes
+    },
+    on: {
+      change: function change($event) {
+        return _vm.updatePaciente(_vm.Reportado);
+      }
+    },
+    model: {
+      value: _vm.Reportado,
+      callback: function callback($$v) {
+        _vm.Reportado = $$v;
+      },
+      expression: "Reportado"
+    }
+  })], 1) : _vm._e(), _vm._v(" "), _c("AtenderReporte", {
     ref: "AtenderReporte",
     on: {
       saveData: _vm.saveData

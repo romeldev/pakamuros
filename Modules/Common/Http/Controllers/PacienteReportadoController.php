@@ -30,7 +30,7 @@ class PacienteReportadoController extends Controller
     public function historialPaciente(Request $request ){
         //dd( $request->AllRecords);
         $idPaciente = $request->IdPaciente;
-        $estado = strtolower($request->AllRecords) == 'true' ? [1,2,3] : [1];
+        $estado = strtolower($request->AllRecords) == 'true' ? [1,2,3] : [1,3];
         $historial = PacienteReportado::where('IdPaciente',$idPaciente)
                                         ->whereIn('Estado',$estado)
                                         ->get();

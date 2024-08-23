@@ -31,7 +31,8 @@ class PacienteReportado extends ModelBase {
         'IdUsuarioAutoriza' => 'integer',
         'IdUsuarioResuelve' => 'integer',
         'FechaRegistro'     => 'datetime',
-        'FechaResolucion'   => 'datetime'
+        'FechaResolucion'   => 'datetime',
+        'Estado' => 'integer'
     ];
 
     public function paciente()

@@ -57,6 +57,18 @@
                                     {{ paciente.DireccionDomicilio }}
                                 </v-col>
                             </v-row>
+                            <v-row class="ml-1">
+                                <v-col class="pt-0" cols="12" v-if="paciente.Reportado">
+                                    <v-chip
+                                        text-color="white"
+                                        small
+                                        label
+                                        color="pink"
+                                        >
+                                        REPORTADO
+                                    </v-chip>
+                                </v-col>
+                            </v-row>
                         </v-card>
                     </v-col>
                     <template v-if="paciente">
@@ -153,6 +165,7 @@ export default {
                 { text: 'Resuelve', value: 'UsuarioResuelve' },
                 { text: 'Respuesta', value: 'Respuesta' },
                 { text: 'Estado', value: 'Estado', width: 100, align: 'center' },
+                { text: '', value: 'Atender' },
                 { text: '', value: 'actions' },
             ],
         }

@@ -403,13 +403,14 @@
                 </v-tab-item>
                 <v-tab-item>
                     <v-col cols="12">
-                            <ReporteBloqueoPaciente v-if="form.IdPaciente" ref="reportePaciente" 
-                                :IdPaciente="form.IdPaciente"
-                                :headers="headersReporte"
-                                @getPaciente="setPaciente"
-                                :allRecords="false" 
-                                 />
-                        </v-col>
+                        <ReporteBloqueoPaciente v-if="form.IdPaciente" ref="reportePaciente" 
+                            :IdPaciente="form.IdPaciente"
+                            :headers="headersReporte"
+                            @getPaciente="setPaciente"
+                            :allRecords="false"
+                            :showSelectReport="true" 
+                        />
+                    </v-col>
                 </v-tab-item>
                 </v-tabs-items>
             </v-card-text>

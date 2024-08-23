@@ -154,6 +154,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         align: 'center'
       }, {
         text: '',
+        value: 'Atender'
+      }, {
+        text: '',
         value: 'actions'
       }]
     };
@@ -974,7 +977,21 @@ var render = function render() {
     staticClass: "pt-0 pb-1"
   }, [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Domicilio:")]), _vm._v("\n                                " + _vm._s(_vm.paciente.DireccionDomicilio) + "\n                            ")])], 1)], 1) : _vm._e()], 1), _vm._v(" "), _vm.paciente ? [_c("v-col", {
+  }, [_vm._v("Domicilio:")]), _vm._v("\n                                " + _vm._s(_vm.paciente.DireccionDomicilio) + "\n                            ")])], 1), _vm._v(" "), _c("v-row", {
+    staticClass: "ml-1"
+  }, [_vm.paciente.Reportado ? _c("v-col", {
+    staticClass: "pt-0",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-chip", {
+    attrs: {
+      "text-color": "white",
+      small: "",
+      label: "",
+      color: "pink"
+    }
+  }, [_vm._v("\n                                    REPORTADO\n                                ")])], 1) : _vm._e()], 1)], 1) : _vm._e()], 1), _vm._v(" "), _vm.paciente ? [_c("v-col", {
     attrs: {
       cols: "6"
     }
@@ -1853,16 +1870,7 @@ var render = function render() {
     }
   }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-account-search")]), _vm._v("\n                Reportar Paciente\n            ")], 1), _vm._v(" "), _c("ReportarPaciente", {
     ref: "ReportarPaciente"
-  })], 1) : _vm._e(), _vm._v(" "), _c("v-list-item", {
-    on: {
-      click: function click($event) {
-        $event.preventDefault();
-        return _vm.$refs.Historia.open();
-      }
-    }
-  }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-account-search")]), _vm._v("\n                Historia\n            ")], 1), _vm._v(" "), _c("HistoriaClinicaDeprecated", {
-    ref: "Historia"
-  })], 1)], 1)], 1);
+  })], 1) : _vm._e()], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
