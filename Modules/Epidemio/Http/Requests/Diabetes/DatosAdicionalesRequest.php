@@ -11,8 +11,9 @@ class DatosAdicionalesRequest extends FormRequest
         $rules = [
             'IdMedicoTratante'    => 'required',
             'CmpMedicoTratante'    => 'required',
-            'IdUsuarioCompleto'    => 'required',
-            'ColegioUsuario'    => 'required',
+            'IdProfesionalCompleto'    => 'required',
+            'IdColegioProfCompleto'    => 'required',
+            'ColegiaturaProf'    => 'required',
             'Observaciones'    => 'nullable',
         ];
         return $rules;
@@ -23,8 +24,8 @@ class DatosAdicionalesRequest extends FormRequest
         return [
             'IdMedicoTratante'    => 'Médico tratante',
             'CmpMedicoTratante'    => 'CMP Médico tratante',
-            'IdUsuarioCompleto'    => 'Usuario completo',
-            'ColegioUsuario'    => 'Colegio de usuario',
+            'IdProfesionalCompleto'    => 'Profesional completo',
+            'ColegiaturaProf'    => 'Colegiatura profesional',
             'Observaciones'    => 'Observaciones',
         ];
     }

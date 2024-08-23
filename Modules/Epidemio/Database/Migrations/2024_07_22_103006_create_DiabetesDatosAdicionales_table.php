@@ -18,8 +18,9 @@ class CreateDiabetesDatosAdicionalesTable extends Migration
             $table->foreignId('IdSeguimiento')->constrained('DiabetesSeguimientos', 'IdSeguimiento');
             $table->unsignedBigInteger('IdMedicoTratante');
             $table->text('CmpMedicoTratante');
-            $table->unsignedBigInteger('IdUsuarioCompleto');
-            $table->text('ColegioUsuario');
+            $table->unsignedBigInteger('IdProfesionalCompleto');
+            $table->unsignedBigInteger('IdColegioProfCompleto');
+            $table->text('ColegiaturaProf');
             $table->boolean('PuedeEnviar')->default(true);
             $table->longText('Observaciones')->nullable();
             $table->timestamps();

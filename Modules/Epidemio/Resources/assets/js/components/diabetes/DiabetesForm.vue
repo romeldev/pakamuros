@@ -264,8 +264,9 @@ export default {
                 IdSeguimiento: null,
                 IdMedicoTratante: null,
                 CmpMedicoTratante: null,
-                IdUsuarioCompleto: null,
-                ColegioUsuario: null,
+                IdProfesionalCompleto: null,
+                IdColegioProfCompleto: null,
+                ColegiaturaProf: null,
                 PuedeEnviar: false,
                 Observaciones: null,
             }

@@ -13,6 +13,7 @@ use Modules\Epidemio\Models\Diabetes\TipoCaso;
 use Modules\Epidemio\Models\Diabetes\TipoDiabetes;
 use Modules\Epidemio\Models\Diabetes\TipoSeguro;
 use App\SIGH\Models\Maestra\Pais;
+use Modules\Common\Models\HisColegio;
 use Modules\Common\Models\Parametro;
 use Modules\Maestro\Models\TipoSexo;
 
@@ -43,6 +44,7 @@ class CommonController extends Controller
         $meta['TiposSeguros'] = TipoSeguro::DisplaySelect();
         $meta['DocumentosIdent'] = TipoDocIdentidad::DisplaySelect();
         $meta['GradosInstruccion'] = GradoInstruccion::DisplaySelect();
+        $meta['HisColegios'] = HisColegio::DisplaySelect();
 
         return response()->json($meta);
     }

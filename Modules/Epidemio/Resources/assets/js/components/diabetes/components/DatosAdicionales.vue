@@ -10,7 +10,7 @@
                 <v-col cols="6">
                     <v-row dense>
                         <v-col cols="12">
-                            <v-select label="MEDICO TRATANTE" hide-details="auto" v-model="data.IdMedicoTratante"
+                            <v-autocomplete label="MEDICO TRATANTE" hide-details="auto" v-model="data.IdMedicoTratante"
                                 :items="medicos" @change="changeMedico()"
                                 :error-messages="errors.get('IdMedicoTratante')" :readonly="readonly || busy" dense
                                 outlined />
@@ -31,14 +31,20 @@
                 <v-col cols="6">
                     <v-row dense>
                         <v-col cols="12">
-                            <v-select label="PROFESIONAL COMPLETO LA FICHA" hide-details="auto"
-                                v-model="data.IdUsuarioCompleto" :items="medicos" @change="changeMedicoCompleto()"
-                                :error-messages="errors.get('IdUsuarioCompleto')" :readonly="readonly || busy" dense
+                            <v-autocomplete label="PROFESIONAL COMPLETO LA FICHA" hide-details="auto"
+                                v-model="data.IdProfesionalCompleto" :items="medicos" @change="changeProfesionalCompleto()"
+                                :error-messages="errors.get('IdProfesionalCompleto')" :readonly="readonly || busy" dense
                                 outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Colegio" hide-details="auto" v-model="data.ColegioUsuario"
-                                v-mask="'###############'" :error-messages="errors.get('ColegioUsuario')"
+                            <v-autocomplete label="COLEGIO PROF.(HIS)" hide-details="auto"
+                                v-model="data.IdColegioProfCompleto" :items="colegios"
+                                :error-messages="errors.get('IdColegioProfCompleto')" :readonly="readonly || busy" dense
+                                outlined />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-text-field label="COLEGIATURA PROF" hide-details="auto" v-model="data.ColegiaturaProf"
+                                v-mask="'###############'" :error-messages="errors.get('ColegiaturaProf')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                     </v-row>
@@ -79,6 +85,7 @@ export default {
     computed: {
         ...mapState({
             medicos: state => state.repo.maestras.medicos || [],
+            colegios: state => state.epidemio.diabetes.meta.HisColegios || [],
         }),
     },
     methods: {
@@ -89,11 +96,15 @@ export default {
             this.data.CmpMedicoTratante = medico.Colegiatura
 
         },
-        changeMedicoCompleto() {
-            let medico = this.medicos.find(m => m.value === this.data.IdUsuarioCompleto)
-            this.data.ColegioUsuario = null;
+        changeProfesionalCompleto() {
+            let medico = this.medicos.find(m => m.value === this.data.IdProfesionalCompleto)
+            this.data.ColegiaturaProf = null;
+            this.data.IdColegioProfCompleto = null;
+            this.data.ColegiaturaProf = null;
             if (!medico) return;
-            this.data.ColegioUsuario = medico.Colegiatura
+            this.data.ColegiaturaProf = medico.Colegiatura
+            this.data.IdColegioProfCompleto = medico.IdColegioHIS
+            this.data.ColegiaturaProf = medico.Colegiatura
 
         },
         async onSave() {

@@ -18,8 +18,9 @@ class DatosAdicionalesShowResource extends JsonResource
             'IdSeguimiento' => $this->IdSeguimiento,
             'IdMedicoTratante' => $this->IdMedicoTratante,
             'CmpMedicoTratante' => $this->CmpMedicoTratante,
-            'IdUsuarioCompleto' => $this->IdUsuarioCompleto,
-            'ColegioUsuario' => $this->ColegioUsuario,
+            'IdProfesionalCompleto' => $this->IdProfesionalCompleto,
+            'IdColegioProfCompleto' => $this->IdColegioProfCompleto,
+            'ColegiaturaProf' => $this->ColegiaturaProf,
             'PuedeEnviar' => $this->PuedeEnviar,
             'Observaciones' => $this->Observaciones,
         ];

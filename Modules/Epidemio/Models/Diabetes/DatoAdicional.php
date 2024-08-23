@@ -15,8 +15,9 @@ class DatoAdicional extends ModelBase
         'IdSeguimiento',
         'IdMedicoTratante',
         'CmpMedicoTratante',
-        'IdUsuarioCompleto',
-        'ColegioUsuario',
+        'IdProfesionalCompleto',
+        'IdColegioProfCompleto',
+        'ColegiaturaProf',
         'PuedeEnviar',
         'Observaciones',
     ];
@@ -24,7 +25,8 @@ class DatoAdicional extends ModelBase
     protected $casts = [
         'IdSeguimiento' => 'integer',
         'IdMedicoTratante' => 'integer',
-        'IdUsuarioCompleto' => 'integer',
+        'IdProfesionalCompleto' => 'integer',
+        'IdColegioProfCompleto' => 'integer',
         'PuedeEnviar' => 'boolean',
     ];
 
@@ -41,8 +43,9 @@ class DatoAdicional extends ModelBase
     {
         $this->IdMedicoTratante     = $request->IdMedicoTratante;
         $this->CmpMedicoTratante    = $request->CmpMedicoTratante;
-        $this->IdUsuarioCompleto    = $request->IdUsuarioCompleto;
-        $this->ColegioUsuario       = $request->ColegioUsuario;
+        $this->IdProfesionalCompleto    = $request->IdProfesionalCompleto;
+        $this->IdColegioProfCompleto    = $request->IdColegioProfCompleto;
+        $this->ColegiaturaProf       = $request->ColegiaturaProf;
         $this->PuedeEnviar          = $request->PuedeEnviar;
         $this->Observaciones        = $request->Observaciones;
         $this->save();
