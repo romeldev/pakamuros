@@ -102,8 +102,6 @@ class DiabetesController extends Controller
     {
         $request->merge(['IdCuentaAtencion' => $cuenta->IdCuentaAtencion]);
         $record = $cuenta->seguimientoDiabetes->saveData($request);
-        $cuenta->seguimientoDiabetes->Enviado = 0;
-        $cuenta->seguimientoDiabetes->save();
         event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(SeguimientoShowResource::make($record));
     }
@@ -111,8 +109,6 @@ class DiabetesController extends Controller
     public function captacion(CaptacionRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->captacion->saveData($request);
-        $cuenta->seguimientoDiabetes->Enviado = 0;
-        $cuenta->seguimientoDiabetes->save();
         event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(CaptacionShowResource::make($record));
     }
@@ -120,8 +116,6 @@ class DiabetesController extends Controller
     public function laboratorio(LaboratorioRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->laboratorio->saveData($request);
-        $cuenta->seguimientoDiabetes->Enviado = 0;
-        $cuenta->seguimientoDiabetes->save();
         event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(LaboratorioShowResource::make($record));
     }
@@ -129,8 +123,6 @@ class DiabetesController extends Controller
     public function comorbilidad(ComorbilidadRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->comorbilidad->saveData($request);
-        $cuenta->seguimientoDiabetes->Enviado = 0;
-        $cuenta->seguimientoDiabetes->save();
         event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(ComorbilidadShowResource::make($record));
     }
@@ -138,8 +130,6 @@ class DiabetesController extends Controller
     public function complicacion(ComplicacionRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->complicacion->saveData($request);
-        $cuenta->seguimientoDiabetes->Enviado = 0;
-        $cuenta->seguimientoDiabetes->save();
         event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(ComplicacionShowResource::make($record));
     }
@@ -147,8 +137,6 @@ class DiabetesController extends Controller
     public function tratamiento(TratamientoRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->tratamiento->saveData($request);
-        $cuenta->seguimientoDiabetes->Enviado = 0;
-        $cuenta->seguimientoDiabetes->save();
         event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(TratamientoShowResource::make($record));
     }
@@ -156,8 +144,6 @@ class DiabetesController extends Controller
     public function datosAdicionales(DatosAdicionalesRequest $request, EpiCuentaAtencion $cuenta)
     {
         $record = $cuenta->seguimientoDiabetes->datosAdicionales->saveData($request);
-        $cuenta->seguimientoDiabetes->Enviado = 0;
-        $cuenta->seguimientoDiabetes->save();
         event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(DatosAdicionalesShowResource::make($record));
     }
