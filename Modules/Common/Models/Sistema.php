@@ -131,6 +131,15 @@ class Sistema extends ModelSIGH {
     {
         $this->updateValue('PKCENTER.URL', $request->Url);
         $this->updateValue('PKCENTER.TOKEN', $request->Token);
+
+        $oldClient = (array) $this->getValue('PKCENTER.OAUTH_CLIENT_SERVER');
+        $newClient = json_decode($request->OAuthClientServer, true);
+        $change = $oldClient!==$newClient;
+
+        $this->updateValue('PKCENTER.OAUTH_CLIENT_SERVER', json_encode($newClient));
+        if($change) {
+            $this->updateValue('PKCENTER.OAUTH_CLIENT_SERVER_TOKEN', null);
+        }
     }
 
     public function saveArfsis($request)
@@ -223,9 +232,16 @@ class Sistema extends ModelSIGH {
 
     public function getPkCenterAttribute()
     {
+        $client = $this->getValue('PKCENTER.OAUTH_CLIENT_SERVER');
+        $token = $this->getValue('PKCENTER.OAUTH_CLIENT_SERVER_TOKEN');
+
         return (object)[
             'Url' => $this->getValue('PKCENTER.URL'),
             'Token' => $this->getValue('PKCENTER.TOKEN'),
+            'OAuthClientServer' => $client,
+            'OAuthClientServerToken' => $token,
+            // 'OAuthClientServer' => json_decode($client, true),
+            // 'OAuthClientServerToken' => json_decode($token, true),
         ];
     }
 
