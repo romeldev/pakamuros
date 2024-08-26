@@ -42,7 +42,7 @@ class AddGeneraOrdenVConsultoriosView extends Migration
                 UsaModuloOdontologico,
                 GeneraFuaEnBuzon,
                 SincronizaLab,
-                CondicionMaterna,
+                CondicionMaterna
                 -- GeneraOrden ( ya que la columan aun no existe)
             FROM
                 dbo.Servicios'
