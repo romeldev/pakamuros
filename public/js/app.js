@@ -213170,7 +213170,7 @@ var render = function render() {
       textTag: _vm.title,
       filter: "",
       clearable: "",
-      crud: _vm.$can("Ventas", "A")
+      crud: _vm.$can(_vm.permissions, "A")
     },
     on: {
       "click:search": function clickSearch($event) {
@@ -213820,7 +213820,7 @@ var render = function render() {
       textTag: _vm.title,
       filter: "",
       clearable: "",
-      crud: _vm.$can("Ventas", "A")
+      crud: _vm.$can(_vm.permissions, "A")
     },
     on: {
       "click:search": function clickSearch($event) {
@@ -215392,7 +215392,7 @@ var render = function render() {
       textTag: _vm.title,
       filter: "",
       clearable: "",
-      crud: _vm.$can("Ventas", "A")
+      crud: _vm.$can(_vm.permissions, "A")
     },
     on: {
       "click:search": function clickSearch($event) {

@@ -1,8 +1,9 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
-                clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
+            <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
+                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
+                @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
@@ -10,7 +11,7 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
-                        v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                            v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
@@ -27,8 +28,8 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
-                :filters="form" @dblclick:row="ticket">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions :filters="form"
+                @dblclick:row="ticket">
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
@@ -97,7 +98,7 @@ export default {
             let url = `${this.apiUrl}/${item.IdSeguimiento}/ticket`
             this.$refs.PrintTicket.open(url)
         },
-        async onPrint(mode){
+        async onPrint(mode) {
             await this.$refs.PrintTicket.onPrint(mode)
         }
     },
