@@ -86,6 +86,8 @@ use Modules\Facturacion\Models\PartidaPresupuestal;
 use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Servicio as CommonServicio;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Facturacion\Models\CatalogoServicioSeccion;
@@ -103,15 +105,18 @@ use Modules\Refcon\Models\Especialidad as EspecialidadRefcon;
 use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
 use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\Models\Maestra\EstadoCama;
+use App\SIGH\Models\Maestra\TipoCama;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\RptIndicador;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
-    
+
     public function index(Request $request)
     {
         $func = $request->service;
@@ -281,7 +286,7 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
 
         return response()->json($meta);
     }
@@ -384,9 +389,15 @@ class CommonController extends Controller
             ->when($request->Parametro, function ($q, $value) {
                 $value = trim($value);
                 return $q->where(function ($q) use ($value) {
-                    $q->where('Nombre', 'like', "%$value%")
+                    $q->where('Nombre', 'like', "$value%")
                         ->orWhere('Codigo', 'like', "%$value%");
                 });
+            })
+            ->when($request->Codigo, function ($q, $value) {
+                return $q->where('Codigo', trim($value));
+            })
+            ->when($request->withMov, function ($q, $value) {
+                return $q->whereHas('movimientosDetalles');
             });
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
@@ -722,6 +733,18 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    public function getMetaDocIdentidad(Request $request)
+    {
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function ($item) {
+            return [
+                'value' => $item->IdDocIdentidad,
+                'text' => $item->Descripcion
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+    }
+
     public function getMetaSignosVitalesForm($request)
     {
         $data['valoresNormales'] = TriajeValorNormal::all();
@@ -969,10 +992,74 @@ class CommonController extends Controller
     }
 
 
-    public function getMetaAuditoriaList($request)
+    private function getMetaAuditoriaList($request)
     {
         $data['empleados'] = Empleado::displaySelect();
 
         return response()->json(['data' => $data]);
+    }
+
+    public function metaIndicadores($request)
+    {
+        $data['indicadores'] = RptIndicador::with(['Tipo'])->where('Activo', 1)->get();
+
+        return response()->json($data);
+    }
+
+    private function getMetaEnfermeroForm(Request $request)
+    {
+        $idTipoEmpleado = 19;
+
+        // Consulta para obtener los empleados con IdTipoEmpleado = 19 y la descripción de tipoEmpleado
+        $enfermeros = Empleado::where('Empleados.IdTipoEmpleado', $idTipoEmpleado)
+            ->join('TiposEmpleado', 'Empleados.IdTipoEmpleado', '=', 'TiposEmpleado.IdTipoEmpleado')
+            ->orderBy('Empleados.ApellidoPaterno', 'desc')
+            ->select(
+                'Empleados.IdEmpleado as value',
+                DB::raw("CONCAT(Empleados.ApellidoPaterno, ' ', Empleados.ApellidoMaterno, ' ', Empleados.Nombres) as text")
+            )
+            ->get();
+
+        return response()->json(['enfermeros' => $enfermeros]);
+    }
+
+    public function getMetaCamaForm($request)
+    {
+        $servicios = CommonServicio::with('TipoServicio')->has('Camas')->orderBy('Nombre')->get();
+
+        $tiposServicios = $servicios->pluck('TipoServicio')->unique()->values();
+
+
+        $data['estados'] = EstadoCama::orderBy('Descripcion')->get()->map(function($item) {
+            return [
+                'IdEstado' => $item->IdEstadoCama,
+                'Descripcion' => $item->Descripcion,
+                'Color' => $item->Color,
+            ];
+        });
+
+        $data['tipos'] = TipoCama::orderBy('Descripcion')->get()->map(function($item) {
+            return [
+                'IdTipo' => $item->IdTipoCama,
+                'Descripcion' => $item->Descripcion,
+            ];
+        });
+
+        $data['servicios'] = $servicios->map(function($item) {
+            return [
+                'IdServicio' => $item->IdServicio,
+                'Nombre' => $item->Nombre,
+                'IdTipoServicio' => $item->IdTipoServicio,
+            ];
+        });
+
+        $data['tiposServicios'] = $tiposServicios->map(function($item) {
+            return [
+                'IdTipoServicio' => $item->IdTipoServicio,
+                'Descripcion' => $item->Descripcion,
+            ];
+        });
+
+        return response()->json($data);
     }
 }

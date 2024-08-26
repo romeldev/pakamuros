@@ -43,7 +43,7 @@ class RecetaFarmGlobResource extends JsonResource
                 'IdFuentaFinanciamiento' => $this->Atencion->idFuenteFinanciamiento,
             ],
 
-            'Detalles' => $this->Detalles->map(function($detalle){
+            'Detalles' => $this->Detalles->map(function ($detalle) {
                 return [
                     'IdItem' => $detalle->idItem,
                     'Cantidad' => $detalle->CantidadPedida,
@@ -62,7 +62,16 @@ class RecetaFarmGlobResource extends JsonResource
                     'CodigoNombre' => $detalle->Item->CodigoNombre,
                     'Nombre' => $detalle->Item->Nombre,
                     'Codigo' => $detalle->Item->Codigo,
-                    'SaldosFarm' => $detalle->Item->saldosFarm,
+                    'SaldosFarm' => $detalle->Item->saldosFarm->map(function ($row) {
+                        return [
+                            'IdTipoSalidaBienInsumo' => $row->IdTipoSalidaBienInsumo,
+                            'Precio' => $row->Precio,
+                            'cantidad' => $row->cantidad,
+                            'idAlmacen' => $row->idAlmacen,
+                            'Almacen' => $row->Almacen->descripcion,
+                            'idProducto' => $row->idProducto,
+                        ];
+                    }),
                     // 'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
                     // 'Diagnostico' => $detalle->diagnostico->Descripcion,
 

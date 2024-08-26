@@ -155,7 +155,7 @@ class CommonController extends Controller
 
     public function getMetaMovimientoHCForm(){
         $meta['motivoMovimiento']       = MotivoMovimientoHistoria::displaySelect();
-        $meta['servicio']               = Consultorio::where('idEstado',1)->displaySelect();
+        $meta['servicios']               = Consultorio::where('idEstado',1)->displaySelect();
         $meta['empleado']               = [
                                             [
                                                 'value' => auth()->user()->IdEmpleado,

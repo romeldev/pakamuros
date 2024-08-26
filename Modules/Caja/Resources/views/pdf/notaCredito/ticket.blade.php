@@ -51,6 +51,11 @@
                 </td>
             </tr>
         @endif
+        <tr>
+            <td colspan="2">
+                <span class="font-size-11">Motivo: {{ $devolucion->motivo }}</span>
+            </td>
+        </tr>
     </table>
 
     <table width="100%" style="page-break-inside: auto!important;" class="no-collapse">

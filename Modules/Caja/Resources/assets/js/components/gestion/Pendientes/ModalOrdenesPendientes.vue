@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="showModal" persistent width="70rem">
+    <v-dialog v-model="showModal" persistent width="80rem">
         <v-card>
             <v-btn elevation="0" x-small @click="close()" color="error" title="Cerrar" fab absolute right
                 style="right: 1px;top: 1px;">
@@ -36,13 +36,13 @@
                 <v-tab>Servicios</v-tab>
             </v-tabs>
             <v-tabs-items v-model="tab">
-                <v-tab-item>
+                <v-tab-item class="scroll">
                     <v-card>
                         <PendientePagoFarm eager :filters="filters" ref="pendientePagoFarmRef"
                             @click:row="readData($event, 'F')" />
                     </v-card>
                 </v-tab-item>
-                <v-tab-item>
+                <v-tab-item class="scroll">
                     <PendientePagoService eager :filters="filters" ref="pendientePagoFarmServiceRef"
                         @click:row="readData($event, 'S')" />
                 </v-tab-item>
@@ -110,5 +110,9 @@ export default {
     },
 };
 </script>
-
-<style></style>
+<style scoped>
+.scroll {
+    height: calc(80vh - 64px - 96px - 32px);
+    overflow-y: auto;
+}
+</style>

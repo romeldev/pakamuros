@@ -1,15 +1,20 @@
 <template>
-    <div>
-        <Procedimientos
-            :readonly="!ateCeEditable"
-            :IdAtencion="atencion.IdAtencion"
-            :diagnosticos="diagnosticos"
-            :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
-            :IdPuntoCarga="atencion.IdPuntoCargaSI"
-            :items="procedimientos"
-            :atencion="atencion"            
-        />
-    </div>
+    <v-row>
+        <v-col cols="12">
+            <Procedimientos
+                :readonly="!ateCeEditable"
+                :IdAtencion="atencion.IdAtencion"
+                :diagnosticos="diagnosticos"
+                :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                :IdPuntoCarga="atencion.IdPuntoCargaSI"
+                :items="procedimientos"
+                :atencion="atencion"
+                :IdClasificacionDx="1"
+                :HisProgramas="atencion.HisProgramas"            
+            />
+        </v-col>
+
+    </v-row>
 </template>
 
 <script>
@@ -28,8 +33,6 @@ export default {
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             procedimientos: (state) => state.externa.atencion.procedimientos,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
-
-
             
         }),
     },

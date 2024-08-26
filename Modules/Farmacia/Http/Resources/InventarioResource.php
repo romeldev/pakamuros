@@ -43,20 +43,12 @@ class InventarioResource extends JsonResource
             'idInventario' => $this->idInventario,
             'idCabecera'=> $this->idCabecera,
             'idProducto' => $this->idProducto,
-         //   'codigo'=>$this->catalogoBienInsumo->Codigo,
-        //    'nombreProducto'=>$this->catalogoBienInsumo->Nombre,
             'Cantidad' => $this->Cantidad,
-         //   'nombreProducto' => $this->catalogoBienInsumo->Nombre,
-            
-           // 'codigo' => $this->catalogoBienInsumo->Codigo,
-         //   'tipoSalida' => $this->catalogoBienInsumo->idTipoSalidaBienInsumo,
-         
             'Precio' => $this->Precio,
             'Total' => $this->Total,
             'CantidadSaldo' => $this->CantidadSaldo,
             'CantidadFaltante' => $this->CantidadFaltante,
             'CantidadSobrante' => $this->CantidadSobrante,
-           // 'nombreProducto' => $this->catalogoBienInsumo->Nombre,
            ];
        }
 

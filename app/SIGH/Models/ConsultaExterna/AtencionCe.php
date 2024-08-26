@@ -8,7 +8,7 @@ use App\SIGH\Models\Common\Paciente;
 
 class AtencionCe extends ModelEXT {
 
-    protected $table = 'atencionesCe';
+    protected $table = 'SIGH_EXTERNA.dbo.atencionesCE';
 
     protected $primaryKey = 'idAtencion';
 
@@ -164,5 +164,21 @@ class AtencionCe extends ModelEXT {
             }
         }
         return trim($value);
+    }
+
+
+    public function getSignosVitalesDescripcionAttribute()
+    {
+        $parts = [
+            'PA: '.$this->TriajePresion.' mmHg',
+            'FC: '.$this->TriajeFrecCardiaca.' mmHg',
+            'FR: '.$this->TriajeFrecRespiratoria.' l.p.m',
+            'SpO₂: '.$this->TriajeSaturacion.' %',
+            'T°: '.$this->TriajeTemperatura.' °C',
+            'P: '.$this->TriajePeso.' kg',
+            'T: '.$this->TriajeTalla.' cm',
+        ];
+
+        return implode(' | ', $parts);
     }
 }

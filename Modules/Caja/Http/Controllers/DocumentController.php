@@ -28,18 +28,40 @@ use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Farmacia\Models\Saldo;
 use Modules\Farmacia\Models\SaldoDetallado;
 use Modules\Farmacia\Models\TipoDocumento;
+use App\Models\Parametros;
 
 class DocumentController extends Controller
 {
     public function store(ComprobanteStoreRequest $request)
     {
         $totalDetalles = array_sum(array_column($request->detalles, 'Total'));
+        $totalCal = $totalDetalles - ($request->PagoCuenta ?? 0);
+        $totalCal -= ($request->Exoneraciones ?? 0);
+        $totalCal = round($totalCal, 2);
+        //calc igv
+        $igv = (float)Parametros::findKey('FACTURACION.IGV');
+        $igv = $igv ?? 0;
+        $igv_medicamento = (float)Parametros::findKey('FACTURACION.IGV_MEDICAMENTO');
+        $igv_medicamento = $igv_medicamento ?? 0;
+        $igvCal = $totalCal * $igv;
+        if (isset($request->IdPreventa) && $request->IdPreventa > 0) {
+            $igvCal = $totalCal * $igv_medicamento;
+        }
+        $igvCal = round($igvCal, 2);
+        $subTotal = $totalCal - $igvCal;
+        $subTotal = round($subTotal, 2);
+        $request->merge([
+            'SubTotal' => $subTotal,
+            'IGV' => $igvCal,
+            'Total' => $totalCal,
+        ]);
+
         $exoneracion_total = $request->Exoneraciones ?? 0;
         $esExonerado = ($totalDetalles - $exoneracion_total) === 0;
         if ((float)$request->Total == 0 && !$esExonerado) {
             throw new \Exception("No se puede registrar un comprobante con total igual a 0");
         }
-        if ((float)$request->Total < 0 ) {
+        if ((float)$request->Total < 0) {
             throw new \Exception("No se puede registrar un comprobante con total menor a 0");
         }
         $serie = $request->NroSerie;
@@ -103,8 +125,11 @@ class DocumentController extends Controller
                 $farMov->save();
                 /* DETALLES */
                 $prod_ids = array_column($detalles, 'IdProducto');
-                $all_saldos = SaldoDetallado::whereProductoIn($prod_ids)->whereAlmacen($request->idFarmacia)
-                    ->WhereHasSaldo()->lockForUpdate()->get();
+                $all_saldos = SaldoDetallado::whereProductoIn($prod_ids)
+                    ->whereAlmacen($request->idFarmacia)
+                    // ->WhereHasSaldo()
+                    ->lockForUpdate()
+                    ->get();
                 foreach ($detalles as &$detalle) {
                     //find saldos
                     $saldos = $all_saldos->where('idProducto', $detalle['IdProducto']);
@@ -144,11 +169,20 @@ class DocumentController extends Controller
                 $factControl->save();
             } elseif ($request->IdOrdenPago) {
                 $IdOrdenPago = $request->IdOrdenPago;
-                $ordenSrv = FactOrdenServicio::with('servicioPago.pagos', 'paciente', 'atencion')->pendientePago()
+                $ordenSrv = FactOrdenServicio::with('servicioPago.pagos', 'paciente', 'atencion')
+                    // ->PendientePago()
                     ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
                         $q->where('idOrdenPago', $IdOrdenPago);
                     })
-                    ->orderByDesc('FechaCreacion')->first();
+                    ->orderByDesc('FechaCreacion')
+                    ->first();
+                if (!$ordenSrv) {
+                    throw new \Exception("No existe una orden con el numero ingresado", 1);
+                }
+                if ($ordenSrv->servicioPago->idComprobantePago && !$ordenSrv->PorPagar) {
+                    $comprobante = $ordenSrv->servicioPago->comprobantePago;
+                    throw new \Exception("La orden tienen un comprobante activo ($comprobante->ComprobanteFMT)", 1);
+                }
                 //FactOrdenServicioPagosModificar
                 $srvPago = $ordenSrv->servicioPago;
                 $srvPago->idComprobantePago = $comprobante->IdComprobantePago;
@@ -246,9 +280,10 @@ class DocumentController extends Controller
             $saldos = $detalle['saldos'];
             $stock_total = $saldos->sum('Cantidad');
             if ($stock_total < $detalle['Cantidad']) {
-                throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}");
+                throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}, stock actual {$stock_total}");
             }
             $cantOriginal = $detalle['Cantidad'];
+            $saldos = $saldos->where("Cantidad", ">", 0);
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
                 $farmMovDet = new FarmMovimientoDetalle();

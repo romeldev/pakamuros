@@ -84,6 +84,7 @@
                 </template>
             </CDataTable>
             <CPrintTicket ref="PrintTicket" />
+            <ModalProductoVencido ref="ProductoVencido" />
         </v-card-text>
     </v-card>
 </template>
@@ -96,7 +97,7 @@ export default {
         apiUrl: "/farmacia/almacen/nota/ingreso",
         title: "NOTA-INGRESO-ALMACEN",
         icon: "mdi-auto-download",
-        permissions: "NIF",
+        permissions: "NI",
         form: new Form({
             almacenId: null,
             conceptoId: null,

@@ -10,8 +10,9 @@
 
         :IdEvolucion="evolucion.IdEvolucion"
 
-        :readMode="!esEvolucionActual"
+        :readMode="!evoEmEditable"
         :IdFarmacia="_IdFarmacia"
+        :evoluciones="evoluciones"
     />
 </template>
 
@@ -53,12 +54,6 @@ export default {
         ...mapGetters({
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
-
-        esEvolucionActual(){
-            const esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico
-            const esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
-            return esEvolucionActual && esMedicoDeEvolucion
-        },
 
         _IdFarmacia() {
             const evoServicio =  this.servicios.find(x => x.value == this.evolucion.IdServicio)

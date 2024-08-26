@@ -26,6 +26,9 @@ class ServicePersonData
 
         $res = $client->request('GET', '/api/sunat/consulta/ruc/' . $ruc, $parameters);
         $response = json_decode($res->getBody()->getContents(), true);
+        if (!$response) {
+            throw new \Exception("No se encuentra resultados en la busqueda");
+        }
 
         return $response;
     }

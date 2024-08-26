@@ -42,7 +42,7 @@
                     </tr>
 
                     <tr>
-                        <th>Medico</th>
+                        <th>Médico</th>
                         <td>{{ estanciaIngreso.MedicoRecibe }}</td>
                     </tr>
 
@@ -51,9 +51,8 @@
                         <td>{{ atencion?.Triaje?.MotivoConsulta }}</td>
                     </tr>
 
-
                     <tr>
-                        <th>Diagnosticos</th>
+                        <th>Diagnósticos</th>
                         <td>
                             <ul class="mb-0">
                                 <li
@@ -62,7 +61,6 @@
                                     v-html="`${diagnostico.Codigo} - ${diagnostico.Diagnostico}`"
                                 ></li>
                             </ul>
-
                         </td>
                     </tr>
 
@@ -87,7 +85,7 @@ export default {
 
     data() {
         return {
-            title: 'I.- INFORMACION - INGRESO',
+            title: 'I.- INFORMACIÓN - INGRESO',
 
             countdown: '',
 

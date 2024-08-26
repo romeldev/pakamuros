@@ -81,7 +81,9 @@ class CommonController extends Controller
         $data['tipos_financiamientos'] = TipoFinanciamiento::where('GeneraPago', 1)->DisplaySelect();
 
         $data['tipos_documento'] = FactIdenDoc::DisplaySelect();
-        $data['igv'] = Parametros::find(221)->ValorFloat;
+        // $data['igv'] = Parametros::find(221)->ValorFloat;
+        $data['igv'] = (float)Parametros::findKey('FACTURACION.IGV');
+        $data['igv_medicamento'] = (float)Parametros::findKey('FACTURACION.IGV_MEDICAMENTO');
         $data['serv_social'] = User::Activo()->whereHas('lugaresTrabajoPivot', function ($q) {
             $q->where('idLaboraArea', 4)->where('idLaboraSubArea', 9);
         })->DisplaySelect();
@@ -177,13 +179,24 @@ class CommonController extends Controller
         $date_end = dateFormat($request->date_end);
         $query = null;
         if ($tipo == 'F') {
-            $query = FactOrdenBien::query();
+            $query = FactOrdenBien::with(['preventa']);
         } else {
-            $query =  FactOrdenServicio::query();
+            $query =  FactOrdenServicio::with([
+                'ServicioPago.Pagos',
+                'EstadoFact',
+                'Servicio',
+            ]);
         }
-        $query->with('paciente', 'puntoCarga')->pendientePago()
-            ->whereBetween('FechaCreacion', [$date_start, $date_end])
+        $query->with([
+            'paciente',
+            'puntoCarga'
+        ])
+            ->pendientePago()
+            ->whereDate('FechaCreacion', '>=', $date_start)
+            ->whereDate('FechaCreacion', '<=', $date_end)
             ->orderByDesc('FechaCreacion');
+
+        // dd($query->limit(10)->get()->toArray());
         isset($request->historiaClinica) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroHistoriaClinica', $request->historiaClinica);
         });
@@ -194,7 +207,6 @@ class CommonController extends Controller
         if ($tipo == 'F') {
             return FactOrdenBienResource::collection($query->orderByDesc('idPreventa')->paginate());
         } else {
-            $query->with('servicioPago.pagos', 'servicio');
             return FactOrdenSrvResource::collection($query->paginate());
         }
     }
@@ -217,7 +229,8 @@ class CommonController extends Controller
             }
         } else {
             $query =  FactOrdenServicio::query();
-            $query->with('paciente', 'puntoCarga', 'servicioPago')->pendientePago()
+            $query->with('paciente', 'puntoCarga', 'servicioPago')
+                ->pendientePago()
                 ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
                     $q->where('idOrdenPago', $IdOrdenPago)
                         ->whereNull('idComprobantePago');
@@ -298,31 +311,7 @@ class CommonController extends Controller
         if ($type == 1 || $type == 6) {
             $person = Person::where('number', $number)->whereType($type)->first();
             if (!$person) {
-                $type_str = $type == 1 ? 'dni' : 'ruc';
-                if ($type_str == 'dni') {
-                    $srv_res = WsReniecMQ::basicToPerson($number);
-                } else {
-                    $srv_res = (object)ServicePersonData::ruc( $number);
-                }
-                if ($srv_res->success) {
-                    $data = (object)$srv_res->data;
-                    $person = new Person();
-                    $person->identity_document_type_id = $type;
-                    $person->number = $number;
-                    $trn_name = $data->nombre_completo ?? $data->nombre_o_razon_social;
-                    $person->name = str_replace(',', '', $trn_name);
-                    $person->department_id = $data->ubigeo[0] ?? 0;
-                    $person->province_id = $data->ubigeo[1] ?? 0;
-                    $person->district_id = $data->ubigeo[2] ?? 0;
-                    $person->address = $data->direccion ?? "";
-                    $person->full_address = $data->direccion_completa ?? "";
-                    $person->condition = $data->condicion ?? 'HABIDO';
-                    $person->state = $data->estado ?? 'ACTIVO';
-                    $person->save();
-                    $person->updateProveedor();
-                } else {
-                    throw new \Exception($srv_res->message);
-                }
+                $person = \Modules\Caja\Models\Person::findOrFetch($type, $number);
             }
             return response()->json($person);
         } else {
@@ -338,9 +327,9 @@ class CommonController extends Controller
         ]);
         $atencion = Atencion::with([
             'OrdenesServicios.OrdenServicioPago.ServicioPagos.Item',
+            'OrdenesServicios.OrdenServicioPago.ComprobantePago',
             'PreventasFarm.Detalles',
             'RecetasServ',
-
             'ServicioIngreso.PuntoCarga',
             'DatosAdicionales',
             'SisFua',
@@ -358,10 +347,6 @@ class CommonController extends Controller
             'Procedimientos',
             'EstanciaActual',
         ])
-            // ->whereHas('OrdenesServicios')
-            // ->whereHas('PreventasFarm')
-            // ->whereHas('RecetasServ')
-            // ->where('idFuenteFinanciamiento', 1)
             ->where('IdCuentaAtencion', $cuenta)
             ->first();
         if (!$atencion) {

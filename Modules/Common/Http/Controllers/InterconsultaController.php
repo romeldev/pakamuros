@@ -212,15 +212,24 @@ class InterconsultaController extends Controller
 
     public function report(Interconsulta $interconsulta)
     {
-        $viewHeader = view('reports.common.header')->render();
-        // return $viewHeader;
-
         $view = view('common::reports.interconsulta.report', compact('interconsulta'))->render();
-        // return $view;
+        if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('header-html', $viewHeader);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function formato(Request $request, Interconsulta $interconsulta)
+    {
+        $view = view('common::reports.interconsulta.formato', compact('interconsulta'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }

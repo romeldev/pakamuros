@@ -8,11 +8,16 @@
     $telefono = $datosGenerales->firstWhere('Codigo', 'TELEFONO')->ValorTexto;
     $ruc = $datosGenerales->firstWhere('Codigo', 'RUC_EESS')->ValorTexto;
 
+    $logoHospital = logoHospital('base64');
+    $logoRegion = logoRegion('base64');
+
+
+
 @endphp
     <table width="100%">
         <tr>
             <td width="100px" class="text-center">
-                <img src="{{asset('img/logo/logo-ticket-single.png')}}" alt="logo" height="100px">
+                <img src="{{ $logoHospital }}" alt="logo" height="100px">
             </td>
             <td class="text-center">
                 <span>{{$nombre}}</span> <br>
@@ -21,7 +26,7 @@
                 <span>RUC: {{ $ruc }}</span> <br>
             </td>
             <td width="100px" class="text-center">
-                <img src="{{asset('img/logo/grc.png')}}" alt="logo" height="100px">
+                <img src="{{ $logoRegion }}" alt="logo" height="100px">
             </td>
         </tr>
     </table>

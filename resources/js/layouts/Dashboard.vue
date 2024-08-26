@@ -49,8 +49,8 @@
                         </v-btn>
                     </template>
                     <v-list class="py-0">
-                        <v-menu top offset-x v-for="(grupo, i) in ReportGroups" :key="i" v-if="$canReportGroup(grupo.clave)"
-                            open-on-hover>
+                        <v-menu top offset-x v-for="(grupo, i) in ReportGroups" :key="i"
+                            v-if="$canReportGroup(grupo.clave)" open-on-hover>
                             <template v-slot:activator="{ on, attrs }">
                                 <v-list-item v-bind="attrs" v-on="on" link>
                                     <v-list-item-title>
@@ -88,6 +88,14 @@
                 <!-- Dev -->
             </v-chip>
 
+            <GestionCama ref="GestionCama"/>
+            <v-btn icon @click="$refs.GestionCama.open()" title="Gestión de camas" v-if="$canItem('GestionCama', 'Consultar')">
+                <v-avatar class="orange" size="38">
+                    <v-icon color="white">mdi-bed</v-icon>
+                </v-avatar>
+            </v-btn>
+
+            <MedicamentosStocks ref="MedicamentosStocks" />
             <ConsultaReniec ref="ConsultaReniec" :show-open-btn="false" hide-button-accept />
             <v-btn icon>
                 <v-avatar color="#7e0047" size="38" @click="$refs.ConsultaReniec.open()" title="Buscar Reniec">
@@ -178,12 +186,16 @@ import { reportOptions } from '../config/reports';
 
 import { mapState } from 'vuex';
 
+import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue'
+
+
 export default {
     components: {
         passwordForm,
         navegationDrawerLeft,
         notifications,
         NavegationDrawerRight,
+        GestionCama,
     },
     props: ["user"],
     data() {
@@ -241,8 +253,12 @@ export default {
         }),
     },
 
+    created() {
+        window.addEventListener('keydown', this.handleKeyDown);
+    },
     beforeDestroy() {
         this.finishSocket()
+        window.removeEventListener('keydown', this.handleKeyDown);
     },
 
     methods: {
@@ -251,6 +267,14 @@ export default {
                 const data = e.payload
                 this.$store.commit('printer/SET_CONNECTIONS', data)
             })
+        },
+
+        handleKeyDown(event) {
+            //press F3
+            if (event.keyCode === 114) {
+                this.$refs.MedicamentosStocks.open();
+                event.preventDefault()
+            }
         },
 
         finishSocket() {
@@ -280,6 +304,7 @@ export default {
 
             axios.post("/logout")
                 .then((response) => {
+                    this.$store.commit("farmacia/maestras/SET_SHOW_PRODUCTO_VENCIDO", true);
                     window.location.reload(true);
                 })
                 .catch((error) => {

@@ -4,7 +4,7 @@
             <v-row>
                 <!-- IdCausaExternaMorbilidad -->
                 <v-col cols="12" sm="6">
-                    <v-select dense clearable
+                    <v-select dense outlined clearable
                         :items="causasEm"
                         :label="`Causa externa de morbilidad ${form.IdCausaExternaMorbilidad}`"
                         v-model="form.IdCausaExternaMorbilidad"
@@ -16,7 +16,7 @@
                 </v-col>
                 <!-- IdLugarEvento -->
                 <v-col cols="12" sm="6" v-if="lugar_evento_show">
-                    <v-select dense
+                    <v-select dense outlined
                         label="Lugar del evento"
                         :items="meta.lugar_evento_list"
                         v-model="form.IdLugarEvento"
@@ -27,7 +27,7 @@
                 </v-col>
                 <!-- IdTipoEvento -->
                 <v-col cols="12" sm="6" v-if="tipo_evento_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.tipo_evento_list"
                         label="Tipo de evento"
                         v-model="form.IdTipoEvento"
@@ -38,7 +38,7 @@
                 </v-col>
                 <!-- IdSeguridad -->
                 <v-col cols="12" sm="6" v-if="seguridad_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.seguridad_list"
                         label="IdSeguridad"
                         v-model="form.IdSeguridad"
@@ -49,7 +49,7 @@
                 </v-col>
                 <!-- IdRelacionAgresorVictima -->
                 <v-col cols="12" sm="6" v-if="relacion_agresor_victima_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.relacion_agresor_victima_list"
                         label="Relacion agresor victima"
                         v-model="form.IdRelacionAgresorVictima"
@@ -60,7 +60,7 @@
                 </v-col>
                 <!-- IdClaseAccidente -->
                 <v-col cols="12" sm="6" v-if="clase_accidente_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.clase_accidente_list"
                         label="Clase de accidente"
                         v-model="form.IdClaseAccidente"
@@ -71,7 +71,7 @@
                 </v-col>
                 <!-- IdTipoVehiculo -->
                 <v-col cols="12" sm="6" v-if="clase_accidente_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.tipo_vehiculo_list"
                         label="Tipo de vehiculo"
                         v-model="form.IdTipoVehiculo"
@@ -82,7 +82,7 @@
                 </v-col>
                 <!-- IdTipoTransporte -->
                 <v-col cols="12" sm="6" v-if="tipo_transporte_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.tipo_transporte_list"
                         label="Tipo de transporte"
                         v-model="form.IdTipoTransporte"
@@ -93,7 +93,7 @@
                 </v-col>
                 <!-- IdUbicacionLesionado -->
                 <v-col cols="12" sm="6" v-if="ubicacion_lesionado_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.ubicacion_lesionado_list"
                         label="Ubicación del lesionado"
                         v-model="form.IdUbicacionLesionado"
@@ -104,7 +104,7 @@
                 </v-col>
                 <!-- IdPosicionLesionadoALAB -->
                 <v-col cols="12" sm="6" v-if="posicion_lesionado_alab_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.posicion_lesionado_alab_list"
                         label="Posición del lesionado ALAB"
                         v-model="form.IdPosicionLesionadoALAB"
@@ -115,7 +115,7 @@
                 </v-col>
                 <!-- IdGrupoOcupacionalALAB -->
                 <v-col cols="12" sm="6" v-if="grupo_ocupacional_alab_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.grupo_ocupacional_alab_list"
                         label="Grupo ocupacional ALAB"
                         v-model="form.IdGrupoOcupacionalALAB"
@@ -126,7 +126,7 @@
                 </v-col>
                 <!-- IdTipoAgenteAGAN -->
                 <v-col cols="12" sm="6" v-if="tipo_agente_agan_show">
-                    <v-select dense
+                    <v-select dense outlined
                         :items="meta.tipo_agente_agan_list"
                         label="Tipo de agente ALAB"
                         v-model="form.IdTipoAgenteAGAN"

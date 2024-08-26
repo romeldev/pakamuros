@@ -35,12 +35,21 @@ class FactOrdenServicio extends ModelSIGH
     public function scopePendientePago($query)
     {
         return $query->whereHas('servicioPago', function ($q) {
-            $q->whereNull('idComprobantePago')
+            return $q
+                // ->whereNull('idComprobantePago')
                 ->where(function ($q) {
-                    $q->where('IdEstadoFacturacion', 1)
-                        ->orWhere('IdEstadoFacturacion', 16);
+                    $q->whereIn('IdEstadoFacturacion', [1, 3, 6, 9, 15, 16]);
                 });
         });
+    }
+
+    public function getPorPagarAttribute()
+    {
+        return $this->IdEstadoFacturacion == 1
+            || $this->IdEstadoFacturacion == 3
+            || $this->IdEstadoFacturacion == 6
+            || $this->IdEstadoFacturacion == 9
+            || $this->IdEstadoFacturacion == 15;
     }
 
     public function getTotalPendientePagoAttribute()
@@ -71,5 +80,10 @@ class FactOrdenServicio extends ModelSIGH
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function estadoFact()
+    {
+        return $this->belongsTo(EstadoFacturacion::class, 'IdEstadoFacturacion', 'IdEstadoFacturacion');
     }
 }

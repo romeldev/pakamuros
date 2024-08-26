@@ -10,6 +10,12 @@ const mixin = {
             consultaCe: (state) => state.externa.atencion.consulta,
             triajeCe: (state) => state.externa.atencion.atencion.Triaje,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
+
+
+            atencionEm: state => state.emergencia.atencion.atencion || {},
+            altaEm: state => state.emergencia.atencion.alta,
+            evolucionesEm: state => state.emergencia.atencion.evoluciones || [],
+
         }),
 
         ateCeEditable() {
@@ -29,6 +35,40 @@ const mixin = {
 
         pacienteEsGestante(){
             return this.triajeCe.CondicionMaterna == 1
+        },
+
+        ateEmTieneAlta() {
+            return !!this.altaEm?.Fecha
+        },
+
+        evoEmEditable() {
+
+            const ultimaEvolucion = this.evolucionesEm[0] || null
+            const IdUltimaEvolucion = ultimaEvolucion?.IdEvolucion?? null
+
+
+            const IdEvolucion = this.$route.params.IdEvolucion?? null
+            const evolucion = IdEvolucion? this.evolucionesEm.find(x => x.IdEvolucion == IdEvolucion): null
+            const IdMedicoEvolucion = evolucion?.IdMedico?? null
+
+            const IdMedicoUsuario = this.$user().IdMedico
+
+            const TieneAlta = this.ateEmTieneAlta
+
+            const params = {
+                TieneAlta,
+                IdEvolucion,
+                IdMedicoEvolucion,
+                IdMedicoUsuario,
+                IdUltimaEvolucion,
+            }
+            console.log('evoEditable', params)
+
+            if(TieneAlta) {
+                return false
+            }else {
+                return IdEvolucion==IdUltimaEvolucion && IdMedicoEvolucion == IdMedicoUsuario
+            }
         }
     },
 

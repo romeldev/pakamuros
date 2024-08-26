@@ -4,7 +4,7 @@
             <ResourceForm ref="ResourceForm"
                 @submited="$refs.PrescripcionHistory.updateItem($event)"
                 :IdEvolucion="IdEvolucion"
-                :readMode="readMode"
+                :readonly="readonly"
             />
         </v-col>
         <v-col cols="12" md="6">
@@ -23,7 +23,7 @@ import PrescripcionHistory from './PrescripcionHistory.vue'
 
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
         
         IdEvolucion: { type: Number },
 

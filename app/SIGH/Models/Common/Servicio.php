@@ -59,6 +59,7 @@ class Servicio extends ModelSIGH {
         'NoUsaMensajeTexto',
 
         // (new)
+        'EsTriaje',
         'NoUsaMensajeTexto',
         'TipoEmergencia',
         'UsaGalenHos',
@@ -66,6 +67,9 @@ class Servicio extends ModelSIGH {
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
         'GeneraFuaEnBuzon',
+        'EsTopico',
+        'GeneraOrden',
+        'HisProgramas',
     ];
 
     protected $casts = [
@@ -84,6 +88,9 @@ class Servicio extends ModelSIGH {
         'EsTriaje' => 'boolean',
         'TipoEmergencia' => 'integer',
         'GeneraFuaEnBuzon' => 'boolean',
+        'GeneraOrden' => 'boolean',
+        'EsTopico' => 'boolean',
+        'HisProgramas' => 'boolean'
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)
@@ -114,8 +121,10 @@ class Servicio extends ModelSIGH {
         });
     }
 
-
-    public function codigosPrestacionales()
+    public function getGeneraFuaEnCitaAttribute()
+    {
+        return !!$this->UsaGalenHos;
+    }    public function codigosPrestacionales()
     {
         return $this->hasMany(ServicioCodPrestacional::class, 'idservicio', 'IdServicio');
     }
@@ -134,7 +143,7 @@ class Servicio extends ModelSIGH {
 
     public function tipoServicio()
     {
-        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio')->withDefault();
     }
 
     public function tipoEdadd()
@@ -144,7 +153,7 @@ class Servicio extends ModelSIGH {
 
     public function especialidad()
     {
-        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
     }
 
     public function producto()

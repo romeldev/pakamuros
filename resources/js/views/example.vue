@@ -1,37 +1,13 @@
 <template>
-    <div>
-        <v-btn @click="$refs.Firma.open()">FIRMAR</v-btn>
-        <Firma ref="Firma" />
-    </div>
+    <GestionCama />
 </template>
 
 <script>
-import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
+import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue'
 export default {
     components: {
-        AdmisionForm
+        GestionCama
     },
-
-    data() {
-        return {
-
-        }
-    },
-
-    methods: {
-        
-    },
-
-    mounted() {
-        this.$nextTick(() => {
-            this.$refs.AdmisionForm.open({
-                action: 'edit',
-                item: {
-                    IdAtencion: '631557'
-                }
-            })
-        })
-    }
 }
 </script>
 

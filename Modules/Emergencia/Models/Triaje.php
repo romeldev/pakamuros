@@ -125,6 +125,11 @@ class Triaje extends ModelBase {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function signosVitales()
+    {
+        return $this->hasOne(SignosVitales::class, 'IdIngreso', 'IdIngreso')->withDefault();
+    }
+
     public function saveData($request)
     {
         $this->IdIngreso = $request->IdIngreso;
@@ -141,26 +146,6 @@ class Triaje extends ModelBase {
         }else {
             $this->IdServicio = $request->IdServicio;
         }
-
-        $this->IdCama = null;
-        if($this->IdServicio && $this->servicio->EsObservacionEmergencia){
-            $this->IdCama = $request->IdCama;
-        }
-
-        // $this->TiempoEfermedad = $request->TiempoEfermedad;
-        // $this->Relato = $request->Relato;
-        // $this->Antecedentes = $request->Antecedentes;
-        // $this->EFGeneral = $request->EFGeneral;
-        // $this->EFRespiratorio = $request->EFRespiratorio;
-        // $this->EFCardiovascular = $request->EFCardiovascular;
-        // $this->EFAbdomen = $request->EFAbdomen;
-        // $this->EFNeurologico = $request->EFNeurologico;
-        // $this->EFGentourinario = $request->EFGentourinario;
-        // $this->EFLocomotor = $request->EFLocomotor;
-        // $this->Otros = $request->Otros;
-        // $this->Evolucion = $request->Evolucion;
-
-
         $this->save();
         $this->saveDiagnosticos($request->diagnosticos);
         // dd('triaje', $this->toArray());

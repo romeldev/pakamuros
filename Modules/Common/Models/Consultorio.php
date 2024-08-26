@@ -30,6 +30,7 @@ class Consultorio  extends ModelSIGH
         'EdadMaxima',
 
         'GeneraFuaEnCita',
+        'GeneraOrden',
         'CostoCeroCE',
         'RequiereTriaje',
 
@@ -62,6 +63,7 @@ class Consultorio  extends ModelSIGH
         'EdadMaxima' => 'integer',
 
         'GeneraFuaEnCita' => 'boolean',
+        'GeneraOrden' => 'boolean',
         // 'CostoCeroCE' => 'boolean',
         'RequiereTriaje' => 'boolean',
 
@@ -77,6 +79,7 @@ class Consultorio  extends ModelSIGH
         'TiempoPromedioAtencion' => 'integer',
         'SincronizaLab'=>'boolean',
         'GeneraFuaEnBuzon'=>'boolean',
+        'HisProgramas' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -142,6 +145,8 @@ class Consultorio  extends ModelSIGH
         $this->Color = $request->Color;
         $this->GeneraFuaEnBuzon = $request->GeneraFuaEnBuzon;
         $this->SincronizaLab=$request->SincronizaLab;
+        $this->GeneraOrden = $request->GeneraOrden;
+        $this->HisProgramas = $request->HisProgramas;
 
         $this->save();
 

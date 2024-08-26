@@ -24,7 +24,7 @@ class MedicamentosNsFarmResource extends JsonResource
             'Concentracion' => $producto->Concentracion,
             'Presentacion' => $producto->Presentacion,
             'FormaFarmaceutica' => $producto->FormaFarmaceutica,
-            'IdTipoSalidaBienInsumo' => (int)$this->idTipoSalidaBienInsumo,
+            'IdTipoSalidaBienInsumo' => (int)$this->IdTipoSalidaBienInsumo,
             'TipoSalida' => $this->TipoSalida->tipo,
             'Lote' => $this->Lote,
             'FechaVencimiento' => $this->FechaVencimiento->format('Y-m-d'),

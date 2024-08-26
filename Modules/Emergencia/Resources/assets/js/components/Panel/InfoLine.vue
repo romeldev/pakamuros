@@ -2,12 +2,32 @@
     <div>
 
         <span class="d-flex">
-            {{ paciente.ApellidosNombres }} ({{ paciente.EdadText }})
-            <v-icon v-html="paciente.IdTipoSexo==1? 'mdi-human-male': 'mdi-human-female'"></v-icon>
-            <Alergias :paciente="paciente" />
+            <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
+                <v-icon dark color="blue">
+                    <!-- mdi-gender-male -->
+                    mdi-face-man
+                </v-icon>
+            </v-avatar>
+            <v-avatar color="white" size="28" title="Femenino" v-else>
+                <v-icon dark color="pink">
+                    <!-- mdi-gender-female -->
+                    mdi-face-woman
+                </v-icon>
+            </v-avatar>
+
+            <span class="ml-2">
+                {{ paciente.ApellidosNombres }} ({{ paciente.EdadText }})
+            </span>
+
+            <Alergias :paciente="paciente" class="ml-2"/>
         </span>
 
-        {{ estanciaActual.Servicio }} | {{ estanciaActual.Cama?.Codigo }}
+        {{ estanciaActual.Servicio }}
+        
+        <v-chip v-if="estanciaActual.Cama?.Codigo" small class="ml-2" color="orange" dark>
+            <v-icon left>mdi-bed</v-icon>
+            <b>{{ estanciaActual.Cama?.Codigo }}</b>
+        </v-chip>
     </div>
 </template>
 

@@ -311,8 +311,6 @@ class InventarioController extends Controller
                      //   'RegistroSanitario' => $cab['RegistroSanitario'],
                     ]);
                 }
-
-                
                 // Encuentra el registro correspondiente en la tabla 'farmInventarioCabeceraDetalle'
                 $cabeceraDetalles = $request->DetallesProductos;
 
@@ -326,21 +324,7 @@ class InventarioController extends Controller
                         'Precio' => $det['Precio'],
                         'RegistroSanitario' => $det['RegistroSanitario'],
                     ]);
-                    // // Obtener el modelo del registro a editar
-                    // $inventarioCabeceraDetalle = InventarioCabeceraDetalle::where('idCabeceraDetalle', $det['idCabeceraDetalle'])->get();
-                
-                    // // Actualizar los atributos del modelo
-                    // $inventarioCabeceraDetalle->idProducto = $det['idProducto'];
-                    // $inventarioCabeceraDetalle->Lote = $det['Lote'];
-                    // $inventarioCabeceraDetalle->FechaVencimiento = $det['FechaVencimiento'];
-                    // $inventarioCabeceraDetalle->IdTipoSalidaBienInsumo = $det['idTipoSalidaBienInsumo'];
-                    // $inventarioCabeceraDetalle->Cantidad = $det['Cantidad'];
-                    // $inventarioCabeceraDetalle->Precio = $det['Precio'];
-                    // $inventarioCabeceraDetalle->RegistroSanitario = $det['RegistroSanitario'];
-                    // // Continuar con otras actualizaciones según sea necesario
-                
-                    // // Guardar el modelo actualizado
-                    // $inventarioCabeceraDetalle->save();
+             
                 }
 
                 DB::commit(); // Confirma los cambios en la base de datos
@@ -352,22 +336,7 @@ class InventarioController extends Controller
             }
         }
 
-            // public function destroyI(Inventario $est, $id)
-            //     {
-            //         DB::connection('sigh')->beginTransaction();
-            //         try {
-            //             //dd($est);
-            //             $result = DB::table('sigh.dbo.farmInventario')->where('idInventario', $id);
-            //             $result->delete();
-            //         //4  return response()->json(['deleted' => $result]);
-                    
-
-            //         } catch (\Exception $e) {
-            //             DB::connection('sigh')->rollBack();
-                        
-            //             return response()->json($e->getMessage(), 500);
-            //         }
-            // } 
+      
                 public function destroy(Inventario $est, $id)
                     {
                         DB::connection('sigh')->beginTransaction();

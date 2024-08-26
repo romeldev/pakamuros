@@ -45,6 +45,9 @@
                             <v-icon>mdi-delete</v-icon>
                         </v-btn>
                         
+                        <v-btn icon @click="generaReporte(item)">
+                            <v-icon>mdi-printer</v-icon>
+                        </v-btn>
                     </template>
                 </v-data-table>
             </v-card-text>
@@ -147,7 +150,11 @@ export default {
             } finally {
                 this.deleting = false
             }
-        }   
+        },
+
+        generaReporte(item) {
+            window.open(`/sis/fuas/${item.IdFua}/pdf`,'_blank');
+        },
     }
 }
 </script>

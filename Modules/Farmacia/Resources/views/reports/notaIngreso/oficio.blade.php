@@ -1,6 +1,6 @@
 @extends('farmacia::layouts.oficio.body')
 @php
-    $mov = $ingreso->movimiento;
+    $mov = $ingreso->Movimiento;
     $documentoSc =
         $mov->DocumentoIdtipo != 22
             ? $mov->TipoDocumento->Nombre . ' - N°' . $mov->DocumentoNumero
@@ -47,13 +47,12 @@
                 </td>
             </tr>
         @endif
-        @if (trim($ingreso->Observaciones) > 0)
-            <tr>
-                <td colspan="2">
-                    {{ $ingreso->Observaciones }}
-                </td>
-            </tr>
-        @endif
+        <tr>
+            <td colspan="2">
+                <b>OBSERVACIONES:</b>
+                {{ $mov->Observaciones }}
+            </td>
+        </tr>
     </table>
     <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse with-bg">
         <tr>
@@ -66,7 +65,7 @@
             <th class="text-center" width="10%">P.UNIT</th>
             <th class="text-right" width="10%">TOTAL</th>
         </tr>
-        @foreach ($mov->detalles as $detalle)
+        @foreach ($mov->Detalles as $detalle)
             <tr>
                 <td class="style-detalles text-left" width="13%">{{ $detalle->bien->Codigo }}</td>
                 <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
@@ -86,7 +85,7 @@
                 TOTAL:
             </td>
             <td colspan="7" class="style-detalles  align-top text-right">
-                {{ formatMoney($mov->detalles->sum('Total')) }}
+                {{ formatMoney($mov->Detalles->sum('Total')) }}
             </td>
         </tr>
     </table>

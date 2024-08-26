@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\SISPRO\Models\Generador;
 use Modules\SISPRO\Models\Maestra\OrigenPersonal;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Rules\UnicoCodigoDetalleFua;
@@ -39,7 +40,7 @@ class FuaRequest extends FormRequest
 
             // Datos del asegurado/Usuario
             'IdTipoDocumento' => 'required',
-            'NumeroDocumento' => 'required|string|max:10',
+            // 'NumeroDocumento' => 'required|string|max:10',
             'NumeroHistoria' => 'required',
             'ApellidoPaterno' => 'required',
             'ApellidoMaterno' => 'required',
@@ -101,6 +102,10 @@ class FuaRequest extends FormRequest
             'CodigoAutorizacion' => 'nullable|regex:/^\d+-\d+-\d+$/',
             'FuaVinculado' => 'nullable|regex:/^\d+-\d+-\d+$/',
         ];
+
+        if($this->IdTipoDocumento!=2) {
+            $rules['NumeroDocumento'] = 'required|string|max:10';
+        }
 
         if(isset($this->Smis[0])){
             $rules['Smis'] = 'required|array|min:1';
@@ -220,10 +225,21 @@ class FuaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-
-
-                // $this->validarEspecialidad();
+                // validar que el fua siguiente sea menor que el tope maximo
+                $this->validarFuaSiguiente();
             });
+        }
+    }
+
+    public function validarFuaSiguiente()
+    {
+        $generador = Generador::first();
+
+        $final = $generador->NumeroFinal;
+        $actual = $generador->UltimoGenerado;
+
+        if($actual+1 > $final){
+            $this->validator->errors()->add('NroFormato', 'Se ha alcanzado el tope correlativo FUA');
         }
     }
 

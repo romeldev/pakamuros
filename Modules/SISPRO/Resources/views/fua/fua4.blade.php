@@ -60,7 +60,7 @@
         <td colspan="1" class="bbr wx" rowspan="2">{{ $destinoCita }}</td>
         <td colspan="2" class="bbr bold dark" rowspan="2">HOSPITALIZACION</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{ $destinoHosp }}</td>
-        <td colspan="6" class="bbr bold dark">REFEREIDO</td>
+        <td colspan="6" class="bbr bold dark">REFERIDO</td>
         <td colspan="1" class="bbr bold dark" rowspan="2">CONTRA REFERIDO</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{ $destinoContraReferido }}</td>
         <td colspan="1" class="bbr bold dark" rowspan="2">FALLECIDO</td>

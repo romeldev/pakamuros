@@ -66,7 +66,7 @@ class RecetaVinculadaRequest extends FormRequest
                     return false;
                 }
 
-                if(Atencion::where('IdRecetaV',$this->IdRecetaV)->first()){
+                if(Atencion::where('IdRecetaV',$this->IdRecetaV)->where('FechaEgreso','<>',null)->first()){
                     $validator->errors()->add('IdRecetaV', 'Orden ya fue vinculada');
                     return;
                 }
