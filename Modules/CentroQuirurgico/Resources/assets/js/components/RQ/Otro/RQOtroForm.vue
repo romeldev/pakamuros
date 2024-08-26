@@ -82,7 +82,7 @@ export default {
         meta: [],
         form: new Form({
             IdSeguimiento: null,
-            IdTipo: 1,
+            IdTipo: 3,
             IdCuenta: null,
             CuentaInfo: null,
             CuentaColor: null,
