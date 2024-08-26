@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 @php
     use Modules\Common\Models\Parametro;
     use Illuminate\Support\Facades\Storage;
@@ -6,8 +5,6 @@
     // $urlLogo = Storage::disk('public')->exists($pathLogoApp) ? Storage::disk('public')->url($pathLogoApp) : null;
 @endphp
 
-=======
->>>>>>> origin/master
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
@@ -19,14 +16,10 @@
     <meta name="viewport"  content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
 
-<<<<<<< HEAD
     <link rel="icon" href="{{asset('img/logo-pakamuros3.jpg')}}" type="image/jpg">
 
     <link rel="stylesheet" media="screen" href="{{ asset('particles/css/style.css') }}">
     
-=======
-    <link rel="shortcut icon" href="/logo/app-32.png" />
->>>>>>> origin/master
 
     <style>
         *, ::before, ::after {

@@ -1,17 +1,16 @@
-<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[11],{
 
-/***/ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue":
-/*!***************************************************************************************************!*\
-  !*** ./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue ***!
-  \***************************************************************************************************/
+/***/ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue":
+/*!*************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue ***!
+  \*************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _PrecalificacionForm_vue_vue_type_template_id_0bb47ba4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PrecalificacionForm.vue?vue&type=template&id=0bb47ba4 */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=template&id=0bb47ba4");
-/* harmony import */ var _PrecalificacionForm_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./PrecalificacionForm.vue?vue&type=script&lang=js */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=script&lang=js");
+/* harmony import */ var _ExamenPreDonacion_vue_vue_type_template_id_360d537a__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ExamenPreDonacion.vue?vue&type=template&id=360d537a */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=template&id=360d537a");
+/* harmony import */ var _ExamenPreDonacion_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ExamenPreDonacion.vue?vue&type=script&lang=js */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=script&lang=js");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -21,9 +20,9 @@ __webpack_require__.r(__webpack_exports__);
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _PrecalificacionForm_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
-  _PrecalificacionForm_vue_vue_type_template_id_0bb47ba4__WEBPACK_IMPORTED_MODULE_0__["render"],
-  _PrecalificacionForm_vue_vue_type_template_id_0bb47ba4__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _ExamenPreDonacion_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ExamenPreDonacion_vue_vue_type_template_id_360d537a__WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ExamenPreDonacion_vue_vue_type_template_id_360d537a__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
   null,
@@ -33,47 +32,47 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue"
+component.options.__file = "Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=script&lang=js":
-/*!***************************************************************************************************************************!*\
-  !*** ./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=script&lang=js ***!
-  \***************************************************************************************************************************/
+/***/ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=script&lang=js":
+/*!*************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=script&lang=js ***!
+  \*************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PrecalificacionForm_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrecalificacionForm.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=script&lang=js");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PrecalificacionForm_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamenPreDonacion_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ExamenPreDonacion.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=script&lang=js");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamenPreDonacion_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
-/***/ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=template&id=0bb47ba4":
-/*!*********************************************************************************************************************************!*\
-  !*** ./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=template&id=0bb47ba4 ***!
-  \*********************************************************************************************************************************/
+/***/ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=template&id=360d537a":
+/*!*******************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=template&id=360d537a ***!
+  \*******************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_PrecalificacionForm_vue_vue_type_template_id_0bb47ba4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrecalificacionForm.vue?vue&type=template&id=0bb47ba4 */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=template&id=0bb47ba4");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_PrecalificacionForm_vue_vue_type_template_id_0bb47ba4__WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamenPreDonacion_vue_vue_type_template_id_360d537a__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ExamenPreDonacion.vue?vue&type=template&id=360d537a */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=template&id=360d537a");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamenPreDonacion_vue_vue_type_template_id_360d537a__WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_PrecalificacionForm_vue_vue_type_template_id_0bb47ba4__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamenPreDonacion_vue_vue_type_template_id_360d537a__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=script&lang=js":
-/*!***********************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=script&lang=js ***!
-  \***********************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=script&lang=js":
+/*!*********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=script&lang=js ***!
+  \*********************************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -84,7 +83,7 @@ function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyri
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
-  name: "PrecalificacionForm",
+  name: "ExamenPreDonacion",
   props: {
     idSolicitud: {
       type: Number / String,
@@ -105,18 +104,26 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   data: function data() {
     return {
-      url: "/bancosangre/donacion/precalificacion",
+      url: "/bancosangre/donacion/examen-predonacion",
       original: null,
       meta: [],
       form: new Form({
         id: null,
-        PrecalificacionId: 1,
+        GrupoSanguineo: null,
         SolicitudId: null,
-        Tiempo: null,
-        PermanenciaId: 3,
-        FechaHabilitacion: null,
-        Motivo: null,
-        CodigoDonante: null
+        TomoPruebaId: null,
+        ValidoPruebaId: null,
+        FactorRh: null,
+        Titulacion: null,
+        Score: null,
+        Hemoglobina: null,
+        Hematocrito: null,
+        FenotipoId: null,
+        Plaquetas: null,
+        //Other model
+        AccesVenosoId: null,
+        Diferido: false,
+        MotivoDiferido: null
       })
     };
   },
@@ -130,6 +137,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
     },
     altered: function altered() {
+      // console.log(this.original);
+      // console.log(JSON.stringify(this.form.data()));
+      // console.log(this.original != JSON.stringify(this.form.data()));
       return this.original != JSON.stringify(this.form.data());
     }
   },
@@ -162,12 +172,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.reset();
       this.resetAltered();
     },
-    changePreCal: function changePreCal() {
-      this.form.PermanenciaId = 3;
-      this.form.Tiempo = null;
-      this.form.FechaHabilitacion = null;
-      this.form.Motivo = null;
-    },
     find: function find() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -175,7 +179,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              console.log('find precalificacion', _this.value);
+              console.log('find examen predonacion', _this.value);
               if (!_this.isNull(_this.value)) {
                 _context.next = 3;
                 break;
@@ -206,7 +210,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     getMeta: function getMeta() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var params, _yield$_this2$form$ge, data;
+        var _params, _yield$_this2$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
@@ -217,33 +221,28 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               return _context2.abrupt("return");
             case 2:
               _context2.prev = 2;
-              _this2.form.busy = true;
-              params = {
-                service: 'getMetaCRUDPrecalificacion'
+              _params = {
+                service: 'getMetaCRUDExamenPreDon'
               };
-              _context2.next = 7;
+              _context2.next = 6;
               return _this2.form.get("/bancosangre/common", {
-                params: params
+                params: _params
               });
-            case 7:
+            case 6:
               _yield$_this2$form$ge = _context2.sent;
               data = _yield$_this2$form$ge.data;
               _this2.meta = data;
-              _context2.next = 15;
+              _context2.next = 14;
               break;
-            case 12:
-              _context2.prev = 12;
+            case 11:
+              _context2.prev = 11;
               _context2.t0 = _context2["catch"](2);
-              _this2.$toast2("error", _context2.t0);
-            case 15:
-              _context2.prev = 15;
-              _this2.form.busy = false;
-              return _context2.finish(15);
-            case 18:
+              Toastr.error(params.service);
+            case 14:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[2, 12, 15, 18]]);
+        }, _callee2, null, [[2, 11]]);
       }))();
     },
     save: function save() {
@@ -254,64 +253,43 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _context3.prev = 0;
-              _this3.form.busy = true;
               url = _this3.url;
               method = _this3.form.id ? 'put' : 'post';
               if (method == 'put') {
                 url += "/".concat(_this3.form.id);
               }
               _this3.form.SolicitudId = _this3.idSolicitud;
-              _context3.next = 8;
+              _context3.next = 7;
               return _this3.form.submit(method, url);
-            case 8:
+            case 7:
               _yield$_this3$form$su = _context3.sent;
               data = _yield$_this3$form$su.data;
               _this3.$emit('submit', data);
               _this3.form.fill(data);
               _this3.resetAltered();
-              _this3.$toast2('success', 'Precalificación guardada');
-              _context3.next = 19;
+              _this3.$toast2('success', 'Examen Predonacion Guardado');
+              _context3.next = 18;
               break;
-            case 16:
-              _context3.prev = 16;
+            case 15:
+              _context3.prev = 15;
               _context3.t0 = _context3["catch"](0);
               _this3.$toast2("error", _context3.t0);
-            case 19:
-              _context3.prev = 19;
-              _this3.form.busy = false;
-              return _context3.finish(19);
-            case 22:
+            case 18:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 16, 19, 22]]);
+        }, _callee3, null, [[0, 15]]);
       }))();
-    },
-    clcFechaHabili: function clcFechaHabili() {
-      var dateincrement = "days";
-      if (!this.form.Tiempo) return;
-      switch (this.form.PermanenciaId) {
-        case 1:
-          dateincrement = "years";
-          break;
-        case 2:
-          dateincrement = "months";
-          break;
-        default:
-          dateincrement = "days";
-          break;
-      }
-      this.form.FechaHabilitacion = Moment().add(this.form.Tiempo, dateincrement).format("YYYY-MM-DD");
     }
   }
 });
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=template&id=0bb47ba4":
-/*!*********************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue?vue&type=template&id=0bb47ba4 ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=template&id=360d537a":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue?vue&type=template&id=360d537a ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -330,111 +308,274 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("v-select", {
+  }, [_c("v-autocomplete", {
     attrs: {
+      loading: _vm.form.busy,
       dense: "",
       outlined: "",
-      loading: _vm.form.busy,
-      items: _vm.meta.precalificaciones,
-      label: "PRECALIFICACIÓN",
+      items: _vm.meta.especialistas,
+      label: "Especialista Toma Prueba",
       "hide-details": "auto",
-      "error-messages": _vm.form.errors.get("PrecalificacionId"),
-      readonly: _vm.readonly
-    },
-    on: {
-      change: _vm.changePreCal
+      readonly: _vm.readonly,
+      "error-messages": _vm.form.errors.get("TomoPruebaId")
     },
     model: {
-      value: _vm.form.PrecalificacionId,
+      value: _vm.form.TomoPruebaId,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "PrecalificacionId", $$v);
+        _vm.$set(_vm.form, "TomoPruebaId", $$v);
       },
-      expression: "form.PrecalificacionId"
-    }
-  })], 1), _vm._v(" "), _vm.form.PrecalificacionId == 3 ? [_c("v-col", {
-    attrs: {
-      cols: "3"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      loading: _vm.form.busy,
-      items: _vm.meta.permanencias,
-      label: "PERMANENCIA",
-      "hide-details": "auto",
-      "error-messages": _vm.form.errors.get("PermanenciaId"),
-      readonly: _vm.readonly
-    },
-    on: {
-      change: function change($event) {
-        return _vm.clcFechaHabili();
-      }
-    },
-    model: {
-      value: _vm.form.PermanenciaId,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "PermanenciaId", $$v);
-      },
-      expression: "form.PermanenciaId"
+      expression: "form.TomoPruebaId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Grupo Sanguineo",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("GrupoSanguineo"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.GrupoSanguineo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "GrupoSanguineo", $$v);
+      },
+      expression: "form.GrupoSanguineo"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Factor RH",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("FactorRh"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.FactorRh,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "FactorRh", $$v);
+      },
+      expression: "form.FactorRh"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Titulacion",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("Titulacion"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.Titulacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Titulacion", $$v);
+      },
+      expression: "form.Titulacion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Score",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("Score"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.Score,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Score", $$v);
+      },
+      expression: "form.Score"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2"
     }
   }, [_c("v-text-field", {
     directives: [{
       name: "mask",
       rawName: "v-mask",
-      value: "###",
-      expression: "'###'"
+      value: "########",
+      expression: "'########'"
     }],
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "TIEMPO",
+      label: "Plaquetas",
       clearable: "",
       "hide-details": "auto",
-      "error-messages": _vm.form.errors.get("Tiempo"),
+      "error-messages": _vm.form.errors.get("Plaquetas"),
       readonly: _vm.readonly
     },
-    on: {
-      keyup: function keyup($event) {
-        return _vm.clcFechaHabili();
-      }
-    },
     model: {
-      value: _vm.form.Tiempo,
+      value: _vm.form.Plaquetas,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Tiempo", $$v);
+        _vm.$set(_vm.form, "Plaquetas", $$v);
       },
-      expression: "form.Tiempo"
+      expression: "form.Plaquetas"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "2"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      items: _vm.meta.fenotipos,
+      label: "Fenotipo",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("Fenotipo"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.Fenotipo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Fenotipo", $$v);
+      },
+      expression: "form.Fenotipo"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "FECHA QUE PUEDE RETOMAR",
+      label: "Hemoglobina",
       clearable: "",
       "hide-details": "auto",
-      "error-messages": _vm.form.errors.get("FechaHabilitacion"),
-      type: "date",
+      "error-messages": _vm.form.errors.get("Hemoglobina"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.FechaHabilitacion,
+      value: _vm.form.Hemoglobina,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "FechaHabilitacion", $$v);
+        _vm.$set(_vm.form, "Hemoglobina", $$v);
       },
-      expression: "form.FechaHabilitacion"
+      expression: "form.Hemoglobina"
     }
-  })], 1)] : _vm._e(), _vm._v(" "), ![1, 2].includes(_vm.form.PrecalificacionId) ? _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Hematocrito",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("Hematocrito"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.Hematocrito,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Hematocrito", $$v);
+      },
+      expression: "form.Hematocrito"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      items: _vm.meta.accesos_venosos,
+      label: "Acceso Venoso",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("AccesVenosoId"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.AccesVenosoId,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "AccesVenosoId", $$v);
+      },
+      expression: "form.AccesVenosoId"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      loading: _vm.form.busy,
+      dense: "",
+      outlined: "",
+      items: _vm.meta.especialistas,
+      label: "Especialista Valida Prueba",
+      "hide-details": "auto",
+      readonly: _vm.readonly,
+      "error-messages": _vm.form.errors.get("ValidoPruebaId")
+    },
+    model: {
+      value: _vm.form.ValidoPruebaId,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "ValidoPruebaId", $$v);
+      },
+      expression: "form.ValidoPruebaId"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2"
+    }
+  }, [_c("v-switch", {
+    attrs: {
+      "hide-details": "auto",
+      inset: "",
+      label: "DIFERIDO",
+      readonly: _vm.readonly
+    },
+    on: {
+      change: function change($event) {
+        _vm.form.MotivoDiferido = null;
+      }
+    },
+    model: {
+      value: _vm.form.Diferido,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Diferido", $$v);
+      },
+      expression: "form.Diferido"
+    }
+  })], 1), _vm._v(" "), _vm.form.Diferido ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -444,45 +585,17 @@ var render = function render() {
       outlined: "",
       "hide-details": "auto",
       rows: "3",
-      label: "MOTIVOS",
-      "error-messages": _vm.form.errors.get("Motivo")
+      label: "MOTIVOS DIFERIDO",
+      "error-messages": _vm.form.errors.get("MotivoDiferido")
     },
     model: {
-      value: _vm.form.Motivo,
+      value: _vm.form.MotivoDiferido,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Motivo", $$v);
+        _vm.$set(_vm.form, "MotivoDiferido", $$v);
       },
-      expression: "form.Motivo"
+      expression: "form.MotivoDiferido"
     }
-  })], 1) : _vm._e(), _vm._v(" "), _vm.form.PrecalificacionId == 2 ? _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-text-field", {
-    directives: [{
-      name: "mask",
-      rawName: "v-mask",
-      value: "##########",
-      expression: "'##########'"
-    }],
-    attrs: {
-      dense: "",
-      outlined: "",
-      loading: _vm.form.busy,
-      label: "CODIGO DONANTE",
-      clearable: "",
-      "hide-details": "auto",
-      "error-messages": _vm.form.errors.get("CodigoDonante"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.CodigoDonante,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "CodigoDonante", $$v);
-      },
-      expression: "form.CodigoDonante"
-    }
-  })], 1) : _vm._e()], 2)], 1)], 1);
+  })], 1) : _vm._e()], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -491,7 +604,3 @@ render._withStripped = true;
 /***/ })
 
 }]);
-=======
-/*! For license information please see 11.js.LICENSE.txt */
-(window.webpackJsonp=window.webpackJsonp||[]).push([[11],{Swa8:function(e,t,r){"use strict";r.r(t);function o(e){return(o="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e})(e)}function n(){n=function(){return t};var e,t={},r=Object.prototype,a=r.hasOwnProperty,i=Object.defineProperty||function(e,t,r){e[t]=r.value},l="function"==typeof Symbol?Symbol:{},s=l.iterator||"@@iterator",c=l.asyncIterator||"@@asyncIterator",u=l.toStringTag||"@@toStringTag";function f(e,t,r){return Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}),e[t]}try{f({},"")}catch(e){f=function(e,t,r){return e[t]=r}}function d(e,t,r,o){var n=t&&t.prototype instanceof g?t:g,a=Object.create(n.prototype),l=new T(o||[]);return i(a,"_invoke",{value:L(e,r,l)}),a}function m(e,t,r){try{return{type:"normal",arg:e.call(t,r)}}catch(e){return{type:"throw",arg:e}}}t.wrap=d;var h="suspendedStart",v="executing",p="completed",y={};function g(){}function b(){}function w(){}var x={};f(x,s,(function(){return this}));var S=Object.getPrototypeOf,k=S&&S(S(D([])));k&&k!==r&&a.call(k,s)&&(x=k);var _=w.prototype=g.prototype=Object.create(x);function E(e){["next","throw","return"].forEach((function(t){f(e,t,(function(e){return this._invoke(t,e)}))}))}function P(e,t){function r(n,i,l,s){var c=m(e[n],e,i);if("throw"!==c.type){var u=c.arg,f=u.value;return f&&"object"==o(f)&&a.call(f,"__await")?t.resolve(f.__await).then((function(e){r("next",e,l,s)}),(function(e){r("throw",e,l,s)})):t.resolve(f).then((function(e){u.value=e,l(u)}),(function(e){return r("throw",e,l,s)}))}s(c.arg)}var n;i(this,"_invoke",{value:function(e,o){function a(){return new t((function(t,n){r(e,o,t,n)}))}return n=n?n.then(a,a):a()}})}function L(t,r,o){var n=h;return function(a,i){if(n===v)throw new Error("Generator is already running");if(n===p){if("throw"===a)throw i;return{value:e,done:!0}}for(o.method=a,o.arg=i;;){var l=o.delegate;if(l){var s=I(l,o);if(s){if(s===y)continue;return s}}if("next"===o.method)o.sent=o._sent=o.arg;else if("throw"===o.method){if(n===h)throw n=p,o.arg;o.dispatchException(o.arg)}else"return"===o.method&&o.abrupt("return",o.arg);n=v;var c=m(t,r,o);if("normal"===c.type){if(n=o.done?p:"suspendedYield",c.arg===y)continue;return{value:c.arg,done:o.done}}"throw"===c.type&&(n=p,o.method="throw",o.arg=c.arg)}}}function I(t,r){var o=r.method,n=t.iterator[o];if(n===e)return r.delegate=null,"throw"===o&&t.iterator.return&&(r.method="return",r.arg=e,I(t,r),"throw"===r.method)||"return"!==o&&(r.method="throw",r.arg=new TypeError("The iterator does not provide a '"+o+"' method")),y;var a=m(n,t.iterator,r.arg);if("throw"===a.type)return r.method="throw",r.arg=a.arg,r.delegate=null,y;var i=a.arg;return i?i.done?(r[t.resultName]=i.value,r.next=t.nextLoc,"return"!==r.method&&(r.method="next",r.arg=e),r.delegate=null,y):i:(r.method="throw",r.arg=new TypeError("iterator result is not an object"),r.delegate=null,y)}function F(e){var t={tryLoc:e[0]};1 in e&&(t.catchLoc=e[1]),2 in e&&(t.finallyLoc=e[2],t.afterLoc=e[3]),this.tryEntries.push(t)}function O(e){var t=e.completion||{};t.type="normal",delete t.arg,e.completion=t}function T(e){this.tryEntries=[{tryLoc:"root"}],e.forEach(F,this),this.reset(!0)}function D(t){if(t||""===t){var r=t[s];if(r)return r.call(t);if("function"==typeof t.next)return t;if(!isNaN(t.length)){var n=-1,i=function r(){for(;++n<t.length;)if(a.call(t,n))return r.value=t[n],r.done=!1,r;return r.value=e,r.done=!0,r};return i.next=i}}throw new TypeError(o(t)+" is not iterable")}return b.prototype=w,i(_,"constructor",{value:w,configurable:!0}),i(w,"constructor",{value:b,configurable:!0}),b.displayName=f(w,u,"GeneratorFunction"),t.isGeneratorFunction=function(e){var t="function"==typeof e&&e.constructor;return!!t&&(t===b||"GeneratorFunction"===(t.displayName||t.name))},t.mark=function(e){return Object.setPrototypeOf?Object.setPrototypeOf(e,w):(e.__proto__=w,f(e,u,"GeneratorFunction")),e.prototype=Object.create(_),e},t.awrap=function(e){return{__await:e}},E(P.prototype),f(P.prototype,c,(function(){return this})),t.AsyncIterator=P,t.async=function(e,r,o,n,a){void 0===a&&(a=Promise);var i=new P(d(e,r,o,n),a);return t.isGeneratorFunction(r)?i:i.next().then((function(e){return e.done?e.value:i.next()}))},E(_),f(_,u,"Generator"),f(_,s,(function(){return this})),f(_,"toString",(function(){return"[object Generator]"})),t.keys=function(e){var t=Object(e),r=[];for(var o in t)r.push(o);return r.reverse(),function e(){for(;r.length;){var o=r.pop();if(o in t)return e.value=o,e.done=!1,e}return e.done=!0,e}},t.values=D,T.prototype={constructor:T,reset:function(t){if(this.prev=0,this.next=0,this.sent=this._sent=e,this.done=!1,this.delegate=null,this.method="next",this.arg=e,this.tryEntries.forEach(O),!t)for(var r in this)"t"===r.charAt(0)&&a.call(this,r)&&!isNaN(+r.slice(1))&&(this[r]=e)},stop:function(){this.done=!0;var e=this.tryEntries[0].completion;if("throw"===e.type)throw e.arg;return this.rval},dispatchException:function(t){if(this.done)throw t;var r=this;function o(o,n){return l.type="throw",l.arg=t,r.next=o,n&&(r.method="next",r.arg=e),!!n}for(var n=this.tryEntries.length-1;n>=0;--n){var i=this.tryEntries[n],l=i.completion;if("root"===i.tryLoc)return o("end");if(i.tryLoc<=this.prev){var s=a.call(i,"catchLoc"),c=a.call(i,"finallyLoc");if(s&&c){if(this.prev<i.catchLoc)return o(i.catchLoc,!0);if(this.prev<i.finallyLoc)return o(i.finallyLoc)}else if(s){if(this.prev<i.catchLoc)return o(i.catchLoc,!0)}else{if(!c)throw new Error("try statement without catch or finally");if(this.prev<i.finallyLoc)return o(i.finallyLoc)}}}},abrupt:function(e,t){for(var r=this.tryEntries.length-1;r>=0;--r){var o=this.tryEntries[r];if(o.tryLoc<=this.prev&&a.call(o,"finallyLoc")&&this.prev<o.finallyLoc){var n=o;break}}n&&("break"===e||"continue"===e)&&n.tryLoc<=t&&t<=n.finallyLoc&&(n=null);var i=n?n.completion:{};return i.type=e,i.arg=t,n?(this.method="next",this.next=n.finallyLoc,y):this.complete(i)},complete:function(e,t){if("throw"===e.type)throw e.arg;return"break"===e.type||"continue"===e.type?this.next=e.arg:"return"===e.type?(this.rval=this.arg=e.arg,this.method="return",this.next="end"):"normal"===e.type&&t&&(this.next=t),y},finish:function(e){for(var t=this.tryEntries.length-1;t>=0;--t){var r=this.tryEntries[t];if(r.finallyLoc===e)return this.complete(r.completion,r.afterLoc),O(r),y}},catch:function(e){for(var t=this.tryEntries.length-1;t>=0;--t){var r=this.tryEntries[t];if(r.tryLoc===e){var o=r.completion;if("throw"===o.type){var n=o.arg;O(r)}return n}}throw new Error("illegal catch attempt")},delegateYield:function(t,r,o){return this.delegate={iterator:D(t),resultName:r,nextLoc:o},"next"===this.method&&(this.arg=e),y}},t}function a(e,t,r,o,n,a,i){try{var l=e[a](i),s=l.value}catch(e){return void r(e)}l.done?t(s):Promise.resolve(s).then(o,n)}function i(e){return function(){var t=this,r=arguments;return new Promise((function(o,n){var i=e.apply(t,r);function l(e){a(i,o,n,l,s,"next",e)}function s(e){a(i,o,n,l,s,"throw",e)}l(void 0)}))}}var l={name:"ExamenPreDonacion",props:{idSolicitud:{type:Number/String,require:!0},value:{type:Number/String,default:null},action:{type:String,default:"create"},readonly:{type:Boolean,default:!1}},data:function(){return{url:"/bancosangre/donacion/examen-predonacion",original:null,meta:[],form:new Form({id:null,GrupoSanguineo:null,SolicitudId:null,TomoPruebaId:null,ValidoPruebaId:null,FactorRh:null,Titulacion:null,Score:null,Hemoglobina:null,Hematocrito:null,FenotipoId:null,Plaquetas:null,AccesVenosoId:null,Diferido:!1,MotivoDiferido:null})}},computed:{valueCmp:{get:function(){return this.value},set:function(e){this.$emit("input",e)}},altered:function(){return this.original!=JSON.stringify(this.form.data())}},watch:{"form.id":{handler:function(e){this.valueCmp=e},deep:!0},value:function(e){this.form.id=e}},mounted:function(){this.getMeta(),this.form.SolicitudId=this.idSolicitud,this.resetAltered(),this.find()},methods:{resetAltered:function(){this.original=JSON.stringify(this.form.data())},cleanForm:function(){this.form.clear(),this.form.reset(),this.resetAltered()},find:function(){var e=this;return i(n().mark((function t(){var r,o;return n().wrap((function(t){for(;;)switch(t.prev=t.next){case 0:if(console.log("find examen predonacion",e.value),!e.isNull(e.value)){t.next=3;break}return t.abrupt("return");case 3:return t.prev=3,t.next=6,e.form.get("".concat(e.url,"/").concat(e.value));case 6:r=t.sent,o=r.data,e.form.fill(o),e.resetAltered(),t.next=15;break;case 12:t.prev=12,t.t0=t.catch(3),e.$toast2("error",t.t0);case 15:case"end":return t.stop()}}),t,null,[[3,12]])})))()},getMeta:function(){var e=this;return i(n().mark((function t(){var r,o,a;return n().wrap((function(t){for(;;)switch(t.prev=t.next){case 0:if(0==e.meta.length){t.next=2;break}return t.abrupt("return");case 2:return t.prev=2,r={service:"getMetaCRUDExamenPreDon"},t.next=6,e.form.get("/bancosangre/common",{params:r});case 6:o=t.sent,a=o.data,e.meta=a,t.next=14;break;case 11:t.prev=11,t.t0=t.catch(2),Toastr.error(params.service);case 14:case"end":return t.stop()}}),t,null,[[2,11]])})))()},save:function(){var e=this;return i(n().mark((function t(){var r,o,a,i;return n().wrap((function(t){for(;;)switch(t.prev=t.next){case 0:return t.prev=0,r=e.url,"put"==(o=e.form.id?"put":"post")&&(r+="/".concat(e.form.id)),e.form.SolicitudId=e.idSolicitud,t.next=7,e.form.submit(o,r);case 7:a=t.sent,i=a.data,e.$emit("submit",i),e.form.fill(i),e.resetAltered(),e.$toast2("success","Examen Predonacion Guardado"),t.next=18;break;case 15:t.prev=15,t.t0=t.catch(0),e.$toast2("error",t.t0);case 18:case"end":return t.stop()}}),t,null,[[0,15]])})))()}}},s=r("KHd+"),c=Object(s.a)(l,(function(){var e=this,t=e._self._c;return t("v-card",[t("v-card-text",[t("v-row",{attrs:{dense:""}},[t("v-col",{attrs:{cols:"12"}},[t("v-autocomplete",{attrs:{loading:e.form.busy,dense:"",outlined:"",items:e.meta.especialistas,label:"Especialista Toma Prueba","hide-details":"auto",readonly:e.readonly,"error-messages":e.form.errors.get("TomoPruebaId")},model:{value:e.form.TomoPruebaId,callback:function(t){e.$set(e.form,"TomoPruebaId",t)},expression:"form.TomoPruebaId"}})],1),e._v(" "),t("v-col",{attrs:{cols:"2"}},[t("v-text-field",{attrs:{dense:"",outlined:"",loading:e.form.busy,label:"Grupo Sanguineo",clearable:"","hide-details":"auto","error-messages":e.form.errors.get("GrupoSanguineo"),readonly:e.readonly},model:{value:e.form.GrupoSanguineo,callback:function(t){e.$set(e.form,"GrupoSanguineo",t)},expression:"form.GrupoSanguineo"}})],1),e._v(" "),t("v-col",{attrs:{cols:"2"}},[t("v-text-field",{attrs:{dense:"",outlined:"",loading:e.form.busy,label:"Factor RH",clearable:"","hide-details":"auto","error-messages":e.form.errors.get("FactorRh"),readonly:e.readonly},model:{value:e.form.FactorRh,callback:function(t){e.$set(e.form,"FactorRh",t)},expression:"form.FactorRh"}})],1),e._v(" "),t("v-col",{attrs:{cols:"2"}},[t("v-text-field",{attrs:{dense:"",outlined:"",loading:e.form.busy,label:"Titulacion",clearable:"","hide-details":"auto","error-messages":e.form.errors.get("Titulacion"),readonly:e.readonly},model:{value:e.form.Titulacion,callback:function(t){e.$set(e.form,"Titulacion",t)},expression:"form.Titulacion"}})],1),e._v(" "),t("v-col",{attrs:{cols:"2"}},[t("v-text-field",{attrs:{dense:"",outlined:"",loading:e.form.busy,label:"Score",clearable:"","hide-details":"auto","error-messages":e.form.errors.get("Score"),readonly:e.readonly},model:{value:e.form.Score,callback:function(t){e.$set(e.form,"Score",t)},expression:"form.Score"}})],1),e._v(" "),t("v-col",{attrs:{cols:"2"}},[t("v-text-field",{directives:[{name:"mask",rawName:"v-mask",value:"########",expression:"'########'"}],attrs:{dense:"",outlined:"",loading:e.form.busy,label:"Plaquetas",clearable:"","hide-details":"auto","error-messages":e.form.errors.get("Plaquetas"),readonly:e.readonly},model:{value:e.form.Plaquetas,callback:function(t){e.$set(e.form,"Plaquetas",t)},expression:"form.Plaquetas"}})],1),e._v(" "),t("v-col",{attrs:{cols:"2"}},[t("v-select",{attrs:{dense:"",outlined:"",loading:e.form.busy,items:e.meta.fenotipos,label:"Fenotipo","hide-details":"auto","error-messages":e.form.errors.get("Fenotipo"),readonly:e.readonly},model:{value:e.form.Fenotipo,callback:function(t){e.$set(e.form,"Fenotipo",t)},expression:"form.Fenotipo"}})],1),e._v(" "),t("v-col",{attrs:{cols:"3"}},[t("v-text-field",{attrs:{dense:"",outlined:"",loading:e.form.busy,label:"Hemoglobina",clearable:"","hide-details":"auto","error-messages":e.form.errors.get("Hemoglobina"),readonly:e.readonly},model:{value:e.form.Hemoglobina,callback:function(t){e.$set(e.form,"Hemoglobina",t)},expression:"form.Hemoglobina"}})],1),e._v(" "),t("v-col",{attrs:{cols:"3"}},[t("v-text-field",{attrs:{dense:"",outlined:"",loading:e.form.busy,label:"Hematocrito",clearable:"","hide-details":"auto","error-messages":e.form.errors.get("Hematocrito"),readonly:e.readonly},model:{value:e.form.Hematocrito,callback:function(t){e.$set(e.form,"Hematocrito",t)},expression:"form.Hematocrito"}})],1),e._v(" "),t("v-col",{attrs:{cols:"3"}},[t("v-select",{attrs:{dense:"",outlined:"",loading:e.form.busy,items:e.meta.accesos_venosos,label:"Acceso Venoso","hide-details":"auto","error-messages":e.form.errors.get("AccesVenosoId"),readonly:e.readonly},model:{value:e.form.AccesVenosoId,callback:function(t){e.$set(e.form,"AccesVenosoId",t)},expression:"form.AccesVenosoId"}})],1),e._v(" "),t("v-col",{attrs:{cols:"12"}},[t("v-autocomplete",{attrs:{loading:e.form.busy,dense:"",outlined:"",items:e.meta.especialistas,label:"Especialista Valida Prueba","hide-details":"auto",readonly:e.readonly,"error-messages":e.form.errors.get("ValidoPruebaId")},model:{value:e.form.ValidoPruebaId,callback:function(t){e.$set(e.form,"ValidoPruebaId",t)},expression:"form.ValidoPruebaId"}})],1),e._v(" "),t("v-col",{attrs:{cols:"2"}},[t("v-switch",{attrs:{"hide-details":"auto",inset:"",label:"DIFERIDO",readonly:e.readonly},on:{change:function(t){e.form.MotivoDiferido=null}},model:{value:e.form.Diferido,callback:function(t){e.$set(e.form,"Diferido",t)},expression:"form.Diferido"}})],1),e._v(" "),e.form.Diferido?t("v-col",{attrs:{cols:"12"}},[t("v-textarea",{attrs:{dense:"",outlined:"","hide-details":"auto",rows:"3",label:"MOTIVOS DIFERIDO","error-messages":e.form.errors.get("MotivoDiferido")},model:{value:e.form.MotivoDiferido,callback:function(t){e.$set(e.form,"MotivoDiferido",t)},expression:"form.MotivoDiferido"}})],1):e._e()],1)],1)],1)}),[],!1,null,null,null);t.default=c.exports}}]);
->>>>>>> origin/master

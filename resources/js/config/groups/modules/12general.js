@@ -147,19 +147,9 @@ export default {
             clave:"TiposEmpleado",
         },
         {
-<<<<<<< HEAD
             // icon: "mdi-monitor",
             // icon: "mdi-checkbox-blank-circle-outline",
             icon: "mdi-check-bold",
-=======
-            icon: "mdi-bed theme--light",
-            title: "Gestión de Camas",
-            to: { name: "general.gestion-camas" },
-            clave:"TiposEmpleado",
-        },
-        {
-            icon: "mdi-monitor",
->>>>>>> origin/master
             title: "Transacciones DB",
             to: { name: "general.transacciones" },
             clave:"Sistema",
