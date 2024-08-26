@@ -79,7 +79,8 @@ class RQOtroController extends Controller
         $query = RQOtro::with([
             'Tipo',
             'Paciente',
-            'Especialidad',
+            'EspecialidadMedica',
+            'EspecialidadQX',
             'Diagnostico',
             'Procedimiento',
             'TipoRiesgo'
