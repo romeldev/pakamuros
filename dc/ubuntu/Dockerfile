@@ -74,5 +74,13 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
+
+# Instalar la extensión dbase desde PECL
+RUN pecl install dbase
+
+# Activar la extensión dbase
+RUN echo "extension=dbase.so" > /etc/php/7.4/mods-available/dbase.ini && \
+    phpenmod -v 7.4 dbase
+
 # Establecer bash como el shell por defecto
 CMD ["bash"]

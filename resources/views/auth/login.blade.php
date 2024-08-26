@@ -33,13 +33,18 @@
 
             <input id="email" placeholder="Usuario" type="text" class="username @error('email') is-invalid @enderror"
                 name="email" value="" required autocomplete="email" autofocus onfocus="this.select()"
-                style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', sans-serif; transform: translateY(3px); text-transform: none;">
+                style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', sans-serif; transform: translateY(3px); text-transform: none; ">
 
-            @error('email')
+            {{-- @error('email')
                 <span class="invalid-feedback" role="alert">
                     <strong>{{ $message }}</strong>
                 </span>
-            @enderror
+            @enderror --}}
+            @error('email')
+            <span class="invalid-feedback" role="alert" style="display: block; color: red; display: block; font-family: 'Montserrat', sans-serif; font-size: 10px;">
+                <strong>{{ $message }}</strong>
+            </span>
+        @enderror
 
             <input id="password" placeholder="Contraseña" type="password" class=" @error('password') is-invalid @enderror"
                 name="password" required value="" autocomplete="current-password"
