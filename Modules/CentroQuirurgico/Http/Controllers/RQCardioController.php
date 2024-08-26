@@ -80,7 +80,8 @@ class RQCardioController extends Controller
         $query = RQCardiologico::with([
             'Tipo',
             'Paciente',
-            'Especialidad',
+            'EspecialidadMedica',
+            'EspecialidadQX',
             'Diagnostico',
             'Procedimiento',
             'TipoRiesgo'

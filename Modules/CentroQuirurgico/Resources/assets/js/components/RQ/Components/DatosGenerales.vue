@@ -1,30 +1,36 @@
 <template>
     <v-card outlined>
         <v-card-text>
-            <v-row>
+            <v-row dense>
                 <v-col cols="12">
                     <v-text-field dense outlined label="Información de la Cuenta" v-model="form.CuentaInfo"
                         :background-color="form.CuentaColor || 'grey lighten-3'" hide-details="auto"
                         :error="form.errors.has('CuentaInfo')" :error-messages="form.errors.get('CuentaInfo')" readonly>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" md="4">
-                    <v-autocomplete dense outlined label="ESPECIALIDAD QUIRÚRGICA" :items="especialidades"
-                        v-model="form.IdEspecialidad" hide-details="auto" :error="form.errors.has('IdEspecialidad')"
-                        :error-messages="form.errors.get('IdEspecialidad')" :readonly="readonly">
+                <v-col cols="12" md="6">
+                    <v-autocomplete dense outlined label="ESPECIALIDAD MÉDICA" :items="especialidades"
+                        v-model="form.IdEspecialidadMed" hide-details="auto" :error="form.errors.has('IdEspecialidadMed')"
+                        :error-messages="form.errors.get('IdEspecialidadMed')" :readonly="readonly">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="12" md="4">
+                <v-col cols="12" md="6">
+                    <v-autocomplete dense outlined label="ESPECIALIDAD QUIRÚRGICA" :items="especialidades"
+                        v-model="form.IdEspecialidadQX" hide-details="auto" :error="form.errors.has('IdEspecialidadQX')"
+                        :error-messages="form.errors.get('IdEspecialidadQX')" :readonly="readonly">
+                    </v-autocomplete>
+                </v-col>
+                <v-col cols="12" md="6">
                     <VSelectPaginate outlined v-model="form.Diagnostico" ref="diagnostico" :readonly="readonly"
                         @click:item="handleDiagnostico($event)" @click:clear="clearDiagnostico()"
-                        title="Diagnóstico PRE-SOP" api="/cqx/common" service="diagnosticos"
+                        label="Diagnóstico PRE-SOP" api="/cqx/common" service="diagnosticos"
                         :search="isNull(form.IdDiagnostico)" />
                     <ErrorsMsg :errors="form.errors.get('IdDiagnostico')" />
                 </v-col>
-                <v-col cols="12" md="4">
+                <v-col cols="12" md="6">
                     <VSelectPaginate outlined v-model="form.Procedimiento" ref="procedimiento" :readonly="readonly"
                         @click:item="handleProcedimiento($event)" @click:clear="clearProcedimiento()"
-                        title="Procedimiento" api="/cqx/common" service="servicios"
+                        label="Procedimiento" api="/cqx/common" service="servicios"
                         :search="isNull(form.IdProcedimiento)" />
                     <ErrorsMsg :errors="form.errors.get('IdProcedimiento')" />
                 </v-col>

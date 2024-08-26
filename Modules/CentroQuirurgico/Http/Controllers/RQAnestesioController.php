@@ -79,7 +79,8 @@ class RQAnestesioController extends Controller
         $query = RQAnestesiologico::with([
             'Tipo',
             'Paciente',
-            'Especialidad',
+            'EspecialidadMedica',
+            'EspecialidadQX',
             'Diagnostico',
             'Procedimiento',
             'TipoRiesgo'
