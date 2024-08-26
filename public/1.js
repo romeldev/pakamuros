@@ -436,7 +436,9 @@ __webpack_require__.r(__webpack_exports__);
     return {
       selectedItem: null,
       // Para controlar el ítem activo
-      activeGroup: null // Para controlar el grupo activo
+      activeGroup: null,
+      // Para controlar el grupo activo
+      item: {} // O el valor que sea necesario
     };
   },
 

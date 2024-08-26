@@ -71,6 +71,7 @@ export default {
     return {
       selectedItem: null, // Para controlar el ítem activo
       activeGroup: null, // Para controlar el grupo activo
+      item: {} // O el valor que sea necesario
     };
   },
   computed: {
