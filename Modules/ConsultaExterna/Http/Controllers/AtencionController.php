@@ -2,44 +2,47 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
-use App\Classes\MPDFClass;
-use App\Services\TicketGenerator;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Medico;
-use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\Parametro;
-use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\Maestra\EstadoAtencion;
-use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
+use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
+use Modules\Common\Models\Rol;
+use App\Services\TicketGenerator;
+use App\SIGH\Models\Common\Medico;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Modules\Common\Models\Empleado;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use Modules\Facturacion\Models\OrdenServicioPago;
 use Modules\Common\Models\Parametro as ModelsParametro;
-use Modules\Common\Models\Rol;
-use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
-use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
-use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
+use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
+use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 
+use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
-use Modules\Facturacion\Models\OrdenServicioPago;
 
 class AtencionController extends Controller
 {
     public function index(Request $request)
     {
+  
+
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
-    
+     
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
@@ -54,40 +57,45 @@ class AtencionController extends Controller
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
             ->where('EsPacienteExterno', '<>', 1);
 
-        $query->when($request->Fecha, function ($query) use ($request) {
-            return $query->whereDate('FechaIngreso', $request->Fecha);
-        });
 
-        $query->when($request->IdServicio, function ($query) use ($request) {
-            return $query->where('IdServicioIngreso', $request->IdServicio);
-        });
 
-        $query->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($query) use ($request) {
-            return $query->where('IdCuentaAtencion', $request->BuscarTexto);
-        });
 
-        $query->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
-            return $query->whereHas('Paciente', function ($query) use ($request) {
-                return $query->where('NroDocumento', $request->BuscarTexto);
-            });
-        });
 
-        $query->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
-            return $query->whereHas('Paciente', function ($query) use ($request) {
-                return $query->where('NroHistoriaClinica', $request->BuscarTexto);
-            });
-        });
 
-        $query->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
-            return $query->whereHas('Paciente', function ($query) use ($request) {
-                $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
-                return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
-            });
-        });
+        // $query->when($request->Fecha, function ($query) use ($request) {
+        //     return $query->whereDate('FechaIngreso', $request->Fecha);
+        // });
 
-        if (!$this->esAuditoreCe()) {
-            $query->where('IdMedicoIngreso', $IdMedico);
-        }
+        // $query->when($request->IdServicio, function ($query) use ($request) {
+        //     return $query->where('IdServicioIngreso', $request->IdServicio);
+        // });
+
+        // $query->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($query) use ($request) {
+        //     return $query->where('IdCuentaAtencion', $request->BuscarTexto);
+        // });
+
+        // $query->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+        //     return $query->whereHas('Paciente', function ($query) use ($request) {
+        //         return $query->where('NroDocumento', $request->BuscarTexto);
+        //     });
+        // });
+
+        // $query->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
+        //     return $query->whereHas('Paciente', function ($query) use ($request) {
+        //         return $query->where('NroHistoriaClinica', $request->BuscarTexto);
+        //     });
+        // });
+
+        // $query->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
+        //     return $query->whereHas('Paciente', function ($query) use ($request) {
+        //         $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+        //         return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+        //     });
+        // });
+
+        // if (!$this->esAuditoreCe()) {
+        //     $query->where('IdMedicoIngreso', $IdMedico);
+        // }
 
         $sort = $request->Orden ? strtolower($request->Orden) : 'desc';
 
@@ -96,6 +104,9 @@ class AtencionController extends Controller
             ->orderBy('HoraIngreso', $sort)
             ->paginate($request->itemsPerPage ?? 10);
 
+  
+
+         
         return AtencionResource::collection($data);
     }
 

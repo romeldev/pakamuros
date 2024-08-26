@@ -69,7 +69,8 @@ export default {
             clave:"MovimientoHistoria",
         },
         {
-            icon: "mdi-compare",
+            // icon: "mdi-compare",
+            icon: "mdi-check-bold",
             title: "Seguimiento",
             to: { name: "archivo.seguimiento" },
             clave:"KA.RI",
