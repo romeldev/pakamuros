@@ -2,9 +2,7 @@
 
 namespace Modules\CentroQuirurgico\Http\Resources;
 
-use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Laboratorio\Models\v1\Orden;
 
 class AtencionShowResource extends JsonResource

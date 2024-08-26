@@ -177,22 +177,10 @@ class CommonController extends Controller
     public function getMetaCirugiaSeguraForm()
     {
         $data['itemsEntrada']  = [
-            [
-                'Tipo' => 'check',
-                'Label' => 'Se ha marcado la zona a ser operada',
-            ],
-            [
-                'Tipo' => 'check',
-                'Label' => 'No se aplica',
-            ],
-            [
-                'Tipo' => 'check',
-                'Label' => 'Se ha completado la revisión de seguridad de la anestesia',
-            ],
-            [
-                'Tipo' => 'check',
-                'Label' => 'Oxímetro colocado en el panciente y funcionando',
-            ],
+            ['Tipo' => 'check', 'Label' => 'Se ha marcado la zona a ser operada',],
+            ['Tipo' => 'check', 'Label' => 'No se aplica',],
+            ['Tipo' => 'check', 'Label' => 'Se ha completado la revisión de seguridad de la anestesia',],
+            ['Tipo' => 'check', 'Label' => 'Oxímetro colocado en el panciente y funcionando',],
         ];
         $data['itemsPausa']  = [];
         $data['itemsSalida']  = [];
@@ -243,8 +231,8 @@ class CommonController extends Controller
 
     public function diagnosticos(Request $request)
     {
-        $itemsPerPage = $request->itemsPerPage?? -1;
-        $query = Diagnostico::select('IdDiagnostico','Descripcion', 'CodigoCIE10', 'EsActivo')
+        $itemsPerPage = $request->itemsPerPage ?? -1;
+        $query = Diagnostico::select('IdDiagnostico', 'Descripcion', 'CodigoCIE10', 'EsActivo')
             ->when($request->search, function ($query) use ($request) {
                 $search = trim($request->search);
                 return $query->where(function ($q) use ($search) {
@@ -261,8 +249,8 @@ class CommonController extends Controller
 
     public function servicios(Request $request)
     {
-        $itemsPerPage = $request->itemsPerPage?? -1;
-        $query = \App\SIGH\Models\Facturacion\CatalogoServicio::select('IdProducto','Nombre', 'Codigo', 'idEstado')
+        $itemsPerPage = $request->itemsPerPage ?? -1;
+        $query = \App\SIGH\Models\Facturacion\CatalogoServicio::select('IdProducto', 'Nombre', 'Codigo', 'idEstado')
             ->when($request->search, function ($query) use ($request) {
                 $search = trim($request->search);
                 return $query->where(function ($q) use ($search) {
