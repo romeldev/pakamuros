@@ -3,10 +3,18 @@
 @section('content')
     <div class="login-section">
 
-                      <p style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; transform: translateY(-27px) "> 
-                        <b>V. 8.0.0</b>
-                        <b style="color: #1cd31c; ">✔</b>
-                      </p>
+        <div style="position: relative; top:35px;">
+            <img src="{{ asset('img/logo-pakamuros-s.png') }}"
+                style="display: block; margin: 0 auto 7px;transform: translateY(-27px); font-family: 'Montserrat', Roboto" />
+            <h4
+                style="color: white; font-size: 15px; margin: 0; text-align: center; transform: translateY(-27px); font-family: 'Montserrat', sans-serif; ">
+                PAKAMUROS SOFT</h4>
+
+            <p
+                style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; transform: translateY(-27px) ">
+                <b>V. 8.0.0</b>
+                <b style="color: #1cd31c; ">✔</b>
+            </p>
 
             {{-- <h4 style="color: white; font-size: 15px; margin: 0; text-align: center;">PAKAMUROS SOFT</h4> --}}
         </div>
@@ -35,7 +43,7 @@
             @enderror --}}
             @error('email')
                 <span class="invalid-feedback" role="alert"
-                    style="display: block; color: rgb(128, 2, 2); display: block; font-weight: 100; font-size: 12px; text-rendering: optimizeLegibility;
+                    style="display: block; color: rgb(109, 2, 2); display: block; font-weight: 100; font-size: 12px; text-rendering: optimizeLegibility;
 ">
                     <strong>{{ $message }}</strong>
                 </span>
