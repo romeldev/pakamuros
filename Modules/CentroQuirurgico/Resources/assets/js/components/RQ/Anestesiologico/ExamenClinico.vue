@@ -10,7 +10,7 @@
                     Apertura Bucal:
                 </v-col>
                 <v-col cols="6">
-                    <VSwitch v-model="form.Clinico.AperturaBucal" labelFalse="< 5cm" labelTrue="> 5cm" />
+                    <VueSwitch v-model="form.Clinico.AperturaBucal" labelFalse="< 5cm" labelTrue="> 5cm" />
                 </v-col>
                 <v-col cols="6" class="d-flex justify-content-end">
                     <span class="mt-1">Profusión mandibula:</span>
@@ -26,19 +26,19 @@
                     Distancia tiromentoniana:
                 </v-col>
                 <v-col cols="6">
-                    <VSwitch v-model="form.Clinico.DistanciaTiromentoniana" labelFalse="< 6cm" labelTrue="> 6cm" />
+                    <VueSwitch v-model="form.Clinico.DistanciaTiromentoniana" labelFalse="< 6cm" labelTrue="> 6cm" />
                 </v-col>
                 <v-col cols="6" class="d-flex justify-content-end">
                     Retrognatia:
                 </v-col>
                 <v-col cols="6">
-                    <VSwitch v-model="form.Clinico.Retrognatia" labelFalse="NO" labelTrue="SI" />
+                    <VueSwitch v-model="form.Clinico.Retrognatia" labelFalse="NO" labelTrue="SI" />
                 </v-col>
                 <v-col cols="6" class="d-flex justify-content-end">
                     Movilidad Cervical:
                 </v-col>
                 <v-col cols="6">
-                    <VSwitch v-model="form.Clinico.MovilidadCervical" labelFalse="NO" labelTrue="SI" />
+                    <VueSwitch v-model="form.Clinico.MovilidadCervical" labelFalse="NO" labelTrue="SI" />
                 </v-col>
                 <v-col cols="6" class="d-flex justify-content-end">
                     <span class="mt-1">Mallampati:</span>
