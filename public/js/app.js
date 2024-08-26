@@ -79209,7 +79209,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     return {
       title: "RIESGOS ANESTESIOLOGICOS",
       icon: "mdi-alarm-plus",
-      permissions: "Ventas",
+      permissions: "CqxRQAnestesio",
       apiUrl: "/cqx/rq/anestesiologico",
       form: new Form({
         SeeMore: true,
@@ -79779,7 +79779,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     return {
       title: "RIESGOS CARDIOLÓGICOS",
       icon: "mdi-account-heart-outline",
-      permissions: "Ventas",
+      permissions: "CqxRQCardio",
       apiUrl: "/cqx/rq/cardiologico",
       form: new Form({
         SeeMore: true,
@@ -80521,7 +80521,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     return {
       title: "OTROS RIESGOS QUIRÚRGICOS",
       icon: "mdi-account-heart-outline",
-      permissions: "Ventas",
+      permissions: "CqxRQOtros",
       apiUrl: "/cqx/rq/otro",
       form: new Form({
         SeeMore: true,
@@ -145880,7 +145880,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       saving: false,
       form: new Form({
         Url: null,
-        Token: null
+        Token: null,
+        OAuthClientServer: null,
+        OAuthClientServerToken: null
       })
     };
   },
@@ -183082,49 +183084,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VSwitch.vue?vue&type=script&lang=js":
-/*!************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VSwitch.vue?vue&type=script&lang=js ***!
-  \************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ({
-  model: {
-    prop: "value",
-    event: "input"
-  },
-  props: {
-    value: {
-      type: Boolean,
-      "default": null
-    },
-    label: {
-      type: String
-    },
-    labelFalse: {
-      type: String
-    },
-    labelTrue: {
-      type: String
-    }
-  },
-  computed: {
-    valueCmp: {
-      get: function get() {
-        return this.value;
-      },
-      set: function set(newValue) {
-        this.$emit("input", newValue);
-      }
-    }
-  }
-});
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VTextareaList.vue?vue&type=script&lang=js":
 /*!******************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VTextareaList.vue?vue&type=script&lang=js ***!
@@ -183207,6 +183166,49 @@ __webpack_require__.r(__webpack_exports__);
     color: {
       type: String,
       "default": null
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VueSwitch.vue?vue&type=script&lang=js":
+/*!**************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VueSwitch.vue?vue&type=script&lang=js ***!
+  \**************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  model: {
+    prop: "value",
+    event: "input"
+  },
+  props: {
+    value: {
+      type: Boolean,
+      "default": null
+    },
+    label: {
+      type: String
+    },
+    labelFalse: {
+      type: String
+    },
+    labelTrue: {
+      type: String
+    }
+  },
+  computed: {
+    valueCmp: {
+      get: function get() {
+        return this.value;
+      },
+      set: function set(newValue) {
+        this.$emit("input", newValue);
+      }
     }
   }
 });
@@ -211690,7 +211692,7 @@ var render = function render() {
     attrs: {
       cols: "6"
     }
-  }, [_c("VSwitch", {
+  }, [_c("VueSwitch", {
     attrs: {
       labelFalse: "< 5cm",
       labelTrue: "> 5cm"
@@ -211755,7 +211757,7 @@ var render = function render() {
     attrs: {
       cols: "6"
     }
-  }, [_c("VSwitch", {
+  }, [_c("VueSwitch", {
     attrs: {
       labelFalse: "< 6cm",
       labelTrue: "> 6cm"
@@ -211776,7 +211778,7 @@ var render = function render() {
     attrs: {
       cols: "6"
     }
-  }, [_c("VSwitch", {
+  }, [_c("VueSwitch", {
     attrs: {
       labelFalse: "NO",
       labelTrue: "SI"
@@ -211797,7 +211799,7 @@ var render = function render() {
     attrs: {
       cols: "6"
     }
-  }, [_c("VSwitch", {
+  }, [_c("VueSwitch", {
     attrs: {
       labelFalse: "NO",
       labelTrue: "SI"
@@ -211961,7 +211963,7 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("VSwitch", {
+  }, [_c("VueSwitch", {
     attrs: {
       labelFalse: "NO",
       labelTrue: "SI"
@@ -212217,7 +212219,7 @@ var render = function render() {
       textTag: _vm.title,
       filter: "",
       clearable: "",
-      crud: _vm.$can("Ventas", "A")
+      crud: _vm.$can(_vm.permissions, "A")
     },
     on: {
       "click:search": function clickSearch($event) {
@@ -212585,7 +212587,7 @@ var render = function render() {
       cols: "12",
       md: "6"
     }
-  }, [_c("VSwitch", {
+  }, [_c("VueSwitch", {
     attrs: {
       labelFalse: "NO APTO",
       labelTrue: "APTO"
@@ -212867,7 +212869,7 @@ var render = function render() {
       textTag: _vm.title,
       filter: "",
       clearable: "",
-      crud: _vm.$can("Ventas", "A")
+      crud: _vm.$can(_vm.permissions, "A")
     },
     on: {
       "click:search": function clickSearch($event) {
@@ -214157,7 +214159,7 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("VSwitch", {
+  }, [_c("VueSwitch", {
     attrs: {
       labelFalse: "NO APTO",
       labelTrue: "APTO"
@@ -214439,7 +214441,7 @@ var render = function render() {
       textTag: _vm.title,
       filter: "",
       clearable: "",
-      crud: _vm.$can("Ventas", "A")
+      crud: _vm.$can(_vm.permissions, "A")
     },
     on: {
       "click:search": function clickSearch($event) {
@@ -291178,6 +291180,48 @@ var render = function render() {
       },
       expression: "form.Token"
     }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "OAuth Client Server",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("OAuthClientServer"),
+      "error-messages": _vm.form.errors.get("OAuthClientServer"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.OAuthClientServer,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "OAuthClientServer", $$v);
+      },
+      expression: "form.OAuthClientServer"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "OAuth Client Server Token",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("OAuthClientServerToken"),
+      "error-messages": _vm.form.errors.get("OAuthClientServerToken"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.OAuthClientServerToken,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "OAuthClientServerToken", $$v);
+      },
+      expression: "form.OAuthClientServerToken"
+    }
   })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       small: "",
@@ -336375,67 +336419,6 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VSwitch.vue?vue&type=template&id=407d9311&scoped=true":
-/*!**********************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VSwitch.vue?vue&type=template&id=407d9311&scoped=true ***!
-  \**********************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("div", [_vm.label ? _c("label", [_vm._v(" " + _vm._s(_vm.label))]) : _vm._e(), _vm._v(" "), _vm.labelFalse ? _c("label", {
-    staticClass: "ml-2"
-  }, [_vm._v(" " + _vm._s(_vm.labelFalse))]) : _vm._e(), _vm._v(" "), _c("label", {
-    staticClass: "switch"
-  }, [_c("input", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.valueCmp,
-      expression: "valueCmp"
-    }],
-    attrs: {
-      type: "checkbox"
-    },
-    domProps: {
-      checked: Array.isArray(_vm.valueCmp) ? _vm._i(_vm.valueCmp, null) > -1 : _vm.valueCmp
-    },
-    on: {
-      change: function change($event) {
-        var $$a = _vm.valueCmp,
-          $$el = $event.target,
-          $$c = $$el.checked ? true : false;
-        if (Array.isArray($$a)) {
-          var $$v = null,
-            $$i = _vm._i($$a, $$v);
-          if ($$el.checked) {
-            $$i < 0 && (_vm.valueCmp = $$a.concat([$$v]));
-          } else {
-            $$i > -1 && (_vm.valueCmp = $$a.slice(0, $$i).concat($$a.slice($$i + 1)));
-          }
-        } else {
-          _vm.valueCmp = $$c;
-        }
-      }
-    }
-  }), _vm._v(" "), _c("span", {
-    staticClass: "slider round"
-  })]), _vm._v(" "), _vm.labelTrue ? _c("label", {
-    staticClass: "ml-2"
-  }, [_vm._v(_vm._s(_vm.labelTrue))]) : _vm._e()]);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VTextareaList.vue?vue&type=template&id=7db47dd6&scoped=true":
 /*!****************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VTextareaList.vue?vue&type=template&id=7db47dd6&scoped=true ***!
@@ -336538,6 +336521,67 @@ var render = function render() {
       height: "24"
     }
   });
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VueSwitch.vue?vue&type=template&id=b1f90f3e&scoped=true":
+/*!************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VueSwitch.vue?vue&type=template&id=b1f90f3e&scoped=true ***!
+  \************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", [_vm.label ? _c("label", [_vm._v(" " + _vm._s(_vm.label))]) : _vm._e(), _vm._v(" "), _vm.labelFalse ? _c("label", {
+    staticClass: "ml-2"
+  }, [_vm._v(" " + _vm._s(_vm.labelFalse))]) : _vm._e(), _vm._v(" "), _c("label", {
+    staticClass: "switch"
+  }, [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.valueCmp,
+      expression: "valueCmp"
+    }],
+    attrs: {
+      type: "checkbox"
+    },
+    domProps: {
+      checked: Array.isArray(_vm.valueCmp) ? _vm._i(_vm.valueCmp, null) > -1 : _vm.valueCmp
+    },
+    on: {
+      change: function change($event) {
+        var $$a = _vm.valueCmp,
+          $$el = $event.target,
+          $$c = $$el.checked ? true : false;
+        if (Array.isArray($$a)) {
+          var $$v = null,
+            $$i = _vm._i($$a, $$v);
+          if ($$el.checked) {
+            $$i < 0 && (_vm.valueCmp = $$a.concat([$$v]));
+          } else {
+            $$i > -1 && (_vm.valueCmp = $$a.slice(0, $$i).concat($$a.slice($$i + 1)));
+          }
+        } else {
+          _vm.valueCmp = $$c;
+        }
+      }
+    }
+  }), _vm._v(" "), _c("span", {
+    staticClass: "slider round"
+  })]), _vm._v(" "), _vm.labelTrue ? _c("label", {
+    staticClass: "ml-2"
+  }, [_vm._v(_vm._s(_vm.labelTrue))]) : _vm._e()]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -375839,25 +375883,6 @@ exports.push([module.i, "\r\n/* .rm-inputline>>> ::before,\r\n::after {\r\n    c
 
 /***/ }),
 
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css":
-/*!*******************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
-// imports
-
-
-// module
-exports.push([module.i, "\n.switch[data-v-407d9311] {\r\n    position: relative;\r\n    display: inline-block;\r\n    width: 40px;\r\n    height: 20px;\n}\r\n\r\n/* Hide default HTML checkbox */\n.switch input[data-v-407d9311] {\r\n    opacity: 0;\r\n    width: 0;\r\n    height: 0;\n}\r\n\r\n/* The slider */\n.slider[data-v-407d9311] {\r\n    position: absolute;\r\n    cursor: pointer;\r\n    top: 0;\r\n    left: 0;\r\n    right: 0;\r\n    bottom: 0;\r\n    background-color: #ccc;\r\n    transition: .2s;\n}\n.slider[data-v-407d9311]:before {\r\n    position: absolute;\r\n    content: \"\";\r\n    height: 16px;\r\n    width: 16px;\r\n    left: 2px;\r\n    bottom: 2px;\r\n    background-color: white;\r\n    transition: .4s;\n}\ninput:checked+.slider[data-v-407d9311] {\r\n    background-color: #2196F3;\n}\ninput:focus+.slider[data-v-407d9311] {\r\n    box-shadow: 0 0 1px #2196F3;\n}\ninput:checked+.slider[data-v-407d9311]:before {\r\n    transform: translateX(20px);\n}\r\n\r\n/* Rounded sliders */\n.slider.round[data-v-407d9311] {\r\n    border-radius: 34px;\n}\n.slider.round[data-v-407d9311]:before {\r\n    border-radius: 50%;\n}\r\n", ""]);
-
-// exports
-
-
-/***/ }),
-
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css":
 /*!*************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css ***!
@@ -375871,6 +375896,25 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 // module
 exports.push([module.i, "\n.input-cell[data-v-7db47dd6] {\n    width: 100% !important;\n    outline: 0 !important;\n    flex-grow: 1;\n}\n.input-cell[data-v-7db47dd6]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.input-index[data-v-7db47dd6] {\n    width: 25px;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.switch[data-v-b1f90f3e] {\r\n    position: relative;\r\n    display: inline-block;\r\n    width: 40px;\r\n    height: 20px;\n}\r\n\r\n/* Hide default HTML checkbox */\n.switch input[data-v-b1f90f3e] {\r\n    opacity: 0;\r\n    width: 0;\r\n    height: 0;\n}\r\n\r\n/* The slider */\n.slider[data-v-b1f90f3e] {\r\n    position: absolute;\r\n    cursor: pointer;\r\n    top: 0;\r\n    left: 0;\r\n    right: 0;\r\n    bottom: 0;\r\n    background-color: #ccc;\r\n    transition: .2s;\n}\n.slider[data-v-b1f90f3e]:before {\r\n    position: absolute;\r\n    content: \"\";\r\n    height: 16px;\r\n    width: 16px;\r\n    left: 2px;\r\n    bottom: 2px;\r\n    background-color: white;\r\n    transition: .4s;\n}\ninput:checked+.slider[data-v-b1f90f3e] {\r\n    background-color: #2196F3;\n}\ninput:focus+.slider[data-v-b1f90f3e] {\r\n    box-shadow: 0 0 1px #2196F3;\n}\ninput:checked+.slider[data-v-b1f90f3e]:before {\r\n    transform: translateX(20px);\n}\r\n\r\n/* Rounded sliders */\n.slider.round[data-v-b1f90f3e] {\r\n    border-radius: 34px;\n}\n.slider.round[data-v-b1f90f3e]:before {\r\n    border-radius: 50%;\n}\r\n", ""]);
 
 // exports
 
@@ -452673,15 +452717,15 @@ if(false) {}
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css":
-/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css");
+var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -452703,15 +452747,15 @@ if(false) {}
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css":
-/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css ***!
-  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VTextareaList.vue?vue&type=style&index=0&id=7db47dd6&scoped=true&lang=css");
+var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -582550,9 +582594,9 @@ var map = {
 	"./VIcon2.vue": "./resources/js/components/common/VIcon2.vue",
 	"./VModal.vue": "./resources/js/components/common/VModal.vue",
 	"./VSelectPaginate.vue": "./resources/js/components/common/VSelectPaginate.vue",
-	"./VSwitch.vue": "./resources/js/components/common/VSwitch.vue",
 	"./VTextareaList.vue": "./resources/js/components/common/VTextareaList.vue",
 	"./VueIcon.vue": "./resources/js/components/common/VueIcon.vue",
+	"./VueSwitch.vue": "./resources/js/components/common/VueSwitch.vue",
 	"./deprecated/SearchPacienteMenu.vue": "./resources/js/components/common/deprecated/SearchPacienteMenu.vue",
 	"./fields/AtencionField.vue": "./resources/js/components/common/fields/AtencionField.vue",
 	"./fields/ErrorsMsg.vue": "./resources/js/components/common/fields/ErrorsMsg.vue",
@@ -589660,93 +589704,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/common/VSwitch.vue":
-/*!****************************************************!*\
-  !*** ./resources/js/components/common/VSwitch.vue ***!
-  \****************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _VSwitch_vue_vue_type_template_id_407d9311_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./VSwitch.vue?vue&type=template&id=407d9311&scoped=true */ "./resources/js/components/common/VSwitch.vue?vue&type=template&id=407d9311&scoped=true");
-/* harmony import */ var _VSwitch_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./VSwitch.vue?vue&type=script&lang=js */ "./resources/js/components/common/VSwitch.vue?vue&type=script&lang=js");
-/* empty/unused harmony star reexport *//* harmony import */ var _VSwitch_vue_vue_type_style_index_0_id_407d9311_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css */ "./resources/js/components/common/VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
-  _VSwitch_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
-  _VSwitch_vue_vue_type_template_id_407d9311_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"],
-  _VSwitch_vue_vue_type_template_id_407d9311_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  "407d9311",
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "resources/js/components/common/VSwitch.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./resources/js/components/common/VSwitch.vue?vue&type=script&lang=js":
-/*!****************************************************************************!*\
-  !*** ./resources/js/components/common/VSwitch.vue?vue&type=script&lang=js ***!
-  \****************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./VSwitch.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VSwitch.vue?vue&type=script&lang=js");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./resources/js/components/common/VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css":
-/*!************************************************************************************************************!*\
-  !*** ./resources/js/components/common/VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css ***!
-  \************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_style_index_0_id_407d9311_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VSwitch.vue?vue&type=style&index=0&id=407d9311&scoped=true&lang=css");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_style_index_0_id_407d9311_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_style_index_0_id_407d9311_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_style_index_0_id_407d9311_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_style_index_0_id_407d9311_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-
-
-/***/ }),
-
-/***/ "./resources/js/components/common/VSwitch.vue?vue&type=template&id=407d9311&scoped=true":
-/*!**********************************************************************************************!*\
-  !*** ./resources/js/components/common/VSwitch.vue?vue&type=template&id=407d9311&scoped=true ***!
-  \**********************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_template_id_407d9311_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../node_modules/vue-loader/lib??vue-loader-options!./VSwitch.vue?vue&type=template&id=407d9311&scoped=true */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VSwitch.vue?vue&type=template&id=407d9311&scoped=true");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_template_id_407d9311_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_VSwitch_vue_vue_type_template_id_407d9311_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
 /***/ "./resources/js/components/common/VTextareaList.vue":
 /*!**********************************************************!*\
   !*** ./resources/js/components/common/VTextareaList.vue ***!
@@ -589898,6 +589855,93 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_VueIcon_vue_vue_type_template_id_4a641734__WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_VueIcon_vue_vue_type_template_id_4a641734__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/common/VueSwitch.vue":
+/*!******************************************************!*\
+  !*** ./resources/js/components/common/VueSwitch.vue ***!
+  \******************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _VueSwitch_vue_vue_type_template_id_b1f90f3e_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./VueSwitch.vue?vue&type=template&id=b1f90f3e&scoped=true */ "./resources/js/components/common/VueSwitch.vue?vue&type=template&id=b1f90f3e&scoped=true");
+/* harmony import */ var _VueSwitch_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./VueSwitch.vue?vue&type=script&lang=js */ "./resources/js/components/common/VueSwitch.vue?vue&type=script&lang=js");
+/* empty/unused harmony star reexport *//* harmony import */ var _VueSwitch_vue_vue_type_style_index_0_id_b1f90f3e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css */ "./resources/js/components/common/VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _VueSwitch_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
+  _VueSwitch_vue_vue_type_template_id_b1f90f3e_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"],
+  _VueSwitch_vue_vue_type_template_id_b1f90f3e_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "b1f90f3e",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/common/VueSwitch.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/common/VueSwitch.vue?vue&type=script&lang=js":
+/*!******************************************************************************!*\
+  !*** ./resources/js/components/common/VueSwitch.vue?vue&type=script&lang=js ***!
+  \******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./VueSwitch.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VueSwitch.vue?vue&type=script&lang=js");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/common/VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css":
+/*!**************************************************************************************************************!*\
+  !*** ./resources/js/components/common/VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css ***!
+  \**************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_style_index_0_id_b1f90f3e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VueSwitch.vue?vue&type=style&index=0&id=b1f90f3e&scoped=true&lang=css");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_style_index_0_id_b1f90f3e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_style_index_0_id_b1f90f3e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_style_index_0_id_b1f90f3e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_style_index_0_id_b1f90f3e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./resources/js/components/common/VueSwitch.vue?vue&type=template&id=b1f90f3e&scoped=true":
+/*!************************************************************************************************!*\
+  !*** ./resources/js/components/common/VueSwitch.vue?vue&type=template&id=b1f90f3e&scoped=true ***!
+  \************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_template_id_b1f90f3e_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../node_modules/vue-loader/lib??vue-loader-options!./VueSwitch.vue?vue&type=template&id=b1f90f3e&scoped=true */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/VueSwitch.vue?vue&type=template&id=b1f90f3e&scoped=true");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_template_id_b1f90f3e_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_VueSwitch_vue_vue_type_template_id_b1f90f3e_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

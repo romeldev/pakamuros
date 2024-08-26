@@ -20,7 +20,7 @@
           />
         </v-col>
         <v-col cols="12">
-            <VSwitch v-model="form.Apto" labelFalse="NO APTO" labelTrue="APTO" />
+            <VueSwitch v-model="form.Apto" labelFalse="NO APTO" labelTrue="APTO" />
         </v-col>
       </v-row>
     </v-card-text>

@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
-                clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
+                clearable :crud="$can( permissions, 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
@@ -54,7 +54,7 @@ export default {
     data: () => ({
         title: "RIESGOS CARDIOLÓGICOS",
         icon: "mdi-account-heart-outline",
-        permissions: "Ventas",
+        permissions: "CqxRQCardio",
         apiUrl: "/cqx/rq/cardiologico",
         form: new Form({
             SeeMore: true,

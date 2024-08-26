@@ -7,7 +7,7 @@
     <v-card-text>
       <v-row dense>
         <v-col cols="12">
-            <VSwitch v-model="form.ProtesisDental" labelFalse="NO" labelTrue="SI" />
+            <VueSwitch v-model="form.ProtesisDental" labelFalse="NO" labelTrue="SI" />
         </v-col>
       </v-row>
     </v-card-text>
