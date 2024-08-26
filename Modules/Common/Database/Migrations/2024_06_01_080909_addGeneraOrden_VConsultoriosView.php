@@ -43,7 +43,7 @@ class AddGeneraOrdenVConsultoriosView extends Migration
                 GeneraFuaEnBuzon,
                 SincronizaLab,
                 CondicionMaterna,
-                GeneraOrden
+                -- GeneraOrden ( ya que la columan aun no existe)
             FROM
                 dbo.Servicios'
             );
