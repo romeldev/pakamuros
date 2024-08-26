@@ -57,45 +57,40 @@ class AtencionController extends Controller
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
             ->where('EsPacienteExterno', '<>', 1);
 
+        $query->when($request->Fecha, function ($query) use ($request) {
+            return $query->whereDate('FechaIngreso', $request->Fecha);
+        });
 
+        $query->when($request->IdServicio, function ($query) use ($request) {
+            return $query->where('IdServicioIngreso', $request->IdServicio);
+        });
 
+        $query->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->where('IdCuentaAtencion', $request->BuscarTexto);
+        });
 
+        $query->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
+                return $query->where('NroDocumento', $request->BuscarTexto);
+            });
+        });
 
+        $query->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
+                return $query->where('NroHistoriaClinica', $request->BuscarTexto);
+            });
+        });
 
-        // $query->when($request->Fecha, function ($query) use ($request) {
-        //     return $query->whereDate('FechaIngreso', $request->Fecha);
-        // });
+        $query->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
+                $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+                return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+            });
+        });
 
-        // $query->when($request->IdServicio, function ($query) use ($request) {
-        //     return $query->where('IdServicioIngreso', $request->IdServicio);
-        // });
-
-        // $query->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($query) use ($request) {
-        //     return $query->where('IdCuentaAtencion', $request->BuscarTexto);
-        // });
-
-        // $query->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
-        //     return $query->whereHas('Paciente', function ($query) use ($request) {
-        //         return $query->where('NroDocumento', $request->BuscarTexto);
-        //     });
-        // });
-
-        // $query->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
-        //     return $query->whereHas('Paciente', function ($query) use ($request) {
-        //         return $query->where('NroHistoriaClinica', $request->BuscarTexto);
-        //     });
-        // });
-
-        // $query->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
-        //     return $query->whereHas('Paciente', function ($query) use ($request) {
-        //         $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
-        //         return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
-        //     });
-        // });
-
-        // if (!$this->esAuditoreCe()) {
-        //     $query->where('IdMedicoIngreso', $IdMedico);
-        // }
+        if (!$this->esAuditoreCe()) {
+            $query->where('IdMedicoIngreso', $IdMedico);
+        }
 
         $sort = $request->Orden ? strtolower($request->Orden) : 'desc';
 
