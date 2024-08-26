@@ -1,10 +1,13 @@
 export default {
-    icon: "img-cirugia",
+    // icon: "img-cirugia",
+    icon: "mdi-hospital-building",
     clave: "CQ",
     title: "Centro Quirúrgico",
     items: [
         {
-            icon: "mdi-file-document-outline",
+            // icon: "mdi-file-document-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Solicitud SOP",
             to: { name: "CQ.solicitudSOP" },
             clave: "SalaOp",
@@ -16,7 +19,9 @@ export default {
         //     clave: "SalaOp",
         // },
         {
-            icon: "mdi-calendar-account-outline",
+            // icon: "mdi-calendar-account-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            icon: "mdi-check-bold",
             title: "Programaciones",
             to: { name: "cqx.programaciones" },
             clave: "ProgramacionCqx",

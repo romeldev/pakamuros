@@ -54,7 +54,7 @@ export default {
     data: () => ({
         title: "RIESGOS ANESTESIOLOGICOS",
         icon: "mdi-alarm-plus",
-        permissions: "Ventas",
+        permissions: "CqxRQAnestesio",
         apiUrl: "/cqx/rq/anestesiologico",
         form: new Form({
             SeeMore: true,

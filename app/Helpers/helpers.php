@@ -416,7 +416,7 @@ function param($key)
 
 function logoApp()
 {
-    $pathLogoApp = Modules\Common\Models\Parametro::findKey('IMAGEN.APP');
+    $pathApp = Modules\Common\Models\Parametro::findKey('IMAGEN.APP');
     $urlLogo = Storage::disk('public')->exists($pathLogoApp) ? Storage::disk('public')->url($pathLogoApp) : null;
     return $urlLogo;
 }

@@ -54,7 +54,7 @@ export default {
     data: () => ({
         title: "OTROS RIESGOS QUIRÚRGICOS",
         icon: "mdi-account-heart-outline",
-        permissions: "Ventas",
+        permissions: "CqxRQOtros",
         apiUrl: "/cqx/rq/otro",
         form: new Form({
             SeeMore: true,

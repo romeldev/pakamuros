@@ -54,7 +54,7 @@ export default {
     data: () => ({
         title: "RIESGOS CARDIOLÓGICOS",
         icon: "mdi-account-heart-outline",
-        permissions: "Ventas",
+        permissions: "CqxRQCardio",
         apiUrl: "/cqx/rq/cardiologico",
         form: new Form({
             SeeMore: true,

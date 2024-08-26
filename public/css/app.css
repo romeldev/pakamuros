@@ -819,6 +819,11 @@ legend {
   content: none !important;
 }
 
+.theme--light.v-data-table .v-data-table__wrapper th {
+  background: #124A71;
+  color: white !important;
+}
+
 /*!
  * Bootstrap v4.6.2 (https://getbootstrap.com/)
  * Copyright 2011-2022 The Bootstrap Authors
