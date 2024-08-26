@@ -19,7 +19,6 @@ use App\SIGH\Models\Maestra\Procedencia;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Carbon\Carbon;
-use Modules\Emergencia\Http\Resources\BuscarPacienteResource;
 
 class Paciente extends ModelSIGH
 {
@@ -104,6 +103,8 @@ class Paciente extends ModelSIGH
         'FechaUltimaMenstruacion',
         'FechaProbableParto',
         'Reportado',
+        'IdUsuarioReporte',
+        'FechaReporte',
 
     ];
 
@@ -140,7 +141,9 @@ class Paciente extends ModelSIGH
         'IdCondicionMaterna' => 'integer',
         'FechaUltimaMenstruacion' => 'date',
         'FechaProbableParto' => 'date',
-        'Reportado' => 'boolean'
+        'Reportado' => 'boolean',
+        'IdUsuarioReporte' => 'integer',
+        'FechaReporte' => 'datetime'
     ];
 
     public function scopeDisplaySelect($builder)

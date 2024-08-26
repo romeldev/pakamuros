@@ -72896,18 +72896,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       items: [],
       action: null,
       paciente: null,
-      Reportado: null,
-      metaReportado: [{
-        text: 'Pendiente',
-        value: 1
-      }, {
-        text: 'Atendido',
-        value: 0
-      }]
+      Reportado: false
     };
   },
   mounted: function mounted() {
-    this.Reportado = '1';
+    this.Reportado = true;
     this.getData();
   },
   computed: {
@@ -73050,11 +73043,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              reportado = _arguments2.length > 0 && _arguments2[0] !== undefined ? _arguments2[0] : null;
+              reportado = _arguments2.length > 0 && _arguments2[0] !== undefined ? _arguments2[0] : false;
               _context3.prev = 1;
               params = {
                 IdPaciente: _this3.IdPaciente,
-                Reportado: reportado
+                Reportado: reportado ? 1 : 0
               };
               _context3.next = 5;
               return axios.post(_this3.apiResource + '/update', params);
@@ -204435,8 +204428,6 @@ var render = function render() {
     attrs: {
       dense: "",
       inset: "",
-      "true-value": "1",
-      "false-value": "0",
       label: "Bloqueado",
       "hide-details": "auto",
       disabled: _vm.verificaReportes

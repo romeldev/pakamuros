@@ -15,20 +15,15 @@ use Modules\Emergencia\Http\Resources\PacienteResource;
 class PacienteReportadoController extends Controller
 {
 
-    public function index(Request $request)
-    {   
+    public function index(Request $request){
+
         $data  = PacienteReportado::with(['usuarioCrea','usuarioResuelve'])
                                 ->paginate($request->itemsPerPage);
         return PacienteReportadoResource::collection($data);
     }
 
-    /*public function show(PacienteReportado $pacienteReportado)
-    {
-        return PacienteReportadoResource::make($pacienteReportado);
-    }*/
-
     public function historialPaciente(Request $request ){
-        //dd( $request->AllRecords);
+
         $idPaciente = $request->IdPaciente;
         $estado = strtolower($request->AllRecords) == 'true' ? [1,2,3] : [1,3];
         $historial = PacienteReportado::where('IdPaciente',$idPaciente)
@@ -38,42 +33,42 @@ class PacienteReportadoController extends Controller
         return PacienteReportadoResource::collection($historial);
     }
 
-    public function store(PacienteReportadoRequest $request)
-    {   
-        DB::connection('sigh')->beginTransaction();
+    public function store(PacienteReportadoRequest $request){
+
+        DB::beginTransaction();
         try {
             $data= (new PacienteReportado())->saveData($request);
-            DB::connection('sigh')->commit();
+            DB::commit();
             return new PacienteReportadoResource($data);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e, 500);
         }
        
     }
 
-    public function update(PacienteReportadoRequest $request, PacienteReportado $pacienteReportado)
-    {   
-        DB::connection('sigh')->beginTransaction();
+    public function update(PacienteReportadoRequest $request, PacienteReportado $pacienteReportado){
+
+        DB::beginTransaction();
         try {
             $pacienteReportado->saveData($request);
-            DB::connection('sigh')->commit();
+            DB::commit();
             return new PacienteReportadoResource($pacienteReportado);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
     
-    public function destroy(PacienteReportado $pacienteReportado)
-    {
-        DB::connection('sigh')->beginTransaction();
+    public function destroy(PacienteReportado $pacienteReportado){
+
+        DB::beginTransaction();
         try {
             $deleted = $pacienteReportado->delete();
-            DB::connection('sigh')->commit();
+            DB::commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
@@ -82,7 +77,12 @@ class PacienteReportadoController extends Controller
 
         DB::connection('sigh')->beginTransaction();
         try {
-            $paciente = tap(Paciente::find($request->IdPaciente))->update(['Reportado' => $request->Reportado]);
+            $paciente = tap(Paciente::find($request->IdPaciente))
+                            ->update([
+                                    'Reportado' => $request->Reportado,
+                                    'IdUsuarioReporte' => userId(),
+                                    'FechaReporte'  => now()
+                                ]);
             DB::connection('sigh')->commit();
             return PacienteResource::make($paciente);
         } catch (\Exception $e) {
@@ -102,7 +102,6 @@ class PacienteReportadoController extends Controller
             $data = $paciente->find($searchText);
             return ReportarPacienteResource::make($data);
         }
-        
         
     }
 }

@@ -14,9 +14,11 @@ class AddColReportadoInPacientes extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('Pacientes', function (Blueprint $table) {
-            if(!Schema::connection('sigh')->hasColumn('Pacientes','Reportado')){
+            //if(!Schema::connection('sigh')->hasColumn('Pacientes','Reportado')){
                 $table->boolean('Reportado')->default(false);
-            }
+                $table->unsignedBigInteger('IdUsuarioReporte')->nullable();
+                $table->dateTime('FechaReporte')->nullable();
+            //}
         });
     }
 
@@ -28,9 +30,11 @@ class AddColReportadoInPacientes extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('Pacientes', function (Blueprint $table) {
-            if(Schema::connection('sigh')->hasColumn('Pacientes','Reportado')){
+            //if(Schema::connection('sigh')->hasColumn('Pacientes','Reportado')){
                 $table->dropColumn('Reportado');
-            }
+                $table->dropColumn('IdUsuarioReporte');
+                $table->dropColumn('FechaReporte');
+            //}
         });
     }
 }

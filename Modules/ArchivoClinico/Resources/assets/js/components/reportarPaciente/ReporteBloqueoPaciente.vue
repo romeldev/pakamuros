@@ -53,8 +53,6 @@
     <v-col cols="3" v-if="items.length>0 && showSelectReport">
         <v-switch dense inset
             class="mt-1"
-            true-value="1"
-            false-value="0"
             label="Bloqueado"
             v-model="Reportado"
             hide-details="auto"
@@ -100,24 +98,13 @@ export default {
             items: [],
             action: null,
             paciente: null,
-            Reportado: null,
+            Reportado: false,
 
-            metaReportado:[
-                {
-                    text : 'Pendiente',
-                    value: 1
-                },
-                {
-                    text : 'Atendido',
-                    value: 0
-                }
-
-            ]
         }
     },
 
     mounted(){
-        this.Reportado = '1'
+        this.Reportado = true
         this.getData()
     },
 
@@ -193,12 +180,12 @@ export default {
             }
         },
 
-        async updatePaciente(reportado=null){            
+        async updatePaciente(reportado=false){            
             try {
 
                 const params = {
                     IdPaciente: this.IdPaciente,
-                    Reportado: reportado
+                    Reportado: reportado ? 1 : 0
                 }
                 const {data} = await axios.post(this.apiResource+'/update', params)
                 this.$emit('getPaciente',data.data)
