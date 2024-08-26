@@ -12,12 +12,12 @@
                         :error-messages="form.errors.get('IdTipoRiesgoCardio')" :readonly="readonly" />
                 </v-col>
                 <v-col cols="12" md="4">
-                    <v-select dense outlined label="Cardiológico" hide-details="auto" :items="meta['tiposRiesgos']"
+                    <v-select dense outlined label="Endocrinológico" hide-details="auto" :items="meta['tiposRiesgos']"
                         v-model="form.IdTipoRiesgoEndocrino" :error="form.errors.has('IdTipoRiesgoEndocrino')"
                         :error-messages="form.errors.get('IdTipoRiesgoEndocrino')" :readonly="readonly" />
                 </v-col>
                 <v-col cols="12" md="4">
-                    <v-select dense outlined label="Cardiológico" hide-details="auto" :items="meta['tiposRiesgos']"
+                    <v-select dense outlined label="Neumológgico" hide-details="auto" :items="meta['tiposRiesgos']"
                         v-model="form.IdTipoRiesgoNeumo" :error="form.errors.has('IdTipoRiesgoNeumo')"
                         :error-messages="form.errors.get('IdTipoRiesgoNeumo')" :readonly="readonly" />
                 </v-col>
