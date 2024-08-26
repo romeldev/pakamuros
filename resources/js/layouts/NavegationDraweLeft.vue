@@ -59,8 +59,9 @@
                  
                 <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" router exact class="primary--text"
     :class="{ 'active-item': isActive(item), 'inactive-item': !isActive(item) }"
+    
     @click="setActive(item)"
-    style="margin-left: 5%; color: #ffffff;">
+    style="margin-left: 5%; color: #ffffff;   ">
     
      <!-- <v-list-item-action>
         <VueIcon :icon="item.icon" style="color: #ffffff; width: 16px; margin-right: 2px; line-height: 1; font-size: 0.80rem;"></VueIcon>
@@ -117,6 +118,7 @@ export default {
             return this.selectedItem === item;
         },
         setActive(item) {
+ 
             this.selectedItem = item;
          
         },
@@ -140,6 +142,7 @@ export default {
 
 <style scoped> 
 
+ 
 
 /* Para la barra de desplazamiento completa */
 .drawer::-webkit-scrollbar {
@@ -174,14 +177,7 @@ export default {
 
 
 
-
-
-
-
-
-
-
-
+ 
 
 
 

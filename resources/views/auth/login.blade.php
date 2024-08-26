@@ -87,28 +87,38 @@
         </div>
 
     </div>
-    <div class="info-section">
-            <img src="{{ asset('img/logoHospi.png') }}" alt="Logo" style="width:65%">
-            <p style="color: rgb(5, 33, 114);font-size: 14px; font-family: 'Montserrat', Roboto; margin-top: 15px; transform: translateY(20px); text-decoration: underline;">Hospital General de Jaén</p>
+    @php
+    $Parametro = \Modules\Common\Models\Parametro::where('Codigo', 'HOSPITAL')->first();
+    // var_dump( $datosGenerales);
+    @endphp
 
-    </div>
-    
-        {{-- @php
+
+
+    @php
         $datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
         $getValue = function($codigo) use($datosGenerales) {
             return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
         };
 
-        $nombre = $getValue('NOMBRE');
-        $logoHospital = logoHospital('base64'); 
+        $nombre =  $getValue('NOMBRE');
+        $ruc =  $getValue('RUC_EESS');
+        $direccion =  $getValue('DIRECCION');
+        $telefono =  $getValue('TELEFONO');
 
-        @endphp
+    @endphp
 
-    <div class="info-section text-center">
-        @if ($logoHospital)
-            <img src="{{ $logoHospital }}" alt="Logo" style="width: 65%;">
-        @endif
-        <div class="text-bold">{{ $nombre }}</div>
-    </div> --}}
+
+
+    <div class="info-section">
+
+            <img src="{{ asset('storage/'.$Parametro->ValorTexto) }}" alt="Logo" style="width:65%">
+            <p 
+            style="color: rgb(5, 33, 114);font-size: 14px; font-family: 'Montserrat', Roboto; margin-top: 15px; transform: translateY(20px); 
+            text-decoration: underline;">
+            {{$nombre}}
+            </p>
+
+    </div>
+
 
 @endsection

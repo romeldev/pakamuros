@@ -20,15 +20,7 @@
 .rm-inputline>>>.v-input__slot::after {
     content: none !important;
 }
-<<<<<<< HEAD
 .theme--light.v-data-table .v-data-table__wrapper th {
     background: #124A71;
-=======
-.v-data table footer {
-    color: #ca5e5e ;
-}
-.theme--light.v-data-table .v-data-table__wrapper th {
-    background: #124A71; /* Color de  124A71 fondo oscuro */
->>>>>>> 78fb13592b601a8b7483457d587674a2bee84460
     color: white !important;
 }
