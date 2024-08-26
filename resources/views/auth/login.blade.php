@@ -11,7 +11,7 @@
                         <h4 style="color: white; font-size: 15px; margin: 0; text-align: center; transform: translateY(-27px); font-family: 'Montserrat', sans-serif; ">PAKAMUROS SOFT</h4>
 
                       <p style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; transform: translateY(-27px) "> 
-                        <b>V. 7.3.9</b>
+                        <b>V. 8.0.0</b>
                         <b style="color: #1cd31c; ">✔</b>
                       </p>
 
