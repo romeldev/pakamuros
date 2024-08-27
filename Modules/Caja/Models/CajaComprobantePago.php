@@ -318,6 +318,10 @@ class CajaComprobantePago extends ModelSIGH
         return $this->belongsTo(FactOrdenServicioPago::class,'IdOrdenPago', 'idOrdenPago')->withDefault();
     }
 
+    public function comprobanteDetalles(){
+        return $this->hasMany(ComprobanteDetalle::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
+
     public function getTicket($format = 80, $height = null)
     {
         /*boost the memory limit if it's low */

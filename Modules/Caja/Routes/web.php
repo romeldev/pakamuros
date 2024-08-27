@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('caja')->group(function() {
 
     Route::get('common', 'CommonController@index');
+    Route::get('fix/detalles', 'FixController@detalles');
 
     Route::name('caja.')->group( function () {
         Route::post('aperturar', 'CajaController@aperturarCaja');
