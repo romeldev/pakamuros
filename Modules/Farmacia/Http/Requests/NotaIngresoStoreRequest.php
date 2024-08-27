@@ -118,17 +118,19 @@ class NotaIngresoStoreRequest extends FormRequest
             return;
         }
         $IdTipoDocNone = 22;
-        $concept = RelMod::where('TipoMov', 'E')
+        $relMod = RelMod::where('TipoMov', 'E')
             ->where('TipoAlmacen', $almacen->idTipoLocales)
             ->where('TipoSuministro', $almacen->idTipoSuministro)
             ->whereIdTipoConcepto($this->IdTipoConcepto)
             ->with('concepto')
             ->first();
-        if (!$concept) {
+        if (!$relMod) {
             $validator->errors()->add('IdTipoConcepto', 'El concepto no existe');
             return;
         }
-        $conceptRes = RelModConceptoResource::make($concept)->resolve();
+        $conceptRes = RelModConceptoResource::make($relMod)->resolve();
+        $isConceptCompra = $conceptRes['ConceptoCodigo'] == '01';
+        $ordenCompraWithPPA = $conceptRes['NiDocumentoOrigenCodigo'] == '13' && $conceptRes['DocumentoCodigo'] == '14';
         /**NINGUN DOCUMENTO */
         if ($conceptRes['DocumentoId'] != $IdTipoDocNone) {
             if (!isset($this->DocumentoNumero)) {
@@ -137,7 +139,12 @@ class NotaIngresoStoreRequest extends FormRequest
             if (!isset($this->FechaRecepcion)) {
                 $validator->errors()->add('FechaRecepcion', 'La Fecha de Recepcion es requerida');
             }
-            $this->validateNroDocumento($validator);
+            // NO ES ORDEN DE COMPRA CON PPA
+            if (!$ordenCompraWithPPA) {
+                $this->validateNroDocumento($validator);
+            } else {
+                $this->validateOrdenCompraWithPPA($validator);
+            }
         }
         if ($conceptRes['NiDocumentoOrigenId'] != $IdTipoDocNone) {
             if (!isset($this->DocumentoOrigenNumero)) {
@@ -146,19 +153,21 @@ class NotaIngresoStoreRequest extends FormRequest
             if (!isset($this->FechaDocOrigen)) {
                 $validator->errors()->add('FechaDocOrigen', 'La Fecha de Documento Origen es requerida');
             }
-            $this->validateNroDocumentoOrigen($validator);
+            if (!$ordenCompraWithPPA) {
+                $this->validateNroDocumentoOrigen($validator);
+            }
         }
+
         /**ES COMPRA */
         $esCompra = $conceptRes['NiEsCompra'];
         if ($esCompra) {
-            $isConcept01 = $conceptRes['ConceptoCodigo'] == '01';
-            if ($isConcept01 && !isset($this->NumeroProceso)) {
+            if ($isConceptCompra && !isset($this->NumeroProceso)) {
                 $validator->errors()->add('NumeroProceso', 'El N° de Proceso es requerido');
             }
-            if ($isConcept01 && !isset($this->IdTipoCompra)) {
+            if ($isConceptCompra && !isset($this->IdTipoCompra)) {
                 $validator->errors()->add('IdTipoCompra', 'El Tipo de Compra es requerido');
             }
-            if ($isConcept01 && !isset($this->IdTipoProceso)) {
+            if ($isConceptCompra && !isset($this->IdTipoProceso)) {
                 $validator->errors()->add('IdTipoProceso', 'El Tipo de Proceso es requerido');
             }
             $this->validateRUC($validator);
@@ -285,6 +294,25 @@ class NotaIngresoStoreRequest extends FormRequest
         } else {
             $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
         }
+    }
+
+    public function validateOrdenCompraWithPPA($validator)
+    {
+        $docOC = $this->DocumentoOrigenNumero;
+        $docPPA = $this->DocumentoNumero;
+        $mov = MovIngreso::query()
+            ->whereHas('notaIngreso', function ($q) use ($docOC) {
+                $q->whereNroDocumento($docOC)
+                    ->where('OrigenIdTipo', $this->DocumentoOrigenId);
+            })
+            ->whereNroDocumento($docPPA)
+            ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
+            ->whereEsActivo()
+            ->whereYear('fechaCreacion', date('Y'))
+            ->orderBy('fechaCreacion', 'desc')
+            ->first();
+        if (is_null($mov)) return;
+        $validator->errors()->add('DocumentoNumero', 'PPA ya fue registrado en la Orden de Compra');
     }
 
     public function validateRUC($validator)
