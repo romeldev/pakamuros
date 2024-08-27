@@ -2,7 +2,6 @@
 
 namespace Modules\Farmacia\Models;
 
-use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\ModelSIGH;
 use App\Traits\HasCompositePrimaryKey;
 
@@ -54,6 +53,15 @@ class RelMod extends ModelSIGH
 
     public function concepto()
     {
-        return $this->belongsTo(FarmTipoConcepto::class, 'ConceptoCodigo', 'codigoMINSA');
+        return $this->belongsTo(TipoConcepto::class, 'ConceptoCodigo', 'codigoMINSA');
     }
+
+    public function documento(){
+        return $this->belongsTo(TipoDocumento::class, 'DocumentoId', 'idTipoDocumento')->withDefault();
+    }
+
+    public function documentoOrigen(){
+        return $this->belongsTo(TipoDocumento::class, 'NiDocumentoOrigenId', 'idTipoDocumento')->withDefault();
+    }
+
 }
