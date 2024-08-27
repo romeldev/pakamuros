@@ -17,14 +17,16 @@ class AtencionShowResource extends JsonResource
     {
         return [
             // ATENCION
-            'IdAtencion'        => $this->IdAtencion,
-            'IdCuenta'          => $this->IdCuenta,
-            'IdPaciente'        => $this->IdPaciente,
-            'CuentaInfo'        => $this->InfoText,
-            'CuentaColor'       => $this->Cuenta->Estado->Color,
-            'Antecedentes'      => $this->antecedentes(),
-            'EF'                => $this->examenFisico(),
-            'Laboratorio'       => $this->laboratorio(),
+            'IdAtencion'                => $this->IdAtencion,
+            'IdCuenta'                  => $this->IdCuenta,
+            'IdPaciente'                => $this->IdPaciente,
+            'IdEspecialidadIngreso'     => $this->ServicioIngreso->Especialidad->IdEspecialidad,
+            'IdEspecialidadActual'      => $this->EstanciaActual->IdServicio,
+            'CuentaInfo'                => $this->InfoText,
+            'CuentaColor'               => $this->Cuenta->Estado->Color,
+            'Antecedentes'              => $this->antecedentes(),
+            'EF'                        => $this->examenFisico(),
+            'Laboratorio'               => $this->laboratorio(),
         ];
     }
 

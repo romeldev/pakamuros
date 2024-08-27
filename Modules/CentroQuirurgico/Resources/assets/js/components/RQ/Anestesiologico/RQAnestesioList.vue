@@ -31,7 +31,7 @@
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions :filters="form"
                 @dblclick:row="ticket">
                 <template #Estado="{ item }">
-                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                    <v-chip :color="item.EstadoColor" label small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions">

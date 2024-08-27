@@ -12,6 +12,7 @@ use App\Models\Facturacion\Proveedor;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\FactBienPago;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
@@ -64,6 +65,18 @@ class NotaIngreso extends ModelSIGH
         static::addGlobalScope('NotaIngreso', function ($query) {
             $query->where('MovTipo', 'E');
         });
+    }
+
+    public function scopeWhereNroDocumento($query, $nroDocumento)
+    {
+        $value = trim($nroDocumento);
+        if (esEntero($nroDocumento)) {
+            $value = (int) $nroDocumento;
+            return $query->where(DB::raw("TRY_CAST(OrigenNumero AS BIGINT)"), $value);
+        } else {
+            return $query->where(DB::raw("RTRIM(LTRIM(OrigenNumero))"), $value)
+                ->whereNotNull('OrigenNumero');
+        }
     }
 
     public function paciente()

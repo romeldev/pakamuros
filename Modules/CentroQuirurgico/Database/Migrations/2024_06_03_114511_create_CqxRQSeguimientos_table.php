@@ -18,7 +18,8 @@ class CreateCqxRQSeguimientosTable extends Migration
             $table->foreignId('IdTipo')->constrained('CqxRQTipos','IdTipo');
             $table->unsignedBigInteger('IdCuenta');
             $table->unsignedBigInteger('IdPaciente');
-            $table->unsignedBigInteger('IdEspecialidad');
+            $table->unsignedBigInteger('IdEspecialidadMed');
+            $table->unsignedBigInteger('IdEspecialidadQX');
             $table->unsignedBigInteger('IdDiagnostico');
             $table->unsignedBigInteger('IdProcedimiento');
             $table->foreignId('IdTipoRiesgoCardio')->nullable()->constrained('CqxRQTiposRiesgos','IdTipoRiesgo');
