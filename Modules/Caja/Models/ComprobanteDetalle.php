@@ -2,19 +2,20 @@
 
 namespace Modules\Caja\Models;
 
-use App\Models\ModelBase;
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Modules\Facturacion\Models\CatalogoServicio;
 
-class ComprobanteDetalle extends ModelBase
+class ComprobanteDetalle extends ModelSIGH
 {
     protected $table        = "CajaComprobanteDetalles";
-    public $incrementing    = false;
-    public $timestamps      = false;
     protected $primaryKey   = "IdComprobanteDetalle";
+    public $timestamps = true;
 
     protected $fillable = [
         'IdComprobantePago',
         'Tipo',
-        'IdItem',
+        'IdProducto',
         'Cantidad',
         'PrecioUnitario',
         'SubTotal',
@@ -32,4 +33,19 @@ class ComprobanteDetalle extends ModelBase
         'IdUsuarioCreacion' => 'integer',
         'IdComprobantePago' => 'integer',
     ];
+
+    public function comprobante()
+    {
+        return $this->belongsTo(CajaComprobantePago::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
+
+    public function bien()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'IdProducto', 'IdProducto');
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
+    }
 }

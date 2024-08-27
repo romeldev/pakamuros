@@ -17,7 +17,7 @@ class CreateCajaComprobanteDetallesTable extends Migration
             $table->id('IdComprobanteDetalle');
             $table->unsignedBigInteger('IdComprobantePago');
             $table->char('Tipo', 1);
-            $table->unsignedBigInteger('IdItem');
+            $table->unsignedBigInteger('IdProducto');
             $table->unsignedInteger('Cantidad');
             $table->decimal('PrecioUnitario', 10, 2);
             $table->decimal('SubTotal', 10, 2);
