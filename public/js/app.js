@@ -590866,18 +590866,18 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KX",
   title: "Consulta Externa",
   items: [{
-    // icon: "mdi-calendar",
+    icon: "mdi-calendar",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Citas",
     to: {
       name: "externa.citas"
     },
     clave: "AdmisionCE"
   }, {
-    // icon: "mdi-clipboard-account-outline",
+    icon: "mdi-clipboard-account-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Atenciones",
     to: {
       name: "externa.atenciones"
@@ -590891,9 +590891,9 @@ __webpack_require__.r(__webpack_exports__);
   //     clave: "AtencionesCE",
   // },
   {
-    // icon: "mdi-heart-pulse",
+    icon: "mdi-heart-pulse",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Triajes",
     to: {
       name: "ce.triajes"
@@ -590920,10 +590920,10 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KE",
   title: "Emergencia",
   items: [{
-    // icon: "mdi-stethoscope",
+    icon: "mdi-stethoscope",
     // icon: "img-hospital-ingreso",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Ingresos",
     // title: "Ingreso Triaje",
     to: {
@@ -590931,30 +590931,30 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "IngresoTriajeE"
   }, {
-    // icon: "mdi-file-document-outline",
+    icon: "mdi-file-document-outline",
     // icon: "img-recepcion",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Admisión",
     to: {
       name: "emer.admisiones"
     },
     clave: "AdmisionConsultorioEmerg"
   }, {
-    // icon: "mdi-clipboard-file-outline ",
+    icon: "mdi-clipboard-file-outline ",
     // icon: "img-registro-medico",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Atenciones",
     to: {
       name: "emer.atenciones"
     },
     clave: "AtencionesE"
   }, {
-    // icon: "mdi-folder-account-outline",
+    icon: "mdi-folder-account-outline",
     // icon: "img-folder-paciente",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Pacientes",
     to: {
       name: "emer.pacientes"
@@ -591024,34 +591024,35 @@ __webpack_require__.r(__webpack_exports__);
   items: [{
     // icon: "img-solicitud-hosp",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
+    icon: "mdi-file-plus",
     title: "Solicitudes Hosp.",
     to: {
       name: "hospitalizacion.orden"
     },
     clave: "KH.OH"
   }, {
-    // icon: "mdi-file-document-outline",
+    icon: "mdi-file-document-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Admisión",
     to: {
       name: "hospitalizacion.admision"
     },
     clave: "AdmisionHospitalizacion"
   }, {
-    // icon: "mdi-doctor",
+    icon: "mdi-doctor",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Enfermería",
     to: {
       name: "hospitalizacion.enfermeria"
     },
     clave: "EnfermeriaHospitalizacion"
   }, {
-    // icon: "mdi-bed",
+    icon: "mdi-bed",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Camas",
     to: {
       name: "hospitalizacion.camas"
@@ -591077,9 +591078,9 @@ __webpack_require__.r(__webpack_exports__);
   clave: "CQ",
   title: "Centro Quirúrgico",
   items: [{
-    // icon: "mdi-file-document-outline",
+    icon: "mdi-file-document-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Solicitud SOP",
     to: {
       name: "CQ.solicitudSOP"
@@ -591093,33 +591094,33 @@ __webpack_require__.r(__webpack_exports__);
   //     clave: "SalaOp",
   // },
   {
-    // icon: "mdi-calendar-account-outline",
+    icon: "mdi-calendar-account-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Programaciones",
     to: {
       name: "cqx.programaciones"
     },
     clave: "ProgramacionCqx"
   }, {
-    // icon: "mdi-account-heart-outline",
-    icon: "mdi-check-bold",
+    icon: "mdi-account-heart-outline",
+    // icon: "mdi-check-bold",
     title: "RQ Cardio",
     to: {
       name: "cqx.rq.cardio"
     },
     clave: "CqxRQCardio"
   }, {
-    // icon: "mdi-alarm-plus",
-    icon: "mdi-check-bold",
+    icon: "mdi-alarm-plus",
+    // icon: "mdi-check-bold",
     title: "RQ Anestesio",
     to: {
       name: "cqx.rq.anestesio"
     },
     clave: "CqxRQAnestesio"
   }, {
-    // icon: "mdi-medication-outline",
-    icon: "mdi-check-bold",
+    icon: "mdi-medication-outline",
+    // icon: "mdi-check-bold",
     title: "RQ Otros",
     to: {
       name: "cqx.rq.otros"
@@ -591139,63 +591140,50 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+var _ref;
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 /* harmony default export */ __webpack_exports__["default"] = ({
   icon: "mdi-flask",
   clave: "LA",
   title: "Laboratorio",
   items: [{
-    // icon: "mdi-clipboard-edit-outline",
+    icon: "mdi-clipboard-edit-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Ordenes",
     to: {
       name: "laboratorio.orden.index"
     },
     clave: "OrdenesPatologia"
-  },
-  /* {
-      icon: "mdi-xamarin-outline",
-      title: "Anatomía Patológica",
-      to: { name: "anatomiaPatologica.orden.index" },
-      clave: "OrdenesPatologia",
-  }, 
-  {
-      icon: "mdi-clipboard-edit-outline",
-      title: "Reportes",
-      to: { name: "laboratorio.orden.reportes" },
-      clave: "specialItem",
-  }, */
-  {
-    // icon: "mdi-account-outline",
+  }, (_ref = {
+    icon: "mdi-account-outline"
+  }, _defineProperty(_ref, "icon", "mdi-check-bold"), _defineProperty(_ref, "title", "Personal"), _defineProperty(_ref, "to", {
+    name: "personal-index"
+  }), _defineProperty(_ref, "clave", "restringido"), _ref), {
+    icon: "mdi-notebook-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
-    title: "Personal",
-    to: {
-      name: "personal-index"
-    },
-    clave: "restringido"
-  }, {
-    // icon: "mdi-notebook-outline",
-    // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Plantillas",
     to: {
       name: "examen-plantillas"
     },
     clave: "LabPlantillas"
   }, {
-    // icon: "mdi-test-tube",
+    icon: "mdi-test-tube",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Pruebas",
     to: {
       name: "items-plantilla"
     },
     clave: "LabPlantillas"
   }, {
-    // icon: "mdi-cogs",
+    icon: "mdi-cogs",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "CargaFua",
     to: {
       name: "laboratorio.cargafua"
@@ -591221,18 +591209,18 @@ __webpack_require__.r(__webpack_exports__);
   clave: "FA",
   title: "Farmacia",
   items: [{
-    // icon: "mdi-auto-download",
+    icon: "mdi-auto-download",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Nota Ingreso Almacén",
     to: {
       name: "farmacia.almacen.nota.ingreso"
     },
     clave: "NI"
   }, {
-    // icon: "mdi-auto-upload",
+    icon: "mdi-auto-upload",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Nota Salida Almacén",
     to: {
       name: "farmacia.almacen.nota.salida"
@@ -591240,8 +591228,9 @@ __webpack_require__.r(__webpack_exports__);
     clave: "NS"
   }, {
     // icon: "img-ventas",
+    icon: "mdi-currency-usd",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Ventas",
     to: {
       name: "farmacia.ventas"
@@ -591249,44 +591238,45 @@ __webpack_require__.r(__webpack_exports__);
     clave: "Ventas"
   }, {
     // icon: "img-informe-medico",
+    icon: "mdi-medical-bag",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Intervenciones Sanitarias",
     to: {
       name: "farmacia.intervencion_sanitaria"
     },
     clave: "IntervencionS"
   }, {
-    // icon: "mdi-clipboard-arrow-down-outline",
+    icon: "mdi-clipboard-arrow-down-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Nota Ingreso Farmacia",
     to: {
       name: "farmacia.nota.ingreso"
     },
     clave: "NIF"
   }, {
-    // icon: "mdi-clipboard-arrow-up-outline",
+    icon: "mdi-clipboard-arrow-up-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Nota Salida Farmacia",
     to: {
       name: "farmacia.nota.salida"
     },
     clave: "NSF"
   }, {
-    // icon: "mdi-clipboard-arrow-up-outline",
+    icon: "mdi-clipboard-arrow-up-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Inventario",
     to: {
       name: "farmacia.inventario"
     },
     clave: "NI"
   }, {
-    // icon: "mdi-home-outline",
+    icon: "mdi-home-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Dependencias Externas",
     to: {
       name: "farmacia.dependencia"
@@ -591294,8 +591284,9 @@ __webpack_require__.r(__webpack_exports__);
     clave: "DependenciaExt"
   }, {
     // icon: "img-corazon",
+    icon: "mdi-hand-heart",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Despacho Donanciones",
     to: {
       name: "farmacia.donacion"
@@ -591303,8 +591294,9 @@ __webpack_require__.r(__webpack_exports__);
     clave: "DespachoDonaciones"
   }, {
     // icon: "img-farmacia",
+    icon: "mdi-doctor",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Farmacias",
     to: {
       name: "farmacia"
@@ -591331,8 +591323,9 @@ __webpack_require__.r(__webpack_exports__);
   title: "Banco Sangre",
   items: [{
     // icon: "img-consentimiento",
+    icon: "mdi-handshake",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Selección de Donante",
     to: {
       name: "bs.seleccion"
@@ -591340,8 +591333,9 @@ __webpack_require__.r(__webpack_exports__);
     clave: "bs.seleccion"
   }, {
     // icon: "img-gota-de-sangre",
+    icon: "mdi-blood-bag",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Banco Sangre",
     to: {
       name: "bs.ordenes"
@@ -591366,36 +591360,36 @@ __webpack_require__.r(__webpack_exports__);
   clave: "CA",
   title: "Caja",
   items: [{
-    // icon: "mdi-account-cash-outline",
+    icon: "mdi-account-cash-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Gestión",
     to: {
       name: "caja.gestion"
     },
     clave: "GestionCaja"
   }, {
-    // icon: "mdi-cash",
+    icon: "mdi-cash",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Nota de crédito",
     to: {
       name: "caja-notacredito"
     },
     clave: "NotaCredito"
   }, {
-    // icon: "mdi-file-document",
+    icon: "mdi-file-document",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Reporte caja diario",
     to: {
       name: "caja-reporte"
     },
     clave: "GestionCaja"
   }, {
-    // icon: "mdi-file-document",
+    icon: "mdi-file-document",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Reporte detallado",
     to: {
       name: "caja.comprobante.detalle"
@@ -591403,8 +591397,9 @@ __webpack_require__.r(__webpack_exports__);
     clave: "GestionCaja"
   }, {
     // icon: "gif-recibo",
+    icon: "mdi-receipt",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Fact control",
     to: {
       name: "caja.fact.control"
@@ -591429,18 +591424,18 @@ __webpack_require__.r(__webpack_exports__);
   clave: "EN",
   title: "Enfermería",
   items: [{
-    // icon: "mdi-bed",
+    icon: "mdi-bed",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Recepcion Camas",
     to: {
       name: "enfermeria.camas"
     },
     clave: "GestionCama"
   }, {
-    // icon: "mdi-clipboard-account-outline",
+    icon: "mdi-clipboard-account-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Atenciones",
     to: {
       name: "enfermeria.atenciones"
@@ -591466,9 +591461,9 @@ __webpack_require__.r(__webpack_exports__);
   clave: "RE",
   title: "Rehabilitación",
   items: [{
-    // icon: "mdi-file",
+    icon: "mdi-file",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Ordenes Terapia",
     to: {
       name: "rehabilitacion.ordenes-terapias"
@@ -591493,25 +591488,25 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KP",
   title: "Programación",
   items: [{
-    // icon: "mdi-clipboard-check",
+    icon: "mdi-clipboard-check",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Gestión de Turnos",
     to: {
       name: "prog.turnos"
     }
   }, {
-    // icon: "mdi-calendar-plus-outline",
+    icon: "mdi-calendar-plus-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Calendarizar",
     to: {
       name: "prog.programacion"
     }
   }, {
-    // icon: "mdi-calendar",
+    icon: "mdi-calendar",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Periodos",
     to: {
       name: "prog.periodos"
@@ -591537,44 +591532,45 @@ __webpack_require__.r(__webpack_exports__);
   title: "Archivo Clínico",
   items: [{
     // icon: "img-folder-paciente",
+    icon: "mdi-account-group",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Pacientes",
     to: {
       name: "archivo.pacientes"
     },
     clave: "PacienteCE"
   }, {
-    // icon: "mdi-text-box-check-outline",
+    icon: "mdi-text-box-check-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Asignación de HC",
     to: {
       name: "archivo.archivero"
     },
     clave: "Archivero"
   }, {
-    // icon: "mdi-text-box-check-outline",
+    icon: "mdi-text-box-check-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Citas Asignadas",
     to: {
       name: "archivo.cita-asignada"
     },
     clave: "MovimientoHistoria"
   }, {
-    // icon: "mdi-folder-move",
+    icon: "mdi-folder-move",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Movimiento HC",
     to: {
       name: "archivo.movimientohc"
     },
     clave: "MovimientoHistoria"
   }, {
-    // icon: "mdi-account-box",
+    icon: "mdi-account-box",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Archivero",
     to: {
       name: "archivo.archiverohc"
@@ -591582,8 +591578,9 @@ __webpack_require__.r(__webpack_exports__);
     clave: "MovimientoHistoria"
   }, {
     // icon: "img-pergamino",
+    icon: "mdi-script-text",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Repositorio S/Cuenta",
     to: {
       name: "archivo.antiguas"
@@ -591591,25 +591588,26 @@ __webpack_require__.r(__webpack_exports__);
     clave: "KA.RISC"
   }, {
     // icon: "img-tableta",
+    icon: "mdi-tablet",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Repositorio Informatizado",
     to: {
       name: "archivo.informatizado"
     },
     clave: "KA.RI"
   }, {
-    // icon: "mdi-account-arrow-right",
+    icon: "mdi-account-arrow-right",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Actualizar Paciente NN",
     to: {
       name: "archivo.pacienteNN"
     },
     clave: "MovimientoHistoria"
   }, {
-    // icon: "mdi-compare",
-    icon: "mdi-check-bold",
+    icon: "mdi-compare",
+    // icon: "mdi-check-bold",
     title: "Seguimiento",
     to: {
       name: "archivo.seguimiento"
@@ -591634,9 +591632,9 @@ __webpack_require__.r(__webpack_exports__);
   clave: "IN",
   title: "Interconsulta",
   items: [{
-    // icon: "mdi-folder-arrow-left-outline",
+    icon: "mdi-folder-arrow-left-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Solicitudes",
     to: {
       name: "interconsultas"
@@ -591661,81 +591659,81 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SI",
   title: "SIS",
   items: [{
-    // icon: "mdi-file-document-edit-outline",
+    icon: "mdi-file-document-edit-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Registro",
     to: {
       name: "sis.fua.registros"
     },
     clave: "Fuas"
   }, {
-    // icon: "mdi-package",
+    icon: "mdi-package",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Paquetes",
     to: {
       name: "sis.fua.paquetes"
     },
     clave: "SisPaquetes"
   }, {
-    // icon: "mdi-file-check-outline",
+    icon: "mdi-file-check-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Fuas Enviados",
     to: {
       name: "sis.fua.enviados"
     },
     clave: "SisEnviados"
   }, {
-    // icon: "mdi-file-cancel-outline",
+    icon: "mdi-file-cancel-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Fuas Observados",
     to: {
       name: "sis.fua.observados"
     },
     clave: "SisObservados"
   }, {
-    // icon: "mdi-calendar",
+    icon: "mdi-calendar",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Periodos",
     to: {
       name: "sis.periodos"
     },
     clave: "SisPeriodos"
   }, {
-    // icon: "mdi-database",
+    icon: "mdi-database",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Sincronizar Catalogo",
     to: {
       name: "sis.sync-catalogo"
     },
     clave: "SyncCatalogos"
   }, {
-    // icon: "mdi-layers-triple",
+    icon: "mdi-layers-triple",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Fua Masivo",
     to: {
       name: "sis.masivo"
     },
     clave: "SisMasivo"
   }, {
-    // icon: "mdi-database",
+    icon: "mdi-database",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Configuración FUA",
     to: {
       name: "sis.config-fua"
     },
     clave: "SisConfigFua"
   }, {
-    // icon: "mdi-database",
+    icon: "mdi-database",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Maestros",
     to: {
       name: "sis.maestros"
@@ -591761,9 +591759,9 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KG",
   title: "General",
   items: [{
-    // icon: "mdi-loupe",
+    icon: "mdi-loupe",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Diagnosticos",
     to: {
       name: "general.diagnosticos"
@@ -591772,18 +591770,18 @@ __webpack_require__.r(__webpack_exports__);
   },
   // Fact - Config
   {
-    // icon: "mdi-table",
+    icon: "mdi-table",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Bienes e Insumos",
     to: {
       name: "general.bienes-insumos"
     },
     clave: "CatalogoBienes"
   }, {
-    // icon: "mdi-table",
+    icon: "mdi-table",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Catalogo de Servicios",
     to: {
       name: "general.catalogo-servicios"
@@ -591792,63 +591790,63 @@ __webpack_require__.r(__webpack_exports__);
   },
   // General
   {
-    // icon: "mdi-table",
+    icon: "mdi-table",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Parametros",
     to: {
       name: "general.parametros"
     },
     clave: "Parametros"
   }, {
-    // icon: "mdi-shopping",
+    icon: "mdi-shopping",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Ups Hospital",
     to: {
       name: "common.ups"
     },
     clave: "Especialidades"
   }, {
-    // icon: "mdi-store-cog-outline",
+    icon: "mdi-store-cog-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Servicios Hospital",
     to: {
       name: "common.servicio"
     },
     clave: "Especialidades"
   }, {
-    // icon: "mdi-package-up",
+    icon: "mdi-package-up",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Punto Carga",
     to: {
       name: "common.puntoCarga"
     },
     clave: "Especialidades"
   }, {
-    // icon: "mdi-package",
+    icon: "mdi-package",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Producto / Plan",
     to: {
       name: "common.productoPlan"
     },
     clave: "Especialidades"
   }, {
-    // icon: "mdi-clipboard-account",
+    icon: "mdi-clipboard-account",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Fuente Financiamiento",
     to: {
       name: "common.fuenteFinanciamiento"
     },
     clave: "Especialidades"
   }, {
-    // icon: "mdi-store-cog-outline",
+    icon: "mdi-store-cog-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Consultorios",
     to: {
       name: "general.consultorios"
@@ -591856,8 +591854,9 @@ __webpack_require__.r(__webpack_exports__);
     clave: "Especialidades"
   }, {
     // icon: "img-farmacia",
+    icon: "mdi-hospital-building",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Establecimientos",
     to: {
       name: "general.establecimientos"
@@ -591865,17 +591864,18 @@ __webpack_require__.r(__webpack_exports__);
     clave: "Especialidades" //???
   }, {
     // icon: "img-farmacia",
+    icon: "mdi-home",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Departamentos",
     to: {
       name: "general.departamentos"
     },
     clave: "Especialidades" //???
   }, {
-    // icon: "mdi-monitor",
+    icon: "mdi-monitor",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Sistema",
     to: {
       name: "general.sistema"
@@ -591883,53 +591883,54 @@ __webpack_require__.r(__webpack_exports__);
     clave: "Sistema"
   }, {
     // icon: "img-comando",
+    icon: "mdi-play-circle",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Tareas Programadas",
     to: {
       name: "general.tareas-programadas"
     },
     clave: "Sistema"
   }, {
-    // icon: "mdi-table",
+    icon: "mdi-table",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Catalogo de Profesiones",
     to: {
       name: "general.catalogo-profesiones"
     },
     clave: "CatalogoProfesiones"
   }, {
-    // icon: "mdi-table",
+    icon: "mdi-table",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Catalogo de Especialidades",
     to: {
       name: "general.catalogo-especialidades"
     },
     clave: "CatalogoEspecialidades"
   }, {
-    // icon: "mdi-table",
+    icon: "mdi-table",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Tipos de Empleados",
     to: {
       name: "general.tipos-empleados"
     },
     clave: "TiposEmpleado"
   }, {
-    // icon: "mdi-monitor",
+    icon: "mdi-monitor",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Transacciones DB",
     to: {
       name: "general.transacciones"
     },
     clave: "Sistema"
   }, {
-    // icon: "mdi-folder-lock",
+    icon: "mdi-folder-lock",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Cupos Ocupados",
     to: {
       name: "externa.cupos.ocupados"
@@ -591949,38 +591950,38 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+var _ref;
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 /* harmony default export */ __webpack_exports__["default"] = ({
   icon: "mdi-shield-lock",
   clave: "SG",
   title: "Seguridad",
   items: [{
-    // icon: "mdi-account-group",
+    icon: "mdi-account-group",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Empleados",
     to: {
       name: "common.seguridad.empleados"
     },
     clave: "Empleado"
   }, {
-    // icon: "mdi-tag-multiple",
+    icon: "mdi-tag-multiple",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Roles",
     to: {
       name: "common.seguridad.roles"
     },
     clave: "Roles"
-  }, {
-    // icon: "mdi-database-eye",
-    // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
-    title: "Auditoria",
-    to: {
-      name: "common.seguridad.auditoria"
-    },
-    clave: "AuditoriaSistema"
-  }]
+  }, (_ref = {
+    icon: "mdi-database-eye"
+  }, _defineProperty(_ref, "icon", "mdi-check-bold"), _defineProperty(_ref, "to", {
+    name: "common.seguridad.auditoria"
+  }), _defineProperty(_ref, "clave", "AuditoriaSistema"), _ref)]
 });
 
 /***/ }),
@@ -592175,52 +592176,52 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SOP",
   title: "Soporte",
   items: [{
-    // icon: "mdi-calendar",
+    icon: "mdi-calendar",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Reprog. citas",
     to: {
       name: "soporte.reprogramacion"
     },
     clave: "SORC"
   }, {
-    // icon: "mdi-file-document",
+    icon: "mdi-file-document",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Corregir SIS",
     to: {
       name: "mantenimiento-asegurado"
     },
     clave: "SOSIS"
   }, {
-    // icon: "mdi-account-voice",
+    icon: "mdi-account-voice",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Solicitudes",
     to: {
       name: "soporte.solicitud"
     },
     clave: "SOSOL"
   }, {
-    // icon: "mdi-printer-wireless",
+    icon: "mdi-printer-wireless",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Printers",
     to: {
       name: "soporte.impresoras"
     }
   }, {
-    // icon: "mdi-progress-wrench",
+    icon: "mdi-progress-wrench",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Fix Atención SIS",
     to: {
       name: "soporte.sis_atencion_fix"
     }
   }, {
-    // icon: "mdi-pill",
+    icon: "mdi-pill",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Discriminar Med/Ins",
     to: {
       name: "soporte.discriminar_med_ins"
@@ -592271,54 +592272,54 @@ __webpack_require__.r(__webpack_exports__);
   clave: "ALM",
   title: "Almacén",
   items: [{
-    // icon: "mdi-warehouse",
+    icon: "mdi-warehouse",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Almacenes",
     to: {
       name: "alm.almacen"
     },
     clave: "ALMALM"
   }, {
-    // icon: "mdi-clipboard-edit-outline",
+    icon: "mdi-clipboard-edit-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Inventario",
     to: {
       name: "alm.inventario"
     },
     clave: "ALMINV"
   }, {
-    // icon: "mdi-home-import-outline",
+    icon: "mdi-home-import-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Ingresos",
     to: {
       name: "alm.ingresos"
     },
     clave: "ALMING"
   }, {
-    // icon: "mdi-file-document-outline",
+    icon: "mdi-file-document-outline",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Solicitudes",
     to: {
       name: "alm.solicitudes"
     },
     clave: "ALMSOL"
   }, {
-    // icon: "mdi-swap-horizontal",
+    icon: "mdi-swap-horizontal",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Movimientos",
     to: {
       name: "alm.movimientos"
     },
     clave: "ALMMOV"
   }, {
-    // icon: "mdi-merge",
+    icon: "mdi-merge",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Saldos",
     to: {
       name: "alm.saldos"
@@ -592343,9 +592344,9 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SO",
   title: "Ajustes SGP",
   items: [{
-    // icon: "mdi-database-import",
+    icon: "mdi-database-import",
     // icon: "mdi-checkbox-blank-circle-outline",
-    icon: "mdi-check-bold",
+    // icon: "mdi-check-bold",
     title: "Migración tarifario",
     to: {
       name: "migracion-tarifario"
