@@ -243,7 +243,6 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function validateNroDocumento($validator)
     {
-        return;
         $nroDocumento = $this->DocumentoNumero;
         if (trim($nroDocumento) != '') {
             $mov = MovIngreso::query()
@@ -267,7 +266,6 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function validateNroDocumentoOrigen($validator)
     {
-        return;
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
         $mov = MovIngreso::query()
             ->whereHas('notaIngreso', function ($q) use ($nroDocumento) {
