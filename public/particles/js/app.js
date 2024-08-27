@@ -56,7 +56,7 @@ particlesJS('particles-js',
         }
       },
       "size": {
-        "value": 5,
+        "value": 11,
         "random": true,
         "anim": {
           "enable": false,
