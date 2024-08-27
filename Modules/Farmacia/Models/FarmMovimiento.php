@@ -72,8 +72,7 @@ class FarmMovimiento extends ModelSIGH
         $value = trim($nroDocumento);
         if (esEntero($nroDocumento)) {
             $value = (int) $nroDocumento;
-            return $query->whereRaw("NOT DocumentoNumero LIKE '%[^0-9]%'")
-                ->where(DB::raw("TRY_CAST(DocumentoNumero AS BIGINT)"), $value);
+            return $query->where(DB::raw("TRY_CAST(DocumentoNumero AS BIGINT)"), $value);
         } else {
             return $query->where(DB::raw("RTRIM(LTRIM(DocumentoNumero))"), $value)
                 ->whereNotNull('DocumentoNumero');

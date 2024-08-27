@@ -250,16 +250,16 @@ class NotaIngresoStoreRequest extends FormRequest
                 ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
                 ->where('idTipoConcepto', $this->IdTipoConcepto)
                 ->whereEsActivo()
+                ->orderBy('fechaCreacion', 'desc')
                 ->first();
-            if ($mov) {
-                if ($mov->tipoDocumento->UniqueInYear) {
-                    $date = $mov->fechaCreacion;
-                    if ($date->format('Y') == date('Y')) {
-                        $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
-                    }
-                } else {
-                    $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+            if (is_null($mov)) return;
+            if ($mov->tipoDocumento->UniqueInYear) {
+                $date = $mov->fechaCreacion;
+                if ($date->format('Y') == date('Y')) {
+                    $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
                 }
+            } else {
+                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
             }
         }
     }
@@ -267,23 +267,23 @@ class NotaIngresoStoreRequest extends FormRequest
     public function validateNroDocumentoOrigen($validator)
     {
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
-        $mov = NotaIngreso::query()
-            ->with(['movimiento'])
-            // ->whereRaw("ISNUMERIC(OrigenNumero) = 1")
-            // ->where(DB::raw("CAST(OrigenNumero AS BIGINT)"), $nroDocumento)
-            ->where(DB::raw("RTRIM(LTRIM(OrigenNumero))"), trim($nroDocumento))
-            ->where('OrigenIdTipo', $this->DocumentoOrigenId)
+        $mov = MovIngreso::query()
+            ->whereHas('notaIngreso', function ($q) use ($nroDocumento) {
+                $q->whereNroDocumento($nroDocumento)
+                    ->where('OrigenIdTipo', $this->DocumentoOrigenId);
+            })
+            ->whereEsActivo()
+            ->orderBy('fechaCreacion', 'desc')
             ->first();
-        if ($mov) {
-            //check if is unique in year
-            if ($mov->movimiento->tipoDocumento->UniqueInYear) {
-                $date = $mov->movimiento->fechaCreacion;
-                if ($date->format('Y') == date('Y')) {
-                    $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado en el año actual');
-                }
-            } else {
-                $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
+        if (is_null($mov)) return;
+        //check if is unique in year
+        if ($mov->tipoDocumento->UniqueInYear) {
+            $date = $mov->fechaCreacion;
+            if ($date->format('Y') == date('Y')) {
+                $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado en el año actual');
             }
+        } else {
+            $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
         }
     }
 

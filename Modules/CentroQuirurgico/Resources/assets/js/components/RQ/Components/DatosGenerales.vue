@@ -30,7 +30,7 @@
                 <v-col cols="12" md="6">
                     <VSelectPaginate outlined v-model="form.Procedimiento" ref="procedimiento" :readonly="readonly"
                         @click:item="handleProcedimiento($event)" @click:clear="clearProcedimiento()"
-                        label="Procedimiento" api="/cqx/common" service="servicios"
+                        label="CIRUGÍA PROPUESTA" api="/cqx/common" service="servicios"
                         :search="isNull(form.IdProcedimiento)" />
                     <ErrorsMsg :errors="form.errors.get('IdProcedimiento')" />
                 </v-col>

@@ -4,7 +4,7 @@ namespace Modules\CentroQuirurgico\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class RQCardioListResource extends JsonResource
+class RQSeguimientoListResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
