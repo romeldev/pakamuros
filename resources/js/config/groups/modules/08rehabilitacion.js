@@ -5,9 +5,9 @@ export default {
     title: "Rehabilitación",
     items: [
         {
-            // icon: "mdi-file",
+            icon: "mdi-file",
             // icon: "mdi-checkbox-blank-circle-outline",
-            icon: "mdi-check-bold",
+            // icon: "mdi-check-bold",
             title: "Ordenes Terapia",
             to: { name: "rehabilitacion.ordenes-terapias" },
             clave: "OrdenTerapia",

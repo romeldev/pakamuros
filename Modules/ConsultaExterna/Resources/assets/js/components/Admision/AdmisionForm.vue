@@ -707,7 +707,6 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            isViewMode: false, // Esto depende de si estás en el modo de visualizar o agregar
 
             form: new Form({
                 IdAtencion: null,
@@ -838,7 +837,6 @@ export default {
 
     mounted() {
         if (this.someConditionToDetermineViewMode) {
-      this.isViewMode = true;
     }
     },
     created(){
@@ -1027,7 +1025,7 @@ export default {
             this.getHistorial(this.form.Paciente.IdPaciente)    
         },
 
-        async open({action, item=null}) {
+        async open({action, item=null}) {            
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -1065,29 +1063,14 @@ export default {
                 if( this._tiposConsulta.length > 0) {
                     this.form.IdProductoCita = this._tiposConsulta[0].value
                 }
-            } else if (action === 'show') {
-                // Activar modo de visualización
-                this.isViewMode = true;
-
-                // Cargar datos de admisión
+            } else {
                 const admision = await this.getAdmision(item.IdAtencion)
-                admision.FechaIngreso = admision.FechaIngreso ? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD') : null
-                admision.FechaReferencia = admision.FechaReferencia ? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD') : null
+                admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
+                admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null
                 this.form.fill(admision)
 
                 this.getHistorial(this.form.Paciente.IdPaciente)
-            } else {
-                this.isViewMode = false;
             }
-
-            // else {
-            //     const admision = await this.getAdmision(item.IdAtencion)
-            //     admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
-            //     admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null
-            //     this.form.fill(admision)
-
-            //     this.getHistorial(this.form.Paciente.IdPaciente)
-            // }
         },
         async close() {
             //elimino el cupo creado y lanzo websocket
@@ -1172,7 +1155,7 @@ export default {
         },
 
         async getMeta() {
-            try {
+            try {                
                 this.loadingMeta = true
                 const params = {
                     service: 'getMetaAdmisionForm',

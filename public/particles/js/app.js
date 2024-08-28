@@ -27,13 +27,13 @@ particlesJS('particles-js',
       "color": {
         // "value": "#ffffff"
         // "value": "#6E7B8B" // color
-       "value": "#FFF"
+       "value": "#fff"
       },
       "shape": {
         "type": "circle",
         "stroke": {
           // "width": 1,
-          "width": 7,
+          "width": 2,
           "color": "#B0E2FF",
         },
         "polygon": {
@@ -56,7 +56,7 @@ particlesJS('particles-js',
         }
       },
       "size": {
-        "value": 5,
+        "value": 11,
         "random": true,
         "anim": {
           "enable": false,
@@ -69,8 +69,8 @@ particlesJS('particles-js',
         "enable": true,
         // "distance": 150,
         "distance": 180,
-        // "color": "#6E7B8B",//color de las lineas
-        "color": "#B0E2FF",//color de las lineas
+      //  "color": "#B0E2FF",//color de las lineas
+        "color": "#fff",//color de las lineas
         "opacity": 1,
         // "width": 1
         "width": 1

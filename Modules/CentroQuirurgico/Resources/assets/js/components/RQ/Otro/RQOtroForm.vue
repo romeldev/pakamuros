@@ -30,15 +30,12 @@
                         <ExamenFisico :form="form" :readonly="readonly" />
                     </v-col>
                     <v-col cols="12" class="col-border-top">
-                        <DescripcionEKG :form="form" :readonly="readonly" />
-                    </v-col>
-                    <v-col cols="12" class="col-border-top">
                         <ExamenLaboratorio :form="form" :readonly="readonly" />
                     </v-col>
                     <v-col cols="12" md="6" class="col-border-top">
                         <Riesgo :form="form" :readonly="readonly" />
                     </v-col>
-                    <v-col cols="12" md="6" class="col-border-top">
+                    <v-col cols="12" md="12" class="col-border-top">
                         <Indicaciones :form="form" :readonly="readonly" />
                     </v-col>
                 </v-row>
@@ -82,12 +79,13 @@ export default {
         meta: [],
         form: new Form({
             IdSeguimiento: null,
-            IdTipo: 1,
+            IdTipo: 3,
             IdCuenta: null,
             CuentaInfo: null,
             CuentaColor: null,
             IdPaciente: null,
-            IdEspecialidad: null,
+            IdEspecialidadMed: null,
+            IdEspecialidadQX: null,
             IdDiagnostico: null,
             Diagnostico: null,
             IdProcedimiento: null,
@@ -95,7 +93,7 @@ export default {
             DescripcionEKG: null,
             IdTipoRiesgo: null,
             Apto: false,
-            Indicaciones: null,
+            Indicaciones: [''],
             Antecedentes: {
                 Quirurgicos: null,
                 Patologicos: null,
@@ -229,6 +227,7 @@ export default {
             this.form.CuentaInfo = data.CuentaInfo;
             this.form.CuentaColor = data.CuentaColor;
             this.form.IdPaciente = data.IdPaciente;
+            this.form.IdEspecialidadMed = data.IdEspecialidadActual || data.IdEspecialidadIngreso;
             this.form.Antecedentes.Quirurgicos = data.Antecedentes.Quirurgicos;
             this.form.Antecedentes.Patologicos = data.Antecedentes.Patologicos;
             this.form.Antecedentes.Obstetricos = data.Antecedentes.Obstetricos;

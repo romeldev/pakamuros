@@ -18,7 +18,8 @@ class RQSeguimiento extends ModelBase
         'IdTipo',
         'IdCuenta',
         'IdPaciente',
-        'IdEspecialidad',
+        'IdEspecialidadMed',
+        'IdEspecialidadQX',
         'IdDiagnostico',
         'IdProcedimiento',
         'IdTipoRiesgoCardio',
@@ -37,7 +38,8 @@ class RQSeguimiento extends ModelBase
         'IdTipo' => 'integer',
         'IdCuenta' => 'integer',
         'IdPaciente' => 'integer',
-        'IdEspecialidad' => 'integer',
+        'IdEspecialidadMed' => 'integer',
+        'IdEspecialidadQX' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdProcedimiento' => 'integer',
         'IdTipoRiesgoCardio' => 'integer',
@@ -49,15 +51,34 @@ class RQSeguimiento extends ModelBase
         'IdPlanAnestesico' => 'integer',
     ];
 
-    public function atencion(){
+    public function getIndicacionesAttribute($value)
+    {
+        if (is_null($value)) return null;
+        return json_decode($value);
+    }
+
+    public function setIndicacionesAttribute($value)
+    {
+        if (is_null($value)) {
+            $this->attributes['Indicaciones'] = [''];
+            return;
+        } else {
+            $this->attributes['Indicaciones'] = json_encode($value);
+        }
+    }
+
+    public function atencion()
+    {
         return $this->belongsTo(Atencion::class, 'IdCuenta', 'IdCuentaAtencion');
     }
 
-    public function paciente(){
+    public function paciente()
+    {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
 
-    public function tipo(){
+    public function tipo()
+    {
         return $this->hasOne(RQTipo::class, 'IdTipo', 'IdTipo')->withDefault();
     }
 
@@ -66,7 +87,8 @@ class RQSeguimiento extends ModelBase
         return $this->hasOne(RQExamenFisico::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
     }
 
-    public function laboratorio(){
+    public function laboratorio()
+    {
         return $this->hasOne(RQExameneLaboratorio::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
     }
 
@@ -80,9 +102,14 @@ class RQSeguimiento extends ModelBase
         return $this->hasOne(RQTipoRiesgo::class, 'IdTipoRiesgo', 'IdTipoRiesgo')->withDefault();
     }
 
-    public function especialidad()
+    public function especialidadMedica()
     {
-        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidadMed', 'IdEspecialidad');
+    }
+
+    public function especialidadQX()
+    {
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidadQX', 'IdEspecialidad');
     }
 
     public function diagnostico()
@@ -95,11 +122,13 @@ class RQSeguimiento extends ModelBase
         return $this->belongsTo(CatalogoServicio::class, 'IdProcedimiento', 'IdProducto');
     }
 
-    public function saveData($data){
+    public function saveData($data)
+    {
         $this->IdTipo = $data['IdTipo'] ?? 1;
         $this->IdCuenta = $data['IdCuenta'];
         $this->IdPaciente = $data['IdPaciente'];
-        $this->IdEspecialidad = $data['IdEspecialidad'];
+        $this->IdEspecialidadMed = $data['IdEspecialidadMed'];
+        $this->IdEspecialidadQX = $data['IdEspecialidadQX'];
         $this->IdDiagnostico = $data['IdDiagnostico'];
         $this->IdProcedimiento = $data['IdProcedimiento'];
         $this->IdTipoRiesgo = $data['IdTipoRiesgo'];

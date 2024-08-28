@@ -5,17 +5,17 @@ export default {
     title: "Consulta Externa",
     items: [
         {
-            // icon: "mdi-calendar",
+            icon: "mdi-calendar",
             // icon: "mdi-checkbox-blank-circle-outline",
-            icon: "mdi-check-bold",
+            // icon: "mdi-check-bold",
             title: "Citas",
             to: {name: "externa.citas"},
             clave: "AdmisionCE",
         },
         {
-            // icon: "mdi-clipboard-account-outline",
+            icon: "mdi-clipboard-account-outline",
             // icon: "mdi-checkbox-blank-circle-outline",
-            icon: "mdi-check-bold",
+            // icon: "mdi-check-bold",
             title: "Atenciones",
             to: {name: "externa.atenciones"},
             clave: "AtencionesCE",
@@ -27,9 +27,9 @@ export default {
         //     clave: "AtencionesCE",
         // },
         {
-            // icon: "mdi-heart-pulse",
+            icon: "mdi-heart-pulse",
             // icon: "mdi-checkbox-blank-circle-outline",
-            icon: "mdi-check-bold",
+            // icon: "mdi-check-bold",
             title: "Triajes",
             to: {name: "ce.triajes"},
             clave: "AtencionesTriaje",

@@ -1,5 +1,5 @@
 <template>
-  <v-card outlined>
+  <v-card outlined :color="color">
     <v-card-subtitle class="d-flex py-2">
       <v-icon left>{{ icon }}</v-icon>
       <b class="mt-1">{{ title }}</b>

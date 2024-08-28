@@ -112,7 +112,9 @@ class NotaIngresoController extends Controller
         $ingreso->Movimiento->Detalles = $ingreso->Movimiento->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
-            //return MPDFClass::makeTicket($html,  70);
+            if (strlen($html) > ini_get('pcre.backtrack_limit')) {
+                ini_set('pcre.backtrack_limit', strlen($html) + 1000);
+            }
             return TicketGenerator::make($html, 80, 90);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;

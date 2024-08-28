@@ -32,7 +32,7 @@
             <Migraciones :data-form="form.Migraciones"  @update="updateMigraciones" />
         </v-col>
         <v-col cols="12" sm="6">
-            <SystemUpdate />
+            <DevTools />
         </v-col>
     </v-row>
 </template>
@@ -48,8 +48,9 @@ import Soasis from '../components/Sistema/Soasis.vue'
 import Refcon from '../components/Sistema/Refcon.vue'
 import PkCenter from '../components/Sistema/PkCenter.vue'
 import Arfsis from '../components/Sistema/Arfsis.vue'
-import SystemUpdate from '../components/Sistema/SystemUpdate.vue'
+// import SystemUpdate from '../components/Sistema/SystemUpdate.vue'
 import Migraciones from '../components/Sistema/Migraciones.vue'
+import DevTools from '../components/Sistema/DevTools.vue'
 
 export default {
     components: {
@@ -63,8 +64,9 @@ export default {
         Refcon,
         PkCenter,
         Arfsis,
-        SystemUpdate,
+        // SystemUpdate,
         Migraciones,
+        DevTools,
     },
 
     data() {

@@ -1062,4 +1062,11 @@ class CommonController extends Controller
 
         return response()->json($data);
     }
+
+    public function getPublicIp()
+    {
+        $data['ip'] = file_get_contents('https://api64.ipify.org');
+        return response()->json(['data' => $data]);
+    }
+
 }
