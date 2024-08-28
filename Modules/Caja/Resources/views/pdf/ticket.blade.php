@@ -17,45 +17,30 @@
         </tr>
     </table>
     <hr class="line" style="margin: 4px">
-    <table width="100%" style="margin-bottom: 2px:">
-        <tr>
-            <td colspan="2">
-                <div class="font-size-11">Fecha Emisión:
-                    {{ date('d-m-Y', strtotime($resource->FechaCobranza)) }}
-                    Hora: {{ date('h:i A', strtotime($resource->FechaCobranza)) }}
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2">
-                <span
-                    class="font-size-11">{{ $resource->tipo_doc_receptor . ': ' . $resource->nro_doc_receptor }}</span>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2">
-                <span class="font-size-11">Cliente:
-                    {{ ucwords(mb_convert_case($resource->razon_social_receptor, MB_CASE_LOWER, 'UTF-8')) }}</span>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2">
-                <span class="font-size-11">Paciente:
-                    {{ ucwords(mb_convert_case($resource->paciente_text ?? $resource->RazonSocial, MB_CASE_LOWER, 'UTF-8')) }}</span>
-            </td>
-        </tr>
+    <div>
+        <span class="font-size-11">
+            F.EMISIÓN: {{ date('d-m-Y', strtotime($resource->FechaCobranza)) }}
+            HORA: {{ date('h:i A', strtotime($resource->FechaCobranza)) }}
+        </span><br>
+        <span class="font-size-11">
+            {{ $resource->tipo_doc_receptor }}:
+            {{ $resource->nro_doc_receptor }}
+        </span><br>
+        <span class="font-size-11">
+            CLIENTE: {{ capitalize($resource->razon_social_receptor) }}
+        </span><br>
+        <span class="font-size-11">
+            PACIENTE: {{ capitalize($resource->paciente_text ?? $resource->RazonSocial) }}
+        </span><br>
         @if ($resource->paciente_text)
-            <tr>
-                <td>
-                    <span class="font-size-11">N° Historia Clínica: {{ $resource->NroHistoriaClinica }}</span>
-                </td>
-                <td>
-                    <span class="font-size-11">N° Cuenta: {{ $resource->IdCuentaAtencion }}</span>
-                </td>
-            </tr>
+            <span class="font-size-11">
+                N°ARCHIVO: {{ $resource->NroHistoriaClinica }}
+            </span><br>
+            <span class="font-size-11">
+                N°CUENTA: {{ $resource->IdCuentaAtencion }}
+            </span><br>
         @endif
-    </table>
-
+    </div>
     <table width="100%" style="page-break-inside: auto!important;" class="no-collapse">
         <thead>
             <tr>
