@@ -67,7 +67,7 @@ class TipoFinanciamiento extends ModelSIGH {
     {
         return $this->hasMany(Tarifa::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento');
     }
-    
+
     public function tipoConcepto(){
         return $this->belongsTo(FarmTipoConcepto::class,'idTipoConcepto','idTipoConcepto');
     }
@@ -86,10 +86,10 @@ class TipoFinanciamiento extends ModelSIGH {
         });
     }
 
-    public function saveData($request){                  
-        $this->IdTipoFinanciamiento     = $request->IdTipoFinanciamiento;   
+    public function saveData($request){
+        $this->IdTipoFinanciamiento     = $request->IdTipoFinanciamiento;
         $this->Descripcion              = $request->Descripcion;
-        $this->esOficina                = $request->esOficina == null? false : true ;                     
+        $this->esOficina                = $request->esOficina == null? false : true ;
         $this->esSalida                 = $request->esSalida == null? false : true;
         $this->SeIngresPrecios          = $request->SeIngresPrecios == null? false : true;
         $this->EsFarmacia               = $request->EsFarmacia == null? false : true;
@@ -98,8 +98,8 @@ class TipoFinanciamiento extends ModelSIGH {
         $this->SeImprimeComprobante     = $request->SeImprimeComprobante;
         $this->esFuenteFinanciamiento   = $request->esFuenteFinanciamiento == null? false : true;
         $this->GeneraPago               = $request->GeneraPago;
-        $this->idTipoConcepto           = $request->idTipoConcepto;       
-        $this->save();   
+        $this->idTipoConcepto           = $request->idTipoConcepto;
+        $this->save();
         return $this;
-    } 
+    }
 }

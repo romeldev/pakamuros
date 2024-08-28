@@ -144,8 +144,9 @@
                                     <v-btn class="font-custom control-label" :disabled="disable.Foraneo" small text
                                         @click="changeForaneo()" :readonly="readonly">
                                         <v-icon>
-                                            {{ form.Foraneo ? 'mdi-checkbox-marked-outline' :
-        'mdi-checkbox-blank-outline' }}
+                                            {{ form.Foraneo ?
+                                                'mdi-checkbox-marked-outline' :
+                                                'mdi-checkbox-blank-outline' }}
                                         </v-icon>
                                         Paciente Foráneo
                                     </v-btn>
@@ -232,6 +233,11 @@
 
                         <template #FechaDocumento="{ item }">
                             <span style="font-size: 0.7rem;">{{ item.FechaDocumento }}</span>
+                        </template>
+
+                        <template #TipoFinanciamiento="{ item }">
+                            <span style="font-size: 0.7rem;">{{ item.TipoFinanciamiento }}</span>
+                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.TipoFinanciamientov`)" />
                         </template>
 
                         <template #AlmacenOrigen="{ item }">
@@ -395,6 +401,7 @@ export default {
             let headers = [
                 { text: "N° Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
+                { text: "T.Financ.", value: "TipoFinanciamiento", sortable: false, "width": "10rem" },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
                 { text: "Nombre Producto", value: "Nombre", sortable: true },
@@ -677,7 +684,6 @@ export default {
             this.disable.Detalles = true;
             this.disable.DetallesHeaderAdd = false;
             this.form.Detalles.push(detail);
-            console.log(detail);
             this.calcTotal();
         },
         handleVentasWithDetails(ventas) {
@@ -837,13 +843,21 @@ export default {
         validateForm() {
             this.form.errors.clear();
             //validate only one farmacia
+            let idsTipoFinan = this.form.Detalles.map(x => x.IdTipoFinanciamiento);
+            idsTipoFinan = [...new Set(idsTipoFinan)];
             this.form.Detalles.forEach(x => {
                 if (!this.isNull(x.IdAlmacenOrigen) && x.IdAlmacenOrigen != this.form.IdAlmacenDestino) {
                     this.form.errors.set(`Detalles.${x.idx_xyz}.IdAlmacenOrigen`, 'Debe ser igual que la farmacia destino');
                 }
+                if (idsTipoFinan.length > 1) {
+                    this.form.errors.set(`Detalles.${x.idx_xyz}.TipoFinanciamiento`, 'Debe ser el mismo tipo de financiamiento');
+                }
             });
             if (this.action == 'delete' && this.isNull(this.form.IdMotivoAnulacion)) {
                 this.form.errors.set('IdMotivoAnulacion', 'El motivo de anulación es requerido');
+            }
+            if (this.form.Detalles.length === 0) {
+                this.form.errors.set('Detalles', 'Debe agregar al menos un producto');
             }
             return !this.form.errors.any();
         },
