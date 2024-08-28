@@ -253,10 +253,11 @@ class NotaIngreso extends ModelSIGH
                 $bienPago->TotalPagar = $bienPago->CantidadPagar * $item['Precio'];
                 $bienPago->save();
             } else {
-                $bienFinan = FacturacionBienFinanciamiento::where('MovNumero', $item['MovNumero'])
+                $bienFinan = FacturacionBienFinanciamiento::query()
+                    ->where('MovNumero', $item['MovNumero'])
                     ->where('MovTipo', $item['MovTipo'])
                     ->where('IdProducto', $item['IdProducto'])
-                    ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
+                    // ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
                     ->first();
                 $bienFinan->PrecioFinanciado = $item['Precio'];
                 $bienFinan->CantidadFinanciada = $bienFinan->CantidadFinanciada - $item['Cantidad'];

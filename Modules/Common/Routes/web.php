@@ -155,4 +155,8 @@ Route::prefix('common')->group(function() {
     Route::put('camas/{cama}/desocupar','CamaController@desocupar');
     Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
     Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
+
+
+    Route::post('ws/chat', 'ChatController@store')->middleware('auth');
+
 });

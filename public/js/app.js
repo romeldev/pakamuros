@@ -104991,8 +104991,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdMedico: null,
         BuscarPor: 'NroHistoria',
         BuscarTexto: null,
-        DesdeFecha: this.$moment().startOf("month").format("YYYY-MM-DD"),
-        HastaFecha: this.$moment().format("YYYY-MM-DD"),
+        DesdeFecha: null,
+        //this.$moment().startOf("month").format("YYYY-MM-DD"),
+        HastaFecha: null,
+        //this.$moment().format("YYYY-MM-DD"),
         SoloConOrdenes: '1',
         OrdenarPor: 'IdCuentaAtencion'
       }),
@@ -105062,8 +105064,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     };
   },
   mounted: function mounted() {
-    this.getData();
+    this.loadFiltro();
+    //this.getData()
   },
+
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     medicos: function medicos(state) {
       return state.repo.maestras.medicos;
@@ -105080,27 +105084,29 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 0:
               resetPage = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : true;
               if (resetPage) _this.page = 1;
-              _context.prev = 2;
+              _this.saveFiltro();
+              _context.prev = 3;
               _this.loading = true;
               params = _objectSpread(_objectSpread({}, _this.form.data()), {}, {
                 itemsPerPage: _this.itemsPerPage,
                 page: _this.page
               });
-              _context.next = 7;
+              _context.next = 8;
               return _this.form.get(_this.apiResource, {
                 params: params
               });
-            case 7:
+            case 8:
               _yield$_this$form$get = _context.sent;
               data = _yield$_this$form$get.data;
               _this.items = data.data;
               _this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page;
-              console.log(_this.items);
+
+              //console.log(this.items)
               _context.next = 18;
               break;
             case 14:
               _context.prev = 14;
-              _context.t0 = _context["catch"](2);
+              _context.t0 = _context["catch"](3);
               console.error(_context.t0.message);
               _this.$toast('error', 'Error al cargar los datos');
             case 18:
@@ -105111,7 +105117,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[2, 14, 18, 21]]);
+        }, _callee, null, [[3, 14, 18, 21]]);
       }))();
     },
     openCuenta: function openCuenta(cuenta) {
@@ -105121,6 +105127,44 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           id: cuenta.IdCuentaAtencion
         }
       });
+    },
+    loadFiltro: function loadFiltro() {
+      var _this$$route$query$Or, _this$$route$query$So;
+      this.itemsPerPage = this.$route.query.ItemsPerPage ? parseInt(this.$route.query.ItemsPerPage) : 25;
+      this.page = this.$route.query.Page ? parseInt(this.$route.query.Page) : 1;
+      this.form.BuscarPor = this.$route.query.BuscarPor || 'NroHistoria';
+      this.form.BuscarTexto = this.$route.query.BuscarTexto || null;
+      this.form.OrdenarPor = (_this$$route$query$Or = this.$route.query.OrdenarPor) !== null && _this$$route$query$Or !== void 0 ? _this$$route$query$Or : 'IdCuentaAtencion';
+      this.form.SoloConOrdenes = (_this$$route$query$So = this.$route.query.SoloConOrdenes) !== null && _this$$route$query$So !== void 0 ? _this$$route$query$So : '1';
+      if (this.$route.query.DesdeFecha === undefined) {
+        this.form.DesdeFecha = null;
+      } else {
+        this.form.DesdeFecha = this.$route.query.DesdeFecha || null;
+      }
+      if (this.$route.query.HastaFecha === undefined) {
+        this.form.HastaFecha = this.$moment().format('YYYY-MM-DD');
+      } else {
+        this.form.HastaFecha = this.$route.query.HastaFecha || null;
+      }
+      this.getData(false);
+    },
+    saveFiltro: function saveFiltro() {
+      var beforeQuery = _objectSpread({}, this.$route.query);
+      var newQuery = {};
+      newQuery.DesdeFecha = this.form.DesdeFecha;
+      newQuery.HastaFecha = this.form.HastaFecha;
+      if (this.form.OrdenarPor) newQuery.OrdenarPor = this.form.OrdenarPor;
+      if (this.form.SoloConOrdenes) newQuery.SoloConOrdenes = this.form.SoloConOrdenes + '';
+      if (this.form.BuscarPor) newQuery.BuscarPor = this.form.BuscarPor;
+      if (this.form.BuscarTexto) newQuery.BuscarTexto = this.form.BuscarTexto;
+      if (this.page) newQuery.Page = this.page + '';
+      if (this.itemsPerPage) newQuery.ItemsPerPage = this.itemsPerPage + '';
+      if (JSON.stringify(beforeQuery) !== JSON.stringify(newQuery)) {
+        this.$router.replace({
+          name: this.$route.name,
+          query: newQuery
+        });
+      }
     }
   }
 });
@@ -255137,7 +255181,7 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", [_c("FuaForm", {
+  return _c("div", [_vm._v("\n    asdfsd\n\n    "), _c("FuaForm", {
     ref: "FuaForm"
   })], 1);
 };
@@ -596888,7 +596932,7 @@ var routes = [{
   name: "home",
   redirect: "/spa",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: homeChildrens,
   meta: {
@@ -597424,7 +597468,7 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/example",
   name: "example",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(15)]).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
+    return __webpack_require__.e(/*! import() */ 18).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
   }
 }]);
 
@@ -597768,7 +597812,7 @@ var noFound = {
   path: "/spa/*",
   name: "homeNoFound",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/*",
@@ -597793,7 +597837,7 @@ var unauthorizedRoute = {
   path: "/spa",
   name: "homeUnauthorized",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/unauthorized",
