@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-@php($detalles = $document->Detalles)
+@php($detalles = $document->DetallesView)
 @php($resource = needle($document->toResource()))
 
 <body>
@@ -28,17 +28,20 @@
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-11">{{ $resource->tipo_doc_receptor . ': ' . $resource->nro_doc_receptor }}</span>
+                <span
+                    class="font-size-11">{{ $resource->tipo_doc_receptor . ': ' . $resource->nro_doc_receptor }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-11">Cliente: {{ ucwords(mb_convert_case($resource->razon_social_receptor, MB_CASE_LOWER, "UTF-8")) }}</span>
+                <span class="font-size-11">Cliente:
+                    {{ ucwords(mb_convert_case($resource->razon_social_receptor, MB_CASE_LOWER, 'UTF-8')) }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-11">Paciente: {{ ucwords(mb_convert_case($resource->paciente_text ?? $resource->RazonSocial,MB_CASE_LOWER, "UTF-8")) }}</span>
+                <span class="font-size-11">Paciente:
+                    {{ ucwords(mb_convert_case($resource->paciente_text ?? $resource->RazonSocial, MB_CASE_LOWER, 'UTF-8')) }}</span>
             </td>
         </tr>
         @if ($resource->paciente_text)
@@ -66,12 +69,11 @@
             @foreach ($detalles as $detalle)
                 <tr>
                     @php($detalle = needle($detalle))
-                    <td class="style-detalles align-top text-left">{{ $detalle->Cantidad ?? $detalle->cantidad }}
+                    <td class="style-detalles align-top text-left">{{ $detalle->Cantidad }}
                     </td>
-                    <td class="style-detalles text-left">{{ $detalle->NombreProducto }}</td>
+                    <td class="style-detalles text-left">{{ $detalle->Nombre }}</td>
                     <td class="style-detalles align-top text-left">{{ formatMoney($detalle->PrecioUnitario) }}</td>
-                    <td class="text-left style-detalles align-top">
-                        {{ formatMoney($detalle->Importe ?? $detalle->totalPorPagar) }}</td>
+                    <td class="text-left style-detalles align-top">{{ formatMoney($detalle->Total) }}</td>
                 </tr>
             @endforeach
 
