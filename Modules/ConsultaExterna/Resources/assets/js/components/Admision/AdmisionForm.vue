@@ -45,15 +45,16 @@
                                         <b>CITA</b>
                                         <div>
                                             <!-- Botón que muestra el valor de Cuenta -->
-                                           
-                                            <v-btn outlined rounded x-small class="info--text" v-if="action !== 'create'">
+                                            
+                                            <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 CUENTA:
-                                                <span>{{ form.IdCuenta }}</span>
+                                                <span  >{{ form.IdCuenta }}</span>
+                                            </v-btn> 
                                                
-                                            </v-btn>
+                                  
                                            
                                             <!-- Botón que muestra el valor de Orden de pago -->
-                                            <v-btn outlined rounded x-small class="info--text" v-if="action !== 'create'">
+                                            <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 O.P:
                                                 <span>{{ form.IdOrdenPago }}</span>
                                               
@@ -176,7 +177,7 @@
                                         <b>FINANCIAMIENTO</b>
 
                                         <v-spacer></v-spacer>
-                                        <ConsultaFiliacionSis
+                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" 
                                             ref="ConsultaFiliacion"
                                             @click:accept="handleConsultaFiliacion"
                                             show-open-btn
@@ -343,7 +344,7 @@
                                             <!-- NroReferenciaOrigen -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
-                                                    label="Numero"
+                                                    label="Número"
                                                     placeholder="00000-00000"
                                                     v-model="form.NroReferenciaOrigen"
                                                     hide-details="auto"

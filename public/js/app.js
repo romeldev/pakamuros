@@ -96252,6 +96252,21 @@ __webpack_require__.r(__webpack_exports__);
     },
     removePaciente: function removePaciente() {
       this.$emit('remove');
+    },
+    calcularEdad: function calcularEdad(fechaNacimiento) {
+      if (!fechaNacimiento) return '';
+      var nacimiento = this.$moment(fechaNacimiento);
+      var hoy = this.$moment();
+      var years = hoy.diff(nacimiento, 'years');
+      if (years > 0) {
+        return "".concat(years, " ").concat(years === 1 ? 'año' : 'años');
+      }
+      var months = hoy.diff(nacimiento, 'months');
+      if (months > 0) {
+        return "".concat(months, " ").concat(months === 1 ? 'mes' : 'meses');
+      }
+      var days = hoy.diff(nacimiento, 'days');
+      return "".concat(days, " ").concat(days === 1 ? 'día' : 'días');
     }
   }
 });
@@ -102963,7 +102978,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loadingFiliacion: false
     };
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_3__["mapState"])({
+  computed: _objectSpread(_objectSpread({
+    esmasculino: function esmasculino() {
+      return this.paciente.Sexo === 'Masculino';
+    }
+  }, Object(vuex__WEBPACK_IMPORTED_MODULE_3__["mapState"])({
     valoresNormales: function valoresNormales(state) {
       return state.repo.maestras.triajeValoresNormales;
     }
@@ -103093,34 +103112,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
       //console.log('busco paciente--->',paciente)
 
-      var esgestante = paciente.EsGestante; //0 , 1 , null
-      var esmasculino = paciente.Sexo;
-      if (esmasculino === 'Masculino') {
+      var esmasculino = paciente.Sexo === 'Masculino';
+      if (esmasculino) {
         this.isdisabled = true; // deshabilita
-        this.form.CondicionMaterna = 0; // Marca "No" por defecto
+        this.paciente.IdCondicionMaterna = 0; // Marca "No" por defecto
+        this.paciente.EsGestante = 0; // No es gestante por defecto para masculinos
       } else {
-        if (esgestante == 1) {
+        var condicionMaterna = this.paciente.IdCondicionMaterna;
+        if (condicionMaterna === 1) {
           this.isdisabled = true; // deshabilita
-          this.form.CondicionMaterna = 1;
-        } else if (esgestante == 0) {
+          this.paciente.EsGestante = 1; // Es gestante
+        } else if (condicionMaterna === 0) {
           this.isdisabled = false; // habilita
-          this.form.CondicionMaterna = 0;
+          this.paciente.EsGestante = 0; // No es gestante
+        } else if (condicionMaterna === 2) {
+          this.isdisabled = true; // deshabilita
+          this.paciente.EsGestante = 0; // Condición "Puérpera", no es gestante
         } else {
-          this.isdisabled = false; // habilita
-          this.form.CondicionMaterna = null;
+          this.isdisabled = false; // habilita6
+          this.paciente.EsGestante = null; // Condición materna no definida
         }
       }
-
-      // if(esgestante == 1){
-      //     this.isdisabled = true; //deshabilita
-      //     this.form.CondicionMaterna = 1;
-      // }else if(esgestante == 0){
-      //     this.isdisabled = false; //true
-      //     this.form.CondicionMaterna = 0;
-      // }else{
-      //     this.isdisabled = false; //true
-      //     this.form.CondicionMaterna = null;
-      // }
 
       if (this.esAtencionSis) {
         this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS);
@@ -103133,7 +103145,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     openForm: function openForm(_ref2) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _ref2$action, action, _ref2$item, item, _ref2$index, index, _yield$_this2$form$ge, data, esgestante;
+        var _ref2$action, action, _ref2$item, item, _ref2$index, index, _yield$_this2$form$ge, data, esmasculino, condicionMaterna;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -103174,23 +103186,31 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
               _this2.form.Fecha = item.TriajeFecha ? _this2.$moment(item.TriajeFecha).format('YYYY-MM-DD') : null;
               _this2.atencion = item.Atencion;
-              esgestante = item.Paciente.EsGestante; //0 , 1 , null
-              if (esgestante == 1) {
-                _this2.isdisabled = true; //deshabilita
-                _this2.form.CondicionMaterna = item.CondicionMaterna;
-                // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
-              } else if (esgestante == 0) {
-                _this2.isdisabled = false; //true
-                _this2.form.CondicionMaterna = item.CondicionMaterna;
+              _this2.paciente = item.Paciente;
+              esmasculino = paciente.Sexo === 'Masculino';
+              if (esmasculino) {
+                _this2.isdisabled = true; // deshabilita
+                _this2.paciente.IdCondicionMaterna = 0; // Marca "No" por defecto
+                _this2.paciente.EsGestante = 0; // No es gestante por defecto para masculinos
               } else {
-                _this2.isdisabled = false; //true
-                _this2.form.CondicionMaterna = item.CondicionMaterna;
-                // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
+                condicionMaterna = _this2.paciente.IdCondicionMaterna;
+                if (condicionMaterna === 1) {
+                  _this2.isdisabled = true; // deshabilita
+                  _this2.paciente.EsGestante = 1; // Es gestante
+                } else if (condicionMaterna === 0) {
+                  _this2.isdisabled = false; // habilita
+                  _this2.paciente.EsGestante = 0; // No es gestante
+                } else if (condicionMaterna === 2) {
+                  _this2.isdisabled = true; // deshabilita
+                  _this2.paciente.EsGestante = 0; // Condición "Puérpera", no es gestante
+                } else {
+                  _this2.isdisabled = false; // habilita6
+                  _this2.paciente.EsGestante = null; // Condición materna no definida
+                }
               }
 
               //console.log('paciente--->',item.Paciente.EsGestante)
 
-              _this2.paciente = item.Paciente;
               if (_this2.esAtencionSis) {
                 _this2.$nextTick(function () {
                   _this2.$refs.InfoFiliacion.fillData(_this2.atencion.Filiacion);
@@ -103244,7 +103264,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.form.Filiacion = _this3.esAtencionSis ? _this3.atencion.Filiacion : null;
               // this.form.Filiacion.FechaCaducidad = '2024-01-14'
               _context2.prev = 1;
-              if (!(_this3.form.CondicionMaterna === null || _this3.form.CondicionMaterna === undefined)) {
+              if (!(_this3.paciente.IdCondicionMaterna === null || _this3.paciente.IdCondicionMaterna === undefined)) {
                 _context2.next = 5;
                 break;
               }
@@ -233587,14 +233607,24 @@ var render = function render() {
   }, [_c("v-card-subtitle", {
     staticClass: "d-flex py-2 justify-space-between"
   }, [_c("b", [_vm._v("CITA")]), _vm._v(" "), _c("div", [_vm.action !== "create" ? _c("v-btn", {
-    staticClass: "info--text",
+    staticClass: "font-weight-bold",
+    staticStyle: {
+      "border-color": "rgb(51, 157, 191)",
+      color: "rgb(51, 157, 191)",
+      "font-size": "12px"
+    },
     attrs: {
       outlined: "",
       rounded: "",
       "x-small": ""
     }
   }, [_vm._v("\n                                            CUENTA:\n                                            "), _c("span", [_vm._v(_vm._s(_vm.form.IdCuenta))])]) : _vm._e(), _vm._v(" "), _vm.action !== "create" ? _c("v-btn", {
-    staticClass: "info--text",
+    staticClass: "font-weight-bold",
+    staticStyle: {
+      "border-color": "rgb(51, 157, 191)",
+      color: "rgb(51, 157, 191)",
+      "font-size": "12px"
+    },
     attrs: {
       outlined: "",
       rounded: "",
@@ -233796,6 +233826,12 @@ var render = function render() {
     staticClass: "d-flex py-2"
   }, [_c("b", [_vm._v("FINANCIAMIENTO")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("ConsultaFiliacionSis", {
     ref: "ConsultaFiliacion",
+    staticClass: "font-weight-bold",
+    staticStyle: {
+      "border-color": "rgb(51, 157, 191)",
+      color: "rgb(51, 157, 191)",
+      "font-size": "12px"
+    },
     attrs: {
       "show-open-btn": ""
     },
@@ -233981,7 +234017,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "Numero",
+      label: "Número",
       placeholder: "00000-00000",
       "hide-details": "auto",
       error: _vm.form.errors.has("NroReferenciaOrigen"),
@@ -234582,7 +234618,7 @@ var render = function render() {
     attrs: {
       items: _vm.items,
       "item-height": 40,
-      height: "123"
+      height: "139"
     },
     scopedSlots: _vm._u([{
       key: "default",
@@ -234904,12 +234940,17 @@ var render = function render() {
       cols: "12",
       sm: "6"
     }
-  }, [_vm._v("\n                            F.Nacimiento: "), _c("br"), _vm._v("\n                            " + _vm._s(_vm.Paciente.FechaNacimiento ? _vm.$moment(_vm.Paciente.FechaNacimiento).format("DD/MM/YYYY") : "") + "\n                        ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                            F.Nacimiento: "), _c("br"), _vm._v(" "), _c("span", {
+    staticStyle: {
+      "white-space": "nowrap"
+    }
+  }, [_vm._v("\n                            " + _vm._s(_vm.Paciente.FechaNacimiento ? _vm.$moment(_vm.Paciente.FechaNacimiento).format("DD/MM/YYYY") : "") + " \n                            (" + _vm._s(_vm.calcularEdad(_vm.Paciente.FechaNacimiento)) + ")\n                        ")])]), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
     }
   }, [_vm._v("\n                            Tel:\n                            " + _vm._s(_vm.Paciente.Telefono) + "\n                        ")])], 1)], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "d-flex justify-center align-center",
     attrs: {
       cols: "12",
       sm: "4"
@@ -242117,7 +242158,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n    ")], 1), _vm._v(" "), _c("v-card-text", [_vm._v("\n        " + _vm._s(_vm.paciente.ApellidosNombres || "Nombre:") + " "), _c("br"), _vm._v("\n        Edad: " + _vm._s(_vm.atencion.EdadText) + " "), _c("br"), _vm._v("\n        Sexo: " + _vm._s(_vm.paciente.Sexo) + " "), _c("br"), _vm._v("\n        Gestante: " + _vm._s(_vm.paciente.EsGestante == 1 ? "Si" : _vm.paciente.EsGestante == 0 ? "No" : "-") + " "), _c("br"), _vm._v(" "), _vm.paciente.NroDocumento ? _c("span", [_vm._v("\n            " + _vm._s(_vm.paciente.DocIdentidad) + ": " + _vm._s(_vm.paciente.NroDocumento) + " "), _c("br")]) : _vm._e()])], 1);
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n    ")], 1), _vm._v(" "), _c("v-card-text", [_vm._v("\n        " + _vm._s(_vm.paciente.ApellidosNombres || "Nombre:") + " "), _c("br"), _vm._v("\n        Edad: " + _vm._s(_vm.atencion.EdadText) + " "), _c("br"), _vm._v("\n        Sexo: " + _vm._s(_vm.paciente.Sexo) + " "), _c("br"), _vm._v(" "), _vm.paciente.Sexo !== "Masculino" && _vm.paciente.IdCondicionMaterna !== 2 ? _c("div", [_vm._v("\n        Gestante: " + _vm._s(_vm.paciente.IdCondicionMaterna == 1 ? "Si" : _vm.paciente.IdCondicionMaterna == 0 ? "No" : _vm.paciente.IdCondicionMaterna == 2 ? "Puérpera" : "-") + " "), _c("br")]) : _vm._e(), _vm._v(" "), _vm.paciente.NroDocumento ? _c("span", [_vm._v("\n            " + _vm._s(_vm.paciente.DocIdentidad) + ": " + _vm._s(_vm.paciente.NroDocumento) + " "), _c("br")]) : _vm._e()])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -242217,7 +242258,7 @@ var render = function render() {
     domProps: {
       innerHTML: _vm._s(_vm.form.errors.get("Filiacion.FechaCaducidad"))
     }
-  }) : _vm._e(), _vm._v(" "), _c("br"), _vm._v(" "), _c("label", {
+  }) : _vm._e(), _vm._v(" "), _c("br"), _vm._v(" "), !_vm.esmasculino && _vm.paciente.IdCondicionMaterna !== 2 ? _c("div", [_c("label", {
     staticClass: "grey--text"
   }, [_vm._v("¿Es gestante? ")]), _vm._v(" "), _c("div", {
     staticClass: "form-check"
@@ -242225,8 +242266,8 @@ var render = function render() {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.form.CondicionMaterna,
-      expression: "form.CondicionMaterna"
+      value: _vm.paciente.IdCondicionMaterna,
+      expression: "paciente.IdCondicionMaterna"
     }],
     staticClass: "form-check-input",
     attrs: {
@@ -242236,11 +242277,11 @@ var render = function render() {
       value: "1"
     },
     domProps: {
-      checked: _vm._q(_vm.form.CondicionMaterna, "1")
+      checked: _vm._q(_vm.paciente.IdCondicionMaterna, "1")
     },
     on: {
       change: function change($event) {
-        return _vm.$set(_vm.form, "CondicionMaterna", "1");
+        return _vm.$set(_vm.paciente, "IdCondicionMaterna", "1");
       }
     }
   }), _vm._v(" "), _c("label", {
@@ -242254,8 +242295,8 @@ var render = function render() {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.form.CondicionMaterna,
-      expression: "form.CondicionMaterna"
+      value: _vm.paciente.IdCondicionMaterna,
+      expression: "paciente.IdCondicionMaterna"
     }],
     staticClass: "form-check-input",
     attrs: {
@@ -242266,11 +242307,11 @@ var render = function render() {
       checked: ""
     },
     domProps: {
-      checked: _vm._q(_vm.form.CondicionMaterna, "0")
+      checked: _vm._q(_vm.paciente.IdCondicionMaterna, "0")
     },
     on: {
       change: function change($event) {
-        return _vm.$set(_vm.form, "CondicionMaterna", "0");
+        return _vm.$set(_vm.paciente, "IdCondicionMaterna", "0");
       }
     }
   }), _vm._v(" "), _c("label", {
@@ -242278,7 +242319,7 @@ var render = function render() {
     attrs: {
       "for": "flexRadioDefault2"
     }
-  }, [_vm._v("\n                                  No\n                                ")])])], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                                  No\n                                ")])])]) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "7"
