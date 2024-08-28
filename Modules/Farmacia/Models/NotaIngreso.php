@@ -132,7 +132,7 @@ class NotaIngreso extends ModelSIGH
         }
         $esDevolucionPaciente = ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "");
         if ($esDevolucionPaciente) {
-            $request['IdTipoFinanciamiento'] = $detalles->first()['IdTipoFinanciamiento'];
+            $request['IdTipoFinanciamiento'] = $detalles[0]['IdTipoFinanciamiento'];
         }
 
         if ($request['IdComprobantePago'] > 0) {

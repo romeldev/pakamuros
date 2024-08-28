@@ -237,7 +237,7 @@
 
                         <template #TipoFinanciamiento="{ item }">
                             <span style="font-size: 0.7rem;">{{ item.TipoFinanciamiento }}</span>
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.TipoFinanciamientov`)" />
+                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.TipoFinanciamiento`)" />
                         </template>
 
                         <template #AlmacenOrigen="{ item }">
@@ -660,8 +660,15 @@ export default {
             }
         },
         async searchCuenta() {
-            if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
-            await this.$refs.atencionFieldRef.search()
+            try {
+                this.form.busy = true;
+                if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
+                await this.$refs.atencionFieldRef.search()
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
         },
         async handleAtencion(item) {
             if (item.IdEstadoCuenta != 1) {
