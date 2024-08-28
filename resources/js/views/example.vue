@@ -1,13 +1,18 @@
 <template>
-    <GestionCama />
+
+    <div class="ma-3">
+        <ChatExample />
+    </div>
 </template>
 
 <script>
-import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue'
+
+import ChatExample from '../components/ChatExample.vue';
+
 export default {
     components: {
-        GestionCama
-    },
+        ChatExample
+    }
 }
 </script>
 
