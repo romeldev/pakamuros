@@ -44,6 +44,7 @@ class ICIPecoseoController extends Controller
         $fechaIni = Carbon::parse($request['fechaInicio'])->format('d-m-Y H:i');
         $fechaFin = Carbon::parse($request['fechaFin'])->format('d-m-Y H:i');
         $idAlmacen = $request['almacenId'];
+        DD($fechaIni, $fechaFin, $idAlmacen);
         $query = DB::table("SISJAEN.dbo.hgj_ici_diario_pecoseo_fn('$fechaIni', '$fechaFin', $idAlmacen)")
             ->selectRaw("
                 *,

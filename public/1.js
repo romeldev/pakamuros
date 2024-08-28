@@ -432,6 +432,16 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ["drawer", "miniVariant", "clipped", "noAction"],
+  data: function data() {
+    return {
+      selectedItem: null,
+      // Para controlar el ítem activo
+      activeGroup: null,
+      // Para controlar el grupo activo
+      item: {} // O el valor que sea necesario
+    };
+  },
+
   computed: {
     drawerLeft: {
       get: function get() {
@@ -449,6 +459,27 @@ __webpack_require__.r(__webpack_exports__);
         });
         return grupo;
       });
+    }
+  },
+  methods: {
+    isActive: function isActive(item) {
+      return this.selectedItem === item;
+    },
+    setActive: function setActive(item) {
+      this.selectedItem = item;
+    },
+    toggleGroup: function toggleGroup(grupo) {
+      if (this.activeGroup === grupo) {
+        this.activeGroup = null;
+      } else {
+        this.activeGroup = grupo;
+      }
+    },
+    isActiveGroup: function isActiveGroup(grupo) {
+      return this.activeGroup === grupo;
+    },
+    setActiveGroup: function setActiveGroup(grupo) {
+      this.activeGroup = grupo;
     }
   }
 });
@@ -1225,26 +1256,7 @@ var render = function render() {
         _vm.returnPassForm = $event;
       }
     }
-  }), _vm._v(" "), _c("v-footer", {
-    attrs: {
-      fixed: "",
-      app: "",
-      inset: "",
-      id: "footer-wrapper"
-    }
-  }, [_c("strong", [_vm._v(_vm._s(new Date().getFullYear()) + " - Pakamuros Soft")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-img", {
-    attrs: {
-      src: "/img/BuenasPracticasServir.png",
-      "max-width": "11rem",
-      "max-height": "2rem"
-    }
-  }), _vm._v(" "), _c("v-img", {
-    attrs: {
-      src: "/img/PcmLogo.png",
-      "max-width": "11rem",
-      "max-height": "2rem"
-    }
-  })], 1)], 1);
+  })], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -1267,8 +1279,10 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-navigation-drawer", {
+    staticClass: "drawer",
     staticStyle: {
-      height: "calc(100%) !important"
+      height: "calc(100%) !important",
+      "background-color": "#124A71"
     },
     attrs: {
       "mini-variant": _vm.miniVariant,
@@ -1283,17 +1297,73 @@ var render = function render() {
       },
       expression: "drawerLeft"
     }
-  }, [_c("v-list", _vm._l(_vm._grupos, function (grupo, i) {
+  }, [_c("v-list-item", {
+    staticClass: "drawer-header",
+    staticStyle: {
+      "background-color": "#124A71",
+      color: "#fff",
+      display: "flex",
+      "flex-direction": "column",
+      "align-items": "center",
+      "text-align": "center"
+    }
+  }, [_c("v-list-item-avatar", {
+    staticStyle: {
+      "margin-bottom": "4px"
+    }
+  }, [_c("v-img", {
+    attrs: {
+      src: "/img/logo-pakamuros-s.png",
+      "max-width": "100px",
+      "max-height": "100px"
+    }
+  })], 1), _vm._v(" "), _c("v-list-item-content", {
+    staticStyle: {
+      position: "relative",
+      top: "-8px"
+    }
+  }, [_c("v-list-item-title", {
+    staticClass: "v-list-item-title",
+    staticStyle: {
+      color: "white",
+      "font-size": "13px",
+      "font-family": "'Roboto', sans-serif"
+    }
+  }, [_vm._v("PAKAMUROS SOFT")])], 1)], 1), _vm._v(" "), _c("hr", {
+    staticStyle: {
+      "border-color": "#ffffff",
+      position: "relative",
+      top: "-21px"
+    }
+  }), _vm._v(" "), _c("v-list", [_c("v-list-item", {
+    staticClass: "menu-item",
+    staticStyle: {
+      "margin-top": "-90px"
+    }
+  }), _vm._v(" "), _vm._l(_vm._grupos, function (grupo, i) {
     return grupo.items.length > 0 && _vm.barGroup(grupo.clave) ? _c("v-list-group", {
       key: i,
+      "class": {
+        "active-item": _vm.isActiveGroup(_vm.item),
+        "inactive-item": !_vm.isActiveGroup(_vm.item)
+      },
       attrs: {
         value: false,
         "no-action": _vm.noAction
+      },
+      on: {
+        click: function click($event) {
+          return _vm.setActiveGroup(grupo);
+        }
       },
       scopedSlots: _vm._u([{
         key: "prependIcon",
         fn: function fn() {
           return [_c("VueIcon", {
+            staticStyle: {
+              margin: "5px",
+              color: "#fff"
+            },
             attrs: {
               icon: grupo.icon
             }
@@ -1303,33 +1373,72 @@ var render = function render() {
       }, {
         key: "activator",
         fn: function fn() {
-          return [_c("v-list-item-content", [_c("v-list-item-title", [_c("div", {
-            staticClass: "text-wrap"
-          }, [_vm._v("\n                            " + _vm._s(grupo.title) + "\n                        ")])])], 1)];
+          return [_c("v-list-item-content", [_c("v-list-item-title", {
+            staticClass: "v-list-item-title",
+            style: {
+              color: _vm.isActiveGroup(grupo) ? "#fff" : "#fff",
+              fontFamily: "Roboto, sans-serif",
+              fontSize: "1rem" // Cyan claro cuando está activo, blanco cuando está inactivo
+            }
+          }, [_vm._v("\n            " + _vm._s(grupo.title) + "\n          ")])], 1)];
         },
         proxy: true
       }], null, true)
     }, [_vm._v(" "), _vm._v(" "), _vm._l(grupo.items, function (item, j) {
-      return _vm.barItem(item.clave) ? _c("v-list-item", {
+      return _c("v-list-item", {
         key: j,
-        staticClass: "ml-3",
+        staticClass: "primary--text",
+        "class": {
+          "active-item": _vm.isActive(item),
+          "inactive-item": !_vm.isActive(item)
+        },
+        staticStyle: {
+          "margin-left": "5%",
+          color: "#ffffff"
+        },
         attrs: {
           to: item.to,
           router: "",
           exact: ""
+        },
+        on: {
+          click: function click($event) {
+            return _vm.setActive(item);
+          }
         }
-      }, [_c("v-list-item-action", [_c("VueIcon", {
+      }, [_c("v-list-item-action", {
+        staticStyle: {
+          display: "flex",
+          "align-items": "center",
+          padding: "0"
+        }
+      }, [_c("VueIcon", {
+        staticStyle: {
+          color: "#fff",
+          width: "16px",
+          "margin-right": "2px",
+          "line-height": "1",
+          "font-size": "0.80rem",
+          position: "relative",
+          top: "6px"
+        },
         attrs: {
           icon: item.icon
         }
-      })], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_c("div", {
-        staticClass: "text-wrap",
+      }), _vm._v(" "), _c("span", {
         staticStyle: {
-          width: "6rem"
+          "font-family": "'Roboto', sans-serif",
+          "font-size": "0.80rem",
+          "line-height": "1"
         }
-      }, [_vm._v("\n                            " + _vm._s(item.title) + "\n                        ")])])], 1)], 1) : _vm._e();
+      }, [_vm._v(_vm._s(item.text))])], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", {
+        staticClass: "v-list-item-title",
+        style: {
+          color: _vm.isActive(item) ? "#00ffff" : "#ffffff"
+        }
+      }, [_vm._v("\n            " + _vm._s(item.title) + "\n          ")])], 1)], 1);
     })], 2) : _vm._e();
-  }), 1)], 1);
+  })], 2)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -1474,7 +1583,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\r\n.v-leave-active[data-v-533aa8e0] {\r\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0],\r\n.v-leave-to[data-v-533aa8e0]\r\n\r\n/* .fade-leave-active below version 2.1.8 */\r\n    {\r\n    opacity: 0;\n}\n#footer-wrapper *[data-v-533aa8e0] {\r\n    display: none;\n}\n#footer-wrapper:hover *[data-v-533aa8e0] {\r\n    display: block;\n}\r\n", ""]);
+exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\r\n.v-leave-active[data-v-533aa8e0] {\r\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0],\r\n.v-leave-to[data-v-533aa8e0]\r\n\r\n/* .fade-leave-active below version 2.1.8 */\r\n    {\r\n    opacity: 0;\n}\n#footer-wrapper *[data-v-533aa8e0] {\r\n    display: none;\n}\n#footer-wrapper:hover *[data-v-533aa8e0] {\r\n    display: block;\n}\n.footer[data-v-533aa8e0] {\r\n    position: fixed; /* Mantiene el footer fijo en la parte inferior */\r\n    bottom: 0; /* Ancla el footer al fondo */\r\n    left: 0; /* Alinea el footer con el borde izquierdo */\r\n    width: 100%; /* Asegura que el footer ocupe todo el ancho */\r\n    background-color: #f9f9f9; /* Color de fondo del footer */\r\n    border-top: 1px solid #ddd; /* Borde superior opcional */\r\n    z-index: 10; /* Asegura que el footer esté detrás del contenido principal y el menú */\r\n    padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */\r\n    padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */\r\n    height: 35px; /* Ajusta la altura para hacerlo más delgado */\r\n    line-height: 4px; /* Ajusta el alineamiento del texto dentro del footer */\n}\n.footer-image[data-v-533aa8e0] {\r\n    margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */\n}\r\n\r\n /*  .v-navigation-drawer {\r\n    z-index: 20; \r\n    position: absolute; \r\n  \r\n}*/\r\n", ""]);
 
 // exports
 
@@ -1493,7 +1602,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\r\n/* .v-list-item {\r\n    padding: 0px 0px 0px 16px;\r\n}\r\n\r\n.v-application--is-ltr .v-list-item__action:first-child,\r\n.v-application--is-ltr .v-list-item__icon:first-child {\r\n    margin-right: 24px;\r\n}\r\n\r\n.v-application--is-ltr .v-list-item__icon:last-of-type:not(:only-child) {\r\n    margin-left: 0px;\r\n} */\r\n", ""]);
+exports.push([module.i, "\r\n/* Para la barra de desplazamiento completa */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar {\r\n  width: 1px !important;\r\n  /* Ancho de la barra de desplazamiento */\n}\r\n\r\n/* Para la pista de la barra de desplazamiento (fondo) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-track {\r\n  background: #0c3d5b;\r\n  /* Color de fondo de la pista */\r\n  border-radius: 5px;\n}\r\n\r\n/* Para la \"thumb\" de la barra de desplazamiento (la parte que se mueve) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb {\r\n  /*  background-color: #00ffff; */\r\n  background-color: #e9eded;\r\n  /* Color de la \"thumb\" */\r\n  border-radius: 5px;\r\n  border: 2px solid #124A71;\r\n  /* Añadir un borde para mejor contraste */\n}\r\n\r\n/* Opcional: Cambio de color al hacer hover */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb:hover {\r\n  background-color: #008b8b;\r\n  /* Cambia el color al pasar el cursor */\n}\r\n\r\n/* Opcional: Estilo del scroll en Firefox */\n.drawer[data-v-3a6d5138] {\r\n  scrollbar-width: thin;\r\n  scrollbar-color: #2c6297 #0c3d5b;\r\n  /* Color de la \"thumb\" y la pista */\n}\n.v-list-item[data-v-3a6d5138]:hover {\r\n  background-color: #0c3d5b;\r\n  /* Un color un poco más oscuro al pasar el cursor */\r\n  color: #00ffff;\r\n  /* Cambia el color del texto a negro */\n}\n.v-list-item:hover .v-list-item-title[data-v-3a6d5138] {\r\n  color: #00ffff !important;\r\n  /* Forzar el color negro al hacer hover */\n}\r\n\r\n/* Para los sub-ítems */\r\n/* Asegurar que los sub-ítems también respondan al hover */\n.v-list-item-group .v-list-item[data-v-3a6d5138]:hover {\r\n  background-color: #0c3d5b;\r\n  color: #000000 !important;\n}\n.v-list-item-group .v-list-item:hover .v-list-item-title[data-v-3a6d5138],\r\n.v-list-item-group .v-list-item:hover .v-list-item-subtitle[data-v-3a6d5138] {\r\n  color: #000000 !important;\n}\n.v-application .v-list-item.active-item .v-list-item-title[data-v-3a6d5138] {\r\n  color: #00ffff !important;\n}\n.v-application .v-list-item.inactive-item .v-list-item-title[data-v-3a6d5138] {\r\n  color: #fff !important;\r\n  color: #9e9e9e;\n}\n.v-application .primary--text[data-v-3a6d5138] {\r\n  color: #ffffff !important;\r\n  caret-color: #1976d2 !important;\n}\n.v-list-item-title[data-v-3a6d5138] {\r\n  white-space: normal;\r\n  /* Permite el ajuste del texto en varias líneas */\r\n  /*  word-break: break-word; */\r\n  overflow: visible;\r\n  /* Asegura que el contenido no esté oculto */\r\n  line-height: 1.5;\r\n  margin-left: 0px;\r\n  /* Asegúrate de que el contenido no tenga margen izquierdo adicional */\r\n  min-height: 0 5px;\r\n  font-family: \"Roboto\", sans-serif;\n}\n.v-list-item__icon[data-v-3a6d5138] {\r\n  color: #ffffff !important;\r\n  /* Esto forzará que todos los íconos sean blancos */\n}\n.theme--light.v-icon[data-v-3a6d5138] {\r\n  color: rgba(255, 255, 255, 0.7) !important;\n}\r\n", ""]);
 
 // exports
 

@@ -18,7 +18,7 @@ class NotaIngresoAlmController extends Controller
     public function __construct()
     {
         //lock saldos on store and destroy
-        $this->middleware('farm.input.request:notaIngreso,api', ['only' => ['store', 'destroy']]);
+        $this->middleware('farm.input.request:notaIngresoAlm,api', ['only' => ['store', 'destroy']]);
     }
 
     public function index(Request $request)
