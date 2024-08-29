@@ -159,6 +159,38 @@
                                                     disabled
                                                 ></v-text-field>
                                             </v-col>
+                                            <!-- IdProductoCita -->
+                                            <v-col cols="12">
+                                                <v-select dense outlined
+                                                    :items="_tiposConsulta"
+                                                    label="Tipo de consulta"
+                                                    v-model="form.IdProductoCita"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdProductoCita')"
+                                                    :error-messages="form.errors.get('IdProductoCita')"
+                                                ></v-select>
+                                            </v-col>
+                                            <!-- Edad -->
+                                            <!--v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Edad"
+                                                    v-model="form.Edad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Edad')"
+                                                    :error-messages="form.errors.get('Edad')"
+                                                ></v-text-field>
+                                            </v-col-->
+                                            <!-- IdTipoEdad -->
+                                            <!--v-col cols="12" sm="6">
+                                                <v-select dense outlined
+                                                    :items="meta.tiposEdad"
+                                                    label="Tipo de edad"
+                                                    v-model="form.IdTipoEdad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdTipoEdad')"
+                                                    :error-messages="form.errors.get('IdTipoEdad')"
+                                                ></v-select>
+                                            </v-col-->
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
