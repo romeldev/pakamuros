@@ -130,6 +130,11 @@ class NotaIngreso extends ModelSIGH
                 $request['IdComprobantePago'] = $comprobante->IdComprobantePago;
             }
         }
+        $esDevolucionPaciente = ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "");
+        if ($esDevolucionPaciente) {
+            $request['IdTipoFinanciamiento'] = $detalles[0]['IdTipoFinanciamiento'];
+        }
+
         if ($request['IdComprobantePago'] > 0) {
             $DocumentoNumero = strtoupper($request['Serie']) . '-' . cajaDocNumeroFormat($request['Correlativo']);
             foreach ($detalles as $key => $item) {
@@ -155,7 +160,7 @@ class NotaIngreso extends ModelSIGH
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
         $movDetalles = $movIngreso->storeDetalles($detalles);
         /*********  graba Devoluciones  de Pacientes***************/
-        if ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "") {
+        if ($esDevolucionPaciente) {
             $temps = $notaIngreso->storeBienDevoluciones($detalles, $request);
         }
         /********* solo actualiza PRECIO ULTIMA COMPRA para CONCEPTOS=Compra/Encargo***/
@@ -257,7 +262,7 @@ class NotaIngreso extends ModelSIGH
                     ->where('MovNumero', $item['MovNumero'])
                     ->where('MovTipo', $item['MovTipo'])
                     ->where('IdProducto', $item['IdProducto'])
-                    // ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
+                    ->where('IdTipoFinanciamiento', $item['IdTipoFinanciamiento'])
                     ->first();
                 $bienFinan->PrecioFinanciado = $item['Precio'];
                 $bienFinan->CantidadFinanciada = $bienFinan->CantidadFinanciada - $item['Cantidad'];
