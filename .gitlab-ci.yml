@@ -2,7 +2,7 @@
 stages:
   - build
 
-# Job que se ejecutará solo en la rama master
+# Job que se ejecutará solo en la rama masterss
 build-production:
   stage: build
   only:
