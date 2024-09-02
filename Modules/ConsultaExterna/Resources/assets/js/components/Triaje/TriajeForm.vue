@@ -233,6 +233,7 @@
                     :disabled="loadingForm"
                 >Eliminar</v-btn>
             </v-card-actions>
+            <ConfirmSoat ref="ConfirmSoat" />
         </v-card>
     </v-dialog>
 </template>
@@ -241,7 +242,7 @@
 import BuscarCuenta from './BuscarCuenta.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAtencion from './InfoAtencion.vue'
-
+import ConfirmSoat from './ConfirmSoat.vue'
 
 
 
@@ -252,6 +253,7 @@ export default {
         InfoPaciente,
         BuscarCuenta,
         InfoAtencion,
+        ConfirmSoat
     },
 
     data() {
@@ -493,8 +495,10 @@ export default {
                     this.actionSoat = false
                     this.mismoFinanciamiento = false
                     const message = `El paciente cuenta con SIS. ¿Desea continuar con SOAT? de lo contrario volver a generar cita`
-                    this.$store.dispatch("SHOW_CONFIRM", {
+                    this.$refs.ConfirmSoat.openForm()
+                    /*this.$store.dispatch("SHOW_CONFIRM", {
                         title: "",
+                        input: "text",
                         message: message,
                         callback: () => {
                             this.actionSoat = true
@@ -502,7 +506,7 @@ export default {
                             console.log('dadsadasd');
                             
                         },
-                    });
+                    });*/
                 }
             }else {
                 if (this.atencion.IdFuenteFinanciamiento == 3) {
