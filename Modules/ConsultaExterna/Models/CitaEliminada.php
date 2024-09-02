@@ -26,6 +26,8 @@ class CitaEliminada extends ModelSIGH
         'FechaSolicitud',
         'HoraSolicitud',
         'EsCitaAdicional',
+        'IdUsuario',
+        'FechaDelete'
     ];
 
     protected $casts = [
@@ -40,6 +42,8 @@ class CitaEliminada extends ModelSIGH
         'IdProducto' => 'integer',
         'FechaSolicitud' => 'date',
         'EsCitaAdicional' => 'boolean',
+        'IdUsuario' => 'integer',
+        'FechaDelete' => 'datetime',
     ];
 
 }

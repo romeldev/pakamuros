@@ -25,6 +25,8 @@ class CreateCitasEliminadasTable extends Migration
             $table->date('FechaSolicitud');
             $table->string('HoraSolicitud',5);
             $table->boolean('EsCitaAdicional');
+            $table->unsignedBigInteger('IdUsuario');
+            $table->dateTime('FechaDelete');
 
             $table->index('IdAtencion');
 

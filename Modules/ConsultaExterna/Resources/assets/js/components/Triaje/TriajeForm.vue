@@ -34,7 +34,7 @@
 
                         <InfoFiliacion class="mt-3"
                             ref="InfoFiliacion"
-                            v-if="tieneSis || esAtencionSis"
+                            v-if="form.TieneSis || esAtencionSis"
                             :loading="loadingFiliacion"   
                         />
 
@@ -190,10 +190,12 @@
                                     :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="12" v-if="tieneSis && actionSoat">
+                            <v-col cols="12" v-if="form.TieneSis && actionSoat">
                                 <CBuscadorEmpleado @selected="selected" 
-                                              label="Autoriza" 
-                                              :empleado="empleadoAutoriza" />
+                                    label="Autorizado Por" 
+                                    :empleado="empleadoAutoriza"
+                                    :error="form.errors.has('IdUsuarioAutoriza')"
+                                    :error-messages="form.errors.get('IdUsuarioAutoriza')"  />
                             </v-col>
                         </v-row>
                     </v-col>
@@ -207,7 +209,7 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-alert dense outlined type="error" v-if="_faltaPagarConsulta && !tieneSis && !loadingFiliacion" icon="mdi-cash-clock">
+                <v-alert dense outlined type="error" v-if="_faltaPagarConsulta && !form.TieneSis && !loadingFiliacion" icon="mdi-cash-clock">
                     El paciente es particular, no pagó consulta médica
                 </v-alert>
 
@@ -275,6 +277,8 @@ export default {
                 SatO2: null,
                 CondicionMaterna: null,
                 Pab: null,
+                TieneSis: false,
+                IdUsuarioAutoriza: null,
              
                 
 
@@ -308,10 +312,10 @@ export default {
             loadingAtencion: false,
 
             loadingFiliacion: false,
-            tieneSis: false,
+
+            // validacion sis
             mismoFinanciamiento: true,
             message: null,
-            //IdTipoFinanciamiento
 
             actionSoat: true,
             empleadoAutoriza: [],
@@ -404,6 +408,9 @@ export default {
             this.form.reset()
             this.paciente = {}
             this.atencion = {}
+            //validacion sis
+            this.message = false
+            this.mismoFinanciamiento = true;
         },
         handleChange(value) {
       //console.log("Nuevo valor:", value);
@@ -477,7 +484,7 @@ export default {
 
             await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
 
-            if(this.tieneSis){
+            if(this.form.TieneSis){
                 if (this.atencion.IdFuenteFinanciamiento == 1) {
                     this.mismoFinanciamiento = false
                     this.message = 'El Paciente tiene SIS, cambiar su fuente de financiamiento'
@@ -594,7 +601,7 @@ export default {
   
 
         closeForm(){
-            if(this.esAtencionSis || this.tieneSis){
+            if(this.esAtencionSis || this.form.TieneSis){
                 this.$refs.InfoFiliacion.clearData()
             }
 
@@ -607,7 +614,7 @@ export default {
             this.paciente = {}
             this.atencion = {}
             this.message = false
-            this.tieneSis = false
+            //this.tieneSis = false
             this.mismoFinanciamiento = true;
         },
 
@@ -678,7 +685,7 @@ export default {
                 const {data} = await axios.get(`/buscar/filiacion-sis`, {params})
                 
                 if(data.status) {
-                    this.tieneSis = true
+                    this.form.TieneSis = true
                     const filiacion = data.filiacion
                     const item = {
                         IdSiaSis: filiacion.idSiasis,
@@ -707,8 +714,8 @@ export default {
             }
         },
 
-        selected(){
-
+        selected(IdEmpleado){
+            this.form.IdUsuarioAutoriza = IdEmpleado
         },
     }
 }

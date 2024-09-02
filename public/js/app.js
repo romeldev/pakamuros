@@ -102995,6 +102995,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         SatO2: null,
         CondicionMaterna: null,
         Pab: null,
+        TieneSis: false,
+        IdUsuarioAutoriza: null,
         Fecha: '01/05/2024'
       }),
       meta: {
@@ -103020,11 +103022,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       atencion: {},
       loadingAtencion: false,
       loadingFiliacion: false,
-      tieneSis: false,
+      // validacion sis
       mismoFinanciamiento: true,
       message: null,
-      //IdTipoFinanciamiento
-
       actionSoat: true,
       empleadoAutoriza: []
     };
@@ -103114,6 +103114,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.reset();
       this.paciente = {};
       this.atencion = {};
+      //validacion sis
+      this.message = false;
+      this.mismoFinanciamiento = true;
     },
     handleChange: function handleChange(value) {
       //console.log("Nuevo valor:", value);
@@ -103188,7 +103191,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context.next = 10;
               return _this2.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS);
             case 10:
-              if (_this2.tieneSis) {
+              if (_this2.form.TieneSis) {
                 if (_this2.atencion.IdFuenteFinanciamiento == 1) {
                   _this2.mismoFinanciamiento = false;
                   _this2.message = 'El Paciente tiene SIS, cambiar su fuente de financiamiento';
@@ -103316,7 +103319,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     closeForm: function closeForm() {
-      if (this.esAtencionSis || this.tieneSis) {
+      if (this.esAtencionSis || this.form.TieneSis) {
         this.$refs.InfoFiliacion.clearData();
       }
       this.form.clear();
@@ -103328,7 +103331,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.paciente = {};
       this.atencion = {};
       this.message = false;
-      this.tieneSis = false;
+      //this.tieneSis = false
       this.mismoFinanciamiento = true;
     },
     onSubmit: function onSubmit() {
@@ -103464,7 +103467,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _yield$axios$get = _context5.sent;
               data = _yield$axios$get.data;
               if (data.status) {
-                _this6.tieneSis = true;
+                _this6.form.TieneSis = true;
                 filiacion = data.filiacion;
                 item = {
                   IdSiaSis: filiacion.idSiasis,
@@ -103500,7 +103503,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee5, null, [[0, 10, 14, 17]]);
       }))();
     },
-    selected: function selected() {}
+    selected: function selected(IdEmpleado) {
+      this.form.IdUsuarioAutoriza = IdEmpleado;
+    }
   }
 });
 
@@ -175656,6 +175661,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     empleado: {
       type: Array,
       "default": []
+    },
+    error: {
+      type: Boolean
+    },
+    errorMessages: {
+      type: String
     }
   },
   data: function data() {
@@ -242425,7 +242436,7 @@ var render = function render() {
       paciente: _vm.paciente,
       atencion: _vm.atencion
     }
-  }), _vm._v(" "), _vm.tieneSis || _vm.esAtencionSis ? _c("InfoFiliacion", {
+  }), _vm._v(" "), _vm.form.TieneSis || _vm.esAtencionSis ? _c("InfoFiliacion", {
     ref: "InfoFiliacion",
     staticClass: "mt-3",
     attrs: {
@@ -242737,14 +242748,16 @@ var render = function render() {
       },
       expression: "form.Fecha"
     }
-  })], 1), _vm._v(" "), _vm.tieneSis && _vm.actionSoat ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.form.TieneSis && _vm.actionSoat ? _c("v-col", {
     attrs: {
       cols: "12"
     }
   }, [_c("CBuscadorEmpleado", {
     attrs: {
-      label: "Autoriza",
-      empleado: _vm.empleadoAutoriza
+      label: "Autorizado Por",
+      empleado: _vm.empleadoAutoriza,
+      error: _vm.form.errors.has("IdUsuarioAutoriza"),
+      "error-messages": _vm.form.errors.get("IdUsuarioAutoriza")
     },
     on: {
       selected: _vm.selected
@@ -242761,7 +242774,7 @@ var render = function render() {
       color: "warning",
       icon: "mdi-alert"
     }
-  }, [_vm._v("\n                        " + _vm._s(_vm.message) + "\n                    ")])], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-card-actions", [_vm._faltaPagarConsulta && !_vm.tieneSis && !_vm.loadingFiliacion ? _c("v-alert", {
+  }, [_vm._v("\n                        " + _vm._s(_vm.message) + "\n                    ")])], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-card-actions", [_vm._faltaPagarConsulta && !_vm.form.TieneSis && !_vm.loadingFiliacion ? _c("v-alert", {
     attrs: {
       dense: "",
       outlined: "",
@@ -329170,7 +329183,9 @@ var render = function render() {
       items: _vm.empleados,
       placeholder: "Apellidos y Nombres",
       "hide-details": "auto",
-      "prepend-inner-icon": "mdi-account-search"
+      "prepend-inner-icon": "mdi-account-search",
+      error: _vm.error,
+      "error-messages": _vm.errorMessages
     },
     on: {
       change: function change($event) {

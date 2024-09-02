@@ -113,7 +113,10 @@ class Admision extends Atencion
         }
 
         // 8. eliminar citas
-        CitaEliminada::create($this->cita->toArray());
+        $cita = $this->cita->toArray();
+        $cita['IdUsuario'] = userId();
+        $cita['FechaDelete'] = now();
+        CitaEliminada::create($cita);
         $this->cita()->delete();
 
         // elimina procedimientos y diagnosticos si tiene receta vinculada

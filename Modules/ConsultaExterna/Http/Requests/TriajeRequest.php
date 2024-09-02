@@ -74,6 +74,10 @@ class TriajeRequest extends FormRequest
             $rules['Pab'] = 'nullable|integer|gte:30';
         }
 
+        if($this->TieneSis && $atencion->idFuenteFinanciamiento == FuenteFinanciamiento::SOAT){
+            $rules['IdUsuarioAutoriza'] = 'required|integer';
+        }
+
         return $rules;
     }
 
