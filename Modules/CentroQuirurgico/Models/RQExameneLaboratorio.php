@@ -29,4 +29,9 @@ class RQExameneLaboratorio extends ModelBase
         'Sifilis',
         'Otros'
     ];
+
+    public static function getItems()
+    {
+        return [];
+    }
 }

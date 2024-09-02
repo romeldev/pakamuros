@@ -2,47 +2,23 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
-                @click:create="$emit('click:crud')">
-                <template #body.append>
-                    <v-col cols="12" md="2">
-                        <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
-                        </PacienteField>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
-                            v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-spacer></v-spacer>
-                </template>
+                @click:clean="clearForm()" clearable :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions :filters="form"
+
+            <v-data-table :headers="headers" :items="items" dense>
+            </v-data-table>
+            <!-- <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions :filters="form"
                 @dblclick:row="ticket">
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions">
-                        <!-- <template #body.prepend>
-                            <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">
-                                <v-icon>mdi-file-document </v-icon>
-                            </v-btn>
-                        </template> -->
                     </CDataActionsDial>
                 </template>
-            </CDataTable>
+            </CDataTable> -->
             <CPrintTicket ref="PrintTicket" />
         </v-card-text>
     </v-card>
@@ -58,11 +34,7 @@ export default {
         permissions: "CqxRQCargaLab",
         apiUrl: "/cqx/rq/otro",
         form: new Form({
-            SeeMore: true,
-            hc: null,
-            idCuenta: null,
-            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
-            fechaFin: moment().format('YYYY-MM-DD'),
+            SeeMore: false,
         }),
         headers: [
             { text: 'N° Cuenta', value: 'IdCuenta' },
@@ -76,6 +48,7 @@ export default {
             { text: 'Fecha', value: 'FechaCreacion' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
+        items: [],
     }),
     computed: {
         ...mapState({
@@ -90,18 +63,17 @@ export default {
             this.form.reset();
             this.getData();
         },
-        getData(reset = true) {
-            this.$nextTick(() => {
-                this.$refs.dataTable.getRecords(reset)
-            });
+        async getData() {
+            try {
+                this.form.busy = true;
+                let { data } = await axios.get(`${this.apiUrl}`, { params: this.form.data() });
+                this.items = data;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
         },
-        ticket(item) {
-            let url = `${this.apiUrl}/${item.IdSeguimiento}/ticket`
-            this.$refs.PrintTicket.open(url)
-        },
-        async onPrint(mode) {
-            await this.$refs.PrintTicket.onPrint(mode)
-        }
     },
 };
 </script>
