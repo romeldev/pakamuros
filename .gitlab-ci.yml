@@ -11,7 +11,8 @@ build-production:
   script:
     # - composer install --no-ansi --no-dev --no-interaction --no-progress --no-scripts --optimize-autoloader
     - npm install
-    - npm run prod
+    - node --max-old-space-size=4096 $(npm bin)/npm run prod  # Incrementa el límite a 4GB
+    # - npm run prod
 
     - git config --global user.email "$GITLAB_USER_EMAIL"
     - git config --global user.name "$GITLAB_USER_NAME"
