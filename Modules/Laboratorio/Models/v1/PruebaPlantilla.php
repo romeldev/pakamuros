@@ -32,7 +32,9 @@ class PruebaPlantilla extends Prueba
         } else {
             //check if the value is a json string
             if (is_string($value)) {
-                $this->attributes['DatosCombo'] = json_encode(explode(',', $value));
+                $items = explode(',', $value);
+                $items = array_map('trim', $items);
+                $this->attributes['DatosCombo'] = json_encode($items);
                 return;
             }
         }
