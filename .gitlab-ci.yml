@@ -9,7 +9,7 @@ build-production:
     - masterTmp
   image: node:18 # Usa una imagen de Node.js adecuada para tu proyecto
   script:
-    - composer install --no-ansi --no-dev --no-interaction --no-progress --no-scripts --optimize-autoloader
+    # - composer install --no-ansi --no-dev --no-interaction --no-progress --no-scripts --optimize-autoloader
     - npm install
     - npm run prod
 
