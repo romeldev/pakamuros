@@ -192,6 +192,8 @@ class CommonController extends Controller
             'Saldos',
             'Origen',
             'TipoSalida',
+            'FuenteFinanciamiento',
+            'TipoFinanciamiento',
         ])->where('idEstadoMovimiento', 1)
             ->where('idCuentaAtencion', $request->IdCuenta)
             ->orderBy('MovNumero', 'asc')

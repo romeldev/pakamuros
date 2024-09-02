@@ -3,7 +3,7 @@
         <v-menu v-model="menu" offset-y :top="top" :close-on-content-click="false" :close-on-press-espace="true"
             ref="menu">
             <template v-slot:activator="{ on, attrs }">
-                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef" :placeholder="title"
+                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef" :placeholder="placeholder" :label="label"
                     :outlined="outlined" :readonly="readonly || !search" v-bind="attrs">
                     <template #append>
                         <v-btn v-if="isNull(value)" @click="clickClear()" icon dark color="primary" :disabled="readonly"
@@ -36,7 +36,8 @@
 export default {
     model: { prop: "value", event: "input" },
     props: {
-        title: { type: String, default: 'Producto' },
+        label: { type: String },
+        placeholder: { type: String },
         outlined: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         value: { type: String, default: null },

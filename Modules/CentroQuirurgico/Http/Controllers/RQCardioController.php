@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\CentroQuirurgico\Http\Requests\RQCardioRequest;
-use Modules\CentroQuirurgico\Http\Resources\RQCardioListResource;
+use Modules\CentroQuirurgico\Http\Resources\RQSeguimientoListResource;
 use Modules\CentroQuirurgico\Http\Resources\RQCardioShowResource;
 use Modules\CentroQuirurgico\Models\RQCardiologico;
 
@@ -18,7 +18,7 @@ class RQCardioController extends Controller
         $query = $this->getData($request);
         $perPage = $request->per_page ?? 10;
 
-        return RQCardioListResource::collection($query->paginate($perPage));
+        return RQSeguimientoListResource::collection($query->paginate($perPage));
     }
 
     public function store(RQCardioRequest $request)
@@ -80,7 +80,8 @@ class RQCardioController extends Controller
         $query = RQCardiologico::with([
             'Tipo',
             'Paciente',
-            'Especialidad',
+            'EspecialidadMedica',
+            'EspecialidadQX',
             'Diagnostico',
             'Procedimiento',
             'TipoRiesgo'

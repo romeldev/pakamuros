@@ -93,10 +93,10 @@ canvas{
   /* background-color: rgba(227, 238, 249, 0.2);  */
 
   background: radial-gradient(circle, 
-  #003c79 -20%,  
+  #1282f3 -20%,  
   #ffffff 5%, 
   #ffffff 1%,  
-  #003c79 150%);
+  #1282f3 150%);
 
   /* background-image: url(''); */
   background-size: cover;

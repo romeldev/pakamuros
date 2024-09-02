@@ -58,18 +58,21 @@ import Echo from 'laravel-echo';
 
 window.Pusher = require('pusher-js');
 
+// ver si es http o https
+const isSecure = window.location.protocol == 'https:'
+
 if( process.env.MIX_DEV_WITHOUT_SOCKETS != 'true' ) {
     window.Echo = new Echo({
         broadcaster: 'pusher',
         key: process.env.MIX_PUSHER_APP_KEY,
         cluster: process.env.MIX_PUSHER_APP_CLUSTER,
         wsHost: window.location.hostname,
-        wsPort: 6001,
+        wsPort: isSecure? 443: 6001,
+        // wsPort: 443,
         //wssPort: 6001,
         disableStats: true,
         encrypted: false,
-        //enabledTransports: ['ws','wss'],
-        enabledTransports: ['ws'],
+        enabledTransports: ['ws','wss'],
     });
 }else {
     console.warn('sockets desactivados!')

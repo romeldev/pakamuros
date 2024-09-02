@@ -25,7 +25,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   components: {
     ModalAtencionesRed: function ModalAtencionesRed() {
-      return __webpack_require__.e(/*! import() */ 16).then(__webpack_require__.bind(null, /*! ./ModalAtencionesRed */ "./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue"));
+      return __webpack_require__.e(/*! import() */ 15).then(__webpack_require__.bind(null, /*! ./ModalAtencionesRed */ "./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue"));
     }
   },
   data: function data() {

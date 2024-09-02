@@ -29,6 +29,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        // obtener la ip publica
+        $this->getPublicIp();
+
+
 
         dd('test....');
         // crear solicitar token pkc
@@ -37,6 +41,11 @@ class TestController extends Controller
         dd('accessToken', $accessToken);
     }
 
+    public function getPublicIp()
+    {
+        $ip = file_get_contents('https://api64.ipify.org');
+        dd($ip);
+    }
 
     public function testSem()
     {

@@ -101,7 +101,8 @@ export default {
             CuentaInfo: null,
             CuentaColor: null,
             IdPaciente: null,
-            IdEspecialidad: null,
+            IdEspecialidadMed: null,
+            IdEspecialidadQX: null,
             IdDiagnostico: null,
             Diagnostico: null,
             IdProcedimiento: null,
@@ -109,7 +110,7 @@ export default {
             DescripcionEKG: null,
             IdTipoRiesgo: null,
             Apto: false,
-            Indicaciones: null,
+            Indicaciones: [''],
             Antecedentes: {
                 Quirurgicos: null,
                 Patologicos: null,
@@ -251,6 +252,7 @@ export default {
             this.form.CuentaInfo = data.CuentaInfo;
             this.form.CuentaColor = data.CuentaColor;
             this.form.IdPaciente = data.IdPaciente;
+            this.form.IdEspecialidadMed = data.IdEspecialidadActual || data.IdEspecialidadIngreso;
             this.form.Antecedentes.Quirurgicos = data.Antecedentes.Quirurgicos;
             this.form.Antecedentes.Patologicos = data.Antecedentes.Patologicos;
             this.form.Antecedentes.Obstetricos = data.Antecedentes.Obstetricos;

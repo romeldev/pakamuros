@@ -45,15 +45,16 @@
                                         <b>CITA</b>
                                         <div>
                                             <!-- Botón que muestra el valor de Cuenta -->
-                                           
-                                            <v-btn outlined rounded x-small class="info--text" v-if="action !== 'create'">
+                                            
+                                            <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 CUENTA:
-                                                <span>{{ form.IdCuenta }}</span>
+                                                <span  >{{ form.IdCuenta }}</span>
+                                            </v-btn> 
                                                
-                                            </v-btn>
+                                  
                                            
                                             <!-- Botón que muestra el valor de Orden de pago -->
-                                            <v-btn outlined rounded x-small class="info--text" v-if="action !== 'create'">
+                                            <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 O.P:
                                                 <span>{{ form.IdOrdenPago }}</span>
                                               
@@ -158,6 +159,38 @@
                                                     disabled
                                                 ></v-text-field>
                                             </v-col>
+                                            <!-- IdProductoCita -->
+                                            <v-col cols="12">
+                                                <v-select dense outlined
+                                                    :items="_tiposConsulta"
+                                                    label="Tipo de consulta"
+                                                    v-model="form.IdProductoCita"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdProductoCita')"
+                                                    :error-messages="form.errors.get('IdProductoCita')"
+                                                ></v-select>
+                                            </v-col>
+                                            <!-- Edad -->
+                                            <!--v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Edad"
+                                                    v-model="form.Edad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Edad')"
+                                                    :error-messages="form.errors.get('Edad')"
+                                                ></v-text-field>
+                                            </v-col-->
+                                            <!-- IdTipoEdad -->
+                                            <!--v-col cols="12" sm="6">
+                                                <v-select dense outlined
+                                                    :items="meta.tiposEdad"
+                                                    label="Tipo de edad"
+                                                    v-model="form.IdTipoEdad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdTipoEdad')"
+                                                    :error-messages="form.errors.get('IdTipoEdad')"
+                                                ></v-select>
+                                            </v-col-->
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -176,7 +209,7 @@
                                         <b>FINANCIAMIENTO</b>
 
                                         <v-spacer></v-spacer>
-                                        <ConsultaFiliacionSis
+                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" 
                                             ref="ConsultaFiliacion"
                                             @click:accept="handleConsultaFiliacion"
                                             show-open-btn
@@ -343,7 +376,7 @@
                                             <!-- NroReferenciaOrigen -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
-                                                    label="Numero"
+                                                    label="Número"
                                                     placeholder="00000-00000"
                                                     v-model="form.NroReferenciaOrigen"
                                                     hide-details="auto"
@@ -706,7 +739,6 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            isViewMode: false, // Esto depende de si estás en el modo de visualizar o agregar
 
             form: new Form({
                 IdAtencion: null,
@@ -836,7 +868,6 @@ export default {
 
     mounted() {
         if (this.someConditionToDetermineViewMode) {
-      this.isViewMode = true;
     }
     },
     created(){
@@ -1018,7 +1049,7 @@ export default {
             this.getHistorial(this.form.Paciente.IdPaciente)
         },
 
-        async open({action, item=null}) {
+        async open({action, item=null}) {            
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -1056,29 +1087,14 @@ export default {
                 if( this._tiposConsulta.length > 0) {
                     this.form.IdProductoCita = this._tiposConsulta[0].value
                 }
-            } else if (action === 'show') {
-                // Activar modo de visualización
-                this.isViewMode = true;
-
-                // Cargar datos de admisión
+            } else {
                 const admision = await this.getAdmision(item.IdAtencion)
-                admision.FechaIngreso = admision.FechaIngreso ? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD') : null
-                admision.FechaReferencia = admision.FechaReferencia ? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD') : null
+                admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
+                admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null
                 this.form.fill(admision)
 
                 this.getHistorial(this.form.Paciente.IdPaciente)
-            } else {
-                this.isViewMode = false;
             }
-
-            // else {
-            //     const admision = await this.getAdmision(item.IdAtencion)
-            //     admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
-            //     admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null
-            //     this.form.fill(admision)
-
-            //     this.getHistorial(this.form.Paciente.IdPaciente)
-            // }
         },
         async close() {
             //elimino el cupo creado y lanzo websocket
@@ -1163,7 +1179,7 @@ export default {
         },
 
         async getMeta() {
-            try {
+            try {                
                 this.loadingMeta = true
                 const params = {
                     service: 'getMetaAdmisionForm',
