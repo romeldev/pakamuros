@@ -7,12 +7,10 @@ build-production:
   stage: build
   only:
     - masterTmp
-  image: node:18 # Usa una imagen de Node.js adecuada para tu proyecto
+  image: node:18
   script:
-    # - composer install --no-ansi --no-dev --no-interaction --no-progress --no-scripts --optimize-autoloader
     - npm install
-    - node --max-old-space-size=4096 $(npm bin)/npm run prod  # Incrementa el límite a 4GB
-    # - npm run prod
+    - node --max-old-space-size=4096 node_modules/.bin/npm run prod  # Comando corregido
 
     - git config --global user.email "$GITLAB_USER_EMAIL"
     - git config --global user.name "$GITLAB_USER_NAME"
