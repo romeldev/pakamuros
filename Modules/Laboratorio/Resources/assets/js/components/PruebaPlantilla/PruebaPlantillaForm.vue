@@ -29,6 +29,11 @@
                                 outlined dense />
                         </v-col>
                         <v-col cols="12">
+                            <v-text-field label="Opciones a mostrar en tipo de respuesta Opciones" hide-details="auto" :disabled="!showOptions"
+                                v-model="form.DatosCombo" hint="*Cada opción debe estar separada de una coma"
+                                :loading="form.busy" :error-messages="form.errors.get('DatosCombo')" outlined dense />
+                        </v-col>
+                        <v-col cols="12">
                             <v-text-field
                                 label="Clave Interfazado(Identificador compuesto de los parametros que hacen unico una prueba NOMBRE-MEDIDA en el equipo de laboratorio)"
                                 hide-details="auto" v-model="form.ClaveInterfazado" :loading="form.busy"

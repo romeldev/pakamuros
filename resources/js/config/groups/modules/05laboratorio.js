@@ -22,12 +22,12 @@ export default {
             to: { name: "examen-plantillas" },
             clave: "LabPlantillas",
         },
-        // {
-        //     icon: "mdi-test-tube",
-        //     title: "Pruebas",
-        //     to: { name: "items-plantilla" },
-        //     clave: "LabPlantillas",
-        // },
+        {
+            icon: "mdi-test-tube",
+            title: "Pruebas",
+            to: { name: "items-plantilla" },
+            clave: "LabPlantillas",
+        },
         {
             icon: "mdi-test-tube",
             title: "Pruebas",

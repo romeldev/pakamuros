@@ -23,6 +23,21 @@ class PruebaPlantilla extends Prueba
         });
     }
 
+    public function setDatosComboAttribute($value)
+    {
+        //check if the value is already an array
+        if (is_array($value)) {
+            $this->attributes['DatosCombo'] = json_encode($value);
+            return;
+        } else {
+            //check if the value is a json string
+            if (is_string($value)) {
+                $this->attributes['DatosCombo'] = json_encode(explode(',', $value));
+                return;
+            }
+        }
+    }
+
     public function getTipoCampoTextAttribute()
     {
         switch ($this->TipoCampo) {
