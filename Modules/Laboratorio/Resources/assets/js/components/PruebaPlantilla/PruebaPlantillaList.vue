@@ -28,6 +28,20 @@
                         {{ row }}
                     </v-chip>
                 </template>
+                <template #EnUso="{ item }">
+                    <v-chip :color="item.EnUso ? 'primary' : 'error'" x-small outlined>
+                        {{ item.EnUso ? 'Si' : 'No' }}
+                    </v-chip>
+                </template>
+                <template #ExamenesPlantillas="{ item }">
+                    <template v-if="item.ExamenesPlantillas.length > 0">
+                        <v-chip v-for="(row, index) in item.ExamenesPlantillas" :key="index" class="mr-2" x-small
+                            outlined>
+                            {{ row }}
+                        </v-chip>
+                    </template>
+                    <template else></template>
+                </template>
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" hiddeDelete
                         :permissions="permissions" />
@@ -51,6 +65,7 @@ export default {
         }),
         headers: [
             { text: "Id", value: "IdPrueba" },
+            { text: "CodigoInterno", value: "CodigoInterno" },
             { text: "Descripción", value: "Descripcion" },
             { text: "Medida", value: "Medida" },
             { text: "Tipo de referencial", value: "TipoValorReferencial" },
@@ -58,6 +73,8 @@ export default {
             { text: "Tipo Campo", value: "TipoCampoText" },
             { text: "Datos seleccionables", value: "DatosCombo" },
             { text: "Método", value: "Metodo" },
+            { text: "EnUso", value: "EnUso" },
+            { text: "ExamenesPlantillas", value: "ExamenesPlantillas" },
             { text: "Actions", value: "actions" },
         ]
     }),

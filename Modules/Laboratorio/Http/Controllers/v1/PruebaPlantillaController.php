@@ -35,9 +35,17 @@ class PruebaPlantillaController extends Controller
     private function getData($request)
     {
         $query = PruebaPlantilla::query()
+            ->with(['ExamenesPlantillas' => function ($query) {
+                $query->where('Estado', 'Activo');
+            }])
+            ->withCount(['ExamenesPlantillas' => function ($query) {
+                $query->where('Estado', 'Activo');
+            }])
             ->orderBy('Descripcion', 'asc');
 
         isset($request->Descripcion) && $query->whereRaw("Descripcion COLLATE Latin1_General_CI_AI LIKE ?", ["%{$request->Descripcion}%"]);
+
+        // dd($query->toSql());
 
         return $query;
     }
