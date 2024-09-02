@@ -37,6 +37,13 @@ class InsertCqxRQModule extends Migration
                 'Indice' => 8,
                 'KeyIcon' => 'HistoriaClinica',
             ],
+            [
+                'Texto' => 'Carga Laboratorio',
+                'Clave' => 'CqxRQCargaLab',
+                'IdListGrupo' => 2003,
+                'Indice' => 8,
+                'KeyIcon' => 'HistoriaClinica',
+            ],
         ]);
     }
 
@@ -47,6 +54,6 @@ class InsertCqxRQModule extends Migration
      */
     public function down()
     {
-        ListBarItem::whereIn('Clave', ['CqxRQCardio', 'CqxRQAnestesio', 'CqxRQOtros'])->delete();
+        ListBarItem::whereIn('Clave', ['CqxRQCardio', 'CqxRQAnestesio', 'CqxRQOtros', 'CqxRQCargaLab'])->delete();
     }
 }

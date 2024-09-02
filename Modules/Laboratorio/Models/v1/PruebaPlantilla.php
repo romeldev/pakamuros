@@ -13,6 +13,17 @@ class PruebaPlantilla extends Prueba
         });
     }
 
+    public function scopeHaveExamenPlantilla($query)
+    {
+        return $query->whereHas('examenesPlantillas', function ($query) {
+            $query->where('Estado', 'Activo');
+        });
+    }
+
+    public function examenesPlantillas(){
+        return $this->hasManyThrough(ExamenPlantilla::class, ExamenPlantillaPrueba::class, 'IdPrueba', 'IdExamenPlantilla', 'IdPrueba', 'IdExamenPlantilla');
+    }
+
     public function scopeDisplaySelect()
     {
         return $this->get()->map(function ($item) {
@@ -45,8 +56,10 @@ class PruebaPlantilla extends Prueba
         switch ($this->TipoCampo) {
             case 'combo':
                 return 'Opciones';
+            case 'string':
+                return 'Texto Corto';
             case 'text':
-                return 'Texto';
+                return 'Texto Largo';
             case 'number':
                 return 'Número';
             default:
@@ -71,6 +84,7 @@ class PruebaPlantilla extends Prueba
         $this->tiene_val_ref_det = $data['TieneValRefDet'];
         $this->val_ref_det = $data['ValRefDet'];
         $this->ClaveInterfazado = $data['ClaveInterfazado'];
+        $this->CodigoInterno = $data['CodigoInterno'];
         $action = 'Registrar';
         if ($this->IdPrueba) {
             $action = 'Actualizar';
