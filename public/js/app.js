@@ -139501,10 +139501,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return err1 || err2 || null;
     },
     detailsColor: function detailsColor() {
-      return this.action === 'create' ? 'blue lighten-5' : 'grey lighten-4';
+      return this.action === 'create' ? '#5DA4D6 ' : 'grey ';
     },
     detailsCantColor: function detailsCantColor() {
-      return this.readonly || this.disabled.Detalles ? 'grey lighten-4' : 'blue lighten-5';
+      return this.readonly || this.disabled.Detalles ? 'grey ' : '#5DA4D6';
     },
     respHeaders: function respHeaders() {
       var items = [{
@@ -139515,7 +139515,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: "Codigo",
         value: "Codigo",
-        sortable: true,
+        sortable: false,
         "width": "5rem"
       }, {
         text: "NombreProducto",
@@ -281685,7 +281685,7 @@ var render = function render() {
             "hide-details": "auto",
             dense: "",
             focused: "",
-            "background-color": true ? "blue lighten-5" : undefined,
+            "background-color": true ? "" : undefined,
             readonly: _vm.readonly
           },
           scopedSlots: _vm._u([{
@@ -281896,7 +281896,7 @@ var render = function render() {
             clearable: "",
             disabledSearched: "",
             onlyVigente: false,
-            "background-color": _vm.form.IdAlmacen ? "blue lighten-5" : null,
+            "background-color": _vm.form.IdAlmacen ? "#5DA4D6" : null,
             readonly: _vm.readonly,
             disabled: _vm.disabled.IdReceta,
             loading: _vm.form.busy,
@@ -282058,7 +282058,7 @@ var render = function render() {
             "hide-details": "auto",
             dense: "",
             outlined: "",
-            "background-color": _vm.form.IdAlmacen ? "blue lighten-5" : "error lighten-4",
+            "background-color": _vm.form.IdAlmacen ? "#5DA4D6 " : "error ",
             items: _vm.almacenes,
             loading: _vm.form.busy,
             "error-messages": _vm.form.errors.get("IdAlmacen")
@@ -282085,7 +282085,7 @@ var render = function render() {
             "hide-details": "auto",
             dense: "",
             outlined: "",
-            "background-color": _vm.form.TipoVenta === "D" ? "blue lighten-5" : "warning lighten-5",
+            "background-color": _vm.form.TipoVenta === "D" ? "#5DA4D6" : "#D67A5D ",
             items: _vm.tiposVenta,
             loading: _vm.form.busy,
             "error-messages": _vm.form.errors.get("TipoVenta")
@@ -282764,7 +282764,7 @@ var render = function render() {
             dense: "",
             "hide-details": "auto",
             label: "total",
-            "background-color": "blue lighten-4"
+            "background-color": "#5DA4D6"
           },
           model: {
             value: _vm.form.Total,
