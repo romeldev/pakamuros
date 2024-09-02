@@ -1,0 +1,24 @@
+# .gitlab-ci.yml
+stages:
+  - build
+
+# Job que se ejecutará solo en la rama master
+build-production:
+  stage: build
+  only:
+    - masterTmp
+  image: node:18 # Usa una imagen de Node.js adecuada para tu proyecto
+  script:
+    - composer install --no-ansi --no-dev --no-interaction --no-progress --no-scripts --optimize-autoloader
+    - npm install
+    - npm run prod
+
+    - git config --global user.email "$GITLAB_USER_EMAIL"
+    - git config --global user.name "$GITLAB_USER_NAME"
+    - git checkout prod || git checkout -b prod
+    - git add public/
+    - if ! git diff-index --quiet HEAD; then git commit -m "Compile assets"; git push origin prod --force; fi
+  artifacts:
+    paths:
+      - public/
+    expire_in: 1 week 
