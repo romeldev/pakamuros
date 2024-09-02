@@ -45,7 +45,7 @@
 export default {
     data() {
         return {
-            title: 'Chat on Real Time V1',
+            title: 'Chat on Real Time V2',
             sending: false,
             messages: [],
 

@@ -10,7 +10,7 @@ build-production:
   image: node:18
   script:
     - npm install
-    - node --max-old-space-size=4096 node_modules/.bin/npm run prod  # Comando corregido
+    - node --max-old-space-size=8192 node_modules/.bin/npm run prod  # Comando corregido 8gb de ram
 
     - git config --global user.email "$GITLAB_USER_EMAIL"
     - git config --global user.name "$GITLAB_USER_NAME"
