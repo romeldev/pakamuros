@@ -50,7 +50,7 @@ export default {
         {
             icon: "mdi-cogs",
             title: "CargaLab",
-            to: {name:"cqx.rq.otros"},
+            to: {name:"cqx.rq.cargaLab"},
             clave: "CqxRQCargaLab",
         },
     ],
