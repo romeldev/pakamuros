@@ -848,6 +848,7 @@ export default {
 
             itemAux: null, // pra websocket
             ocupado: null,
+            estadoCupo: false, // maneja estado cupo si fue liberado
 
             tab: 0,
 
@@ -866,12 +867,8 @@ export default {
         }
     },
 
-    mounted() {
-        if (this.someConditionToDetermineViewMode) {
-    }
-    },
     created(){
-        //this.websocket();
+        window.addEventListener('beforeunload', this.handleBeforeUnload);
     },
 
     computed: {
@@ -918,6 +915,11 @@ export default {
     },
 
     methods: {
+
+        async handleBeforeUnload(event) {
+            if(!this.estadoCupo && this.itemAux) await this.lanzarEvento(this.itemAux,'cerrar')
+        },
+
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
@@ -1105,6 +1107,7 @@ export default {
             this.form.reset()
             this.dialog = false
             this.historial = []
+            this.estadoCupo = true
         },
 
         async getHistorial(IdPaciente) {

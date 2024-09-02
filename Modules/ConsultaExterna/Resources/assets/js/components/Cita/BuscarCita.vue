@@ -129,16 +129,21 @@ export default {
 
             programacion: null,
             item: null,
-            estadoModal: false
+            estadoModal: false,
+            estadoCupo: false, // maneja estado cupo si fue liberado
 
         }
     },
 
-    mounted(){
-        //console.log('programacion::'+this.programacion);
+    created(){
+        window.addEventListener('beforeunload', this.handleBeforeUnload);
     },
 
     methods: {
+
+        async handleBeforeUnload(event) {
+            if(!this.estadoCupo && this.item) await this.lanzarEvento(this.item,'cerrar')
+        },
         
         mostrarMensaje(item){
             let mensaje = ''
@@ -194,6 +199,7 @@ export default {
             this.items = []
             this.page = 1
             this.pageCount = 0
+            this.estadoCupo = true
         },
         async lanzarEvento(item,action){
             try {

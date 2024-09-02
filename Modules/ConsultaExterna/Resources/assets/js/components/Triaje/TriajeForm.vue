@@ -34,7 +34,7 @@
 
                         <InfoFiliacion class="mt-3"
                             ref="InfoFiliacion"
-                            v-if="esAtencionSis"
+                            v-if="tieneSis || esAtencionSis"
                             :loading="loadingFiliacion"   
                         />
 
@@ -73,6 +73,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Presion')"
                                     :error-messages="form.errors.get('Presion')"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Temperatura -->
@@ -85,6 +86,7 @@
                                     :error="form.errors.has('Temperatura')"
                                     :error-messages="form.errors.get('Temperatura')"
                                     suffix="°C"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
 
@@ -97,6 +99,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Pulso')"
                                     :error-messages="form.errors.get('Pulso')"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecRespiratoria -->
@@ -108,6 +111,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('FrecRespiratoria')"
                                     :error-messages="form.errors.get('FrecRespiratoria')"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecCardiaca -->
@@ -119,6 +123,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('FrecCardiaca')"
                                     :error-messages="form.errors.get('FrecCardiaca')"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- SatO2 -->
@@ -131,6 +136,7 @@
                                     :error="form.errors.has('SatO2')"
                                     :error-messages="form.errors.get('SatO2')"
                                     suffix="%"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Peso -->
@@ -143,6 +149,7 @@
                                     :error="form.errors.has('Peso')"
                                     :error-messages="form.errors.get('Peso')"
                                     suffix="Kg"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Talla -->
@@ -155,6 +162,7 @@
                                     :error="form.errors.has('Talla')"
                                     :error-messages="form.errors.get('Talla')"
                                     suffix="cm"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Pab -->
@@ -166,6 +174,7 @@
                                     :error="form.errors.has('Pab')"
                                     :error-messages="form.errors.get('Pab')"
                                     suffix="cm"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Fecha -->
@@ -178,21 +187,34 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Fecha')"
                                     :error-messages="form.errors.get('Fecha')"
+                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
+                            </v-col>
+                            <v-col cols="12" v-if="tieneSis && actionSoat">
+                                <CBuscadorEmpleado @selected="selected" 
+                                              label="Autoriza" 
+                                              :empleado="empleadoAutoriza" />
                             </v-col>
                         </v-row>
                     </v-col>
                 </v-row>
+                <v-row>
+                    <v-col cols="12" class="py-0" v-if="!mismoFinanciamiento && actionSoat">
+                        <v-alert dense outlined color="warning" icon="mdi-alert">
+                            {{ message }}
+                        </v-alert>
+                    </v-col>
+                </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-alert dense outlined type="error" v-if="_faltaPagarConsulta" icon="mdi-cash-clock">
+                <v-alert dense outlined type="error" v-if="_faltaPagarConsulta && !tieneSis && !loadingFiliacion" icon="mdi-cash-clock">
                     El paciente es particular, no pagó consulta médica
                 </v-alert>
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
-                    v-if="action=='create'"
+                    v-if="action=='create' && mismoFinanciamiento && actionSoat"
                     :loading="saving"
                     :disabled="loadingForm && loadingFiliacion"
                 >Guardar</v-btn>
@@ -286,15 +308,25 @@ export default {
             loadingAtencion: false,
 
             loadingFiliacion: false,
+            tieneSis: false,
+            mismoFinanciamiento: true,
+            message: null,
+            //IdTipoFinanciamiento
+
+            actionSoat: true,
+            empleadoAutoriza: [],
         }
     },
 
     computed: {
 
         esmasculino() {
-      return this.paciente.Sexo === 'Masculino';
-    },
-    
+            return this.paciente.Sexo === 'Masculino';
+        },
+        
+        /*_mismoFinanciamiento(){
+
+        },*/
   
         ...mapState({
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
@@ -411,16 +443,14 @@ export default {
             return item
         },
 
-        handleBuscarCuenta({atencion, paciente, triaje})
+        async handleBuscarCuenta({atencion, paciente, triaje})
         {
             this.atencion = atencion
             this.paciente = paciente
             this.form.IdAtencion = atencion.IdAtencion
             this.form.NroHistoria = paciente.NroHistoria
             this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
-
-            //console.log('busco paciente--->',paciente)
-
+            
             let esmasculino = paciente.Sexo === 'Masculino';
 
             if (esmasculino) {
@@ -445,9 +475,35 @@ export default {
                 }
             }
 
-            if(this.esAtencionSis){
-                this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
+            await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
+
+            if(this.tieneSis){
+                if (this.atencion.IdFuenteFinanciamiento == 1) {
+                    this.mismoFinanciamiento = false
+                    this.message = 'El Paciente tiene SIS, cambiar su fuente de financiamiento'
+                }
+                if(this.atencion.IdFuenteFinanciamiento == 4){
+                    this.actionSoat = false
+                    this.mismoFinanciamiento = false
+                    const message = `El paciente cuenta con SIS. ¿Desea continuar con SOAT? de lo contrario volver a generar cita`
+                    this.$store.dispatch("SHOW_CONFIRM", {
+                        title: "",
+                        message: message,
+                        callback: () => {
+                            this.actionSoat = true
+                            this.mismoFinanciamiento = true
+                            console.log('dadsadasd');
+                            
+                        },
+                    });
+                }
+            }else {
+                if (this.atencion.IdFuenteFinanciamiento == 3) {
+                    this.mismoFinanciamiento = false
+                    this.message = 'El Paciente no cuenta con SIS, cambiar su fuente de financiamiento'
+                }
             }
+
         },
 
         handleClearBuscarCuenta(){
@@ -485,17 +541,13 @@ export default {
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
                     //this.form.CondicionMaterna = item.CondicionMaterna
-                    this.form.Pab = item.TriajePab
-
-                    //console.log('obtengodatosform------>',this.form);
-                    //console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
- 
+                    this.form.Pab = item.TriajePab 
                  
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
-                    let esmasculino = paciente.Sexo === 'Masculino';
+                    let esmasculino = this.paciente.Sexo === 'Masculino';
 
                     if (esmasculino) {
                         this.isdisabled = true; // deshabilita
@@ -517,18 +569,14 @@ export default {
                             this.isdisabled = false; // habilita6
                             this.paciente.EsGestante  = null; // Condición materna no definida
                         }
-                    }
-
-                    //console.log('paciente--->',item.Paciente.EsGestante)
-                  
+                    }                
 
                     if(this.esAtencionSis){
                         this.$nextTick(() => {
                             this.$refs.InfoFiliacion.fillData(this.atencion.Filiacion)
                         })
                     }
-        
-                    //console.log('this.form--->',this.form)
+
                 } catch (error) {
                     console.error(error.message)
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')
@@ -546,7 +594,7 @@ export default {
   
 
         closeForm(){
-            if(this.esAtencionSis){
+            if(this.esAtencionSis || this.tieneSis){
                 this.$refs.InfoFiliacion.clearData()
             }
 
@@ -558,6 +606,9 @@ export default {
             this.dialog = false
             this.paciente = {}
             this.atencion = {}
+            this.message = false
+            this.tieneSis = false
+            this.mismoFinanciamiento = true;
         },
 
         async onSubmit() {
@@ -625,8 +676,9 @@ export default {
                 }
 
                 const {data} = await axios.get(`/buscar/filiacion-sis`, {params})
-
+                
                 if(data.status) {
+                    this.tieneSis = true
                     const filiacion = data.filiacion
                     const item = {
                         IdSiaSis: filiacion.idSiasis,
@@ -643,9 +695,9 @@ export default {
                     this.$nextTick(() => {
                         this.$refs.InfoFiliacion.fillData(item)
                     })
-
+                   
                 }else{
-                    this.$toast('warning', data.error)
+                    this.$toast('warning', data.message)
                 }
             } catch (error) {
                 console.error(error.message)
@@ -653,7 +705,11 @@ export default {
             } finally {
                 this.loadingFiliacion = false
             }
-        }
+        },
+
+        selected(){
+
+        },
     }
 }
 </script>

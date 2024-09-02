@@ -223,7 +223,7 @@ export default {
     },
     beforeDestroy() {
         Echo.leave("cita");
-        Echo.leave("cupo");
+        Echo.leave("cupo");        
     },
 
     methods: {
