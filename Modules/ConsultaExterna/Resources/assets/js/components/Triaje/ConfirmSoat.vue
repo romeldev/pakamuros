@@ -10,7 +10,7 @@
                     text
                     dense
                     color="teal"
-                    icon="mdi-clock-fast"
+                    icon="mdi-alert"
                     border="left"
                         >
                         {{ message }}
@@ -29,10 +29,10 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="green darken-1" text @click="action('ACEPTAR')">
+          <v-btn color="green darken-1" text @click="action('ACCEPT')">
             Aceptar
           </v-btn>
-          <v-btn color="red darken-1" text @click="action('CANCELAR')">
+          <v-btn color="red darken-1" text @click="action('CANCEL')">
             Cancelar
           </v-btn>
         </v-card-actions>
@@ -42,7 +42,6 @@
 
 <script>
 
-import { mapState } from 'vuex';
 export default {
     props: {
         info: {
@@ -52,33 +51,22 @@ export default {
     },
     data() {
         return {
-            icon: 'mdi-file',
-            title: 'SERVICIO',
+            //icon: 'mdi-file',
+            //title: '',
             form: new Form({
                 'IdUsuarioAutoriza': null,
             }),
             empleadoAutoriza: [],
             empleado: null,
             dialog: false,
-            message: `El paciente cuenta con SIS. ¿Desea continuar con SOAT? de lo contrario registrar cita como SIS`,
+            message: `El Paciente cuenta con SIS. ¿Desea continuar con fuente de financiamiento SOAT? de lo contrario registrar cita como SIS`,
 
         }
     },
 
-    computed: {
-        ...mapState({
-            config: state => state.system.config,
-        }),
-
-        esDeNuestroEstab() {
-            return this.info.CodigoEstab == this.config.CodigoEstablecimiento
-        }
-    },
 
     methods:{
-        submit(){
 
-        },
         openForm(){
             this.form.reset()
             this.form.clear()
@@ -91,22 +79,26 @@ export default {
         },
 
         selected(empleado){
-            this.form.IdUsuarioAutoriza = empleado.value
-            this.empleado = empleado
-            console.log('empleado::'+JSON.stringify(empleado));
-            
+            if (empleado) {
+                this.form.IdUsuarioAutoriza = empleado.value
+                this.empleado = empleado
+            }else {
+                this.form.IdUsuarioAutoriza = null
+                this.empleado = null
+            }
         },
+
         action(action){
-            if(action == 'ACEPTAR'){
-                console.log('action::'+action)
-                
+            if(action == 'ACCEPT'){
                 if(!this.form.IdUsuarioAutoriza){
                     this.form.errors.set('IdUsuarioAutoriza','El campo es Obligatorio')
                     return
                 }
                 this.$emit('value',action,this.empleado)
+                this.empleadoAutoriza = []
             }else{
                 this.$emit('value',action,this.empleado)
+                this.empleadoAutoriza = []
 
             }
             this.closeForm()

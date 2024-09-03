@@ -412,8 +412,14 @@ export default {
           fetchCommon: "archivo/config/FETCH_TO_COMMON",
       }),
 
-    selected(empleadoId, opcional){
-      opcional == 'T' ? this.form.IdEmpleadoTransporte = empleadoId : this.form.IdEmpleadoRecepcion = empleadoId;
+    selected(empleado, opcional){
+
+      if (empleado) {
+        opcional == 'T' ? this.form.IdEmpleadoTransporte = empleado.value : this.form.IdEmpleadoRecepcion = empleado.value
+      }else{
+        opcional == 'T' ? this.form.IdEmpleadoTransporte = null : this.form.IdEmpleadoRecepcion = null
+      }
+      
     },
 
     async open({ action = "create", item = null}) {

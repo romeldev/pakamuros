@@ -716,11 +716,13 @@ export default {
         },
 
         selected(empleado){
-            this.form.IdEmpleadoAutoriza = empleado.value
+            if (empleado) this.form.IdEmpleadoAutoriza = empleado.value
+            else this.form.IdEmpleadoAutoriza = null
+            
         },
 
         valueConfirmSoat(action, empleado){
-            if (action == 'ACEPTAR') {              
+            if (action == 'ACCEPT') {              
                 this.actionSoat = true
                 this.mismoFinanciamiento = true
                 this.empleadoAutoriza = [empleado]

@@ -72535,8 +72535,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])({
     fetchCommon: "archivo/config/FETCH_TO_COMMON"
   })), {}, {
-    selected: function selected(empleadoId, opcional) {
-      opcional == 'T' ? this.form.IdEmpleadoTransporte = empleadoId : this.form.IdEmpleadoRecepcion = empleadoId;
+    selected: function selected(empleado, opcional) {
+      if (empleado) {
+        opcional == 'T' ? this.form.IdEmpleadoTransporte = empleado.value : this.form.IdEmpleadoRecepcion = empleado.value;
+      } else {
+        opcional == 'T' ? this.form.IdEmpleadoTransporte = null : this.form.IdEmpleadoRecepcion = null;
+      }
     },
     open: function open(_ref) {
       var _this = this;
@@ -103883,14 +103887,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     info: {
@@ -103902,28 +103898,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   data: function data() {
     return {
-      icon: 'mdi-file',
-      title: 'SERVICIO',
+      //icon: 'mdi-file',
+      //title: '',
       form: new Form({
         'IdUsuarioAutoriza': null
       }),
       empleadoAutoriza: [],
       empleado: null,
       dialog: false,
-      message: "El paciente cuenta con SIS. \xBFDesea continuar con SOAT? de lo contrario registrar cita como SIS"
+      message: "El Paciente cuenta con SIS. \xBFDesea continuar con fuente de financiamiento SOAT? de lo contrario registrar cita como SIS"
     };
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
-    config: function config(state) {
-      return state.system.config;
-    }
-  })), {}, {
-    esDeNuestroEstab: function esDeNuestroEstab() {
-      return this.info.CodigoEstab == this.config.CodigoEstablecimiento;
-    }
-  }),
   methods: {
-    submit: function submit() {},
     openForm: function openForm() {
       this.form.reset();
       this.form.clear();
@@ -103935,20 +103921,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.dialog = false;
     },
     selected: function selected(empleado) {
-      this.form.IdUsuarioAutoriza = empleado.value;
-      this.empleado = empleado;
-      console.log('empleado::' + JSON.stringify(empleado));
+      if (empleado) {
+        this.form.IdUsuarioAutoriza = empleado.value;
+        this.empleado = empleado;
+      } else {
+        this.form.IdUsuarioAutoriza = null;
+        this.empleado = null;
+      }
     },
     action: function action(_action) {
-      if (_action == 'ACEPTAR') {
-        console.log('action::' + _action);
+      if (_action == 'ACCEPT') {
         if (!this.form.IdUsuarioAutoriza) {
           this.form.errors.set('IdUsuarioAutoriza', 'El campo es Obligatorio');
           return;
         }
         this.$emit('value', _action, this.empleado);
+        this.empleadoAutoriza = [];
       } else {
         this.$emit('value', _action, this.empleado);
+        this.empleadoAutoriza = [];
       }
       this.closeForm();
     }
@@ -104596,10 +104587,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     selected: function selected(empleado) {
-      this.form.IdEmpleadoAutoriza = empleado.value;
+      if (empleado) this.form.IdEmpleadoAutoriza = empleado.value;else this.form.IdEmpleadoAutoriza = null;
     },
     valueConfirmSoat: function valueConfirmSoat(action, empleado) {
-      if (action == 'ACEPTAR') {
+      if (action == 'ACCEPT') {
         this.actionSoat = true;
         this.mismoFinanciamiento = true;
         this.empleadoAutoriza = [empleado];
@@ -244256,7 +244247,7 @@ var render = function render() {
       text: "",
       dense: "",
       color: "teal",
-      icon: "mdi-clock-fast",
+      icon: "mdi-alert",
       border: "left"
     }
   }, [_vm._v("\n                    " + _vm._s(_vm.message) + "\n                ")])], 1), _vm._v(" "), _c("v-col", {
@@ -244281,7 +244272,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.action("ACEPTAR");
+        return _vm.action("ACCEPT");
       }
     }
   }, [_vm._v("\n        Aceptar\n      ")]), _vm._v(" "), _c("v-btn", {
@@ -244291,7 +244282,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.action("CANCELAR");
+        return _vm.action("CANCEL");
       }
     }
   }, [_vm._v("\n        Cancelar\n      ")])], 1)], 1)], 1);
