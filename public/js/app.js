@@ -103195,6 +103195,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         'IdUsuarioAutoriza': null
       }),
       empleadoAutoriza: [],
+      empleado: null,
       dialog: false,
       message: "El paciente cuenta con SIS. \xBFDesea continuar con SOAT? de lo contrario registrar cita como SIS"
     };
@@ -103211,15 +103212,32 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: {
     submit: function submit() {},
     openForm: function openForm() {
+      this.form.reset();
+      this.form.clear();
       this.dialog = true;
     },
-    selected: function selected(IdUusario) {},
+    closeForm: function closeForm() {
+      this.form.reset();
+      this.form.clear();
+      this.dialog = false;
+    },
+    selected: function selected(empleado) {
+      this.form.IdUsuarioAutoriza = empleado.value;
+      this.empleado = empleado;
+      console.log('empleado::' + JSON.stringify(empleado));
+    },
     action: function action(_action) {
-      if (_action == 'A') {
+      if (_action == 'ACEPTAR') {
+        console.log('action::' + _action);
         if (!this.form.IdUsuarioAutoriza) {
-          this.form.errors.IdUsuarioAutoriza = 'El campo es Obligatorio';
+          this.form.errors.set('IdUsuarioAutoriza', 'El campo es Obligatorio');
+          return;
         }
-      } else {}
+        this.$emit('value', _action, this.empleado);
+      } else {
+        this.$emit('value', _action, this.empleado);
+      }
+      this.closeForm();
     }
   }
 });
@@ -103362,7 +103380,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         CondicionMaterna: null,
         Pab: null,
         TieneSis: false,
-        IdUsuarioAutoriza: null,
+        IdEmpleadoAutoriza: null,
         Fecha: '01/05/2024'
       }),
       meta: {
@@ -103483,6 +103501,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       //validacion sis
       this.message = false;
       this.mismoFinanciamiento = true;
+      this.empleadoAutoriza = [];
     },
     handleChange: function handleChange(value) {
       //console.log("Nuevo valor:", value);
@@ -103523,7 +103542,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     handleBuscarCuenta: function handleBuscarCuenta(_ref) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var atencion, paciente, triaje, esmasculino, condicionMaterna, message;
+        var atencion, paciente, triaje, esmasculino, condicionMaterna;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -103554,9 +103573,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this2.paciente.EsGestante = null; // Condición materna no definida
                 }
               }
-              _context.next = 10;
-              return _this2.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS);
-            case 10:
+
+              //await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
+              _this2.form.TieneSis = true;
               if (_this2.form.TieneSis) {
                 if (_this2.atencion.IdFuenteFinanciamiento == 1) {
                   _this2.mismoFinanciamiento = false;
@@ -103565,19 +103584,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 if (_this2.atencion.IdFuenteFinanciamiento == 4) {
                   _this2.actionSoat = false;
                   _this2.mismoFinanciamiento = false;
-                  message = "El paciente cuenta con SIS. \xBFDesea continuar con SOAT? de lo contrario volver a generar cita";
                   _this2.$refs.ConfirmSoat.openForm();
-                  /*this.$store.dispatch("SHOW_CONFIRM", {
-                      title: "",
-                      input: "text",
-                      message: message,
-                      callback: () => {
-                          this.actionSoat = true
-                          this.mismoFinanciamiento = true
-                          console.log('dadsadasd');
-                          
-                      },
-                  });*/
                 }
               } else {
                 if (_this2.atencion.IdFuenteFinanciamiento == 3) {
@@ -103585,7 +103592,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this2.message = 'El Paciente no cuenta con SIS, cambiar su fuente de financiamiento';
                 }
               }
-            case 11:
+            case 10:
             case "end":
               return _context.stop();
           }
@@ -103612,7 +103619,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
               // if(!this.loadedMeta) this.getMeta()
               if (!(action != 'create')) {
-                _context2.next = 39;
+                _context2.next = 41;
                 break;
               }
               _context2.prev = 7;
@@ -103623,6 +103630,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _yield$_this3$form$ge = _context2.sent;
               data = _yield$_this3$form$ge.data;
               item = data.data;
+              //console.log('item::.'+JSON.stringify(item));
+
               _this3.form.IdCuenta = item.IdCuenta, _this3.form.NroHistoria = item.NroHistoriaClinica;
               _this3.form.IdAtencion = item.IdAtencion, _this3.form.Pulso = item.TriajePulso;
               _this3.form.Temperatura = item.TriajeTemperatura;
@@ -103637,6 +103646,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.form.Fecha = item.TriajeFecha ? _this3.$moment(item.TriajeFecha).format('YYYY-MM-DD') : null;
               _this3.atencion = item.Atencion;
               _this3.paciente = item.Paciente;
+              _this3.form.IdEmpleadoAutoriza = item.IdEmpleadoAutoriza;
+              _this3.empleadoAutoriza = [item.EmpleadoAutoriza];
+              //console.log('form::'+JSON.stringify(this.form));
               esmasculino = _this3.paciente.Sexo === 'Masculino';
               if (esmasculino) {
                 _this3.isdisabled = true; // deshabilita
@@ -103664,22 +103676,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this3.$refs.InfoFiliacion.fillData(_this3.atencion.Filiacion);
                 });
               }
-              _context2.next = 36;
+              _context2.next = 38;
               break;
-            case 32:
-              _context2.prev = 32;
+            case 34:
+              _context2.prev = 34;
               _context2.t0 = _context2["catch"](7);
               console.error(_context2.t0.message);
               _this3.toast('error', 'No se pudo recuperar la informacion del triaje CE.');
-            case 36:
-              _context2.prev = 36;
+            case 38:
+              _context2.prev = 38;
               _this3.loading = false;
-              return _context2.finish(36);
-            case 39:
+              return _context2.finish(38);
+            case 41:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[7, 32, 36, 39]]);
+        }, _callee2, null, [[7, 34, 38, 41]]);
       }))();
     },
     cargarRegistro: function cargarRegistro() {
@@ -103700,8 +103712,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.paciente = {};
       this.atencion = {};
       this.message = false;
-      //this.tieneSis = false
       this.mismoFinanciamiento = true;
+      this.empleadoAutoriza = [];
     },
     onSubmit: function onSubmit() {
       var _this4 = this;
@@ -103872,8 +103884,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee5, null, [[0, 10, 14, 17]]);
       }))();
     },
-    selected: function selected(IdEmpleado) {
-      this.form.IdUsuarioAutoriza = IdEmpleado;
+    selected: function selected(empleado) {
+      this.form.IdEmpleadoAutoriza = empleado.value;
+    },
+    valueConfirmSoat: function valueConfirmSoat(action, empleado) {
+      if (action == 'ACEPTAR') {
+        this.actionSoat = true;
+        this.mismoFinanciamiento = true;
+        this.empleadoAutoriza = [empleado];
+        this.form.IdEmpleadoAutoriza = empleado.value;
+      } else {
+        this.actionSoat = false;
+        this.mismoFinanciamiento = false;
+      }
     }
   }
 });
@@ -176561,10 +176584,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     empleadoChange: function empleadoChange() {
+      var _this2 = this;
+      var empleado = null;
       if (!this.empleadoId) {
         this.empleados = [];
+      } else {
+        empleado = this.empleados.find(function (e) {
+          return e.value == _this2.empleadoId;
+        });
       }
-      this.$emit('selected', this.empleadoId, this.opcional);
+      this.$emit('selected', empleado, this.opcional);
     }
   }
 });
@@ -243160,7 +243189,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.action("A");
+        return _vm.action("ACEPTAR");
       }
     }
   }, [_vm._v("\n        Aceptar\n      ")]), _vm._v(" "), _c("v-btn", {
@@ -243170,7 +243199,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.action("C");
+        return _vm.action("CANCELAR");
       }
     }
   }, [_vm._v("\n        Cancelar\n      ")])], 1)], 1)], 1);
@@ -243664,7 +243693,7 @@ var render = function render() {
       },
       expression: "form.Fecha"
     }
-  })], 1), _vm._v(" "), _vm.form.TieneSis && _vm.actionSoat ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.form.TieneSis && _vm.actionSoat || _vm.form.IdEmpleadoAutoriza ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -243672,8 +243701,8 @@ var render = function render() {
     attrs: {
       label: "Autorizado Por",
       empleado: _vm.empleadoAutoriza,
-      error: _vm.form.errors.has("IdUsuarioAutoriza"),
-      "error-messages": _vm.form.errors.get("IdUsuarioAutoriza")
+      error: _vm.form.errors.has("IdEmpleadoAutoriza"),
+      "error-messages": _vm.form.errors.get("IdEmpleadoAutoriza")
     },
     on: {
       selected: _vm.selected
@@ -243731,7 +243760,10 @@ var render = function render() {
       }
     }
   }, [_vm._v("Eliminar")]) : _vm._e()], 1), _vm._v(" "), _c("ConfirmSoat", {
-    ref: "ConfirmSoat"
+    ref: "ConfirmSoat",
+    on: {
+      value: _vm.valueConfirmSoat
+    }
   })], 1)], 1);
 };
 var staticRenderFns = [];

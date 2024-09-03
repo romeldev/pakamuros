@@ -43,6 +43,7 @@ class TriajeCe extends AtencionCe {
         $this->CondicionMaterna = $request->CondicionMaterna;
         $this->TriajeIdUsuario = auth()->id();
         $this->TriajePab = $request->Pab;
+        $this->IdEmpleadoAutoriza = $request->IdEmpleadoAutoriza;
         $this->save();
         // dd('TriajeCe', $this->toArray());
         return $this;
@@ -63,6 +64,7 @@ class TriajeCe extends AtencionCe {
         $this->TriajeIdUsuario = null;
         $this->TriajeFechaRegistro = null;
         $this->CondicionMaterna = null;
+        $this->IdEmpleadoAutoriza = null;
         $this->save();
         return true;
 

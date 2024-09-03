@@ -29,10 +29,10 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="green darken-1" text @click="action('A')">
+          <v-btn color="green darken-1" text @click="action('ACEPTAR')">
             Aceptar
           </v-btn>
-          <v-btn color="red darken-1" text @click="action('C')">
+          <v-btn color="red darken-1" text @click="action('CANCELAR')">
             Cancelar
           </v-btn>
         </v-card-actions>
@@ -58,6 +58,7 @@ export default {
                 'IdUsuarioAutoriza': null,
             }),
             empleadoAutoriza: [],
+            empleado: null,
             dialog: false,
             message: `El paciente cuenta con SIS. ¿Desea continuar con SOAT? de lo contrario registrar cita como SIS`,
 
@@ -79,20 +80,36 @@ export default {
 
         },
         openForm(){
+            this.form.reset()
+            this.form.clear()
             this.dialog = true
         },
+        closeForm(){
+            this.form.reset()
+            this.form.clear()
+            this.dialog = false
+        },
 
-        selected(IdUusario){
-
+        selected(empleado){
+            this.form.IdUsuarioAutoriza = empleado.value
+            this.empleado = empleado
+            console.log('empleado::'+JSON.stringify(empleado));
+            
         },
         action(action){
-            if(action == 'A'){
+            if(action == 'ACEPTAR'){
+                console.log('action::'+action)
+                
                 if(!this.form.IdUsuarioAutoriza){
-                    this.form.errors.IdUsuarioAutoriza = 'El campo es Obligatorio'
+                    this.form.errors.set('IdUsuarioAutoriza','El campo es Obligatorio')
+                    return
                 }
+                this.$emit('value',action,this.empleado)
             }else{
+                this.$emit('value',action,this.empleado)
 
             }
+            this.closeForm()
 
         }
     }

@@ -190,12 +190,12 @@
                                     :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="12" v-if="form.TieneSis && actionSoat">
+                            <v-col cols="12" v-if="(form.TieneSis && actionSoat) || form.IdEmpleadoAutoriza">
                                 <CBuscadorEmpleado @selected="selected" 
                                     label="Autorizado Por" 
                                     :empleado="empleadoAutoriza"
-                                    :error="form.errors.has('IdUsuarioAutoriza')"
-                                    :error-messages="form.errors.get('IdUsuarioAutoriza')"  />
+                                    :error="form.errors.has('IdEmpleadoAutoriza')"
+                                    :error-messages="form.errors.get('IdEmpleadoAutoriza')"  />
                             </v-col>
                         </v-row>
                     </v-col>
@@ -233,7 +233,7 @@
                     :disabled="loadingForm"
                 >Eliminar</v-btn>
             </v-card-actions>
-            <ConfirmSoat ref="ConfirmSoat" />
+            <ConfirmSoat ref="ConfirmSoat" @value="valueConfirmSoat" />
         </v-card>
     </v-dialog>
 </template>
@@ -280,7 +280,7 @@ export default {
                 CondicionMaterna: null,
                 Pab: null,
                 TieneSis: false,
-                IdUsuarioAutoriza: null,
+                IdEmpleadoAutoriza: null,
              
                 
 
@@ -412,7 +412,8 @@ export default {
             this.atencion = {}
             //validacion sis
             this.message = false
-            this.mismoFinanciamiento = true;
+            this.mismoFinanciamiento = true
+            this.empleadoAutoriza = []
         },
         handleChange(value) {
       //console.log("Nuevo valor:", value);
@@ -484,8 +485,8 @@ export default {
                 }
             }
 
-            await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
-
+            //await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
+            this.form.TieneSis = true
             if(this.form.TieneSis){
                 if (this.atencion.IdFuenteFinanciamiento == 1) {
                     this.mismoFinanciamiento = false
@@ -494,19 +495,7 @@ export default {
                 if(this.atencion.IdFuenteFinanciamiento == 4){
                     this.actionSoat = false
                     this.mismoFinanciamiento = false
-                    const message = `El paciente cuenta con SIS. ¿Desea continuar con SOAT? de lo contrario volver a generar cita`
                     this.$refs.ConfirmSoat.openForm()
-                    /*this.$store.dispatch("SHOW_CONFIRM", {
-                        title: "",
-                        input: "text",
-                        message: message,
-                        callback: () => {
-                            this.actionSoat = true
-                            this.mismoFinanciamiento = true
-                            console.log('dadsadasd');
-                            
-                        },
-                    });*/
                 }
             }else {
                 if (this.atencion.IdFuenteFinanciamiento == 3) {
@@ -535,6 +524,8 @@ export default {
                     this.loading = true
                     const {data} = await this.form.get(`/ce/triajes/${item.IdAtencion}`)
                     item = data.data
+                    //console.log('item::.'+JSON.stringify(item));
+                    
 
                     this.form.IdCuenta = item.IdCuenta,
                     this.form.NroHistoria = item.NroHistoriaClinica
@@ -557,6 +548,11 @@ export default {
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
+
+                    this.form.IdEmpleadoAutoriza = item.IdEmpleadoAutoriza
+                    this.empleadoAutoriza = [item.EmpleadoAutoriza]
+                    //console.log('form::'+JSON.stringify(this.form));
+                    
 
                     let esmasculino = this.paciente.Sexo === 'Masculino';
 
@@ -617,9 +613,10 @@ export default {
             this.dialog = false
             this.paciente = {}
             this.atencion = {}
+
             this.message = false
-            //this.tieneSis = false
-            this.mismoFinanciamiento = true;
+            this.mismoFinanciamiento = true
+            this.empleadoAutoriza = []
         },
 
         async onSubmit() {
@@ -718,9 +715,21 @@ export default {
             }
         },
 
-        selected(IdEmpleado){
-            this.form.IdUsuarioAutoriza = IdEmpleado
+        selected(empleado){
+            this.form.IdEmpleadoAutoriza = empleado.value
         },
+
+        valueConfirmSoat(action, empleado){
+            if (action == 'ACEPTAR') {              
+                this.actionSoat = true
+                this.mismoFinanciamiento = true
+                this.empleadoAutoriza = [empleado]
+                this.form.IdEmpleadoAutoriza = empleado.value
+            }else{
+                this.actionSoat = false
+                this.mismoFinanciamiento = false
+            }
+        }
     }
 }
 </script>

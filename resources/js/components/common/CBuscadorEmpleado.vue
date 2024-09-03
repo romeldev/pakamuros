@@ -76,10 +76,13 @@ export default {
         },
 
         empleadoChange(){
+            let empleado = null
             if (!this.empleadoId) {
                 this.empleados = []
+            } else{
+                empleado = this.empleados.find(e => e.value == this.empleadoId)
             }
-            this.$emit('selected',this.empleadoId, this.opcional)
+            this.$emit('selected',empleado, this.opcional)
             
         },
 

@@ -75,7 +75,7 @@ class TriajeRequest extends FormRequest
         }
 
         if($this->TieneSis && $atencion->idFuenteFinanciamiento == FuenteFinanciamiento::SOAT){
-            $rules['IdUsuarioAutoriza'] = 'required|integer';
+            $rules['IdEmpleadoAutoriza'] = 'required|integer';
         }
 
         return $rules;
