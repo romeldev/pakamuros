@@ -3,13 +3,11 @@
 namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Emergencia\Models\TriajeVariable;
-use Illuminate\Validation\Rule;
 use Modules\Common\Models\Consultorio;
 use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\FuenteFinanciamiento;
@@ -76,6 +74,11 @@ class TriajeRequest extends FormRequest
 
         if($this->TieneSis && $atencion->idFuenteFinanciamiento == FuenteFinanciamiento::SOAT){
             $rules['IdEmpleadoAutoriza'] = 'required|integer';
+        }
+  
+        if (isset($triaje->IdEmpleadoAutoriza)) {
+            $rules['IdEmpleadoAutoriza'] = 'required|integer';
+            
         }
 
         return $rules;

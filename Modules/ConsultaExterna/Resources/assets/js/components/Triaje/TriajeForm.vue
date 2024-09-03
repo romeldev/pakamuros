@@ -190,7 +190,7 @@
                                     :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="12" v-if="(form.TieneSis && actionSoat) || form.IdEmpleadoAutoriza">
+                            <v-col cols="12" v-if="(form.TieneSis && esAtencionSoat) || tieneEmpleadoAutoriza">
                                 <CBuscadorEmpleado @selected="selected" 
                                     label="Autorizado Por" 
                                     :empleado="empleadoAutoriza"
@@ -201,7 +201,7 @@
                     </v-col>
                 </v-row>
                 <v-row>
-                    <v-col cols="12" class="py-0" v-if="!mismoFinanciamiento && actionSoat">
+                    <v-col cols="12" class="py-0" v-if="!mismoFinanciamiento && !actionSoat">
                         <v-alert dense outlined color="warning" icon="mdi-alert">
                             {{ message }}
                         </v-alert>
@@ -216,7 +216,7 @@
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
-                    v-if="action=='create' && mismoFinanciamiento && actionSoat"
+                    v-if="(action=='create' && mismoFinanciamiento && !actionSoat) /*|| (action=='create' && actionSoat)*/"
                     :loading="saving"
                     :disabled="loadingForm && loadingFiliacion"
                 >Guardar</v-btn>
@@ -318,9 +318,9 @@ export default {
             // validacion sis
             mismoFinanciamiento: true,
             message: null,
-
-            actionSoat: true,
+            actionSoat: false,
             empleadoAutoriza: [],
+            tieneEmpleadoAutoriza: false,
         }
     },
 
@@ -394,6 +394,10 @@ export default {
                 && this.atencion?.GeneraPago===true
                 && this.atencion?.OrdenPago?.EstadoFacturacion.IdEstadoFacturacion!==4
                 && this.atencion?.CostoCeroCe===false
+        },
+
+        esAtencionSoat() {
+            return this.atencion.IdFuenteFinanciamiento == 4
         }
     },
     mounted() {
@@ -411,9 +415,10 @@ export default {
             this.paciente = {}
             this.atencion = {}
             //validacion sis
-            this.message = false
+            this.message = null
             this.mismoFinanciamiento = true
             this.empleadoAutoriza = []
+            this.tieneEmpleadoAutoriza = false
         },
         handleChange(value) {
       //console.log("Nuevo valor:", value);
@@ -485,22 +490,23 @@ export default {
                 }
             }
 
-            //await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
-            this.form.TieneSis = true
+            await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
+            //this.form.TieneSis = true
             if(this.form.TieneSis){
                 if (this.atencion.IdFuenteFinanciamiento == 1) {
                     this.mismoFinanciamiento = false
-                    this.message = 'El Paciente tiene SIS, cambiar su fuente de financiamiento'
+                    this.message = 'El Paciente tiene SIS, cambiar Financiamiento'
+                    return
                 }
                 if(this.atencion.IdFuenteFinanciamiento == 4){
-                    this.actionSoat = false
+                    this.actionSoat = true
                     this.mismoFinanciamiento = false
-                    this.$refs.ConfirmSoat.openForm()
+                    this.$refs.ConfirmSoat.openForm()                    
                 }
             }else {
                 if (this.atencion.IdFuenteFinanciamiento == 3) {
                     this.mismoFinanciamiento = false
-                    this.message = 'El Paciente no cuenta con SIS, cambiar su fuente de financiamiento'
+                    this.message = 'El Paciente no cuenta con SIS, cambiar Financiamiento'
                 }
             }
 
@@ -523,9 +529,7 @@ export default {
                 try {
                     this.loading = true
                     const {data} = await this.form.get(`/ce/triajes/${item.IdAtencion}`)
-                    item = data.data
-                    //console.log('item::.'+JSON.stringify(item));
-                    
+                    item = data.data                  
 
                     this.form.IdCuenta = item.IdCuenta,
                     this.form.NroHistoria = item.NroHistoriaClinica
@@ -533,8 +537,6 @@ export default {
                     this.form.IdAtencion = item.IdAtencion,
                     this.form.Pulso = item.TriajePulso
                     this.form.Temperatura = item.TriajeTemperatura
-             
-             
 
                     this.form.FrecCardiaca = item.TriajeFrecCardiaca
                     this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
@@ -551,8 +553,7 @@ export default {
 
                     this.form.IdEmpleadoAutoriza = item.IdEmpleadoAutoriza
                     this.empleadoAutoriza = [item.EmpleadoAutoriza]
-                    //console.log('form::'+JSON.stringify(this.form));
-                    
+                    this.tieneEmpleadoAutoriza = item.IdEmpleadoAutoriza ? true : false                  
 
                     let esmasculino = this.paciente.Sexo === 'Masculino';
 
@@ -593,10 +594,10 @@ export default {
             }
         },
         cargarRegistro() {
-      if (this.registro.CondicionMaterna !== undefined) {
-        this.form.CondicionMaterna = this.registro.CondicionMaterna;
-      }
-    },
+            if (this.registro.CondicionMaterna !== undefined) {
+                this.form.CondicionMaterna = this.registro.CondicionMaterna;
+            }
+        },
 
   
 
@@ -614,9 +615,10 @@ export default {
             this.paciente = {}
             this.atencion = {}
 
-            this.message = false
+            this.message = null
             this.mismoFinanciamiento = true
             this.empleadoAutoriza = []
+            this.tieneEmpleadoAutoriza = false
         },
 
         async onSubmit() {
@@ -717,18 +719,17 @@ export default {
 
         selected(empleado){
             if (empleado) this.form.IdEmpleadoAutoriza = empleado.value
-            else this.form.IdEmpleadoAutoriza = null
-            
+            else this.form.IdEmpleadoAutoriza = null     
         },
 
         valueConfirmSoat(action, empleado){
             if (action == 'ACCEPT') {              
-                this.actionSoat = true
+                this.actionSoat = false
                 this.mismoFinanciamiento = true
                 this.empleadoAutoriza = [empleado]
                 this.form.IdEmpleadoAutoriza = empleado.value
             }else{
-                this.actionSoat = false
+                this.actionSoat = true
                 this.mismoFinanciamiento = false
             }
         }

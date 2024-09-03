@@ -62,7 +62,7 @@ class TriajeController extends Controller
     }
 
     public function store(TriajeRequest $request)
-    {   //dd($request->all());
+    {
         DB::connection('sigh_ext')->beginTransaction();
         try {
             $triaje = Triaje::firstWhere('idAtencion', $request->IdAtencion)?? new Triaje(['idAtencion' => $request->IdAtencion ]);
