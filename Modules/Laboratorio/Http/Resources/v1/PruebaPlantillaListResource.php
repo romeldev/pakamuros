@@ -14,6 +14,8 @@ class PruebaPlantillaListResource extends JsonResource
      */
     public function toArray($request)
     {
+        // dd($this);
+        $examenesPlantillas = $this->whenLoaded('ExamenesPlantillas');
         return [
             "IdPrueba" => $this->IdPrueba,
             "Descripcion" => $this->Descripcion,
@@ -31,6 +33,11 @@ class PruebaPlantillaListResource extends JsonResource
             "TieneValRefDet" => $this->tiene_val_ref_det,
             "ValRefDet" => $this->val_ref_det,
             'ClaveInterfazado' => $this->ClaveInterfazado,
+            'CodigoInterno' => $this->CodigoInterno,
+            'EnUso' => $examenesPlantillas->count() > 0,
+            'ExamenesPlantillas' => $examenesPlantillas->map(function ($item) {
+                return $item->Descripcion;
+            }),
         ];
         return parent::toArray($request);
     }

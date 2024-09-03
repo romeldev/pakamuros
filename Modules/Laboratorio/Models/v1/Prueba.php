@@ -28,7 +28,8 @@ class Prueba extends ModelBase
         'tiene_val_ref_det',
         'val_ref_det',
         'adicional',
-        'ClaveInterfazado'
+        'ClaveInterfazado',
+        'CodigoInterno',
     ];
 
     protected $casts = [
@@ -44,5 +45,9 @@ class Prueba extends ModelBase
     public function plantilla()
     {
         return $this->belongsTo(PruebaPlantilla::class, 'clave_p');
+    }
+
+    public function examen(){
+        return $this->belongsTo(Examen::class, 'IdExamen');
     }
 }

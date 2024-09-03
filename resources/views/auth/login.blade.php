@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+
     <div class="login-section">
 
         <div style="position: relative; top:35px;">
@@ -41,14 +42,13 @@
                     <strong>{{ $message }}</strong>
                 </span>
             @enderror --}}
-            @error('email')
+            {{-- @error('email')
                 <span class="invalid-feedback" role="alert"
-                    style="display: block; color: rgb(109, 2, 2); display: block; font-weight: 100; font-size: 12px; text-rendering: optimizeLegibility;
-">
+                    style="display: block; color: rgb(109, 2, 2); display: block; font-weight: 100; font-size: 12px; text-rendering: optimizeLegibility;">
                     <strong>{{ $message }}</strong>
                 </span>
             @enderror
-
+0 --}}
             <input id="password" placeholder="Contraseña" type="password" class=" @error('password') is-invalid @enderror"
                 name="password" required value="" autocomplete="current-password"
                 style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', sans-serif; transform: translateY(3px)">
@@ -63,14 +63,11 @@
             <button type="submit"
                 style=" font-family: 'Montserrat', sans-serif; transform: translateY(5px)">ACCEDER</button>
 
-
             @if (Route::has('password.request'))
                 <a class="btn btn-link" href="{{ route('password.request') }}" style="color: #1175da; ">
                     {{ __('Forgot Your Password?') }}
                 </a>
             @endif
-
-
 
         </form>
         <div style="margin-top:20px">
@@ -92,8 +89,6 @@
             {{-- <b style="display: inline; vertical-align: middle;">Copy</b>
             <img src="{{ asset('img/crght.png') }}" class="custom-logo" style="display: inline; vertical-align: middle;"/>
             <b style="display: inline; vertical-align: middle;">ght</b> --}}
-
-
         </div>
 
     </div>
@@ -101,8 +96,6 @@
         $Parametro = \Modules\Common\Models\Parametro::where('Codigo', 'HOSPITAL')->first();
         // var_dump( $datosGenerales);
     @endphp
-
-
 
     @php
         $datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
@@ -117,16 +110,84 @@
 
     @endphp
 
-
-
     <div class="info-section">
 
-        <img src="{{ asset('storage/' . $Parametro->ValorTexto) }}" alt="Logo" style="width:65%">
+        <img src="{{ asset('storage/' . $Parametro->ValorTexto) }}" alt="Logo" style="width:80%">
         <p
-            style="color: rgb(5, 33, 114);font-size: 14px; font-family: 'Montserrat', Roboto; margin-top: 15px; transform: translateY(20px); 
-            text-decoration: underline;">
+            style="color: rgb(5, 33, 114);font-size: 14px; font-family: 'Montserrat', Roboto; margin-top: 15px; transform: translateY(20px) ; 
+            text-decoration: underline; text-align: center;">
             {{ $nombre }}
         </p>
-
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if ($errors->any())
+        Swal.fire({
+        title: "<h3 style='font-size: 18px;'>Credenciales Incorrectas</h3>",
+        // html: "<p style='font-size: 16px;'>Credenciales Incorrectas</p>",
+        // icon: "warning",
+        iconHtml: `<div class="custom-icon">X</div>`,  // Usa un div con una clase personalizada para la "X"
+        width: '300px',    // Reduce el ancho del modal
+        padding: '1.5rem', // Reduce el padding interno
+        customClass: {
+        popup: 'small-swal-popup',  // Aplica estilos personalizados para reducir el alto
+        icon: 'no-icon',            // Clase personalizada para ocultar el ícono predeterminado
+        confirmButton: 'custom-confirm-button'  // Aplica una clase personalizada al botón de confirmación
+
+        },
+    });
+        
+        @endif
+    </script>
+
 @endsection
+
+<style scoped>
+    .small-swal-popup {
+        font-size: 12px;  /* Tamaño de las letras */
+        height: auto;     /* Ajuste automático del alto */
+        max-height: 240px; /* Limita la altura máxima del modal */
+
+    }
+    .swal2-icon {
+        width: 40px;      /* Ajusta el ancho del ícono */
+        height: 40px;     /* Ajusta el alto del ícono */
+          /* border: none; */
+    }
+
+
+    .no-icon .swal2-icon {
+        display: none; /* Oculta el ícono predeterminado */
+    }
+     .swal2-icon.swal2-error {
+        background: none; /* Elimina el fondo del círculo */
+        border: none;     
+        box-shadow: none; /* Elimina cualquier sombra del círculo */
+    }
+
+    .custom-icon {
+        font-size: 40px;  /* Tamaño de la "X" */
+        color: #ff6f6f;   /* Color de la "X" */
+        font-weight: bold; /* Peso de la fuente */
+        display: flex;    /* Flex para centrar el ícono */
+        align-items: center; /* Alinea verticalmente */
+        justify-content: center; /* Centra horizontalmente */
+        height: 48px;    /* Ajusta la altura si es necesario */
+        width: 48px;     /* Ajusta el ancho si es necesario */
+        border-radius: 50%; /* Redondea el contenedor si es necesario, cámbialo a 0 para quitar el círculo */
+    }
+    .custom-confirm-button {
+        background-color: #ff0000;  /* Color de fondo del botón */
+        color: #fff;                /* Color del texto del botón */
+        border: none;               /* Sin borde */
+        border-radius: 5px;         /* Bordes redondeados */
+        padding: 8px 16px;          /* Padding interno */
+        font-size: 12px;            /* Tamaño del texto */
+    }
+
+    /* Cambia el color del botón cuando se pasa el mouse por encima */
+    .custom-confirm-button:hover {
+        background-color: #ff0000;  /* Color de fondo en estado hover */
+    }
+</style>

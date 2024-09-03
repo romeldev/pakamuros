@@ -31,6 +31,7 @@ class PruebaPlantillaShowResource extends JsonResource
             "TieneValRefDet" => $this->tiene_val_ref_det,
             "ValRefDet" => $this->val_ref_det,
             'ClaveInterfazado' => $this->ClaveInterfazado,
+            'CodigoInterno' => $this->CodigoInterno,
         ];
     }
 }

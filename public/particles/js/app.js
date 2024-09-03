@@ -62,7 +62,7 @@ particlesJS('particles-js',
         }
       },
       "size": {
-        "value": 17, //tamaño de las burbujas  11
+        "value": 50, //tamaño de las burbujas  11
         "random": true,
         "anim": {
           "enable": false,

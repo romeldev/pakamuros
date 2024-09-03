@@ -13,20 +13,24 @@
                             <v-text-field label="Método" hide-details="auto" v-model="form.Metodo" :loading="form.busy"
                                 :error-messages="form.errors.get('Metodo')" outlined dense />
                         </v-col>
-                        <v-col cols="12" md="4">
+                        <v-col cols="12" md="3">
                             <v-select label="Tipo Respuesta" hide-details="auto" :items="tiposCampo"
                                 v-model="form.TipoCampo" :loading="form.busy"
                                 :error-messages="form.errors.get('TipoCampo')" outlined dense />
                         </v-col>
-                        <v-col cols="12" md="4">
+                        <v-col cols="12" md="3">
                             <v-text-field label="Unidad Medida" hide-details="auto" v-model="form.Medida"
                                 :loading="form.busy" :error-messages="form.errors.get('Medida')" outlined dense />
                         </v-col>
-                        <v-col cols="12" md="4">
+                        <v-col cols="12" md="3">
                             <v-text-field label="Prioridad" hide-details="auto" v-model="form.Orden"
                                 :loading="form.busy" type="number" hint="*El sistema ordenara las pruebas de mayor a menor prioridad
                                         al momento de ingresar resultados" :error-messages="form.errors.get('Orden')"
                                 outlined dense />
+                        </v-col>
+                        <v-col cols="12" md="3">
+                            <v-text-field label="Codigo Interno" hide-details="auto" v-model="form.CodigoInterno"
+                                :loading="form.busy" :error-messages="form.errors.get('CodigoInterno')" outlined dense />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="Opciones a mostrar en tipo de respuesta Opciones" hide-details="auto" :disabled="!showOptions"
@@ -171,6 +175,7 @@ export default {
             DatosCombo: null,
             IdEmpleado: null,
             ClaveInterfazado: null,
+            CodigoInterno: null,
         }),
         tipoRefDetSelected: null,
         tipoValRefDetSelected: null,
@@ -254,6 +259,7 @@ export default {
             this.action = action;
             if (data) {
                 this.form.fill(data);
+                // this.find(data.IdPrueba);
             }
         },
         clearForm() {
@@ -264,6 +270,14 @@ export default {
         closeForm() {
             this.clearForm();
             this.dialog = false;
+        },
+        async find(id) {
+            try {
+                let { data } = await this.form.get(`${this.apiUrl}/${id}`);
+                this.form.fillMatch(data);
+            } catch (error) {
+                this.$toast2("error", error);
+            }
         },
         async submit() {
             try {
@@ -292,13 +306,6 @@ export default {
                 let params = { service: 'getMetaPruebaPlantilla' };
                 let { data } = await axios.get('/laboratorio/common', { params })
                 this.meta = data;
-            } catch (error) {
-                this.$toast2('error', error)
-            }
-        },
-        async find(id) {
-            try {
-                let { data } = await axios.get(`this.apiUrl/${id}`, { params })
             } catch (error) {
                 this.$toast2('error', error)
             }

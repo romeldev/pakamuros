@@ -624,10 +624,10 @@ export default {
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
                 // Validar CondicionMaterna
-                if (this.paciente.IdCondicionMaterna === null || this.paciente.IdCondicionMaterna=== undefined) {
-                    this.$toast('warning', 'Debe seleccionar una opción para la condición materna');
-                    return; // Detener la ejecución si no se selecciona CondicionMaterna
-                }
+                // if (this.paciente.IdCondicionMaterna === null || this.paciente.IdCondicionMaterna=== undefined) {
+                //     this.$toast('warning', 'Debe seleccionar una opción para la condición materna');
+                //     return; 
+                // }
                 this.saving = true
                 this.form.clear()
 
