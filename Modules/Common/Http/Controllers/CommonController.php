@@ -165,6 +165,19 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+
+    // Para factura catalogo paquete ------------------------------------------------------------------
+
+    public function getPuntoCargaForm(Request $request)
+    {
+        $data['PuntoCarga'] = PuntoCarga::select('IdPuntoCarga', 'Descripcion')
+            ->whereIn('IdPuntoCarga', [2, 3, 5, 11, 20, 21, 22, 23, 2040])
+            ->displaySelect();
+
+        return response()->json(['data' => $data]);
+    }
+    //--------------------------------------------------------------------------------------------------
+
     private function getMetaFactServiciosHospitalForm(Request $request)
     {
         // Obtener y formatear los tipos de comprobante, ordenados por descripción
@@ -258,13 +271,19 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    // Para factura catalogo paquete
-    private function getMetaFacturaCatalogoPaquetesForm(Request $request)
-    {
-        $data['PuntoCarga'] = PuntoCarga::orderBy('Descripcion')->displaySelect();
-        $data['Producto'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
 
-        return response()->json(['data' => $data]);
+    public function getMedicamentosPorPuntoCarga(Request $request)
+    {
+        $idPuntoCarga = $request->input('idPuntoCarga');
+
+        $medicamentos = DB::table('FactCatalogoServiciosPtos AS f')
+            ->join('FactCatalogoServicios AS s', 'f.IdProducto', '=', 's.IdProducto')
+            ->select('f.*', 's.Nombre')
+            ->where('f.IdPuntoCarga', $idPuntoCarga)
+            ->orderBy('f.IdPuntoCarga', 'asc')
+            ->get();
+
+        return response()->json(['medicamentos' => $medicamentos]);
     }
 
     private function getMetaUpsForm($request)

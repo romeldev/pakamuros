@@ -138,6 +138,10 @@ class CatalogoBienInsumo extends ModelSIGH
     {
         return $this->hasMany(CatalogoBienInsumoHosp::class, 'IdProducto', 'IdProducto');
     }
+    public function preciosU()
+    {
+        return $this->hasMany(CatalogoBienInsumoHosp::class, 'IdProducto', 'IdProducto');
+    }
 
     public function tiposFinanciamiento()
     {

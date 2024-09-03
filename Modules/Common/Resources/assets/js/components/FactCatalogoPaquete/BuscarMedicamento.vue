@@ -1,37 +1,48 @@
 <template>
-    <v-dialog v-model="dialog" persistent scrollable width="800">
+    <v-dialog v-model="dialog" persistent scrollable width="850">
         <v-card>
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
-                {{ title }}
+                {{ title }} - {{ titleADD }}
                 <v-spacer></v-spacer>
                 <v-btn @click="close()" fab color="error" x-small>
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
 
-                <v-row dense class="pa-3">
-                    <v-col cols="12" sm="4">
-                        <v-text-field dense outlined placeholder="Código" v-model="filtro.Codigo" hide-details="auto"
+            <v-card-text>
+                <v-row>
+                    <v-col cols="3">
+                        <v-text-field dense outlined placeholder="Código" v-model="form.idProducto" hide-details="auto"
                             @keyup.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="8">
-                        <v-text-field dense outlined placeholder="Nombre Producto" v-model="filtro.Descripcion"
+                    <v-col cols="9">
+                        <v-text-field dense outlined placeholder="Descripción" v-model="form.nombreProducto"
                             hide-details="auto" @keyup.enter="getData()"></v-text-field>
                     </v-col>
                 </v-row>
+
                 <v-data-table dense :headers="headers" :items="items" :loading="loading" :search.sync="search"
                     mobile-breakpoint="0" hide-default-footer>
-                    <template v-slot:[`item.select`]="{ item }">
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar"
-                            :loading="loadingCiex.includes(item.CodigoSinPto)">
+                    <template v-slot:[`item.Select`]="{ item }">
+                        <v-btn icon @click="$emit('select', item)" title="Seleccionar"
+                            :loading="loading">
                             <v-icon>mdi-cursor-pointer</v-icon>
                         </v-btn>
                     </template>
+
                 </v-data-table>
             </v-card-text>
             <v-card-actions>
+                <div style="width: 120px;">
+                <v-select dense outlined
+                    v-model="itemsPerPage"
+                    :items="[10, 25, 50, 100]"
+                    label="Item por pagina"
+                    hide-details="auto"
+                    @change="getData()"
+                ></v-select>
+            </div>
                 <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="7"
                     @input="getData(false)"></v-pagination>
             </v-card-actions>
@@ -47,28 +58,35 @@ export default {
             type: Boolean,
             default: true,
         },
-        tipoPrecioNiNs: {
+        medicamentospuntocarga: {
+            type: Array,
+            default: () => [],
+        },
+        IdPuntoCarga: {
             type: Number,
-        }
+            required: true, // Hacemos que idPuntoCarga sea requerido
+        },
     },
 
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'Producto',
+            title: 'SERVICIOS',
+            apiResource: '/common/search/serviciosPaquetes',
             loading: false,
             dialog: false,
 
             headers: [
-                { text: '', value: 'select', width: 40, align: 'center' },
-                { text: 'Codigo', value: 'codigo', width: 120, align: 'center'},
+                { text: '', value: 'Select', width: 40 },
+                { text: 'Pto. C', value: 'idPuntoCarga', width: 120 },
+                { text: 'Codigo', value: 'idProducto', width: 120 },
                 { text: 'Nombre', value: 'nombreProducto' },
-                { text: 'Precio Unitario', value: 'tipoSalida', width: 150, align: 'center'},
+                { text: 'Precio', value: 'Precio', width: 40 },
             ],
 
-            filtro: new Form({
-                Codigo: null,
-                Descripcion: null, //aca sera 'Nombre'
+            form: new Form({
+                idProducto: null,
+                nombreProducto: null,
             }),
 
             search: null,
@@ -77,17 +95,19 @@ export default {
             itemsPerPage: 10,
             pageCount: 0,
             page: 1,
+            medicamentos: [],
 
-            loadingCiex: [],
+        }
+    },
+
+    computed: {
+        titleADD() {
+        // Puedes usar la prop para construir el título
+        return `Punto de Carga: ${this.IdPuntoCarga || 'Selecciona un Punto de Carga'}`;
         }
     },
 
     methods: {
-
-        async selectItem(item) {
-            console.log('item--->',item)
-            this.$emit('click:select', { item })
-        },
 
         open(IdEstab = null) {
             this.IdEstab = IdEstab
@@ -100,30 +120,31 @@ export default {
             this.IdEstab = null
             this.items = []
             this.dialog = false
-            this.loadingCiex = []
         },
 
         async getData(resetPage = true) {
-            if (resetPage) this.page = 1
+            if (resetPage) this.page = 1;
             try {
-                this.loading = true
-                this.items = []
+                this.loading = true;
+                this.items = [];
                 const params = {
-                    ...this.filtro.data(),
-                    tipoPrecioNiNs: this.tipoPrecioNiNs,
+                    ...this.form.data(),
                     itemsPerPage: this.itemsPerPage,
                     page: this.page,
-                    service: 'medicamentos'
-                }
-                const { data } = await axios.get(`/farmacia/common`, { params })
-                this.items = data.data
-                this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page
+                    service: 'medicamentospuntocarga',
+                    //------------------------------------------------------------------
+                    IdPuntoCarga: this.IdPuntoCarga,  // Añadimos el IdPuntoCarga
+                };
+                const { data } = await axios.get(`/farmacia/common`, { params });
+                this.items = data.data;
+                this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page;
             } catch (error) {
-                this.$toast('error', error.message)
+                this.$toast('error', error.message);
             } finally {
-                this.loading = false
+                this.loading = false;
             }
         },
+
     }
 }
 </script>

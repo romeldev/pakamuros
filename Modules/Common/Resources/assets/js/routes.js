@@ -120,8 +120,14 @@ export default [
     {
          path: "/spa/common/factcatalogopaquete",
          name: "common.factcatalogopaquete",
-         component: require('./views/factcatalogopaquete.vue').default,
-         // props: { clave: "Especialidad" }, CajaNroDocumentoController
+        //  component: require('./views/ordenes.vue').default,
+         //component: require('./views/paquetes-medicamentos.vue').default,
+        component: require('./views/factcatalogopaquete.vue').default,
     },
+    // {
+    //     path: "apoyodx",
+    //     name: "externa.puntocarga.apoyodx",
+    //     component: require('@moduleCE/views/atencion/procedimientos').default,
+    // },
 
 ];

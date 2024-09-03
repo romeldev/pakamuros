@@ -16,14 +16,16 @@ class FactCatalogoPaqueteResource extends JsonResource
     {
         return [
             'idFactPaquete' => $this->idFactPaquete,
-            'idPuntoCarga' => $this->idPuntoCarga,
-            'idProducto' => $this->idProducto,
+            'Codigo' => $this->Codigo,
+            'Descripcion' => $this->Descripcion,
+            'idTipoFinanciamiento' => $this->idTipoFinanciamiento ?? 1,
+            'FechaCreacion' => $this->FechaCreacion ?? now()->format('Y-m-d H:i:s'),
+            'idUsuario' => $this->idUsuario ?? 738,
+            'idEstado' => $this->idEstado ?? -1,
+            'TipoPaquete' => $this->TipoPaquete ?? 2,
+            'IdPuntoCarga' => $this->IdPuntoCarga,
 
-            'Cantidad' => $this->Cantidad,
-            'Precio' => $this->Precio,
-
-            'Importe' => $this->Importe,
-
+            'Detalles' => FacturacionCatalogoPaquetesResource::collection($this->facturacionCatalogoPaquetes),
         ];
     }
 }

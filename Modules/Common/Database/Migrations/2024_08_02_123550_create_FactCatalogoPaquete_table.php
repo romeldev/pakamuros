@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCajaNumeroDocumentoTable extends Migration
+class CreateFactCatalogoPaqueteTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,20 +13,20 @@ class CreateCajaNumeroDocumentoTable extends Migration
      */
     public function up()
     {
-        Schema::create('caja_numero_documento', function (Blueprint $table) {
+        Schema::create('FactCatalogoPaquete', function (Blueprint $table) {
 
-            $table->id('idNumDocumento');
-            $table->unsignedBigInteger('IdCajaCaja'); // Clave foránea
-            $table->unsignedBigInteger('IdTipoComprobante'); // Clave foránea
+            $table->id('idFactPaquete');
 
-            $table->string('nroSerie');
-            $table->string('nroDocumento');
+            $table->string('Codigo');
+            $table->string('Descripcion');
 
-            $table->string('nroDocInicial')->nullable();
-            $table->string('nroDocFinal')->nullable();
-            $table->string('seImprime')->nullable();
+            $table->string('idTipoFinanciamiento')->nullable();
+            $table->date('FechaCreacion')->nullable();
+            $table->string('idUsuario')->nullable();
 
-            $table->string('facturaSinIGV');
+            $table->string('idEstado');
+            $table->string('TipoPaquete');
+            $table->string('IdPuntoCarga');
 
             // // Definir la clave foránea
             $table->foreign('IdCajaCaja')->references('idcaja')->on('caja_caja')->onDelete('no action');
@@ -42,6 +42,6 @@ class CreateCajaNumeroDocumentoTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('caja_numero_documento');
+        Schema::dropIfExists('FactCatalogoPaquete');
     }
 }

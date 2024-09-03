@@ -30,8 +30,8 @@
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Codigo del Producto"
-                        v-model="form.idProducto"
+                        placeholder="Nombre del Paquete"
+                        v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -72,7 +72,7 @@
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list class="py-0" dense>
+                        <v-list class="py-0 align-items-left" dense>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
@@ -117,19 +117,19 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'Factura Paquete', value: 'idFactPaquete' },
-                { text: 'Punto Carga', value: 'idPuntoCarga', align: 'center' },
-                { text: 'Producto', value: 'idProducto', align: 'center' },
+                { text: 'ID', value: 'idFactPaquete', align: 'center', width: 80},
+                { text: 'Codigo', value: 'Codigo', align: 'left' },
+                { text: 'Descripcion', value: 'Descripcion', align: 'left' },
 
-                { text: 'Cantidad', value: 'Cantidad' },
-                { text: 'Precio', value: 'Precio' },
-                { text: 'Importe', value: 'Importe', align: 'center' },
+                { text: 'Fecha', value: 'FechaCreacion', align: 'center'  },
+                { text: 'Usuario', value: 'idUsuario', align: 'center' },
+                { text: 'PuntoCarga', value: 'IdPuntoCarga', align: 'center' },
 
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
-                idProducto: null,
+                Descripcion: null,
             }),
 
             items: [],
@@ -152,7 +152,8 @@ export default {
         _headers() {
             if(this.form.idFactPaquete){
                 return this.headers
-            } else {
+            }
+            else {
                 return this.headers.filter(x => x.value != 'Precio')
             }
         }

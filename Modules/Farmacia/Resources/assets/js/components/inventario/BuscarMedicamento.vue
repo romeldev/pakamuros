@@ -61,7 +61,6 @@ export default {
 
             headers: [
                 { text: '', value: 'select', width: 40 },
-             //   { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
                 { text: 'Codigo', value: 'codigo' },
                 { text: 'Nombre', value: 'nombreProducto' },
                 { text: 'Tipo Salida', value: 'tipoSalida' },

@@ -178,11 +178,11 @@
                                 </v-card-text>
                                 </v-card>
                             </v-col>
-                            
+
                         </v-row>
-                        
+
                     </v-col>
-                    
+
                     <!-- FINANCIAMIENTO y REFERENCIA -->
                     <v-col cols="12" sm="6">
                         <v-row>
@@ -370,9 +370,9 @@
                                     </v-card-text>
                                 </v-card>
                             </v-col>
-                            
+
                         </v-row>
-                    </v-col>                    
+                    </v-col>
                 </v-row>
                 <v-row>
                     <!-- ATENCIÓN VINCULADA -->
@@ -404,10 +404,10 @@
                                         <v-row class="mt-2">
                                             <v-col cols="12" class="pb-0">
                                                 <label>
-                                                    <input type="checkbox" 
+                                                    <input type="checkbox"
                                                     @change="OrdenExterna"
-                                                    :disabled="action !='create'" 
-                                                    v-model="form.OrdenExterna"  /> 
+                                                    :disabled="action !='create'"
+                                                    v-model="form.OrdenExterna"  />
                                                     Con orden externa
                                                 </label>
                                             </v-col>
@@ -437,7 +437,7 @@
                                             <v-col cols="12" v-if="form.SincronizaLab == '1'">
                                                 <label class="grey--text">Es programa </label>
                                                 <v-radio-group
-                                                    :disabled="action !='create'" 
+                                                    :disabled="action !='create'"
                                                     class="mt-0"
                                                     v-model="form.EsPrograma"
                                                     row
@@ -466,7 +466,7 @@
                                                     :IdFuenteFinanciamiento="form.IdFuenteFinanciamiento"
                                                     @change="changeDiagnostico"
                                                     return-object
-                                                    :disabled="action !='create'" 
+                                                    :disabled="action !='create'"
                                                 />
                                                 <error-message class="ml-2" :message="this.form.errors.get('Diagnosticos')"></error-message>
                                             </v-col>
@@ -516,12 +516,12 @@
                                             <v-col cols="12" sm="12">
                                                 <SelectProcedimiento label="Procedimiento"
                                                 v-if="form.IdTipoFinanciamiento && form.IdServicioIngreso"
-                                                    ref="SelectProcedimiento" 
+                                                    ref="SelectProcedimiento"
                                                     :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                                     :IdServicioIngreso="form.IdServicioIngreso"
                                                     @change="changeProcedimiento"
                                                     return-object
-                                                    :disabled="action !='create'" 
+                                                    :disabled="action !='create'"
                                                 />
                                                 <error-message class="ml-2" :message="this.form.errors.get('Procedimientos')"></error-message>
                                             </v-col>
@@ -556,7 +556,7 @@
                                             </template>
 
                                             <template v-slot:[`item.Cantidad`]="{ item, index }" >
-                                                <input
+                                                <v-input
                                                     v-model="item.Cantidad"
                                                     :readonly="action !='create'"
                                                     :class="{
@@ -564,7 +564,7 @@
                                                         'input-invalid': form.errors.has(`Procedimientos.${index}.Cantidad`)
                                                     }"
                                                 >
-                                                </input>
+                                                </v-input>
                                             </template>
 
                                             <template v-if="action =='create'" v-slot:[`item.delete`]="{ item }">
@@ -577,7 +577,7 @@
                                     </v-tab-item>
 
                                 </v-tabs-items>
-                                
+
                             </v-card-text>
                         </v-card>
                     </v-col>
@@ -877,11 +877,11 @@ export default {
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
-        
+
         async lanzarEvento(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{
-                    ...item, 'action':action 
+                    ...item, 'action':action
                 })
             } catch (error) {
                 console.error(error.message)
@@ -1021,7 +1021,7 @@ export default {
 
             if(!this.loadedMeta) await this.getMeta()
             if(action==='create') {
-                
+
                 const programacion = await this.getProgramacion(item.IdProgramacion)
                 this.form.IdProgramacion = programacion.IdProgramacion
                 this.form.IdTipoServicio = programacion.IdTipoServicio
@@ -1054,7 +1054,7 @@ export default {
         },
         async close() {
             //elimino el cupo creado y lanzo websocket
-            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {
                 await this.lanzarEvento(this.itemAux,'cerrar')
             }
             this.form.clear()
@@ -1160,7 +1160,7 @@ export default {
                 return fecha.isAfter(now, 'day')
             })
 
-            if(citasPosteriores.length > 0) { 
+            if(citasPosteriores.length > 0) {
                 //if(!confirm(message)) return
                 const message = `Existen ${citasPosteriores.length} CITAS mayores a HOY (color rojo). ¿Desea continuar?`
                 this.$store.dispatch("SHOW_CONFIRM", {
@@ -1174,7 +1174,7 @@ export default {
                 await this.submit();
             }
 
-            
+
         },
 
         async submit() {
@@ -1214,7 +1214,7 @@ export default {
                 if(error.response && error.response.data && error.response.data.errors){
                     this.errorTab(error.response.data.errors)
                 }
-                
+
             } finally {
                 this.saving = false
             }
@@ -1283,7 +1283,7 @@ export default {
             }
             this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null
 
-            
+
 
         },
 

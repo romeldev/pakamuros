@@ -20,7 +20,7 @@
 
       <v-card-text class="px-0 py-0">
 
-        <v-row class="pa-3">
+            <v-row class="pa-3">
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         label="Descripcion"

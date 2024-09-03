@@ -11,6 +11,9 @@
 |
 */
 
+use App\Http\Controllers\FactCatalogoPaqueteController;
+use Modules\Common\Http\Controllers\CommonController;
+
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
@@ -51,6 +54,9 @@ Route::prefix('common')->group(function() {
     Route::get('solicitudes-procedimientos/{solicitudProcedimiento}/ticket', 'SolicitudProcedimientoController@ticket');
 
 
+    Route::get('/search/medicamentos-paquetes', 'SearchController@medicamentosPaquetes');
+    Route::get('/search/servicios-paquetes', 'SearchController@serviciosPaquetes');
+
     Route::get('/select/establecimientos', 'SelectController@establecimientos');
     Route::get('/select/departamentos', 'SelectController@departamentos');
     Route::get('/select/procedimientos', 'SelectController@procedimientos');
@@ -60,6 +66,8 @@ Route::prefix('common')->group(function() {
     Route::post('/search/colegio-medico', 'SearchController@colegioMedico');
 
     Route::get('/search/diagnosticos', 'SearchController@diagnosticos');
+
+
 
 
 
@@ -125,6 +133,7 @@ Route::prefix('common')->group(function() {
     Route::get('/sistema/parametros','SistemaController@parametros');
     Route::put('/sistema/parametros/{parametro}','SistemaController@updateParametro');
 
+    // Route::post('/medicamentos', [CommonController::class, 'getMedicamentosPorPuntoCarga']);
 
     Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
@@ -179,4 +188,8 @@ Route::prefix('common')->group(function() {
     // Nuevos modulos 9deagosto
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')
      ->parameters(['factcatalogopaquete' => 'factCatalogoPaquete']);
+     Route::get('/factcatalogopaquete/puntos-carga', [FactCatalogoPaqueteController::class, 'obtenerPuntosCarga']);
+    //  Route::get('/factcatalogopaquete/productos/{idPuntoCarga}', [FactCatalogoPaqueteController::class, 'buscarProductos']);
+
+
 });

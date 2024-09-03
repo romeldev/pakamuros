@@ -15,7 +15,7 @@ class InventarioCabeceraDetalle  extends ModelSIGH
     protected $table = 'farmInventarioDetalle';
 
     protected $primaryKey = 'idInventario';
-    
+
     protected $fillable = [
         'idCabeceraDetalle',
         'idInventario',
@@ -32,7 +32,7 @@ class InventarioCabeceraDetalle  extends ModelSIGH
         'EsHistoricoSaldo',
         // 'Codigo',
         // 'Nombre',
-        
+
     ];
     protected $casts = [
         'idCabeceraDetalle' =>'integer',
@@ -41,10 +41,10 @@ class InventarioCabeceraDetalle  extends ModelSIGH
         'IdTipoSalidaBienInsumo' => 'integer',
         'Cantidad' => 'integer',
         'Precio' => 'float',
-       
-    
 
-    
+
+
+
     ];
     public function tipoSalida(){
         return $this->belongsTo(TipoSalidaBienInsumo::class, 'idTipoSalidaBienInsumo', 'IdTipoSalidaBienInsumo')->withDefault();
@@ -55,47 +55,9 @@ class InventarioCabeceraDetalle  extends ModelSIGH
         return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
     }
 
-    // public function scopeDisplaySelect($builder)
-    // {
-    //     return $builder->get()->transform(function ($item) {
-    //         return [
-    //             'value' => $item->idTipoInventario,
-    //             'text'  => $item->Cantidad,
-    //         ];
-    //     });
-    // }
-
-    /*
-    public function saveData($request)
-    {
-        $fechaVencimiento = Carbon::parse($request->FechaVencimiento);
-        $date = $this->FechaCreacion->format('Y-m-d');
-        $this->idProducto = $request->idProducto;
-        $this->Lote = $request->Lote;
-    //    $this->FechaVencimiento = $request->FechaVencimiento;
-        $this->FechaVencimiento = $fechaVencimiento?? null;
-        $this->IdTipoSalidaBienInsumo = $request->IdTipoSalidaBienInsumo;
-        $this->Cantidad = $request->Cantidad;
-        $this->Precio = $request->Precio;
-        $this->RegistroSanitario = $request->RegistroSanitario;
-        $this->CantidadSaldo = $request->CantidadSaldo;
-        $this->CantidadFaltante = $request->CantidadFaltante;
-        $this->CantidadSobrante = $request->CantidadSobrante;
-        $this->EsHistoricoSaldo = $request->EsHistoricoSaldo;
-        // $this->esPaquete = $request->esPaquete;
-        $this->save();
-
-      //  $this->savePrecios($request->Precios);
-        // dd('CatalogoBienInsumo', $this->load('Precios')->toArray());
-        return $this;
-    }
-    */
-
     public function saveData($detallesProductos, $ultimoId)
     {
-        
-
-            foreach ($detallesProductos as $detalleProducto) {
+        foreach ($detallesProductos as $detalleProducto) {
             $nuevoDetalle = new InventarioCabeceraDetalle();
 
             $nuevoDetalle->idInventario = $ultimoId ?? null;
@@ -142,19 +104,5 @@ class InventarioCabeceraDetalle  extends ModelSIGH
     public function deleteData(){
         return $this->delete();
     }
-    // public function saveProducto($data)
-    // {
-    //     $data = collect($data);
-
-    //     $data = $data->mapWithKeys(function($row){
-    //         return [
-    //             $row['idIdProducto'] => [
-    //                 'Nombre' => $this->Nombre,
-    //             ]
-    //         ];
-    //     })->toArray();
-
-    //     $this->Almacen()->sync($data);
-    // } 
 
 }

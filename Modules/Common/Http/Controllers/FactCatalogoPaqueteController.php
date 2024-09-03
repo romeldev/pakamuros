@@ -3,12 +3,20 @@
 namespace Modules\Common\Http\Controllers;
 
 // use App\SIGH\Models\Facturacion\FactCatalogoPaquete;
+
+use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\FactCatalogoPaqueteRequest;
 use Modules\Common\Http\Resources\FactCatalogoPaqueteResource;
+use Modules\Common\Http\Resources\FactListPaqueteResource;
 use Modules\Common\Models\FactCatalogoPaquete;
+use Modules\Common\Models\FactPuntoCarga;
+use Modules\Common\Models\FacturacionCatalogoPaquetes;
 
 class FactCatalogoPaqueteController extends Controller
 {
@@ -17,46 +25,59 @@ class FactCatalogoPaqueteController extends Controller
         $data = FactCatalogoPaquete::query()
             ->select([
                 'idFactPaquete',
-                'idPuntoCarga',
-                'idProducto',
-                'Cantidad',
-                'Precio',
-                'Importe',
+                'Codigo',
+                'Descripcion',
+                'FechaCreacion',
+                'idUsuario',
+                'IdPuntoCarga',
 
             ])
-            ->when($request->idProducto, function($q, $value){
-                $q->where("idProducto", "like", "%{$value}%");
+            // ->with('facturacionCatalogoPaquetes.catalogoBienesInsumos')
+            ->when($request->Descripcion, function($q, $value){
+                $q->where("Descripcion", "like", "%{$value}%");
             })
             ->orderBy('idFactPaquete', 'desc')
             ->paginate($request->itemsPerPage ?? 10);
 
         return FactCatalogoPaqueteResource::collection($data);
     }
-
-    // falta corregir el store
     public function store(FactCatalogoPaqueteRequest $request)
     {
+        // // dd($request->all());
+        // $this->form = $request->all();
+        // $form['FechaCreacion'] = now();
         // Inicia una transacción en la conexión 'sigh'
         DB::connection('sigh')->beginTransaction();
         try {
-            // Crea una instancia de FactCatalogoPaquete y guarda los datos utilizando el método saveData
-            $FactCatalogoPaquete = new FactCatalogoPaquete();
-            $FactCatalogoPaquete->saveData(
-                $request->Codigo,
-                $request->Descripcion,
-                $request->idTipoFinanciamiento,
-                $request->FechaCreacion,
-                $request->idUsuario,
-                $request->idEstado,
-                $request->TipoPaquete,
-                $request->IdPuntoCarga
-            );
+            // Crear el registro en FactCatalogoPaquete
+            $paquete = new FactCatalogoPaquete();
+            $paquete->Codigo = $request->Codigo;
+            $paquete->Descripcion = $request->Descripcion;
+            $paquete->idTipoFinanciamiento = $request->idTipoFinanciamiento;
+            $paquete->FechaCreacion = now()->format('Y-m-d H:i:s');
+            $paquete->idUsuario = auth()->id();
+            $paquete->idEstado = $request->idEstado;
+            $paquete->TipoPaquete = $request->TipoPaquete;
+            $paquete->IdPuntoCarga = $request->IdPuntoCarga;
+            $paquete->save();
+
+            // Guardar los detalles en FacturacionCatalogoPaquetes
+            foreach ($request->Detalles as $detalle) {
+                $facturacionDetalle = new FacturacionCatalogoPaquetes();
+                $facturacionDetalle->idPuntoCarga = $detalle['idPuntoCarga'];
+                $facturacionDetalle->idProducto = $detalle['idProducto'];
+                $facturacionDetalle->Cantidad = $detalle['Cantidad'];
+                $facturacionDetalle->Precio = $detalle['Precio'];
+                $facturacionDetalle->Importe = $detalle['Importe'];
+                $facturacionDetalle->idFactPaquete = $paquete->idFactPaquete;
+                $facturacionDetalle->save();
+            }
 
             // Si todo sale bien, confirma la transacción
             DB::connection('sigh')->commit();
 
             // Devuelve el recurso de FactCatalogoPaquete como respuesta
-            return new FactCatalogoPaqueteResource($FactCatalogoPaquete);
+            return new FactCatalogoPaqueteResource($paquete);
         } catch (\Exception $e) {
             // Si hay un error, revierte la transacción
             DB::connection('sigh')->rollBack();
@@ -66,19 +87,56 @@ class FactCatalogoPaqueteController extends Controller
         }
     }
 
-
-
-    public function update(FactCatalogoPaqueteRequest $request, FactCatalogoPaquete $FactCatalogoPaquete)
+    public function update(FactCatalogoPaqueteRequest $request, $id)
     {
+        // Verifica si $id es un entero
+        if (!is_numeric($id) || intval($id) <= 0) {
+            return response()->json(['error' => 'ID inválido'], 400);
+        }
+
+        // Inicia una transacción en la conexión 'sigh'
         DB::connection('sigh')->beginTransaction();
         try {
-            // $FactCatalogoPaquete->saveData($request);
-            // return new FactCatalogoPaqueteResource($FactCatalogoPaquete);
+            // Encuentra el registro en FactCatalogoPaquete por su ID
+            $paquete = FactCatalogoPaquete::findOrFail($id);
+
+            // Actualiza el registro en FactCatalogoPaquete
+            $paquete->Codigo = $request->Codigo;
+            $paquete->Descripcion = $request->Descripcion;
+            $paquete->idTipoFinanciamiento = $request->idTipoFinanciamiento;
+            $paquete->FechaCreacion = now()->format('Y-m-d H:i:s');
+            $paquete->idUsuario = auth()->id();
+            $paquete->idEstado = $request->idEstado;
+            $paquete->TipoPaquete = $request->TipoPaquete;
+            $paquete->IdPuntoCarga = $request->IdPuntoCarga;
+            $paquete->save();
+
+            // Elimina los detalles existentes relacionados con este paquete
+            FacturacionCatalogoPaquetes::where('idFactPaquete', $id)->delete();
+
+            // Guarda los nuevos detalles en FacturacionCatalogoPaquetes
+            foreach ($request->Detalles as $detalle) {
+                $facturacionDetalle = new FacturacionCatalogoPaquetes();
+                $facturacionDetalle->idPuntoCarga = $detalle['idPuntoCarga'];
+                $facturacionDetalle->idProducto = $detalle['idProducto'];
+                $facturacionDetalle->Cantidad = $detalle['Cantidad'];
+                $facturacionDetalle->Precio = $detalle['Precio'];
+                $facturacionDetalle->Importe = $detalle['Importe'];
+                $facturacionDetalle->idFactPaquete = $paquete->idFactPaquete;
+                $facturacionDetalle->save();
+            }
+
+            // Si todo sale bien, confirma la transacción
             DB::connection('sigh')->commit();
-            return new FactCatalogoPaqueteResource($FactCatalogoPaquete);
+
+            // Devuelve el recurso actualizado de FactCatalogoPaquete como respuesta
+            return new FactCatalogoPaqueteResource($paquete);
         } catch (\Exception $e) {
+            // Si hay un error, revierte la transacción
             DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
+
+            // Devuelve un mensaje de error
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -87,17 +145,31 @@ class FactCatalogoPaqueteController extends Controller
         return new FactCatalogoPaqueteResource($FactCatalogoPaquete);
     }
 
-    public function destroy(FactCatalogoPaquete $FactCatalogoPaquete)
+    public function destroy($id)
     {
+        // Inicia una transacción en la conexión 'sigh'
         DB::connection('sigh')->beginTransaction();
+
         try {
-            $deleted = $FactCatalogoPaquete->deleteData();
-            // return response()->json(['deleted' => $deleted]);
+            // Encuentra el registro de FactCatalogoPaquete
+            $paquete = FactCatalogoPaquete::findOrFail($id);
+
+            // Elimina los detalles asociados en FacturacionCatalogoPaquetes
+            FacturacionCatalogoPaquetes::where('idFactPaquete', $paquete->idFactPaquete)->delete();
+
+            // Elimina el registro de FactCatalogoPaquete
+            $paquete->delete();
+
+            // Confirma la transacción si todo sale bien
             DB::connection('sigh')->commit();
-            return response()->json(['deleted' => $deleted]);
+
+            return response()->json(['message' => 'Registro eliminado exitosamente'], 200);
         } catch (\Exception $e) {
+            // Revierte la transacción en caso de error
             DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
+
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
+
 }

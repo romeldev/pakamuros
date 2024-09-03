@@ -1,6 +1,7 @@
 <template>
     <CDataForm dialogWidth="90rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
-        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
+        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="onSubmit">
+        <!-- @click:submit="submit" -->
         <template #title.prepend>
             <span class="headline">
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
@@ -24,10 +25,10 @@
                                 ></v-text-field>
                             </v-col>
 
-                            <!-- Descripcion -->
+                            <!-- Nombre -->
                             <v-col >
                                 <v-text-field dense outlined
-                                    label="Descripcion Fact Paquete"
+                                    label="Nombre Fact Paquete"
                                     v-model="form.Descripcion"
                                     hide-details="auto"
                                     :error="form.errors.has('Descripcion')"
@@ -38,155 +39,95 @@
                             </v-col>
                         </v-row>
 
-
                         <v-row>
-                            <!-- PuntoCarga -->
+
                             <v-col cols="10">
-                                <v-autocomplete dense outlined clearable
+                                <v-autocomplete dense outlined
+                                    :clearable="isClearable"
                                     :items="meta.PuntoCarga"
-                                    label="Punto Carga"
-                                    v-model="form.idPuntoCarga"
-
-                                    :items="PuntoCarga"
-                                    item-text="text"
-                                    item-value="value"
-
+                                    label="Tipo de Tipo Punto Carga"
+                                    v-model="form.IdPuntoCarga"
                                     hide-details="auto"
+                                    :error="form.errors.has('IdPuntoCarga')"
+                                    :error-messages="form.errors.get('IdPuntoCarga')"
                                     :loading="form.busy"
-
-                                    :error-messages="form.errors.get('idPuntoCarga')"
                                     :readonly="readonly"
-                                    @change="changeConcepto()"
+                                    @change="onPuntoCargaChange"
                                 ></v-autocomplete>
                             </v-col>
 
-                                <v-col cols="2" class="text-left" v-if="showFarmBtn"
-                                    style="display: flex; align-items: center;">
-                                    <v-btn color="info" dark rounded small @click="$refs.BuscarMedicamento.open()"
-                                    >
+                             <!-- Botón para abrir BienInsumo -->
+                            <v-col cols="2" class="text-left" v-if="showFarmBtnI && form.IdPuntoCarga === 5"
+                                style="display: flex; align-items: center;">
+                                <v-btn color="info" dark rounded small @click="openBuscarInsumo"
+                                :disabled="!form.IdPuntoCarga">
                                     <v-icon left>mdi-magnify</v-icon>
-                                        Buscar
-                                    </v-btn>
-                                    <!-- hACE REFERENCIA ALR ARCHIVO -->
-                                    <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
-                                    :closeAfterSelect="false" />
-                                </v-col>
+                                    Buscar
+                                </v-btn>
+
+                                <BuscarInsumo ref="BuscarInsumo" @select="handleBuscarInsumo"
+                                :closeAfterSelect="false" :insumospuntocarga="form.insumospuntocarga" />
+                            </v-col>
 
 
-                            <!-- de acuerdo al PuntoCarga elegido, se seleccione el prodcuto, ya sea BienInsumo o Servicio -->
+                            <v-col cols="2" class="text-left" v-if="showFarmBtn && [2, 3, 11, 20, 21, 22, 23, 2040].includes(form.IdPuntoCarga)"
+                                style="display: flex; align-items: center;">
+                                <v-btn color="info" dark rounded small @click="openBuscarMedicamento"
+                                :disabled="!form.IdPuntoCarga">
+                                    <v-icon left>mdi-magnify</v-icon>
+                                    Buscar
+                                </v-btn>
 
-                        </v-row>
-
-
-                        <!-- Detalle despues de seleccionar el producto -->
-                        <v-row>
-                            <v-col cols="12" v-if="ocultoetiquetas">
-                                <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
-                                    :readonly="readonly || disable.DetallesCant" :perPage="-1">
-                                    <template #Nombre="{ item, index }">
-                                        <span>
-                                            <strong class="primary--text">({{ item.Item ?? index + 1 }})
-                                            </strong> {{ item.Nombre }}
-                                        </span><br>
-                                        <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
-
-                                    </template>
-                                    <template #RegistroSanitario="{ item }">
-                                        <v-text-field dense hide-details="auto" class="rm-inputline"
-                                            :background-color="detailsColor" v-model="item.RegistroSanitario"
-                                            :readonly="disableDetails || readonly">
-                                        </v-text-field>
-                                    </template>
-
-
-                                    <template #actions="{ item }">
-                                        <v-btn icon @click="removeDetail(item)" x-small :disable="readonly">
-                                            <v-icon color="error">mdi-delete</v-icon>
-                                        </v-btn>
-                                    </template>
-
-                                    <template #EsPreVenta="{ item }">
-                                        <v-btn icon @click="selectItem(item)" x-small :disable="readonly">
-                                            <input type="checkbox" :checked="isSelected(item)">
-                                            <!-- <v-icon>mdi-cursor-pointer</v-icon> -->
-                                        </v-btn>
-                                    </template>
-
-                                </CSlimDataTable>
+                                <BuscarMedicamento ref="BuscarMedicamento" @select="handleBuscarMedicamento"
+                                :closeAfterSelect="false" :medicamentospuntocarga="form.medicamentospuntocarga"
+                                :IdPuntoCarga="form.IdPuntoCarga"/>  <!--  -->
                             </v-col>
                         </v-row>
-
-
-                        <v-row>
-                            <v-col cols="12" v-if="ocultoetiquetas">
-                                <v-row dense>
-                                    <v-col cols="8" v-if="ocultoetiquetas">
-                                        <b style="position: absolute;margin-top: 25px; margin-left: 30px;z-index: 999999;">{{form.cabecnom }}</b>
-                                        <!-- <v-text-field label="Cantidad" hide-details="auto" dense outlined v-model="form.Cantidad"
-                                            :disabled="disable.Cantidad" :error-messages="form.errors.get('Cantidad')">
-                                        </v-text-field> -->
-                                    </v-col>
-                                    <v-col :style="{ flex: '0 0 12.5%' }">
-                                        <v-text-field label="Cantidad" hide-details="auto" dense outlined v-model="form.Cantidad"
-                                            :disabled="disable.Cantidad" :error-messages="form.errors.get('Cantidad')">
-                                        </v-text-field>
-                                    </v-col>
-                                    <v-col cols="1">
-                                        <v-text-field label="Precio" hide-details="auto" dense outlined v-model="form.Precio"
-                                            :disabled="disable.Precio" :error-messages="form.errors.get('Precio')" disabled>
-                                        </v-text-field>
-                                    </v-col>
-
-                                    <v-col :style="{ flex: '0 0 12.5%' }">
-                                        <v-btn @click="addAll" color="primary">Agregar</v-btn>
-                                    </v-col>
-
-
-                                </v-row>
-                            </v-col>
-                        </v-row>
-
                     </v-col>
-
+                </v-row>
+                <v-row>
+                        <!-- Detalles -->
                     <v-col cols="12">
-                        <DetalleProductos :form="form.DetallesProductos" :detallePr="meta.detallePr" :form_detalle="form.Detalles" :handleChange="selectItem" />
-                    </v-col>
+                        <v-data-table dense
+                            :items="form.Detalles"
+                            :headers="headers"
+                            disable-sort
+                            disable-pagination
+                            hide-default-footer
+                        >
+                            <template v-slot:[`item.Cantidad`]="{ item }">
+                                <!-- Solo muestra el input si isCreate o isEdit es verdadero -->
+                                <template v-if="isCreate || isEdit">
+                                    <input type="number" min="1" dense outlined
+                                        v-model="item.Cantidad"
+                                        @input="updateImporte(item)" style="width: 50px;"
+                                    >
+                                </template>
+                                <!-- Muestra un texto o un elemento de solo lectura si no está en modo creación o edición -->
+                                <template v-else>
+                                    {{ item.Cantidad }}
+                                </template>
+                            </template>
+                            <template v-slot:[`item.Importe`]="{ item }">
+                                <span>{{ (item.Cantidad * item.Precio).toFixed(2) }}</span>
+                            </template>
 
+                            <template v-slot:[`item.Acciones`]="{ item }" >
+                                <v-btn class="error" small @click="removeDetalle(item)"><v-icon small>mdi-delete</v-icon></v-btn>
+                            </template>
+                        </v-data-table>
+                    </v-col>
                 </v-row>
             </v-card-text>
-
-            <v-card-actions>
-                <v-spacer />
-                <v-btn text color="primary"
-                    v-if="action=='create'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
-                    Agregar
-                </v-btn>
-                <v-btn text color="success"
-                    v-if="action=='edit'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
-                    Modificar
-                </v-btn>
-                <v-btn text color="error"
-                    v-if="action=='delete'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
-                    Eliminar
-                </v-btn>
-            </v-card-actions>
         </template>
     </CDataForm>
 </template>
 
 <script>
-import { mapActions, mapState } from "vuex";
+
 import BuscarMedicamento from './BuscarMedicamento.vue'
-import DetalleProductos from './DetalleProductos.vue'
+import BuscarInsumo from './BuscarInsumo.vue'
+import Moment from 'moment'
 export default {
 
     props: {
@@ -194,107 +135,71 @@ export default {
             type: Boolean,
             default: true,
         },
-        // tipoPrecioNiNs: {
-        //     type: Number,
-        // }
     },
-
+    //ULTIMO CAMBIO
     components: {
         BuscarMedicamento,
-        DetalleProductos,
+        BuscarInsumo,
     },
 
+    data() {
+    return{
+        disabledForm: true,
+        ocultoetiquetas: true,
+        title: "FACTURA CATALOGO PAQUETE",
+        dialog: false,
+        saving: false,
+        loading: false,
+        apiResource: "/common/factcatalogopaquete",
 
 
-    data: () => ({
+        action: null,
 
-    disabledForm: true,
-    ocultoetiquetas: true,
-    title: "FACTURA CATALOGO PAQUETE",
-    dialog: false,
-    saving: false,
-    action: "create",
-    apiUrl: "/common/factcatalogopaquete",
+        meta: {
+                PuntoCarga: [],
+            },
 
-    selectedItem: null,
-    meta: [],
-    detalleProductos: [],
-    metaLoaded: false,
+        loadingMeta: false,
+        loadedMeta: false,
 
-    form: new Form({
-        idInventario: null,
-    // idProducto: 684,
-    // Cantidad: 2,
-    Cantidad:null,
-    idProducto:null,
-    Nombre: null,
-    idUsuario:738,
-    numeroInventario:null,
-    // FechaCreacion: Moment().format('YYYY-MM-DD HH:mm:ss'),
-    FechaCreacion: Moment().format('Y-m-d H:i'),
-    // FechaCreacion: Moment().format('d-m-Y'),
-    //   FechaCreacion: null,
-    // FechaCierre: Moment().format('Y-m-d H:i'),
-            // FechaCierre: Moment().format('Y-m-d H:i'),
-            // FechaModificacion: Moment().format('Y-m-d H:i'),
-    // FechaVencimiento: Moment().format('Y-m-d H:i'),
+        form: new Form({
+            idFactPaquete: null,
+            Codigo: null,
+            Descripcion: null,
 
 
+            IdPuntoCarga: null, //debe ser solo para tabla FactCatalogoPaquete como IdPunto's'Carga
+            medicamentospuntocarga: [],
+            insumospuntocarga: [],
 
+            Detalles: [],
 
-        idAlmacen:null,
-        idEstadoInventario:1,
-        idTipoInventario:null,
-        idFarmNIFDefault:null,
-        estadoI:null,
-        cabecnom:null,
-        idProductoSeleccionado:null,
+            idTipoFinanciamiento: 1, //tabla 01
+            FechaCreacion: null, //TABLA 01
+            idUsuario: null,
+            idEstado: -1,
+            TipoPaquete: 2,
 
-    //  IdAlmacenDestino: null,
-    // TipoSalidaBienInsumo: null,
-    // RegistroSanitario: null,
+        }),
 
-    // FechaVencimiento: null,
-    //  IdTipoSalidaBienInsumo: null,
-        idTipoSalidaBienInsumo: null,
+        headers: [
 
-        //PrecioDistribucion: null,
-        IdTipoConcepto: null,
-
-        Detalles: [],
-
-        TipoPrecioNiNs: null,
-        EsUnaDonacionOestrategico: null,
-        Total: 0,
-        DetallesProductos: []
-    }),
-
-    detallePr: [],
-    readonly: false,
-    disable: new Form({
-    // IdAlmacenDestino: false,
-        idAlmacen: false,
-        IdTipoConcepto: false,
-        Detalles: false,
-        DetallesCant: false,
-        DetallesHeaderAdd: false,
-    })
-
-    }),
-
-    computed: {
-        respHeaders() {
-            let headers = [
-                { text: 'Seleccionar', value: 'EsPreVenta', sortable: false, "width": "5rem"  },
               //  { text: '', value: 'select', width: 40 },
-                { text: "Código", value: "codigo", sortable: false, "width": "10rem" },
+                { text: "Pto Carga", value: "idPuntoCarga", sortable: false, "width": "6rem" }, //PARA DETALLES
+                { text: "Código", value: "idProducto", sortable: false, "width": "6rem" },
                 { text: "Nombre Producto", value: "nombreProducto", sortable: false },
-                { text: "Precio", value: "Precio Unitario", sortable: false, "width": "10rem" },
-             //   { text: "Tipo Salida", value: "TipoSalida", sortable: false, "width": "10rem" },
-              //  { text: "Precio", value: "PrecioDistribucion", sortable: false, "width": "5rem" },
-                { text: "Eliminar", value: "actions", sortable: false, "width": "24px" }
-            ];
-            return headers;
+                { text: "Cantidad", value: "Cantidad", sortable: false, "width": "4rem" },
+                { text: "Precio", value: "Precio", sortable: false, "width": "6rem" },
+                { text: "Importe", value: "Importe", sortable: false, "width": "6rem" },
+                { text: "", value: "Acciones", sortable: false, "width": "30px" }
+            ],
+        }
+    },
+    computed: {
+
+        isClearable() {
+            // Deja de ser clearable si está en modo solo lectura
+            return !this.readonly;
         },
         readonly() {
             return ['delete', 'show'].includes(this.action)
@@ -302,25 +207,57 @@ export default {
         isCreate() {
             return this.action === 'create';
         },
+        isEdit() {
+            return this.action === 'edit';
+        },
+        isDelete() {
+            return this.action === 'delete';
+        },
         icon() {
             return this.action === 'create' ? 'mdi-table' : 'mdi-table';
         },
         showFarmBtn() {
-            return this.isCreate
+            return this.isCreate || this.isEdit
         },
-
-
+        showFarmBtnI() {
+            return this.isCreate || this.isEdit
+        },
     },
 
     methods: {
 
+        openBuscarMedicamento() {
+            this.$refs.BuscarMedicamento.open()
+        },
+        openBuscarInsumo() {
+            this.$refs.BuscarInsumo.open()
+        },
+        removeDetalle(item) {
+            // Verifica si se puede eliminar el ítem
+            if (this.isCreate || this.isEdit) {
+                // Encuentra el índice del item en el array Detalles
+                const index = this.form.Detalles.indexOf(item);
+
+                // Si el item existe en el array, elimínalo usando splice
+                if (index > -1) {
+                    this.form.Detalles.splice(index, 1);
+                    this.$toast('error', 'Registro eliminado'); // Mensaje de confirmación
+                }
+            } else {
+                // Mensaje de advertencia si no está en modo creación o edición
+                this.$toast('warning', 'No tienes permiso para eliminar');
+            }
+        },
+        updateImporte(item) {
+            // Recalcula el importe multiplicando cantidad por precio unitario
+            item.Importe = item.Cantidad * item.Precio;
+        },
         clearForm() {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
-           // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
-           this.form.idAlmacen = this.idFarmNIFDefault;
         },
+
 
         async open({action, item=null}) {
             this.form.clear()
@@ -336,64 +273,112 @@ export default {
             }
         },
 
-        // isCreate() {
-        //     return this.action === 'create';
+        //--------------------------
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getPuntoCargaForm',
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
+
+                console.log(this.meta)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+        //--------------------------
+
+
+        // onPuntoCargaChange(value) {
+        //     this.clearDetalles();
+        //     if (!value) {
+        //         // Si el valor es null o vacío, vacía los detalles
+        //         this.clearDetalles();
+        //     }
         // },
+        onPuntoCargaChange(value) {
+            // Verifica si estamos en modo edición y si hay detalles
+            if (this.isEdit && this.form.Detalles.length > 0) {
+                // Captura el idPuntoCarga del primer detalle
+                const currentPuntoCarga = this.form.Detalles[0].idPuntoCarga;
 
-        async changeConcepto() {
-            this.form.idAlmacen  = this.form.IdTipoConcepto;
-
-            this.clearByConcepto();
-            //if (!this.form.IdTipoConcepto) return;
-            if (!this.form.IdTipoConcepto) return;
-            if (!this.concepto) return;
-            let item = this.concepto;
-            this.disable.Detalles = false;
-            this.form.DocumentoIdTipo = item.DocumentoId;
-            this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;
-            await this.getAlmacenesByConcept();
-            /**PRODUCTOS*/
-            this.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
-        },
-        openBuscarProducto() {
-        if (this.form.idPuntoCarga) {
-            this.$refs.BuscarProducto.open();
-        }
+                // Asegúrate de que ambos valores sean números antes de comparar
+                if (Number(currentPuntoCarga) === Number(value)) {
+                    return; // Si son iguales, no hacemos nada
+                }
+            }
+            // Si no estamos en modo edición o los valores son diferentes, limpia los detalles
+            this.clearDetalles();
         },
 
-        async handleBuscarMedicamento({ item }) {
-            this.disable.DetallesHeaderAdd = true;
-            this.form.idTipoSalidaBienInsumo = this.idTipoSalidaBienInsumo;
-            let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
-           //let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
-          //  if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
-          if (this.form.Detalles.find(x => x.codigo === item.codigo)) return;
-            this.form.Detalles.push({
-             //   IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
-                Nombre: item.nombreProducto,
-               // Nombre: item.Descripcion,
-                codigo: item.codigo,
-                nombreProducto: item.nombreProducto,
-                Cantidad: item.Cantidad,
-                Precio: item.Precio,
+        clearDetalles() {
+            this.form.Detalles = [];
+        },
+
+        handleBuscarMedicamento(item) {
+
+            const puntocargaigual = this.form.Detalles.some(detalle =>
+                detalle.idPuntoCarga !== item.idPuntoCarga //PARA Detalles
+            );
+            // Verificar si el SERVICIO ya está en el array Detalles
+            const existe = this.form.Detalles.some(detalle =>
+                detalle.idProducto === item.idProducto
+            );
+
+
+            // Si el SERVICIO N1 elegido es de un PuntoCarga, mostrar un mensaje y no agregarv uno diferente
+            if (puntocargaigual) {
+                this.$toast('warning', 'El servicio debe ser del mismo Punto Carga');
+                return; // Detener la ejecución para no agregar otro
+            }
+            else if (existe) {
+                this.$toast('warning', 'El servicio ya está agregado');
+                return; // Detener la ejecución para no agregar el duplicado
+            }
+
+                this.form.Detalles.push({
+                idPuntoCarga: item.idPuntoCarga, //PARA DETALLES
                 idProducto: item.idProducto,
-              //  IdProducto: item.IdProducto,
-              //  PrecioDistribucion: item.PrecioDistribucion,
+                nombreProducto: item.nombreProducto,
+                Precio: item.Precio,
+
                 Cantidad: 0,
-                 // Cantidad: item.Cantidad,
-              //  TipoSalida:item.TipoSalida,
-                tipoSalida:item.tipoSalida,
-              //  Cantidad: item.Cantidad,
-                Total: 0,
+                Importe: item.Importe,
             });
-            // let tt = await this.select(item.PrecioDistribucion);
-                console.log('---->',item);
-            // this.form.IdTipoSalidaBienInsumo = item.TipoSalida
-            // this.form.PrecioDistribucion = item.PrecioDistribucion
+
+            this.$toast('info', 'Servicio agregado')
         },
+        handleBuscarInsumo(item) {
+            // Verificar si el insumo ya está en el array Detalles
+            const existe = this.form.Detalles.some(detalle =>
+                detalle.idProducto === item.idProducto
+            );
 
+            // Si el insumo ya existe, mostrar un mensaje y no agregarlo
+            if (existe) {
+                this.$toast('warning', 'El insumo ya está agregado');
+                return; // Detener la ejecución para no agregar el duplicado
+            }
 
+            // Si no existe, agregar el nuevo insumo
+            this.form.Detalles.push({
+                idPuntoCarga: item.idPuntoCarga,
+                idProducto: item.idProducto,
+                nombreProducto: item.nombreProducto,
+                Precio: item.Precio,
+                Cantidad: 0,
+                Importe: item.Importe,
+            });
 
+            // Mostrar mensaje de éxito
+            this.$toast('info', 'Insumo agregado');
+        },
 
 
         closeForm() {
@@ -403,23 +388,6 @@ export default {
             this.tab = 'tab-1';
         },
 
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = {
-                    service: 'getMetaFacturaCatalogoPaquetesForm',
-                }
-                const {data} = await this.form.get('/common', {params})
-                this.meta = data.data
-                this.loadedMeta = true
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Error al obtener los meta datos')
-            } finally {
-                this.loadingMeta = false
-            }
-        },
-
         async onSubmit() {
             try {
                 this.saving = true
@@ -427,6 +395,8 @@ export default {
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.idFactPaquete}`
+
+                // console.log('alerta', method, url)
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
@@ -439,13 +409,19 @@ export default {
                     this.$toast('info', 'Factura Catalogo Paquete eliminado!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
-                this.close()
+                this.closeForm()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
         },
-    }
+    },
+    mounted() {
+    // Inicializar Importe para cada item al cargar el componente
+    this.form.Detalles.forEach(item => {
+      this.updateImporte(item);
+    });
+  }
 }
 </script>

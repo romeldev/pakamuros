@@ -267,7 +267,7 @@ export default {
         }),
 
         detallePr: [],
-        readonly: false,
+        // readonly: false,
         disable: new Form({
            // IdAlmacenDestino: false,
             idAlmacen: false,

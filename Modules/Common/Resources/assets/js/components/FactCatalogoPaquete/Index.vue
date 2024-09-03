@@ -13,6 +13,7 @@
 <script>
 
 import ResourceForm from './FactCatalogoPaqueteForm.vue'
+// import ResourceForm from './CrearPaquete.vue'
 import ResourceList from './FactCatalogoPaqueteList.vue'
 
 export default {

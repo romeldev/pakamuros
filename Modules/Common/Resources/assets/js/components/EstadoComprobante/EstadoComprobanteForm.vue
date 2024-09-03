@@ -62,7 +62,7 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-  </template>
+</template>
 
 <script>
 
@@ -70,19 +70,19 @@ export default {
   data() {
     return {
         icon: 'mdi-marker-check',
-      title: 'Caja Estado de Comprobante',
-      apiResource: '/common/estadocomprobante',
-      dialog: false,
-      saving: false,
-      loading: false,
+        title: 'Caja Estado de Comprobante',
+        apiResource: '/common/estadocomprobante',
+        dialog: false,
+        saving: false,
+        loading: false,
 
-      form: new Form({
-        id: null,
-        descripcion: null,
-      }),
-      action: null,
-      loadingMeta: false,
-      loadedMeta: false,
+        form: new Form({
+            id: null,
+            descripcion: null,
+        }),
+        action: null,
+        loadingMeta: false,
+        loadedMeta: false,
 
     };
   },

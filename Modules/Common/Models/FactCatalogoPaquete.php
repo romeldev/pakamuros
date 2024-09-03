@@ -3,11 +3,13 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 
+// Tabla 01. Inputs de codigo y descripcion de paquete
 class FactCatalogoPaquete extends ModelSIGH
 {
     // Especificar la tabla asociada a este modelo
-    protected $table = 'SIGH.dbo.FacturacionCatalogoPaquetes';
+    protected $table = 'SIGH.dbo.FactCatalogoPaquete';
 
     // Especificar el nombre de la clave primaria si no es "id"
     protected $primaryKey = 'idFactPaquete';
@@ -29,70 +31,24 @@ class FactCatalogoPaquete extends ModelSIGH
         'IdPuntoCarga',
 
     ];
-
-    protected $casts = [
-        'idTipoFinanciamiento' => 'integer',
-        'idUsuario' => 'integer',
-        'idEstado' => 'integer',
-        'TipoPaquete' => 'integer',
-        'IdPuntoCarga' => 'integer',
-
-    ];
-
-    public function scopeDisplaySelect($builder)
-    {
-        return $builder->get()->transform(function ($item) {
-            return [
-                'value' => $item->idFactPaquete,
-                'text'  => $item->Codigo
-            ];
-        });
-    }
-    public function saveDaSDta($descripcion)
-    {
-        // Asigna la descripción al modelo
-        $this->descripcion = $descripcion;
-
-        // Guarda el modelo (esto maneja tanto la creación como la actualización)
-        $this->save();
-
-        return $this;
-    }
-
-    public function saveData($Codigo, $Descripcion, $idTipoFinanciamiento, $FechaCreacion, $idUsuario, $idEstado, $TipoPaquete, $IdPuntoCarga)
-    {
-
-
-        $this->Codigo = $Codigo;
-        $this->Descripcion = $Descripcion;
-
-        $this->idTipoFinanciamiento = $idTipoFinanciamiento;
-
-        $this->FechaCreacion = $FechaCreacion;
-
-        $this->idUsuario = $idUsuario;
-        $this->idEstado = $idEstado;
-        $this->TipoPaquete = $TipoPaquete;
-        $this->IdPuntoCarga = $IdPuntoCarga;
-
-        $this->save();
-
-        return $this;
-    }
-
-    public function deleteData()
-    {
-        return $this->delete();
-        return true;
-    }
-
-
-    // public function tipoComprobante()
+    //Para enlazar con el usuario logueado
+    // public function usuario()
     // {
-    //     return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante', 'id');
+    //     return $this->belongsTo(User::class, 'idUsuario');
     // }
-    // public function cajaCaja()
-    // {
-    //     return $this->belongsTo(CajaCaja::class, 'IdCajaCaja', 'idcaja');
-    // }
+
+    public function puntoCarga()
+    {
+        return $this->belongsTo(FactPuntoCarga::class, 'IdPuntoCarga', 'IdPuntoCarga');
+    }
+
+    public function facturacionCatalogoPaquetes()
+    {
+        return $this->hasMany(FacturacionCatalogoPaquetes::class, 'idFactPaquete', 'idFactPaquete');
+    }
+    public function catalogoBienesInsumos()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'IdProducto', 'IdProducto');
+    }
+
 }
