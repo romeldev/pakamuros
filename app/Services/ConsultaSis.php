@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\SIGH\Models\Common\Auditoria;
 use Carbon\Carbon;
 
 use Illuminate\Support\Facades\Http;
@@ -123,6 +124,8 @@ class ConsultaSis {
         try {
             $response = $this->fetch($this->url, $body, $headers);
             $httpCode = $response['status'];
+            
+            Auditoria::AgregarV(auth()->id(), Auditoria::CONSULTAR, 2, 'CONSULTA_SIS', NULL, deviceName(), $nroDocumento);
 
             if($httpCode===200){
                 $xml = $response['data'];
@@ -146,7 +149,7 @@ class ConsultaSis {
         } catch (\Exception $e) {
             return [
                 'success' => false,
-                'error' => $e->getMessage(),
+                'message' => $e->getMessage(),
             ];
         }
 
