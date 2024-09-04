@@ -59,6 +59,9 @@
                                     </label>
                                   </div>
                                 </div>
+                               
+                                
+                            
 
                     </v-col>
 
@@ -251,7 +254,7 @@ export default {
                 Peso: null,
                 Talla: null,
                 SatO2: null,
-                // CondicionMaterna: null,
+                CondicionMaterna: null,
                 IdCondicionMaterna: null,
                 EsGestante: null,
                 Pab: null,
@@ -295,6 +298,20 @@ export default {
 
         esmasculino() {
       return this.paciente.Sexo === 'Masculino';
+    },
+    condicionMaternaModel() {
+        if (this.action === 'create') {
+            return this.paciente.IdCondicionMaterna;
+        } else {
+            return this.form.CondicionMaterna;
+        }
+    },
+    setCondicionMaterna(value) {
+        if (this.action === 'create') {
+            this.paciente.IdCondicionMaterna = value;
+        } else {
+            this.form.CondicionMaterna = value;
+        }
     },
     
   
@@ -422,23 +439,23 @@ export default {
 
             if (esmasculino) {
                 this.isdisabled = true; // deshabilita
-                this.paciente.IdCondicionMaterna = 0; // Marca "No" por defecto
-                this.paciente.EsGestante = 0; // No es gestante por defecto para masculinos
+                this.form.CondicionMaterna = 0; // Marca "No" por defecto
+                this.form.CondicionMaterna= 0; // No es gestante por defecto para masculinos
             } else {
                 let IdCondicionMaterna = this.paciente.IdCondicionMaterna;
 
                 if (IdCondicionMaterna === 1) {
                     this.isdisabled = true; // deshabilita
-                    this.paciente.EsGestante = 1; // Es gestante
+                    this.form.CondicionMatern = 1; // Es gestante
                 } else if (IdCondicionMaterna === 0) {
                     this.isdisabled = false; // habilita
-                    this.paciente.EsGestante = 0; // No es gestante
+                    this.form.CondicionMaterna  = 0; // No es gestante
                 } else if (IdCondicionMaterna === 2) {
                     this.isdisabled = true; // deshabilita
-                    this.paciente.EsGestante = 0; // Condición "Puérpera", no es gestante
+                    this.form.CondicionMaterna = 0; // Condición "Puérpera", no es gestante
                 } else {
                     this.isdisabled = false; // habilita6
-                    this.paciente.EsGestante = null; // Condición materna no definida
+                    this.form.CondicionMaterna = null; // Condición materna no definida
                 }
        
             }
@@ -482,7 +499,7 @@ export default {
                     this.form.Talla = item.TriajeTalla
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
-                    //this.form.CondicionMaterna = item.CondicionMaterna
+                    this.form.CondicionMaterna = item.CondicionMaterna
                     this.form.Pab = item.TriajePab
 
                     //console.log('obtengodatosform------>',this.form);
@@ -497,23 +514,23 @@ export default {
 
                     if (esmasculino) {
                         this.isdisabled = true; // deshabilita
-                        this.paciente.IdCondicionMaterna = 0; // Marca "No" por defecto
-                        this.paciente.EsGestante = 0; // No es gestante por defecto para masculinos
+                        this.form.CondicionMaterna = 0; // Marca "No" por defecto
+                        this.form.CondicionMaterna = 0; // No es gestante por defecto para masculinos
                     } else {
                         let IdCondicionMaterna = this.paciente.IdCondicionMaterna;
 
                         if (IdCondicionMaterna === 1) {
                             this.isdisabled = true; // deshabilita
-                            this.paciente.EsGestante  = 1; // Es gestante
+                            this.form.CondicionMaterna  = 1; // Es gestante
                         } else if (IdCondicionMaterna === 0) {
                             this.isdisabled = false; // habilita
-                            this.paciente.EsGestante  = 0; // No es gestante
+                            this.form.CondicionMaterna = 0; // No es gestante
                         } else if (IdCondicionMaterna === 2) {
                             this.isdisabled = true; // deshabilita
-                            this.paciente.EsGestante  = 0; // Condición "Puérpera", no es gestante
+                            this.form.CondicionMaterna  = 0; // Condición "Puérpera", no es gestante
                         } else {
                             this.isdisabled = false; // habilita6
-                            this.paciente.EsGestante  = null; // Condición materna no definida
+                            this.form.CondicionMaterna  = null; // Condición materna no definida
                         }
                  
                     }                  
@@ -558,7 +575,7 @@ export default {
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
 
-                this.form.IdCondicionMaterna = this.paciente.IdCondicionMaterna;
+                // this.form.IdCondicionMaterna = this.paciente.IdCondicionMaterna;
                 
                 this.saving = true
                 this.form.clear()
