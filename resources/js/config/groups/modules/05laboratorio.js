@@ -22,6 +22,12 @@ export default {
             to: { name: "examen-plantillas" },
             clave: "LabPlantillas",
         },
+        {
+            icon: "mdi-clipboard-check-outline",
+            title: "Examenes",
+            to: { name: "lab.plantilla.examen" },
+            clave: "LabPlantillas",
+        },
         // {
         //     icon: "mdi-test-tube",
         //     title: "Pruebas",

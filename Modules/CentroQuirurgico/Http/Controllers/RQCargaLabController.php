@@ -5,24 +5,23 @@ namespace Modules\CentroQuirurgico\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\CentroQuirurgico\Http\Requests\RQCardioRequest;
-use Modules\CentroQuirurgico\Http\Resources\RQSeguimientoListResource;
 use Modules\CentroQuirurgico\Http\Resources\RQCardioShowResource;
-use Modules\CentroQuirurgico\Models\RQExameneLaboratorio;
-use Modules\CentroQuirurgico\Models\RQOtro;
+use Modules\CentroQuirurgico\Http\Resources\RQCargaLabListResource;
+use Modules\CentroQuirurgico\Models\RQCargaLab;
 
 class RQCargaLabController extends Controller
 {
     public function index(Request $request)
     {
-        // return RQExameneLaboratorio::ge
+        $records = $this->getData($request)->paginate($request->per_page ?? 10);
+        return RQCargaLabListResource::collection($records);
     }
 
-    public function store(RQCardioRequest $request)
+    public function store(Request $request)
     {
         try {
             DB::beginTransaction();
-            $record = (new RQOtro())->saveData($request->all());
+            $record = (new RQCargaLab())->saveData($request->all());
             DB::commit();
             return response()->json(['message' => 'Registro creado con éxito'], 201);
         } catch (\Throwable $th) {
@@ -31,12 +30,12 @@ class RQCargaLabController extends Controller
         }
     }
 
-    public function show(RQOtro $seguimiento)
+    public function show(RQCargaLab $seguimiento)
     {
         return response()->json(RQCardioShowResource::make($seguimiento));
     }
 
-    public function update(Request $request, RQOtro $seguimiento)
+    public function update(Request $request, RQCargaLab $seguimiento)
     {
         try {
             DB::beginTransaction();
@@ -49,14 +48,10 @@ class RQCargaLabController extends Controller
         }
     }
 
-    public function destroy(RQOtro $seguimiento)
+    public function destroy(RQCargaLab $seguimiento)
     {
         try {
             DB::beginTransaction();
-            $seguimiento->fisico()->delete();
-            $seguimiento->laboratorio()->delete();
-            $seguimiento->antecedente()->delete();
-            $seguimiento->delete();
             DB::commit();
             return response()->json(['message' => 'Registro eliminado con éxito'], 201);
         } catch (\Throwable $th) {
@@ -65,31 +60,16 @@ class RQCargaLabController extends Controller
         }
     }
 
-    public function export(RQOtro $seguimiento, $format)
-    {
-        dd($seguimiento->toArray());
-        $data = RQCardioShowResource::make($seguimiento);
-        return $data;
-    }
-
     private function getData($request)
     {
-        $query = RQOtro::with([
-            'Tipo',
-            'Paciente',
-            'EspecialidadMedica',
-            'EspecialidadQX',
-            'Diagnostico',
-            'Procedimiento',
-            'TipoRiesgo'
-        ]);
+        $query = RQCargaLab::query();
 
-        isset($request->fechaInicio) && $query->whereDate('created_at', '>=', $request->fechaInicio);
-        isset($request->fechaFin) && $query->whereDate('created_at', '<=', $request->fechaFin);
-        isset($request->idCuenta) && $query->where('IdCuenta', $request->idCuenta);
-        isset($request->hc) && $query->whereHas('Paciente', function ($q) use ($request) {
-            $q->where('NroDocumento', 'like', "%$request->hc%");
-        });
+        // isset($request->fechaInicio) && $query->whereDate('created_at', '>=', $request->fechaInicio);
+        // isset($request->fechaFin) && $query->whereDate('created_at', '<=', $request->fechaFin);
+        // isset($request->idCuenta) && $query->where('IdCuenta', $request->idCuenta);
+        // isset($request->hc) && $query->whereHas('Paciente', function ($q) use ($request) {
+        //     $q->where('NroDocumento', 'like', "%$request->hc%");
+        // });
         return $query;
     }
 }

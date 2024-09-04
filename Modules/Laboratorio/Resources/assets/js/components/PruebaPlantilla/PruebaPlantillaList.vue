@@ -64,7 +64,7 @@ export default {
             Descripcion: null,
         }),
         headers: [
-            { text: "Id", value: "IdPrueba" },
+            { text: "Id", value: "IdPruebaPlantilla" },
             { text: "CodigoInterno", value: "CodigoInterno" },
             { text: "Descripción", value: "Descripcion" },
             { text: "Medida", value: "Medida" },

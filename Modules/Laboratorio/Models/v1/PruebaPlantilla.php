@@ -3,15 +3,43 @@
 namespace Modules\Laboratorio\Models\v1;
 
 use App\Models\Auditoria;
+use App\Models\ModelBase;
 
-class PruebaPlantilla extends Prueba
+class PruebaPlantilla extends  ModelBase
 {
-    protected static function booted()
-    {
-        static::addGlobalScope('LabPruebaPlantilla', function ($query) {
-            $query->where('EsPlantilla', 1);
-        });
-    }
+
+    protected $table = 'LabPruebaPlantillas';
+    protected $primaryKey = 'IdPruebaPlantilla';
+
+    protected $fillable = [
+        'Descripcion',
+        'Orden',
+        'Medida',
+        'TieneValorReferencial',
+        'EsPlantilla',
+        'TipoValorReferencial',
+        'MinimoValorReferencial',
+        'MaximoValorReferencial',
+        'Metodo',
+        'TipoCampo',
+        'DatosCombo',
+        'TieneValRefDet',
+        'ValRefDet',
+        'Adicional',
+        'ClaveInterfazado',
+        'CodigoInterno',
+        // 'IdPruebaMigrada', --solo en la migración
+    ];
+
+    protected $casts = [
+        'DatosCombo' => 'array',
+        'TieneValorReferencial' => 'boolean',
+        'EsPlantilla' => 'boolean',
+        'MinimoValorReferencial' => 'double',
+        'MaximoValorReferencial' => 'double',
+        'TieneValRefDet' => 'boolean',
+        'ValRefDet' => 'array',
+    ];
 
     public function scopeHaveExamenPlantilla($query)
     {
@@ -20,8 +48,18 @@ class PruebaPlantilla extends Prueba
         });
     }
 
+    public function scopeWhereDescripcion($query, $description)
+    {
+        return $query->whereRaw("Descripcion COLLATE Latin1_General_CI_AI LIKE ?", ["$description"]);
+    }
+
     public function examenesPlantillas(){
-        return $this->hasManyThrough(ExamenPlantilla::class, ExamenPlantillaPrueba::class, 'IdPrueba', 'IdExamenPlantilla', 'IdPrueba', 'IdExamenPlantilla');
+        return $this->belongsToMany(ExamenPlantilla::class, 'LabExamenPlantillaPruebaPlantilla', 'IdPruebaPlantilla', 'IdExamenPlantilla');
+    }
+
+    public function pruebas()
+    {
+        return $this->hasMany(Prueba::class, 'clave_p', 'IdPrueba');
     }
 
     public function scopeDisplaySelect()
@@ -73,25 +111,23 @@ class PruebaPlantilla extends Prueba
         $this->Orden = $data['Orden'];
         $this->Medida = $data['Medida'];
         $this->TieneValorReferencial = $data['TieneValorReferencial'];
-        $this->EsPlantilla = true;
         $this->TipoValorReferencial = $data['TipoValorReferencial'];
         $this->MinimoValorReferencial = $data['MinimoValorReferencial'];
         $this->MaximoValorReferencial = $data['MaximoValorReferencial'];
         $this->Metodo = $data['Metodo'];
         $this->TipoCampo = $data['TipoCampo'];
         $this->DatosCombo = $data['DatosCombo'];
-        $this->clave_p = $data['ClaveP'];
-        $this->tiene_val_ref_det = $data['TieneValRefDet'];
-        $this->val_ref_det = $data['ValRefDet'];
+        $this->TieneValRefDet = $data['TieneValRefDet'] ?? false;
+        $this->ValRefDet = $data['ValRefDet'];
         $this->ClaveInterfazado = $data['ClaveInterfazado'];
         $this->CodigoInterno = $data['CodigoInterno'];
         $action = 'Registrar';
-        if ($this->IdPrueba) {
+        if ($this->IdPruebaPlantilla) {
             $action = 'Actualizar';
         }
 
         $this->save();
-        Auditoria::Registrar(auth()->id(), 'Pruebas', $action, $this->IdPrueba, 'Plantilla');
+        Auditoria::Registrar(auth()->id(), 'Pruebas', $action, $this->IdPruebaPlantilla, 'Plantilla');
         return $this;
     }
 }

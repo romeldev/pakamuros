@@ -21,6 +21,7 @@ use Modules\Laboratorio\Http\Resources\v1\ExamenResource;
 use Modules\Laboratorio\Http\Resources\v1\OrdenResultResources;
 use Modules\Laboratorio\Models\v1\Area;
 use Modules\Laboratorio\Models\v1\Examen;
+use Modules\Laboratorio\Models\v1\ExamenPlantilla as V1ExamenPlantilla;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Laboratorio\Models\v1\PruebaPlantilla;
 use Modules\Laboratorio\Models\VPruebas;
@@ -146,5 +147,10 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
-
+    private function getMetaCRUDExamenPlantilla(){
+        $meta['areas'] = Area::DisplaySelect();
+        $meta['parents'] = V1ExamenPlantilla::where('child', false)->DisplaySelect();
+        $meta['customViews'] = V1ExamenPlantilla::customViewsOpt();
+        return response()->json($meta);
+    }
 }

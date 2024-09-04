@@ -160,7 +160,7 @@ export default {
         action: "create",
         meta: [],
         form: new Form({
-            IdPrueba: null,
+            IdPruebaPlantilla: null,
             Descripcion: null,
             Metodo: null,
             Medida: null,
@@ -282,7 +282,7 @@ export default {
         async submit() {
             try {
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?")) return;
-                this.form.id = this.form.IdPrueba;
+                this.form.id = this.form.IdPruebaPlantilla;
                 let { data } = await this.form.req(this.apiUrl, this.action);
                 this.$emit("event:success", data);
                 this.$toast2('success', "Operación realizada con éxito");

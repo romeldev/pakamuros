@@ -84,5 +84,6 @@ Route::group(['prefix' => 'lab', 'middleware' => 'auth', 'namespace' => 'v1'], f
     //PLANTILLAS
     Route::group(['prefix' => 'plantilla'], function () {
         Route::apiResource('prueba', 'PruebaPlantillaController')->only(['index', 'show', 'store', 'update', 'destroy']);
+        Route::apiResource('examen', 'ExamenPlantillaController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['examen' => 'examen']);
     });
 });
