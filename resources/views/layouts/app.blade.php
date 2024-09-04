@@ -17,6 +17,7 @@
 
 
     {{-- <link rel="icon" href="{{asset('img/logo-pakamuros3.jpg')}}" type="image/jpg"> --}}
+    <link rel="icon" href="{{asset('img/favicon.ico')}}" type="image/x-icon">
 
 
     <link rel="stylesheet" media="screen" href="{{ asset('particles/css/style.css') }}">
