@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link href="{{ asset('css/fua.css') }}" rel="stylesheet">
-</head>
-<body>
+
 <table>
     <tr>
         <td colspan="1" width="40%"></td>
@@ -100,5 +92,3 @@
         <td colspan="1" class="br"></td>
     </tr>
 </table>
-</body>
-</html>

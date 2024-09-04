@@ -611,3 +611,31 @@ function hasRol($search){
 function isMedico(){
     return Medico::where('IdEmpleado',auth()->id())->first();
 }
+
+
+function cssInline($file, $isPublicPath=true)
+{
+    $path = $isPublicPath ? public_path($file) : $file;
+    // $path = realpath($path);
+    if (file_exists($path)) {
+        // $path = realpath($path);
+        $content = file_get_contents($path);
+        return "<style>{$content}</style>";
+    }else {
+        return "";
+    }
+}
+
+function imgInline($file, $isPublicPath=true)
+{
+    $path = $isPublicPath ? public_path($file) : $file;
+
+    if(file_exists($path)){
+        $type = pathinfo($path, PATHINFO_EXTENSION);
+        $data = file_get_contents($path);
+        $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
+        return $base64;
+    }else {
+        return "";
+    }
+}
