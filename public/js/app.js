@@ -103926,9 +103926,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     };
   },
   computed: _objectSpread(_objectSpread({
-    esmasculino: function esmasculino() {
-      return this.paciente.Sexo === 'Masculino';
-    },
+    // esmasculino() {
+    //   return this.paciente.Sexo === 'Masculino';
+    // },
     condicionMaternaModel: function condicionMaternaModel() {
       if (this.action === 'create') {
         return this.paciente.IdCondicionMaterna;
@@ -104067,27 +104067,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD');
       console.log('busco paciente--->', paciente);
       var esmasculino = paciente.Sexo === 'Masculino';
-      if (esmasculino) {
-        this.isdisabled = true; // deshabilita
-        this.form.CondicionMaterna = 0; // Marca "No" por defecto
-        this.form.CondicionMaterna = 0; // No es gestante por defecto para masculinos
-      } else {
-        var IdCondicionMaterna = this.paciente.IdCondicionMaterna;
-        if (IdCondicionMaterna === 1) {
-          this.isdisabled = true; // deshabilita
-          this.form.CondicionMatern = 1; // Es gestante
-        } else if (IdCondicionMaterna === 0) {
-          this.isdisabled = false; // habilita
-          this.form.CondicionMaterna = 0; // No es gestante
-        } else if (IdCondicionMaterna === 2) {
-          this.isdisabled = true; // deshabilita
-          this.form.CondicionMaterna = 0; // Condición "Puérpera", no es gestante
-        } else {
-          this.isdisabled = false; // habilita6
-          this.form.CondicionMaterna = null; // Condición materna no definida
-        }
-      }
-
+      this.filtrar_elementos_sexo(esmasculino);
       if (this.esAtencionSis) {
         this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS);
       }
@@ -104099,7 +104079,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     openForm: function openForm(_ref2) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _ref2$action, action, _ref2$item, item, _ref2$index, index, _yield$_this2$form$ge, data, esmasculino, IdCondicionMaterna;
+        var _ref2$action, action, _ref2$item, item, _ref2$index, index, _yield$_this2$form$ge, data, esmasculino;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -104142,27 +104122,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this2.atencion = item.Atencion;
               _this2.paciente = item.Paciente;
               esmasculino = paciente.Sexo === 'Masculino';
-              if (esmasculino) {
-                _this2.isdisabled = true; // deshabilita
-                _this2.form.CondicionMaterna = 0; // Marca "No" por defecto
-                _this2.form.CondicionMaterna = 0; // No es gestante por defecto para masculinos
-              } else {
-                IdCondicionMaterna = _this2.paciente.IdCondicionMaterna;
-                if (IdCondicionMaterna === 1) {
-                  _this2.isdisabled = true; // deshabilita
-                  _this2.form.CondicionMaterna = 1; // Es gestante
-                } else if (IdCondicionMaterna === 0) {
-                  _this2.isdisabled = false; // habilita
-                  _this2.form.CondicionMaterna = 0; // No es gestante
-                } else if (IdCondicionMaterna === 2) {
-                  _this2.isdisabled = true; // deshabilita
-                  _this2.form.CondicionMaterna = 0; // Condición "Puérpera", no es gestante
-                } else {
-                  _this2.isdisabled = false; // habilita6
-                  _this2.form.CondicionMaterna = null; // Condición materna no definida
-                }
-              }
-
+              _this2.filtrar_elementos_sexo(esmasculino);
               if (_this2.esAtencionSis) {
                 _this2.$nextTick(function () {
                   _this2.$refs.InfoFiliacion.fillData(_this2.atencion.Filiacion);
@@ -104190,6 +104150,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     cargarRegistro: function cargarRegistro() {
       if (this.registro.CondicionMaterna !== undefined) {
         this.form.CondicionMaterna = this.registro.CondicionMaterna;
+      }
+    },
+    filtrar_elementos_sexo: function filtrar_elementos_sexo(esmasculino) {
+      if (esmasculino) {
+        this.isdisabled = true; // deshabilita
+        this.form.CondicionMaterna = null; // No es gestante por defecto para masculinos
+      } else {
+        var IdCondicionMaterna = this.paciente.IdCondicionMaterna;
+        if (IdCondicionMaterna === 1) {
+          this.isdisabled = true; // deshabilita
+          this.form.CondicionMaterna = 1; // Es gestante
+        } else if (IdCondicionMaterna === 0) {
+          this.isdisabled = false; // habilita
+          this.form.CondicionMaterna = 0; // No es gestante
+        } else if (IdCondicionMaterna === 2) {
+          this.isdisabled = true; // deshabilita
+          this.form.CondicionMaterna = 0; // Condición "Puérpera", no es gestante
+        } else {
+          this.isdisabled = false; // habilita6
+          this.form.CondicionMaterna = null; // Condición materna no definida
+        }
       }
     },
     closeForm: function closeForm() {
@@ -244034,7 +244015,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n    ")], 1), _vm._v(" "), _c("v-card-text", [_vm._v("\n        " + _vm._s(_vm.paciente.ApellidosNombres || "Nombre:") + " "), _c("br"), _vm._v("\n        Edad: " + _vm._s(_vm.atencion.EdadText) + " "), _c("br"), _vm._v("\n        Sexo: " + _vm._s(_vm.paciente.Sexo) + " "), _c("br"), _vm._v(" "), _vm.paciente.Sexo !== "Masculino" && _vm.paciente.IdCondicionMaterna !== 2 ? _c("div", [_vm._v("\n        Gestante: " + _vm._s(_vm.paciente.IdCondicionMaterna == 1 ? "Si" : _vm.paciente.IdCondicionMaterna == 0 ? "No" : _vm.paciente.IdCondicionMaterna == 2 ? "Puérpera" : "-") + " "), _c("br")]) : _vm._e(), _vm._v(" "), _vm.paciente.NroDocumento ? _c("span", [_vm._v("\n            " + _vm._s(_vm.paciente.DocIdentidad) + ": " + _vm._s(_vm.paciente.NroDocumento) + " "), _c("br")]) : _vm._e()])], 1);
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n    ")], 1), _vm._v(" "), _c("v-card-text", [_vm._v("\n        " + _vm._s(_vm.paciente.ApellidosNombres || "Nombre:") + " "), _c("br"), _vm._v("\n        Edad: " + _vm._s(_vm.atencion.EdadText) + " "), _c("br"), _vm._v("\n        Sexo: " + _vm._s(_vm.paciente.Sexo) + " "), _c("br"), _vm._v(" "), _vm.paciente.Sexo !== "Masculino" ? _c("div", [_vm.paciente.IdCondicionMaterna !== 2 ? _c("div", [_vm._v("\n\n                Gestante: " + _vm._s(_vm.paciente.IdCondicionMaterna == 1 ? "Si" : _vm.paciente.IdCondicionMaterna == 0 ? "No" : _vm.paciente.IdCondicionMaterna == 2 ? "Puérpera" : "-") + " "), _c("br")]) : _vm._e()]) : _vm._e(), _vm._v(" "), _vm.paciente.NroDocumento ? _c("span", [_vm._v("\n            " + _vm._s(_vm.paciente.DocIdentidad) + ": " + _vm._s(_vm.paciente.NroDocumento) + " "), _c("br")]) : _vm._e()])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -244134,7 +244115,7 @@ var render = function render() {
     domProps: {
       innerHTML: _vm._s(_vm.form.errors.get("Filiacion.FechaCaducidad"))
     }
-  }) : _vm._e(), _vm._v(" "), _c("br"), _vm._v(" "), !_vm.esmasculino && _vm.paciente.IdCondicionMaterna !== 2 ? _c("div", [_c("label", {
+  }) : _vm._e(), _vm._v(" "), _c("br"), _vm._v(" "), _vm.paciente.Sexo !== "Masculino" ? _c("div", [_vm.paciente.IdCondicionMaterna !== 2 ? _c("div", [_c("label", {
     staticClass: "grey--text"
   }, [_vm._v("¿Es gestante? ")]), _vm._v(" "), _c("div", {
     staticClass: "form-check"
@@ -244142,8 +244123,8 @@ var render = function render() {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.paciente.IdCondicionMaterna,
-      expression: "paciente.IdCondicionMaterna"
+      value: _vm.form.CondicionMaterna,
+      expression: "form.CondicionMaterna"
     }],
     staticClass: "form-check-input",
     attrs: {
@@ -244153,11 +244134,11 @@ var render = function render() {
       value: "1"
     },
     domProps: {
-      checked: _vm._q(_vm.paciente.IdCondicionMaterna, "1")
+      checked: _vm._q(_vm.form.CondicionMaterna, "1")
     },
     on: {
       change: function change($event) {
-        return _vm.$set(_vm.paciente, "IdCondicionMaterna", "1");
+        return _vm.$set(_vm.form, "CondicionMaterna", "1");
       }
     }
   }), _vm._v(" "), _c("label", {
@@ -244165,14 +244146,14 @@ var render = function render() {
     attrs: {
       "for": "flexRadioDefault1"
     }
-  }, [_vm._v("\n                                  Si\n                                ")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                Si\n                                ")])]), _vm._v(" "), _c("div", {
     staticClass: "form-check"
   }, [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.paciente.IdCondicionMaterna,
-      expression: "paciente.IdCondicionMaterna"
+      value: _vm.form.CondicionMaterna,
+      expression: "form.CondicionMaterna"
     }],
     staticClass: "form-check-input",
     attrs: {
@@ -244183,11 +244164,11 @@ var render = function render() {
       checked: ""
     },
     domProps: {
-      checked: _vm._q(_vm.paciente.IdCondicionMaterna, "0")
+      checked: _vm._q(_vm.form.CondicionMaterna, "0")
     },
     on: {
       change: function change($event) {
-        return _vm.$set(_vm.paciente, "IdCondicionMaterna", "0");
+        return _vm.$set(_vm.form, "CondicionMaterna", "0");
       }
     }
   }), _vm._v(" "), _c("label", {
@@ -244195,7 +244176,7 @@ var render = function render() {
     attrs: {
       "for": "flexRadioDefault2"
     }
-  }, [_vm._v("\n                                  No\n                                ")])])]) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                              No\n                            ")])])]) : _vm._e()]) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "7"
