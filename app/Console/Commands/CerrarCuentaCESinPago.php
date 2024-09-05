@@ -2,15 +2,17 @@
 
 namespace App\Console\Commands;
 
-use GuzzleHttp\Client as ClientGuzzleHttp;
 use Illuminate\Console\Command;
-use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Input\InputArgument;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Parametro;
-use Carbon\Carbon;
+use App\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
+use Modules\ConsultaExterna\Http\Requests\AdmisionDestroyRequest;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
+use Modules\ConsultaExterna\Http\Controllers\AdmisionController;
+use Modules\ConsultaExterna\Models\Admision;
 
 class CerrarCuentaCESinPago extends Command
 {
@@ -61,7 +63,7 @@ class CerrarCuentaCESinPago extends Command
                     $join->on('FactOrdenServicio.IdOrden', '=', 'FacturacionServicioDespacho.idOrden')
                         ->on('FacturacionServicioDespacho.IdProducto', '=', 'Citas.IdProducto');
                 })
-                ->whereDate('Citas.Fechasolicitud', Carbon::now()->subDays(1)->format('Y-m-d'))
+                // ->whereDate('Citas.Fechasolicitud', Carbon::now()->subDays(1)->format('Y-m-d'))
                 ->where('FacturacionCuentasAtencion.IdEstado', 1)
                 ->where('Atenciones.idtiposervicio', 1)
                 ->where('Atenciones.idEstadoAtencion', 1)
@@ -79,36 +81,23 @@ class CerrarCuentaCESinPago extends Command
                 });
 
             $records = $query->get();
-
-            //CREDENCIALES PARA CONSUMIR API
-            $token = Parametro::findKey('CE_ATENCION.CerrarSinPagoToken');
-            if (!$token || trim($token) == '') {
-                $this->error('No se ha configurado el token en el parametro CerrarSinPagoToken para cerrar cuentas sin pago');
-                return;
-            }
-
-
-            $app_url = env('APP_URL');
-            if (!preg_match('/^http/', $app_url)) {
-                $app_url = 'http://' . $app_url;
-            }
-            $constructor_params = [
-                'base_uri' => $app_url,
-                'verify' => false,
-            ];
-            $guzzleCliente = new ClientGuzzleHttp($constructor_params);
+            Auth::login(User::first());
             foreach ($records as $row) {
-                $response = $guzzleCliente->delete("/api/externa/admisiones/$row->IdAtencion", [
-                    'http_errors' => false,
-                    'headers' => [
-                        'Authorization' => "Bearer $token",
-                        'Accept' => 'application/json',
-                    ],
-                ]);
-
-                $res = json_decode($response->getBody()->getContents(), true);
-                if ($res['data'] && $res["data"]["success"]) $this->info("({$row->IdCuentaAtencion} Eliminado)");
-                else $this->error("({$row->IdCuentaAtencion} Error al eliminar)");
+                $json = [ 'IdCuenta' => $row->IdCuentaAtencion, 'success' => true ];
+                $admision = Admision::find($row->IdAtencion);
+                $controller = new AdmisionController();
+                $request = $this->buildRequest($admision);
+                $errors = $this->validateAdmisionErrors($admision);
+                if (count($errors) > 0) {
+                    $json['success'] = false;
+                    $json['errors'] = $errors;
+                    $this->error(json_encode($json));
+                    continue;
+                }
+                $res = $controller->destroy($request, $admision);
+                $res = json_decode($res->getContent(), true);
+                if ($res && $res['data'] && $res["data"]["success"]) $this->info(json_encode($json));
+                else $json['success'] = false && $this->error(json_encode($json));
             }
 
             $this->info('Proceso finalizado');
@@ -134,5 +123,41 @@ class CerrarCuentaCESinPago extends Command
     protected function getOptions()
     {
         return [];
+    }
+
+    private function buildRequest(Admision $admision)
+    {
+        // Crear una instancia de la request
+        $request = new AdmisionDestroyRequest();
+
+        // Asignar el valor de admision
+        $request->admision = $admision;
+
+        return $request;
+    }
+
+    private function validateAdmisionErrors($admision)
+    {
+        // Crear una instancia de la request
+        $request = new AdmisionDestroyRequest();
+
+        // Reglas de validación
+        $rules = $request->rules();
+
+        // Asignar el valor de admision
+        $request->admision = $admision;
+
+        // Crear el validador con las reglas
+        $validator = Validator::make([], $rules);
+
+        // Llamar al validador personalizado
+        $request->withValidator($validator);
+
+        // Mostrar los errores de validación si los hay
+        if ($validator->fails()) {
+            return $validator->errors()->all();
+        } else {
+            return [];
+        }
     }
 }
