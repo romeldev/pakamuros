@@ -6,6 +6,7 @@ use Illuminate\Console\Command;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Parametro;
 use App\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Modules\ConsultaExterna\Http\Requests\AdmisionDestroyRequest;
@@ -63,7 +64,7 @@ class CerrarCuentaCESinPago extends Command
                     $join->on('FactOrdenServicio.IdOrden', '=', 'FacturacionServicioDespacho.idOrden')
                         ->on('FacturacionServicioDespacho.IdProducto', '=', 'Citas.IdProducto');
                 })
-                // ->whereDate('Citas.Fechasolicitud', Carbon::now()->subDays(1)->format('Y-m-d'))
+                ->whereDate('Citas.Fechasolicitud', Carbon::now()->subDays(1)->format('Y-m-d'))
                 ->where('FacturacionCuentasAtencion.IdEstado', 1)
                 ->where('Atenciones.idtiposervicio', 1)
                 ->where('Atenciones.idEstadoAtencion', 1)
