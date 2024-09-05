@@ -47,8 +47,17 @@
                 </span>
             @enderror
       
-
-            <br>
+            <div class="form-group row" style="display: none;" >
+                <div class="col-md-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="remember" id="remember" checked>
+                        <label class="form-check-label" for="remember"  style="color: white">
+                            Recordar datos
+                        </label>
+                    </div>
+                </div>
+            </div>
+       
             <button type="submit"
                 style=" font-family: 'Montserrat', sans-serif; transform: translateY(5px)">ACCEDER</button>
 
