@@ -68,6 +68,7 @@ export default {
             { text: 'N° Cuenta', value: 'IdCuenta' },
             { text: 'Paciente', value: 'Paciente' },
             { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+            { text: 'EspecialidadQX', value: 'EspecialidadQX' },
             { text: 'Diagnostico', value: 'Diagnostico' },
             { text: 'Procedimiento', value: 'Procedimiento' },
             { text: 'TipoRiesgo', value: 'TipoRiesgo' },

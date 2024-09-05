@@ -17,14 +17,14 @@
             <th style="font-weight: bold;">COD_RED</th>
             <th style="font-weight: bold;">COD_MRED</th>
             <th style="font-weight: bold;">NUMHC</th>
-            <th style="font-weight: bold;">NOMBRES</th>
-            <th style="font-weight: bold;">APELLIDOS</th>
+            <th style="font-weight: bold;">NOMB</th>
+            <th style="font-weight: bold;">APELL</th>
             <th style="font-weight: bold;">DOC_IDEN</th>
             <th style="font-weight: bold;">ETNIA</th>
             <th style="font-weight: bold;">SEXO</th>
             <th style="font-weight: bold;">EDAD</th>
             <th style="font-weight: bold;">TIPOEDAD</th>
-            <th style="font-weight: bold;">UBIG_RESHA</th>
+            <th style="font-weight: bold;">UBIGEO</th>
             <th style="font-weight: bold;">CDPTO</th>
             <th style="font-weight: bold;">CPROV</th>
             <th style="font-weight: bold;">CDIST</th>
@@ -70,23 +70,22 @@
             <td>{{ $prod->E_CDPTO}}</td>
             <td>{{ $prod->E_CPROV}}</td>
             <td>{{ $prod->E_CDIST}}</td>
-
             <td>{{ $prod->COD_DISA}}</td>
-           <td>{{ $prod->COD_RED}}</td>
+            <td>{{ $prod->COD_RED}}</td>
             <td>{{ $prod->COD_MRED}}</td>
             <td>{{ $prod->NUMHC}}</td>
-            <td>{{ $prod->NOMBRES}}</td>
-            <td>{{ $prod->APELLIDOS}}</td>
+            <td>{{ $prod->NOMB}}</td>
+            <td>{{ $prod->APELL}}</td>
             <td>{{ $prod->DOC_IDEN}}</td>
             <td>{{ $prod->ETNIA}}</td>
             <td>{{ $prod->SEXO}}</td>
             <td>{{ $prod->EDAD}}</td>
             <td>{{ $prod->TIPOEDAD}}</td>
-           <td>{{ $prod->UBIG_RESHA}}</td>
-           <td>{{ $prod->CDPTO}}</td>
-           <td>{{ $prod->CPROV}}</td>
-           <td>{{ $prod->CDIST}}</td>
-           <td>{{ $prod->FECING}}</td>
+            <td>{{ $prod->UBIGEO}}</td>
+            <td>{{ $prod->CDPTO}}</td>
+            <td>{{ $prod->CPROV}}</td>
+            <td>{{ $prod->CDIST}}</td>
+            <td>{{ $prod->FECING}}</td>
             <td>{{ $prod->FECEGR}}</td>
             <td>{{ $prod->TOTALEST}}</td>
             <td>{{ $prod->UPS}}</td>

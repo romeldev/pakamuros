@@ -20,7 +20,7 @@ particlesJS('particles-js',
         "density": {
           "enable": true,
           // "value_area": 800
-          "value_area": 800
+          "value_area": 900
 
         }
       },
@@ -30,7 +30,12 @@ particlesJS('particles-js',
        "value": "#fff"
       },
       "shape": {
-        "type": "circle",
+       // "type": "circle",
+       "type": "image",
+       "polugon" :{
+        "nb_sides" : 5 
+
+       },
         "stroke": {
           // "width": 1,
           "width": 2,
@@ -40,7 +45,8 @@ particlesJS('particles-js',
           "nb_sides": 5
         },
         "image": {
-          "src": "img/github.svg",
+          // "src": "img/github.svg",
+          "src": "/img/PAKA1.png",
           "width": 100,
           "height": 100
         }
@@ -56,7 +62,7 @@ particlesJS('particles-js',
         }
       },
       "size": {
-        "value": 11,
+        "value": 50, //tamaño de las burbujas  11
         "random": true,
         "anim": {
           "enable": false,

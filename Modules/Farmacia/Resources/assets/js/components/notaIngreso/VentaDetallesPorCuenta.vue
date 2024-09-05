@@ -12,7 +12,7 @@
                 <v-data-table :headers="_headers" :items="records" :loading="busy" :footer-props="footerProps"
                     :items-per-page="-1" show-expand single-expand item-key="DocumentoNumero">
                     <template v-slot:expanded-item="{ headers, item }">
-                        <td :colspan="headers.length" class="px-0" :set="groupKey = getIndex(item)">
+                        <td :colspan="headers.length" class="px-0">
                             <v-card color="blue lighten-5">
                                 <v-card-text>
                                     <v-data-table :headers="headersDet" :items="item.Detalles" :search="search"
@@ -28,7 +28,7 @@
                                             </span>
                                         </template>
                                         <template v-slot:item.actions="{ item, index }">
-                                            <v-btn color="primary" fab x-small dark @click="add(item, groupKey, index)">
+                                            <v-btn color="primary" fab x-small dark @click="add(item, item.DocumentoNumero, index)">
                                                 <v-icon>mdi-plus</v-icon>
                                             </v-btn>
                                         </template>
@@ -37,8 +37,8 @@
                             </v-card>
                         </td>
                     </template>
-                    <template v-slot:item.actions="{ item, index }">
-                        <v-btn color="primary" fab x-small dark @click="add(item, index)">
+                    <template v-slot:item.actions="{ item }">
+                        <v-btn color="primary" fab x-small dark @click="add(item, item.DocumentoNumero)">
                             <v-icon>mdi-plus</v-icon>
                         </v-btn>
                     </template>
@@ -79,6 +79,7 @@ export default {
             return [
                 { text: "N° Doc.", value: "DocumentoNumero", sortable: true },
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: true },
+                { text: "T.Financ.", value: "TipoFinanciamiento", sortable: true },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: true },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "2rem" }
@@ -119,6 +120,7 @@ export default {
                 let head = {
                     DocumentoNumero: key,
                     FechaDocumento: groups[key][0].FechaDocumento,
+                    TipoFinanciamiento: groups[key][0].TipoFinanciamiento,
                     AlmacenOrigen: groups[key][0].AlmacenOrigen,
                     Detalles: [],
                     Total: 0
@@ -149,8 +151,8 @@ export default {
                 this.records.push(head);
             }
         },
-        add(item, groupKey, detKey) {
-            // console.log(item, groupKey, detKey)
+        add(item, docNum, detKey) {
+            let groupKey = this.records.findIndex(x => x.DocumentoNumero == docNum);
             //rm from records
             if (this.isNull(detKey)) {
                 item.Detalles.forEach((row, idx) => {
@@ -159,7 +161,9 @@ export default {
                 });
                 item.Detalles = [];
             } else {
-                this.records[groupKey].Detalles.splice(detKey, 1);
+                let temp = this.records[groupKey].Detalles;
+                temp.splice(detKey, 1);
+                this.records[groupKey].Detalles = temp;
                 this.$emit("click:select", item);
                 this.$toast2("success", `Producto ${item.Nombre} agregado`);
             }
@@ -167,10 +171,6 @@ export default {
                 this.records.splice(groupKey, 1);
             }
         },
-        getIndex(item) {
-            let index = this.records.findIndex(x => x === item);
-            return index;
-        }
     }
 }
 </script>

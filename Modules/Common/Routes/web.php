@@ -156,7 +156,10 @@ Route::prefix('common')->group(function() {
     Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
     Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
 
-    
+
+    Route::post('ws/chat', 'ChatController@store')->middleware('auth');
+
+
     Route::prefix('paciente-reportado')->group(function() {
         Route::apiResource('action','PacienteReportadoController')
             ->parameters(['action' => 'pacienteReportado']);

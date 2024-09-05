@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Balance</title>
-    <link rel="stylesheet" href="{{ asset('balanceH/style.css') }}">
+
+    {{-- @php cssInline('balanceH/style.css'); @endphp --}}
+    {!! cssInline('balanceH/style.css') !!}
+    {{-- <link rel="stylesheet" href="{{ asset('balanceH/style.css') }}"> --}}
 </head>
 <body>
     
