@@ -24,12 +24,15 @@ class ExamenPlantillaListResource extends JsonResource
             "Confidencial" => $this->confidencial,
             "IdAreaLaboratorio" => $this->IdAreaLaboratorio,
             "Area" => $this->Area->Nombre,
-            "ParentId" => $this->ExamenPlantilla_id,
-            "TienePlantilla" => $this->ExamenPlantilla_id > 0,
+            "ParentsId" => $this->parents->map(function ($item) {
+                return $item->IdExamenPlantilla;
+            }),
+            "EsPlantilla" => !$this->child,
             'Child' => $this->child,
             'Prioridad' => $this->prioridad,
             'Automatico' => $this->automatico,
             'CustomView' => $this->custom_view,
+            'NroPruebas' => $this->child ? $this->pruebas_plantilla_count : null,
         ];
         return parent::toArray($request);
     }

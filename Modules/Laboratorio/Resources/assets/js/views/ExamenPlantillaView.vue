@@ -1,6 +1,6 @@
 <template>
     <div>
-        <List @click:crud="(act, data) => $refs.formRef?.openForm(act, data)" ref="listRef" />
+        <List @click:crud="(act, esPlantilla, data) => $refs.formRef?.openForm(act, esPlantilla, data)" ref="listRef" />
         <Form ref="formRef" @event:success="$refs.listRef?.getData(false)" />
     </div>
 </template>

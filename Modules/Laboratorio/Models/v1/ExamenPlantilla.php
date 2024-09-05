@@ -8,6 +8,7 @@ class ExamenPlantilla extends ModelBase
 {
     protected $table = 'ExamenPlantillas';
     protected $primaryKey = 'IdExamenPlantilla';
+    public $timestamps = false;
 
     protected $fillable = [
         'Descripcion',
@@ -50,6 +51,16 @@ class ExamenPlantilla extends ModelBase
             });
     }
 
+    public function scopeIsChild($query)
+    {
+        return $query->where('child', true);
+    }
+
+    public function scopeIsParent($query)
+    {
+        return $query->where('child', false);
+    }
+
     public function scopeWhereDescripcion($query, $description)
     {
         return $query->whereRaw("Descripcion COLLATE Latin1_General_CI_AI LIKE ?", ["$description"]);
@@ -80,11 +91,37 @@ class ExamenPlantilla extends ModelBase
 
     public function pruebasPlantilla()
     {
-        return $this->belongsToMany(PruebaPlantilla::class, 'LabExamenPlantillaPruebaPlantilla', 'IdExamenPlantilla', 'IdPruebaPlantilla');
+        return $this->belongsToMany(PruebaPlantilla::class, 'LabExamenPlantillaPruebaPlantilla', 'IdExamenPlantilla', 'IdPruebaPlantilla')
+            ->withPivot('orden') // Incluimos la columna 'orden' de la tabla pivote
+            ->orderBy('LabExamenPlantillaPruebaPlantilla.Orden');
     }
 
     public function area()
     {
         return $this->belongsTo(Area::class, 'IdAreaLaboratorio')->withDefault();
+    }
+
+    public function saveData($data)
+    {
+        $this->Descripcion = $data['Descripcion'];
+        $this->codigo = $data['Codigo'];
+        $this->Estado = $data['Activo'] ? 'Activo' : 'Inactivo';
+        $this->confidencial = $data['Confidencial'];
+        $this->IdAreaLaboratorio = $data['IdAreaLaboratorio'];
+        $this->child = $data['Child'] ?? true;
+        $this->prioridad = $data['Prioridad'];
+        $this->automatico = $data['Automatico'];
+        $this->custom_view = $data['CustomView'];
+        $this->save();
+
+        if (!$data['Child']) return $this;
+        // DETALLE DE EXAMENES
+        $this->parents()->sync($data['ParentsId']);
+        $pruebas = collect($data['Pruebas']);
+        $pruebas = $pruebas->mapWithKeys(function ($prueba, $key) {
+            return [$prueba['IdPruebaPlantilla'] => ['Orden' => $key]];
+        })->toArray();
+        $this->pruebasPlantilla()->sync($pruebas);
+        return $this;
     }
 }

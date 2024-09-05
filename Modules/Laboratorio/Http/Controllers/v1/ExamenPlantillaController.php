@@ -4,6 +4,7 @@ namespace Modules\Laboratorio\Http\Controllers\v1;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Laboratorio\Http\Requests\ExamenPlantillaRequest;
 use Modules\Laboratorio\Http\Resources\v1\ExamenPlantillaListResource;
 use Modules\Laboratorio\Http\Resources\v1\ExamenPlantillaShowResource;
 use Modules\Laboratorio\Models\v1\ExamenPlantilla;
@@ -16,15 +17,15 @@ class ExamenPlantillaController extends Controller
         return ExamenPlantillaListResource::collection($records);
     }
 
-    public function store(Request $request)
+    public function store(ExamenPlantillaRequest $request)
     {
-        $record = (new ExamenPlantilla())->saveData($request);
+        $record = (new ExamenPlantilla())->saveData($request->all());
         return response()->json('Ok');
     }
 
-    public function update(Request $request, ExamenPlantilla $examen)
+    public function update(ExamenPlantillaRequest $request, ExamenPlantilla $examen)
     {
-        $record = $examen->saveData($request);
+        $record = $examen->saveData($request->all());
         return response()->json('Ok');
     }
 
@@ -37,9 +38,12 @@ class ExamenPlantillaController extends Controller
     {
         $query = ExamenPlantilla::query()
             ->with(['Area'])
+            ->withCount(['PruebasPlantilla'])
             ->orderBy('Descripcion', 'asc');
 
         isset($request->Descripcion) && $query->WhereDescripcion("%{$request->Descripcion}%");
+        isset($request->IdArea) && $query->Where('IdAreaLaboratorio', $request->IdArea);
+        $request->EsPlantilla == 'true' && $query->Where('child', false);
 
         return $query;
     }

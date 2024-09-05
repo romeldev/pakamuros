@@ -42,7 +42,7 @@ class CreateExamenPlantillaPruebaPlantillaTable extends Migration
                 DB::table('LabExamenPlantillaPruebaPlantilla')->insert([
                     'IdExamenPlantilla' => $relation->IdExamenPlantilla,
                     'IdPruebaPlantilla' => $plantilla->IdPruebaPlantilla,
-                    'Orden' => $relation->Orden ?? 0,
+                    'Orden' => $relation->IdExamenPlantillaPrueba ?? 0,
                 ]);
             }
         }

@@ -2,13 +2,34 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter v-model="form.seeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
-                @click:create="$emit('click:crud')">
+                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')">
                 <template #body.append>
                     <v-col cols="12" md="4">
-                        <v-text-field label="Descripcion" v-model="form.Descripcion" hide-details dense outlined
+                        <v-text-field label="Descripción" v-model="form.Descripcion" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="3">
+                        <v-select label="Área" v-model="form.IdArea" :items="meta.areas" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-select>
+                    </v-col>
+                    <v-col cols="12" md="3">
+                        <div class="ml-2 mt-2">
+                            <VueSwitch v-model="form.EsPlantilla" labelTrue="PLANTILLAS" @change="getData()"/>
+                        </div>
+                    </v-col>
+                </template>
+                <template #crud>
+                    <v-col cols="auto">
+                        <v-btn color="primary" small outlined @click="$emit('click:crud', 'create', false)">
+                            <v-icon left>mdi-plus</v-icon>
+                            Nuevo Examen
+                        </v-btn>
+                        <v-btn color="warning" small outlined @click="$emit('click:crud', 'create', true)">
+                            <v-icon left>mdi-plus</v-icon>
+                            Nuevo Plantilla
+                        </v-btn>
                     </v-col>
                 </template>
             </CDataFilter>
@@ -21,9 +42,9 @@
                         {{ item.Activo ? 'ACTIVO' : 'INACTIVO' }}
                     </v-chip>
                 </template>
-                <template #TienePlantilla="{ item }">
-                    <v-chip :color="item.TienePlantilla ? 'primary' : ''" x-small outlined>
-                        {{ item.TienePlantilla ? 'Si' : 'No' }}
+                <template #EsPlantilla="{ item }">
+                    <v-chip :color="item.EsPlantilla ? 'warning' : ''" x-small label>
+                        {{ item.EsPlantilla ? 'Si' : 'No' }}
                     </v-chip>
                 </template>
                 <template #Confidencial="{ item }">
@@ -37,7 +58,7 @@
                     </v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" hiddeDelete
+                    <CDataActionsDial @click="$emit('click:crud', $event, !item.Child, item)" hiddeDelete
                         :permissions="permissions" />
                 </template>
             </CDataTable>
@@ -53,9 +74,12 @@ export default {
         title: "Examenes de Laboratorio",
         icon: "mdi-clipboard-check-outline",
         apiUrl: "/lab/plantilla/examen",
+        meta: [],
         form: new Form({
             seeMore: true,
             Descripcion: null,
+            IdArea: null,
+            EsPlantilla: null,
         }),
         headers: [
             { text: "Id", value: "IdExamenPlantilla" },
@@ -64,14 +88,17 @@ export default {
             { text: "Estado", value: "Activo" },
             { text: "Confidencial", value: "Confidencial" },
             { text: "Area", value: "Area" },
-            { text: "TienePlantilla", value: "TienePlantilla" },
-            // { text: "Child", value: "Child" },
             { text: "Prioridad", value: "Prioridad" },
             { text: "Automatico", value: "Automatico" },
             { text: "CustomView", value: "CustomView" },
+            { text: "EsPlantilla", value: "EsPlantilla" },
+            { text: "N°Pruebas", value: "NroPruebas" },
             { text: "Actions", value: "actions" },
         ]
     }),
+    mounted() {
+        this.getMeta();
+    },
     methods: {
         getData(reset = true) {
             this.$nextTick(() => {
@@ -82,6 +109,15 @@ export default {
             this.form.reset();
             this.$refs.dataTable.clearFilters();
             this.getData();
+        },
+        async getMeta() {
+            try {
+                let params = { service: 'getMetaCRUDExamenPlantilla' };
+                let { data } = await axios.get('/laboratorio/common', { params })
+                this.meta = data;
+            } catch (error) {
+                this.$toast2('error', error)
+            }
         },
     },
 

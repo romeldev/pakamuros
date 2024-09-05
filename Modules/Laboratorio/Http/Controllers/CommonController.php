@@ -45,34 +45,34 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMedicos()
-    {
-        $data = [];
-        $data['medicos'] = Medico::join("Empleados as e", "e.IdEmpleado", "=", "Medicos.IdEmpleado")
-            //->where('Medicos.carpet_id', 2)
-            ->select(
-                "Medicos.IdMedico",
-                "Medicos.Colegiatura",
-                "Medicos.IdEmpleado",
-                "Medicos.LoteHIS",
-                "Medicos.idColegioHIS",
-                "Medicos.rne",
-                DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres+' - '+Medicos.Colegiatura AS ApellidosNombres")
-            )
-            ->get();
-        return response()->json($data);
-    }
+    // public function getMedicos()
+    // {
+    //     $data = [];
+    //     $data['medicos'] = Medico::join("Empleados as e", "e.IdEmpleado", "=", "Medicos.IdEmpleado")
+    //         //->where('Medicos.carpet_id', 2)
+    //         ->select(
+    //             "Medicos.IdMedico",
+    //             "Medicos.Colegiatura",
+    //             "Medicos.IdEmpleado",
+    //             "Medicos.LoteHIS",
+    //             "Medicos.idColegioHIS",
+    //             "Medicos.rne",
+    //             DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres+' - '+Medicos.Colegiatura AS ApellidosNombres")
+    //         )
+    //         ->get();
+    //     return response()->json($data);
+    // }
 
-    public function getServicios()
-    {
-        $data = [];
-        $data['servicios'] = Servicio::select('IdServicio', 'Servicios.Nombre', 'Servicios.IdTipoServicio', 'Especialidades.IdEspecialidad', 'DepartamentosHospital.IdDepartamento')
-            ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
-            ->join('DepartamentosHospital', 'DepartamentosHospital.IdDepartamento', '=', 'Especialidades.IdDepartamento')
-            ->orderBy('Servicios.Nombre')
-            ->get();
-        return response()->json($data);
-    }
+    // public function getServicios()
+    // {
+    //     $data = [];
+    //     $data['servicios'] = Servicio::select('IdServicio', 'Servicios.Nombre', 'Servicios.IdTipoServicio', 'Especialidades.IdEspecialidad', 'DepartamentosHospital.IdDepartamento')
+    //         ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
+    //         ->join('DepartamentosHospital', 'DepartamentosHospital.IdDepartamento', '=', 'Especialidades.IdDepartamento')
+    //         ->orderBy('Servicios.Nombre')
+    //         ->get();
+    //     return response()->json($data);
+    // }
 
     public function getExamPlantillas()
     {
@@ -149,7 +149,7 @@ class CommonController extends Controller
 
     private function getMetaCRUDExamenPlantilla(){
         $meta['areas'] = Area::DisplaySelect();
-        $meta['parents'] = V1ExamenPlantilla::where('child', false)->DisplaySelect();
+        $meta['parents'] = V1ExamenPlantilla::isParent()->DisplaySelect();
         $meta['customViews'] = V1ExamenPlantilla::customViewsOpt();
         return response()->json($meta);
     }

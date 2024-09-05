@@ -28,8 +28,8 @@
                             <VueSwitch v-model="form.Automatico" labelFalse="NO" labelTrue="RESULTADO AUTOMATICO" />
                         </v-col>
                         <v-col cols="12" md="6">
-                            <v-select label="PERTENECE A" hide-details="auto" :items="_parents" v-model="form.ParentId"
-                                :loading="form.busy" multiple :error-messages="form.errors.get('ParentId')" outlined
+                            <v-select label="PERTENECE A" hide-details="auto" :items="_parents" v-model="form.ParentsId"
+                                :loading="form.busy" multiple :error-messages="form.errors.get('ParentsId')" outlined
                                 dense clearable />
                         </v-col>
                         <v-col cols="12" md="3">
@@ -43,12 +43,9 @@
                         </v-col>
                     </v-row>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" v-if="!esPlantilla">
                     <table width="100%">
                         <thead>
-                            <tr>
-                                <th colspan="8" class="text-center">PRUEBAS DE LABORATORIO</th>
-                            </tr>
                             <tr>
                                 <th colspan="8" class="text-center">
                                     <VSelectPrueba outlined v-model="form.PruebaSelected" ref="pruebaLab"
@@ -56,6 +53,9 @@
                                         @click:clear="clearPruebaLab()" label="PRUEBA A CARGAR"
                                         :search="isNull(form.IdPruebaSelected)" />
                                 </th>
+                            </tr>
+                            <tr>
+                                <th colspan="8" class="text-center">PRUEBAS DE LABORATORIO</th>
                             </tr>
                             <tr>
                                 <th width="5%" class="text-center">Orden</th>
@@ -94,6 +94,13 @@
                                 </td>
                             </tr>
                         </draggable>
+                        <tfoot v-if="form.errors.has('Pruebas')">
+                            <tr>
+                                <td colspan="8" class="text-center">
+                                    <ErrorsMsg :errors="form.errors.get('Pruebas')" />
+                                </td>
+                            </tr>
+                        </tfoot>
                     </table>
                 </v-col>
             </v-row>
@@ -112,6 +119,7 @@ export default {
         dialog: false,
         action: "create",
         meta: [],
+        esPlantilla: false,
         form: new Form({
             IdExamenPlantilla: null,
             Descripcion: null,
@@ -119,9 +127,9 @@ export default {
             Activo: true,
             Confidencial: false,
             IdAreaLaboratorio: null,
-            ParentId: [],
+            ParentsId: [],
             Pruebas: [],
-            Child: false,
+            Child: true,
             Prioridad: 0,
             Automatico: false,
             CustomView: null,
@@ -146,9 +154,11 @@ export default {
         this.getMeta();
     },
     methods: {
-        openForm(action = 'create', data) {
+        openForm(action = 'create', esPlantilla = true, data) {
             this.dialog = true;
             this.action = action;
+            this.esPlantilla = esPlantilla;
+            this.form.Child = !esPlantilla;
             if (data) {
                 this.form.fill(data);
                 this.find(data.IdExamenPlantilla);
@@ -174,7 +184,7 @@ export default {
         async submit() {
             try {
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?")) return;
-                this.form.id = this.form.IdPruebaPlantilla;
+                this.form.id = this.form.IdExamenPlantilla;
                 let { data } = await this.form.req(this.apiUrl, this.action);
                 this.$emit("event:success", data);
                 this.$toast2('success', "Operación realizada con éxito");

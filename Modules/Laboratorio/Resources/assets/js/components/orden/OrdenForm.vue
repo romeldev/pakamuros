@@ -145,8 +145,7 @@
                                             <div class="col-md-6">
                                                 <v-autocomplete :error-messages="form.errors.get('IdMedicoTratante')"
                                                     tabIndex="-4" dense outlined hide-details="auto" label="Medico Tratante"
-                                                    v-model="form.IdMedicoTratante" :items="medicos" item-value="IdMedico"
-                                                    item-text="ApellidosNombres">
+                                                    v-model="form.IdMedicoTratante" :items="medicos">
                                                 </v-autocomplete>
                                             </div>
                                         </div>
@@ -308,7 +307,7 @@
 <script>
 import ModalOrdenesPrevias from "./ModalOrdenesPrevias.vue";
 import ExamenesForm from "./FormularioExamenes.vue";
-import { mapActions, mapGetters } from "vuex";
+import { mapActions, mapGetters, mapState } from "vuex";
 export default {
     components: {
         ModalOrdenesPrevias,
@@ -392,15 +391,18 @@ export default {
         sexos: [],
         tiposReferencias: [],
         procedencias: [],
-        fuentesFinanciamiento: [],
         ordenesPrevias: [],
         isEditable: true,
     }),
     computed: {
+        ...mapState({
+            _fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
+            medicos: state => state.repo.maestras.medicos || [],
+            serviciosRaw: state => state.repo.maestras.servicios || [],
+        }),
         ...mapGetters({
             personal: "GET_EMPLEADOS",
-            medicos: "GET_MEDICOS",
-            serviciosRaw: "GET_SERVICIOS",
+            // serviciosRaw: "GET_SERVICIOS",
         }),
         isExterno() {
             this.form.EsExterno = this.tab == "0";
@@ -423,6 +425,9 @@ export default {
                 return this.serviciosRaw;
             }
         },
+        fuentesFinanciamiento(){
+            return this._fuentesFinanciamiento.sort((a, b) => a.text.localeCompare(b.text));
+        }
     },
     watch: {
         tab(val) {
@@ -453,7 +458,7 @@ export default {
                     let temp = this.medicos.find(
                         (elem) => elem.IdMedico == this.form.IdMedicoTratante
                     );
-                    this.form.DescripcionMedicoTratante = temp.ApellidosNombres;
+                    this.form.DescripcionMedicoTratante = temp.text;
                 }
             },
         },
@@ -497,17 +502,13 @@ export default {
         ...mapActions({
             clearExamenesOrden: "CLEAR_EXAMENES_ORDEN",
             fetchEmpleados: "FETCH_EMPLEADOS",
-            fetchMedicos: "FETCH_MEDICOS",
-            fetchServicios: "FETCH_SERVICIOS",
+            // fetchServicios: "FETCH_SERVICIOS",
             fetchOrdenMed: "FETCH_ORDEN_MED",
         }),
         openForm() {
             this.showDialog = true;
-            this.fetchMedicos();
             this.fetchEmpleados();
-            this.getTipoServicios();
-            this.getFuentesFinanciamiento();
-            this.fetchServicios();
+            this.getProcedencias();
         },
         closeDialog() {
             this.cleanForm();
@@ -531,29 +532,11 @@ export default {
                 boleta: null,
             };
         },
-        async getTipoServicios() {
+        async getProcedencias() {
             try {
                 let { data } = await axios.post(`/api/procedencias/listar-select`);
                 if (data.message != "OK") return this.swalMessage(data.message);
                 this.procedencias = data.procedencias;
-            } catch (error) {
-                this.$toast2('error', error)
-            }
-        },
-        async getProcedencias() {
-            try {
-                let { data } = await axios.post(`/api/tipos_servicios/listar-select`);
-                if (data.message != "OK") return this.swalMessage(data.message);
-                this.procedencias = data.procedencias;
-            } catch (error) {
-                this.$toast2('error', error)
-            }
-        },
-        async getFuentesFinanciamiento() {
-            try {
-                let { data } = await axios.post(`/api/fuentes-financiamiento/listar-select`);
-                if (data.message != "OK") return this.swalMessage(data.message);
-                this.fuentesFinanciamiento = data.fuentesFinanciamiento;
             } catch (error) {
                 this.$toast2('error', error)
             }
