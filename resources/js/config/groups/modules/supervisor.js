@@ -9,7 +9,7 @@ export default {
             icon: "mdi-check-bold",
             title: "Tokens",
             to: { name: "supervisor.tokens" },
-            clave: "EmpleadoX",
+            clave: "Empleado",
         },
     ],
 };

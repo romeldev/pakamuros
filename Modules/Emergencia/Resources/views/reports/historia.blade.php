@@ -6,7 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Historia de Emergencia</title>
 
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInline('css/oficio.css') !!}
 </head>
 <body>
     @php
