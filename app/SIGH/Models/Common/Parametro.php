@@ -27,6 +27,16 @@ class Parametro extends ModelSIGH {
     ];
 
 
+    public static function findKey($key)
+    {
+        $parts = explode('.', $key, 2);
+        $tipo = $parts[0];
+        $codigo = $parts[1];
+
+        $param = Parametro::where('Tipo', $tipo)->where('Codigo', $codigo)->first();
+        return $param? $param->ValorTexto: null;
+    }
+
     public static function select($IdParametro, $print=false)
     {
         $parametro = Parametro::find($IdParametro);
