@@ -315,6 +315,13 @@ export default {
             loadingAtencion: false,
 
             loadingFiliacion: false,
+
+             // validacion sis
+            mismoFinanciamiento: true,
+            message: null,
+            actionSoat: false,
+            empleadoAutoriza: [],
+            tieneEmpleadoAutoriza: false,
         }
     },
 
