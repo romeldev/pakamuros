@@ -61,6 +61,11 @@ class ExamenPlantilla extends ModelBase
         return $query->where('child', false);
     }
 
+    public function scopeIsActive($query)
+    {
+        return $query->where('Estado', 'Activo');
+    }
+
     public function scopeWhereDescripcion($query, $description)
     {
         return $query->whereRaw("Descripcion COLLATE Latin1_General_CI_AI LIKE ?", ["$description"]);

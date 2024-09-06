@@ -151,7 +151,7 @@
                                     Editar exámenes</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="eliminar(item)" color="red" v-if="verificarPermiso(item) && puedeEliminar
-                ">
+                            ">
                                 <v-list-item-title class="red--text">
                                     <v-icon color="red" left>mdi-trash-can-outline</v-icon>
                                     Eliminar</v-list-item-title>
@@ -337,8 +337,8 @@ export default {
             }
             return _estado;
         },
-        eliminar(orden) {
-            Swal.fire({
+        async eliminar(orden) {
+            let result = await Swal.fire({
                 title: "Estas seguro?",
                 text: "Esta acción no se podrá revertir!",
                 icon: "warning",
@@ -347,49 +347,35 @@ export default {
                 cancelButtonColor: "#d33",
                 confirmButtonText: "Si, borrar!",
                 cancelButtonText: "Cancelar",
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.loading = true;
-                    //Empleado
-                    let id = this.$store.getters.GET_USER_ID;
-                    this.$store.dispatch("STORE_LOG", {
-                        accion: "click-eliminar-orden",
-                        tabla: "OrdenesLaboratorio",
-                        id_referencia: orden.IdOrdenLaboratorio,
-                        detalle: {
-                            FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-                            detalles: orden,
-                        },
-                        id_empleado: id,
-                    });
-                    axios
-                        .post(`/api/laboratorio/orden/eliminar`, {
-                            IdOrdenLaboratorio: orden.IdOrdenLaboratorio,
-                            IdEmpleado: id,
-                        })
-                        .then(({ data }) => {
-                            if (data.message == "OK") {
-                                this.searchOrdenes();
-                            } else {
-                                this.swalMessage(data.message);
-                            }
-                        })
-                        .catch((error) => {
-                            if (error.response) {
-                                if (error.response.status === 401) {
-                                }
-                            } else if (error.request) {
-                                // console.log(error.request);
-                            } else {
-                                // console.log("Error", error.message);
-                            }
-                            // console.log(error.config);
-                        })
-                        .finally(() => {
-                            this.loading = false;
-                        });
-                }
             });
+            if (!result.isConfirmed) return;
+            try {
+                this.loading = true;
+                let id = this.$store.getters.GET_USER_ID;
+                this.$store.dispatch("STORE_LOG", {
+                    accion: "click-eliminar-orden",
+                    tabla: "OrdenesLaboratorio",
+                    id_referencia: orden.IdOrdenLaboratorio,
+                    detalle: {
+                        FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
+                        detalles: orden,
+                    },
+                    id_empleado: id,
+                });
+                let params = new Object();
+                params.IdOrdenLaboratorio = orden.IdOrdenLaboratorio;
+                params.IdEmpleado = id;
+                let { data } = await axios.post(`/api/laboratorio/orden/eliminar`, params);
+                if (data.message == "OK") {
+                    this.searchOrdenes();
+                } else {
+                    this.swalMessage(data.message);
+                }
+            } catch (error) {
+                this.$toast2("error", error);
+            } finally {
+                this.loading = false;
+            }
         },
         echoAction({ action, orden, message }) {
             if (!this.matchFilter(orden)) return;
@@ -430,26 +416,7 @@ export default {
                     customToast.success(message);
                     break;
                 case "EditarExamenes":
-                    Swal.fire({
-                        title: "Mensaje informativo",
-                        text: message + " ¿Desea revisar la orden?",
-                        icon: "info",
-                        showCancelButton: true,
-                        confirmButtonColor: "#3085d6",
-                        cancelButtonColor: "#d33",
-                        confirmButtonText: "Si",
-                        cancelButtonText: "Ignorar",
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            this.$router.push({
-                                name: "laboratorio.orden.resultados",
-                                params: {
-                                    IdOrdenLaboratorio: orden.IdOrdenLaboratorio,
-                                    Paciente: orden.ApellidosNombres,
-                                },
-                            });
-                        }
-                    });
+
                     break;
                 case "Eliminar":
                     customToast.error(message);

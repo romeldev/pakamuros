@@ -2,6 +2,7 @@
 
 namespace Modules\Laboratorio\Models\v1;
 
+use Illuminate\Database\Eloquent\Collection;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\Models\ExamenPlantilla;
 use App\Models\ModelBase;
@@ -104,5 +105,35 @@ class Examen extends ModelBase
             'clave_e',
             'codigo'
         );
+    }
+
+    public static function purgarDataParaAuditoria(Collection $examenesGropedByArea)
+    {
+        $new_areas = $examenesGropedByArea->mapWithKeys(function ($examenes, $key) {
+            return [
+                $key => $examenes->map(function ($examen) {
+                    return parent::generateToAuditoriaExamen($examen->toArray());
+                })
+            ];
+        });
+
+        return $new_areas;
+    }
+
+    public static function generateToAuditoriaExamen(array $examen)
+    {
+        $remove = ['empleado', 'area'];
+        $examen = leftJoinKeysInArray($examen, $remove);
+        $examen = removeNullFromArray($examen);
+
+        $examen['childrens'] = collect($examen['childrens'])->map(function ($subexam) {
+            return parent::generateToAuditoriaExamen($subexam);
+        });
+        $examen['pruebas'] = collect($examen['pruebas'])->map(function ($prueba) {
+            $prueba = removeNullFromArray($prueba);
+            return leftJoinKeysInArray($prueba, ['parentvalrefdet', 'DatosCombo']);
+        });
+
+        return $examen;
     }
 }

@@ -28,40 +28,7 @@ use Modules\Laboratorio\Http\Resources\OrdenListResources;
 
 class OrdenLaboratorioController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index(Request $request)
-    {
-        $pagesize = $request->pagesize;
-        $ordenes = OrdenLaboratorio::orderBy('IdOrdenLaboratorio', 'desc')->withCount('customviews')
-            ->paginate($pagesize);
-        if (!$ordenes->isEmpty()) {
-            return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
-        } else {
-            return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
-        }
-    }
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function incompleteList()
-    {
-        $ordenes = OrdenLaboratorio::without('areas', 'tipoServicio')->select('IdOrdenLaboratorio')
-            ->whereRaw("OrdenesLaboratorio.FechaCreacion >= DATEADD(WEEK, -1, GETDATE()) AND OrdenesLaboratorio.Estado != 'Completado'")
-            ->count();
-        return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes ?? ['CANT' => "0"]];
-    }
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+
     public function store(OrdenLaboratorioStoreRequest $request)
     {
         try {
@@ -90,74 +57,6 @@ class OrdenLaboratorioController extends Controller
         }
         event(new OrdenEvent($IdOrdenLaboratorio, "Registrar", $IdEmpleado));
         return ['status' => 200, 'message' => 'Creado con exito'];
-    }
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function completarOrden(Request $request)
-    {
-        $estado = 'Completado';
-        $user_id = auth()->user()->IdEmpleado;
-        try {
-            DB::beginTransaction();
-            foreach ($request->examenes as $key => $area) {
-                foreach ($area as $key => $value) {
-                    if ($value['child']) {
-                        $examen = Examen::find($value['IdExamen']);
-                        $this->saveExamen($value, $examen, $user_id);
-                        if ($examen->IdEmpleadoValido === NULL) {
-                            $estado = 'Procesando';
-                        }
-                    } else {
-                        foreach ($value['subexamenes'] as $key => $subexamen) {
-                            $examen = Examen::find($subexamen['IdExamen']);
-                            $this->saveExamen($subexamen, $examen, $user_id);
-                            if ($examen->IdEmpleadoValido === NULL) {
-                                $estado = 'Procesando';
-                            }
-                        }
-                    }
-                }
-            }
-            DB::table('OrdenesLaboratorio')
-                ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
-                ->update(['Estado' => $estado]);
-            DB::commit();
-            auditStore('OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio, null, true, $user_id);
-        } catch (\Throwable $th) {
-            DB::rollback();
-            return ['status' => 500, 'message' => $th->getMessage()];
-        }
-        Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $user_id));
-        return ['status' => 200, 'message' => 'Registro actualizado'];
-    }
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function completarExamen(Request $request)
-    {
-        $value = $request->examen;
-        $examen = Examen::find($value['IdExamen']);
-        $idOrdenLaboratorio = $value['IdOrdenLaboratorio'];
-        $user_id = auth()->user()->IdEmpleado;
-        try {
-            DB::beginTransaction();
-            $this->saveExamen($value, $examen, $user_id);
-            DB::commit();
-        } catch (\Throwable $th) {
-            DB::rollback();
-            return ['status' => 500, 'message' => $th->getMessage()];
-        }
-        Cache::forget('OL.ExamenesPorIdOL.' . $idOrdenLaboratorio);
-        event(new OrdenEvent((int)$idOrdenLaboratorio, "Resultado", $user_id));
-        return ['status' => 200, 'message' => 'Registro actualizado'];
     }
 
     /**

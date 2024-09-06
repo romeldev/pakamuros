@@ -5,11 +5,6 @@ namespace Modules\Laboratorio\Http\Controllers;
 use App\Http\Resources\CAtencionResource;
 use App\Http\Resources\PacienteResource;
 use App\Models\Atencion;
-use App\Models\Configuracion\SubclasificacionDiagnostico;
-use App\Models\ExamenPlantilla;
-use App\Models\Medico;
-use App\Models\Servicio;
-use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaServ;
 use App\User;
 use Illuminate\Http\Request;
@@ -21,7 +16,7 @@ use Modules\Laboratorio\Http\Resources\v1\ExamenResource;
 use Modules\Laboratorio\Http\Resources\v1\OrdenResultResources;
 use Modules\Laboratorio\Models\v1\Area;
 use Modules\Laboratorio\Models\v1\Examen;
-use Modules\Laboratorio\Models\v1\ExamenPlantilla as V1ExamenPlantilla;
+use Modules\Laboratorio\Models\v1\ExamenPlantilla;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Laboratorio\Models\v1\PruebaPlantilla;
 use Modules\Laboratorio\Models\VPruebas;
@@ -77,12 +72,12 @@ class CommonController extends Controller
     public function getExamPlantillas()
     {
         $data = [];
-        $data['exam_plantillas'] = Cache::rememberForever('OL.ExamePlantillaListarSelect', function () {
-            return ExamenPlantilla::select('IdExamenPlantilla', 'Descripcion', 'IdAreaLaboratorio', 'child', 'prioridad', 'custom_view', 'codigo')
-                ->without('subexamenes')
-                ->leftJoin('plantilla_plantilla as p', 'ExamenPlantillas.IdExamenPlantilla', '=', 'p.child_id')
-                ->where([['Estado', 'Activo'], ['p.child_id', '=', null]])->get();
-        });
+        $data['exam_plantillas'] = ExamenPlantilla::whereDoesntHave('parents')
+            ->IsActive()
+            ->select('IdExamenPlantilla', DB::raw("Descripcion COLLATE SQL_Latin1_General_CP1251_CS_AS as Descripcion"), 'IdAreaLaboratorio', 'child', 'prioridad', 'custom_view', 'codigo')
+            ->orderBy('Descripcion')
+            ->get();
+
         return response()->json($data);
     }
 
@@ -142,15 +137,17 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    private function getMetaPruebaPlantilla(){
+    private function getMetaPruebaPlantilla()
+    {
         $meta['pruebas'] = PruebaPlantilla::DisplaySelect();
         return response()->json($meta);
     }
 
-    private function getMetaCRUDExamenPlantilla(){
+    private function getMetaCRUDExamenPlantilla()
+    {
         $meta['areas'] = Area::DisplaySelect();
-        $meta['parents'] = V1ExamenPlantilla::isParent()->DisplaySelect();
-        $meta['customViews'] = V1ExamenPlantilla::customViewsOpt();
+        $meta['parents'] = ExamenPlantilla::isParent()->DisplaySelect();
+        $meta['customViews'] = ExamenPlantilla::customViewsOpt();
         return response()->json($meta);
     }
 }

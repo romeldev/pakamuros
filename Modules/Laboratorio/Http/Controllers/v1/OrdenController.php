@@ -3,15 +3,15 @@
 namespace Modules\Laboratorio\Http\Controllers\v1;
 
 use App\Events\Laboratorio\OrdenEvent;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\RecetaServ;
-use Hamcrest\Type\IsNumeric;
+use App\Models\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
+use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
+use Illuminate\Support\Facades\Cache;
 
 class OrdenController extends Controller
 {
@@ -21,6 +21,52 @@ class OrdenController extends Controller
         $data = $query->paginate($request->per_page);
 
         return OrdenListResources::collection($data);
+    }
+
+    public function destroy(Orden $orden)
+    {
+        DB::beginTransaction();
+        try {
+            $user = auth()->user();
+            $id = $orden->IdOrdenLaboratorio;
+            $identificador = $orden->interLabCabecera->identificador;
+            if ($orden->Estado === "Completado" && !$user->canCargo("Respons.Laboratorio")) {
+                throw new \Exception("No tienes permisos para eliminar una orden completada");
+            }
+            $examenesValidos = Examen::where('IdOrdenLaboratorio', $id)->whereNotNull('IdEmpleadoValido')->count();
+            if ($examenesValidos > 0 && !$user->canCargo("Respons.Laboratorio")) {
+                throw new \Exception("No se puede eliminar una orden con examenes validados");
+            }
+            // REVERTIR ESTADO DE RECETA
+            $orden->revertirReceta();
+            $ordenRes = OrdenListResources::make($orden)->resolve();
+            $examenes = Examen::with(['Pruebas','Area','Valido'=> function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])
+            ->withCount('Pruebas')
+            ->where('IdOrdenLaboratorio', $id)
+            ->orderBy('pruebas_count', 'asc')
+            ->get();
+
+            $examenesGrouped = $examenes->groupBy('Area.Nombre');
+            $examenesPurged = Examen::purgarDataParaAuditoria($examenesGrouped);
+            $js_detalles = json_encode(['orden' => $ordenRes, 'examenes' => $examenesPurged]);
+            Auditoria::Registrar($user->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, $js_detalles);
+            DB::delete("delete from Pruebas where exits (select IdExamen from Examenes WHERE IdExamen = Pruebas.IdExamen AND IdOrdenLaboratorio = '$id')");
+            // DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
+            DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
+            DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");
+            DB::delete("delete from InterLabDetalle WHERE identificador = '$identificador'");
+            DB::delete("delete from InterLabCabecera WHERE num_orden = '$id'");
+            DB::delete("delete from OrdenesLaboratorio WHERE IdOrdenLaboratorio = '$id'");
+            Cache::forget('OL.ExamenesPorIdOL.' . $id);
+            $orden->delete();
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            throw $th;
+        }
+        return response()->json("Orden eliminada correctamente");
     }
 
     public function asociarPago(Request $request)
@@ -51,63 +97,6 @@ class OrdenController extends Controller
         return response()->json([
             'message' => 'Pago asociado correctamente'
         ]);
-    }
-
-    public function test(Request $request)
-    {
-        $test = Orden::storeInCita(749572, null, 738, false);
-        return response()->json([
-            'message' => 'Registros actualizados',
-            'errors' => 'test'
-        ]);
-    }
-
-    // public function test(Request $request)
-    // {
-    //     $records = Orden::with('receta')
-    //     ->where('TipoReferencia', 'N° Orden')
-    //     ->whereHas('receta', function ($q) {
-    //         $q->where('idEstado', 1);
-    //     })
-    //     ->whereNotNull('IdReceta')
-    //     ->orderBy('IdOrdenLaboratorio', 'desc')
-    //     ->get();
-    //     $errors = collect();
-    //     foreach ($records as $key => $row) {
-
-    //         $row->despacharReceta();
-    //         // if (ctype_digit($row->CodigoReferencia)) {
-    //         //     $row->IdReceta = $row->CodigoReferencia;
-    //         //     $row->save();
-    //         // }else{
-    //         //     $errors->push($row);
-    //         // }
-    //     }
-    //     return response()->json([
-    //         'message' => 'Registros actualizados',
-    //         'errors' => $errors->toArray()
-    //     ]);
-    // }
-
-    public function fix()
-    {
-        $updated = 0;
-        $records = Orden::whereNull('IdReceta')
-            ->where('TipoReferencia', 'N° Orden')
-            ->orderBy('IdOrdenLaboratorio', 'desc')
-            ->get();
-        foreach ($records as $key => $row) {
-            //check if CodigoReferencia is unsigned number
-            if (ctype_digit($row->CodigoReferencia)) {
-                $receta = RecetaServ::find($row->CodigoReferencia);
-                if ($receta) {
-                    $row->IdReceta = $row->CodigoReferencia;
-                    $row->save();
-                    $updated++;
-                }
-            }
-        }
-        dd($updated, $records->toArray());
     }
 
     private function getData($request)
