@@ -66,7 +66,7 @@ class InformeConsumoIntegradoController extends Controller
             })
             ->orderBy('Nombre');
 
-        $codigo = $request['codigo'] ?? null;
+        $codigo = isset($request['codigo']) ? $request['codigo'] : null;
         $query->when($request['codigo'], function ($q, $value) {
             if (esEntero($value)) {
                 $value = (int) $value;
