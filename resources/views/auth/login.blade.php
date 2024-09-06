@@ -37,18 +37,6 @@
                 name="email" value="" required autocomplete="email" autofocus onfocus="this.select()"
                 style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', sans-serif; transform: translateY(3px); text-transform: none; ">
 
-            {{-- @error('email')
-                <span class="invalid-feedback" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror --}}
-            {{-- @error('email')
-                <span class="invalid-feedback" role="alert"
-                    style="display: block; color: rgb(109, 2, 2); display: block; font-weight: 100; font-size: 12px; text-rendering: optimizeLegibility;">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
-0 --}}
             <input id="password" placeholder="Contraseña" type="password" class=" @error('password') is-invalid @enderror"
                 name="password" required value="" autocomplete="current-password"
                 style="padding-left: 15px; border-radius: 10px; font-family: 'Montserrat', sans-serif; transform: translateY(3px)">
@@ -58,8 +46,18 @@
                     <strong>{{ $message }}</strong>
                 </span>
             @enderror
-
-            <br>
+      
+            <div class="form-group row" style="display: none;" >
+                <div class="col-md-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="remember" id="remember" checked>
+                        <label class="form-check-label" for="remember"  style="color: white">
+                            Recordar datos
+                        </label>
+                    </div>
+                </div>
+            </div>
+       
             <button type="submit"
                 style=" font-family: 'Montserrat', sans-serif; transform: translateY(5px)">ACCEDER</button>
 
@@ -86,9 +84,6 @@
                 style="color: white; font-size: 11px; font-family: 'Montserrat', sans-serif;   transform: translateY(10px);   ">
                 © Hospital General de Jaén. Todos los derechos reservados.
             </p>
-            {{-- <b style="display: inline; vertical-align: middle;">Copy</b>
-            <img src="{{ asset('img/crght.png') }}" class="custom-logo" style="display: inline; vertical-align: middle;"/>
-            <b style="display: inline; vertical-align: middle;">ght</b> --}}
         </div>
 
     </div>
@@ -124,9 +119,7 @@
     <script>
         @if ($errors->any())
         Swal.fire({
-        title: "<h3 style='font-size: 18px;'>Credenciales Incorrectas</h3>",
-        // html: "<p style='font-size: 16px;'>Credenciales Incorrectas</p>",
-        // icon: "warning",
+        title: "<h3 style='font-size: 18px;'>Credenciales Incorrectas</h3>",,
         iconHtml: `<div class="custom-icon">X</div>`,  // Usa un div con una clase personalizada para la "X"
         width: '300px',    // Reduce el ancho del modal
         padding: '1.5rem', // Reduce el padding interno

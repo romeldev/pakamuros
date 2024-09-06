@@ -25,13 +25,13 @@ class TriajeCe extends AtencionCe {
 
 
         }
-        if($this->Paciente)
-        {
-            $this->Paciente->IdCondicionMaterna = $request->IdCondicionMaterna;
-            $this->Paciente->EsGestante = $request->IdCondicionMaterna;
+        // if($this->Paciente)
+        // {
+        //     $this->Paciente->IdCondicionMaterna = $request->IdCondicionMaterna;
+        //     $this->Paciente->EsGestante = $request->IdCondicionMaterna;
 
-            $this->Paciente->save();  
-        }
+        //     $this->Paciente->save();  
+        // }
   
         if(!$this->TriajaFechaRegistro) {
             $this->TriajeFechaRegistro = now();

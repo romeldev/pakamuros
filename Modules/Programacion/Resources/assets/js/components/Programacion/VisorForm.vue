@@ -290,7 +290,7 @@ export default {
     },
     cambiaPeriodo(){
       let periodo= this.meta.periodoOptions.filter(x => x.value == this.form.IdPeriodoProgramacion)     
-      this.today=periodo[0].text+'-1';
+      this.today= periodo[0] ? periodo[0].text+'-1' : null;
     },
     OnEvent(e) {
       if (this.action != 'create') {
