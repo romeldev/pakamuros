@@ -47,8 +47,11 @@ class TriajeRequest extends FormRequest
             'SatO2' => ['required', 'numeric' ],
             'FrecCardiaca' => [ 'nullable', 'numeric' ],
             'FrecRespiratoria' => ['required', 'numeric' ],
-           // 'CondicionMaterna' => ['required', 'integer' ],
-           // 'CondicionMaterna' => 'required|integer',
+            // 'CondicionMaterna' => 'integer',
+
+
+        //    'CondicionMaterna' => 'required|integer',
+           
 
             'Fecha' =>'required|date|date_equals:'.$now,
             'Presion' => 'nullable|regex:/^\d{1,3}\/\d{1,3}$/',

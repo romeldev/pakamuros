@@ -34,7 +34,7 @@
 
                         <InfoFiliacion class="mt-3"
                             ref="InfoFiliacion"
-                            v-if="form.TieneSis || esAtencionSis"
+                            v-if="esAtencionSis || form.TieneSis"
                             :loading="loadingFiliacion"   
                         />
 
@@ -44,21 +44,29 @@
                         ></span>
                   
                         <br>
-                        <div v-if="!esmasculino && paciente.IdCondicionMaterna !== 2">
-                                <label class="grey--text">¿Es gestante? </label>
+                    <div v-if="paciente.Sexo !== 'Masculino' ">
+
+                        <div v-if="paciente.IdCondicionMaterna !== 2">
+                            <label class="grey--text">¿Es gestante? </label>
                                 <div class="form-check" >
-                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="paciente.IdCondicionMaterna" id="flexRadioDefault1" value="1">
+                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
                                     <label class="form-check-label" for="flexRadioDefault1">
-                                      Si
+                                    Si
                                     </label>
-                                  </div>
-                                  <div class="form-check">
-                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="paciente.IdCondicionMaterna" id="flexRadioDefault2" value="0" checked>
-                                    <label class="form-check-label" for="flexRadioDefault2">
-                                      No
-                                    </label>
-                                  </div>
                                 </div>
+                              <div class="form-check">
+                                <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
+                                <label class="form-check-label" for="flexRadioDefault2">
+                                  No
+                                </label>
+                              </div>
+
+                        </div>
+                               
+                    </div>
+                               
+                                
+                            
 
                     </v-col>
 
@@ -73,7 +81,6 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Presion')"
                                     :error-messages="form.errors.get('Presion')"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Temperatura -->
@@ -86,7 +93,6 @@
                                     :error="form.errors.has('Temperatura')"
                                     :error-messages="form.errors.get('Temperatura')"
                                     suffix="°C"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
 
@@ -99,7 +105,6 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Pulso')"
                                     :error-messages="form.errors.get('Pulso')"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecRespiratoria -->
@@ -111,7 +116,6 @@
                                     hide-details="auto"
                                     :error="form.errors.has('FrecRespiratoria')"
                                     :error-messages="form.errors.get('FrecRespiratoria')"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecCardiaca -->
@@ -123,7 +127,6 @@
                                     hide-details="auto"
                                     :error="form.errors.has('FrecCardiaca')"
                                     :error-messages="form.errors.get('FrecCardiaca')"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- SatO2 -->
@@ -136,7 +139,6 @@
                                     :error="form.errors.has('SatO2')"
                                     :error-messages="form.errors.get('SatO2')"
                                     suffix="%"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Peso -->
@@ -149,7 +151,6 @@
                                     :error="form.errors.has('Peso')"
                                     :error-messages="form.errors.get('Peso')"
                                     suffix="Kg"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Talla -->
@@ -162,7 +163,6 @@
                                     :error="form.errors.has('Talla')"
                                     :error-messages="form.errors.get('Talla')"
                                     suffix="cm"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Pab -->
@@ -174,7 +174,6 @@
                                     :error="form.errors.has('Pab')"
                                     :error-messages="form.errors.get('Pab')"
                                     suffix="cm"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <!-- Fecha -->
@@ -187,7 +186,6 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Fecha')"
                                     :error-messages="form.errors.get('Fecha')"
-                                    :readonly="!mismoFinanciamiento"
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="12" v-if="(form.TieneSis && esAtencionSoat) || tieneEmpleadoAutoriza">
@@ -253,7 +251,7 @@ export default {
         InfoPaciente,
         BuscarCuenta,
         InfoAtencion,
-        ConfirmSoat
+        ConfirmSoat,
     },
 
     data() {
@@ -277,10 +275,13 @@ export default {
                 Peso: null,
                 Talla: null,
                 SatO2: null,
-                CondicionMaterna: null,
+                CondicionMaterna:  null,
+                IdCondicionMaterna: null,
+                EsGestante: null,
                 Pab: null,
-                TieneSis: false,
-                IdEmpleadoAutoriza: null,
+
+                TieneSis: false, // validacion sis
+                IdEmpleadoAutoriza: null, // validacion sis
              
                 
 
@@ -314,25 +315,29 @@ export default {
             loadingAtencion: false,
 
             loadingFiliacion: false,
-
-            // validacion sis
-            mismoFinanciamiento: true,
-            message: null,
-            actionSoat: false,
-            empleadoAutoriza: [],
-            tieneEmpleadoAutoriza: false,
         }
     },
 
     computed: {
 
-        esmasculino() {
-            return this.paciente.Sexo === 'Masculino';
-        },
-        
-        /*_mismoFinanciamiento(){
-
-        },*/
+    // esmasculino() {
+    //   return this.paciente.Sexo === 'Masculino';
+    // },
+    condicionMaternaModel() {
+        if (this.action === 'create') {
+            return this.paciente.IdCondicionMaterna;
+        } else {
+            return this.form.CondicionMaterna;
+        }
+    },
+    setCondicionMaterna(value) {
+        if (this.action === 'create') {
+            this.paciente.IdCondicionMaterna = value;
+        } else {
+            this.form.CondicionMaterna = value;
+        }
+    },
+    
   
         ...mapState({
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
@@ -414,6 +419,7 @@ export default {
             this.form.reset()
             this.paciente = {}
             this.atencion = {}
+
             //validacion sis
             this.message = null
             this.mismoFinanciamiento = true
@@ -435,11 +441,6 @@ export default {
             }
             return ''
         },
-        // checkGender() {
-        //     if (this.paciente.sexo === 'Masculino') {
-        //         this.form.CondicionMaterna = 0; // Marca "No" por defecto
-        //     }
-        // },
 
         rangeArr(vn) {
             let range = []
@@ -465,33 +466,16 @@ export default {
             this.form.IdAtencion = atencion.IdAtencion
             this.form.NroHistoria = paciente.NroHistoria
             this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
-            
+
+            console.log('busco paciente--->',paciente)
+
             let esmasculino = paciente.Sexo === 'Masculino';
-
-            if (esmasculino) {
-                this.isdisabled = true; // deshabilita
-                this.paciente.IdCondicionMaterna = 0; // Marca "No" por defecto
-                this.paciente.EsGestante = 0; // No es gestante por defecto para masculinos
-            } else {
-                let condicionMaterna = this.paciente.IdCondicionMaterna;
-
-                if (condicionMaterna === 1) {
-                    this.isdisabled = true; // deshabilita
-                    this.paciente.EsGestante = 1; // Es gestante
-                } else if (condicionMaterna === 0) {
-                    this.isdisabled = false; // habilita
-                    this.paciente.EsGestante = 0; // No es gestante
-                } else if (condicionMaterna === 2) {
-                    this.isdisabled = true; // deshabilita
-                    this.paciente.EsGestante = 0; // Condición "Puérpera", no es gestante
-                } else {
-                    this.isdisabled = false; // habilita6
-                    this.paciente.EsGestante = null; // Condición materna no definida
-                }
-            }
-
+            this.filtrar_elementos_sexo(esmasculino)
+           
+            /*if(this.esAtencionSis){
+                this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
+            }*/
             await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
-            //this.form.TieneSis = true
             if(this.form.TieneSis){
                 if (this.atencion.IdFuenteFinanciamiento == 1) {
                     this.mismoFinanciamiento = false
@@ -509,7 +493,6 @@ export default {
                     this.message = 'El Paciente no cuenta con SIS, cambiar Financiamiento'
                 }
             }
-
         },
 
         handleClearBuscarCuenta(){
@@ -526,10 +509,10 @@ export default {
 
             // if(!this.loadedMeta) this.getMeta()
             if(action!='create'){
-                try {
+                 try {
                     this.loading = true
                     const {data} = await this.form.get(`/ce/triajes/${item.IdAtencion}`)
-                    item = data.data                  
+                    item = data.data
 
                     this.form.IdCuenta = item.IdCuenta,
                     this.form.NroHistoria = item.NroHistoriaClinica
@@ -537,6 +520,8 @@ export default {
                     this.form.IdAtencion = item.IdAtencion,
                     this.form.Pulso = item.TriajePulso
                     this.form.Temperatura = item.TriajeTemperatura
+             
+             
 
                     this.form.FrecCardiaca = item.TriajeFrecCardiaca
                     this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
@@ -544,47 +529,33 @@ export default {
                     this.form.Talla = item.TriajeTalla
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
-                    //this.form.CondicionMaterna = item.CondicionMaterna
-                    this.form.Pab = item.TriajePab 
+                    this.form.CondicionMaterna = item.CondicionMaterna
+                    this.form.Pab = item.TriajePab
+
+                    //console.log('obtengodatosform------>',this.form);
+                    //console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
+ 
                  
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
+                    let esmasculino = paciente.Sexo === 'Masculino';
+
+                    //validacion sis 
                     this.form.IdEmpleadoAutoriza = item.IdEmpleadoAutoriza
                     this.empleadoAutoriza = [item.EmpleadoAutoriza]
-                    this.tieneEmpleadoAutoriza = item.IdEmpleadoAutoriza ? true : false                  
+                    this.tieneEmpleadoAutoriza = item.IdEmpleadoAutoriza ? true : false
+                    // fin validacion
 
-                    let esmasculino = this.paciente.Sexo === 'Masculino';
-
-                    if (esmasculino) {
-                        this.isdisabled = true; // deshabilita
-                        this.paciente.IdCondicionMaterna = 0; // Marca "No" por defecto
-                        this.paciente.EsGestante = 0; // No es gestante por defecto para masculinos
-                    } else {
-                        let condicionMaterna = this.paciente.IdCondicionMaterna;
-
-                        if (condicionMaterna === 1) {
-                            this.isdisabled = true; // deshabilita
-                            this.paciente.EsGestante  = 1; // Es gestante
-                        } else if (condicionMaterna === 0) {
-                            this.isdisabled = false; // habilita
-                            this.paciente.EsGestante  = 0; // No es gestante
-                        } else if (condicionMaterna === 2) {
-                            this.isdisabled = true; // deshabilita
-                            this.paciente.EsGestante  = 0; // Condición "Puérpera", no es gestante
-                        } else {
-                            this.isdisabled = false; // habilita6
-                            this.paciente.EsGestante  = null; // Condición materna no definida
-                        }
-                    }                
+                    this.filtrar_elementos_sexo(esmasculino)
 
                     if(this.esAtencionSis){
                         this.$nextTick(() => {
                             this.$refs.InfoFiliacion.fillData(this.atencion.Filiacion)
                         })
                     }
-
+                    //console.log('this.form--->',this.form)
                 } catch (error) {
                     console.error(error.message)
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')
@@ -594,12 +565,35 @@ export default {
             }
         },
         cargarRegistro() {
-            if (this.registro.CondicionMaterna !== undefined) {
-                this.form.CondicionMaterna = this.registro.CondicionMaterna;
-            }
-        },
+      if (this.registro.CondicionMaterna !== undefined) {
+        this.form.CondicionMaterna = this.registro.CondicionMaterna;
+      }
+    },
 
-  
+    filtrar_elementos_sexo(esmasculino) {
+        
+        if (esmasculino) {
+                        this.isdisabled = true; // deshabilita
+                        this.form.CondicionMaterna = null; // No es gestante por defecto para masculinos
+                    } else {
+                        let IdCondicionMaterna = this.paciente.IdCondicionMaterna;
+
+                        if (IdCondicionMaterna === 1) {
+                            this.isdisabled = true; // deshabilita
+                            this.form.CondicionMaterna  = 1; // Es gestante
+                        } else if (IdCondicionMaterna === 0) {
+                            this.isdisabled = false; // habilita
+                            this.form.CondicionMaterna = 0; // No es gestante
+                        } else if (IdCondicionMaterna === 2) {
+                            this.isdisabled = true; // deshabilita
+                            this.form.CondicionMaterna  = 0; // Condición "Puérpera", no es gestante
+                        } else {
+                            this.isdisabled = false; // habilita6
+                            this.form.CondicionMaterna  = null; // Condición materna no definida
+                        }
+                 
+                    }   
+    },
 
         closeForm(){
             if(this.esAtencionSis || this.form.TieneSis){
@@ -615,6 +609,7 @@ export default {
             this.paciente = {}
             this.atencion = {}
 
+            // validacion sis
             this.message = null
             this.mismoFinanciamiento = true
             this.empleadoAutoriza = []
@@ -625,11 +620,9 @@ export default {
             this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
-                // Validar CondicionMaterna
-                // if (this.paciente.IdCondicionMaterna === null || this.paciente.IdCondicionMaterna=== undefined) {
-                //     this.$toast('warning', 'Debe seleccionar una opción para la condición materna');
-                //     return; 
-                // }
+
+                // this.form.IdCondicionMaterna = this.paciente.IdCondicionMaterna;
+                
                 this.saving = true
                 this.form.clear()
 
@@ -686,7 +679,7 @@ export default {
                 }
 
                 const {data} = await axios.get(`/buscar/filiacion-sis`, {params})
-                
+
                 if(data.status) {
                     this.form.TieneSis = true
                     const filiacion = data.filiacion
@@ -705,9 +698,9 @@ export default {
                     this.$nextTick(() => {
                         this.$refs.InfoFiliacion.fillData(item)
                     })
-                   
+
                 }else{
-                    this.$toast('warning', data.message)
+                    this.$toast('warning', data.error)
                 }
             } catch (error) {
                 console.error(error.message)

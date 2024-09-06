@@ -79,7 +79,7 @@
             <td>{{ $prod->COD_RED}}</td>
             <td>{{ $prod->COD_MRED}}</td>
             <td>{{ $prod->FECATE}}</td>
-           <td>{{ $prod->HORATE}}</td>
+            <td>{{ $prod->HORATE}}</td>
             <td>{{ $prod->NUMHC}}</td>
             <td>{{ $prod->DOC_IDEN}}</td>
             <td>{{ $prod->ETNIA}}</td>
@@ -89,11 +89,11 @@
             <td>{{ $prod->TIPOEDAD}}</td>
             <td>{{ $prod->NOMB}}</td>
             <td>{{ $prod->APELL}}</td>
-           <td>{{ $prod->DIRECC}}</td>
-           <td>{{ $prod->UBIG_RESHA}}</td>
-           <td>{{ $prod->UBIG_PROCE}}</td>
-           <td>{{ $prod->ACOMPANA}}</td>
-           <td>{{ $prod->ADOC_IDEN}}</td>
+            <td>{{ $prod->DIRECC}}</td>
+            <td>{{ $prod->UBIG_RESHA}}</td>
+            <td>{{ $prod->UBIG_PROCE}}</td>
+            <td>{{ $prod->ACOMPANA}}</td>
+            <td>{{ $prod->ADOC_IDEN}}</td>
             <td>{{ $prod->MOTATEN}}</td>
             <td>{{ $prod->SITOCURREN}}</td>
             <td>{{ $prod->UPS}}</td>

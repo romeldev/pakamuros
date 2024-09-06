@@ -20,6 +20,14 @@ export default {
             clave: "Roles",
         },
         {
+            icon: "mdi-key",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Tokens",
+            to: { name: "common.seguridad.tokens" },
+            clave: "Roles",
+        },
+        {
             icon: "mdi-database-eye",
             // icon: "mdi-checkbox-blank-circle-outline",
             icon: "mdi-check-bold",
