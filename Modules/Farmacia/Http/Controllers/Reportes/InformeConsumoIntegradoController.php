@@ -67,7 +67,7 @@ class InformeConsumoIntegradoController extends Controller
             ->orderBy('Nombre');
 
         $codigo = isset($request['codigo']) ? $request['codigo'] : null;
-        $query->when($request['codigo'], function ($q, $value) {
+        $query->when($codigo, function ($q, $value) {
             if (esEntero($value)) {
                 $value = (int) $value;
                 return $q->where(DB::raw("TRY_CAST(Codigo AS BIGINT)"), $value);
