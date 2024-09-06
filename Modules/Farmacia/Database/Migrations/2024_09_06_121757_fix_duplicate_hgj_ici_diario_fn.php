@@ -14,16 +14,20 @@ class FixDuplicateHgjIciDiarioFn extends Migration
     {
         DB::statement(
             "
-ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
+            ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idAlmacen INT)
             RETURNS TABLE
             AS
             RETURN
-            (WITH
+            (
+                WITH
+                    _alm_es_donacion AS (
+                                SELECT CASE WHEN idTipoSuministro = '02' THEN 1  ELSE 0 END AS EsDonacion, idAlmacen  from SIGH.DBO.farmAlmacen where idAlmacen = @idAlmacen
+                        ),
                     _movimientos AS (
-                            SELECT m.MovTipo, m.MovNumero, d.idProducto, d.Cantidad, m.idTipoConcepto, m.idAlmacenOrigen, m.idAlmacenDestino, m.fechaCreacion, d.FechaVencimiento
-                            from SIGH.DBO.farmMovimiento m inner join SIGH.DBO.farmMovimientoDetalle d on (m.MovNumero=d.MovNumero and m.MovTipo = d.MovTipo)
-                            WHERE m.idEstadoMovimiento = 1
-                    ),
+                                SELECT m.MovTipo, m.MovNumero, d.idProducto, d.Cantidad, m.idTipoConcepto, m.idAlmacenOrigen, m.idAlmacenDestino, m.fechaCreacion, d.FechaVencimiento
+                                from SIGH.DBO.farmMovimiento m inner join SIGH.DBO.farmMovimientoDetalle d on (m.MovNumero=d.MovNumero and m.MovTipo = d.MovTipo)
+                                WHERE m.idEstadoMovimiento = 1
+                        ),
                     _salidas_gen AS (
                             SELECT idProducto as IdProducto, Cantidad, idTipoConcepto as IdTipoConcepto, idAlmacenOrigen as IdAlmacen, fechaCreacion as FechaCreacion
                             from _movimientos
@@ -39,10 +43,10 @@ ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idA
                     ),
                     _dev_pacientes AS (
 			        SELECT e.IdProducto, e.Cantidad, e.IdTipoConcepto, e.IdAlmacen, e.FechaCreacion, n.idFuenteFinanciamiento AS IdFuenteFinanciamiento
-				FROM _entradas_gen AS e
-				INNER JOIN SIGH.DBO.farmMovimientoNotaIngreso as n on (e.MovNumero=n.MovNumero and e.MovTipo = n.MovTipo)
-				WHERE n.idFuenteFinanciamiento IS NOT NULL
-	            ),
+                                FROM _entradas_gen AS e
+                                INNER JOIN SIGH.DBO.farmMovimientoNotaIngreso as n on (e.MovNumero=n.MovNumero and e.MovTipo = n.MovTipo)
+                                WHERE n.idFuenteFinanciamiento IS NOT NULL
+	                ),
                     -- DEVOLUCIONES PACIENTES PARTICULAR
                     _dev_pacientes_particular AS (
                                 SELECT IdProducto, SUM(Cantidad) as Cantidad
@@ -302,6 +306,7 @@ ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idA
                             FROM _salidas_gen s
                             -- 3 = DONACION | 27 = DONACION POR PACIENTE
                             WHERE s.IdTipoConcepto in(3, 27)
+                            AND EXISTS (SELECT * FROM _alm_es_donacion WHERE EsDonacion = 1)
                             GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
                     ),
                     -- SALIDA: TOTAL DE OTRAS SALIDAS DE MEDICAMENTOS POR DONACIONES [DO_CON]
@@ -310,6 +315,7 @@ ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idA
                             FROM _salidas_gen s
                             -- 4 = DISTRIBUCION | 20 = AJUSTE DE INVENTARIO
                             WHERE s.IdTipoConcepto in(4, 20)
+                            AND EXISTS (SELECT * FROM _alm_es_donacion WHERE EsDonacion = 1)
                             GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
                     ),
                     -- TOTAL: TOTAL DE SALIDAS POR DONACION (SUMARIZADO)
@@ -318,6 +324,7 @@ ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idA
                             FROM _salidas_gen s
                             -- 4 = DISTRIBUCION | 20 = AJUSTE DE INVENTARIO
                             WHERE s.IdTipoConcepto in(3, 27, 4, 20)
+                            AND EXISTS (SELECT * FROM _alm_es_donacion WHERE EsDonacion = 1)
                             GROUP BY s.IdProducto, s.IdTipoConcepto, s.IdAlmacen
                     ),
                     --STOCK FINAL DONACION
@@ -336,7 +343,6 @@ ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idA
                             FROM _movimientos
                             WHERE  ( (idAlmacenOrigen = @idAlmacen and MovTipo = 'S') or (idAlmacenDestino = @idAlmacen and MovTipo = 'E') )
                             AND fechaCreacion BETWEEN @FechaInicio AND @FechaFin
-                            AND idAlmacenOrigen = @idAlmacen
                             GROUP BY IdProducto
                     ),
                     _fecha_expiracion_saldo AS (
@@ -351,6 +357,28 @@ ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idA
                                 COALESCE(f.IdProducto, s.IdProducto) as IdProducto
                         FROM _fecha_expiracion_mov f
                         FULL JOIN _fecha_expiracion_saldo s ON f.IdProducto = s.IdProducto
+                        WHERE EXISTS (SELECT * FROM _alm_es_donacion WHERE EsDonacion = 0)
+                    ),
+                    _fecha_expiracion_don_salida AS (
+                            SELECT idProducto as IdProducto, CAST(MAX(FechaVencimiento) as DATE) as FechaVencimiento
+                            FROM _movimientos
+                            WHERE  idAlmacenOrigen = @idAlmacen and MovTipo = 'S'
+                            AND fechaCreacion BETWEEN @FechaInicio AND @FechaFin
+                            GROUP BY IdProducto
+                    ),
+                    _fecha_expiracion_don_todas AS (
+                            SELECT idProducto as IdProducto, CAST(MAX(FechaVencimiento) as DATE) as FechaVencimiento
+                            FROM _movimientos
+                            WHERE  ( (idAlmacenOrigen = @idAlmacen) or (idAlmacenDestino = @idAlmacen) )
+                            GROUP BY IdProducto
+                    ),
+                    _fecha_expiracion_don AS (
+                        -- if fecha_expiracion_mov is null, then use fecha_expiracion_saldo
+                        SELECT COALESCE(f.FechaVencimiento, s.FechaVencimiento, CAST(GETDATE() as DATE)) as FechaVencimiento,
+                                COALESCE(f.IdProducto, s.IdProducto) as IdProducto
+                        FROM _fecha_expiracion_don_salida f
+                        FULL JOIN _fecha_expiracion_don_todas s ON f.IdProducto = s.IdProducto
+                        WHERE EXISTS (SELECT * FROM _alm_es_donacion WHERE EsDonacion = 1)
                     )
 
 
@@ -389,7 +417,8 @@ ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idA
                     COALESCE(dt.Cantidad, 0) as DevPacTotal,
                     COALESCE(ts.Cantidad, 0) as TotalSalidas,
                     COALESCE(sf.Cantidad, 0) as StockFin,
-                    COALESCE(fe.FechaVencimiento, CAST(GETDATE() as DATE)) as FechaVencimiento,
+                    fe.FechaVencimiento as FechaVencimiento,
+                    fed.FechaVencimiento as DonacionFechaVencimiento,
                     COALESCE(ts.Cantidad, 0) as Requerimiento,
                     COALESCE(sfd.Cantidad, 0) as DonacionSaldo,
                     COALESCE(ed.Cantidad, 0) as DonacionIngreso,
@@ -427,6 +456,7 @@ ALTER FUNCTION hgj_ici_diario_fn(@FechaInicio DATETIME, @FechaFin DATETIME, @idA
             LEFT JOIN _dev_pacientes_total AS dt ON c.IdProducto = dt.IdProducto
             --_stock_fin is same as _saldo_fin
             LEFT JOIN _fecha_expiracion AS fe ON c.IdProducto = fe.IdProducto
+            LEFT JOIN _fecha_expiracion_don AS fed ON c.IdProducto = fed.IdProducto
 
             --REQUERIMIENTO is same as _total_salidas
             LEFT JOIN _saldo_fin_donacion AS sfd ON c.IdProducto = sfd.IdProducto

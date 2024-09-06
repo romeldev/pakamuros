@@ -28,8 +28,8 @@ BEGIN
         Codigo VARCHAR(50),
         Nombre VARCHAR(255),
         FormaFarmaceutica VARCHAR(50),
-        PrecioCompra DECIMAL(10, 2),
-        PrecioOperacion DECIMAL(10, 2),
+        PrecioCompra DECIMAL(10, 5),
+        PrecioOperacion DECIMAL(10, 5),
         SaldoPrevio INT,
         Saldo INT,
         Entradas INT,
@@ -60,6 +60,7 @@ BEGIN
         TotalSalidas INT,
         StockFin INT,
         FechaVencimiento DATE,
+        DonacionFechaVencimiento DATE,
         Requerimiento INT,
         DonacionSaldo INT,
         DonacionIngreso INT,
@@ -71,7 +72,12 @@ BEGIN
 
     -- Llenar la tabla temporal con los datos de la función
     INSERT INTO #hgj_ici_diario
-    SELECT * FROM SISJAEN.dbo.hgj_ici_diario_fn(@FechaInicio, @FechaFin, @idAlmacen);
+    SELECT * FROM SISJAEN.dbo.hgj_ici_diario_fn(@FechaInicio, @FechaFin, @idAlmacen)
+    WHERE Saldo > 0 OR Entradas > 0 OR Ventas > 0 OR DevPart > 0 OR SIS > 0 OR DevSis > 0 OR Intersan > 0
+            OR FacPerd > 0 OR DefNac > 0 OR Exo > 0 OR Soat > 0 OR DevSoat > 0 OR CredHosp > 0 OR DevCredHosp > 0 OR OtrConv > 0
+            OR DevOtrConv > 0 OR Devol > 0 OR Vencido > 0 OR Merma > 0 OR Distribucion > 0 OR Transferencia > 0 OR VentaInst > 0 OR DevVen > 0
+            OR DevMerma > 0 OR OtrSal > 0 OR DevPacTotal > 0 OR TotalSalidas > 0 OR StockFin > 0 OR DonacionSaldo > 0
+            OR DonacionIngreso > 0 OR DonacionSalida > 0 OR DonacionOtroSalida > 0 OR DonacionTotalSalida > 0 OR StockFinDonacion > 0;
 
     -- Insertar en la tabla ici_mensual usando los datos de la tabla temporal
     INSERT INTO ici_mensual (
@@ -87,7 +93,7 @@ BEGIN
         @tipoSuministro AS TIPSUM,
         @periodoActual AS ANNOMES,
         Codigo AS CODIGO_MED,
-        Saldo AS SALDO,
+        SaldoPrevio AS SALDO,
         PrecioOperacion AS PRECIO,
         Entradas AS INGRE,
         0 AS REINGRE, -- Puede ajustarse si es necesario
@@ -112,7 +118,7 @@ BEGIN
         StockFin AS STOCK_FIN,
         StockFin AS STOCK_FIN1,
         Requerimiento AS REQ,
-        DevPacTotal AS TOTAL,
+        TotalSalidas AS TOTAL,
         FechaVencimiento AS FEC_EXP,
         DonacionSaldo AS DO_SALDO,
         DonacionIngreso AS DO_INGRE,
@@ -120,7 +126,7 @@ BEGIN
         DonacionOtroSalida AS DO_OTR,
         DonacionTotalSalida AS DO_TOT,
         StockFinDonacion AS DO_STK,
-        FechaVencimiento AS DO_FECEXP,
+        DonacionFechaVencimiento AS DO_FECEXP,
         CAST(GETDATE() AS DATE) AS FECHA,
         NULL AS USUARIO,
         NULL AS INDIPROC,
