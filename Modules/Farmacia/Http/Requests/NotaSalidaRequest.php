@@ -53,13 +53,15 @@ class NotaSalidaRequest extends FormRequest
         $almacenOrigen = FarmAlmacen::find($idAlmacenOrigen);
         $mov = MovSalida::query()
             // ->where('MovTipo', 'S')  //pk of RelMod
+            ->whereEsActivo()
+            ->whereNroDocumento($nroDocumento)
             ->where('idTipoConcepto', $this->IdTipoConcepto) //pk of RelMod
             ->where('DocumentoIdtipo', $this->DocumentoIdTipo) //pk aditional of RelMod
             ->whereHas('origen', function ($q) use ($almacenOrigen) {
                 $q->where('idTipoLocales', $almacenOrigen->idTipoLocales)  //pk of RelMod
                     ->where('idTipoSuministro', $almacenOrigen->idTipoSuministro);  //pk of RelMod
             })
-            ->whereNroDocumento($nroDocumento)
+            ->orderBy('fechaCreacion', 'desc')
             ->first();
         if (is_null($mov)) return;
         if ($mov->tipoDocumento->UniqueInYear) {
