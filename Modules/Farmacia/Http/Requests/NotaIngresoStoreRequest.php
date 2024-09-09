@@ -254,11 +254,16 @@ class NotaIngresoStoreRequest extends FormRequest
     {
         $nroDocumento = $this->DocumentoNumero;
         if (trim($nroDocumento) != '') {
+            $almacen = FarmAlmacen::find($this->IdAlmacenDestino);
             $mov = MovIngreso::query()
+            ->whereEsActivo()
                 ->whereNroDocumento($nroDocumento)
-                ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
-                ->where('idTipoConcepto', $this->IdTipoConcepto)
-                ->whereEsActivo()
+                ->where('idTipoConcepto', $this->IdTipoConcepto) //pk of RelMod
+                ->where('DocumentoIdtipo', $this->DocumentoIdTipo) //pk aditional of RelMod
+                ->whereHas('destino', function ($q) use ($almacen) {
+                    $q->where('idTipoLocales', $almacen->idTipoLocales)  //pk of RelMod
+                        ->where('idTipoSuministro', $almacen->idTipoSuministro);  //pk of RelMod
+                })
                 ->orderBy('fechaCreacion', 'desc')
                 ->first();
             if (is_null($mov)) return;
