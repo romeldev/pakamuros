@@ -15,7 +15,7 @@ class CreateSpIciMensualFarmTurbo extends Migration
     public function up()
     {
         DB::statement("
-        ALTER PROCEDURE sp_ici_mensual_farm_turbo
+        CREATE PROCEDURE sp_ici_mensual_farm_turbo
             (@idAlmacen INT, @pFechaInicio VARCHAR(10), @pFechaFin VARCHAR(10), @regenerar VARCHAR(2))
         AS
         BEGIN
