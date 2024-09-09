@@ -142,7 +142,9 @@ export default {
     methods: {
 
         async handleBeforeUnload(event) {
-            if(!this.estadoCupo && this.item) await this.lanzarEvento(this.item,'cerrar')
+            Echo.leave("cita");
+            Echo.leave("cupo");
+            if(!this.estadoCupo && this.item) await this.ocuparLiberarCupo(this.item,'cerrar')
         },
         
         mostrarMensaje(item){
@@ -192,7 +194,7 @@ export default {
 
         async close() {
    
-            if(!this.estadoModal)  await this.lanzarEvento(this.item,'cerrar')
+            if(!this.estadoModal)  await this.ocuparLiberarCupo(this.item,'cerrar')
             this.form.clear()
             this.form.reset()
             this.dialog = false
@@ -201,7 +203,7 @@ export default {
             this.pageCount = 0
             this.estadoCupo = true
         },
-        async lanzarEvento(item,action){
+        async ocuparLiberarCupo(item,action){
             try {
                 await axios.post(`/externa/admisiones/evento/message`,{
                     ...item, 'action':action
@@ -226,7 +228,7 @@ export default {
                     this.$toast('info', data.message)
                     
                 }else {
-                    this.estadoModal = true // para que al momento del close() no llame a await this.lanzarEvento(this.item,'cerrar')
+                    this.estadoModal = true // para que al momento del close() no llame a await this.ocuparLiberarCupo(this.item,'cerrar')
                     this.close()
                 }
                 

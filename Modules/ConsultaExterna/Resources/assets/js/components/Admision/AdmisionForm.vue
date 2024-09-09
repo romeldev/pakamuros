@@ -917,14 +917,16 @@ export default {
     methods: {
 
         async handleBeforeUnload(event) {
-            if(!this.estadoCupo && this.itemAux) await this.lanzarEvento(this.itemAux,'cerrar')
+            Echo.leave("cita");
+            Echo.leave("cupo");
+            if(!this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
         },
 
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
         
-        async lanzarEvento(item,action){
+        async ocuparLiberarCupo(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{
                     ...item, 'action':action 
@@ -1101,7 +1103,7 @@ export default {
         async close() {
             //elimino el cupo creado y lanzo websocket
             if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
-                await this.lanzarEvento(this.itemAux,'cerrar')
+                await this.ocuparLiberarCupo(this.itemAux,'cerrar')
             }
             this.form.clear()
             this.form.reset()
