@@ -14,7 +14,6 @@ class PacienteReportadoResource extends JsonResource
             'IdPaciente'    => $this->IdPaciente,
             'Observacion'   => $this->Observacion,
             'Respuesta'     => $this->Respuesta,
-            //'Atendido'      => $this->Atendido,
             'Estado'        => $this->Estado,
             'IdUsuarioCrea' => $this->IdUsuarioCrea,
             'UsuarioCrea'   => $this->UsuarioCrea->ApellidosNombres,

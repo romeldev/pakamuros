@@ -16,7 +16,6 @@ class PacienteReportado extends ModelBase {
         'IdPaciente',
         'Observacion',
         'Respuesta',
-        //'Atendido',
         'Estado',
         'IdUsuarioCrea',
         'IdUsuarioAutoriza',
@@ -58,7 +57,6 @@ class PacienteReportado extends ModelBase {
         $this->IdPaciente   = $request->IdPaciente;
         $this->Observacion  = $request->Observacion;
         $this->Respuesta    = $request->Respuesta;
-        //$this->Atendido     = $request->Atendido ?? false;
         $this->Estado       = $request->Estado ?? 1;
         if ($this->Id == null) {
             $this->IdUsuarioCrea    = userId();
