@@ -95,45 +95,35 @@ class Admision extends Atencion
         $this->Cuenta->save();
 
         // 5. elimina atencion datos adicionales
-        //$this->datosAdicionales()->delete(); // ya no se usa
+        //$this->datosAdicionales()->delete(); 
 
         // 6. eliminar atencion ce
-        //$this->atencionCe()->delete(); // ya no se usa
+        //$this->atencionCe()->delete(); 
 
         // 7. eliminar solicitud de historia
-        //$this->solicitudesHistoria()->delete(); // ya no se usa
+        //$this->solicitudesHistoria()->delete(); 
 
         // 8.0. reducir horario de programacion si es adicional
         if($this->Cita->EsCitaAdicional){
             $programacion = $this->Cita->Programacion;
-            $programacion->HoraFin = $programacion->FechaFin
-                ->addMinutes(-$programacion->TiempoPromedioAtencion)
-                ->format('H:i');
-            $programacion->save();
+            if ($this->Cita->HoraFin == $programacion->HoraFin) {// si es la ultima cita adicional
+                $programacion->HoraFin = $programacion->FechaFin
+                                        ->addMinutes(-$programacion->TiempoPromedioAtencion)
+                                        ->format('H:i');
+                $programacion->save();
+            }
+            
         }
 
         // 8. eliminar citas
-        $cita = $this->cita->toArray();
-        $cita['IdUsuario'] = userId();
-        $cita['FechaDelete'] = now();
-        CitaEliminada::create($cita);
+        $this->insertCitaEliminada();
         $this->cita()->delete();
 
         // elimina procedimientos y diagnosticos si tiene receta vinculada
-        if($this->IdRecetaV){
-            $this->procedimientos()->delete();
-            $this->admisionProcedimientos()->delete();
-            $this->atencionDiagnosticos()->delete();
-            $this->admisionDiagnosticos()->delete();
-            Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
-        }
+        $this->deleteRecetaVinculada();
 
-        if($this->OrdenExterna){ // si tiene orden externa
-            $this->procedimientos()->delete();
-            $this->admisionProcedimientos()->delete();
-            $this->atencionDiagnosticos()->delete();
-            $this->admisionDiagnosticos()->delete();
-        }
+        // elimina si tiene orden externa
+        $this->deleteOrdenExterna();
 
         // 9. eliminar atencion
         //$this->delete();
@@ -668,6 +658,33 @@ class Admision extends Atencion
             $this->OrdenExterna = true;
             $this->save();
 
+        }
+    }
+
+    public function insertCitaEliminada(){
+        $cita = $this->cita->toArray();
+        $cita['IdUsuario'] = userId();
+        $cita['FechaDelete'] = now();
+        CitaEliminada::create($cita);
+    }
+
+    public function deleteRecetaVinculada(){
+        if($this->IdRecetaV){
+            $this->procedimientos()->delete();
+            $this->admisionProcedimientos()->delete();
+            $this->atencionDiagnosticos()->delete();
+            $this->admisionDiagnosticos()->delete();
+            Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
+        }
+       
+    }
+
+    public function deleteOrdenExterna(){
+        if($this->OrdenExterna){ // si tiene orden externa
+            $this->procedimientos()->delete();
+            $this->admisionProcedimientos()->delete();
+            $this->atencionDiagnosticos()->delete();
+            $this->admisionDiagnosticos()->delete();
         }
     }
 }
