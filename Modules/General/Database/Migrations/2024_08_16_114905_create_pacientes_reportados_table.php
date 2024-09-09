@@ -18,7 +18,7 @@ class CreatePacientesReportadosTable extends Migration
             $table->unsignedBigInteger('IdPaciente');
             $table->text('Observacion');
             $table->text('Respuesta')->nullable();
-            $table->boolean('Atendido')->default(false);
+            //$table->boolean('Atendido')->default(false);
             $table->integer('Estado')->default(1);// Registrado=1 ; Resuelto=2; No resuelto=3
             
             $table->unsignedBigInteger('IdUsuarioCrea');
