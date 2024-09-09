@@ -51,21 +51,13 @@ class NotaSalidaRequest extends FormRequest
         if (trim($nroDocumento) == '') return;
         $idAlmacenOrigen = $this->IdAlmacenOrigen;
         $almacenOrigen = FarmAlmacen::find($idAlmacenOrigen);
-        //filters
-        $filters['idTipoSuministro'] = $almacenOrigen->idTipoSuministro;
-        $filters['idTipoLocales'] = $almacenOrigen->idTipoLocales;
-        $filters['DocumentoIdTipo'] = $this->DocumentoIdTipo;
-        $filters['IdTipoConcepto'] = $this->IdTipoConcepto;
-        // dd($filters);
         $mov = MovSalida::query()
-            ->whereHas('TipoConcepto', function ($q) use ($filters) {
-                $q->whereHas('RelMod', function ($q) use ($filters) {
-                    $q->where('TipoMov', 'S')
-                        ->where('TipoSuministro', $filters['idTipoSuministro'])
-                        ->where('TipoAlmacen', $filters['idTipoLocales'])
-                        ->where('DocumentoId', $filters['DocumentoIdTipo'])
-                        ->whereIdTipoConcepto($filters['IdTipoConcepto']);
-                });
+            // ->where('MovTipo', 'S')  //pk of RelMod
+            ->where('idTipoConcepto', $this->IdTipoConcepto) //pk of RelMod
+            ->where('DocumentoIdtipo', $this->DocumentoIdTipo) //pk aditional of RelMod
+            ->whereHas('origen', function ($q) use ($almacenOrigen) {
+                $q->where('idTipoLocales', $almacenOrigen->idTipoLocales)  //pk of RelMod
+                    ->where('idTipoSuministro', $almacenOrigen->idTipoSuministro);  //pk of RelMod
             })
             ->whereNroDocumento($nroDocumento)
             ->first();
@@ -82,22 +74,35 @@ class NotaSalidaRequest extends FormRequest
     // public function validateNroDocumento($validator)
     // {
     //     $nroDocumento = $this->DocumentoNumero;
-    //     if (trim($nroDocumento) != '') {
-    //         $mov = MovSalida::query()
-    //             ->whereNroDocumento($nroDocumento)
-    //             ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
-    //             ->where('idTipoConcepto', $this->IdTipoConcepto)
-    //             ->first();
-    //         if ($mov) {
-    //             if ($mov->tipoDocumento->UniqueInYear) {
-    //                 $date = $mov->fechaCreacion;
-    //                 if ($date->format('Y') == date('Y')) {
-    //                     $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
-    //                 }
-    //             } else {
-    //                 $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
-    //             }
+    //     if (trim($nroDocumento) == '') return;
+    //     $idAlmacenOrigen = $this->IdAlmacenOrigen;
+    //     $almacenOrigen = FarmAlmacen::find($idAlmacenOrigen);
+    //     //filters
+    //     $filters['idTipoSuministro'] = $almacenOrigen->idTipoSuministro;
+    //     $filters['idTipoLocales'] = $almacenOrigen->idTipoLocales;
+    //     $filters['DocumentoIdTipo'] = $this->DocumentoIdTipo;
+    //     $filters['IdTipoConcepto'] = $this->IdTipoConcepto;
+    //     // dd($filters);
+    //     $mov = MovSalida::query()
+    //         ->whereHas('TipoConcepto', function ($q) use ($filters) {
+    //             $q->whereHas('RelMod', function ($q) use ($filters) {
+    //                 $q->where('TipoMov', 'S')
+    //                     ->where('TipoSuministro', $filters['idTipoSuministro'])
+    //                     ->where('TipoAlmacen', $filters['idTipoLocales'])
+    //                     ->where('DocumentoId', $filters['DocumentoIdTipo'])
+    //                     ->whereIdTipoConcepto($filters['IdTipoConcepto']);
+    //             });
+    //         })
+    //         ->whereNroDocumento($nroDocumento)
+    //         ->first();
+    //     if (is_null($mov)) return;
+    //     if ($mov->tipoDocumento->UniqueInYear) {
+    //         $date = $mov->fechaCreacion;
+    //         if ($date->format('Y') == date('Y')) {
+    //             $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
     //         }
+    //     } else {
+    //         $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
     //     }
     // }
 
