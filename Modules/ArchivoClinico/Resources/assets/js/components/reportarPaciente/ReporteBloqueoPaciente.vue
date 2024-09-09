@@ -56,7 +56,7 @@
             label="Bloqueado"
             v-model="Reportado"
             hide-details="auto"
-            @change="updatePaciente(Reportado)"
+            @change="confirmAction()"
             :disabled="verificaReportes"
         ></v-switch>
     </v-col>
@@ -162,10 +162,10 @@ export default {
                 await this.getPaciente()
                 
                 if (this.verificaReportes){
-                    if (!this.paciente.Reportado) await this.updatePaciente(1)
+                    if (!this.paciente.Reportado) await this.updatePaciente(true)
                 }
                 if(!this.verificaResueltos){
-                    if (this.paciente.Reportado) await this.updatePaciente(0)
+                    if (this.paciente.Reportado) await this.updatePaciente(false)
                }
                 this.$emit('response',this.action,data.data)
                 
@@ -180,13 +180,28 @@ export default {
             }
         },
 
+        confirmAction(){
+            const message = `Esta seguro de desbloquear Paciente, a pesar de tener estado no resuelto. ¿Desea continuar?`
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: message,
+                    callback: () => {
+                        this.updatePaciente(false)
+                    },
+                    fallback: () => {
+                        this.Reportado = true
+                    },
+                });
+
+        },
+
         async updatePaciente(reportado=false){            
             try {
 
                 const params = {
                     IdPaciente: this.IdPaciente,
                     Reportado: reportado ? 1 : 0
-                }
+                }                
                 const {data} = await axios.post(this.apiResource+'/update', params)
                 this.$emit('getPaciente',data.data)
                 this.$toast("info", 'Se cambió estado del Paciente');
