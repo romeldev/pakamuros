@@ -92,7 +92,6 @@
         />
         <PacienteForm ref="PacienteForm"
             @submited="handlePacienteForm"
-            :closeModalSave="false"
         />
     </div>
 </template>
@@ -105,7 +104,6 @@ export default {
     props: {
         Paciente: { type: Object, default: () => {} },
         loading: { type: Boolean, default: false },
-        closeModalSave: { type: Boolean },
     },
 
     components: {

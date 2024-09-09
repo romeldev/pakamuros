@@ -233,7 +233,8 @@ export default {
             
         },
 
-        response(action,data){  
+        response(action,data){
+            
             this.loadingForm = false                
             if (action == 'create') {
                 this.$toast('success', 'Observación registrada') 
@@ -245,9 +246,16 @@ export default {
             if (action == 'delete') {
                 this.$toast('success', 'Observación eliminada')
             }
+
+            if(action == 'error'){
+                if (data.response && data.response.status != 422) {
+                    this.$toast("error", data.message)
+                }else return
+            }
             this.form.IdUsuarioAutoriza = null
             this.empleadoAutoriza = []
             this.form.Observacion = null
+
         }
 
     }

@@ -446,9 +446,7 @@ import PacienteTutor from './PacienteTutor.vue'
 import ReporteBloqueoPaciente from '@moduleArchivo/components/reportarPaciente/ReporteBloqueoPaciente.vue'
 
 export default {
-    props: {
-        closeModalSave: { type: Boolean, default: true }, // no se usa
-    },
+
     components: {
         PacienteUbigeo,
         PacienteTutor,
@@ -843,11 +841,7 @@ export default {
                     if(this.action != 'delete')this.form.fill(data.data)
                     else this.dialog = true
                 } else this.dialog = false
-                /*if(this.closeModalSave)this.dialog = false
-                else {
-                    if(this.action != 'delete')this.form.fill(data.data)
-                    else this.dialog = true
-                }*/
+
             } catch (error) {
                 if(error.response && error.response.status == 422){
                     if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))

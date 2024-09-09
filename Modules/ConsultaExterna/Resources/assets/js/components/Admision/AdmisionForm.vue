@@ -24,7 +24,6 @@
                             :Paciente="form.Paciente"
                             @change="setPaciente($event)"
                             @remove="removePaciente()"
-                            :closeModalSave="false"
                         />
                         <error-message class="ml-2" :message="this.form.errors.get('Paciente.IdPaciente')"></error-message>
                     </v-col>

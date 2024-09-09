@@ -6,11 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 class CreatePacientesReportadosTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+    
     public function up()
     {
         Schema::create('PacientesReportados', function (Blueprint $table) {
@@ -18,7 +14,6 @@ class CreatePacientesReportadosTable extends Migration
             $table->unsignedBigInteger('IdPaciente');
             $table->text('Observacion');
             $table->text('Respuesta')->nullable();
-            //$table->boolean('Atendido')->default(false);
             $table->integer('Estado')->default(1);// Registrado=1 ; Resuelto=2; No resuelto=3
             
             $table->unsignedBigInteger('IdUsuarioCrea');
@@ -32,11 +27,7 @@ class CreatePacientesReportadosTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
+
     public function down()
     {
         Schema::dropIfExists('PacientesReportados');
