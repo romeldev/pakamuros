@@ -934,10 +934,9 @@ export default {
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al eliminar cupo')
-            } finally {
-                this.loadingHistorial = false
             }
         },
+        
         openBuscarReferencia() {
             const payload = {
                 IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
