@@ -37,8 +37,10 @@ use Modules\Farmacia\Models\VentaDetalleView;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\FactIdenDoc;
 use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
+use Modules\Farmacia\Models\FarmMovimiento;
 
 class CommonController extends Controller
 {
@@ -381,7 +383,7 @@ class CommonController extends Controller
 
     public function CRUDAlmacenNotaSalida($request)
     {
-        $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
+        $conceptos = RelMod::where('TipoMov', 'S')->with(['concepto','Documento','DocumentoOrigen'])->get();
         $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
@@ -760,5 +762,38 @@ class CommonController extends Controller
         // dd($items->toArray());
 
         return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
+    }
+
+    private function regenerarNumeracionDoc(){
+        $conceptos = RelMod::with(['concepto','Documento','DocumentoOrigen'])->get();
+        $relMods = collect(RelModConceptoResource::collection($conceptos)->resolve())->where('DocumentoEsAutomatico','S')->sortBy('text')->values()->all();
+        // DD($relMods);
+        foreach ($relMods as $relMod) {
+            $lastMov =  FarmMovimiento::query()
+            ->selectRaw('max(TRY_CAST(DocumentoNumero as numeric)) as DocumentoNumero')
+            ->where('MovTipo', $relMod['TipoMov'])
+            ->when($relMod['DocumentoUniqueInYear'], function ($q) {
+                $q->whereYear('fechaCreacion', date('Y'));
+            })
+            ->whereHas('TipoConcepto', function ($q) use ($relMod) {
+                $q->whereHas('RelMod', function ($q) use ($relMod) {
+                    $q->where('TipoMov', $relMod['TipoMov'])
+                        ->where('TipoSuministro', $relMod['TipoSuministro'])
+                        ->where('TipoAlmacen', $relMod['TipoAlmacen'])
+                        ->where('DocumentoId', $relMod['DocumentoId'])
+                        ->whereIdTipoConcepto($relMod['IdTipoConcepto']);
+                });
+            })
+            ->whereHas()
+            ->whereRaw("TRY_CAST(DocumentoNumero as numeric) IS NOT NULL")
+            // ->max(DB::raw('TRY_CAST(DocumentoNumero as numeric) as DocumentoNumero'))
+            ->first();
+            // dd($lastMov->toArray(), $relMod);
+            if ($lastMov->DocumentoNumero != $relMod['DocumentoUltimoNumero']) {
+                dd($lastMov->toArray(), $relMod);
+            }
+
+        }
+        dd($relMods);
     }
 }
