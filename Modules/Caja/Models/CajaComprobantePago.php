@@ -332,6 +332,7 @@ class CajaComprobantePago extends ModelSIGH
         ini_set('memory_limit', '256M');
         $data['document'] = $this;
         $html = view("caja::pdf.ticket", $data)->render();
+        ini_set('pcre.backtrack_limit', strlen($html) + 1000);
         return MPDFClass::makeTicket($html, $format) ;
     }
 
