@@ -442,7 +442,20 @@ class AddDonacionSaldoPrevioToHGJICIDiarioFn extends Migration
                     COALESCE(sd.Cantidad, 0) as DonacionSalida,
                     COALESCE(od.Cantidad, 0) as DonacionOtroSalida,
                     COALESCE(tsd.Cantidad, 0) as DonacionTotalSalida,
-                    COALESCE(sfd.Cantidad, 0) as StockFinDonacion
+                    COALESCE(sfd.Cantidad, 0) as StockFinDonacion,
+                    CASE
+                        WHEN COALESCE(sf.Cantidad, 0) > 0 OR COALESCE(e.Cantidad, 0) > 0 OR COALESCE(v.Cantidad, 0) > 0 OR COALESCE(dp.Cantidad, 0) > 0 OR
+                            COALESCE(s.Cantidad, 0) > 0 OR COALESCE(ds.Cantidad, 0) > 0 OR COALESCE(i.Cantidad, 0) > 0 OR COALESCE(f.Cantidad, 0) > 0 OR
+                            COALESCE(dn.Cantidad, 0) > 0 OR COALESCE(ex.Cantidad, 0) > 0 OR COALESCE(so.Cantidad, 0) > 0 OR COALESCE(dso.Cantidad, 0) > 0 OR
+                            COALESCE(ch.Cantidad, 0) > 0 OR COALESCE(dch.Cantidad, 0) > 0 OR COALESCE(oc.Cantidad, 0) > 0 OR COALESCE(doc.Cantidad, 0) > 0 OR
+                            COALESCE(d.Cantidad, 0) > 0 OR COALESCE(venc.Cantidad, 0) > 0 OR COALESCE(m.Cantidad, 0) > 0 OR COALESCE(dist.Cantidad, 0) > 0 OR
+                            COALESCE(t.Cantidad, 0) > 0 OR COALESCE(vi.Cantidad, 0) > 0 OR COALESCE(dv.Cantidad, 0) > 0 OR COALESCE(dm.Cantidad, 0) > 0 OR
+                            COALESCE(os.Cantidad, 0) > 0 OR COALESCE(dt.Cantidad, 0) > 0 OR COALESCE(ts.Cantidad, 0) > 0 OR COALESCE(sfd.Cantidad, 0) > 0 OR
+                            COALESCE(ed.Cantidad, 0) > 0 OR COALESCE(sd.Cantidad, 0) > 0 OR COALESCE(od.Cantidad, 0) > 0 OR COALESCE(tsd.Cantidad, 0) > 0 OR
+                            COALESCE(sfd.Cantidad, 0) > 0 OR COALESCE(sp.Cantidad, 0) > 0 OR COALESCE(spd.Cantidad, 0) > 0
+                        THEN 1
+                        ELSE 0
+                    END AS TuvoActividad
             FROM SIGH.DBO.FactCatalogoBienesInsumos AS c
             LEFT JOIN _saldo_previo AS sp ON sp.IdProducto = c.IdProducto
             LEFT JOIN _precio_operacion AS pu ON c.IdProducto = pu.IdProducto
