@@ -266,11 +266,17 @@ class ReporteController extends Controller
     }
 
     public function buscarPaciente(Request $request){
-        $data = [];
-        if($request->data){
-            $data = Paciente::whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',PrimerNombre, ' ',SegundoNombre) LIKE ?", ["%$request->data%"])
-                                //->orWhere('NroDocumento','LIKE',"$request->data%")
-                                ->displaySelect();
+        $data   = [];
+        $value  = $request->data;
+        if($value){
+
+            $query = Paciente::query();
+            if(is_numeric($value)){
+                $query = $query->where('NroDocumento','LIKE',"$value%");
+            }else{
+                $query = $query->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',PrimerNombre, ' ',SegundoNombre) LIKE ?", ["%$request->data%"]);
+            }
+            $data = $query->displaySelect();
         }
         return $data;
   

@@ -4,7 +4,7 @@
             :loading="loading"
             label="Paciente"
             :items="pacientes"
-            placeholder="Paciente [Apellidos y Nombres]"
+            placeholder="[Apellidos y Nombres] | Nro Historia"
             v-model="pacienteId"
             hide-details="auto"
             class="input-prepend"
@@ -12,6 +12,17 @@
             @keyup="buscarPaciente($event)"
             prepend-inner-icon="mdi-account-search"
         >
+
+        <template v-slot:item="data">
+            <v-list-item-content>
+                <v-list-item-title>{{`${data.item.nombre}`}}</v-list-item-title>
+            </v-list-item-content>
+        </template>
+
+        <template v-slot:selection="data">
+            {{`${data.item.nombre}`}}
+        </template>
+
         </v-autocomplete>
     </v-card>
 </template>
@@ -41,13 +52,17 @@ export default {
                     const {data} = await axios.post('/emergencia/buscar-paciente',{
                         data : event.target.value
                     });
-                    this.pacientes = data                    
+                    this.pacientes = data.map(item =>({
+                        value   : item.value,
+                        text    : item.nroDocumento+' '+item.text,
+                        nombre  : item.text.trim() 
+                    }))                    
                 } catch (error) {
                     this.$toast("error", error.message);
                 } finally {
                     this.loading = false
                 }
-            }, 200); 
+            }, 300); 
   
         },
 

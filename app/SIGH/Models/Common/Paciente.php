@@ -152,6 +152,7 @@ class Paciente extends ModelSIGH
             return [
                 'value'  => $item->IdPaciente,
                 'text'   => $item->NombreCompleto,
+                'nroDocumento' => $item->NroDocumento,
             ];
         });
     }
