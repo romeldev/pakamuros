@@ -71,7 +71,6 @@ class AdmisionDestroyRequest extends FormRequest
                 ->where('IdMotivo', 9) // Devolucion al archivo
                 ->orderBy('FechaMovimiento', 'desc')
                 ->first();
-            //dd($movEntrada);
             if($movEntrada==null){
                 $validator->errors()->add('MovimientoHistoria', 'La historia del paciente no fue devuelta al archivo');
                 return false;
@@ -83,7 +82,6 @@ class AdmisionDestroyRequest extends FormRequest
 
     public function validarAtencion($validator)
     {
-        return false;
         if($this->admision->FechaEgreso){
             $validator->errors()->add('Atencion', 'La atencion ya registra egreso en el servicio');
             return false;
