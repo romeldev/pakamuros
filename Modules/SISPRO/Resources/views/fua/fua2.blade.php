@@ -93,7 +93,7 @@
     </tr>
     <tr>
         <td colspan="10" class="bbrl">{{ $PNombre }}</td>
-        <td colspan="4" class="bbr">{{ $ONombres }}</td>
+        <td colspan="4" class="bbr">{{ strtoupper($ONombres) }}</td>
     </tr>
 
     <tr>

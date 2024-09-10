@@ -77,7 +77,8 @@
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
-        <td colspan="1" class="bb fz5" rowspan="2">
+        {{-- <td colspan="1" class="bb fz5" rowspan="2"> --}}
+        <td colspan="1" class="bb " rowspan="2" style ='font-size: 6.2pt'>
             Huella Digital del Asegurado o del Apoderado
         </td>
         <td colspan="1" class="br"></td>

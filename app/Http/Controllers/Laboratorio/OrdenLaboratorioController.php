@@ -2,28 +2,29 @@
 
 namespace App\Http\Controllers\Laboratorio;
 
-use App\Classes\MPDFClass;
-use App\Events\Laboratorio\OrdenEvent;
-use App\Http\Controllers\Controller;
-use App\Exports\ProduccionLaboratorioExport;
-use App\Http\Requests\OrdenLaboratorioStoreRequest;
-use App\Models\Auditoria;
-use App\Models\Examen;
-use App\Models\ExamenPlantilla;
-use App\Models\Laboratorio\AreaLaboratorio;
-use App\Models\OrdenLaboratorio;
-use App\Models\Prueba;
 use App\User;
-use Illuminate\Support\Facades\Session;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 use Exception;
+use Carbon\Carbon;
+use App\Models\Examen;
+use App\Models\Prueba;
+use App\Models\Auditoria;
+use App\Classes\MPDFClass;
+use Illuminate\Http\Request;
+use App\Models\ExamenPlantilla;
+use App\Models\OrdenLaboratorio;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Common\Models\Parametro;
+use Illuminate\Support\Facades\Cache;
+use App\Events\Laboratorio\OrdenEvent;
+use Illuminate\Support\Facades\Session;
+use App\Models\Laboratorio\AreaLaboratorio;
 use Modules\Laboratorio\Jobs\AudDelExamJob;
+use App\Exports\ProduccionLaboratorioExport;
 use Modules\Laboratorio\Jobs\AudDelOrdenLabJob;
+use App\Http\Requests\OrdenLaboratorioStoreRequest;
 use Modules\Laboratorio\Http\Resources\OrdenListResources;
 
 class OrdenLaboratorioController extends Controller
@@ -182,15 +183,34 @@ class OrdenLaboratorioController extends Controller
             $query = $query->ExcludeConfidenciales();
         }
         $items = $query->get()->groupBy('areaLaboratorio.Nombre');
+        // 1.-
+        $Parametro = Parametro::where('Codigo', 'HOSPITAL')->first();//agregado
 
+        $datosGenerales = Parametro::where('Tipo', 'DATOS_GENERALES')->get();//AGREGADO
+        $getValue = function ($codigo) use ($datosGenerales) {
+            return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
+        };
+
+        $nombre = $getValue('NOMBRE');
+        $ruc = $getValue('RUC_EESS');
+        $direccion = $getValue('DIRECCION');
+        $telefono = $getValue('TELEFONO');
+
+        $logo='storage/' . $Parametro->ValorTexto;
+        //END
+        
         $pdf = new MPDFClass();
         if ($onlyview) {
             $watermark = $user->generateWatermark();
             $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
         } else {
-            $pdf->getMpdf()->SetWatermarkImage(asset("img/hosp-svg.jpg"), 0.1, 'F', 'P');
+            // $pdf->getMpdf()->SetWatermarkImage(asset("img/hosp-svg.jpg"), 0.1, 'F', 'P');
+            //2.-
+            $pdf->getMpdf()->SetWatermarkImage(asset($logo), 0.1, 'F', 'P');//END
         }
-        $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
+//        $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
+        //3.-
+        $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden','nombre','logo'));//END
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . "Generado por: " . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pageBreaker = true;
         $cantSinPlantilla = count($items);
@@ -320,17 +340,35 @@ class OrdenLaboratorioController extends Controller
         $items = $query->get()
             ->groupBy('areaLaboratorio.Nombre');
 
+
+   // 1.-
+        $Parametro = Parametro::where('Codigo', 'HOSPITAL')->first();//agregado
+
+        $datosGenerales = Parametro::where('Tipo', 'DATOS_GENERALES')->get();//AGREGADO
+        $getValue = function ($codigo) use ($datosGenerales) {
+            return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
+        };
+
+        $nombre = $getValue('NOMBRE');
+        $ruc = $getValue('RUC_EESS');
+        $direccion = $getValue('DIRECCION');
+        $telefono = $getValue('TELEFONO');
+
+        $logo='storage/' . $Parametro->ValorTexto;
+        
+
         $usuarioGenera = $user->FullName;
         $pdf = new MPDFClass();
         $watermark = $user->generateWatermark();
         $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
+
         //set watermark
-        $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
+        $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden','logo','nombre'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|Generado por: ' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pageBreaker = true;
         $cantSinPlantilla = count($items);
         if ($cantSinPlantilla > 0) {
-            $pdf->loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
+            $pdf->loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items','logo'));
         }
         $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['IdAreaLaboratorio', $area], ['custom_view', '!=', NULL]])
             ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {

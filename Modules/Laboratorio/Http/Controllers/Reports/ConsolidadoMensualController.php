@@ -17,11 +17,13 @@ class ConsolidadoMensualController  extends Controller
 
     public function ConsolidadoExamenesPaciente(Request $request)
     {
+        
         $IdPaciente        = $request->IdPaciente ?? '0';
         $paciente = Paciente::find($IdPaciente);
         $apellidos_nombres = needle($paciente)->FullName ?? $request->apellidos_nombres;
         $id_atencion       = $request->id_atencion ?? '0';
         $date = (new Carbon($request->fecha . "-01"))->format('d-m-Y');
+
         /**procesamiento de datos */
         $cabecera = $this->cabeceraReporte($date, $id_atencion,  $apellidos_nombres);
         $datos = $this->datos($date, $IdPaciente, $apellidos_nombres, $id_atencion);
