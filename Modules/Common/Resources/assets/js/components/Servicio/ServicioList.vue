@@ -40,6 +40,10 @@
 
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0">
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
+                    <!--v-icon v-if="!item.Estado" color="red" small>mdi-close-thick</v-icon-->
+                </template>
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -105,6 +109,7 @@ export default {
                 { text: "Denominación", value: "Nombre" },
                 { text: "Servicio", value: "NombreServicio" },
                 { text: "Departamento", value: "NombreDepartamento" },
+                { text: "Estado", value: "Estado" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 

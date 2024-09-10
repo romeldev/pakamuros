@@ -36,6 +36,11 @@ use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 use Modules\Farmacia\Models\VentaDetalleView;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\TipoFinanciamiento;
+use Illuminate\Support\Facades\DB;
+use Modules\Caja\Models\FactIdenDoc;
+use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
+use Modules\Farmacia\Models\FarmMovimiento;
 
 class CommonController extends Controller
 {
@@ -57,7 +62,6 @@ class CommonController extends Controller
         $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
         $meta['tipoInventario'] = TipoInventario::DisplaySelect();
         $meta['estadoInventario'] = EstadoInventario::DisplaySelect();
-        // $meta['tipoInventario'] = Inventario::DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = User::whereHas('Cargos', function ($q) {
             $q->where('idTipoCargo', 2);
@@ -66,6 +70,8 @@ class CommonController extends Controller
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
+        $meta['factDocsIdent'] = FactIdenDoc::DisplaySelect();
+        $meta['vendedores'] = User::whereHas('FarmMovimientos')->DisplaySelect();
         $meta['config'] = [
             '302' => Parametro::findKey('SIS.SIS_CONSULTA'),
         ];
@@ -184,54 +190,20 @@ class CommonController extends Controller
         $request->validate([
             'IdCuenta' => 'required|integer',
         ]);
-        $dinit = now();
         $records = VentaDetalleView::with([
             'Saldos',
             'Origen',
-            // 'Destino',
             'TipoSalida',
-            // 'BienesFinanciados',
-            // 'Devoluciones.Detalles',
+            'FuenteFinanciamiento',
+            'TipoFinanciamiento',
         ])->where('idEstadoMovimiento', 1)
             ->where('idCuentaAtencion', $request->IdCuenta)
             ->orderBy('MovNumero', 'asc')
             ->orderBy('Item', 'asc')
-            // ->limit(1)
             ->get();
-
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\MovDetalleVentaViewResource::collection($records));
     }
-
-    // public function findMovVentaDetallesPorCuenta($request)
-    // {
-    //     //VALIDATE REQUEST
-    //     $request->validate([
-    //         'IdCuenta' => 'required|integer',
-    //     ]);
-    //     $dinit = now();
-    //     $records = Venta::query()
-    //         ->with([
-    //             'ordenBien.comprobantePago',
-    //             'movimiento.destino',
-    //             'movimiento.origen',
-    //             'tipoFinanciamiento',
-    //             'movDetalles.devoluciones.detalles',
-    //             'movDetalles.tipoSalida',
-    //             'movDetalles.bien.saldos',
-    //             'movDetalles.ventaDetalle.ordenBien',
-    //             'movDetalles.ventaDetalle.BienesFinanciados',
-    //             'movDetalles.ventaDetalle.devoluciones.detalles',
-    //         ])
-    //         ->where('idCuentaAtencion', $request->IdCuenta)
-    //         ->whereHas('movimiento', function ($q) {
-    //             $q->where('idEstadoMovimiento', 1);
-    //         })
-    //         ->get();
-    //         // dd($records->count(), now()->diffInSeconds($dinit));
-
-    //     return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaLightResource::collection($records));
-    // }
 
     public function findMovVentaPorComprobante($request)
     {
@@ -411,7 +383,7 @@ class CommonController extends Controller
 
     public function CRUDAlmacenNotaSalida($request)
     {
-        $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
+        $conceptos = RelMod::where('TipoMov', 'S')->with(['concepto', 'Documento', 'DocumentoOrigen'])->get();
         $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
@@ -429,6 +401,7 @@ class CommonController extends Controller
     public function getListKardex()
     {
         $meta['almacenes'] = Almacen::whereIn('idTipoLocales', ['A', 'F'])->where('idEstado', 1)->DisplaySelect();
+        $meta['TiposSalidas'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
@@ -480,7 +453,7 @@ class CommonController extends Controller
                 if (is_numeric($search)) {
                     return $query->where('Codigo', $search);
                 } else {
-                    return $query->where('Nombre', 'like', "%{$search}%");
+                    return $query->where('Nombre', 'like', "{$search}%");
                 }
             })
             ->when($buscarSinStock === false, function ($q) use ($IdFarmacia, $SaldoComparador) {
@@ -693,11 +666,158 @@ class CommonController extends Controller
         }
     }
 
-    public function reportRecetasDiarias($request){
+    public function reportRecetasDiarias($request)
+    {
         $meta['farmacias'] = FarmAlmacen::OnlyFarm()->DisplaySelect();
         $meta['estados'] = RecetaEstado::DisplaySelect();
         $meta['medicos'] = User::whereHas('medico')->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
         return response()->json($meta);
+    }
+
+    public function listRegenerar($request)
+    {
+        $meta['farmacias'] = FarmAlmacen::whereHas('ingresos')->where('idAlmacen', '<>', 0)
+            ->where(function ($query) {
+                $query->whereIn('idTipoLocales', ['A', 'F'])
+                    ->orWhere('idAlmacen', 1);
+            })
+            ->DisplaySelect();
+        return $meta;
+    }
+
+    public function listStockDisponible($request)
+    {
+        $data['TiposSalidas'] = TipoSalidaBienInsumo::DisplaySelect();
+        $data['TiposFinanciamientos'] = TipoFinanciamiento::DisplaySelect();
+        $data['Farmacias'] = FarmAlmacen::whereIn('idTipoLocales', ['F', 'A'])->DisplaySelect();
+
+        return $data;
+    }
+
+    public function medicamentosStock($request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdFarmacia' => 'required|integer',
+            'IdTipoFinanciamiento' => 'required|integer',
+            'IdTipoSalidaBienInsumo' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $IdTipoSalidaBienInsumo = $request->IdTipoSalidaBienInsumo;
+        $SaldoComparador = $request->HideStockZero == 1 ? '>' : '>=';
+        $IdFarmacias = FarmAlmacen::whereIn('idTipoLocales', ['F', 'A'])->pluck('idAlmacen');
+
+        $data = CatalogoBienInsumo::query()
+            ->when($request->Search, function ($query, $search) {
+                if (is_numeric($search)) {
+                    return $query->where('Codigo', $search);
+                } else {
+                    return $query->where('Nombre', 'like', "{$search}%");
+                }
+            })
+            ->whereHas('Saldos', function ($query) use ($IdFarmacias, $SaldoComparador, $IdTipoSalidaBienInsumo) {
+                return $query->where('cantidad', $SaldoComparador, 0)
+                    ->where('IdTipoSalidaBienInsumo', $IdTipoSalidaBienInsumo)
+                    ->whereHas('almacen', function ($query) use ($IdFarmacias) {
+                        return $query->whereIn('idAlmacen', $IdFarmacias->toArray());
+                    });
+            })
+            ->with(['Saldos' => function ($query) use ($IdFarmacias, $SaldoComparador, $IdTipoSalidaBienInsumo) {
+                return $query->with('Almacen')
+                    ->where('cantidad', $SaldoComparador, 0)
+                    ->where('IdTipoSalidaBienInsumo', $IdTipoSalidaBienInsumo)
+                    ->whereHas('almacen', function ($query) use ($IdFarmacias) {
+                        return $query->whereIn('idAlmacen', $IdFarmacias->toArray());
+                    });
+            }])
+            ->whereHas('Precios', function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            })
+            ->with(['Precios' => function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            }])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return MedicamentoStockResource::collection($data);
+    }
+
+    private function findOrdenCompraItems(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'NroOrden' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $year = \Illuminate\Support\Carbon::now()->year;
+        $items = \Modules\SIGA\Models\base\OrdenItem::query()
+            ->with(['Bien.InsumoFarm', 'UnidadMedida'])
+            ->where('ANO_EJE',  $year)
+            ->where('NRO_ORDEN', $request->NroOrden)
+            ->IsBien()
+            ->get();
+
+        if ($items->isEmpty()) throw new \Exception("No se encontraron datos en la busqueda", 1);
+        // dd($items->toArray());
+
+        return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
+    }
+
+    private function regenerarNumeracionDoc()
+    {
+        $conceptos = RelMod::with(['concepto', 'Documento', 'DocumentoOrigen'])->get();
+        $relMods = collect(RelModConceptoResource::collection($conceptos)->resolve())
+        ->where('DocumentoEsAutomatico', 'S')
+        // ->where('TipoMov', 'E')
+        ->sortBy('text')->values()->all();
+        $news = [];
+        foreach ($relMods as $relMod) {
+            $almCond = function ($q) use ($relMod) {
+                $q->where('idTipoLocales', $relMod['TipoAlmacen'])  //pk of RelMod
+                    ->where('idTipoSuministro', $relMod['TipoSuministro']);  //pk of RelMod
+            };
+            $query =  FarmMovimiento::query()
+                ->selectRaw('max(TRY_CAST(DocumentoNumero as numeric)) as DocumentoNumero')
+                ->where('MovTipo', $relMod['TipoMov'])  //pk of RelMod
+                ->where('idTipoConcepto', $relMod['IdTipoConcepto']) //pk of RelMod
+                ->where('DocumentoIdtipo', $relMod['DocumentoId']) //pk aditional of RelMod
+                ->whereEsActivo()
+                ->when($relMod['DocumentoUniqueInYear'], function ($q) {
+                    $q->whereYear('fechaCreacion', date('Y'));
+                })
+                ->when($relMod['TipoMov'] == 'E', function ($q) use ($almCond) {
+                    $q->whereHas('destino', $almCond);
+                })
+                ->when($relMod['TipoMov'] == 'S', function ($q) use ($almCond) {
+                    $q->whereHas('origen', $almCond);
+                })
+                ->whereRaw("TRY_CAST(DocumentoNumero as numeric) IS NOT NULL");
+            $lastMov = $query->first();
+            if (!$lastMov || !$lastMov->DocumentoNumero) continue;
+            $docUltimoNumero = $relMod['DocumentoUltimoNumero'] ?? 0;
+            $maxDocNumMov = $lastMov->DocumentoNumero ?? 0;
+            if ($maxDocNumMov == $docUltimoNumero) continue;
+            $news[] = [
+                'TipoAlmacen' => $relMod['TipoAlmacen'],
+                'TipoMov' => $relMod['TipoMov'],
+                'TipoSuministro' => $relMod['TipoSuministro'],
+                'DocumentoId' => $relMod['DocumentoId'],
+                'IdTipoConcepto' => $relMod['IdTipoConcepto'],
+                'DocumentoUltimoNumero' => $docUltimoNumero,
+                'DocumentoUltimoNumeroNew' => $maxDocNumMov,
+                'mod'                      => $relMod,
+            ];
+            // $relMod = RelMod::where('TipoAlmacen', $relMod['TipoAlmacen'])
+            //     ->where('TipoMov', $relMod['TipoMov'])
+            //     ->where('TipoSuministro', $relMod['TipoSuministro'])
+            //     ->where('DocumentoId', $relMod['DocumentoId'])
+            //     ->whereIdTipoConcepto($relMod['IdTipoConcepto'])
+            //     ->lockForUpdate()
+            //     ->first();
+            // $relMod->DocumentoUltimoNumero = $maxDocNumMov;
+            // $relMod->save();
+        }
+        dd($news);
     }
 }

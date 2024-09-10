@@ -9,8 +9,14 @@ use Aranyasen\HL7\Message;
 class ADT extends Hl7Message
 {
 
-    public static function build($idCuenta, $event = 'A01', $address = '192.168.13.11:50071'): Hl7Message
+    public static function build($idCuenta, $event = 'A01', bool $regenerar = false, $address = '192.168.13.11:50071'): Hl7Message
     {
+        $adt = ADT::where('IdCuenta', $idCuenta)->Activo()->first();
+        if ($adt && !$regenerar) return $adt;
+        if ($adt && $regenerar) {
+            $adt->Estado = false;
+            $adt->save();
+        };
         $hl7Msg = ADT::create([
             'Type' => "ADT",
             'Event' => $event,

@@ -56,6 +56,11 @@ class CuentaAtencion extends ModelSIGH {
             ->withDefault(['IdPuntoCarga' => 10]);
     }
 
+    public function orderServicio()
+    {
+        return $this->hasOne(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
     public function usuarioCrea()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuarioCrea', 'IdEmpleado')->withDefault();
@@ -74,5 +79,17 @@ class CuentaAtencion extends ModelSIGH {
     public function ordenesServicio()
     {
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+
+    public function getIdCuentaAttribute()
+    {
+        return $this->IdCuentaAtencion;
+    }
+
+
+    public function setIdCuentaAttribute($value)
+    {
+        $this->attributes['IdCuentaAtencion'] = $value;
     }
 }

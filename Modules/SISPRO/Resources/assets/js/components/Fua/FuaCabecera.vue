@@ -134,6 +134,7 @@
                                 :error="form.errors.has('IdTipoDocumento')"
                                 :error-messages="form.errors.get('IdTipoDocumento')"
                                 :readonly="readonly"
+                                @change="changeTipoDoc"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -290,7 +291,7 @@
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
-                            <v-select dense outlined
+                            <v-autocomplete dense outlined
                                 :items="meta.ups"
                                 :label="`UPS ${form.CodigoUps}`"
                                 v-model="form.CodigoUps"
@@ -298,7 +299,7 @@
                                 :error="form.errors.has('CodigoUps')"
                                 :error-messages="form.errors.get('CodigoUps')"
                                 :readonly="readonly"
-                            ></v-select>
+                            ></v-autocomplete>
                         </v-col>
                         <!-- CodigoAutorizacion -->
                         <v-col cols="6">
@@ -544,6 +545,13 @@ export default {
     },
 
     methods: {
+
+        changeTipoDoc() {
+            if(this.form.IdTipoDocumento===2) {
+                this.form.NumeroDocumento = null
+            }
+        },
+        
         openBuscarEstablecimiento() {
             this.$refs.BuscarEstablecimiento.openForm()
         },

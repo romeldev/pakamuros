@@ -102,9 +102,7 @@ export default {
                 IdFuenteFinanciamiento: null,
                 Descripcion: null,
                 GeneraPago: null,
-                tipoVenta: null,
-                GeneraPagoNombre: null, //aux
-                tipoVentaNombre: null, // aux        
+                tipoVenta: null,     
             }),
             meta: {
                 tipoFinanciador: [],       
@@ -118,7 +116,6 @@ export default {
                 { text: "Tipo Financiador", value: "tipoFinanciador.nombre" },
                 { text: "Tipo Concepto", value: "tipoConceptoFarmacia.Concepto" },
                 { text: "Área Tramita Seguro", value: "areaTramitaSeguros.Descripcion" },
-                //{ text: "Tipo Venta", value: "tipoVentaNombre" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
@@ -159,9 +156,7 @@ export default {
         this.loading = false;
       }
     },
-    test(item) {
-      //console.log(item);
-    },
+
     updateItem({action, item}){
         if(action=='edit'){
             const index = this.items.findIndex(x => x.IdFuenteFinanciamiento==item.IdFuenteFinanciamiento)

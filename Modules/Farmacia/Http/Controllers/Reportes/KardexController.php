@@ -18,17 +18,18 @@ class KardexController extends Controller
         ini_set('max_execution_time', 0);
         $filtros = $request->all();
         $query = $this->getData($filtros);
+        // $query->where('FM.MovTipo', 'E');
         $data = $query->get();
-        //get previos
         $prevFilter = $filtros;
         $prevFilter['fechaFin'] = Carbon::parse($filtros['fechaInicio'])->subDay()->format('Y-m-d');
         unset($prevFilter['fechaInicio']);
-        $prevData = $this->getDataSaldoPrev($prevFilter);
-        $saldoInp = $prevData->where('FM.MovTipo', 'E')->where('FM.idAlmacenDestino', $prevFilter['almacenId'])->sum('Cantidad');
-        $prevData = $this->getDataSaldoPrev($prevFilter);
-        $saldoOut = $prevData->where('FM.MovTipo', 'S')->where('FM.idAlmacenOrigen', $prevFilter['almacenId'])->sum('Cantidad');
+        $prevQuery = $this->getDataSaldoPrev($prevFilter);
+        $saldoInp = $prevQuery->where('FM.MovTipo', 'E')->where('FM.idAlmacenDestino', $prevFilter['almacenId'])->sum('Cantidad');
+        $prevQuery = $this->getDataSaldoPrev($prevFilter);
+        $saldoOut = $prevQuery->where('FM.MovTipo', 'S')->where('FM.idAlmacenOrigen', $prevFilter['almacenId'])->sum('Cantidad');
         $saldoIni =  $saldoInp - $saldoOut;
         $items = KardexResource::collection($data)->resolve();
+        //
         $ingresos = 0;
         $salidas = 0;
         foreach ($items as &$item) {
@@ -37,7 +38,7 @@ class KardexController extends Controller
                 $ingresos += $item['Cantidad'];
                 $item['Ingreso'] = $item['Cantidad'];
                 $item['Saldo'] = $saldoIni;
-            }else {
+            } else {
                 $saldoIni -= $item['Cantidad'];
                 $salidas += $item['Cantidad'];
                 $item['Salida'] = $item['Cantidad'];
@@ -96,6 +97,7 @@ class KardexController extends Controller
               FD.descripcion AS destino,
               INS.Codigo , INS.Nombre as insumo,
               FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
+              fm.idAlmacenOrigen, FM.idAlmacenDestino,
               CASE WHEN PV.ApellidoPaterno IS NOT NULL THEN
                         CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
                    WHEN PNI.ApellidoPaterno IS NOT NULL THEN
@@ -124,7 +126,7 @@ class KardexController extends Controller
               FM.fechaCreacion
             ")
             ->leftJoin('FactCatalogoBienesInsumos as INS', 'farmMovimientoDetalle.idProducto', '=', 'INS.IdProducto')
-            ->leftJoin('farmMovimiento AS FM', function ($join) {
+            ->join('farmMovimiento AS FM', function ($join) {
                 $join->on('farmMovimientoDetalle.MovNumero', '=', 'FM.MovNumero');
                 $join->on('farmMovimientoDetalle.MovTipo', '=', 'FM.MovTipo');
             })
@@ -159,6 +161,7 @@ class KardexController extends Controller
             ->orderBy('FM.MovNumero', 'DESC')
             ->orderBy('farmMovimientoDetalle.Item');
 
+        isset($request['IdTipoSalida']) && $query->where('farmMovimientoDetalle.IdTipoSalidaBienInsumo',  $request['IdTipoSalida']);
         isset($request['fechaInicio']) && $query->whereDate('FM.fechaCreacion', '>=', $request['fechaInicio']);
         isset($request['fechaFin']) && $query->whereDate('FM.fechaCreacion', '<=', $request['fechaFin']);
         isset($request['atencionIds']) && $query->where(function ($q) use ($atencionNros) {
@@ -187,7 +190,7 @@ class KardexController extends Controller
         ini_set('memory_limit', '-1');
         $atencionNros = isset($request['atencionIds']) ? explode(",", $request['atencionIds']) : null;
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
-            ->selectRaw("farmMovimientoDetalle.Cantidad")
+            ->selectRaw("farmMovimientoDetalle.Cantidad, farmMovimientoDetalle.MovTipo")
             ->leftJoin('FactCatalogoBienesInsumos as INS', 'farmMovimientoDetalle.idProducto', '=', 'INS.IdProducto')
             ->leftJoin('farmMovimiento AS FM', function ($join) {
                 $join->on('farmMovimientoDetalle.MovNumero', '=', 'FM.MovNumero');
@@ -195,6 +198,7 @@ class KardexController extends Controller
             })
             ->where('FM.idEstadoMovimiento', 1);
 
+        isset($request['IdTipoSalida']) && $query->where('farmMovimientoDetalle.IdTipoSalidaBienInsumo',  $request['IdTipoSalida']);
         isset($request['fechaInicio']) && $query->whereDate('FM.fechaCreacion', '>=', $request['fechaInicio']);
         isset($request['fechaFin']) && $query->whereDate('FM.fechaCreacion', '<=', $request['fechaFin']);
         isset($request['atencionIds']) && $query->where(function ($q) use ($atencionNros) {

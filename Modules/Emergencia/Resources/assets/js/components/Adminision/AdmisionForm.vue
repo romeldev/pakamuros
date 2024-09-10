@@ -68,7 +68,7 @@
                                     </v-col>
                                     <!-- IdServicioIngreso -->
                                     <v-col cols="12">
-                                        <v-select dense outlined
+                                        <v-autocomplete dense outlined
                                             :items="serviciosIngreso"
                                             item-value="IdServicio"
                                             item-text="Nombre"
@@ -78,7 +78,7 @@
                                             :error="form.errors.has('IdServicioIngreso')"
                                             :error-messages="form.errors.get('IdServicioIngreso')"
                                             @change="handleServicioIngreso"
-                                        ></v-select>
+                                        ></v-autocomplete>
                                     </v-col>
                                     <!-- FechaHoraIngreso -->
                                     <v-col cols="12">
@@ -122,18 +122,6 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoEdad')"
                                             :error-messages="form.errors.get('IdTipoEdad')"
-                                        ></v-select>
-                                    </v-col>
-                                    <!-- IdCamaIngreso -->
-                                    <v-col cols="12" v-if="form.EsObservacionEmergencia==1">
-                                        <v-select dense outlined
-                                            :items="camasIngreso"
-                                            :label="`Cama ${form.IdCamaIngreso||''}`"
-                                            v-model="form.IdCamaIngreso"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdCamaIngreso')"
-                                            :error-messages="form.errors.get('IdCamaIngreso')"
-                                            :loading="loadingCamas"
                                         ></v-select>
                                     </v-col>
                                     <!-- IdTipoGravedad -->
@@ -224,13 +212,32 @@
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>REFERENCIA</b>
+
+                                        <v-spacer></v-spacer>
+                                        <v-btn color="#339DBF" x-small rounded outlined
+                                            @click="openBuscarReferencia()"
+                                            v-if="showBtnRefcon"
+                                        >
+                                            <v-icon small>mdi-magnify</v-icon>REFCON
+                                        </v-btn>
+
+                                        <!-- IdReferenciaOrigen -->
+                                        <v-chip color="#339DBF" small rounded outlined
+                                            v-if="_tieneIdReferencia"
+                                        >
+                                            <span class="font-weight-bold">
+                                                ID: {{ form.IdReferenciaOrigen }}
+                                            </span>
+                                            <v-icon small right @click="removeReferencia()" v-if="action=='create'">mdi-close-circle</v-icon>
+                                        </v-chip>
+
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
                                             <!-- IdTipoReferenciaOrigen -->
                                             <v-col cols="12">
-                                                <v-select dense outlined clearable
+                                                <v-select dense outlined
                                                     :items="meta.tiposReferencia"
                                                     label="Tipo"
                                                     v-model="form.IdTipoReferenciaOrigen"
@@ -241,8 +248,10 @@
                                                         form.IdEstablecimientoOrigen = null
                                                         form.EstablecimientoOrigen = null
                                                         form.NroReferenciaOrigen = null
+                                                        form.FechaReferencia = null
                                                     }"
-                                                    :disabled="form.IdOrigenAtencion!=21"
+                                                    :readonly="_tieneIdReferencia"
+                                                    :clearable="!_tieneIdReferencia"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdEstablecimientoOrigen -->
@@ -253,7 +262,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdEstablecimientoOrigen')"
                                                     :error-messages="form.errors.get('IdEstablecimientoOrigen')"
-                                                    :append-icon="form.IdTipoReferenciaOrigen? 'mdi-magnify': null"
+                                                    :append-icon="form.IdTipoReferenciaOrigen? ( !_tieneIdReferencia? 'mdi-magnify': null): null"
                                                     @click:append="openSearchEstablecimiento()"
                                                     readonly
                                                     :disabled="!form.IdTipoReferenciaOrigen"
@@ -268,7 +277,26 @@
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
                                                     :disabled="!form.IdTipoReferenciaOrigen"
+                                                    :readonly="_tieneIdReferencia"
                                                 ></v-text-field>
+                                            </v-col>
+                                            <!-- FechaReferencia -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    type="date"
+                                                    label="Fecha"
+                                                    v-model="form.FechaReferencia"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('FechaReferencia')"
+                                                    :error-messages="form.errors.get('FechaReferencia')"
+                                                    :disabled="!form.IdTipoReferenciaOrigen "
+                                                    :readonly="_tieneIdReferencia"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <v-col cols="12" v-if="form.errors.has('IdReferenciaOrigen')">
+                                                <v-alert dense outlined type="error">
+                                                    {{ form.errors.get('IdReferenciaOrigen') }}
+                                                </v-alert>
                                             </v-col>
                                         </v-row>
                                     </v-card-text>
@@ -298,6 +326,8 @@
                     <b>Deudas:</b> {{ deudasText }}
                 </v-alert>
 
+                <BtnFua :form="form"/>
+
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
@@ -324,6 +354,9 @@
         <PacienteForm ref="PacienteForm"
             @submited="handlePacienteForm"
         />
+
+        <ConsultaReferencia ref="ConsultaReferencia" can-select @click:select="handleConsultaReferencia" />
+
     </v-dialog>
 </template>
 
@@ -335,6 +368,7 @@ import InfoPaciente from '@moduleCE/components/Admision/InfoPaciente.vue'
 import InfoFiliacion from '@moduleCE/components/Admision/InfoFiliacion.vue'
 import PacienteForm from '@moduleArchivo/components/Paciente/PacienteForm.vue'
 
+import BtnFua from './BtnFua.vue'
 
 import { mapState } from 'vuex'
 
@@ -346,6 +380,7 @@ export default {
         InfoPaciente,
         InfoFiliacion,
         PacienteForm,
+        BtnFua,
     },
 
     data() {
@@ -373,7 +408,6 @@ export default {
                 IdTipoEdad: 1, //años
                 IdTipoSexo: null,
                 RecienNacido: null,
-                IdCamaIngreso: null,
                 IdTipoGravedad: 1,
                 NombreAcompaniante: null,
 
@@ -386,9 +420,12 @@ export default {
 
                 // REFERENCIA
                 IdTipoReferenciaOrigen: null,
-                NroReferenciaOrigen: null,
                 IdEstablecimientoOrigen: null,
+                NroReferenciaOrigen: null,
                 EstablecimientoOrigen: null,
+                FechaReferencia: null,
+                IdReferenciaOrigen: null,
+
 
                 //control
                 IdEspecialidad: null,
@@ -407,6 +444,8 @@ export default {
                 IdPosicionLesionadoALAB: null,
                 IdGrupoOcupacionalALAB: null,
                 IdTipoAgenteAGAN: null,
+
+                
 
                 Paciente: {
                     IdPaciente: null,
@@ -431,6 +470,11 @@ export default {
                     Estado: null,
                     FechaCaducidad: null,
                 },
+
+                IdEstadoCuenta: null,
+                IdEstadoAtencion: null,
+                IdFua: null,
+                IdEstadoFua: null,
             }),
 
             servicioIngreso: null,
@@ -454,7 +498,6 @@ export default {
             loadedMeta: false,
 
             medicosIngreso: [],
-            camasIngreso: [],
 
             index: null,
             action: null,
@@ -463,9 +506,10 @@ export default {
             paciente: {},
 
             loadingMedicos: false,
-            loadingCamas: false,
 
             deudasText: null,
+
+            generandoFua: false,
         }
     },
 
@@ -501,9 +545,63 @@ export default {
         _tiposFinanciamiento() {
             return this.meta.fuentesFinanciamiento.find(item => item.value==this.form.IdFuenteFinanciamiento)?.tarifas || []
         },
+
+        _tieneIdReferencia(){
+            return !!this.form.IdReferenciaOrigen
+        },
+
+        _adscriptoOtroEstab() {
+            if(this.form.Filiacion.CodigoEstab && this._codigoEstab){
+                return this.form.Filiacion.CodigoEstab !== this._codigoEstab
+            }else {
+                return false;
+            }
+        },
+
+        showBtnRefcon() {
+            // OrigenAtencion=Referencia, FuenteFinanciamiento=SIS
+            return ['create', 'edit'].includes(this.action)
+                && this.form.IdOrigenAtencion==21
+                && this.form.IdFuenteFinanciamiento==3
+                // && this._adscriptoOtroEstab
+                && !this._tieneIdReferencia
+        },
+
+        _servicioIngreso() {
+            return this.servicios.find(x => x.IdServicio == this.form.IdServicioIngreso)
+        }
     },
 
     methods: {
+
+        // TODO: verificar 3 metodos
+        openBuscarReferencia() {
+            const payload = {
+                IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
+                NumeroDocumento: this.form.Paciente.NroDocumento,
+                blockNumeroDocumento: true,
+            }
+            this.$refs.ConsultaReferencia.open(payload)
+        },
+
+        handleConsultaReferencia(data) {
+            this.form.IdTipoReferenciaOrigen = 1 // ES MINSA
+            this.form.IdEstablecimientoOrigen = data.EstabOrigen.IdEstablecimiento;
+            this.form.NroReferenciaOrigen = data.NumeroReferencia;
+            this.form.FechaReferencia = data.FechaEnvio? this.$moment(data.FechaEnvio).format('YYYY-MM-DD'): null;
+            this.form.EstablecimientoOrigen = `${data.EstabOrigen.Codigo} - ${data.EstabOrigen.Nombre}`
+            this.form.IdReferenciaOrigen = data.IdReferencia
+        },
+
+        removeReferencia(){
+            this.form.IdEstablecimientoOrigen = null
+            this.form.NroReferenciaOrigen = null
+            this.form.FechaReferencia = null
+            this.form.EstablecimientoOrigen = null
+            this.form.IdReferenciaOrigen = null
+        },
+
+
         // ok
         openSearchEstablecimiento() {
             const noMinsa = this.form.IdTipoReferenciaOrigen!=1
@@ -626,7 +724,6 @@ export default {
 
             this.form.IdEspecialidad = item.IdEspecialidad
             this.form.EsObservacionEmergencia = item.EsObservacionEmergencia
-            this.form.IdCamaIngreso = item.IdCama
 
             this.form.NombreAcompaniante = item.AcompanianteNombre
             this.form.IdCausaExternaMorbilidad = item.IdCausaExternaMorbilidad
@@ -634,12 +731,11 @@ export default {
 
             this.$refs.AtencionCausasEM.loadDataSelects()
 
+            this.form.IdEstadoCuenta = 1 // ABIERTO
+            this.form.IdEstadoAtencion = 1 // REGISTRADO
+
             this.getMedicosPorEspecialidad()
             // this.getMedicosPorServicio()
-
-            if(this.form.EsObservacionEmergencia==1) {
-                this.getCamasPorServicio()
-            }
 
             if(item.Paciente) {
                 this.form.Paciente = item.Paciente
@@ -669,7 +765,6 @@ export default {
 
         handleServicioIngreso() {
             this.form.IdMedicoIngreso = null
-            this.form.IdCamaIngreso = null
 
             const servicio = this.serviciosIngreso.find(x => x.IdServicio == this.form.IdServicioIngreso)
 
@@ -677,10 +772,6 @@ export default {
             this.form.EsObservacionEmergencia = servicio.EsObservacionEmergencia
 
             this.getMedicosPorEspecialidad()
-
-            if(servicio.EsObservacionEmergencia){
-                this.getCamasPorServicio()
-            }
 
             this.form.CodigoPrestacion = this.servicioSeleccionado.FuaCodigoPrestacion
         },
@@ -729,31 +820,6 @@ export default {
             }
         },
 
-        async getCamasPorServicio() {
-            try {
-                this.loadingCamas = true
-                this.camasIngreso = []
-                const data = await this.$store.dispatch('repo/main/camasPorServicio', {
-                    IdServicio: this.form.IdServicioIngreso
-                })
-
-                this.camasIngreso = data.map( x => {
-                    const disabled = x.IdPaciente==this.form.IdPaciente? false: (x.IdEstadoCama!=1)
-                    const paciente = disabled? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre].join(" "): ""
-                    return {
-                        ...x,
-                        value: x.IdCama,
-                        text: x.Codigo+( paciente? ' - '+paciente: ''),
-                        disabled: disabled
-                    }
-                })
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingCamas = false
-            }
-        },
-
         // ok
         changeOrigenAtencion() {
             this.form.IdTipoReferenciaOrigen = null
@@ -778,6 +844,8 @@ export default {
                 this.IdAtencion = item.IdAtencion
                 this.getItem()
             }else{
+                this.form.IdEstadoCuenta = 1 // ABIERTO
+                this.form.IdEstadoAtencion = 1 // REGISTRADO
                 this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
 
@@ -813,11 +881,10 @@ export default {
                 const item = data.data
 
                 item.FechaHoraIngreso = this.$moment(item.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
+                item.FechaReferencia = item.FechaReferencia? this.$moment(item.FechaReferencia).format('YYYY-MM-DD'): null
                 this.form.fill(item)
 
                 this.getMedicosPorEspecialidad()
-                if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
-
 
                 if(this.form.IdCausaExternaMorbilidad) this.$refs.AtencionCausasEM.loadDataSelects()
 

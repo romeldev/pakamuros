@@ -44,4 +44,8 @@ class FactOrdenServicioPago extends ModelSIGH {
         return $this->belongsTo(FactOrdenServicio::class, 'idOrden', 'IdOrden')->withDefault();
     }
 
+    public function comprobantePago(){
+        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago')->withDefault();
+    }
+
 }

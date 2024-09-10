@@ -2,21 +2,23 @@
 
 namespace Modules\Enfermeria\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\Maestra\CondicionOcupacion;
-use App\SIGH\Models\Maestra\EstadoCama;
-use App\SIGH\Models\Maestra\TipoCama;
 use Illuminate\Http\Request;
-use Modules\Enfermeria\Models\NandaClase;
-use Modules\Enfermeria\Models\NandaDiagnostico;
-use Modules\Enfermeria\Models\NandaDominio;
+use App\Http\Controllers\Controller;
+use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\TipoCama;
+use App\SIGH\Models\Maestra\EstadoCama;
 use Modules\Enfermeria\Models\NicCampo;
 use Modules\Enfermeria\Models\NicClase;
-use Modules\Enfermeria\Models\NicIntervencion;
 use Modules\Enfermeria\Models\NocClase;
+use Modules\Enfermeria\Models\NandaClase;
 use Modules\Enfermeria\Models\NocDominio;
+use Modules\Enfermeria\Models\NandaDominio;
 use Modules\Enfermeria\Models\NocResultado;
+use Modules\Enfermeria\Models\NicIntervencion;
+use App\SIGH\Models\Maestra\CondicionOcupacion;
+use Modules\Enfermeria\Models\NandaDiagnostico;
+use Modules\Enfermeria\Models\BalanceHidricoParametro;
 
 class CommonController extends Controller
 {
@@ -139,5 +141,51 @@ class CommonController extends Controller
         });
 
         return response()->json($data);
+    }
+
+    public function getMetaBalanceHidrico($request)
+    {
+        $data['ParametrosIngreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::INGRESO)
+                                                                    ->orderBy('Orden')
+                                                                    ->get();
+        $data['ParametrosEgreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)
+                                                                    ->orderBy('Orden')
+                                                                    ->get();
+        return response()->json($data);
+    }
+
+
+    public function getMetaEgreso24Form()
+    {
+        $parametros = [];
+        $bhParametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
+        $addParam = function($codigo, $editable=null) use ($bhParametros, &$parametros) {
+            $item = $bhParametros->where('Codigo', $codigo)->first();
+            $parametros[] = [
+                'Codigo' => $item->Codigo,
+                'Descripcion' => $item->Nombre,
+                'Editable' => $editable===null? $item->Editable: $editable,
+            ];
+        };
+
+        $addParam('DIUR');
+        $addParam('DEP');
+        $addParam('VOM');
+        $addParam('ASP');
+        $addParam('DRE01', false);
+        $addParam('OE01');
+        $addParam('OE02');
+
+        $data['Parametros'] = $parametros;
+        return response()->json($data);
+    }
+    private function getMetaEnfermeroForm($request)
+    {
+        // $data['tipoSubsectorOptions'] = Subsector::displaySelect();
+        $data['enfermeros'] = Empleado::displaySelect();
+        // $data['distritos'] = Distritos::displaySelect();
+        // $data['provincias'] = Provincias::displaySelect();
+        // $data['departamentos'] = Departamentos::displaySelect();
+        return response()->json(['data' => $data]);
     }
 }

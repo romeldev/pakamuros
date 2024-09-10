@@ -16,7 +16,7 @@ use Modules\Common\Models\Parametro;
 
 class Hl7Message extends ModelBase
 {
-    protected $table = "HL7Messages";
+    protected $table = "SISJAEN.dbo.HL7Messages";
     protected $primaryKey = 'IdMessage';
 
     protected $fillable = [
@@ -29,10 +29,35 @@ class Hl7Message extends ModelBase
         'IdCuenta',
         'IdReceta',
         'IdItem',
+        'FillerOrderNumber',
+        'IdMessageParent',
+        'Estado',
         'Procesado',
     ];
 
-    public function getTypeAttribute()
+    protected $casts = [
+        'IdCuenta' => 'integer',
+        'IdReceta' => 'integer',
+        'IdItem' => 'integer',
+        'FillerOrderNumber' => 'integer',
+        'IdMessageParent' => 'integer',
+        'Estado' => 'boolean',
+        'Procesado' => 'boolean',
+    ];
+
+    public function scopeActivo($query){
+        return $query->where('Estado', 1);
+    }
+
+    public function scopeWhereRecetaItem($query, $idReceta, $idItem){
+        return $query->where('FillerOrderNumber', "$idReceta"."$idItem");
+    }
+
+    public function hl7Response(){
+        return $this->hasOne(Hl7Message::class, 'IdMessageParent', 'IdMessage')->withDefault();
+    }
+
+    public function getMsgTypeAttribute()
     {
         $msg = new Message($this->Message);
         $msh = $msg->getFirstSegmentInstance('MSH');
@@ -184,18 +209,19 @@ class Hl7Message extends ModelBase
         return $orc;
     }
 
-    public static function buildOBR(int $id, Atencion $ate, RecetaServ $recetaServ): array
+    public static function buildOBR(int $id, Atencion $ate, RecetaServ $recetaServ, string $hl7Type): array
     {
         $segments = [];
         foreach ($recetaServ->detalles as $key => $row) {
+            // if (!$recetaServ->puntoCarga->HL7Type) throw new \Exception("PUNTO DE CARGA NO TIENE HL7 TYPE");
             $obr = new Segment('OBR');
             $obr->setField(1, $id);
             $obr->setField(2, $row->idReceta);
-            $obr->setField(3, $ate->idItem);
+            $obr->setField(3, "$row->idReceta$row->idItem");
             $srvId = $row->item->Codigo . '^' . $row->item->Nombre;
             $obr->setField(4, $srvId);
             $obr->setField(16, $ate->medicoIngreso->empleado->ApellidosNombres);
-            $obr->setField(24, 'DX');
+            $obr->setField(24, $hl7Type);
             $obr->setField(27, Self::defaultQuantityTiming());
             $segments[] = $obr;
         }
@@ -249,7 +275,7 @@ class Hl7Message extends ModelBase
         $ack->addSegment($mshResp);
         $ack->addSegment(new Segment('MSA', [
             'AA',
-            $msh->getField(9),
+            $msh->getField(10),
             'Message accepted',
             '',
             '',

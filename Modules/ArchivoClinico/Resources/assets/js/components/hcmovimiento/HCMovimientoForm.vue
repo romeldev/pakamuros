@@ -49,6 +49,7 @@
                   <v-row class="row-2">
                       <v-col class="d-flex pt-1 pb-0" cols="12" md="4"> 
                           <v-text-field
+                            ref="nroArchivo"
                             @keyup.enter="getDataCitasAsignadas()"
                             @input = "handleInputHc()"
                             v-model="form.hc"
@@ -89,7 +90,7 @@
                           <v-autocomplete dense outlined
                               clearable
                               :loading="loadingMeta"
-                              :items="meta.servicio"
+                              :items="meta.servicios"
                               type="search"
                               label="Servicio Destino"
                               placeholder="Servicio Destino"
@@ -219,7 +220,7 @@
                               <td></td>
                               <td>{{ item.paciente.NroHistoriaClinica }}</td>
                               <td class="text-truncate">
-                                {{ item.paciente.ApellidoPaterno + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
+                                {{ item.pacienteNombre }}
                               </td>
                               <td>{{ item.atencion?.forma_pago?.Descripcion ?? '' }}</td>
                               <td class="text-truncate">{{item.fecha_cita}}</td>
@@ -331,7 +332,7 @@ export default {
       IdServicioArchivo: null,
       empleadosTransporte: [],
       empleadosRecepcion: [],
-      message: null,
+      //message: null,
       transferencia: null,
       operadorFiltro: [
           { value : 'ninguno',    text : 'Ninguno'},
@@ -363,7 +364,6 @@ export default {
         IdMotivo: 1,
         hc: null,
         operadorFiltro: '=',
-        //servicio_origen: null,
         servicio_destino: null,
         fecha:  Moment().format("YYYY-MM-DD"),
         fecha_hasta:  Moment().format("YYYY-MM-DD"),
@@ -392,7 +392,7 @@ export default {
           { text: 'Servicio Destino'},
           { text: 'Observaciones'},
       ],
-      selectedItems: [],
+      //selectedItems: [],
     };
   },
 
@@ -494,7 +494,7 @@ export default {
             return;
           }
           const res = await axios.post(this.apiResource, {
-            elementos: { ...elementosSeleccionados },
+            historias: { ...elementosSeleccionados },
             formData: { ...this.form }
           });
           if (res.data.message) {
@@ -516,7 +516,7 @@ export default {
             item: data.data,
             index: this.index,
           });
-
+          this.closeForm();
         } else if (this.action == "delete") {
           const {data} = await this.form.submit('DELETE', `${this.apiResource}/${this.form.IdMovimiento}`)
           this.$toast("success", "Movimiento eliminado!");
@@ -525,8 +525,10 @@ export default {
             item: this.form.data(),
             index: this.index,
           });
+          this.closeForm();
         }
-        this.closeForm();
+        this.$refs.nroArchivo.focus();
+        //this.closeForm();
       } catch (error) {
         if (error.response && error.response.status != 422) {
           this.$toast("error", error.message);
@@ -548,7 +550,6 @@ export default {
 
     handleInputHc(){
       this.form.servicio_destino  = null
-      //this.form.servicio_origen   = null
       this.origen                 = null
     },
 
@@ -566,12 +567,12 @@ export default {
       };
       // validamos el ingreso de datos
       if (!this.form.hc || !this.origen) {
-        this.hcmsg = true//'Seleccione Historia Clínica'
+        this.hcmsg = true
         this.$toast("info", 'Seleccione Historia Clínica')
         return false
       }
       if (!this.form.servicio_destino) {
-        this.servicioDestinomsg = true //'Seleccione Servicio de Destino'
+        this.servicioDestinomsg = true
         this.$toast("info", 'Seleccione Servicio de Destino')
         return false
       }
@@ -595,11 +596,10 @@ export default {
       this.clearTransferencia()
       
     },
+
     clearTransferencia(){
-      // limpiamos formularios
       this.form.servicio_destino  = null
       this.origen                 = null
-      //this.form.servicio_origen   = null
       this.form.hc                = null
       this.hcmsg                  = null
       this.servicioDestinomsg     = null
@@ -612,7 +612,8 @@ export default {
       this.item = null
       this.index = null
       this.dialog = false
-    },   
+    }, 
+      
     async getMeta() {
       try {
         this.loadingMeta = true;
@@ -635,19 +636,17 @@ export default {
         };
         const esGenerico = this.noGenerico[this.form.IdMotivo] ? false : true
 
-        if (esGenerico) { // si es generico 
+        if (esGenerico) {
           const { data } = await this.form.get(`/archivoclinico/movimiento-generico`,{ params,})
           this.items = data.data;
           return false
         }
 
         if (this.form.IdMotivo == '7') { // si es transferencia de servicios
-          //this.form.servicio_origen = null
           this.origen = null
           const { data } = await this.form.get("/archivoclinico/hc-last?hc="+this.form.hc);
 
           if(data){
-            //this.form.servicio_origen = data.ultimo_movimiento?.destino.IdServicio ?? this.IdServicioArchivo // si no hay ultimo movimiento se le asigna archivo
             this.origen = data.ultimo_movimiento?.destino?.Nombre ?? 'ARCHIVO CLÍNICO'
             this.transferencia = data;
           }else this.$toast("info", 'Historia clínica no existe!!');
@@ -655,12 +654,18 @@ export default {
           return false
         }
       
-        //this.items = [];
         this.loading = true;
         const { data } = await this.form.get(this.ApiFilter[this.form.IdMotivo], {
           params,
         });
         this.items = data.data;
+        if(this.items.length == 1){
+          const resp = this.mostrarMensaje(this.items[0])
+          if(resp === ''){
+            this.items[0].isSelected = true
+          }
+          
+        }
         if (this.items.length == 0)this.$toast("info", 'Sin resultados');
         this.tab = 0;
 

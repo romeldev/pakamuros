@@ -28,12 +28,36 @@ use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Farmacia\Models\Saldo;
 use Modules\Farmacia\Models\SaldoDetallado;
 use Modules\Farmacia\Models\TipoDocumento;
+use App\Models\Parametros;
+use Modules\Caja\Models\ComprobanteDetalle;
+use Illuminate\Support\Collection;
 
 class DocumentController extends Controller
 {
     public function store(ComprobanteStoreRequest $request)
     {
         $totalDetalles = array_sum(array_column($request->detalles, 'Total'));
+        $totalCal = $totalDetalles - ($request->PagoCuenta ?? 0);
+        $totalCal -= ($request->Exoneraciones ?? 0);
+        $totalCal = round($totalCal, 2);
+        //calc igv
+        $igv = (float)Parametros::findKey('FACTURACION.IGV');
+        $igv = $igv ?? 0;
+        $igv_medicamento = (float)Parametros::findKey('FACTURACION.IGV_MEDICAMENTO');
+        $igv_medicamento = $igv_medicamento ?? 0;
+        $igvCal = $totalCal * $igv;
+        if (isset($request->IdPreventa) && $request->IdPreventa > 0) {
+            $igvCal = $totalCal * $igv_medicamento;
+        }
+        $igvCal = round($igvCal, 2);
+        $subTotal = $totalCal - $igvCal;
+        $subTotal = round($subTotal, 2);
+        $request->merge([
+            'SubTotal' => $subTotal,
+            'IGV' => $igvCal,
+            'Total' => $totalCal,
+        ]);
+
         $exoneracion_total = $request->Exoneraciones ?? 0;
         $esExonerado = ($totalDetalles - $exoneracion_total) === 0;
         if ((float)$request->Total == 0 && !$esExonerado) {
@@ -78,6 +102,7 @@ class DocumentController extends Controller
             $factControl->enviado = 0;
             //$factControl->fecha = $currentDate;
             $factControl->origen = isset($request->idFarmacia) ? 'FARMACIA' : 'CAJA';
+            $TipoDetalle = isset($request->idFarmacia) ? 'B' : 'S';
             //FARMACIA
             if ($request->idFarmacia) {
                 $query = FactOrdenBien::query();
@@ -147,11 +172,20 @@ class DocumentController extends Controller
                 $factControl->save();
             } elseif ($request->IdOrdenPago) {
                 $IdOrdenPago = $request->IdOrdenPago;
-                $ordenSrv = FactOrdenServicio::with('servicioPago.pagos', 'paciente', 'atencion')->pendientePago()
+                $ordenSrv = FactOrdenServicio::with('servicioPago.pagos', 'paciente', 'atencion')
+                    // ->PendientePago()
                     ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
                         $q->where('idOrdenPago', $IdOrdenPago);
                     })
-                    ->orderByDesc('FechaCreacion')->first();
+                    ->orderByDesc('FechaCreacion')
+                    ->first();
+                if (!$ordenSrv) {
+                    throw new \Exception("No existe una orden con el numero ingresado", 1);
+                }
+                if ($ordenSrv->servicioPago->idComprobantePago && !$ordenSrv->PorPagar) {
+                    $comprobante = $ordenSrv->servicioPago->comprobantePago;
+                    throw new \Exception("La orden tienen un comprobante activo ($comprobante->ComprobanteFMT)", 1);
+                }
                 //FactOrdenServicioPagosModificar
                 $srvPago = $ordenSrv->servicioPago;
                 $srvPago->idComprobantePago = $comprobante->IdComprobantePago;
@@ -222,7 +256,9 @@ class DocumentController extends Controller
                     $receta->save();
                 }
             }
-            //new NuevoComprobanteFarmacia job
+            //CajaComprobanteDetallesAgregar
+            $detalles = $this->buildDetails($detalles, $TipoDetalle);
+            $comprobante->detallesPago()->saveMany($detalles);
             if ($sendApiFact) {
                 $job = new ComprobantePagoJob($comprobante->IdComprobantePago);
                 dispatch($job);
@@ -343,5 +379,27 @@ class DocumentController extends Controller
             $farmMovVtaDet->total = $detalle['Total'];
             $farmMovVtaDet->save();
         }
+    }
+
+    private function buildDetails(array $detalles, $tipo): Collection
+    {
+        $news = collect([]);
+        $IdUser = auth()->user()->IdEmpleado;
+        foreach ($detalles as $row) {
+            $Cantidad = (int)$row['Cantidad'];
+            $PrecioUnit = (float)$row['PrecioUnitario'];
+            $SubTotal = $Cantidad * $PrecioUnit;
+            $new = new ComprobanteDetalle();
+            $new->Tipo = $tipo;
+            $new->IdProducto = $row['IdProducto'];
+            $new->Cantidad = $Cantidad;
+            $new->PrecioUnitario = $PrecioUnit;
+            $new->SubTotal = $SubTotal;
+            $new->Descuento = 0;
+            $new->Total = $SubTotal;
+            $new->IdUsuarioCreacion = $IdUser;
+            $news->push($new);
+        }
+        return $news;
     }
 }

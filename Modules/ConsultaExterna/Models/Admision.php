@@ -9,11 +9,9 @@ use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
-use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use Modules\Common\Models\Consultorio;
 use Modules\Common\Models\Medico;
 use Modules\Facturacion\Models\CatalogoServicioHosp;
@@ -139,7 +137,7 @@ class Admision extends Atencion
         // 2. guardar atencion
         $this->saveAtencion($request);
 
-        // 3 Datos adicionales
+        // 3. guardar datos adicionales
         $this->saveDatosAdicionales($request);
 
         // 4. guardar cita
@@ -148,10 +146,10 @@ class Admision extends Atencion
         // 5. guardar solicitud historia
         $this->saveSolicitudHistoria2($request);
 
-        // 4. guardar facturacion
+        // 6. guardar facturacion
         $this->saveOrdenServicio();
 
-        // 5. guardar programacion
+        // 7. guardar programacion
         $this->saveProgramacion();
 
         // guarda dx y procedimientos de atencion vinculada
@@ -185,6 +183,8 @@ class Admision extends Atencion
 
     public function saveAtencion($request)
     {
+        // $fechaHoraIngreso = Carbon::parse($request->FechaHoraIngreso);
+
         $this->IdCuentaAtencion = $this->Cuenta->IdCuentaAtencion;
         $this->IdPaciente = $request->Paciente['IdPaciente'];
         $this->Edad = $request->Edad;
@@ -285,7 +285,10 @@ class Admision extends Atencion
         // ]);
 
         $IdProductoConsulta = $this->Cita->IdProducto;
-        $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
+        $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)
+            ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+            ->first()->PrecioUnitario?? 0;
+
         $productos[] = [
             'IdProducto' => $IdProductoConsulta,
             'Precio' => $PrecioConsulta,
@@ -478,7 +481,7 @@ class Admision extends Atencion
 
                 $this->saveDiagnosticos($diagnosticos, $receta);
 
-                $this->saveProcedimientos($detalle->get(), $medico);
+                $this->saveProcedimientos($detalle->get(), $diagnosticos, $medico);
 
                 $this->IdAtencionV  = $atencion->IdAtencion;
                 $this->IdRecetaV    = $request->IdRecetaV;
@@ -489,7 +492,7 @@ class Admision extends Atencion
                 $this->Cita->save();
 
                 // receta a estado despachado
-                $receta->idEstado = 2;
+                $receta->idEstado = Receta::ESTADO_DESPACHO;
                 $receta->save();
 
             }
@@ -512,7 +515,7 @@ class Admision extends Atencion
             AdmisionDiagnostico::create([
                 'IdAtencion'        =>$this->IdAtencion,
                 'IdClasificacionDx' => 1,
-                'IdDiagnostico'     => 15906, //DX Z01.7
+                'IdDiagnostico'     => 15906,
                 'IdSubclasificacionDx'=> 102,
                 'Tipo'              => 'D',
             ]);
@@ -520,7 +523,6 @@ class Admision extends Atencion
 
         foreach ($diagnosticos as $diagnostico) {
 
-            //$IdSubclasificacionDx = $diagnostico->IdSubclasificacionDx;
             $subClasificacionDx   = $diagnostico->subClasificacionDx;
 
             // si DX es Definitivo pasa a Repetitivo
@@ -548,15 +550,18 @@ class Admision extends Atencion
         }
     }
 
-    public function saveProcedimientos($detalle, $medico){
+    public function saveProcedimientos($detalle, $diagnosticos, $medico){
 
         foreach ($detalle as $item) {
+
+            $diagnostico = $diagnosticos->where('IdDiagnostico',$item->idDiagnostico)->first();
 
             AtencionProcedimiento::create([
                 'IdAtencion'    => $this->IdAtencion,
                 'IdProducto'    => $item->idItem,
                 'IdDiagnostico' => $item->idDiagnostico,
                 'CantidadSolicitada'=> $item->CantidadPedida,
+                'IdSubclasificacionDx' => $diagnostico->IdSubclasificacionDx,
                 'CantidadEjecutada' => 0,
                 'Observacion'   => $item->observaciones,
                 'IdResponsable' => $medico->IdEmpleado,
@@ -574,8 +579,11 @@ class Admision extends Atencion
 
     public function saveProcedimientosAdmision($request){
 
+        $medico = Medico::find($request->IdMedicoIngreso);
+
         if(empty($request->IdRecetaV) && $request->OrdenExterna){
 
+            // Diagnosticos que solo estan en los procedimientos
             $idDiagnosticos = array_column($request->Procedimientos, 'IdDiagnostico');
             $idDiagnosticos = array_unique($idDiagnosticos);
 
@@ -602,14 +610,23 @@ class Admision extends Atencion
                 ]);
             }
 
+            // Registro procedimientos
+            $diagnosticos = collect($diagnosticosFiltrados);
             foreach ($request->Procedimientos as $procedimiento) {
+                
+                $idDiagnostico =  $procedimiento['IdDiagnostico'];
+                $diagnostico = $diagnosticos->first(function($diagnostico) use ($idDiagnostico) {
+                    return $diagnostico['IdDiagnostico'] == $idDiagnostico;
+                });
 
                 AtencionProcedimiento::create([
                     'IdAtencion'    => $this->IdAtencion,
                     'IdProducto'    => $procedimiento['IdProducto'],
-                    'IdDiagnostico' => $procedimiento['IdDiagnostico'],
+                    'IdDiagnostico' => $idDiagnostico, //$procedimiento['IdDiagnostico'],
                     'CantidadSolicitada'=> $procedimiento['Cantidad'],
                     'CantidadEjecutada' => 0,
+                    'IdSubclasificacionDx' => $diagnostico['IdSubClasificacionDx'],
+                    'IdResponsable' => $medico->IdEmpleado,
                     'FechaRegistro' => now(),
                 ]);
 

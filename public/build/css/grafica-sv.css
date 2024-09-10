@@ -1,0 +1,89 @@
+@page {
+    size: A4;
+}
+
+/* body {
+    margin: 0;
+    padding: 0;
+    background: none;
+    font-family: 'Verdana';
+    font-size: 7px;
+} */
+
+.table {
+    border-collapse: collapse;
+}
+
+
+
+
+.table tr, .table td {
+    border: 1px solid black;
+    text-align: center;
+    padding: 0;
+    height: 10px; 
+}
+
+td.td-cell {
+    /* Total: 23.67 */
+    /* width: 23px !important;  */
+    /* width: 6mm !important; */
+    height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+tr.tr-cell {
+    height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+.text-vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+.container {
+    position: relative;
+}
+
+.svg-sv {
+    position: absolute;
+    top: 338px;
+    left: 0px;
+    width: 900px; /* 30x30 */
+    height: 737px; /* 11x67 */
+    /* color gris con transparencia */
+    /* background: rgba(202, 199, 255, 0.5); */
+}
+
+tr.nb, td.nb {
+    border: 1px solid #d61616 !important;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.bg-grey {
+    background: rgb(188, 188, 188);
+}
+
+
+.text-left {
+    text-align: left !important;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.cuadrado {
+    width: 10px; /* Ancho del cuadrado */
+    height: 10px; /* Altura del cuadrado */
+    border: 1px solid black; /* Grosor y color del borde */
+    display: inline-block;
+}

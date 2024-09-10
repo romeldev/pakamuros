@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Models;
 
 use Carbon\Carbon;
+use \Illuminate\Validation\ValidationException;
 
 class MovSalida extends FarmMovimiento
 {
@@ -26,16 +27,25 @@ class MovSalida extends FarmMovimiento
 
         $currentDate = Carbon::now()->format('d-m-Y H:i:s');
         $itemNumber = 1;
-        foreach ($detalles as $detalle) {
+        foreach ($detalles as $key => $detalle) {
             //farmMovimientoDetalleAgregar
             $saldos = $detalle['DBSaldos'];
-            $fechaMinDespacho = Carbon::now()->addDays($param220);
-            $saldos = $saldos->where('FechaVencimiento', '>=', $fechaMinDespacho->format('Y-m-d'))
-                ->where("Cantidad", ">", 0);
+            if ($this->tipoConcepto->codigoMINSA != '05') {
+                $fechaMinDespacho = Carbon::now()->addDays($param220);
+                if (isset($detalle['FechaVencimiento']) && $detalle['FechaVencimiento'] < $fechaMinDespacho->format('Y-m-d')) {
+                    throw ValidationException::withMessages([
+                        "Detalles.$key.FechaVencimiento" => "La Fecha de Vencimiento del Producto({$detalle['Codigo']}) debe ser mayor o igual a {$fechaMinDespacho->format('d-m-Y')}"
+                    ]);
+                }
+                $saldos = $saldos->where('FechaVencimiento', '>=', $fechaMinDespacho->format('Y-m-d'))
+                    ->where("Cantidad", ">", 0);
+            }
             $stockTotal = $saldos->sum('Cantidad');
             if ($stockTotal < $detalle['Cantidad']) {
                 $almacenDesc = $this->origen->descripcion;
-                throw new \Exception("Stock insuficiente del Producto Codigo: '{$detalle['Codigo']}' en el Almacen: '{$almacenDesc}'");
+                throw ValidationException::withMessages([
+                    "Detalles.$key.Cantidad" => "Stock insuficiente del Producto({$detalle['Codigo']}) en el Almacen: '{$almacenDesc}'"
+                ]);
             }
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');

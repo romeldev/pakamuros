@@ -20,8 +20,10 @@ class SaldoLoteCalcResource extends JsonResource
             'Saldo'             => (float)$this->Saldo,
             'Ingreso'           => (float)$this->Ingreso,
             'Egreso'            => (float)$this->Egreso,
-            'Codigo'            => $this->Codigo,
-            'Lote'              => $this->Lote,
+            'Codigo'            => trim($this->Codigo),
+            'Lote'              => trim($this->Lote),
+            'TipoSalida'        => $this->TipoSalida,
+            'FechaVencimiento'  => dateFormat($this->FechaVencimiento),
             'Insumo'            => capitalize($this->Insumo),
             'Almacen'           => capitalize($this->Almacen),
         ];

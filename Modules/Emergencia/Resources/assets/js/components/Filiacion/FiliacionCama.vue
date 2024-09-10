@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <v-simple-table dense>
+        <v-simple-table dense class="theme--light.v-data-table ">
             <template v-slot:default>
                 <thead>
                     <tr>
@@ -12,7 +12,7 @@
                 <tbody>
                     <tr>
                         <th width="100">Especialidad</th>
-                        <td>{{ cama.EspecialidadServicioActual }}</td>
+                        <td>{{ cama.EspecialidadActual }}</td>
                     </tr>
                     <tr>
                         <th>Cama</th>
@@ -20,26 +20,17 @@
                     </tr>
                     <tr>
                         <th>Tipo</th>
-                        <td>{{ cama.TipoCama }}</td>
+                        <td>{{ cama.Tipo?.Descripcion }}</td>
                     </tr>
                     <tr>
                         <th>Estado</th>
                         <td>
                             <v-chip x-small dark
-                                :color="cama.EstadoCamaColor"
-                                v-html="cama.EstadoCama"
-                                v-if="cama.IdCama"
-                            ></v-chip>
+                                v-if="cama.Estado?.IdEstadoCama"
+                                :color="cama.Estado?.Color"
+                            >{{ cama.Estado?.Descripcion }}</v-chip>
                         </td>
                     </tr>
-                    <!-- <tr>
-                        <th>Habitacion</th>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <th>Oxigeno</th>
-                        <td></td>
-                    </tr> -->
                 </tbody>
             </template>
         </v-simple-table>
@@ -56,12 +47,30 @@ export default {
 
     data() {
         return {
-            title: 'III.- INFORMACION - CAMA',
+            title: 'III.- INFORMACIÓN - CAMA',
         }
     },
 }
 </script>
 
-<style>
+<style scoped>
+.theme--light.v-data-table .v-data-table__wrapper th {
+    background: #fff; /* Color de  124A71 fondo oscuro */
+    color: rgb(15, 14, 14) !important;
+}
 
+/* Estilo para el cuerpo de la tabla (por defecto) */
+.custom-table tbody td {
+    background: #ffffff; /* Fondo de las celdas del cuerpo */
+    color: #333333; /* Color del texto de las celdas */
+}
+
+/* Opcional: fondo alternativo para filas pares e impares */
+.custom-table tbody tr:nth-child(even) {
+    background: #f9f9f9; /* Fondo alternativo para las filas pares */
+}
+
+.custom-table tbody tr:nth-child(odd) {
+    background: #ffffff; /* Fondo alternativo para las filas impares */
+}
 </style>

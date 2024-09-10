@@ -12,12 +12,12 @@ use Illuminate\Support\Facades\DB;
 use Modules\ArchivoClinico\Http\Resources\MovimientoHCResource;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use App\Models\Paciente;
-use App\Models\Parametros;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\HistoriaSolicitada;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaMovimientoResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaSolicitadaResource;
+use Modules\Common\Models\Parametro;
 
 class MovimientoHCController extends Controller
 {
@@ -28,12 +28,12 @@ class MovimientoHCController extends Controller
      */
     public function index(Request $request)
     {       
-        $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica', 
+        $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica,NroDocumento', 
                                             'origen:IdServicio,Nombre', 
                                             'destino:IdServicio,Nombre', 
                                             'motivo',
                                             'cita:IdAtencion,IdCita,Fecha,HoraInicio,HoraSolicitud,FechaSolicitud',
-                                            'atencion:IdAtencion,IdFormaPago',
+                                            'atencion:IdAtencion,IdCuentaAtencion,IdFormaPago',
                                             'atencion.formaPago:IdTipoFinanciamiento,Descripcion,GeneraPago',
                                             'empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                                             'empleadoTransporte:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
@@ -41,23 +41,16 @@ class MovimientoHCController extends Controller
                                             ])
                                     ->when($request->nroHistoria, function($q, $value){
                                         $q->whereHas('paciente', function ($q) use ($value) {
+                                            $q->where('NroDocumento','=', $value);
+                                        });
+                                    })
+                                    ->when($request->nroArchivo, function($q, $value){
+                                        $q->whereHas('paciente', function ($q) use ($value) {
                                             $q->where('NroHistoriaClinica','=', $value);
                                         });
                                     })
-                                    ->when($request->apellidoPaterno, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('ApellidoPaterno','like', "$value%");
-                                        });
-                                    })
-                                    ->when($request->apellidoMaterno, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('ApellidoMaterno','like', "$value%");
-                                        });
-                                    })
-                                    ->when($request->primerNombre, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('PrimerNombre','like', "%$value%");
-                                        });
+                                    ->when($request->pacienteId, function($q, $value){
+                                        $q->where('IdPaciente','=', $value);
                                     })
                                     ->when(($request->desde || $request->hasta), function($q) use ($request) {
                                         if ($request->desde && $request->hasta) {
@@ -74,13 +67,12 @@ class MovimientoHCController extends Controller
     }
 
     public function listCitasAsignadasFilter(Request $request){
+
         $this->validate($request, [
             'IdMotivo' => 'required',
             'fecha' => 'required',
             'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
         ]);
-
-        //$data2 = HistoriaSolicitada::
 
         $tipoMotivoServicio = [
             1 =>  1, //CE
@@ -162,7 +154,7 @@ class MovimientoHCController extends Controller
 
         $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica', 
                                             'origen:IdServicio,Nombre',
-                                            //'ultimoMovimiento', 
+                                            'ultimoMovimiento', 
                                             'destino:IdServicio,Nombre',
                                             'empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                                             'empleadoTransporte:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
@@ -209,8 +201,7 @@ class MovimientoHCController extends Controller
         $this->validate($request, [
             'hc'                => 'required',
             'servicio_destino'  => 'required'
-        ]);
-        
+        ]);       
         $data = Paciente::with(['ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino',
                                 'ultimoMovimiento.destino:IdServicio,Nombre'])
                                 ->where('NroHistoriaClinica', '=', $request->hc)
@@ -228,28 +219,26 @@ class MovimientoHCController extends Controller
         DB::connection('sigh')->beginTransaction();
         
         try {
-            $grupoMovimiento = $this->parametroGrupoMovimiento();
             $cant = 0;
             $historiaSolicitada = null;
-            foreach ($request->input('elementos') as $data) {
-                if(in_array($idMotivo, $generaHistoriaSolicitada)) $historiaSolicitada = $this->historiaSolicitadaAgregar($formData, $data);
-                $movimiento = MovimientoHistoria::create([
+            $parametro = Parametro::find(9);
+            foreach ($request->input('historias') as $data) {
+                $datos = (Object)[
                     'IdPaciente' => $data['paciente_id'],
-                    'FechaMovimiento'=> Carbon::now(),
-                    'IdMotivo'  => $formData['IdMotivo'],
-                    'Observacion' => isset($data['observacionItem']) ? $data['observacionItem'] :  $formData['Observacion'],
-                    'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : 48, //si no tiene ultimo movimiento se asigna archivo
+                    'IdMotivo' =>   $formData['IdMotivo'],
+                    'Observacion'=> isset($data['observacionItem']) ? $data['observacionItem'] :  $formData['Observacion'],
+                    'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : $parametro->ValorInt, //48 si no tiene ultimo movimiento se asigna archivo  
                     'IdServicioDestino' => $data['servicio_id'],
-                    'IdEmpleadoArchivo' => auth()->user()->IdEmpleado,
                     'IdEmpleadoTransporte' => $formData['IdEmpleadoTransporte'],
                     'IdEmpleadoRecepcion' => $formData['IdEmpleadoRecepcion'],
-                    'IdGrupoMovimiento' => $grupoMovimiento,
                     'IdAtencion' => isset($data['atencion_id']) ? $data['atencion_id'] : null,
+                ];
+                if(in_array($idMotivo, $generaHistoriaSolicitada)) $historiaSolicitada = $this->historiaSolicitadaAgregar($datos);
 
-                ]);
-                
+                $movimiento = (new MovimientoHistoria)->saveData($datos);
+
                 if($idMotivo != 7 && $idMotivo != 9){ // transferencia entre servicios y devolucion de archivo no registra historia solicitada
-                    $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['idHistoriaSolicitada'];
+                    $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['idHistoriaSolicitada'];;
                     HistoriaSolicitada::find($idHistoriaSolicitud)->update([
                         'IdMovimiento' => $movimiento->IdMovimiento,
                     ]);
@@ -273,7 +262,6 @@ class MovimientoHCController extends Controller
 
         DB::connection('sigh')->beginTransaction();
         try {
-
             $movimiento = MovimientoHistoria::find($request->IdMovimiento);
             Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $movimiento->IdMovimiento, $movimiento->getTable(), deviceName(), $movimiento->toArray() );
             $movimiento->IdEmpleadoTransporte = $request->IdEmpleadoTransporte;
@@ -294,12 +282,10 @@ class MovimientoHCController extends Controller
     {   
         DB::connection('sigh')->beginTransaction();
         try {
-
             HistoriaSolicitada::where('IdMovimiento',$request->IdMovimiento)
                                 ->update([
                                     'IdMovimiento' => null
                                 ]);
-
             $movimiento = MovimientoHistoria::find($request->IdMovimiento);
             $deleted = MovimientoHistoria::find($request->IdMovimiento)->delete();
             Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $movimiento->IdMovimiento, $movimiento->getTable(), deviceName(), $movimiento->toArray());                    
@@ -311,34 +297,21 @@ class MovimientoHCController extends Controller
         }
     }
 
-    public function parametroGrupoMovimiento(){
-        $parametro = Parametros::where('Tipo','Correlativo')
-                    ->where('Codigo','AGRUP_MOV_HC')
-                    ->first();
-
-        $grupoMovimiento = $parametro->ValorInt +1;
-        DB::connection('sigh')->table('Parametros')
-                            ->where('IdParametro',$parametro->IdParametro)
-                            ->update(['ValorInt' => $grupoMovimiento]);
-        
-        return $grupoMovimiento;
-    }
-
-    public function historiaSolicitadaAgregar($formData, $historia){
+    public function historiaSolicitadaAgregar($data){
 
         $fecha = Carbon::now();
         $hora = Carbon::now()->format('H:i');
         return HistoriaSolicitada::create([
-            'IdMotivo'          => $formData['IdMotivo'],
+            'IdMotivo'          => $data->IdMotivo,
             'HoraRequerida'     => $hora,
             'FechaRequerida'    => $fecha,
             'HoraSolicitud'     => $hora,
             'FechaSolicitud'    => $fecha,
-            'IdPaciente'        => $historia['paciente_id'],
-            'IdEmpleadoSolicita'=> auth()->user()->IdEmpleado,
+            'IdPaciente'        => $data->IdPaciente,
+            'IdEmpleadoSolicita'=> userId(),
             'IdMovimiento'      => null,
-            'IdServicio'        => $historia['servicio_id'],
-            'IdAtencion'        => isset($historia['atencion_id']) ? $historia['atencion_id'] : null
+            'IdServicio'        => $data->IdServicioDestino,
+            'IdAtencion'        => $data->IdAtencion
         ]);
 
     }

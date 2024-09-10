@@ -81,7 +81,7 @@ class NotaIngresoController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -95,13 +95,13 @@ class NotaIngresoController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
 
     public function export(NotaIngreso $ingreso, $formato = 'ticket')
-    {   
+    {
         $ingreso->load([
             "Movimiento.Detalles",
             "Movimiento.Origen",
@@ -109,9 +109,12 @@ class NotaIngresoController extends Controller
             "Movimiento.TipoDocumento",
             "Atencion.Cuenta",
         ]);
+        $ingreso->Movimiento->Detalles = $ingreso->Movimiento->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
-            //return MPDFClass::makeTicket($html,  70);
+            if (strlen($html) > ini_get('pcre.backtrack_limit')) {
+                ini_set('pcre.backtrack_limit', strlen($html) + 1000);
+            }
             return TicketGenerator::make($html, 80, 90);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
@@ -148,9 +151,14 @@ class NotaIngresoController extends Controller
         isset($request->almacenId) && $query->where('idAlmacenDestino', $request->almacenId);
         isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
         isset($request->conceptoId) && $query->where('idTipoConcepto', $request->conceptoId);
-        isset($request->documentoNumero) && $query->where('DocumentoNumero', $request->documentoNumero);
+        isset($request->documentoNumero) && $query->whereNroDocumento($request->documentoNumero);
         isset($request->idCuenta) && $query->whereHas('notaIngreso', function ($q) use ($request) {
             $q->where('idCuentaAtencion', $request->idCuenta);
+        });
+        isset($request->NroDocumento) && $query->whereHas('notaIngreso', function ($q) use ($request) {
+            $q->whereHas('paciente', function ($q) use ($request) {
+                $q->where('NroDocumento', $request->NroDocumento);
+            });
         });
         isset($request->comprobante) && $query->whereHas('detalles', function ($q) use ($request) {
             $q->where('DocumentoNumero', 'like', "%{$request->comprobante}%");

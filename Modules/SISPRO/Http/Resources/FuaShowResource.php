@@ -141,6 +141,17 @@ class FuaShowResource extends JsonResource
                 ];
             }),
 
+            // 'Diagnosticos' => $this->FuaDiagnosticos->map(function($detalle){
+            //     return [
+            //         'NumeroDx' => $detalle->NumeroDx,
+            //         'CodigoDx' => $detalle->CodigoDx,
+            //         'NumeroDx' => $detalle->NumeroDx,
+            //         'TipoIE' => $detalle->TipoIE,
+            //         'TipoDPR' => $detalle->TipoDPR,
+            //         'Descripcion' => $detalle->Diagnostico->Descripcion,
+            //     ];
+            // }),
+
             'Diagnosticos' => $this->FuaDiagnosticos->map(function($detalle){
                 return [
                     'NumeroDx' => $detalle->NumeroDx,
@@ -150,7 +161,7 @@ class FuaShowResource extends JsonResource
                     'TipoDPR' => $detalle->TipoDPR,
                     'Descripcion' => $detalle->Diagnostico->Descripcion,
                 ];
-            }),
+            })->sortBy('NumeroDx')->toArray(),
 
             'Responsable' =>  [
                 'IdEmpleado' => $this->FuaResponsable->IdEmpleado,

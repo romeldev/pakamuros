@@ -143,18 +143,18 @@ class ServicioRefcon
 		try {
 			$res = $this->http('post', $url, $data);
 
+
 			if($res->status()==200){
-
-
 				$data = $res->json();
 				$codigo = $data['codRespuesta'];
 				$message = $this->getError('consultaReferencia', $codigo);
-
 				$data = $data['referencia'];
-				$data = $this->collectionConsultas($data);
+				$success = $codigo==='0000';
+
+				if($success) $data = $this->collectionConsultas($data);
 
 				return [
-					'success' => $codigo==='0000',
+					'success' => $success,
 					'code' => $codigo,
 					'message' => $message,
 					'data' => $data,

@@ -49,8 +49,11 @@ class TriajeRequest extends FormRequest
             'SatO2' => ['required', 'numeric' ],
             'FrecCardiaca' => [ 'nullable', 'numeric' ],
             'FrecRespiratoria' => ['required', 'numeric' ],
-            'CondicionMaterna' => ['required', 'integer' ],
-           // 'CondicionMaterna' => 'required|integer',
+            // 'CondicionMaterna' => 'integer',
+
+
+        //    'CondicionMaterna' => 'required|integer',
+           
 
             'Fecha' =>'required|date|date_equals:'.$now,
             'Presion' => 'nullable|regex:/^\d{1,3}\/\d{1,3}$/',
@@ -82,6 +85,8 @@ class TriajeRequest extends FormRequest
         return [
             'Fecha.date_equals' => 'El triaje solo puede ser registrado el mismo día de la cita',
             'Filiacion.FechaCaducidad.after_or_equal' => 'La filiacion SIS a expirado a la fecha de hoy',
+            // 'CondicionMaterna.required' => 'Debe seleccionar una opción para la condición materna',
+            // 'CondicionMaterna.integer' => 'La condición materna debe ser un valor numérico válido',
         ];
     }
 

@@ -2,7 +2,9 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\Classes\MIGRATIONS;
 use App\Exports\ExportExcel;
+use App\Services\Identidad;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -12,9 +14,11 @@ use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
 use Modules\Common\Models\Empleado;
 use App\Services\JReport;
 use App\Services\Reniec;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
-
+use Modules\Common\Http\Resources\EmpleadoReniecResource;
+use Modules\Common\Http\Resources\EmpleadoResource as ResourcesEmpleadoResource;
 
 class EmpleadoController extends Controller
 {
@@ -95,47 +99,24 @@ class EmpleadoController extends Controller
     public function consultaIdentidad(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'NroDocumento' => 'required|digits_between:8,12',
+            'NroDocumento' => [
+                'required','digits_between:8,12',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->input('IdTipoDocumento') == DocIdentidad::DNI && strlen($value) != 8) {
+                        $fail('Debe contener 8 caracteres');
+                    }
+                },
+            ],
             'IdTipoDocumento' => 'required|in:1,2',
         ]);
 
         if($validator->fails()) return response()->json($validator->errors(), 422);
 
-        if($request->IdTipoDocumento == 1) { //consulta reniec
-            $result = Reniec::consulta($request->NroDocumento);
-    
-            if($result['success'] == true){
-                $data = $result['data'];
-                $data = [
-                    'IdTipoDocumento' => (int) $request->IdTipoDocumento,
-                    'NroDocumento' => $data['numero_dni'],
-                    'ApellidoPaterno' => $data['apellido_paterno'],
-                    'ApellidoMaterno' => $data['apellido_materno'],
-                    'Nombres' => $data['nombres'],
-                    'IdTipoSexo' => $data['sexo']? (int) $data['sexo'] : null,
-                    'FechaNacimiento' => Carbon::createFromFormat('d/m/Y', $data['fecha_naci'])->format('Y-m-d'),
-                    'Imagen' => $data['imagen'],
-                    'Firma' => $data['firma'],
-                ];
-    
-                return response()->json([
-                    'success' => true,
-                    'data' => $data,
-                ]);
-            }else {
-                return response()->json([
-                    'success' => false,
-                    'message' => $result['message'],
-                ]);
-            }
+        $data = Identidad::buscar($request->IdTipoDocumento, $request->NroDocumento);
+        if($data['data']){
+            $data['data'] = EmpleadoReniecResource::make($data['data']);
         }
-
-        if($request->IdTipoDocumento == 2) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Servicio de consulta no disponible',
-            ]);
-        }
+        return response()->json($data);
     }
 
     public function reporteGeneral(Request $request)

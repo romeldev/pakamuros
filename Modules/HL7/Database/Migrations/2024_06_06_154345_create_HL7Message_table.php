@@ -24,6 +24,9 @@ class CreateHL7MessageTable extends Migration
             $table->unsignedBigInteger('IdCuenta')->nullable();
             $table->unsignedBigInteger('IdReceta')->nullable();
             $table->unsignedBigInteger('IdItem')->nullable();
+            $table->unsignedBigInteger('FillerOrderNumber')->nullable();
+            $table->unsignedInteger('IdMessageParent')->nullable();
+            $table->boolean('Estado')->default(true);
             $table->boolean('Procesado')->default(false);
             $table->timestamps();
         });

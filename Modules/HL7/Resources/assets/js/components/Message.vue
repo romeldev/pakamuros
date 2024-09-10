@@ -16,6 +16,11 @@
                         :rows="rowsResp">
                     </v-textarea>
                 </v-col>
+                <v-col cols="12" v-if="value.Response?.IdMessage">
+                    <v-textarea label="RESPONSE" v-model="value.Response.Message" outlined dense hide-details="auto" background-color="success lighten-5"
+                        :rows="rowsChild">
+                    </v-textarea>
+                </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
@@ -41,7 +46,10 @@ export default {
         },
         rowsResp() {
             return this.value?.MessageResponse ? this.value.MessageResponse.split('\r').length : 3
-        }
+        },
+        rowsChild() {
+            return this.value?.Response?.IdMessage ? this.value.Response.Message.split('\r').length : 3
+        },
     },
     methods: {
         async submit() {

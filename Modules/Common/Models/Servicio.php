@@ -3,7 +3,9 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\Common\EspecialidadCe;
 
 
 /*El servio es un alias vinculado a la tabla especialidades */
@@ -21,6 +23,7 @@ class Servicio  extends ModelSIGH
         'IdServicioCatalogo',
         'IdUps',        
         'IdTipoServicio',
+        'Estado',
         
     ];
     protected $casts = [
@@ -31,6 +34,7 @@ class Servicio  extends ModelSIGH
         'IdTipoServicio' => 'integer',   
         'MedicoNoMedico' => 'integer',
         'TiempoPromedioAtencion' => 'integer',
+        'Estado' => 'boolean'
     ];
 
     public function scopeDisplaySelect($builder)
@@ -60,24 +64,46 @@ class Servicio  extends ModelSIGH
     }
 
     public function Ups(){
-        return $this->belongsTo(Ups::class,'IdUps')->withDefault()->withDefault();;
+        return $this->belongsTo(Ups::class,'IdUps')->withDefault();
+    }
+
+    public function especialidadCE(){
+        return $this->hasOne(EspecialidadCe::class,'IdEspecialidad','IdServicio');
+    }
+
+    public function camas()
+    {
+        return $this->hasMany(Cama::class, 'IdServicioPropietario', 'IdServicio');
     }
     
-    
-    public function saveData($request){                  
-             
+    public function saveData($request){
+
         $this->Nombre=$request->Nombre;
         $this->IdDepartamento=$request->IdDepartamento;                     
         $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;  
         $this->MedicoNoMedico=$request->MedicoNoMedico;  
         $this->IdServicioCatalogo=$request->IdServicioCatalogo;  
         $this->IdUps=$request->IdUps;                     
-        $this->IdTipoServicio=$request->IdTipoServicio;                     
-        $this->save();   
+        $this->IdTipoServicio=$request->IdTipoServicio;
+        $this->Estado = $request->Estado;                     
+        $this->save();
+        if($request->EspecialidadCE){
+            $especialidadCE = $this->EspecialidadCE ?? new EspecialidadCe();
+            $especialidadCE->IdEspecialidad = $this->IdServicio;
+            $especialidadCE->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
+            $especialidadCE->IdProductoConsulta = $request->EspecialidadCE['IdProductoConsulta'];
+            $especialidadCE->IdProductoInterconsulta = $request->EspecialidadCE['IdProductoInterconsulta'];
+            //$this->especialidadCE()->associate($especialidadCE);
+            $especialidadCE->save();            
+        }
+
         return $this;
     } 
     
     public function deleteData(){
+        if ($this->EspecialidadCE) {
+            $this->EspecialidadCE->delete();
+        }
         return $this->delete();
     } 
 

@@ -12,6 +12,7 @@ use App\Models\Facturacion\Proveedor;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\FactBienPago;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
@@ -66,6 +67,18 @@ class NotaIngreso extends ModelSIGH
         });
     }
 
+    public function scopeWhereNroDocumento($query, $nroDocumento)
+    {
+        $value = trim($nroDocumento);
+        if (esEntero($nroDocumento)) {
+            $value = (int) $nroDocumento;
+            return $query->where(DB::raw("TRY_CAST(OrigenNumero AS BIGINT)"), $value);
+        } else {
+            return $query->where(DB::raw("RTRIM(LTRIM(OrigenNumero))"), $value)
+                ->whereNotNull('OrigenNumero');
+        }
+    }
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'idPaciente', 'IdPaciente');
@@ -104,18 +117,24 @@ class NotaIngreso extends ModelSIGH
     public static function store($request)
     {
         $detalles = $request['Detalles'];
+        $docs = array_unique(Arr::pluck($detalles, 'DocumentoNumero'));
+        $comprobantes = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->get();
         if ($request['IdCuenta'] > 0) {
             $cuenta = Atencion::where('IdCuentaAtencion', $request['IdCuenta'])->first();
             $request['IdPaciente'] = $cuenta->IdPaciente;
             $request['IdFuenteFinanciamiento'] = $cuenta->idFuenteFinanciamiento;
             $request['IdTipoFinanciamiento'] = $cuenta->IdTipoFinanciamiento;
             //valida si existe comprobante de pago
-            $docs = array_unique(Arr::pluck($detalles, 'DocumentoNumero'));
-            $comprobante = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->first();
+            $comprobante = $comprobantes->first();
             if (!empty($comprobante)) {
                 $request['IdComprobantePago'] = $comprobante->IdComprobantePago;
             }
         }
+        $esDevolucionPaciente = ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "");
+        if ($esDevolucionPaciente) {
+            $request['IdTipoFinanciamiento'] = $detalles[0]['IdTipoFinanciamiento'];
+        }
+
         if ($request['IdComprobantePago'] > 0) {
             $DocumentoNumero = strtoupper($request['Serie']) . '-' . cajaDocNumeroFormat($request['Correlativo']);
             foreach ($detalles as $key => $item) {
@@ -141,7 +160,7 @@ class NotaIngreso extends ModelSIGH
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
         $movDetalles = $movIngreso->storeDetalles($detalles);
         /*********  graba Devoluciones  de Pacientes***************/
-        if ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "") {
+        if ($esDevolucionPaciente) {
             $temps = $notaIngreso->storeBienDevoluciones($detalles, $request);
         }
         /********* solo actualiza PRECIO ULTIMA COMPRA para CONCEPTOS=Compra/Encargo***/
@@ -217,13 +236,19 @@ class NotaIngreso extends ModelSIGH
         $new->IdComprobantePago = 0;
         $new->IdUsuarioAutoriza = auth()->id();
         $new->FechaAutoriza = Carbon::now()->format('Y-m-d H:i:s');
-        $temps = collect([]);
+        $new->LockWeb = 1;
+        $temps = collect();
         foreach ($detalles as $key => $item) {
-            $new->MovNumero = $item['MovNumero'];
-            $new->MovTipo = $item['MovTipo'];
-            $new->idProducto = $item['IdProducto'];
-            $new->CantidadAdevolver = $item['Cantidad'];
-            $new->save();
+            $temp = clone $new;
+            $temp->MovNumero = $item['MovNumero'];
+            $temp->MovTipo = $item['MovTipo'];
+            $temp->idProducto = $item['IdProducto'];
+            $temp->IdTipoSalidaBienInsumo = $item['IdTipoSalidaBienInsumo'];
+            $temp->Lote = $item['Lote'];
+            $temp->FechaVencimiento = $item['FechaVencimiento'];
+            $temp->RegistroSanitario = $item['RegistroSanitario'];
+            $temp->CantidadAdevolver = $item['Cantidad'];
+            $temp->save();
 
             if ($tipoFinanciamiento->GeneraReciboPago) {
                 $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
@@ -233,10 +258,11 @@ class NotaIngreso extends ModelSIGH
                 $bienPago->TotalPagar = $bienPago->CantidadPagar * $item['Precio'];
                 $bienPago->save();
             } else {
-                $bienFinan = FacturacionBienFinanciamiento::where('MovNumero', $item['MovNumero'])
+                $bienFinan = FacturacionBienFinanciamiento::query()
+                    ->where('MovNumero', $item['MovNumero'])
                     ->where('MovTipo', $item['MovTipo'])
                     ->where('IdProducto', $item['IdProducto'])
-                    ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
+                    ->where('IdTipoFinanciamiento', $item['IdTipoFinanciamiento'])
                     ->first();
                 $bienFinan->PrecioFinanciado = $item['Precio'];
                 $bienFinan->CantidadFinanciada = $bienFinan->CantidadFinanciada - $item['Cantidad'];
@@ -245,7 +271,7 @@ class NotaIngreso extends ModelSIGH
                 $bienFinan->save();
             }
 
-            $temps->push($new);
+            $temps->push($temp);
         }
         return $temps;
     }

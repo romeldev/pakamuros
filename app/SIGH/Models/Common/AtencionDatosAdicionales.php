@@ -37,6 +37,7 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'NroReferenciaDestino',
         'SeImprimioFicha',
         'NroExpediente',
+        'FechaReferencia',
     ];
 
     protected $casts = [
@@ -52,6 +53,7 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'TieneNecropsia' => 'boolean',
         'HuboInfeccionIntraHospitalaria' => 'boolean',
         'ProximaCita' => 'date',
+        'FechaReferencia' => 'date',
     ];
 
     public function tipoReferenciaOrigen()

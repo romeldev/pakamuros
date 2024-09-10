@@ -28,6 +28,7 @@ class RepoServicioResource extends JsonResource
             'RegistraCondicionMaterna' => $this->RegistraCondicionMaterna,
             'UsaModuloMaterno' => $this->UsaModuloMaterno,
             'GeneraFuaEnBuzon' => $this->GeneraFuaEnBuzon,
+            'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
         ];
     }
 }

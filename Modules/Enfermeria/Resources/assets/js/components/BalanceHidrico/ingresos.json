@@ -1,0 +1,111 @@
+[
+    {
+        "Clave": "VOE",
+        "Descripcion": "Vía Oral /Enteral",
+        "SugGrupos": [
+            {
+                "Clave": "",
+                "Descripcion": "",
+                "Parametros": [
+                    {
+                        "IdParametro": "1",
+                        "Descripcion": "DIETA"
+                    },
+                    {
+                        "IdParametro": "2",
+                        "Descripcion": "HIDRATACION"
+                    },
+                    {
+                        "IdParametro": "3",
+                        "Descripcion": "TRATAMIENTO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Clave": "VAP",
+        "Descripcion": "Vía Parenteral",
+        "SugGrupos": [
+            {
+                "Clave": "SOL",
+                "Descripcion": "Soluciones",
+                "Parametros": [
+                    {
+                        "IdParametro": "4",
+                        "Descripcion": "Cloruro de Sodio al 0.9%"
+                    },
+                    {
+                        "IdParametro": "5",
+                        "Descripcion": "Dextrosa"
+                    },
+                    {
+                        "IdParametro": "6",
+                        "Descripcion": "Otros #1",
+                        "Editable": false
+                    },
+                    {
+                        "IdParametro": "7",
+                        "Descripcion": "Otros #2",
+                        "Editable": false
+                    }
+                ]
+            },
+            {
+                "Clave": "HEM",
+                "Descripcion": "Hemoderivados",
+                "Parametros": [
+                    {
+                        "IdParametro": "8",
+                        "Descripcion": "Paquete Globular"
+                    },
+                    {
+                        "IdParametro": "9",
+                        "Descripcion": "Plasma Fresco Congelado"
+                    },
+                    {
+                        "IdParametro": "10",
+                        "Descripcion": "Otros #1",
+                        "Editable": false
+                    },
+                    {
+                        "IdParametro": "11",
+                        "Descripcion": "Otros #2",
+                        "Editable": false
+                    }
+                ]
+            },
+            {
+                "Clave": "",
+                "Descripcion": "",
+                "Parametros": [
+                    {
+                        "IdParametro": "12",
+                        "Descripcion": "TRATAMIENTO"
+                    },
+                    {
+                        "IdParametro": "13",
+                        "Descripcion": "NUTRICIÓN"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "Clave": "",
+        "Descripcion": "",
+        "SugGrupos": [
+            {
+                "Clave": "",
+                "Descripcion": "",
+                "Parametros": [
+                    {
+                        "IdParametro": "14",
+                        "Descripcion": "AGUA DE OXIDACIÓN"
+                    }
+                ]
+            }
+        ]
+    }
+    
+]

@@ -42,8 +42,8 @@ class EstanciaResource extends JsonResource
             // RELACIONES
             'FechaHoraOcupacion' => $this->FechaHoraOcupacion,
             'Servicio' => $this->Servicio->Nombre,
-            'Diagnostico' => $this->Diagnostico->Descripcion,
-            'CodigoDiagnostico' => $this->Diagnostico->CodigoCIE10,
+            'Diagnostico' => optional($this->Diagnostico)->Descripcion,
+            'CodigoDiagnostico' => optional($this->Diagnostico)->CodigoCIE10,
             'EsObservacionEmergencia' => $this->Servicio->EsObservacionEmergencia,
 
             'IdEspecialidad' => $this->Servicio->IdEspecialidad,

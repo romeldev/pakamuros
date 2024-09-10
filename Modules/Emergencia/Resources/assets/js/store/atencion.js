@@ -36,6 +36,10 @@ export default {
 
         alergias: [],
         alergiasLoaded: false,
+
+        alta: null,
+
+        estanciaActual: null,
     },
 
     getters: {
@@ -125,6 +129,15 @@ export default {
             }
         },
 
+        SET_ALTA: (state, value) => {
+            state.alta = value
+        },
+
+        SET_ESTANCIA_ACTUAL: (state, value) => {
+            console.log('setear estancia actual', value)
+            state.estanciaActual = value
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -159,6 +172,9 @@ export default {
 
             state.alergias = []
             state.alergiasLoaded = false
+
+            state.alta = null
+            state.estanciaActual = null
         },
 
         SET_PACIENTE_ALERGIAS: (state, value) => {
@@ -208,12 +224,25 @@ export default {
                 url: `/emergencia/atenciones/${IdAtencion}/info`,
                 method: 'GET',
             }).then( data => {
-                commit('SET_ATENCION', data)
+                commit('SET_ALTA', data.Alta)
+                delete data.Alta
+
                 commit('SET_PACIENTE', data.Paciente)
-                commit('SET_ESTANCIAS', data.Estancias)
-                commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+                delete data.Paciente
+                
                 commit('SET_EVOLUCIONES', data.Evoluciones)
-                // dispatch('getEstancias')
+                delete data.Evoluciones
+
+                commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+                delete data.Diagnosticos
+
+                commit('SET_ESTANCIAS', data.Estancias)
+                delete data.Estancias
+
+                commit('SET_ESTANCIA_ACTUAL', data.EstanciaActual)
+                delete data.EstanciaActual
+
+                commit('SET_ATENCION', data)
             })
         },
 

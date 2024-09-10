@@ -2,78 +2,58 @@
 
 namespace Modules\Enfermeria\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\Request;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Routing\Controller;
+use Illuminate\Http\Request;
+
+
+use Barryvdh\Snappy\Facades\SnappyPdf;
+use Modules\Enfermeria\Models\HojaGrafica;
 
 class EnfermeriaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function graficaSv(Request $request)
     {
-        return view('enfermeria::index');
-    }
+        $tipoServicio = TipoServicio::find(TipoServicio::EMERGENCIA);
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('enfermeria::create');
-    }
+        $ups = 'EMERGENCIA';
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        $hojaGrafica = HojaGrafica::find($request->IdAtencion);
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('enfermeria::show');
-    }
+        $atencion = Atencion::find($request->IdAtencion);
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('enfermeria::edit');
-    }
+        // $hojas = $hojaGrafica->calDatos();
+        $hojas = $hojaGrafica->calDatosPorHoja();
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+        $views = [];
+        // Renderizar cada hoja en una vista separada
+        foreach ($hojas as $nroHoja => $datosPorHoja)
+        {
+            $datasets = HojaGrafica::buildDatasets($datosPorHoja['SignosVitales'], $nroHoja, $datosPorHoja['FechaInicio']);
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+            $views[] = view('enfermeria::reports.grafica-sv.index', [
+                'datos' => $datosPorHoja,
+                'datasets' => $datasets,
+                'atencion' => $atencion,
+                'ups' => $ups,
+            ])->render();
+        }
+
+        if ($request->format == 'html') {
+            return implode('<div style="page-break-after: always;"></div>', $views);
+        }
+
+        if($request->format=='html') return $view;
+
+        $pdf = SnappyPdf::loadHTML(implode('<div style="page-break-after: always;"></div>', $views));
+        $pdf->setOption('page-size', 'A4');
+        $pdf->setOption('margin-top', '8mm');
+        $pdf->setOption('margin-left', '8mm');
+        $pdf->setOption('margin-right', '8mm');
+        $pdf->setOption('margin-bottom', '0mm');
+        $pdf->setOption('footer-html', '<div></div>');
+        $pdf->setOption('footer-line', false);
+        return $pdf->inline();
     }
 }

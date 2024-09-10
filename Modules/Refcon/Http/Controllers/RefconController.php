@@ -123,8 +123,6 @@ class RefconController extends Controller
     public function consultaReferencia(Request $request)
     {
         $servicioRefcon = new ServicioRefcon();
-
-
         
         if($request->TipoConsulta==='consultaReferenciaPaciente') {
 

@@ -21,9 +21,9 @@
                             </v-card-subtitle>
                             <v-card-text> -->
                                 <v-row>
-                                    <!-- ServicioTriajeId -->
+                                    <!-- IdServicioTriaje -->
                                     <v-col cols="12" sm="6">
-                                        <v-select dense
+                                        <v-select dense outlined
                                             :items="meta.serviciosTriaje"
                                             :label="`Servicio Triaje`"
                                             v-model="form.IdServicioTriaje"
@@ -35,7 +35,7 @@
 
                                     <!-- IdOrigenAtencion -->
                                     <v-col cols="12" sm="6">
-                                        <v-select dense
+                                        <v-select dense outlined
                                             :items="meta.origenes"
                                             label="Origen"
                                             v-model="form.IdOrigenAtencion"
@@ -48,7 +48,7 @@
                                     <!-- PACIENTE -->
                                     <!-- IdDocIdentidad -->
                                     <v-col cols="12" sm="6">
-                                        <v-select dense
+                                        <v-select dense outlined
                                             :items="meta.documentosIdentidad"
                                             :label="`Tipo Documento ${form.IdDocIdentidad}`"
                                             v-model="form.IdDocIdentidad"
@@ -61,7 +61,8 @@
 
                                     <!-- NroDocumento -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense type="search"
+                                        <v-text-field dense outlined
+                                            type="search"
                                             label="N° Documento"
                                             v-model="form.NroDocumento"
                                             hide-details="auto"
@@ -77,7 +78,7 @@
 
                                     <!-- ApellidoPaterno -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             label="A.Paterno"
                                             v-model="form.ApellidoPaterno"
                                             hide-details="auto"
@@ -88,7 +89,7 @@
 
                                     <!-- ApellidoMaterno -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             label="A.Materno"
                                             v-model="form.ApellidoMaterno"
                                             hide-details="auto"
@@ -99,7 +100,7 @@
 
                                     <!-- Nombres -->
                                     <v-col cols="12">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             label="Nombres"
                                             v-model="form.Nombres"
                                             hide-details="auto"
@@ -110,7 +111,7 @@
 
                                     <!-- Edad -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             label="Edad"
                                             v-model="form.Edad"
                                             hide-details="auto"
@@ -132,7 +133,7 @@
 
                                     <!-- IdTipoSexo -->
                                     <v-col cols="12" sm="6">
-                                        <v-select dense
+                                        <v-select dense outlined
                                             :items="meta.sexos"
                                             label="Sexo"
                                             v-model="form.IdTipoSexo"
@@ -144,7 +145,7 @@
 
                                     <!-- FechaNacimiento -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             type="date"
                                             label="F.Nacimiento"
                                             v-model="form.FechaNacimiento"
@@ -156,7 +157,7 @@
 
                                     <!-- Telefono -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             type="tel"
                                             label="Telefono"
                                             v-model="form.Telefono"
@@ -168,7 +169,7 @@
 
                                     <!-- AcompanianteNombre -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             label="Acompañante"
                                             v-model="form.AcompanianteNombre"
                                             hide-details="auto"
@@ -179,7 +180,7 @@
 
                                     <!-- AcompanianteParentesco -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             label="Parentesco"
                                             v-model="form.AcompanianteParentesco"
                                             hide-details="auto"
@@ -190,7 +191,7 @@
 
                                     <!-- CodigoAsegurado -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             label="Codigo del Asegurado"
                                             v-model="form.Filiacion.CodigoAsegurado"
                                             hide-details="auto"
@@ -202,7 +203,7 @@
 
                                     <!-- FechaRegistro -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense
+                                        <v-text-field dense outlined
                                             type="datetime-local"
                                             label="Fecha ingreso"
                                             v-model="form.FechaRegistro"
@@ -516,13 +517,13 @@ export default {
 
                 if(persona) {
                     this.form.Edad = persona.Edad
-                    this.form.IdTipoEdad = persona.IdTipoEdad
+                    this.form.IdTipoEdad = persona.IdTipoEdad ?? 1
                     this.form.IdTipoSexo = persona.IdTipoSexo
                     this.form.ApellidoPaterno = persona.ApellidoPaterno
                     this.form.ApellidoMaterno = persona.ApellidoMaterno
                     this.form.Nombres = [persona.PrimerNombre, persona.SegundoNombre, persona.TercerNombre].join(' ')
 
-                    this.form.FechaNacimiento = this.$moment(persona.FechaNacimiento).format('YYYY-MM-DD')
+                    this.form.FechaNacimiento = persona.FechaNacimiento? this.$moment(persona.FechaNacimiento).format('YYYY-MM-DD'): null
                     this.consultaFiliacionSis()
                 }else {
                     this.$toast('warning', 'No se encontraron resultados');
@@ -554,7 +555,7 @@ export default {
                 this.form.Filiacion = {}
                 this.loadingFiliacion = true
                 this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
-                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.form.IdDocIdentidad
+                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.getCodigoSIS(this.form.IdDocIdentidad) ?? this.form.IdDocIdentidad 
                 this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.NroDocumento
                 await this.$refs.ConsultaFiliacion.getData();
                 this.$refs.ConsultaFiliacion.clickAccept();
@@ -564,6 +565,11 @@ export default {
                 this.loadingFiliacion = false
             }
         },
+
+        getCodigoSIS($value){
+            const doc = this.meta.documentosIdentidad.find(doc => doc.value == $value)
+            return doc.codigoSis
+        }
     }
 }
 </script>

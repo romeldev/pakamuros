@@ -32,6 +32,11 @@ class FarmAlmacen extends Model
         return $this->belongsTo(FarmMovimiento::class, 'idAlmacenDestino', 'idAlmacen');
     }
 
+    public function ingresos()
+    {
+        return $this->hasMany(FarmMovimiento::class, 'idAlmacenDestino', 'idAlmacen');
+    }
+
     public function storeDetallesAlmacen($detalles)
     {
         if (count($detalles) == 0) {
