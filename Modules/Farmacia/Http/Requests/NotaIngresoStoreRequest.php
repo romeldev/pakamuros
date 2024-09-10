@@ -253,28 +253,27 @@ class NotaIngresoStoreRequest extends FormRequest
     public function validateNroDocumento($validator)
     {
         $nroDocumento = $this->DocumentoNumero;
-        if (trim($nroDocumento) != '') {
-            $almacen = FarmAlmacen::find($this->IdAlmacenDestino);
-            $mov = MovIngreso::query()
+        if (trim($nroDocumento) == '') return;
+        $almacen = FarmAlmacen::find($this->IdAlmacenDestino);
+        $mov = MovIngreso::query()
             ->whereEsActivo()
-                ->whereNroDocumento($nroDocumento)
-                ->where('idTipoConcepto', $this->IdTipoConcepto) //pk of RelMod
-                ->where('DocumentoIdtipo', $this->DocumentoIdTipo) //pk aditional of RelMod
-                ->whereHas('destino', function ($q) use ($almacen) {
-                    $q->where('idTipoLocales', $almacen->idTipoLocales)  //pk of RelMod
-                        ->where('idTipoSuministro', $almacen->idTipoSuministro);  //pk of RelMod
-                })
-                ->orderBy('fechaCreacion', 'desc')
-                ->first();
-            if (is_null($mov)) return;
-            if ($mov->tipoDocumento->UniqueInYear) {
-                $date = $mov->fechaCreacion;
-                if ($date->format('Y') == date('Y')) {
-                    $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
-                }
-            } else {
-                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+            ->whereNroDocumento($nroDocumento)
+            ->where('idTipoConcepto', $this->IdTipoConcepto) //pk of RelMod
+            ->where('DocumentoIdtipo', $this->DocumentoIdTipo) //pk aditional of RelMod
+            ->whereHas('destino', function ($q) use ($almacen) {
+                $q->where('idTipoLocales', $almacen->idTipoLocales)  //pk of RelMod
+                    ->where('idTipoSuministro', $almacen->idTipoSuministro);  //pk of RelMod
+            })
+            ->orderBy('fechaCreacion', 'desc')
+            ->first();
+        if (is_null($mov)) return;
+        if ($mov->tipoDocumento->UniqueInYear) {
+            $date = $mov->fechaCreacion;
+            if ($date->format('Y') == date('Y')) {
+                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
             }
+        } else {
+            $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
         }
     }
 
