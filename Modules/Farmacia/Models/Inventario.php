@@ -100,15 +100,15 @@ class Inventario extends ModelSIGH
         $ultimoId = Inventario::latest('idInventario')->value('idInventario');
 
         $detalles = $request->Detalles;
-                
+
         $InventarioCabecera = new InventarioCabecera();
         $InventarioC = $InventarioCabecera->saveData($detalles,$ultimoId);
 
-        
+
         $InventarioCabeceraDetalle = new InventarioCabeceraDetalle();
         $detallesProductos = $request->DetallesProductos;
         $InventarioCabeceraDetalle = $InventarioCabeceraDetalle->saveData($detallesProductos,$ultimoId);
- 
+
 
         return $Inventario;
     }
@@ -116,33 +116,34 @@ class Inventario extends ModelSIGH
 
     public function saveData($request): Inventario
     {
-        
+
 
         $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
         $valornum = intval($nro);
-        $numeroInventario = ($nro != null ) ? ($valornum+1):1; 
-  
+        $numeroInventario = ($nro != null ) ? ($valornum+1):1;
+
 
 
         $this->idAlmacen = $request->idAlmacen?? null;
         $this->numeroInventario = $numeroInventario;
-        $this->FechaCreacion = $request->FechaCreacion = Carbon::now()->format('Y-m-d');
-        $this->FechaModificacion = $request->FechaModificacion = Carbon::now()->format('Y-m-d');
-        $this->FechaCierre = $request->FechaCierre = Carbon::now()->format('Y-m-d');
+       // $this->FechaCreacion = $request->FechaCreacion = Carbon::now()->format('Y-m-d');
+       $this->FechaCreacion = $request->FechaCreacion  = Carbon::now()->format('Y-m-d H:i:s');
+        $this->FechaModificacion = $request->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
+        $this->FechaCierre = $request->FechaCierre = Carbon::now()->format('Y-m-d H:i:s');
 
         $this->idEstadoInventario = $request->idEstadoInventario?? null;
         $this->idUsuario = $request->idUsuario?? null;
         $this->idTipoInventario = $request->idTipoInventario?? null;
-       
+
 
         $this->save();
-       
+
         return $this;
     }
 //     public function saveData($request): Inventario
 // {
 //     $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
-//     $numeroInventario = $nro !== null ? (intval($nro) + 1) : 1; 
+//     $numeroInventario = $nro !== null ? (intval($nro) + 1) : 1;
 
 //    // $fechaCreacion = Carbon::now(); // Utiliza Carbon para obtener la fecha y hora actual
 //     $fechaCreacion = $request->input('FechaCreacion') ? Carbon::parse($request->input('FechaCreacion')) : null;
@@ -160,7 +161,7 @@ class Inventario extends ModelSIGH
 //     $this->idTipoInventario = $request->input('idTipoInventario');
 
 //     $this->save();
-   
+
 //     return $this;
 // }
     public function saveAlmacen($data)
@@ -179,5 +180,5 @@ class Inventario extends ModelSIGH
     }
     public function deleteData(){
         return $this->delete();
-    } 
+    }
 }

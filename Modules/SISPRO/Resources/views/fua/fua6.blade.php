@@ -17,7 +17,7 @@
     </tr>
     <tr>
         <td colspan="6" class="bbrl bt bold dark" style ='font-size: 7pt; height: 50px;' >
-            VACUNAS N° DE DOSIS
+            VACUNAS N° DE DOSISS
             <br>
             &nbsp
         </td>

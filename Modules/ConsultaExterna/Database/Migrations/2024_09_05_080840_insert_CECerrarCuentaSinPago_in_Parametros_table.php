@@ -18,14 +18,6 @@ class InsertCECerrarCuentaSinPagoInParametrosTable extends Migration
         Parametro::create([
             'IdParametro' =>$newId,
             'Tipo' => 'CE_ATENCION',
-            'Codigo' => 'CerrarSinPagoToken',
-            'ValorTexto' => null,
-            'Descripcion' => 'Token para cerrar cuentas que no tengan pago registrado',
-            'Grupo' => 'CE - Cita',
-        ]);
-        Parametro::create([
-            'IdParametro' =>$newId + 1,
-            'Tipo' => 'CE_ATENCION',
             'Codigo' => 'CerrarSinPagoFuenteF',
             'ValorTexto' => "1",
             'Descripcion' => 'Fuente de financiamiento para cerrar cuentas que no tengan pago registrado',
@@ -40,10 +32,6 @@ class InsertCECerrarCuentaSinPagoInParametrosTable extends Migration
      */
     public function down()
     {
-        Parametro::where([
-            'Tipo' => 'CE_ATENCION',
-            'Codigo' => 'CerrarSinPagoToken',
-        ])->delete();
         Parametro::where([
             'Tipo' => 'CE_ATENCION',
             'Codigo' => 'CerrarSinPagoFuenteF',

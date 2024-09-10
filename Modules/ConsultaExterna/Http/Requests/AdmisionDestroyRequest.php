@@ -11,15 +11,6 @@ class AdmisionDestroyRequest extends FormRequest
 {
     public $admision;
     /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
-    }
-
-    /**
      *  Reglas de validación que se aplicaran al request
      * @return array
      */
@@ -38,7 +29,7 @@ class AdmisionDestroyRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                
+
                 $this->validarTriaje($validator);
 
                 $this->validarMovimientoHistoria($validator);
@@ -92,6 +83,7 @@ class AdmisionDestroyRequest extends FormRequest
 
     public function validarAtencion($validator)
     {
+        return false;
         if($this->admision->FechaEgreso){
             $validator->errors()->add('Atencion', 'La atencion ya registra egreso en el servicio');
             return false;
