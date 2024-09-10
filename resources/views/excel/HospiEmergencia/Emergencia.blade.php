@@ -22,8 +22,8 @@
             <th style="font-weight: bold;">SEXO</th>
             <th style="font-weight: bold;">EDAD</th>
             <th style="font-weight: bold;">TIPOEDAD</th>
-            <th style="font-weight: bold;">NOMBRES</th>
-            <th style="font-weight: bold;">APELLIDOS</th>
+            <th style="font-weight: bold;">NOMB</th>
+            <th style="font-weight: bold;">APELL</th>
             <th style="font-weight: bold;">DIRECC</th>
             <th style="font-weight: bold;">UBIG_RESHA</th>
             <th style="font-weight: bold;">UBIG_PROCE</th>
@@ -79,7 +79,7 @@
             <td>{{ $prod->COD_RED}}</td>
             <td>{{ $prod->COD_MRED}}</td>
             <td>{{ $prod->FECATE}}</td>
-           <td>{{ $prod->HORATE}}</td>
+            <td>{{ $prod->HORATE}}</td>
             <td>{{ $prod->NUMHC}}</td>
             <td>{{ $prod->DOC_IDEN}}</td>
             <td>{{ $prod->ETNIA}}</td>
@@ -87,13 +87,13 @@
             <td>{{ $prod->SEXO}}</td>
             <td>{{ $prod->EDAD}}</td>
             <td>{{ $prod->TIPOEDAD}}</td>
-            <td>{{ $prod->NOMBRES}}</td>
-            <td>{{ $prod->APELLIDOS}}</td>
-           <td>{{ $prod->DIRECC}}</td>
-           <td>{{ $prod->UBIG_RESHA}}</td>
-           <td>{{ $prod->UBIG_PROCE}}</td>
-           <td>{{ $prod->ACOMPANA}}</td>
-           <td>{{ $prod->ADOC_IDEN}}</td>
+            <td>{{ $prod->NOMB}}</td>
+            <td>{{ $prod->APELL}}</td>
+            <td>{{ $prod->DIRECC}}</td>
+            <td>{{ $prod->UBIG_RESHA}}</td>
+            <td>{{ $prod->UBIG_PROCE}}</td>
+            <td>{{ $prod->ACOMPANA}}</td>
+            <td>{{ $prod->ADOC_IDEN}}</td>
             <td>{{ $prod->MOTATEN}}</td>
             <td>{{ $prod->SITOCURREN}}</td>
             <td>{{ $prod->UPS}}</td>

@@ -6,7 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>FUA</title>
 
-    <link href="{{ asset('css/fua.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('css/fua.css') }}" rel="stylesheet"> --}}
+    {!! cssInline('css/fua.css') !!}
 </head>
 <body>
 

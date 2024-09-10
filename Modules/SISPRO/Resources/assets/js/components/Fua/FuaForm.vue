@@ -478,7 +478,9 @@ export default {
         },
 
         goHistoria(){
-            window.open(`/externa/reportes/${this.form.IdCuentas[0]}/formato`, '_blank')
+            // const IdAtencion = this.form.IdCuentas[0]; no es el id de la cuenta
+            const IdAtencion = this.form.IdAtencion
+            window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
         },
 
         openFuaObservaciones() {

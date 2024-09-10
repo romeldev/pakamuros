@@ -22,6 +22,7 @@ use Modules\Laboratorio\Http\Resources\v1\OrdenResultResources;
 use Modules\Laboratorio\Models\v1\Area;
 use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
+use Modules\Laboratorio\Models\v1\PruebaPlantilla;
 use Modules\Laboratorio\Models\VPruebas;
 
 class CommonController extends Controller
@@ -138,6 +139,11 @@ class CommonController extends Controller
     {
         $data['pruebaOptions'] = VPruebas::displaySelect();
         return response()->json($data);
+    }
+
+    private function getMetaPruebaPlantilla(){
+        $meta['pruebas'] = PruebaPlantilla::DisplaySelect();
+        return response()->json($meta);
     }
 
 
