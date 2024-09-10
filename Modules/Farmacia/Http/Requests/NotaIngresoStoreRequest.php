@@ -284,9 +284,9 @@ class NotaIngresoStoreRequest extends FormRequest
         $concepto = FarmTipoConcepto::find($this->IdTipoConcepto);
         $docOri = TipoDocumento::find($this->DocumentoOrigenId);
         if (!$concepto || !$docOri) return;
-        $esTransferenciaUE = $concepto->codigoMinsa == '09';
+        $esTransferenciaUE = $concepto->codigoMINSA == '09';
         $codPuedenRepetir = ['03', '09', '13', '20'];//GR, FACT, OC, PC
-        if ($esTransferenciaUE && in_array($docOri->codigoMinsa, $codPuedenRepetir)) return;
+        if ($esTransferenciaUE && in_array($docOri->CodigoMINSA, $codPuedenRepetir)) return;
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
         $mov = MovIngreso::query()
             ->whereHas('notaIngreso', function ($q) use ($nroDocumento) {
