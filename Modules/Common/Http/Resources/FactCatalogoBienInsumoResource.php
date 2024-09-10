@@ -20,7 +20,7 @@ class FactCatalogoBienInsumoResource extends JsonResource
             'idProducto' => $this->IdProducto,
             'nombreProducto'=>$this->Nombre,
             // 'precioUnitario' => $this->preciosU->PrecioUnitario,
-            'Precio' => number_format($this->preciosU->pluck('PrecioUnitario')->first(), 2, '.', ''), // Formateo a 2 decimales
+            'Precio' => number_format($this->preciosU->pluck('PrecioUnitario')->first(), 3, '.', ''), // Formateo a 2 decimales
 
 
         ];

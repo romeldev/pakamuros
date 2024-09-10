@@ -22,8 +22,8 @@
                     </v-col>
                 </v-row>
 
-                <v-data-table dense :headers="headers" :items="items" :loading="loading" :search.sync="search"
-                    mobile-breakpoint="0" hide-default-footer>
+                <v-data-table dense :headers="headers" :items="items" disable-pagination disable-filtering
+                    disable-sort :loading="loading" :search.sync="search" mobile-breakpoint="0" hide-default-footer>
                     <template v-slot:[`item.Select`]="{ item }">
                         <v-btn icon @click="$emit('select', item)" title="Seleccionar"
                             :loading="loading">
@@ -35,14 +35,14 @@
             </v-card-text>
             <v-card-actions>
                 <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Item por pagina"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </div>
                 <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="7"
                     @input="getData(false)"></v-pagination>
             </v-card-actions>
@@ -58,7 +58,7 @@ export default {
             type: Boolean,
             default: true,
         },
-        medicamentospuntocarga: {
+        serviciospuntocarga: {
             type: Array,
             default: () => [],
         },
@@ -95,10 +95,13 @@ export default {
             itemsPerPage: 10,
             pageCount: 0,
             page: 1,
-            medicamentos: [],
+            // medicamentos: [],
 
         }
     },
+    // mounted() {
+    //     this.getData()
+    // },
 
     computed: {
         titleADD() {
@@ -131,7 +134,7 @@ export default {
                     ...this.form.data(),
                     itemsPerPage: this.itemsPerPage,
                     page: this.page,
-                    service: 'medicamentospuntocarga',
+                    service: 'serviciospuntocarga',
                     //------------------------------------------------------------------
                     IdPuntoCarga: this.IdPuntoCarga,  // Añadimos el IdPuntoCarga
                 };

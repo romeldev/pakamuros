@@ -175,9 +175,15 @@ export default {
             clave: "Especialidades",
         },
         {
-            icon: "mdi-note-text",
+            icon: "mdi-poll",
             title: "Factura Catalogo Paquete",
             to: { name: "common.factcatalogopaquete" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-pokeball",
+            title: "Nuevo Nuevo",
+            to: { name: "common.nuevonuevo" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
     ],

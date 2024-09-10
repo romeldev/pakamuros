@@ -72,6 +72,28 @@ class PuntoCarga extends ModelSIGH {
         return $query->whereIn('IdPuntoCarga', array_values(self::puntosRecetasProcedimientos()) );
     }
 
+    //------------------------------------------------------------------------------------ SIN USO POR AHORA
+    public static function puntoCargaDisp(): array
+    {
+        return [
+            'Patologia Clinica' => 2,
+            'Anatomia Patologica' => 3,
+            'Farmacia' => 5,
+            'Banco de Sangre' => 11,
+            'Ecografia General' => 20,
+            'Rayos X' => 21,
+            'Tomografia' => 22,
+            'Ecografia Obestetrica' => 23,
+            'Procedimientos' => 2040,
+        ];
+    }
+
+    public function scopePuntosCargaDisp($query)
+    {
+        return $query->whereIn('IdPuntoCarga', array_values(self::puntoCargaDisp()) );
+    }
+    //------------------------------------------------------------------------------------
+
     public function servicio()
                                              // de esta tabla -- de la otra tabla
     {

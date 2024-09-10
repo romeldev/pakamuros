@@ -41,9 +41,9 @@
 
                         <v-row>
 
-                            <v-col cols="10">
-                                <v-autocomplete dense outlined
-                                    :clearable="isClearable"
+                            <v-col cols="10"><!--v-if="isCreate" -->
+                                <v-autocomplete  dense outlined
+                                    :clearable="isCreate"
                                     :items="meta.PuntoCarga"
                                     label="Tipo de Tipo Punto Carga"
                                     v-model="form.IdPuntoCarga"
@@ -51,9 +51,17 @@
                                     :error="form.errors.has('IdPuntoCarga')"
                                     :error-messages="form.errors.get('IdPuntoCarga')"
                                     :loading="form.busy"
-                                    :readonly="readonly"
+                                    :readonly="!isCreate"
                                     @change="onPuntoCargaChange"
                                 ></v-autocomplete>
+
+                                    <!-- Input con el IdPuntoCarga cuando isCreate es false -->
+                                <!-- <v-text-field
+                                    v-else
+                                    label="ID Punto Carga"
+                                    v-model.number="form.IdPuntoCarga"
+                                    readonly
+                                ></v-text-field> -->
                             </v-col>
 
                              <!-- Botón para abrir BienInsumo -->
@@ -72,14 +80,14 @@
 
                             <v-col cols="2" class="text-left" v-if="showFarmBtn && [2, 3, 11, 20, 21, 22, 23, 2040].includes(form.IdPuntoCarga)"
                                 style="display: flex; align-items: center;">
-                                <v-btn color="info" dark rounded small @click="openBuscarMedicamento"
+                                <v-btn color="info" dark rounded small @click="openBuscarServicio"
                                 :disabled="!form.IdPuntoCarga">
                                     <v-icon left>mdi-magnify</v-icon>
                                     Buscar
                                 </v-btn>
 
-                                <BuscarMedicamento ref="BuscarMedicamento" @select="handleBuscarMedicamento"
-                                :closeAfterSelect="false" :medicamentospuntocarga="form.medicamentospuntocarga"
+                                <BuscarServicio ref="BuscarServicio" @select="handleBuscarServicio"
+                                :closeAfterSelect="false" :serviciospuntocarga="form.serviciospuntocarga"
                                 :IdPuntoCarga="form.IdPuntoCarga"/>  <!--  -->
                             </v-col>
                         </v-row>
@@ -125,9 +133,9 @@
 
 <script>
 
-import BuscarMedicamento from './BuscarMedicamento.vue'
+import BuscarServicio from './BuscarServicio.vue'
 import BuscarInsumo from './BuscarInsumo.vue'
-import Moment from 'moment'
+
 export default {
 
     props: {
@@ -138,7 +146,7 @@ export default {
     },
     //ULTIMO CAMBIO
     components: {
-        BuscarMedicamento,
+        BuscarServicio,
         BuscarInsumo,
     },
 
@@ -169,7 +177,7 @@ export default {
 
 
             IdPuntoCarga: null, //debe ser solo para tabla FactCatalogoPaquete como IdPunto's'Carga
-            medicamentospuntocarga: [],
+            serviciospuntocarga: [],
             insumospuntocarga: [],
 
             Detalles: [],
@@ -185,22 +193,18 @@ export default {
         headers: [
 
               //  { text: '', value: 'select', width: 40 },
-                { text: "Pto Carga", value: "idPuntoCarga", sortable: false, "width": "6rem" }, //PARA DETALLES
-                { text: "Código", value: "idProducto", sortable: false, "width": "6rem" },
+                { text: "Pto Carga", value: "idPuntoCarga", sortable: false, "width": "6rem", align: 'center' }, //PARA DETALLES
+                { text: "Código", value: "idProducto", sortable: false, "width": "6rem", align: 'center' },
                 { text: "Nombre Producto", value: "nombreProducto", sortable: false },
-                { text: "Cantidad", value: "Cantidad", sortable: false, "width": "4rem" },
-                { text: "Precio", value: "Precio", sortable: false, "width": "6rem" },
-                { text: "Importe", value: "Importe", sortable: false, "width": "6rem" },
+                { text: "Cantidad", value: "Cantidad", sortable: false, "width": "4rem", align: 'center' },
+                { text: "Precio", value: "Precio", sortable: false, "width": "6rem", align: 'center' },
+                { text: "Importe", value: "Importe", sortable: false, "width": "6rem", align: 'center' },
                 { text: "", value: "Acciones", sortable: false, "width": "30px" }
             ],
         }
     },
     computed: {
 
-        isClearable() {
-            // Deja de ser clearable si está en modo solo lectura
-            return !this.readonly;
-        },
         readonly() {
             return ['delete', 'show'].includes(this.action)
         },
@@ -214,7 +218,7 @@ export default {
             return this.action === 'delete';
         },
         icon() {
-            return this.action === 'create' ? 'mdi-table' : 'mdi-table';
+            return this.action === 'create' ? 'mdi-poll' : 'mdi-poll';
         },
         showFarmBtn() {
             return this.isCreate || this.isEdit
@@ -226,8 +230,8 @@ export default {
 
     methods: {
 
-        openBuscarMedicamento() {
-            this.$refs.BuscarMedicamento.open()
+        openBuscarServicio() {
+            this.$refs.BuscarServicio.open()
         },
         openBuscarInsumo() {
             this.$refs.BuscarInsumo.open()
@@ -321,7 +325,7 @@ export default {
             this.form.Detalles = [];
         },
 
-        handleBuscarMedicamento(item) {
+        handleBuscarServicio(item) {
 
             const puntocargaigual = this.form.Detalles.some(detalle =>
                 detalle.idPuntoCarga !== item.idPuntoCarga //PARA Detalles
@@ -390,6 +394,25 @@ export default {
 
         async onSubmit() {
             try {
+
+                // Validar que el campo Codigo tenga un máximo de 10 caracteres
+                if (this.form.Codigo && this.form.Codigo.length > 10) {
+                    this.$toast('error', 'El Código no puede tener más de 10 caracteres.');
+                    return; // Salir del método para evitar el envío del formulario
+                }
+                // Validar que el campo Codigo tenga un máximo de 10 caracteres
+                if (this.form.Descripcion && this.form.Descripcion.length > 200) {
+                    this.$toast('error', 'El Nombre del Paquete debe tener menos de 200 caracteres.');
+                    return; // Salir del método para evitar el envío del formulario
+                }
+                // Validación: verificar que todas las cantidades sean mayores que cero o sean nulas
+                for (const item of this.form.Detalles) {
+                    if (item.Cantidad !== null && item.Cantidad <= 0) {
+                        this.$toast('error', 'La cantidad debe ser mayor que cero');
+                        return; // Si hay una cantidad inválida, no procede con la solicitud
+                    }
+                }
+
                 this.saving = true
                 this.form.clear()
 
@@ -411,7 +434,14 @@ export default {
                 }
                 this.closeForm()
             } catch (error) {
-                this.$toast('error', error.message)
+                if (error.response && error.response.data && error.response.data.error) {
+                    // Mostrar mensaje específico del backend
+                    this.$toast('error', error.response.data.error);
+                } else {
+                    // Mensaje de error genérico
+                    this.$toast('error', 'Ocurrió un error al procesar la solicitud');
+                }
+                //this.$toast('error', 'Codigo o Nombre del Paquete ya existen') Falta solucionar
             } finally {
                 this.saving = false
             }

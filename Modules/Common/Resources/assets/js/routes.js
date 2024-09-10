@@ -124,10 +124,12 @@ export default [
          //component: require('./views/paquetes-medicamentos.vue').default,
         component: require('./views/factcatalogopaquete.vue').default,
     },
-    // {
-    //     path: "apoyodx",
-    //     name: "externa.puntocarga.apoyodx",
-    //     component: require('@moduleCE/views/atencion/procedimientos').default,
-    // },
+    {
+        path: "/spa/common/nuevonuevo",
+        name: "common.nuevonuevo",
+       //  component: require('./views/ordenes.vue').default,
+        //component: require('./views/paquetes-medicamentos.vue').default,
+       component: require('./views/nuevonuevo.vue').default,
+    },
 
 ];

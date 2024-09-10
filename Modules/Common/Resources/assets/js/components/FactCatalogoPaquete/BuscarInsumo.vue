@@ -23,7 +23,7 @@
                 </v-row>
 
                 <v-data-table dense :headers="headers" :items="items" :loading="loading" :search.sync="search"
-                    mobile-breakpoint="0" hide-default-footer>
+                    mobile-breakpoint="0" hide-default-footer disable-filtering disable-pagination disable-sort>
                     <template v-slot:[`item.Select`]="{ item }">
                         <v-btn icon @click="$emit('select', item)" title="Seleccionar"
                             :loading="loading">
@@ -64,7 +64,7 @@ export default {
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'Biewnes e Insumos',
+            title: 'Bienes e Insumos',
             apiResource: '/common/search/medicamentosPaquetes',
             loading: false,
             dialog: false,

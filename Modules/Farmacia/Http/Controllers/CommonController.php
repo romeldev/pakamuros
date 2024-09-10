@@ -291,7 +291,7 @@ class CommonController extends Controller
     }
 
     // ESTE ES EL ORIGINAL
-    // public function medicamentospuntocarga(Request $request)
+    // public function serviciospuntocarga(Request $request)
     // {
     //     $idPuntoCargas = [2, 3, 11, 20, 21, 22, 23, 2040]; // Valores específicos de IdPuntoCarga
 
@@ -315,8 +315,8 @@ class CommonController extends Controller
     //     return FactCatalogoProductoResource::collection($servicios);
     // }
 
-    //este es de prueba------------------------------------------------------------------------
-    public function medicamentospuntocarga(Request $request)
+    //OFICIAL------------------------------------------------------------------------
+    public function serviciospuntocarga(Request $request)
     {
         // Asegurarnos de que IdPuntoCarga esté presente en la solicitud y que sea uno de los valores permitidos.
         $idPuntoCargas = [2, 3, 11, 20, 21, 22, 23, 2040]; // Valores específicos permitidos de IdPuntoCarga
@@ -324,6 +324,9 @@ class CommonController extends Controller
 
         $query = FactCatalogoServiciosPtos::query()
             ->with(['productoServicios', 'serviciosHosp'])
+            ->whereHas('serviciosHosp', function ($query) {
+                $query->whereNotNull('PrecioUnitario');
+            })
             // Filtrar por el IdPuntoCarga específico proporcionado en la solicitud
             ->when($idPuntoCarga && in_array($idPuntoCarga, $idPuntoCargas), function ($q) use ($idPuntoCarga) {
                 $q->where('idPuntoCarga', $idPuntoCarga);
@@ -344,7 +347,6 @@ class CommonController extends Controller
         return FactCatalogoProductoResource::collection($servicios);
     }
 
-    //------------------------------------------------------------------------
     public function insumospuntocarga(Request $request)
     {
 
@@ -356,7 +358,7 @@ class CommonController extends Controller
                 return $query->where('IdProducto', $value);
             })
             ->whereHas('preciosU', function ($query) {
-                $query->where('PrecioUnitario', '>', 0);
+                $query->where('PrecioUnitario', '<', 100000);
             })
             ->with(['preciosU'])
             ->orderBy('idProducto');
@@ -365,6 +367,8 @@ class CommonController extends Controller
 
         return FactCatalogoBienInsumoResource::collection($medicamentos);
     }
+    //------------------------------------------------------------------------
+
 
     public function medicamentosNsFarm(Request $request)
     {

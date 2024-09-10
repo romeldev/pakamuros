@@ -23,18 +23,20 @@ class FactCatalogoPaqueteController extends Controller
     public function index(Request $request)
     {
         $data = FactCatalogoPaquete::query()
-            ->select([
-                'idFactPaquete',
-                'Codigo',
-                'Descripcion',
-                'FechaCreacion',
-                'idUsuario',
-                'IdPuntoCarga',
+            // ->select([
+            //     'idFactPaquete',
+            //     'Codigo',
+            //     'Descripcion',
+            //     'FechaCreacion',
+            //     'idUsuario',
+            //     'IdPuntoCarga',
 
-            ])
-            // ->with('facturacionCatalogoPaquetes.catalogoBienesInsumos')
+            // ])
             ->when($request->Descripcion, function($q, $value){
                 $q->where("Descripcion", "like", "%{$value}%");
+            })
+            ->when($request->Codigo, function($q, $value){
+                $q->where("Codigo", "like", "%{$value}%");
             })
             ->orderBy('idFactPaquete', 'desc')
             ->paginate($request->itemsPerPage ?? 10);
@@ -43,9 +45,15 @@ class FactCatalogoPaqueteController extends Controller
     }
     public function store(FactCatalogoPaqueteRequest $request)
     {
-        // // dd($request->all());
-        // $this->form = $request->all();
-        // $form['FechaCreacion'] = now();
+            // Validar si el Código ya existe
+        $codigoExiste = FactCatalogoPaquete::where('Codigo', $request->Codigo)->exists();
+        if ($codigoExiste) {
+            return response()->json(['error' => 'El código ya existe.'], 400);
+        }
+        $descripcionExiste = FactCatalogoPaquete::where('Descripcion', $request->Descripcion)->exists();
+        if ($descripcionExiste) {
+            return response()->json(['error' => 'El Nombre del Paquete ya existe.'], 400);
+        }
         // Inicia una transacción en la conexión 'sigh'
         DB::connection('sigh')->beginTransaction();
         try {
@@ -94,6 +102,23 @@ class FactCatalogoPaqueteController extends Controller
             return response()->json(['error' => 'ID inválido'], 400);
         }
 
+        // Verificar si el Código ya existe, ignorando el registro actual
+        $codigoExiste = FactCatalogoPaquete::where('Codigo', $request->Codigo)
+            ->where('idFactPaquete', '<>', $id) // Ignora el registro actual
+            ->exists();
+
+        if ($codigoExiste) {
+            return response()->json(['error' => 'El código ya existe.'], 400);
+        }
+
+        // Verificar si la Descripción ya existe, ignorando el registro actual
+        $descripcionExiste = FactCatalogoPaquete::where('Descripcion', $request->Descripcion)
+            ->where('idFactPaquete', '<>', $id) // Ignora el registro actual
+            ->exists();
+
+        if ($descripcionExiste) {
+            return response()->json(['error' => 'El Nombre del Paquete ya existe.'], 400);
+        }
         // Inicia una transacción en la conexión 'sigh'
         DB::connection('sigh')->beginTransaction();
         try {

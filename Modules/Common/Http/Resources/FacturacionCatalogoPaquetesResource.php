@@ -19,7 +19,7 @@ class FacturacionCatalogoPaquetesResource extends JsonResource
             'idProducto' => $this->idProducto,
             'Cantidad' => $this->Cantidad,
             // 'Precio' => $this->Precio,
-            'Precio' => number_format($this->Precio, 2, '.', ''), // Formateo a 2 decimales
+            'Precio' => number_format($this->Precio, 3, '.', ''), // Formateo a 2 decimales
             'Importe' => $this->Importe,
             'idFactPaquete' => $this->idFactPaquete,
             'nombreProducto' => $this->getNombre(), // Método para obtener el nombre correcto basado en idPuntoCarga

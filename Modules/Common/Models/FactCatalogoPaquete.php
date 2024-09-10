@@ -11,6 +11,8 @@ class FactCatalogoPaquete extends ModelSIGH
     // Especificar la tabla asociada a este modelo
     protected $table = 'SIGH.dbo.FactCatalogoPaquete';
 
+    protected $connection = 'sigh';
+
     // Especificar el nombre de la clave primaria si no es "id"
     protected $primaryKey = 'idFactPaquete';
 
@@ -31,6 +33,9 @@ class FactCatalogoPaquete extends ModelSIGH
         'IdPuntoCarga',
 
     ];
+    protected $casts = [
+        'IdPuntoCarga' => 'integer', //nECESARIO PARA CARAGAR METADATOS
+    ];
     //Para enlazar con el usuario logueado
     // public function usuario()
     // {
@@ -49,6 +54,11 @@ class FactCatalogoPaquete extends ModelSIGH
     public function catalogoBienesInsumos()
     {
         return $this->belongsTo(CatalogoBienInsumo::class, 'IdProducto', 'IdProducto');
+    }
+
+    public function usuario()
+    {
+        return $this->belongsTo(Empleado::class, 'idUsuario', 'IdEmpleado');  // Relación con el modelo Empleado
     }
 
 }

@@ -12,14 +12,14 @@
 
 <script>
 
-import ResourceForm from './FactCatalogoPaqueteForm.vue'
-// import ResourceForm from './CrearPaquete.vue'
-import ResourceList from './FactCatalogoPaqueteList.vue'
+    import ResourceForm from './FactCatalogoPaqueteForm.vue'
+    // import ResourceForm from './CrearPaquete.vue'
+    import ResourceList from './FactCatalogoPaqueteList.vue'
 
-export default {
-    components: {
-        ResourceForm,
-        ResourceList,
-    },
-}
+    export default {
+        components: {
+            ResourceForm,
+            ResourceList,
+        },
+    }
 </script>

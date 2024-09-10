@@ -79,6 +79,16 @@
                 </v-menu>
             </v-toolbar-title>
             <v-spacer />
+
+
+            <!-- <div class="align-center justify-center"> pt-2
+                <v-icon size="40" color="primary">mdi-av-timer</v-icon>
+                <i class="fas fa-clock text-primary fa-2x"></i>
+            </div>
+            <div class="mr-2">
+                <Clock />
+            </div> -->
+
             <v-chip class="ma-2" color="#3FB27F" outlined v-if="VueEnv === 'development' ? true : false">
                 <v-icon> mdi-vuejs</v-icon>
                 <!-- Dev -->
@@ -164,8 +174,10 @@ import { reportOptions } from '../config/reports';
 
 import { mapState } from 'vuex';
 
-import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue'
+import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue';
 
+
+import Clock from "./Clock.vue";
 
 export default {
     components: {
@@ -174,6 +186,7 @@ export default {
         notifications,
         NavegationDrawerRight,
         GestionCama,
+        Clock,
     },
     props: ["user"],
     data() {

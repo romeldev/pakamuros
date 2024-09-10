@@ -16,17 +16,17 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-                <!-- <v-col cols="12" sm="4">
-                    <v-select dense outlined
-                        clearable
-                        :items="meta.tiposFinanciamiento"
+
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
                         type="search"
-                        placeholder="Plan"
-                        v-model="form.IdTipoFinanciamiento"
+                        placeholder="Codigo del Paquete"
+                        v-model="form.Codigo"
                         hide-details
-                        @change="getData()"
-                    ></v-select>
-                </v-col> -->
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         type="search"
@@ -50,7 +50,7 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.Financiamiento`]="{ item }" >
+                <!-- <template v-slot:[`item.Financiamiento`]="{ item }" >
                     {{ item.Precios.length? 'SI': 'NO' }}
                 </template>
                 <template v-slot:[`item.Precio`]="{ item }" >
@@ -59,7 +59,7 @@
                 <template v-slot:[`item.EsActivo`]="{ item }" >
                     <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
                     <v-icon small color="error" v-else>mdi-check</v-icon>
-                </template>
+                </template> -->
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y>
@@ -111,7 +111,7 @@
 export default {
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-poll',
             title: 'FACTURA CATALOGO PAQUETE',
             apiResource: '/common/factcatalogopaquete',
             loading: false,
@@ -122,8 +122,9 @@ export default {
                 { text: 'Descripcion', value: 'Descripcion', align: 'left' },
 
                 { text: 'Fecha', value: 'FechaCreacion', align: 'center'  },
-                { text: 'Usuario', value: 'idUsuario', align: 'center' },
-                { text: 'PuntoCarga', value: 'IdPuntoCarga', align: 'center' },
+                // { text: 'Usuario', value: 'idUsuario', align: 'center' },
+                { text: 'Nombre', value: 'nombreUsuario', align: 'center' },
+                { text: 'PuntoCarga', value: 'nombrePuntoCarga', align: 'center' },
 
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
@@ -137,9 +138,6 @@ export default {
             pageCount: 0,
             page: 1,
 
-            meta: {
-                tiposFinanciamiento: [],
-            },
             loadedMeta: false,
             loadingMeta: false,
 

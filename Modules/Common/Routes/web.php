@@ -187,9 +187,8 @@ Route::prefix('common')->group(function() {
 
     // Nuevos modulos 9deagosto
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')
-     ->parameters(['factcatalogopaquete' => 'factCatalogoPaquete']);
-     Route::get('/factcatalogopaquete/puntos-carga', [FactCatalogoPaqueteController::class, 'obtenerPuntosCarga']);
-    //  Route::get('/factcatalogopaquete/productos/{idPuntoCarga}', [FactCatalogoPaqueteController::class, 'buscarProductos']);
+     ->parameters(['factcatalogopaquete' => 'id']);
 
-
+     Route::apiResource('/nuevonuevo','NuevoNuevoController')
+     ->parameters(['nuevonuevo' => 'nuevonuevo']);
 });

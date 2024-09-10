@@ -170,9 +170,7 @@ class CommonController extends Controller
 
     public function getPuntoCargaForm(Request $request)
     {
-        $data['PuntoCarga'] = PuntoCarga::select('IdPuntoCarga', 'Descripcion')
-            ->whereIn('IdPuntoCarga', [2, 3, 5, 11, 20, 21, 22, 23, 2040])
-            ->displaySelect();
+        $data['PuntoCarga'] = PuntoCarga::whereIn('IdPuntoCarga', [2, 3, 5, 11, 20, 21, 22, 23, 2040])->displaySelect();
 
         return response()->json(['data' => $data]);
     }
@@ -276,14 +274,14 @@ class CommonController extends Controller
     {
         $idPuntoCarga = $request->input('idPuntoCarga');
 
-        $medicamentos = DB::table('FactCatalogoServiciosPtos AS f')
+        $servicios = DB::table('FactCatalogoServiciosPtos AS f')
             ->join('FactCatalogoServicios AS s', 'f.IdProducto', '=', 's.IdProducto')
             ->select('f.*', 's.Nombre')
             ->where('f.IdPuntoCarga', $idPuntoCarga)
             ->orderBy('f.IdPuntoCarga', 'asc')
             ->get();
 
-        return response()->json(['medicamentos' => $medicamentos]);
+        return response()->json(['servicios' => $servicios]);
     }
 
     private function getMetaUpsForm($request)
