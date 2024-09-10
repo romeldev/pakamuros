@@ -44,10 +44,10 @@ class AdmisionDestroyRequest extends FormRequest
     }
 
     public function validarFecha($validator){
-        
+
         $now = now()->format('Y-m-d');
         if($this->admision->Cita->Fecha->format('Y-m-d') < $now){
-            $validator->errors()->add('Cita', 'La Cita tiene fecha pasada');
+            $validator->errors()->add('Cita', 'La cita tiene fecha pasada');
             return false;
         }
         return true;

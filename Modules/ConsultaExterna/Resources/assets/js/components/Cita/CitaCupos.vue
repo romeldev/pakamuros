@@ -87,7 +87,7 @@
                             </v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="clickCrud('delete', item)"
-                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E') && item.Fecha>=now">
+                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E') /*&& item.Fecha>=now*/">
                             <v-list-item-title>
                                 Eliminar
                             </v-list-item-title>
