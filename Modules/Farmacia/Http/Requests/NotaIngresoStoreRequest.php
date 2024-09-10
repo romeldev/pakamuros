@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Requests;
 
 use App\Models\Facturacion\Proveedor;
+use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FarmAlmacen;
 use Illuminate\Foundation\Http\FormRequest;
@@ -13,6 +14,7 @@ use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\NotaIngreso;
 use Modules\Farmacia\Models\RelMod;
+use Modules\Farmacia\Models\TipoDocumento;
 
 class NotaIngresoStoreRequest extends FormRequest
 {
@@ -253,28 +255,38 @@ class NotaIngresoStoreRequest extends FormRequest
     public function validateNroDocumento($validator)
     {
         $nroDocumento = $this->DocumentoNumero;
-        if (trim($nroDocumento) != '') {
-            $mov = MovIngreso::query()
-                ->whereNroDocumento($nroDocumento)
-                ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
-                ->where('idTipoConcepto', $this->IdTipoConcepto)
-                ->whereEsActivo()
-                ->orderBy('fechaCreacion', 'desc')
-                ->first();
-            if (is_null($mov)) return;
-            if ($mov->tipoDocumento->UniqueInYear) {
-                $date = $mov->fechaCreacion;
-                if ($date->format('Y') == date('Y')) {
-                    $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
-                }
-            } else {
-                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+        if (trim($nroDocumento) == '') return;
+        $almacen = FarmAlmacen::find($this->IdAlmacenDestino);
+        $mov = MovIngreso::query()
+            ->whereEsActivo()
+            ->whereNroDocumento($nroDocumento)
+            ->where('idTipoConcepto', $this->IdTipoConcepto) //pk of RelMod
+            ->where('DocumentoIdtipo', $this->DocumentoIdTipo) //pk aditional of RelMod
+            ->whereHas('destino', function ($q) use ($almacen) {
+                $q->where('idTipoLocales', $almacen->idTipoLocales)  //pk of RelMod
+                    ->where('idTipoSuministro', $almacen->idTipoSuministro);  //pk of RelMod
+            })
+            ->orderBy('fechaCreacion', 'desc')
+            ->first();
+        if (is_null($mov)) return;
+        if ($mov->tipoDocumento->UniqueInYear) {
+            $date = $mov->fechaCreacion;
+            if ($date->format('Y') == date('Y')) {
+                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
             }
+        } else {
+            $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
         }
     }
 
     public function validateNroDocumentoOrigen($validator)
     {
+        $concepto = FarmTipoConcepto::find($this->IdTipoConcepto);
+        $docOri = TipoDocumento::find($this->DocumentoOrigenId);
+        if (!$concepto || !$docOri) return;
+        $esTransferenciaUE = $concepto->codigoMinsa == '09';
+        $codPuedenRepetir = ['03', '09', '13', '20'];//GR, FACT, OC, PC
+        if ($esTransferenciaUE && in_array($docOri->codigoMinsa, $codPuedenRepetir)) return;
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
         $mov = MovIngreso::query()
             ->whereHas('notaIngreso', function ($q) use ($nroDocumento) {

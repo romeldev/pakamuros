@@ -17,6 +17,7 @@ class RelModConceptoResource extends JsonResource
         $concepto = $this->concepto;
         return [
             'value'                             => $concepto->idTipoConcepto,
+            'IdTipoConcepto'                    => $concepto->idTipoConcepto,
             'text'                              => trim($concepto->Concepto),
             'codigoMINSA'                       => $concepto->codigoMINSA,
             'Concepto'                          => trim($concepto->Concepto),
@@ -27,12 +28,14 @@ class RelModConceptoResource extends JsonResource
             'DocumentoId'                       => $this->DocumentoId,
             'Documento'                         => $this->Documento->Nombre,
             'DocumentoAbreviatura'              => $this->Documento->Abreviatura,
+            'DocumentoUniqueInYear'             => $this->Documento->UniqueInYear,
             'DocumentoCodigo'                   => $this->DocumentoCodigo,
             'DocumentoEsAutomatico'             => $this->DocumentoEsAutomatico,
             'DocumentoUltimoNumero'             => $this->DocumentoUltimoNumero,
             'NiDocumentoOrigenId'               => $this->NiDocumentoOrigenId,
             'NiDocumentoOrigen'                 => $this->DocumentoOrigen->Nombre,
             'NiDocumentoOrigenAbreviatura'      => $this->DocumentoOrigen->Abreviatura,
+            'NiDocumentoOrigenUniqueInYear'     => $this->DocumentoOrigen->UniqueInYear,
             'NiDocumentoOrigenCodigo'           => $this->NiDocumentoOrigenCodigo,
             'NiDocumentoOrigenEsAutomatico'     => $this->NiDocumentoOrigenEsAutomatico,
             'NiDocumentoOrigenUltimoNumero'     => $this->NiDocumentoOrigenUltimoNumero,

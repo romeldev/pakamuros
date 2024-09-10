@@ -9,7 +9,7 @@ class RelMod extends ModelSIGH
 {
     use HasCompositePrimaryKey;
     protected $table        = 'farmRelMod';
-    protected $primaryKey   = ['TipoAlmacen', 'TipoMov', 'TipoSuministro', 'ConceptoCodigo'];
+    protected $primaryKey   = ['TipoAlmacen', 'TipoMov', 'TipoSuministro', 'ConceptoCodigo', 'DocumentoId'];
     public $incrementing = false;
 
     protected $fillable = [
