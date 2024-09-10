@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Requests;
 
 use App\Models\Facturacion\Proveedor;
+use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FarmAlmacen;
 use Illuminate\Foundation\Http\FormRequest;
@@ -13,6 +14,7 @@ use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\NotaIngreso;
 use Modules\Farmacia\Models\RelMod;
+use Modules\Farmacia\Models\TipoDocumento;
 
 class NotaIngresoStoreRequest extends FormRequest
 {
@@ -279,6 +281,12 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function validateNroDocumentoOrigen($validator)
     {
+        $concepto = FarmTipoConcepto::find($this->IdTipoConcepto);
+        $docOri = TipoDocumento::find($this->DocumentoOrigenId);
+        if (!$concepto || !$docOri) return;
+        $esTransferenciaUE = $concepto->codigoMinsa == '09';
+        $codPuedenRepetir = ['03', '09', '13', '20'];//GR, FACT, OC, PC
+        if ($esTransferenciaUE && in_array($docOri->codigoMinsa, $codPuedenRepetir)) return;
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
         $mov = MovIngreso::query()
             ->whereHas('notaIngreso', function ($q) use ($nroDocumento) {
