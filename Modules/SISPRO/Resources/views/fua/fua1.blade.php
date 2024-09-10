@@ -30,14 +30,14 @@
         $ReferenciaOrigenNumero = null;
     }
 @endphp
-<table>
+<table >
     <tr>
-        <td colspan="10" class="ba bold dark">DE LA INSTITUCION PRESTADORA DE SERVICIOS DE SALUD</td>
+        <td colspan="10" class="ba bold dark" style ='font-size: 6.5pt;'>DE LA INSTITUCION PRESTADORA DE SERVICIOS DE SALUD</td>
     </tr>
 
     <tr>
-        <td colspan="3" class="bbrl bold dark">CÓDIGO RENAES DE LA IPRESS</td>
-        <td colspan="7" class="bbr bold dark">NOMBRE DE LA IPRESS QUE REALIZA LA ATENCIÓN</td>
+        <td colspan="3" class="bbrl bold dark" style ='font-size: 6.5pt;'>CÓDIGO RENAES DE LA IPRESS</td>
+        <td colspan="7" class="bbr bold dark" style ='font-size: 6.5pt;'>NOMBRE DE LA IPRESS QUE REALIZA LA ATENCIÓN</td>
     </tr>
     <tr>
         <td colspan="3" class="bbrl">{{ $CodigoIpress }}</td>
@@ -76,7 +76,7 @@
         <td colspan="1" class="bbr" rowspan="2">{{ $ReferenciaOrigenNumero }}</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">OFERTA FLEXIBLE</td>
+        <td colspan="1" class="bbrl bold dark" style = 'width: 100px'>OFERTA FLEXIBLE</td>
         <td colspan="1" class="bbr" width="20px">{{ $OfertaFlexible }}</td>
         <!-- <td colspan="1" class="bbr"></td> -->
         <td colspan="2" class="bbr"></td>

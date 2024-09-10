@@ -34,27 +34,27 @@
     $NroHistoria = $fua->NumeroHistoria;
     $Etnia = $fua->Etnia->Descripcion;
 @endphp
-<table>
+<table style ='font-size: 7pt;'>
 
     <tr>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width="10%"></td>
-        <td colspan="1" width="20%"></td>
+        <td colspan="1" width="3%"></td>
         <td colspan="1" width="5%"></td>
-        <td colspan="1" width="15%"></td>
+        <td colspan="1" width="1%"></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width=""></td>
     </tr>
 
     <tr>
-        <td colspan="14" class="bbrl bt bold dark">DEL ASGURADO / USUARIO</td>
+        <td colspan="14" class="bbrl bt bold dark" style ='font-size: 6.5pt;'>DEL ASGURADO / USUARIO</td>
     </tr>
     <tr>
         <td colspan="4" class="bbrl bold dark">IDENTIFICACIÓN</td>
@@ -101,14 +101,14 @@
         <td colspan="2" class="bbr bold dark">FECHA</td>
         <td colspan="2" class="bbr bold dark">DIA</td>
         <td colspan="2" class="bbr bold dark">MES</td>
-        <td colspan="2" class="bbr bold dark">AÑO</td>
+        <td colspan="2" class="bbr bold dark" >AÑO</td>
         <td colspan="1" class="bbr bold dark">N° DE HISTORIA CLÍNICA</td>
         <td colspan="2" class="bbr bold dark">ETNIA</td>
     </tr>
     <tr>
         <td colspan="2" class="bbrl bold dark">MASCULINO</td>
         <td colspan="1" class="bbr">{{ $SexoM }}</td>
-        <td colspan="2" class="bbr bold dark" rowspan="2">FECHA PROBABLE DE PARTO / FECHA DE PARTO</td>
+        <td colspan="2" class="bbr bold dark" rowspan="2" style ='font-size: 6.5pt; width: 160px;'>FECHA PROBABLE DE PARTO / FECHA DE PARTO</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FPartoDia }}</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FPartoMes }}</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FPartoAnio }}</td>
@@ -125,13 +125,13 @@
         <td colspan="2" class="bbr" rowspan="2">{{ $FNacDia }}</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FNacMes }}</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FNacAnio }}</td>
-        <td colspan="2" class="bbr bold dark">DNI/CNV/AFILIACION DEL RN1</td>
+        <td colspan="2" class="bbr bold dark" >DNI/CNV/AFILIACION DEL RN1</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
     </tr>
     <tr>
         <td colspan="2" class="bbrl bold dark">GESTANTE</td>
         <td colspan="1" class="bbrl">{{ $EsGestante }}</td>
-        <td colspan="2" class="bbr bold dark">DNI/CNV/AFILIACION DEL RN2</td>
+        <td colspan="2" class="bbr bold dark"   >DNI/CNV/AFILIACION DEL RN2</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
     </tr>
     <!-- DIMENSIONAR -->
@@ -142,7 +142,7 @@
         <td colspan="2" class="bbr">{{ $FFallDia }}</td>
         <td colspan="2" class="bbr">{{ $FFallMes }}</td>
         <td colspan="2" class="bbr">{{ $FFallAnio }}</td>
-        <td colspan="2" class="bbr bold dark">DNI/CNV/AFILIACION DEL RN1</td>
+        <td colspan="2" class="bbr bold dark" >DNI/CNV/AFILIACION DEL RN1</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
     </tr>
 </table>

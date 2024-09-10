@@ -9,7 +9,7 @@
         $diagnosticos[$i] = $fuaDiagnosticos->get($i);
     }
 @endphp
-<table>
+<table  >
     <tr>
         <td colspan="1" width="4%"></td>
         <td colspan="1" width=""></td>
@@ -22,13 +22,13 @@
         <td colspan="1" width="6%"></td>
     </tr>
     <tr>
-        <td colspan="9" class="bbrl bt bold dark">DIAGNÓSTICOS</td>
+        <td colspan="9" class="bbrl bt bold dark" style ='font-size: 6.5pt; height: 1px;'>DIAGNÓSTICOS</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark" rowspan="2">N°</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">DESCRIPCIÓN</td>
-        <td colspan="4" class="bbr bold dark">INGRESO</td>
-        <td colspan="3" class="bbr bold dark">EGRESO</td>
+        <td colspan="1" class="bbrl bold dark" rowspan="2" style ='font-size: 6.5pt; height: 1px; '>N°</td>
+        <td colspan="1" class="bbr bold dark"  rowspan="2" style ='font-size: 6.5pt;  height: 1px;'>DESCRIPCIÓN</td>
+        <td colspan="4" class="bbr bold dark " style ='font-size: 6.5pt; height: 1px; '>INGRESO</td>
+        <td colspan="3" class="bbr bold dark" style ='font-size: 6.5pt; height: 1px;'>EGRESO</td>
     </tr>
     <tr>
         <!-- <td colspan="1" class="bbrl">N°</td>

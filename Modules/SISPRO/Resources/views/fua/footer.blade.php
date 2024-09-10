@@ -1,5 +1,8 @@
+<style scoped>
 
-<table>
+
+</style>
+<table style="height: 5px;">
     <tr>
         <td colspan="1" width="40%"></td>
         <td colspan="1" width="14%"></td>
@@ -28,7 +31,7 @@
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
-        <td colspan="1" class="bbrl bt" rowspan="5">HUELLA</td>
+        <td colspan="1" class="bbrl bt" rowspan="5" style="height: 5px;">HUELLA</td>
         <td colspan="1" class="br"></td>
     </tr>
     <tr>
@@ -78,7 +81,7 @@
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         {{-- <td colspan="1" class="bb fz5" rowspan="2"> --}}
-        <td colspan="1" class="bb " rowspan="2" style ='font-size: 6.2pt'>
+        <td colspan="1" class="bb " rowspan="2" >
             Huella Digital del Asegurado o del Apoderado
         </td>
         <td colspan="1" class="br"></td>

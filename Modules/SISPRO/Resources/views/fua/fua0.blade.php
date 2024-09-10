@@ -23,11 +23,11 @@
         <td colspan="1" class="bbr bt">Cta: {{$fua->Atencion->IdCuenta}} ({{$tipoServicio}})</td>
     </tr>
     <tr>
-        <td colspan="6" class="bbrl bold dark">FORMATO ÚNICO DE ATENCION - FUA</td>
+        <td colspan="6" class="bbrl bold dark" style ='font-size: 6.5pt;'>FORMATO ÚNICO DE ATENCION - FUA</td>
     </tr>
     <tr>
         <td colspan="1" class="bb bl" rowspan="2"></td>
-        <td colspan="3" class="bbr bl bold dark">NUMERO DE FORMATO</td>
+        <td colspan="3" class="bbr bl bold dark" style ='font-size: 6.5pt;'>NUMERO DE FORMATO</td>
         <td colspan="2" class="bbr" rowspan="2"></td>
     </tr>
     <tr>

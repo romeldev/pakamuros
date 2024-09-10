@@ -28,7 +28,7 @@
     $DestinoRefEstab = $fua->DestinoRefEstab->Nombre;
 @endphp
 
-<table>
+<table >
     <tr>
         <td colspan="1" width=""></td>
         <td colspan="1" width="20px"></td>
@@ -51,7 +51,7 @@
         <td colspan="1" width="20px"></td>
     </tr>
     <tr>
-        <td colspan="19" class="bbrl bold dark bt">DESTINO DEL ASEGURADO</td>
+        <td colspan="19" class="bbrl bold dark bt" style ='font-size: 6.5pt;'>DESTINO DEL ASEGURADO</td>
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark" rowspan="2">ALTA</td>
