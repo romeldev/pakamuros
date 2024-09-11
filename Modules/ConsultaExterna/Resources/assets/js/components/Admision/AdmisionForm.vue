@@ -917,9 +917,9 @@ export default {
     methods: {
 
         async handleBeforeUnload(event) {
+            if(!this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
             Echo.leave("cita");
             Echo.leave("cupo");
-            if(!this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
         },
 
         goHojaFiliacion(IdPaciente) {

@@ -142,9 +142,9 @@ export default {
     methods: {
 
         async handleBeforeUnload(event) {
+            if(!this.estadoCupo && this.item) await this.ocuparLiberarCupo(this.item,'cerrar')
             Echo.leave("cita");
             Echo.leave("cupo");
-            if(!this.estadoCupo && this.item) await this.ocuparLiberarCupo(this.item,'cerrar')
         },
         
         mostrarMensaje(item){
@@ -224,16 +224,19 @@ export default {
                     cita: cita,
                     cupo: this.item
                 })
-                if (data.message != '') {
-                    this.$toast('info', data.message)
-                    
-                }else {
-                    this.estadoModal = true // para que al momento del close() no llame a await this.ocuparLiberarCupo(this.item,'cerrar')
-                    this.close()
-                }
+  
+                this.estadoModal = true // para que al momento del close() no llame a await this.ocuparLiberarCupo(this.item,'cerrar')
+                this.close()
                 
             } catch (error) {
-                console.log(error);
+                if (error.response && error.response.status == 422) {
+                    let errors = error.response.data.errors                 
+                    this.$toast("info", errors.reprogramacion[0]);
+                }else{
+                    this.$toast("error", error.message);
+                    console.log(error);
+                }
+                
             }
         },
 
