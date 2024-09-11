@@ -9,6 +9,7 @@
         $diagnosticos[$i] = $fuaDiagnosticos->get($i);
     }
 @endphp
+
 <table  >
     <tr>
         <td colspan="1" width="4%"></td>

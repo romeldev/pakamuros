@@ -34,33 +34,25 @@
     $NroHistoria = $fua->NumeroHistoria;
     $Etnia = $fua->Etnia->Descripcion;
 @endphp
-<table style ='font-size: 7pt;'>
-
+<table style="font-size: 7pt; width: 100%; border-collapse: collapse;">
+    <!-- Espaciado Inicial -->
     <tr>
-        <td colspan="1" width="3%"></td>
-        <td colspan="1" width="5%"></td>
-        <td colspan="1" width="1%"></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
+        <td colspan="14" style="padding: 0;"></td>
     </tr>
 
+    <!-- Título General -->
     <tr>
-        <td colspan="14" class="bbrl bt bold dark" style ='font-size: 6.5pt;'>DEL ASGURADO / USUARIO</td>
+        <td colspan="14" class="bbrl bt bold dark" style="font-size: 6.5pt; text-align: center;">DEL ASEGURADO / USUARIO</td>
     </tr>
+
+    <!-- Encabezado de Identificación -->
     <tr>
         <td colspan="4" class="bbrl bold dark">IDENTIFICACIÓN</td>
         <td colspan="6" class="bbr bold dark">CÓDIGO DEL ASEGURADO SIS</td>
         <td colspan="4" class="bbr bold dark">ASEGURADO EN OTRAS IAFAS</td>
     </tr>
+
+    <!-- Detalle de Identificación -->
     <tr>
         <td colspan="1" class="bbrl bold dark">TDI</td>
         <td colspan="3" class="bbr bold dark">N° DOCUMENTO DE IDENTIDAD</td>
@@ -79,6 +71,7 @@
         <td colspan="3" class="bbr">{{--*--}}</td>
     </tr>
 
+    <!-- Apellidos y Nombres -->
     <tr>
         <td colspan="10" class="bbrl bold dark">APELLIDO PATERNO</td>
         <td colspan="4" class="bbr bold dark">APELLIDO MATERNO</td>
@@ -89,26 +82,27 @@
     </tr>
     <tr>
         <td colspan="10" class="bbrl bold dark">PRIMER NOMBRE</td>
-        <td colspan="4" class="bbr bold dark">OTROS NOMBRE</td>
+        <td colspan="4" class="bbr bold dark">OTROS NOMBRES</td>
     </tr>
     <tr>
         <td colspan="10" class="bbrl">{{ $PNombre }}</td>
         <td colspan="4" class="bbr">{{ strtoupper($ONombres) }}</td>
     </tr>
 
+    <!-- Información Adicional -->
     <tr>
         <td colspan="3" class="bbrl bold dark">SEXO</td>
         <td colspan="2" class="bbr bold dark">FECHA</td>
-        <td colspan="2" class="bbr bold dark">DIA</td>
+        <td colspan="2" class="bbr bold dark">DÍA</td>
         <td colspan="2" class="bbr bold dark">MES</td>
-        <td colspan="2" class="bbr bold dark" >AÑO</td>
+        <td colspan="2" class="bbr bold dark">AÑO</td>
         <td colspan="1" class="bbr bold dark">N° DE HISTORIA CLÍNICA</td>
         <td colspan="2" class="bbr bold dark">ETNIA</td>
     </tr>
     <tr>
         <td colspan="2" class="bbrl bold dark">MASCULINO</td>
         <td colspan="1" class="bbr">{{ $SexoM }}</td>
-        <td colspan="2" class="bbr bold dark" rowspan="2" style ='font-size: 6.5pt; width: 160px;'>FECHA PROBABLE DE PARTO / FECHA DE PARTO</td>
+        <td colspan="2" class="bbr bold dark" rowspan="2" style="font-size: 6.5pt; width: 160px;">FECHA PROBABLE DE PARTO / FECHA DE PARTO</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FPartoDia }}</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FPartoMes }}</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FPartoAnio }}</td>
@@ -125,16 +119,16 @@
         <td colspan="2" class="bbr" rowspan="2">{{ $FNacDia }}</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FNacMes }}</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FNacAnio }}</td>
-        <td colspan="2" class="bbr bold dark" >DNI/CNV/AFILIACION DEL RN1</td>
+        <td colspan="2" class="bbr bold dark">DNI/CNV/AFILIACIÓN DEL RN1</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
     </tr>
     <tr>
         <td colspan="2" class="bbrl bold dark">GESTANTE</td>
         <td colspan="1" class="bbrl">{{ $EsGestante }}</td>
-        <td colspan="2" class="bbr bold dark"   >DNI/CNV/AFILIACION DEL RN2</td>
+        <td colspan="2" class="bbr bold dark">DNI/CNV/AFILIACIÓN DEL RN2</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
     </tr>
-    <!-- DIMENSIONAR -->
+    <!-- Información de Puerpera -->
     <tr>
         <td colspan="2" class="bbrl bold dark">PUERPERA</td>
         <td colspan="1" class="bbr">{{ $EsPuerpera }}</td>
@@ -142,7 +136,8 @@
         <td colspan="2" class="bbr">{{ $FFallDia }}</td>
         <td colspan="2" class="bbr">{{ $FFallMes }}</td>
         <td colspan="2" class="bbr">{{ $FFallAnio }}</td>
-        <td colspan="2" class="bbr bold dark" >DNI/CNV/AFILIACION DEL RN1</td>
+        <td colspan="2" class="bbr bold dark">DNI/CNV/AFILIACIÓN DEL RN1</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
     </tr>
 </table>
+

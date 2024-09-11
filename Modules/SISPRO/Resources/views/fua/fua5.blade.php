@@ -49,7 +49,7 @@
 
     // dd($peso, $talla, $presion, $edadGestacional, $alturaUterina, $imc);
 @endphp
-<table >
+<table style ='font-size: 6.5pt; '>
     <tr>
         <td colspan="1" width=""></td>
         <td colspan="1" width="20px"></td>
@@ -67,7 +67,7 @@
         <td colspan="1" width="20px"></td>
     </tr>
     <tr>
-        <td colspan="14" class="bbrl bold dark bt" style ='font-size: 6.5pt; ' >ATIVIDADES PREVENTIVAS Y OTROS</td>
+        <td colspan="14" class="bbrl bold dark bt"  >ATIVIDADES PREVENTIVAS Y OTROS</td>
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark" style="font-size: 8.1">PESO (Kg)</td>
@@ -154,11 +154,11 @@
     </tr>
     <tr>
         <td colspan="3" class="bbr" >&nbsp</td>
-        <td colspan="2" class="bbr dark " style="font-size: 8.1">HB.GLICOSILADA (mg/dL)</td>
+        <td colspan="1" class="bbr dark " style="font-size: 8.1">HB.GLICOSILADA (mg/dL)</td>
         <td colspan="1" class="bbr">{!! $hbGlicolisada?? '&nbsp' !!}</td>
-        <td colspan="2" class="bbr dark" style="width: 100px; font-size: 8.1">DOSAJE DE ALBUMINA EN ORINA (ug/mL)</td>
+        <td colspan="3" class="bbr dark" style="width: 100px; font-size: 8.1">DOSAJE DE ALBUMINA EN ORINA (ug/mL)</td>
         <td colspan="1" class="bbr">{!! $dosajeAlbuminaOrina?? '&nbsp' !!}</td>
-        <td colspan="1" class="bbr dark" style="width: 64px; font-size: 8.1">DEPURACION DE CREATININA (mL/min)</td>
+        <td colspan="2" class="bbr dark" style="width: 64px; font-size: 8.1">DEPURACION DE CREATININA (mL/min)</td>
         <td colspan="2" class="bbr">{!! $depuracionCreatina?? '&nbsp' !!}</td>
     </tr>
 </table>

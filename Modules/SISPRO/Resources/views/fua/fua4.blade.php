@@ -51,21 +51,21 @@
         <td colspan="1" width="20px"></td>
     </tr>
     <tr>
-        <td colspan="19" class="bbrl bold dark bt" style ='font-size: 6.5pt;'>DESTINO DEL ASEGURADO</td>
+        <td colspan="19" class="bbrl bold dark bt" style ='font-size: 7pt;'>DESTINO DEL ASEGURADO</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark" rowspan="2">ALTA</td>
+        <td colspan="1" class="bbrl bold dark" rowspan="2"  style ='font-size: 7pt;'>ALTA</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{ $destinoAlta }}</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">CITA</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2"  style ='font-size: 7pt;'>CITA</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{ $destinoCita }}</td>
-        <td colspan="2" class="bbr bold dark" rowspan="2">HOSPITALIZACION</td>
+        <td colspan="2" class="bbr bold dark" rowspan="2"  style ='font-size: 7pt;'>HOSPITALIZACION</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{ $destinoHosp }}</td>
         <td colspan="6" class="bbr bold dark">REFERIDO</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">CONTRA REFERIDO</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2" style ='font-size: 7pt;'>CONTRA REFERIDO</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{ $destinoContraReferido }}</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">FALLECIDO</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2" style ='font-size: 7pt;'>FALLECIDO</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{ $destinoFallecido }}</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">CORTE ADMINIS.</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2" style ='font-size: 7pt;'>CORTE ADMINIS.</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{ $destinoCorteAdmin }}</td>
     </tr>
     <tr>
@@ -75,11 +75,11 @@
         <td colspan="1" class="bbr">X</td>
         <td colspan="2" class="bbr">HOSPITALIZACION</td>
         <td colspan="1" class="bbr">X</td> -->
-        <td colspan="1" class="bbr bold dark">EMERGENCIA</td>
+        <td colspan="1" class="bbr bold dark"  style ='font-size: 7pt;'>EMERGENCIA</td>
         <td colspan="1" class="bbr wx">{{ $destinoRefEmergencia }}</td>
-        <td colspan="1" class="bbr bold dark">CONSULTA EXTERNA</td>
+        <td colspan="1" class="bbr bold dark"  style ='font-size: 7pt;'>CONSULTA EXTERNA</td>
         <td colspan="1" class="bbr wx">{{ $destinoRefCe }}</td>
-        <td colspan="1" class="bbr bold dark">APOYO AL DIAGNÓSTICO</td>
+        <td colspan="1" class="bbr bold dark"  style ='font-size: 7pt;'>APOYO AL DIAGNÓSTICO</td>
         <td colspan="1" class="bbr wx">{{ $destinoRefApoyoDx }}</td>
         <!-- <td colspan="1" class="bbr">CONTRA REFERIDO</td>
         <td colspan="1" class="bbr">X</td>
@@ -90,12 +90,12 @@
     </tr>
 
     <tr>
-        <td colspan="19" class="bbrl bold dark">SE REFIERE / CONTRAREFIERE A:</td>
+        <td colspan="19" class="bbrl bold dark" style ='font-size: 7pt;'>SE REFIERE / CONTRAREFIERE A:</td>
     </tr>
     <tr>
-        <td colspan="5" class="bbrl bold dark">CÓDIGO RENAES DE LA IPRESS</td>
-        <td colspan="9" class="bbr bold dark">NOMBRE DE LA IPRESS A LA QUE SE REFIERE / CONTRAREFIERE</td>
-        <td colspan="5" class="bbr bold dark">HOJA REFER/ CONTRAREF.</td>
+        <td colspan="6" class="bbrl bold dark" style ='font-size: 7pt;'>CÓDIGO RENAES DE LA IPRESS</td>
+        <td colspan="9" class="bbr bold dark" style ='font-size: 7pt;'>NOMBRE DE LA IPRESS A LA QUE SE REFIERE / CONTRAREFIERE</td>
+        <td colspan="5" class="bbr bold dark" style ='font-size: 7pt;'>HOJA REFER/ CONTRAREF.</td>
     </tr>
     <tr>
         <td colspan="5" class="bbrl">{{ $DestinoRefRenaes }}</td>

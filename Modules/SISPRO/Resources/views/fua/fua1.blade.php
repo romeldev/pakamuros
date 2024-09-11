@@ -30,14 +30,14 @@
         $ReferenciaOrigenNumero = null;
     }
 @endphp
-<table >
+<table style ='font-size: 6.5pt;' >
     <tr>
-        <td colspan="10" class="ba bold dark" style ='font-size: 6.5pt;'>DE LA INSTITUCION PRESTADORA DE SERVICIOS DE SALUD</td>
+        <td colspan="10" class="ba bold dark" >DE LA INSTITUCION PRESTADORA DE SERVICIOS DE SALUD</td>
     </tr>
 
     <tr>
-        <td colspan="3" class="bbrl bold dark" style ='font-size: 6.5pt;'>CÓDIGO RENAES DE LA IPRESS</td>
-        <td colspan="7" class="bbr bold dark" style ='font-size: 6.5pt;'>NOMBRE DE LA IPRESS QUE REALIZA LA ATENCIÓN</td>
+        <td colspan="3" class="bbrl bold dark" >CÓDIGO RENAES DE LA IPRESS</td>
+        <td colspan="7" class="bbr bold dark" >NOMBRE DE LA IPRESS QUE REALIZA LA ATENCIÓN</td>
     </tr>
     <tr>
         <td colspan="3" class="bbrl">{{ $CodigoIpress }}</td>

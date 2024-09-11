@@ -58,7 +58,7 @@
         <td colspan="1" class="bbr wx">{{ $ResponsableEgresado }}</td>
     </tr>
     <tr>
-        <td colspan="12" class="bl br bb bt">
+        <td colspan="12" class="bl br bb bt" style='font-size: 5.5pt'>
             1. MÉDICO
             2. FARMACEUTICO
             3. CIRUJANO DENTISTA
