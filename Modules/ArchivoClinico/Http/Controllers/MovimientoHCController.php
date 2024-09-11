@@ -135,7 +135,7 @@ class MovimientoHCController extends Controller
 
     public function hcLast(Request $request){
 
-        $data = Paciente::selectRaw('IdPaciente,NroHistoriaClinica hc, CONCAT(ApellidoPaterno, \' \', ApellidoMaterno, \' \', PrimerNombre) as pacienteNombre')
+        $data = Paciente::selectRaw('IdPaciente,NroHistoriaClinica NroArchivo, CONCAT(ApellidoPaterno, \' \', ApellidoMaterno, \' \', PrimerNombre) as PacienteNombre')
                                 ->with(['ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino',
                                 'ultimoMovimiento.destino:IdServicio,Nombre'])
                                 ->where('NroHistoriaClinica', '=', $request->hc)
@@ -224,21 +224,21 @@ class MovimientoHCController extends Controller
             $parametro = Parametro::find(9);
             foreach ($request->input('historias') as $data) {
                 $datos = (Object)[
-                    'IdPaciente' => $data['paciente_id'],
+                    'IdPaciente' => $data['IdPaciente'],
                     'IdMotivo' =>   $formData['IdMotivo'],
-                    'Observacion'=> isset($data['observacionItem']) ? $data['observacionItem'] :  $formData['Observacion'],
-                    'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : $parametro->ValorInt, //48 si no tiene ultimo movimiento se asigna archivo  
-                    'IdServicioDestino' => $data['servicio_id'],
+                    'Observacion'=> isset($data['ObservacionItem']) ? $data['ObservacionItem'] :  $formData['Observacion'],
+                    'IdServicioOrigen' => isset($data['UltimoMovimiento']) ? $data['UltimoMovimiento']['IdServicioDestino'] : $parametro->ValorInt, //48 si no tiene ultimo movimiento se asigna archivo  
+                    'IdServicioDestino' => $data['IdServicio'],
                     'IdEmpleadoTransporte' => $formData['IdEmpleadoTransporte'],
                     'IdEmpleadoRecepcion' => $formData['IdEmpleadoRecepcion'],
-                    'IdAtencion' => isset($data['atencion_id']) ? $data['atencion_id'] : null,
+                    'IdAtencion' => isset($data['IdAtencion']) ? $data['IdAtencion'] : null,
                 ];
                 if(in_array($idMotivo, $generaHistoriaSolicitada)) $historiaSolicitada = $this->historiaSolicitadaAgregar($datos);
 
                 $movimiento = (new MovimientoHistoria)->saveData($datos);
 
                 if($idMotivo != 7 && $idMotivo != 9){ // transferencia entre servicios y devolucion de archivo no registra historia solicitada
-                    $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['idHistoriaSolicitada'];;
+                    $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['IdHistoriaSolicitada'];;
                     HistoriaSolicitada::find($idHistoriaSolicitud)->update([
                         'IdMovimiento' => $movimiento->IdMovimiento,
                     ]);

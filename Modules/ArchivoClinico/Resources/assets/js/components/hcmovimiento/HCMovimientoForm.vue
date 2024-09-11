@@ -185,26 +185,26 @@
                                 <span>{{mostrarMensaje(item)}}</span>
                               </v-tooltip>
                             </td>
-                            <td>{{ item.hc }}</td>
+                            <td>{{ item.NroArchivo }}</td>
                             <td class="text-truncate">
-                              {{ item.pacienteNombre }}
+                              {{ item.PacienteNombre }}
                             </td>
-                            <td>{{ item.forma_pago?.Descripcion ?? ''}}</td>
+                            <td>{{ item.FormaPago?.Descripcion ?? ''}}</td>
                             <td class="text-truncate"> 
-                              {{ item.fecha_solicitud ? $moment(item.fecha_solicitud,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
+                              {{ item.FechaSolicitud ? $moment(item.FechaSolicitud,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
                             </td>
                             <td class="text-truncate">
-                              {{ $moment(item.fecha_cita,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') }}
+                              {{ $moment(item.FechaCita,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') }}
                             </td>
-                            <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">
-                              {{ item.ultimoMovimiento?.destino?.Nombre ?? 'ARCHIVO CLINICO' }}
+                            <td :class="item.UltimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">
+                              {{ item.UltimoMovimiento?.destino?.Nombre ?? 'ARCHIVO CLINICO' }}
                             </td>
                             <td class="text-truncate">
-                              {{ item.servicio.Nombre }}
+                              {{ item.Servicio.Nombre }}
                             </td>
                             <td>
                               <v-text-field clearable hide-details="auto" dense
-                                v-model="item.observacionItem"
+                                v-model="item.ObservacionItem"
                               ></v-text-field>
                             </td>
                           </tr>
@@ -218,15 +218,15 @@
                         <template v-slot:item="{ item }">
                           <tr>
                               <td></td>
-                              <td>{{ item.paciente.NroHistoriaClinica }}</td>
+                              <td>{{ item.Paciente.NroHistoriaClinica }}</td>
                               <td class="text-truncate">
-                                {{ item.pacienteNombre }}
+                                {{ item.PacienteNombre }}
                               </td>
-                              <td>{{ item.atencion?.forma_pago?.Descripcion ?? '' }}</td>
-                              <td class="text-truncate">{{item.fecha_cita}}</td>
-                              <td class="text-truncate"> {{ item.fecha_solicitud }}</td>
-                              <td class="text-truncate">{{ item.origen.Nombre}}</td>
-                              <td class="text-truncate">{{ item.destino.Nombre }}</td>
+                              <td>{{ item.Atencion?.forma_pago?.Descripcion ?? '' }}</td>
+                              <td class="text-truncate">{{item.FechaCita}}</td>
+                              <td class="text-truncate"> {{ item.FechaSolicitud }}</td>
+                              <td class="text-truncate">{{ item.Origen.Nombre}}</td>
+                              <td class="text-truncate">{{ item.Destino.Nombre }}</td>
                               <td >{{ item.Observacion  }}</td>
                           </tr>
                         </template>
@@ -369,8 +369,8 @@ export default {
         fecha_hasta:  Moment().format("YYYY-MM-DD"),
         turno: 'X',
         Observacion: null,
-        empleadoTransporte: null,
-        empleadoRecepcion: null,
+        //empleadoTransporte: null,
+        //empleadoRecepcion: null,
       }),
       meta: {
           motivoMovimiento: [],
@@ -444,9 +444,9 @@ export default {
       if(action!='create'){
 
         this.items = [item];
-        this.empleadosRecepcion       = item.empleadoRecepcion
-        this.empleadosTransporte      = item.empleadoTransporte
-        this.empleadoArchivo          = item.empleadoArchivoNombres;
+        this.empleadosRecepcion       = item.EmpleadoRecepcion
+        this.empleadosTransporte      = item.EmpleadoTransporte
+        this.empleadoArchivo          = item.EmpleadoArchivoNombres;
 
         try{                    
           this.loading=true;
@@ -561,15 +561,15 @@ export default {
 
     addTransferenciaServicios(){
       let aux = { // creamos el objeto item
-        hc : null,
-        paciente_id: null,
-        servicio_id: null,
-        atencion_id: null,
-        pacienteNombre: null,
-        forma_pago: {},
-        fecha_cita: Moment().format("YYYY-MM-DD"),
-        ultimoMovimiento: {},
-        servicio: {}
+        NroArchivo : null,
+        IdPaciente: null,
+        IdServicio: null,
+        IdAtencion: null,
+        PacienteNombre: null,
+        FormaPago: {},
+        FechaCita: Moment().format("YYYY-MM-DD"),
+        UltimoMovimiento: {},
+        Servicio: {}
       };
       // validamos el ingreso de datos
       if (!this.form.hc || !this.origen) {
@@ -589,14 +589,14 @@ export default {
         this.clearTransferencia()
         return false
       }
-      aux.hc                = this.transferencia.hc
-      aux.paciente_id       = this.transferencia.IdPaciente
-      aux.pacienteNombre    = this.transferencia.pacienteNombre
-      aux.forma_pago        = null
-      aux.ultimoMovimiento  = this.transferencia.ultimo_movimiento
+      aux.NroArchivo        = this.transferencia.NroArchivo
+      aux.IdPaciente        = this.transferencia.IdPaciente
+      aux.PacienteNombre    = this.transferencia.PacienteNombre
+      aux.FormaPago         = null
+      aux.UltimoMovimiento  = this.transferencia.ultimo_movimiento
       const elementoEncontrado  = this.meta.servicios.find(item => item.value === this.form.servicio_destino)
-      aux.servicio_id           = this.form.servicio_destino
-      aux.servicio.Nombre       = elementoEncontrado.text
+      aux.IdServicio            = this.form.servicio_destino
+      aux.Servicio.Nombre       = elementoEncontrado.text
       aux.isSelected            = true
       this.items.push(aux);
       this.clearTransferencia()
@@ -688,21 +688,21 @@ export default {
       let message = '';
       // devolucion de archivo
       if(this.form.IdMotivo == '9'){ 
-        item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo  ? message = 'La Hc ya está en el Archivo' : ''
+        item.UltimoMovimiento.IdServicioDestino == this.IdServicioArchivo  ? message = 'La Hc ya está en el Archivo' : ''
         return message;
       }
       // transferencia entre servicios no hay filtro
       if(this.form.IdMotivo == '7') return message; 
 
-      if (item.ultimoMovimiento && item.ultimoMovimiento?.IdServicioDestino != this.IdServicioArchivo ) {
-        message = `La HC salió el día ${ Moment(item.ultimoMovimiento.FechaMovimiento).format("DD-MM-YYYY")} al  servicio ${item.ultimoMovimiento.destino.Nombre} `;
+      if (item.UltimoMovimiento && item.UltimoMovimiento?.IdServicioDestino != this.IdServicioArchivo ) {
+        message = `La HC salió el día ${ Moment(item.UltimoMovimiento.FechaMovimiento).format("DD-MM-YYYY")} al  servicio ${item.UltimoMovimiento.destino.Nombre} `;
       }
 
-      if (item.forma_pago) {
-        if (item.forma_pago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
-          if(item.servicio.CostoCeroCE == 'S')return message; // si servicio no tiene costo
-          if(!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
-          else if (item.ordenServicio.IdEstadoFacturacion != 4 && item.montoPago > 0) message += ' Falta realizar pago';
+      if (item.FormaPago) {
+        if (item.FormaPago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
+          if(item.Servicio.CostoCeroCE == 'S')return message; // si servicio no tiene costo
+          if(!item.FacturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
+          else if (item.OrdenServicio.IdEstadoFacturacion != 4 && item.MontoPago > 0) message += ' Falta realizar pago';
         }
       }
       
