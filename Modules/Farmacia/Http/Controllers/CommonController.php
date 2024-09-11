@@ -767,7 +767,10 @@ class CommonController extends Controller
     private function regenerarNumeracionDoc()
     {
         $conceptos = RelMod::with(['concepto', 'Documento', 'DocumentoOrigen'])->get();
-        $relMods = collect(RelModConceptoResource::collection($conceptos)->resolve())->where('DocumentoEsAutomatico', 'S')->sortBy('text')->values()->all();
+        $relMods = collect(RelModConceptoResource::collection($conceptos)->resolve())
+        ->where('DocumentoEsAutomatico', 'S')
+        // ->where('TipoMov', 'E')
+        ->sortBy('text')->values()->all();
         $news = [];
         foreach ($relMods as $relMod) {
             $almCond = function ($q) use ($relMod) {
@@ -779,6 +782,7 @@ class CommonController extends Controller
                 ->where('MovTipo', $relMod['TipoMov'])  //pk of RelMod
                 ->where('idTipoConcepto', $relMod['IdTipoConcepto']) //pk of RelMod
                 ->where('DocumentoIdtipo', $relMod['DocumentoId']) //pk aditional of RelMod
+                ->whereEsActivo()
                 ->when($relMod['DocumentoUniqueInYear'], function ($q) {
                     $q->whereYear('fechaCreacion', date('Y'));
                 })
@@ -793,7 +797,7 @@ class CommonController extends Controller
             if (!$lastMov || !$lastMov->DocumentoNumero) continue;
             $docUltimoNumero = $relMod['DocumentoUltimoNumero'] ?? 0;
             $maxDocNumMov = $lastMov->DocumentoNumero ?? 0;
-            if ($maxDocNumMov <= $docUltimoNumero) continue;
+            if ($maxDocNumMov == $docUltimoNumero) continue;
             $news[] = [
                 'TipoAlmacen' => $relMod['TipoAlmacen'],
                 'TipoMov' => $relMod['TipoMov'],
@@ -802,6 +806,7 @@ class CommonController extends Controller
                 'IdTipoConcepto' => $relMod['IdTipoConcepto'],
                 'DocumentoUltimoNumero' => $docUltimoNumero,
                 'DocumentoUltimoNumeroNew' => $maxDocNumMov,
+                'mod'                      => $relMod,
             ];
             // $relMod = RelMod::where('TipoAlmacen', $relMod['TipoAlmacen'])
             //     ->where('TipoMov', $relMod['TipoMov'])
