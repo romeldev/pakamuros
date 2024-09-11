@@ -79,6 +79,19 @@ class FarmMovimiento extends ModelSIGH
         }
     }
 
+    public function scopeWhereAlmacenId($query, $almacenId)
+    {
+        $query->where(function ($q) use ($almacenId) {
+            $q->where(function ($q) use ($almacenId) {
+                $q->where('MovTipo', 'E')
+                    ->where('idAlmacenDestino', $almacenId);
+            })->orWhere(function ($q) use ($almacenId) {
+                $q->where('MovTipo', 'S')
+                    ->where('idAlmacenOrigen', $almacenId);
+            });
+        });
+    }
+
     public function scopeWhereEsActivo($query)
     {
         return $query->where('idEstadoMovimiento', 1);
