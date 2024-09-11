@@ -2,7 +2,6 @@
 
 namespace Modules\Farmacia\Http\Resources;
 
-use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class KardexResource extends JsonResource
@@ -15,35 +14,37 @@ class KardexResource extends JsonResource
      */
     public function toArray($request)
     {
-        $tipoOperacion = $this->tipoOperacion ? ($this->tipoOperacion == 'D' ? 'Directa' : ($this->tipoOperacion == 'P' ? 'Preventa' : $this->tipoOperacion)) : NULL;
         return [
             'MovNumero'                 => $this->MovNumero,
             'MovTipo'                   => $this->MovTipo,
-            'TipoConcepto'              => capitalize($this->tipoConcepto),
-            'Origen'                    => capitalize($this->origen),
-            'Destino'                   => capitalize($this->destino),
-            'IdProducto'                => $this->idProducto,
+            'TipoConcepto'              => capitalize($this->Concepto->Concepto),
+            'Origen'                    => capitalize($this->Origen->descripcion),
+            'Destino'                   => capitalize($this->Destino->descripcion),
+            'IdProducto'                => $this->IdProducto,
             'Lote'                      => $this->Lote,
             'FechaVencimiento'          => $this->FechaVencimiento,
             'IdTipoSalidaBienInsumo'    => $this->IdTipoSalidaBienInsumo,
             'RegistroSanitario'         => trim($this->RegistroSanitario),
-            'DocumentoNumero'           => $this->DocumentoNumero,
+            'DocumentoNumero'           => $this->DocumentoNumeroCab,
+            'DocumentoAbr'              => trim($this->Documento->Abreviatura),
+            'DocumentoNumeroOrigen'     => $this->OrigenNumeroNI,
+            'DocumentoOrigenAbr'        => trim($this->DocumentoOrigen->Abreviatura),
             'Item'                      => (int)$this->Item,
             'Cantidad'                  => (int)$this->Cantidad,
             'Precio'                    => (float)$this->Precio,
             'Total'                     => (float)$this->Total,
             'Codigo'                    => $this->Codigo,
             // 'Insumo'                    => $this->insumo,
-            'IdEstadoMovimiento'        => $this->idEstadoMovimiento,
-            'EstadoColor'               => $this->idEstadoMovimiento == 1 ? 'success' : 'error',
-            'Estado'                    => $this->idEstadoMovimiento == 1 ? 'Activo' : 'Anulado',
-            'NroDoc'                    => $this->nroDoc,
-            'Paciente'                  => capitalize($this->paciente),
-            'TipoOperacion'             => capitalize($tipoOperacion),
-            'IdCuentaAtencion'          => $this->idCuentaAtencion,
-            'ServicioIngreso'           => capitalize($this->servicioIngreso),
-            'Prescriptor'               => capitalize($this->prescriptor),
-            'FechaCreacion'             => Carbon::parse($this->fechaCreacion)->format('d/m/Y H:i'),
+            'IdEstadoMovimiento'        => $this->IdEstadoMovimiento,
+            'EstadoColor'               => $this->IdEstadoMovimiento == 1 ? 'success' : 'error',
+            'Estado'                    => $this->IdEstadoMovimiento == 1 ? 'Activo' : 'Anulado',
+            'NroDoc'                    => $this->DocumentoNumeroCab,
+            'Paciente'                  => capitalize($this->Paciente->NombreCompleto),
+            'TipoOperacion'             => capitalize($this->TipoOperacion),
+            'IdCuentaAtencion'          => $this->IdCuentaAtencion,
+            'ServicioIngreso'           => capitalize($this->ServicioIngreso->Nombre),
+            'Prescriptor'               => capitalize($this->MedicoPrescriptor->Empleado->NombreCompleto),
+            'FechaCreacion'             => $this->FechaCreacion->format('d/m/Y H:i'),
         ];
     }
 }

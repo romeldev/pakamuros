@@ -50,7 +50,8 @@
             <th>Saldos</th>
             <th>Concepto</th>
             <th>Operación</th>
-            <th>Numero</th>
+            <th>Doc.Origen</th>
+            <th>Documento</th>
             <th>Origen</th>
             <th>Destino</th>
             <th>Paciente</th>
@@ -89,7 +90,8 @@
                 <td>{{ $saldos }}</td>
                 <td>{{ $record['TipoConcepto'] }}</td>
                 <td>{{ $record['TipoOperacion'] }}</td>
-                <td>{{ $record['NroDoc'] }}</td>
+                <td>{{ $record['DocumentoNumeroOrigen'] . ' (' . $record['DocumentoOrigenAbr'] . ')' }}</td>
+                <td>{{ $record['DocumentoNumero'] . ' (' . $record['DocumentoAbr'] . ')' }}</td>
                 <td>{{ $record['Origen'] }}</td>
                 <td>{{ $record['Destino'] }}</td>
                 <td>{{ $record['Paciente'] }}</td>
