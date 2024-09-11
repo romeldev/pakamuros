@@ -50,12 +50,13 @@
             <th>Saldos</th>
             <th>Concepto</th>
             <th>Operación</th>
-            <th>Numero</th>
+            <th>Doc.Origen</th>
+            <th>Documento</th>
             <th>Origen</th>
             <th>Destino</th>
             <th>Paciente</th>
             <th>Prescriptor</th>
-            <th>servicioIngreso</th>
+            <th>Srv.Ingreso</th>
             <th>Lote</th>
             <th>F.Venc.</th>
             <th>Cuenta</th>
@@ -67,7 +68,7 @@
             <td colspan="2">{{ '<<SALDOS>>' }}</td>
             <td colspan="2">{{ $saldos }}</td>
             <td>{{ $saldos }}</td>
-            <td colspan="11"></td>
+            <td colspan="12"></td>
         </tr>
         @foreach ($resources['records'] as $record)
             @php
@@ -89,7 +90,8 @@
                 <td>{{ $saldos }}</td>
                 <td>{{ $record['TipoConcepto'] }}</td>
                 <td>{{ $record['TipoOperacion'] }}</td>
-                <td>{{ $record['NroDoc'] }}</td>
+                <td>{{ $record['DocumentoOrigenTexto'] }}</td>
+                <td>{{ $record['DocumentoTexto'] }}</td>
                 <td>{{ $record['Origen'] }}</td>
                 <td>{{ $record['Destino'] }}</td>
                 <td>{{ $record['Paciente'] }}</td>
@@ -108,11 +110,11 @@
             <th style="font-weight: bold;">
                 {{ $salida }}
             </th>
-            <th colspan="12">
+            <th colspan="13">
             </th>
         </tr>
         <tr>
-            <th colspan="17" style="font-weight: bold;">REPORTE GENERADO POR:
+            <th colspan="18" style="font-weight: bold;">REPORTE GENERADO POR:
                 {{ Auth::user()->FullName }} - {{ \Carbon\Carbon::now()->format('Y-m-d H:i') }}</th>
         </tr>
     </tbody>
