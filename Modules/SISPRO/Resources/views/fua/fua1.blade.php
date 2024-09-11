@@ -30,58 +30,59 @@
         $ReferenciaOrigenNumero = null;
     }
 @endphp
-<table style ='font-size: 6.5pt;' >
+<table   >
     <tr>
-        <td colspan="10" class="ba bold dark" >DE LA INSTITUCION PRESTADORA DE SERVICIOS DE SALUD</td>
+        <td colspan="10" class="ba bold dark" style='font-weight: bold !important;'>DE LA INSTITUCION PRESTADORA DE SERVICIOS DE SALUD</td>
     </tr>
 
     <tr>
-        <td colspan="3" class="bbrl bold dark" >CÓDIGO RENAES DE LA IPRESS</td>
-        <td colspan="7" class="bbr bold dark" >NOMBRE DE LA IPRESS QUE REALIZA LA ATENCIÓN</td>
+        <td colspan="3" class="bbrl bold dark" style='font-weight: bold !important;'>CÓDIGO RENAES DE LA IPRESS</td>
+        <td colspan="7" class="bbr bold dark" style='font-weight: bold !important;' >NOMBRE DE LA IPRESS QUE REALIZA LA ATENCIÓN</td>
     </tr>
     <tr>
-        <td colspan="3" class="bbrl">{{ $CodigoIpress }}</td>
-        <td colspan="7" class="bbr">{{ $NombreIpress }}</td>
+
+        <td colspan="3" class="bbrl" style='font-size: 9pt'>{{ $CodigoIpress }}</td>
+        <td colspan="7" class="bbr" style='font-size: 9pt'>{{ $NombreIpress }}</td>
     </tr>
 
     <tr>
-        <td colspan="3" class="bbrl bold dark">PERSONAL QUE ATIENDE</td>
-        <td colspan="2" class="bbr bold dark">LUGAR DE ATENCIÓN</td>
-        <td colspan="2" class="bbr bold dark">ATENCIÓN</td>
-        <td colspan="3" class="bbr bold dark">REFERENCIA REALIZADA POR</td>
+        <td colspan="3" class="bbrl bold dark" style='font-weight: bold !important;'>PERSONAL QUE ATIENDE</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>LUGAR DE ATENCIÓN</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>ATENCIÓN</td>
+        <td colspan="3" class="bbr bold dark" style='font-weight: bold !important;'>REFERENCIA REALIZADA POR</td>
     </tr>
 
     <tr>
-        <td colspan="1" class="bbrl bold dark">DE LA IPRESS</td>
-        <td colspan="1" class="bbr" width="20px">{{ $DeLaIpress }}</td>
-        <td colspan="1" class="bbr bold dark">CODIGO DE LA OFERTA FLEXIBLE</td>
-        <td colspan="1" class="bbr bold dark">INTRAMURAL</td>
-        <td colspan="1" class="bbr" width="20px">{{ $LugarAtencionIntramural }}</td>
-        <td colspan="1" class="bbr bold dark">AMBULATORIA</td>
-        <td colspan="1" class="bbr" width="20px">{{ $AtencionAmbulatoria }}</td>
-        <td colspan="1" class="bbr bold dark">CÓD.RENAES</td>
-        <td colspan="1" class="bbr bold dark">NOMBRE DE LA IPRESS U OFERTA FLEXIBLE</td>
-        <td colspan="1" class="bbr bold dark">N° HOJA DE REFERENCIA</td>
+        <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important;'>DE LA IPRESS</td>
+        <td colspan="1" class="bbr" width="20px" style='font-size: 9pt'>{{ $DeLaIpress }}</td>
+        <td colspan="1" class="bbr bold dark"  style='font-weight: bold !important;'>CODIGO DE LA OFERTA FLEXIBLE</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>INTRAMURAL</td>
+        <td colspan="1" class="bbr" width="20px" style='font-size: 9pt'>{{ $LugarAtencionIntramural }}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>AMBULATORIA</td>
+        <td colspan="1" class="bbr" width="20px" style='font-size: 9pt'>{{ $AtencionAmbulatoria }}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>CÓD.RENAES</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>NOMBRE DE LA IPRESS U OFERTA FLEXIBLE</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>N° HOJA DE REFERENCIA</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">ITINERANTE</td>
-        <td colspan="1" class="bbr" width="20px">{{ $Itinerante }}</td>
-        <td colspan="1" class="bbr" rowspan="2">{{ $CodigoOfertaFlexible }}</td>
-        <td colspan="1" class="bbr bold dark">EXTRAMURAL</td>
-        <td colspan="1" class="bbr" width="20px">{{ $LugarAtencionExtramural }}</td>
-        <td colspan="1" class="bbr bold dark">REFERENCIA</td>
-        <td colspan="1" class="bbr" width="20px">{{ $AtencionReferencia }}</td>
-        <td colspan="1" class="bbr" rowspan="2">{{ $ReferenciaOrigenCodigo }}</td>
-        <td colspan="1" class="bbr" rowspan="2">{{ $ReferenciaOrigenNombre }}</td>
-        <td colspan="1" class="bbr" rowspan="2">{{ $ReferenciaOrigenNumero }}</td>
+        <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important;'>ITINERANTE</td>
+        <td colspan="1" class="bbr" width="20px" style='font-size: 9pt'>{{ $Itinerante }}</td>
+        <td colspan="1" class="bbr" rowspan="2" style='font-size: 9pt'>{{ $CodigoOfertaFlexible }}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>EXTRAMURAL</td>
+        <td colspan="1" class="bbr" width="20px" style='font-size: 9pt'>{{ $LugarAtencionExtramural }}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>REFERENCIA</td>
+        <td colspan="1" class="bbr" width="20px" style='font-size: 9pt'>{{ $AtencionReferencia }}</td>
+        <td colspan="1" class="bbr" rowspan="2" style='font-size: 9pt'>{{ $ReferenciaOrigenCodigo }}</td>
+        <td colspan="1" class="bbr" rowspan="2" style='font-size: 9pt'>{{ $ReferenciaOrigenNombre }}</td>
+        <td colspan="1" class="bbr" rowspan="2" style='font-size: 9pt'>{{ $ReferenciaOrigenNumero }}</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark" style = 'width: 100px'>OFERTA FLEXIBLE</td>
-        <td colspan="1" class="bbr" width="20px">{{ $OfertaFlexible }}</td>
+        <td colspan="1" class="bbrl bold dark" style = 'width: 100px; font-weight: bold !important'>OFERTA FLEXIBLE</td>
+        <td colspan="1" class="bbr" width="20px" style='font-size: 9pt'>{{ $OfertaFlexible }}</td>
         <!-- <td colspan="1" class="bbr"></td> -->
         <td colspan="2" class="bbr"></td>
-        <td colspan="1" class="bbr bold dark">EMERGENCIA</td>
-        <td colspan="1" class="bbr" width="20px">{{ $AtencionEmergencia }}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>EMERGENCIA</td>
+        <td colspan="1" class="bbr" width="20px" style='font-size: 9pt'>{{ $AtencionEmergencia }}</td>
         <!-- <td colspan="1" class="bbr"></td>
         <td colspan="1" class="bbr"></td>
         <td colspan="1" class="bbr"></td> -->

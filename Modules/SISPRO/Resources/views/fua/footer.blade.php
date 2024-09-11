@@ -1,23 +1,4 @@
-<style scoped>
-
-table {
-        height: 20px; /* Ajusta la altura total de la tabla */
-        width: 100%;
-        border-collapse: collapse;
-    }
-    .huella {
-        height: 40px; /* Altura más pequeña para la celda de "HUELLA" */
-        padding: 0; /* Sin relleno interno */
-        font-size: 5pt; /* Fuente más pequeña */
-        vertical-align: middle; /* Alineación vertical en el centro */
-    }
-    td {
-    padding: 3px; /* Reduce el padding para reducir la altura */
-    line-height: 1; /* Reduce el espacio entre las líneas de texto */
-  }
-   
-</style>
-<table  style="width: 100%; border-collapse: collapse; ">
+<table>
     <tr>
         <td colspan="1" width="40%"></td>
         <td colspan="1" width="14%"></td>
@@ -31,27 +12,27 @@ table {
         <td colspan="7" class="bl br bt">
         </td>
     </tr>
-       <!-- <tr>
-        <td colspan="1" class="bl"></td>
-        <td colspan="1" class=""></td>
-        <td colspan="1" class=""></td>
-        <td colspan="1" class=""></td>
-        <td colspan="1" class=""></td>
-        <td colspan="1" class=""></td>
-        <td colspan="1" class="br"></td>
-    </tr>-->
-     <tr>
-        <td colspan="1" class="bl"></td>
-        <td colspan="1" class=""></td>
-        <td colspan="1" class=""></td>
-        <td colspan="1" class=""></td>
-        <td colspan="1" class=""></td>
-        <td colspan="1" class="bbrl bt huella" rowspan="5" >HUELLA</td>
-        <td colspan="1" class="br"></td>
-    </tr> 
     <tr>
         <td colspan="1" class="bl"></td>
-        <td colspan="1" class="">ASEGURADO (FIRMA)</td>
+        <td colspan="1" class=""></td>
+        <td colspan="1" class=""></td>
+        <td colspan="1" class=""></td>
+        <td colspan="1" class=""></td>
+        <td colspan="1" class=""></td>
+        <td colspan="1" class="br"></td>
+    </tr>
+    <tr>
+        <td colspan="1" class="bl"></td>
+        <td colspan="1" class="">FIRMA</td>
+        <td colspan="1" class=""></td>
+        <td colspan="1" class=""></td>
+        <td colspan="1" class=""></td>
+        <td colspan="1" class="bbrl bt" rowspan="5">HUELLA</td>
+        <td colspan="1" class="br"></td>
+    </tr>
+    <tr>
+        <td colspan="1" class="bl"></td>
+        <td colspan="1" class="">ASEGURADO</td>
         <td colspan="1" class="bbrl bt"></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
@@ -60,7 +41,7 @@ table {
     </tr>
     <tr>
         <td colspan="1" class="bl"></td>
-        <td colspan="1" class="">APODERADO (FIRMA)</td>
+        <td colspan="1" class="">APODERADO</td>
         <td colspan="1" class="bbrl bt"></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class="bb"></td>
@@ -69,7 +50,7 @@ table {
     </tr>
     <tr>
         <td colspan="1" class="bl"></td>
-        <td colspan="1" class=""></td>
+        <td colspan="1" class="">-</td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
@@ -86,8 +67,8 @@ table {
         <td colspan="1" class="br"></td>
     </tr>
     <tr>
-        <td colspan="1" class="bl" >
-            <div style="border-top: 1px solid black; display: inline-block; width: 250px;   text-align: center;">
+        <td colspan="1" class="bl">
+            <div style="border-top: 1px solid black; display: inline-block;">
                 FIRMA Y SELLO DEL RESPONSABLE DE LA ATENCION
             </div>
         </td>
@@ -95,7 +76,7 @@ table {
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
-        <td colspan="1" class="bb " rowspan="2" style= 'font-size: 5pt' >
+        <td colspan="1" class="bb fz5" rowspan="2">
             Huella Digital del Asegurado o del Apoderado
         </td>
         <td colspan="1" class="br"></td>

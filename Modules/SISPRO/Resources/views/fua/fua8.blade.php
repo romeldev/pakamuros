@@ -36,29 +36,29 @@
         <td colspan="1" width="5%"></td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark bt">N° DE DNI</td>
-        <td colspan="5" class="bbr bold dark bt">NOMBRE DEL RESPONSABLE DE LA ATENCION</td>
-        <td colspan="2" class="bbr bold dark bt" width="100">N° DE COLEGIATURA</td>
+        <td colspan="1" class="bbrl bold dark bt" style=' font-weight: bold !important; '>N° DE DNI</td>
+        <td colspan="5" class="bbr bold dark bt" style=' font-weight: bold !important; '>NOMBRE DEL RESPONSABLE DE LA ATENCION</td>
+        <td colspan="2" class="bbr bold dark bt" style=' font-weight: bold !important;' width="100">N° DE COLEGIATURA</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl">{{ $ResponsableDni }}</td>
-        <td colspan="5" class="bbr">{!! $ResponsableNombre !!}</td>
-        <td colspan="2" class="bbr">{{ $ResponsableColegiatura }}</td>
+        <td colspan="1" class="bbrl" style='font-size: 9pt'>{{ $ResponsableDni }}</td>
+        <td colspan="5" class="bbr" style='font-size: 9pt'>{!! $ResponsableNombre !!}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt'>{{ $ResponsableColegiatura }}</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">RESPONSABLE DE LA ATENCIÓN</td>
-        <td colspan="1" class="bbr">{{ $ResponsableTipoPersonal }}</td>
-        <td colspan="1" class="bbr bold dark">ESPECIALIDAD</td>
-        <td colspan="1" class="bbr" style="width: 200px !important; font-size: 6px">
+        <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important;'>RESPONSABLE DE LA ATENCIÓN</td>
+        <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $ResponsableTipoPersonal }}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>ESPECIALIDAD</td>
+        <td colspan="1" class="bbr" style="width: 200px !important; font-size: 9px" >
             {{ $ResponsableEspecialidad }}
         </td>
-        <td colspan="1" class="bbr bold dark">N° RNE</td>
-        <td colspan="1" class="bbr">{{ $ResponsableRne }}</td>
-        <td colspan="1" class="bbr bold dark">EGRESADO</td>
-        <td colspan="1" class="bbr wx">{{ $ResponsableEgresado }}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>N° RNE</td>
+        <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $ResponsableRne }}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>EGRESADO</td>
+        <td colspan="1" class="bbr wx" style='font-size: 9pt'>{{ $ResponsableEgresado }}</td>
     </tr>
     <tr>
-        <td colspan="12" class="bl br bb bt" style='font-size: 5.5pt'>
+        <td colspan="12" class="bl br bb bt">
             1. MÉDICO
             2. FARMACEUTICO
             3. CIRUJANO DENTISTA
