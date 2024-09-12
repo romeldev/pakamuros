@@ -70,15 +70,15 @@
         <td colspan="14" class="bbrl bold dark bt" style='font-weight: bold !important;'>ATIVIDADES PREVENTIVAS Y OTROS</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">PESO (Kg)</td>
+        <td colspan="1" class="bbrl bold dark"  style='font-weight: bold !important;'>PESO (Kg)</td>
         <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $peso }}</td>
-        <td colspan="3" class="bbr bold dark">TALLA (cm)</td>
+        <td colspan="3" class="bbr bold dark"  style='font-weight: bold !important;'>TALLA (cm)</td>
         <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $talla }}</td>
-        <td colspan="2" class="bbr bold dark">P.A.(mmHg)</td>
+        <td colspan="2" class="bbr bold dark"  style='font-weight: bold !important;'>P.A.(mmHg)</td>
         <td colspan="2" class="bbr" style='font-size: 9pt'>{{ $presion }}</td>
-        <td colspan="1" class="bbr bold dark">IMC(Kg/m2)</td>
+        <td colspan="1" class="bbr bold dark"  style='font-weight: bold !important;'>IMC(Kg/m2)</td>
         <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $imc }}</td>
-        <td colspan="1" class="bbr bold dark">P.AB(cm)</td>
+        <td colspan="1" class="bbr bold dark"  style='font-weight: bold !important;'>P.AB(cm)</td>
         <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $pab }}</td>
     </tr>
     <tr>
@@ -108,9 +108,9 @@
             {{ $edadGestacional }}
         </td>
         <td colspan="1" class="bbr" rowspan="2" style='font-weight: bold !important;'>APGAR</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">1°</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>1°</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{--*--}}</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">5°</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>5°</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>R.N PREMATURO</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>

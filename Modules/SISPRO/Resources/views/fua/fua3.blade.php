@@ -62,7 +62,7 @@
         <td colspan="3" class="bbr">223500</td>
         <td colspan="1" class="bbr">056</td>
         <td colspan="2" class="bbr">{{--*--}}</td> -->
-        <td colspan="2" class="bbr bold dark">DE ALTA</td>
+        <td colspan="2" class="bbr bold dark"  style='font-weight: bold !important;'>DE ALTA</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
         <td colspan="2" class="bbr">{{--*--}}</td>
@@ -109,9 +109,9 @@
         <td colspan="1" class="bbr">{{--*--}}</td> -->
         <td colspan="2" class="bbr dark" rowspan="2" style='font-weight: bold !important;'>NATIMUERTO</td>
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
-        <td colspan="1" class="bbr dark" rowspan="2">OBITO</td>
+        <td colspan="1" class="bbr dark" rowspan="2" style='font-weight: bold !important;'>OBITO</td>
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
-        <td colspan="1" class="bbr dark" rowspan="2">OTRO</td>
+        <td colspan="1" class="bbr dark" rowspan="2" style='font-weight: bold !important;'>OTRO</td>
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
     </tr>
     <tr>

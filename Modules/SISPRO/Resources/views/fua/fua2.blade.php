@@ -54,7 +54,7 @@
     </tr>
 
     <tr>
-        <td colspan="14" class="bbrl bt bold dark" style='font-weight: bold !important;'>DEL ASGURADO / USUARIOO</td>
+        <td colspan="14" class="bbrl bt bold dark" style='font-weight: bold !important;'>DEL ASGURADO / USUARIO</td>
     </tr>
     <tr>
         <td colspan="4" class="bbrl bold dark" style='font-weight: bold !important;'>IDENTIFICACIÓN</td>
@@ -68,14 +68,14 @@
         <td colspan="4" class="bbr bold dark" style='font-weight: bold !important;'>NÚMERO</td>
         <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>INSTITUCIÓN</td>
         <td colspan="3" class="bbr">{{--*--}}</td>
-    </tr>
+    </tr> 
     <tr>
         <td colspan="1" class="bbrl" style='font-size: 9pt'>{{ $TipoDocumento }}</td>
         <td colspan="3" class="bbr" style='font-size: 9pt'>{{ $NroDocumento }}</td>
         <td colspan="2" class="bbr" style='font-size: 9pt'>{{ $FiliacionDisa }}</td>
         <td colspan="2" class="bbr" style='font-size: 9pt'>{{ $FiliacionFormato }}</td>
         <td colspan="2" class="bbr" style='font-size: 9pt'>{{ $FiliacionNumero }}</td>
-        <td colspan="1" class="bbr bold dark">COD. SEGURO</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>COD. SEGURO</td>
         <td colspan="3" class="bbr">{{--*--}}</td>
     </tr>
 
