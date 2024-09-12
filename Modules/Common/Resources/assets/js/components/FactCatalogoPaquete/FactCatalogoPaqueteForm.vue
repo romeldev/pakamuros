@@ -154,7 +154,7 @@ export default {
     return{
         disabledForm: true,
         ocultoetiquetas: true,
-        title: "FACTURA CATALOGO PAQUETE",
+        title: "PAQUETES / KITS",
         dialog: false,
         saving: false,
         loading: false,
@@ -401,8 +401,8 @@ export default {
                     return; // Salir del método para evitar el envío del formulario
                 }
                 // Validar que el campo Codigo tenga un máximo de 10 caracteres
-                if (this.form.Descripcion && this.form.Descripcion.length > 200) {
-                    this.$toast('error', 'El Nombre del Paquete debe tener menos de 200 caracteres.');
+                if (this.form.Descripcion && this.form.Descripcion.length > 100) {
+                    this.$toast('error', 'El Nombre del Paquete debe tener menos de 100 caracteres.');
                     return; // Salir del método para evitar el envío del formulario
                 }
                 // Validación: verificar que todas las cantidades sean mayores que cero o sean nulas

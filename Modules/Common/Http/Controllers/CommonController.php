@@ -166,7 +166,7 @@ class CommonController extends Controller
     }
 
 
-    // Para factura catalogo paquete ------------------------------------------------------------------
+    // Para factura catalogo paquete -----------------------------------------------------------------
 
     public function getPuntoCargaForm(Request $request)
     {
@@ -174,7 +174,7 @@ class CommonController extends Controller
 
         return response()->json(['data' => $data]);
     }
-    //--------------------------------------------------------------------------------------------------
+    //-------------------------------------------------------------------------------------------------
 
     private function getMetaFactServiciosHospitalForm(Request $request)
     {

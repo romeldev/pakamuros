@@ -3,7 +3,7 @@
         <v-card>
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
-                {{ title }}
+                {{ title }} - Farmacia: 5
                 <v-spacer></v-spacer>
                 <v-btn @click="close()" fab color="error" x-small>
                     <v-icon>mdi-close</v-icon>

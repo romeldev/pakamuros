@@ -227,7 +227,7 @@ export default {
             }
         },
 
-        //--------------------------
+        //-------------------------
         async getMeta() {
             try {
                 this.loadingMeta = true

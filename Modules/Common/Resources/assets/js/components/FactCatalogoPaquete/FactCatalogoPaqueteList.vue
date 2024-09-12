@@ -112,7 +112,7 @@ export default {
     data() {
         return {
             icon: 'mdi-poll',
-            title: 'FACTURA CATALOGO PAQUETE',
+            title: 'PAQUETES / KITS',
             apiResource: '/common/factcatalogopaquete',
             loading: false,
 

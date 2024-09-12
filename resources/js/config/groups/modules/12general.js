@@ -176,7 +176,7 @@ export default {
         },
         {
             icon: "mdi-poll",
-            title: "Factura Catalogo Paquete",
+            title: "Paquetes / Kits",
             to: { name: "common.factcatalogopaquete" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },

@@ -105,8 +105,11 @@ export default {
 
     computed: {
         titleADD() {
-        // Puedes usar la prop para construir el título
-        return `Punto de Carga: ${this.IdPuntoCarga || 'Selecciona un Punto de Carga'}`;
+            // Encontramos el texto correspondiente a 'ptoCarga' en headers
+            const ptoCargaText = this.items.length > 0 ? this.items[0].ptoCarga : 'Cargando';
+
+            // Puedes usar la prop para construir el título
+            return `${ptoCargaText}: ${this.IdPuntoCarga || 'Selecciona un Punto de Carga'}`;
         }
     },
 

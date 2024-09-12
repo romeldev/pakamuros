@@ -323,7 +323,7 @@ class CommonController extends Controller
         $idPuntoCarga = $request->input('IdPuntoCarga');
 
         $query = FactCatalogoServiciosPtos::query()
-            ->with(['productoServicios', 'serviciosHosp'])
+            ->with(['productoServicios', 'serviciosHosp', 'puntoCarga'])
             ->whereHas('serviciosHosp', function ($query) {
                 $query->whereNotNull('PrecioUnitario');
             })

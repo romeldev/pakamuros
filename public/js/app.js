@@ -84954,8 +84954,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
   computed: {
     titleADD: function titleADD() {
+      // Encontramos el texto correspondiente a 'ptoCarga' en headers
+      var ptoCargaText = this.items.length > 0 ? this.items[0].ptoCarga : 'Cargando';
+
       // Puedes usar la prop para construir el título
-      return "Punto de Carga: ".concat(this.IdPuntoCarga || 'Selecciona un Punto de Carga');
+      return "".concat(ptoCargaText, ": ").concat(this.IdPuntoCarga || 'Selecciona un Punto de Carga');
     }
   },
   methods: {
@@ -85057,7 +85060,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       disabledForm: true,
       ocultoetiquetas: true,
-      title: "FACTURA CATALOGO PAQUETE",
+      title: "PAQUETES / KITS",
       dialog: false,
       saving: false,
       loading: false,
@@ -85358,11 +85361,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this3.$toast('error', 'El Código no puede tener más de 10 caracteres.');
               return _context3.abrupt("return");
             case 4:
-              if (!(_this3.form.Descripcion && _this3.form.Descripcion.length > 200)) {
+              if (!(_this3.form.Descripcion && _this3.form.Descripcion.length > 100)) {
                 _context3.next = 7;
                 break;
               }
-              _this3.$toast('error', 'El Nombre del Paquete debe tener menos de 200 caracteres.');
+              _this3.$toast('error', 'El Nombre del Paquete debe tener menos de 100 caracteres.');
               return _context3.abrupt("return");
             case 7:
               // Validación: verificar que todas las cantidades sean mayores que cero o sean nulas
@@ -85487,7 +85490,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-poll',
-      title: 'FACTURA CATALOGO PAQUETE',
+      title: 'PAQUETES / KITS',
       apiResource: '/common/factcatalogopaquete',
       loading: false,
       headers: [{
@@ -88043,7 +88046,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee);
       }))();
     },
-    //--------------------------
+    //-------------------------
     getMeta: function getMeta() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
@@ -219741,7 +219744,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n            " + _vm._s(_vm.title) + " - Farmacia: 5\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       fab: "",
       color: "error",
@@ -587369,7 +587372,7 @@ __webpack_require__.r(__webpack_exports__);
     clave: "Especialidades"
   }, {
     icon: "mdi-poll",
-    title: "Factura Catalogo Paquete",
+    title: "Paquetes / Kits",
     to: {
       name: "common.factcatalogopaquete"
     },
