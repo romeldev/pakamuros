@@ -899,7 +899,7 @@ export default {
         _deleteErrors() {
             let errors = []
 
-            const keys = ['Atencion', 'Consumos', 'Triaje']
+            const keys = ['Atencion', 'Consumos', 'Triaje', 'MovimientoHistoria']
 
             keys.forEach(key => {
                 if(this.form.errors.has(key)) {
