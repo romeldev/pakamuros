@@ -214,7 +214,7 @@
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
-                    v-if="(action=='create' && mismoFinanciamiento && !actionSoat) /*|| (action=='create' && actionSoat)*/"
+                    v-if="(action=='create' && mismoFinanciamiento && !actionSoat)"
                     :loading="saving"
                     :disabled="loadingForm && loadingFiliacion"
                 >Guardar</v-btn>
@@ -482,24 +482,27 @@ export default {
             /*if(this.esAtencionSis){
                 this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
             }*/
-            await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
-            if(this.form.TieneSis){
-                if (this.atencion.IdFuenteFinanciamiento == 1) {
-                    this.mismoFinanciamiento = false
-                    this.message = 'El Paciente tiene SIS, cambiar Financiamiento'
-                    return
+            if(atencion.ConsultorioConsultaSis){
+                await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
+                if(this.form.TieneSis){
+                    if (this.atencion.IdFuenteFinanciamiento == 1) {
+                        this.mismoFinanciamiento = false
+                        this.message = 'El Paciente tiene SIS, cambiar Financiamiento'
+                        return
+                    }
+                    if(this.atencion.IdFuenteFinanciamiento == 4){
+                        this.actionSoat = true
+                        this.mismoFinanciamiento = false
+                        this.$refs.ConfirmSoat.openForm()                    
+                    }
+                }else {
+                    if (this.atencion.IdFuenteFinanciamiento == 3) {
+                        this.mismoFinanciamiento = false
+                        this.message = 'El Paciente no cuenta con SIS, cambiar Financiamiento'
+                    }
                 }
-                if(this.atencion.IdFuenteFinanciamiento == 4){
-                    this.actionSoat = true
-                    this.mismoFinanciamiento = false
-                    this.$refs.ConfirmSoat.openForm()                    
-                }
-            }else {
-                if (this.atencion.IdFuenteFinanciamiento == 3) {
-                    this.mismoFinanciamiento = false
-                    this.message = 'El Paciente no cuenta con SIS, cambiar Financiamiento'
-                }
-            }
+           }
+            
         },
 
         handleClearBuscarCuenta(){
@@ -547,7 +550,7 @@ export default {
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
-                    let esmasculino = paciente.Sexo === 'Masculino';
+                    let esmasculino = this.paciente.Sexo === 'Masculino';
 
                     //validacion sis 
                     this.form.IdEmpleadoAutoriza = item.IdEmpleadoAutoriza
