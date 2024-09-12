@@ -37,7 +37,10 @@
                             v-if="esAtencionSis || form.TieneSis"
                             :loading="loadingFiliacion"   
                         />
-
+                        <span class="text-caption red--text pl-3"
+                            v-if="form.errors.has('Filiacion.IdSiaSis')"
+                            v-html="form.errors.get('Filiacion.IdSiaSis')"
+                        ></span><br>
                         <span class="text-caption red--text pl-3"
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
@@ -710,7 +713,7 @@ export default {
                     })
 
                 }else{
-                    this.$toast('warning', data.error)
+                    this.$toast('warning', data.message)
                 }
             } catch (error) {
                 console.error(error.message)

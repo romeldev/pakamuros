@@ -64,9 +64,11 @@ class TriajeRequest extends FormRequest
         $triaje = TriajeCe::find($this->IdAtencion);
         $esNuevo = !($triaje && $triaje->TriajeFecha);
 
-        if($esNuevo && $atencion && $atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
-            $rules['Filiacion.IdSiaSis'] = 'required';
-            $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:'.$now;
+        if ($atencion->ServicioIngreso->ConsultaSisTriaje) {
+            if($esNuevo && $atencion && $atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
+                $rules['Filiacion.IdSiaSis'] = 'required';
+                $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:'.$now;
+            }
         }
 
         if($atencion->Edad >= 12) {
