@@ -33,7 +33,7 @@
     <tr>
         <!-- <td colspan="1" class="bbrl"></td> -->
         <td colspan="1" class="bbr bl" style='font-size: 9pt'>{{ $CodigoIpress }}</td>
-        <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $fua->Lote }}</td>
+        <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $fua->Lote }}</td> 
         <td colspan="1" class="bbr" style='font-size: 9pt'> {{ $fua->Correlativo }}</td>
         <!-- <td colspan="2" class="bbr"></td> -->
     </tr>

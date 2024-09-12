@@ -106,15 +106,17 @@ table.table-manual {
     /* font-size: 7px !important; */
     font-size: 7px !important;
 
+
     /* color de fondo */
     /* background-color: rgb(254, 179, 179); */
 }
 
 
 table.table-manual td {
-    padding: 1px 4px; /* ajusta este valor según tus necesidades */
+    padding: 1.5px 4px; /* ajusta este valor según tus necesidades --1 4*/
     vertical-align: baseline !important;
-    line-height: 0.9;
+     line-height: 0.9; /* 0.9*/
+     height: 7px;  /* se agrego*/
 
 }
 
