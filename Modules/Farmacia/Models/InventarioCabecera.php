@@ -9,7 +9,7 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
 use Modules\Farmacia\Models\InventarioCabeceraDetalle;
 use Modules\Farmacia\Http\Requests\InventarioCabeceraRequest;
-use Carbon\Carbon;
+
 
 
 /*El servio es un alias vinculado a la tabla especialidades */
