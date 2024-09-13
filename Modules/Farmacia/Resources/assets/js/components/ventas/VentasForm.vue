@@ -46,7 +46,7 @@
                 </v-col>
             </v-row>
             <v-row dense>
-                <v-col cols="9">
+                <v-col cols="12" md="9">
                     <v-row dense>
                         <v-col cols="4">
                             <v-autocomplete label="Farmacia" hide-details="auto" dense outlined
@@ -90,7 +90,7 @@
                             </PacienteField>
                         </v-col>
                         <v-col cols="4">
-                            <v-text-field label="Paciente" hide-details="auto" dense outlined readonly
+                            <v-text-field label="Paciente Interno" hide-details="auto" dense outlined readonly
                                 v-model="form.Paciente" :loading="form.busy"
                                 :error-messages="form.errors.get('IdPaciente') || form.errors.get('IdServicioPaciente') || form.errors.get('Paciente')">
                             </v-text-field>
@@ -107,7 +107,33 @@
                                 :error-messages="form.errors.get('FechaHoraPrescribe')">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="3">
+                        <template v-if="form.TipoVenta == 'P'">
+                            <v-col cols="2">
+                                <v-text-field label="Doc Identidad" hide-details="auto" dense outlined
+                                    v-model="form.DocIdentidadExt" :loading="form.busy" :readonly="readonly"
+                                    :error-messages="form.errors.get('DocIdentidadExt')"
+                                    @keydown.enter="consultaFiliacionSis()">
+                                    <template #append>
+                                        <v-btn
+                                            v-if="!isNull(form.DocIdentidadExt) && isNull(form.PacienteExt) && form.DocIdentidadExt.length == 8"
+                                            icon color="primary" @click="consultaFiliacionSis()" :disabled="readonly">
+                                            <v-icon>mdi-magnify</v-icon>
+                                        </v-btn>
+                                        <v-btn v-if="!isNull(form.PacienteExt)" icon color="error"
+                                            @click="clearPacienteExt()" :disabled="readonly">
+                                            <v-icon>mdi-close</v-icon>
+                                        </v-btn>
+                                    </template>
+                                </v-text-field>
+                            </v-col>
+                            <v-col cols="4">
+                                <v-text-field label="Paciente Externo" hide-details="auto" dense outlined
+                                    v-model="form.PacienteExt" :loading="form.busy" :readonly="readonly"
+                                    :error-messages="form.errors.get('PacienteExt')">
+                                </v-text-field>
+                            </v-col>
+                        </template>
+                        <v-col cols="2">
                             <v-autocomplete label="Tipo Financiamiento" hide-details="auto" dense outlined
                                 :disabled="disabled.IdTipoFinanciamiento" v-model="form.IdTipoFinanciamiento"
                                 :items="_tiposFinanciamiento" :loading="form.busy"
@@ -133,7 +159,7 @@
                         </v-col>
                     </v-row>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="12" md="3">
                     <v-card outlined>
                         <v-card-subtitle class="py-2">
                             DATOS ADICIONALES
@@ -223,6 +249,8 @@
                     </v-text-field>
                 </v-col>
             </v-row>
+            <ConsultaReniec ref="ConsultaReniec" show-save-btn @success="handlePacienteExt" />
+            <ConsultaFiliacionSis ref="ConsultaFiliacion" hide-button-accept @click:accept="handleConsultaFiliacion" />
         </template>
     </CDataForm>
 </template>
@@ -266,6 +294,8 @@ export default {
             IdPaciente: null,
             NroHistoriaClinica: null,
             Paciente: null,
+            DocIdentidadExt: null,
+            PacienteExt: null,
             FechaHoraPrescribe: moment().format("YYYY-MM-DDTHH:mm"),
             IdPaquete: null,
             IdReceta: null,
@@ -578,6 +608,11 @@ export default {
             if (this.form.IdCuenta != item.IdCuentaAtencion) {
                 this.form.IdCuenta = item.IdCuentaAtencion;
             }
+            if (this.form.TipoVenta == 'P') {
+                this.clearPacienteExt();
+                this.form.DocIdentidadExt = item.Paciente.NroDocumento;
+                this.form.PacienteExt = item.Paciente.ApellidosNombres;
+            }
             this.form.IdTipoReceta = 1;
             this.form.FechaHoraPrescribe = this.$moment().format("YYYY-MM-DDTHH:mm");
             this.form.IdPrescriptor = item.IdMedicoIngreso;
@@ -605,6 +640,8 @@ export default {
             this.form.IdPaciente = item.IdPaciente;
             this.form.NroHistoriaClinica = item.NroHistoriaClinica;
             this.form.Paciente = item.ApellidosNombres;
+            this.form.PacienteExt = item.ApellidosNombres;
+            this.form.DocIdentidadExt = item.NroDocumento;
         },
         tieneCodigoPrestacionSIS(atencion) {
             let IdSiaSis = atencion.IdSiaSis;
@@ -704,6 +741,7 @@ export default {
             this.form.IdPreVenta = null;
             this.form.IdTipoFinanciamiento = null;
             this.form.IdFuenteFinanciamiento = null;
+            this.clearPacienteExt();
             switch (value) {
                 case 'P':
                     this.form.IdTipoFinanciamiento = 1;
@@ -744,13 +782,17 @@ export default {
             this.form.IdDiagnostico = null;
             this.form.IdServicioPaciente = null;
             this.form.AtencionText = null;
+            this.clearPacienteExt();
             this.form.Detalles = [];
         },
-
         clearPaciente() {
             this.form.NroHistoriaClinica = null;
             this.form.IdPaciente = null;
             this.form.Paciente = null;
+        },
+        clearPacienteExt() {
+            this.form.PacienteExt = null;
+            this.form.DocIdentidadExt = null;
         },
         async searchCuenta() {
             if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
@@ -766,6 +808,49 @@ export default {
             if (this.isNull(this.form.IdReceta) || this.$refs.recetaFieldRef.searched) return;
             this.clearReceta();
             await this.$refs.recetaFieldRef.search()
+        },
+        async findPacienteExt() {
+            if (this.isNull(this.form.DocIdentidadExt) && this.form.DocIdentidadExt.length != 8) return;
+            try {
+                this.form.busy = true;
+                this.$refs.ConsultaReniec.open();
+                this.$refs.ConsultaReniec.form.NroDocumento = this.form.DocIdentidadExt;
+                await this.$refs.ConsultaReniec.getData();
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async consultaFiliacionSis() {
+            if (this.isNull(this.form.DocIdentidadExt) && this.form.DocIdentidadExt.length != 8) return;
+            try {
+                this.form.busy = true;
+                this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
+                this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.DocIdentidadExt;
+                await this.$refs.ConsultaFiliacion.getData();
+                this.$refs.ConsultaFiliacion.clickAccept();
+            } catch (error) {
+                this.$toast('error', 'Error al consultar la filiacion.')
+                this.findPacienteExt();
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        handleConsultaFiliacion(data) {
+            if (data?.filiacion?.Estado) {
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: `${data.filiacion?.FullName} CUENTA CON SIS ACTIVO`,
+                    message: "Por regulaciones y políticas la venta sera auditada, Desea continuar?",
+                    callback: () => { this.findPacienteExt() },
+                    fallback: () => { },
+                });
+            } else {
+                this.findPacienteExt();
+            }
+        },
+        handlePacienteExt(data) {
+            this.form.PacienteExt = `${data.apellido_paterno} ${data.apellido_materno} ${data.nombres}`
         },
         removeDetail(index) {
             let rm = this.form.Detalles.splice(index, 1);

@@ -114,11 +114,9 @@ export default {
                 IdMedicoEnvia: null,
                 IdDiagnostico: null,
                 FechaRegistro: null,
-
                 MedicoEnvia: null,
             }),
 
-            index: null,
             action: null,
         }
     },
@@ -126,8 +124,6 @@ export default {
     mounted() {
 
     },
-
-
 
     computed: {
         readonly() {
@@ -164,7 +160,7 @@ export default {
             this.form.MedicoEnvia = medico.ApellidosNombres
         },
 
-        async openForm({action='create', item=null, index=null, config}){
+        async openForm({action, item}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -174,14 +170,10 @@ export default {
                 this.form.fill(item)
                 this.form.FechaRegistro = this.$moment(item.FechaRegistro).format('YYYY-MM-DDTHH:mm')
             }else{
-                this.form.IdAtencion = config.IdAtencion
+                this.form.IdAtencion = item.IdAtencion
+                this.form.IdMedicoEnvia = item.IdMedicoEnvia
+                this.form.MedicoEnvia = item.MedicoEnvia
                 this.form.FechaRegistro = this.$moment().format('YYYY-MM-DDTHH:mm')
-
-                //asignar medico automatico
-                if(this.$user().IdMedico){
-                    this.form.IdMedicoEnvia = this.$user().IdMedico
-                    this.form.MedicoEnvia = this.$user().ApellidosNombres
-                }
             }
         },
 
@@ -189,30 +181,25 @@ export default {
             this.form.clear()
             this.form.reset()
             this.action = null,
-            this.item = null,
-            this.index = null,
             this.dialog = false
         },
-
 
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
-
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/estancias`: `/emergencia/estancias/${this.form.IdEstancia}`
                 const {data} = await this.form.submit(method, url)
-                // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Derivacion registrada!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$toast('success', 'Derivación registrada!')
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Derivacion actualizada!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$toast('success', 'Derivación actualizada!')
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Derivacion eliminada!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                    this.$toast('info', 'Derivación eliminada!')
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
                 this.closeForm()
             } catch (error) {

@@ -79,16 +79,16 @@ class EstanciaRequest extends FormRequest
     {
         // la fecha de transferencia debe se mayor que la fecha del la ultiima ocupacion
         $errors = null;
-        $lastServicio = $atencion->estancias()->orderBy('Secuencia', 'desc')->first();
+        $ultimaEstancia = $atencion->estancias()->orderBy('Secuencia', 'desc')->first();
 
-        $fechaHoraServicioActual = Carbon::parse($lastServicio->FechaOcupacion->format('d-m-Y').' '.$lastServicio->HoraOcupacion);
-
-        $fechaHoraRecepcion = Carbon::parse($this->FechaHoraRecepcion);
-        // dd($fechaHoraServicioActual->format('d-m-Y H:i'), $fechaHoraRecepcion->format('d-m-Y H:i'));
-
-        if( $fechaHoraRecepcion->lte($fechaHoraServicioActual) ){
-            $errors['FechaHoraRecepcion'][] = "La fecha de transferencia debe ser mayor a la fecha del servicio actual ". $fechaHoraServicioActual->format('d/m/Y H:i');
+        if($ultimaEstancia) {
+            $fechaUltimaEstancia = $ultimaEstancia->FechaRegistro;
+            $fechaHoraRecepcion = Carbon::parse($this->FechaHoraRecepcion);
+            if( $fechaHoraRecepcion->lte($fechaUltimaEstancia) ){
+                $errors['FechaHoraRecepcion'][] = "La fecha de transferencia debe ser mayor a la fecha del servicio actual ". $fechaUltimaEstancia->format('d/m/Y H:i');
+            }
         }
+
         return $errors;
     }
 }

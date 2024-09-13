@@ -38,6 +38,8 @@ export default {
         alergiasLoaded: false,
 
         alta: null,
+
+        estanciaActual: null,
     },
 
     getters: {
@@ -131,6 +133,11 @@ export default {
             state.alta = value
         },
 
+        SET_ESTANCIA_ACTUAL: (state, value) => {
+            console.log('setear estancia actual', value)
+            state.estanciaActual = value
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -167,6 +174,7 @@ export default {
             state.alergiasLoaded = false
 
             state.alta = null
+            state.estanciaActual = null
         },
 
         SET_PACIENTE_ALERGIAS: (state, value) => {
@@ -230,6 +238,9 @@ export default {
 
                 commit('SET_ESTANCIAS', data.Estancias)
                 delete data.Estancias
+
+                commit('SET_ESTANCIA_ACTUAL', data.EstanciaActual)
+                delete data.EstanciaActual
 
                 commit('SET_ATENCION', data)
             })

@@ -105,10 +105,10 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdInterconsulta' },
-                { text: 'Fecha Solicitud', value: 'FechaSolicitud' },
-                { text: 'Especialidad Solicitante', value: 'EspecialidadSolicitante' },
-                { text: 'Medico Solicitante', value: 'MedicoSolicitante' },
-                { text: 'Especialidad Solicitada', value: 'EspecialidadSolicitada' },
+                { text: 'Fecha', value: 'FechaSolicitud' },
+                // { text: 'Especialidad Solicitante', value: 'EspecialidadSolicitante' },
+                // { text: 'Medico Solicitante', value: 'MedicoSolicitante' },
+                { text: 'Especialidad', value: 'EspecialidadSolicitada' },
                 { text: 'Motivo', value: 'MotivoInterconsulta' },
                 { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', width: 100, align: 'center' },

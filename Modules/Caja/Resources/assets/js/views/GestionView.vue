@@ -34,7 +34,7 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field v-model="filters.numero" label="N° Comprobante" hide-details outlined dense
-                            clearable />
+                            clearable @keydown.enter="getData()" />
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="N° Archivo" hide-details outlined dense v-model="filters.hc"
@@ -44,7 +44,7 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field v-model="filters.RUC" label="N° Documento Identidad" hide-details outlined dense
-                            clearable />
+                            clearable @keydown.enter="getData()" />
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details
@@ -59,8 +59,12 @@
                             dense clearable />
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field v-model="filters.razon" label="Razón Social" hide-details outlined dense
-                            clearable />
+                        <v-text-field v-model="filters.razon" label="Razón Social" hide-details outlined dense clearable
+                            @keydown.enter="getData()" />
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field v-model="filters.Cuenta" v-mask="'#############'" label="N°Cuenta" hide-details
+                            outlined dense clearable @keydown.enter="getData()" />
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details
@@ -81,7 +85,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text class="py-1">
-            <CSimpleDataTable @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters"
+            <CSimpleDataTable @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters.data()"
                 :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
 
                 <template slot="RazonSocial" slot-scope="{ item }">
@@ -114,7 +118,7 @@
 
                 <template slot="FechaCobranza" slot-scope="{ item }">
                     <!-- {{ $moment(item.FechaCobranza, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }} -->
-                    {{  item.FechaEmision? $moment(item.FechaEmision).format('DD/MM/YYYY HH:mm'): '' }}
+                    {{ item.FechaEmision ? $moment(item.FechaEmision).format('DD/MM/YYYY HH:mm') : '' }}
                 </template>
 
                 <template slot="estadoComprobante_text" slot-scope="{ item }">
@@ -174,7 +178,7 @@ export default {
         apiResource: "caja/gestion",
         headers: [],
         meta: [],
-        filters: {
+        filters: new Form({
             period: "between_dates",
             tipo_periodo: "fecha_admision",
             fechaInicio: Moment().startOf("month").format("YYYY-MM-DD"),
@@ -183,11 +187,12 @@ export default {
             serie: null,
             numero: null,
             RUC: null,
+            Cuenta: null,
             hc: null,
             caja_id: null,
             turno_id: null,
             estado_id: null,
-        },
+        }),
     }),
     computed: {
         ...mapGetters({
@@ -286,11 +291,11 @@ export default {
             this.filters.hc = data.NroHistoriaClinica;
         },
         handleNewDoc(data) {
-            this.$refs.dataRef.getRecordsByFilter();
+            this.$refs.dataRef.getRecordsByFilter(true);
             this.openDoc(data);
         },
         handleComprobante(data) {
-            this.$refs.dataRef.getRecordsByFilter();
+            this.$refs.dataRef.getRecordsByFilter(true);
         },
         estadoColor(item) {
             switch (item.IdEstadoComprobante) {
@@ -313,23 +318,13 @@ export default {
             }
         },
         async getData() {
-            this.$refs.dataRef.getRecordsByFilter();
+            this.$refs.dataRef.getRecordsByFilter(true);
         },
         clearForm() {
-            this.filters = {
-                period: "between_dates",
-                tipo_periodo: "fecha_admision",
-                fechaInicio: Moment().startOf("month").format("YYYY-MM-DD"),
-                fechaFin: Moment().format("YYYY-MM-DD"),
-                razon: null,
-                serie: null,
-                numero: null,
-                RUC: null,
-                hc: null,
-                caja_id: null,
-                turno_id: null,
-                estado_id: null,
-            };
+            this.filters.reset();
+            this.filters.clear();
+            this.filters.fechaInicio = Moment().startOf("month").format("YYYY-MM-DD");
+            this.filters.fechaFin = Moment().format("YYYY-MM-DD");
             this.getData();
         }
     },
