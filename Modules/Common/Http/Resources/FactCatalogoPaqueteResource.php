@@ -19,7 +19,7 @@ class FactCatalogoPaqueteResource extends JsonResource
             'Codigo' => $this->Codigo,
             'Descripcion' => $this->Descripcion,
             'idTipoFinanciamiento' => $this->idTipoFinanciamiento ?? 1,
-            'FechaCreacion' => $this->FechaCreacion ?? now()->format('Y-m-d H:i:s'),
+            'FechaCreacion' => $this->FechaCreacion ?? now()->format('Y-m-d H:i'),
             'idUsuario' => $this->idUsuario ?? 738,
             'nombreUsuario' => $this->usuario->Nombres . ' ' . $this->usuario->ApellidoPaterno. ' ' . $this->usuario->ApellidoMaterno,  // Nombres' en el modelo Empleado
             'idEstado' => $this->idEstado ?? -1,

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Epicrisis</title>
+    <title>Informe Alta</title>
 
     {{-- importar hce.css --}}
     <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
@@ -65,7 +65,7 @@
             <b>Fecha de alta: </b>{{ $atencion->FechaHoraEgreso? $atencion->FechaHoraEgreso->format('d/m/Y H:i'): null }}
         </span>
     </div>
-    
+
     <!-- DIAGNÓSTICOS DE INGRESO -->
     <div class="paragraph">
         <b>4.- Diagnósticos de ingreso:</b>
@@ -129,3 +129,4 @@
 
 </body>
 </html>
+

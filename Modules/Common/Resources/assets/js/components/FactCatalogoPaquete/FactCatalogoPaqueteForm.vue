@@ -15,7 +15,7 @@
                             <!-- Codigo -->
                             <v-col cols="3">
                                 <v-text-field dense outlined
-                                    label="Codigo"
+                                    label="Codigo del Paquete"
                                     v-model="form.Codigo"
                                     hide-details="auto"
                                     :error="form.errors.has('Codigo')"
@@ -28,7 +28,7 @@
                             <!-- Nombre -->
                             <v-col >
                                 <v-text-field dense outlined
-                                    label="Nombre Fact Paquete"
+                                    label="Nombre del Paquete"
                                     v-model="form.Descripcion"
                                     hide-details="auto"
                                     :error="form.errors.has('Descripcion')"
@@ -96,6 +96,11 @@
                 <v-row>
                         <!-- Detalles -->
                     <v-col cols="12">
+                        <template>
+                            <span class="text-center">
+                                DETALLES
+                            </span>
+                        </template>
                         <v-data-table dense
                             :items="form.Detalles"
                             :headers="headers"
@@ -404,6 +409,10 @@ export default {
                 if (this.form.Descripcion && this.form.Descripcion.length > 100) {
                     this.$toast('error', 'El Nombre del Paquete debe tener menos de 100 caracteres.');
                     return; // Salir del método para evitar el envío del formulario
+                }
+                if (this.form.Detalles.length < 1) {
+                    this.$toast('error', 'Debes agregar Servicios o Insumos');
+                    return;
                 }
                 // Validación: verificar que todas las cantidades sean mayores que cero o sean nulas
                 for (const item of this.form.Detalles) {

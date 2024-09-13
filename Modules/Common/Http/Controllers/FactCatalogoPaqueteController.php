@@ -48,7 +48,7 @@ class FactCatalogoPaqueteController extends Controller
             // Validar si el Código ya existe
         $codigoExiste = FactCatalogoPaquete::where('Codigo', $request->Codigo)->exists();
         if ($codigoExiste) {
-            return response()->json(['error' => 'El código ya existe.'], 400);
+            return response()->json(['error' => 'El Código del paquete ya existe.'], 400);
         }
         $descripcionExiste = FactCatalogoPaquete::where('Descripcion', $request->Descripcion)->exists();
         if ($descripcionExiste) {
@@ -62,7 +62,7 @@ class FactCatalogoPaqueteController extends Controller
             $paquete->Codigo = $request->Codigo;
             $paquete->Descripcion = $request->Descripcion;
             $paquete->idTipoFinanciamiento = $request->idTipoFinanciamiento;
-            $paquete->FechaCreacion = now()->format('Y-m-d H:i:s');
+            $paquete->FechaCreacion = now()->format('Y-m-d H:i');
             $paquete->idUsuario = auth()->id();
             $paquete->idEstado = $request->idEstado;
             $paquete->TipoPaquete = $request->TipoPaquete;
@@ -108,7 +108,7 @@ class FactCatalogoPaqueteController extends Controller
             ->exists();
 
         if ($codigoExiste) {
-            return response()->json(['error' => 'El código ya existe.'], 400);
+            return response()->json(['error' => 'El código del paquete ya existe.'], 400);
         }
 
         // Verificar si la Descripción ya existe, ignorando el registro actual
@@ -129,8 +129,8 @@ class FactCatalogoPaqueteController extends Controller
             $paquete->Codigo = $request->Codigo;
             $paquete->Descripcion = $request->Descripcion;
             $paquete->idTipoFinanciamiento = $request->idTipoFinanciamiento;
-            $paquete->FechaCreacion = now()->format('Y-m-d H:i:s');
-            $paquete->idUsuario = auth()->id();
+            // $paquete->FechaCreacion = now()->format('Y-m-d H:i:s');
+            // $paquete->idUsuario = auth()->id();
             $paquete->idEstado = $request->idEstado;
             $paquete->TipoPaquete = $request->TipoPaquete;
             $paquete->IdPuntoCarga = $request->IdPuntoCarga;

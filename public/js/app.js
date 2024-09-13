@@ -84793,10 +84793,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     };
   },
   methods: {
-    // async selectItem(item) {
-    //     console.log('item--->',item)
-    //     this.$emit('click:select', { item })
-    // },
     open: function open() {
       var IdEstab = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
       this.IdEstab = IdEstab;
@@ -84852,22 +84848,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee, null, [[2, 14, 17, 20]]);
       }))();
-    } // async getSearch() {
-    //     try {
-    //         this.loading = true
-    //         const params = {
-    //             idProducto: this.form.idProducto,
-    //             nombreProducto: this.form.nombreProducto
-    //         }
-    //         const {data} = await this.form.get(this.apiResource, {params})
-    //         this.items = data.data
-    //         this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page
-    //     } catch (error) {
-    //         this.$toast('error', error.message)
-    //     } finally {
-    //         this.loading = false
-    //     }
-    // },
+    }
   }
 });
 
@@ -84922,7 +84903,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: 'Pto. C',
         value: 'idPuntoCarga',
-        width: 120
+        width: 120,
+        align: 'center'
       }, {
         text: 'Codigo',
         value: 'idProducto',
@@ -85368,44 +85350,51 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this3.$toast('error', 'El Nombre del Paquete debe tener menos de 100 caracteres.');
               return _context3.abrupt("return");
             case 7:
+              if (!(_this3.form.Detalles.length < 1)) {
+                _context3.next = 10;
+                break;
+              }
+              _this3.$toast('error', 'Debes agregar Servicios o Insumos');
+              return _context3.abrupt("return");
+            case 10:
               // Validación: verificar que todas las cantidades sean mayores que cero o sean nulas
               _iterator = _createForOfIteratorHelper(_this3.form.Detalles);
-              _context3.prev = 8;
+              _context3.prev = 11;
               _iterator.s();
-            case 10:
+            case 13:
               if ((_step = _iterator.n()).done) {
-                _context3.next = 17;
+                _context3.next = 20;
                 break;
               }
               item = _step.value;
               if (!(item.Cantidad !== null && item.Cantidad <= 0)) {
-                _context3.next = 15;
+                _context3.next = 18;
                 break;
               }
               _this3.$toast('error', 'La cantidad debe ser mayor que cero');
               return _context3.abrupt("return");
-            case 15:
-              _context3.next = 10;
+            case 18:
+              _context3.next = 13;
               break;
-            case 17:
-              _context3.next = 22;
+            case 20:
+              _context3.next = 25;
               break;
-            case 19:
-              _context3.prev = 19;
-              _context3.t0 = _context3["catch"](8);
-              _iterator.e(_context3.t0);
             case 22:
               _context3.prev = 22;
-              _iterator.f();
-              return _context3.finish(22);
+              _context3.t0 = _context3["catch"](11);
+              _iterator.e(_context3.t0);
             case 25:
+              _context3.prev = 25;
+              _iterator.f();
+              return _context3.finish(25);
+            case 28:
               _this3.saving = true;
               _this3.form.clear();
               method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
               url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.idFactPaquete); // console.log('alerta', method, url)
-              _context3.next = 31;
+              _context3.next = 34;
               return _this3.form.submit(method, url);
-            case 31:
+            case 34:
               _yield$_this3$form$su = _context3.sent;
               data = _yield$_this3$form$su.data;
               // return
@@ -85432,10 +85421,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 });
               }
               _this3.closeForm();
-              _context3.next = 40;
+              _context3.next = 43;
               break;
-            case 37:
-              _context3.prev = 37;
+            case 40:
+              _context3.prev = 40;
               _context3.t1 = _context3["catch"](0);
               if (_context3.t1.response && _context3.t1.response.data && _context3.t1.response.data.error) {
                 // Mostrar mensaje específico del backend
@@ -85445,15 +85434,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this3.$toast('error', 'Ocurrió un error al procesar la solicitud');
               }
               //this.$toast('error', 'Codigo o Nombre del Paquete ya existen') Falta solucionar
-            case 40:
-              _context3.prev = 40;
-              _this3.saving = false;
-              return _context3.finish(40);
             case 43:
+              _context3.prev = 43;
+              _this3.saving = false;
+              return _context3.finish(43);
+            case 46:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 37, 40, 43], [8, 19, 22, 25]]);
+        }, _callee3, null, [[0, 40, 43, 46], [11, 22, 25, 28]]);
       }))();
     }
   },
@@ -87947,6 +87936,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         idEstado: -1,
         TipoPaquete: 2
       }),
+      isDrawing: false,
       headers: [
       //  { text: '', value: 'select', width: 40 },
       {
@@ -88011,6 +88001,42 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   methods: {
+    getMousePos: function getMousePos(event) {
+      var canvas = this.$refs.signatureCanvas;
+      var rect = canvas.getBoundingClientRect();
+      return {
+        x: Math.min(event.clientX - rect.left, canvas.width),
+        y: Math.min(event.clientY - rect.top, canvas.height)
+      };
+    },
+    startDrawing: function startDrawing(event) {
+      var canvas = this.$refs.signatureCanvas;
+      var ctx = canvas.getContext('2d');
+      ctx.lineWidth = 5; // Grosor de línea delgado
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#000';
+      this.isDrawing = true;
+      var pos = this.getMousePos(event);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    },
+    draw: function draw(event) {
+      if (!this.isDrawing) return;
+      var canvas = this.$refs.signatureCanvas;
+      var ctx = canvas.getContext('2d');
+      var pos = this.getMousePos(event);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    },
+    stopDrawing: function stopDrawing() {
+      if (!this.isDrawing) return;
+      this.isDrawing = false;
+    },
+    clearCanvas: function clearCanvas() {
+      var canvas = this.$refs.signatureCanvas;
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    },
     clearForm: function clearForm() {
       this.form.reset();
       this.form.clear();
@@ -220120,7 +220146,7 @@ var render = function render() {
           attrs: {
             dense: "",
             outlined: "",
-            label: "Codigo",
+            label: "Codigo del Paquete",
             "hide-details": "auto",
             error: _vm.form.errors.has("Codigo"),
             "error-messages": _vm.form.errors.get("Codigo"),
@@ -220138,7 +220164,7 @@ var render = function render() {
           attrs: {
             dense: "",
             outlined: "",
-            label: "Nombre Fact Paquete",
+            label: "Nombre del Paquete",
             "hide-details": "auto",
             error: _vm.form.errors.has("Descripcion"),
             "error-messages": _vm.form.errors.get("Descripcion"),
@@ -220250,7 +220276,9 @@ var render = function render() {
           attrs: {
             cols: "12"
           }
-        }, [_c("v-data-table", {
+        }, [[_c("span", {
+          staticClass: "text-center"
+        }, [_vm._v("\n                            DETALLES\n                        ")])], _vm._v(" "), _c("v-data-table", {
           attrs: {
             dense: "",
             items: _vm.form.Detalles,
@@ -220319,7 +220347,7 @@ var render = function render() {
               }, [_vm._v("mdi-delete")])], 1)];
             }
           }], null, true)
-        })], 1)], 1)], 1)];
+        })], 2)], 1)], 1)];
       },
       proxy: true
     }])
@@ -222923,7 +222951,40 @@ var render = function render() {
               }, [_vm._v("mdi-delete")])], 1)];
             }
           }], null, true)
-        })], 1)], 1)], 1)];
+        })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+          staticClass: "d-flex justify-center align-center",
+          attrs: {
+            cols: "12"
+          }
+        }, [_c("canvas", {
+          ref: "signatureCanvas",
+          staticStyle: {
+            border: "2px solid #000"
+          },
+          attrs: {
+            width: "500",
+            height: "250",
+            rounded: ""
+          },
+          on: {
+            mousedown: _vm.startDrawing,
+            mousemove: _vm.draw,
+            mouseup: _vm.stopDrawing,
+            mouseout: _vm.stopDrawing
+          }
+        })]), _vm._v(" "), _c("v-col", {
+          staticClass: "d-flex justify-center align-center",
+          attrs: {
+            cols: "12"
+          }
+        }, [_c("v-btn", {
+          attrs: {
+            color: "red"
+          },
+          on: {
+            click: _vm.clearCanvas
+          }
+        }, [_vm._v("Limpiar Firma")])], 1)], 1)], 1)];
       },
       proxy: true
     }])
