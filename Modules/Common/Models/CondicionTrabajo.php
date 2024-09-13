@@ -8,7 +8,7 @@ class CondicionTrabajo extends Model
 {
     protected $table = 'condicion_trabajo'; // Asegúrate de que el nombre de la tabla sea correcto
 
-    protected $primaryKey = 'id';
+    protected $primaryKey = 'idCondicion';
 
     protected $fillable = ['descripcion'];
 
@@ -20,27 +20,26 @@ class CondicionTrabajo extends Model
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->id,
-                'text'  => $item->descripcion,
+                'value' => $item->idCondicion,
+                'text'  => $item->descripcion
 
 
             ];
         });
     }
-    public function saveData($request)
+    public function saveData($descripcion)
     {
-       // $this->IdServicio = $request->IdServicio;
-        // $this->IdTipoServicio = $this->Servicio->IdTipoServicio;
+        // Asigna la descripción al modelo
+        $this->descripcion = $descripcion;
 
-        $this->descripcion = $request->descripcion;
-
+        // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();
 
-      //  $this->savePuntoCarga($request);
-        // dd('consultorio', $this->load(['PuntoCarga', 'ServiciosSis'])->toArray());
         return $this;
     }
-    public function deleteData(){
-        return $this->delete();
-    }
+
+    // public function deleteData(){
+    //     return $this->forceDelete();
+    // }
+
 }

@@ -15,38 +15,7 @@ class InventarioRequest extends FormRequest
         return true;
     }
 
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
-    // public function rules()
-    // {
-    //     $id = ($model = $this->route('inventario'))? $model->idInventario: 'NULL';
 
-    //     $rules = [
-    //         'numeroInventario' => "|max:6|unique:sigh.farmInventario,numeroInventario,$id,idInventario", 
-    //        // 'Nombre' => "required|unique:sigh.Establecimientos,Nombre,$id,IdEstablecimiento", 
-
-    //       // 'idInventario' => 'nullable|integer',
-    //        'idAlmacen' => 'nullable|integer',
-    //       // 'numeroInventario'=> 'nullable|string',
-    //         'FechaCierre' => 'nullable|datetime',
-            
-    //         'FechaCreacion' => 'nullable|datetime',
-    //         'FechaModificacion' => 'nullable|datetime',
-            
-    //         'idEstadoInventario' => 'nullable|integer',
-    //         'idUsuario' => 'nullable|integer',
-    //         'idTipoInventario' => 'nullable|integer',
-            
-    //     ];
-
-      
-
-    //     return $rules;
-       
-        
-    // }
     public function rules()
     {
         return [
@@ -64,19 +33,8 @@ class InventarioRequest extends FormRequest
             'idUsuario' => 'nullable|integer',
             'idTipoInventario' => 'required|integer',
             //
-           // 'idInventario' => 'nullable|integer',
-           // 'idProducto' => 'nullable|integer',
-        //     "Detalles.*.Cantidad" => 'nullable|integer',
-        //    // 'Cantidad'=> 'nullable|integer',
-        //     'Precio' => 'nullable|numeric',
-        //     'Total' => 'nullable|numeric',
-        //     'CantidadSaldo' => 'nullable|integer',
-        //     'CantidadFaltante' => 'nullable|integer',
-        //     'CantidadSobrante' => 'nullable|integer',
-      
-
         ];
     }
-    
+
 
 }

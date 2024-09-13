@@ -1,11 +1,10 @@
 <?php
 
-use Modules\Common\Models\CondicionTrabajo;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateCondicionTrabajoTable extends Migration
+class CreateCajaTipoComprobanteTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,7 +13,7 @@ class CreateCondicionTrabajoTable extends Migration
      */
     public function up()
     {
-        Schema::create('condicion_trabajo', function (Blueprint $table) {
+        Schema::create('caja_tipo_comprobante', function (Blueprint $table) {
             $table->id();
             $table->text('descripcion');
             $table->timestamps();
@@ -28,6 +27,6 @@ class CreateCondicionTrabajoTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('condicion_trabajo');
+        Schema::dropIfExists('caja_tipo_comprobante');
     }
 }

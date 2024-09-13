@@ -11,6 +11,9 @@
 |
 */
 
+use App\Http\Controllers\FactCatalogoPaqueteController;
+use Modules\Common\Http\Controllers\CommonController;
+
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
@@ -51,6 +54,9 @@ Route::prefix('common')->group(function() {
     Route::get('solicitudes-procedimientos/{solicitudProcedimiento}/ticket', 'SolicitudProcedimientoController@ticket');
 
 
+    Route::get('/search/medicamentos-paquetes', 'SearchController@medicamentosPaquetes');
+    Route::get('/search/servicios-paquetes', 'SearchController@serviciosPaquetes');
+
     Route::get('/select/establecimientos', 'SelectController@establecimientos');
     Route::get('/select/departamentos', 'SelectController@departamentos');
     Route::get('/select/procedimientos', 'SelectController@procedimientos');
@@ -60,6 +66,8 @@ Route::prefix('common')->group(function() {
     Route::post('/search/colegio-medico', 'SearchController@colegioMedico');
 
     Route::get('/search/diagnosticos', 'SearchController@diagnosticos');
+
+
 
 
 
@@ -126,6 +134,7 @@ Route::prefix('common')->group(function() {
     Route::get('/sistema/parametros','SistemaController@parametros');
     Route::put('/sistema/parametros/{parametro}','SistemaController@updateParametro');
 
+    // Route::post('/medicamentos', [CommonController::class, 'getMedicamentosPorPuntoCarga']);
 
     Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
@@ -154,16 +163,35 @@ Route::prefix('common')->group(function() {
     Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
     Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
 
-    // Route::prefix('condiciontrabajo')->group(function () {
-    //     Route::get('/', [CondicionTrabajoController::class, 'index']);
-    //     Route::post('/', [CondicionTrabajoController::class, 'store']);
-    //     Route::get('{id}', [CondicionTrabajoController::class, 'show']);
-    //     Route::put('{id}', [CondicionTrabajoController::class, 'update']);
-    //     Route::delete('{id}', [CondicionTrabajoController::class, 'destroy']);
-    // });
     Route::apiResource('/condiciontrabajo','CondicionTrabajoController')
     ->parameters(['condiciontrabajo' => 'condiciontrabajo']);
 
     Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
+
+    // 6 nuevos modulos
+    Route::apiResource('/estadocomprobante','EstadoComprobanteController')
+    ->parameters(['estadocomprobante' => 'estadocomprobante']);
+
+    Route::apiResource('/tipocomprobante','TipoComprobanteController')
+    ->parameters(['tipocomprobante' => 'tipocomprobante']);
+
+    Route::apiResource('/tiposorden','TiposOrdenController')
+    ->parameters(['tiposorden' => 'tiposorden']);
+
+    Route::apiResource('/cajaturno','CajaTurnoController')
+    ->parameters(['cajaturno' => 'cajaturno']);
+
+    Route::apiResource('/cajacaja','CajaCajaController')
+    ->parameters(['cajacaja' => 'cajaCaja']);
+
+    Route::apiResource('/numerodocumento','NumeroDocumentoController')
+    ->parameters(['numerodocumento' => 'nroDocumento']);
+
+    // Nuevos modulos 9deagosto
+    Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')
+     ->parameters(['factcatalogopaquete' => 'id']);
+
+     Route::apiResource('/nuevonuevo','NuevoNuevoController')
+     ->parameters(['nuevonuevo' => 'nuevonuevo']);
 });

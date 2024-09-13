@@ -171,10 +171,55 @@ export default {
             to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
+
+        // 6 nuevoss modulos
         {
-            icon: "mdi-account-tie",
-            title: "Caja de Estados Comprobante",
-            to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
+            icon: "mdi-marker-check",
+            title: "Caja de Estado Comprobante",
+            to: { name: "common.estadocomprobante" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+
+        {
+            icon: "mdi-cards",
+            title: "Caja de Tipos de Comprobante",
+            to: { name: "common.tipocomprobante" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-file-export",
+            title: "Caja Tipos Orden",
+            to: { name: "common.tiposorden" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-apple-safari",
+            title: "Caja Turno",
+            to: { name: "common.cajaturno" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-codepen",
+            title: "Caja Caja",
+            to: { name: "common.cajacaja" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-note-text",
+            title: "Caja de N° de Documento",
+            to: { name: "common.numerodocumento" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-poll",
+            title: "Paquetes / Kits",
+            to: { name: "common.factcatalogopaquete" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-pokeball",
+            title: "Nuevo Nuevo",
+            to: { name: "common.nuevonuevo" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
     ],
