@@ -17,7 +17,7 @@
                     </v-alert>
                 </v-col>
                 <v-col cols="12" class="pt-0">
-                    <CBuscadorEmpleado @selected="selected" 
+                    <CBuscadorEmpleado @selectedByEmpleado="selected" 
                         label="Autorizado Por" 
                         :empleado="empleadoAutoriza"
                         :error="form.errors.has('IdUsuarioAutoriza')"

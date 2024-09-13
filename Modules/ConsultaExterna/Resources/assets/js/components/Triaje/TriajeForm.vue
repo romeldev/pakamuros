@@ -192,7 +192,8 @@
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="12" v-if="(form.TieneSis && esAtencionSoat) || tieneEmpleadoAutoriza">
-                                <CBuscadorEmpleado @selected="selected" 
+                                <CBuscadorEmpleado @selected="selected"
+                                    ref="BuscadorEmpleado" 
                                     label="Autorizado Por" 
                                     :empleado="empleadoAutoriza"
                                     :error="form.errors.has('IdEmpleadoAutoriza')"
@@ -557,8 +558,14 @@ export default {
 
                     //validacion sis 
                     this.form.IdEmpleadoAutoriza = item.IdEmpleadoAutoriza
-                    this.empleadoAutoriza = [item.EmpleadoAutoriza]
+                    //this.empleadoAutoriza = [item.EmpleadoAutoriza]
                     this.tieneEmpleadoAutoriza = item.IdEmpleadoAutoriza ? true : false
+                    if (this.form.IdEmpleadoAutoriza) {
+                        this.$nextTick(() => {
+                            this.$refs.BuscadorEmpleado.findById(this.form.IdEmpleadoAutoriza)
+                        });
+                        
+                    }
                     // fin validacion
 
                     this.filtrar_elementos_sexo(esmasculino)
@@ -723,8 +730,8 @@ export default {
             }
         },
 
-        selected(empleado){
-            if (empleado) this.form.IdEmpleadoAutoriza = empleado.value
+        selected(IdEmpleado){
+            if (IdEmpleado) this.form.IdEmpleadoAutoriza =IdEmpleado
             else this.form.IdEmpleadoAutoriza = null     
         },
 

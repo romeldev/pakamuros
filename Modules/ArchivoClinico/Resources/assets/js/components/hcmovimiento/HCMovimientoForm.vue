@@ -412,10 +412,10 @@ export default {
           fetchCommon: "archivo/config/FETCH_TO_COMMON",
       }),
 
-    selected(empleado, opcional){
+    selected(IdEmpleado, opcional){
 
-      if (empleado) {
-        opcional == 'T' ? this.form.IdEmpleadoTransporte = empleado.value : this.form.IdEmpleadoRecepcion = empleado.value
+      if (IdEmpleado) {
+        opcional == 'T' ? this.form.IdEmpleadoTransporte = IdEmpleado : this.form.IdEmpleadoRecepcion = IdEmpleado
       }else{
         opcional == 'T' ? this.form.IdEmpleadoTransporte = null : this.form.IdEmpleadoRecepcion = null
       }
