@@ -24,7 +24,7 @@ class AddColumUsuarioidPeridoProgramacion extends Migration
             $table->dropColumn('IdUsuarioCrea');
             $table->dropColumn('IdUsuarioModifica');
             $table->dropColumn('FechaCrea');
-            $table->dateTime('FechaModifica');
+            $table->dropColumn('FechaModifica');
         });
     }
 }
