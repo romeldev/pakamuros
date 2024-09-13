@@ -10,6 +10,7 @@ use Modules\Farmacia\Http\Requests\PreVentaUpdateRequest;
 use Modules\Farmacia\Http\Resources\Venta\PreventaListResource;
 use Modules\Farmacia\Http\Resources\Venta\PreventaResource;
 use Modules\Farmacia\Models\FarmPreVenta;
+use App\SIGH\Models\Farmacia\Almacen;
 
 class PreventaController extends Controller
 {
@@ -28,7 +29,8 @@ class PreventaController extends Controller
     {
         //add to request
         request()->merge(['idAlmacen' => $preventa->idAlmacen]);
-        $IdFarmacias = [6, 8, 116, 155, 211];
+        // $IdFarmacias = [6, 8, 116, 155, 211];
+        $IdFarmacias = Almacen::where('idTipoLocales', 'F')->get()->pluck('idAlmacen')->toArray();
         $preventa->load([
             "almacen",
             "paciente",
@@ -110,6 +112,7 @@ class PreventaController extends Controller
         });
         isset($request->almacenId) && $query->where('idAlmacen', $request->almacenId);
         isset($request->DocIdentidadExt) && $query->where('DocIdentidadExt', $request->DocIdentidadExt);
+        isset($request->IdEmpleado) && $query->where('idVendedor', $request->IdEmpleado);
         // isset($request->docNumero) && $query->whereHas('movimiento', function ($q) use ($request) {
         //     $q->where('DocumentoNumero', $request->docNumero);
         // });

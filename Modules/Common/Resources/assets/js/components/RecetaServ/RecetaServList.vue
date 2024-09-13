@@ -28,17 +28,12 @@
                     </v-list-item>
                 </v-list>
             </v-menu>
-            <v-btn
-                v-if="existeHistorial"
+            <v-btn rounded class="ml-3 info" x-small
                 @click="$refs.solicitudHistory.open()"
-                color="warning"
-                fab
-                x-small
-                dark
+                v-if="existeHistorial"
             >
-              <v-icon>mdi-timeline</v-icon>
+                <v-icon small left>mdi-timeline</v-icon> Historial
             </v-btn>
-
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">

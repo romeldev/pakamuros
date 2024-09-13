@@ -2,43 +2,47 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
-use App\Classes\MPDFClass;
-use App\Services\TicketGenerator;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Medico;
-use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\Parametro;
-use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\Maestra\EstadoAtencion;
-use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
+use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
+use Modules\Common\Models\Rol;
+use App\Services\TicketGenerator;
+use App\SIGH\Models\Common\Medico;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Modules\Common\Models\Empleado;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use Modules\Facturacion\Models\OrdenServicioPago;
 use Modules\Common\Models\Parametro as ModelsParametro;
-use Modules\Common\Models\Rol;
-use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
-use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
-use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
+use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
+use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 
+use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
-use Modules\Facturacion\Models\OrdenServicioPago;
 
 class AtencionController extends Controller
 {
     public function index(Request $request)
     {
+  
+
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
-    
+     
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
@@ -95,6 +99,9 @@ class AtencionController extends Controller
             ->orderBy('HoraIngreso', $sort)
             ->paginate($request->itemsPerPage ?? 10);
 
+  
+
+         
         return AtencionResource::collection($data);
     }
 
@@ -236,16 +243,18 @@ class AtencionController extends Controller
     }
 
     public function reporteHis(Request $request)
-    {
-        $incluyeCpt = false;
+    {   
+        $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;
+        $incuyeOm       = $request->Ordenes == 'true' ? true : false;
+        $incuyeTriaje   = $request->Triaje == 'true' ? true : false;
+        
+
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico; // Empleado: 1963
 
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
-
-        // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
 
         $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
 
@@ -260,15 +269,26 @@ class AtencionController extends Controller
             ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
+                'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.HisLab',
+                'AtencionDiagnosticos.HisLab2',
+                'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
-                'RecetasDetallesServ.Item',
-            ]);
+            ])
+            ->when($incuyeOm == true, function($q){
+                $q->with('RecetasDetallesServ.Item');
+            })
+            ->when($incluyeCpt == true, function($q){
+                $q->with(['Procedimientos',
+                            'Procedimientos.HisLab',
+                            'Procedimientos.HisLab2',
+                            'Procedimientos.HisLab3',
+                            ]);
+            });
 
         $atenciones = $query->get();
-
-        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt'));
-
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
         if ($request->format == 'html') {
             return $view;
         }
@@ -276,7 +296,10 @@ class AtencionController extends Controller
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
         $pdf->loadHTML($view);
         return $pdf->stream("HIS.pdf");
+        return $view;
     }
+
+
 
     public function ticket(Request $request, Atencion $atencion)
     {

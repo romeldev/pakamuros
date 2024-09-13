@@ -63,6 +63,22 @@ class FuenteFinanciamiento extends ModelSIGH {
         });
     }
 
+    public function scopeDisplaySelectEstadoCuenta($builder) //all
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdFuenteFinanciamiento,
+                'text'  => $item->Descripcion,
+                'tarifas' => $item->tarifasFinanciaminetoActivo->map(function($tarifa) {
+                    return [
+                        'value' => $tarifa->idTipoFinanciamiento,
+                        'text' => $tarifa->tipoFinanciamiento->Descripcion,
+                    ];
+                }),
+            ];
+        });
+    }
+
     public function tipoFinanciamiento()
     {
         return $this->belongsTo(TipoFinanciamiento::class, 'IdTipoFinanciamiento', 'IdTipoFinanciamiento');
@@ -72,6 +88,15 @@ class FuenteFinanciamiento extends ModelSIGH {
     {
         return $this->hasMany(Tarifa::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
     }
+
+    public function tarifasFinanciaminetoActivo() // all
+    {
+        return $this->hasMany(Tarifa::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento')
+                    ->whereHas('fuenteFinanciamiento', function ($query) {
+                        $query->where('esActivo', 1);
+                    });
+    }
+
     public function tipoFinanciador(){
         return $this->belongsTo(TipoFinanciador::class, 'idTipoFinanciador','idTipoFinanciador');
     }

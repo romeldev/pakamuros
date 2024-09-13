@@ -7,7 +7,7 @@
             </span>
             <div style="width: 20rem;">
                 <RecetaField ref="recetaFieldRef" clearable disabledSearched :onlyVigente="false"
-                    v-model="form.IdReceta" :background-color="form.IdAlmacen ? 'blue lighten-5' : null"
+                    v-model="form.IdReceta" :background-color="form.IdAlmacen ? '#5DA4D6' : null"
                     :readonly="readonly" :disabled="disabled.IdReceta" :loading="form.busy"
                     :errorMessages="form.errors.get('IdReceta')" @handleItem="handleReceta"
                     @keydown:enter="searchReceta('enter')" @click:clear="clearReceta()">
@@ -50,14 +50,14 @@
                     <v-row dense>
                         <v-col cols="4">
                             <v-autocomplete label="Farmacia" hide-details="auto" dense outlined
-                                :background-color="form.IdAlmacen ? 'blue lighten-5' : 'error lighten-4'"
+                                :background-color="form.IdAlmacen ? '#5DA4D6 ' : 'error '"
                                 v-model="form.IdAlmacen" :items="almacenes" :loading="form.busy"
                                 :error-messages="form.errors.get('IdAlmacen')" @change="updateFarmDefault($event)">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="4">
                             <v-select label="Tipo Venta" hide-details="auto" dense outlined v-model="form.TipoVenta"
-                                :background-color="form.TipoVenta === 'D' ? 'blue lighten-5' : 'warning lighten-5'"
+                                :background-color="form.TipoVenta === 'D' ? '#5DA4D6' : '#D67A5D '"
                                 :items="tiposVenta" :loading="form.busy" :error-messages="form.errors.get('TipoVenta')"
                                 @change="changeTipoVenta">
                             </v-select>
@@ -262,7 +262,7 @@
             <v-row justify="end" dense>
                 <v-col md="1" cols="12" class="text-right">
                     <v-text-field v-model="form.Total" outlined dense hide-details="auto" label="total"
-                        background-color="blue lighten-4">
+                        background-color="#5DA4D6">
                     </v-text-field>
                 </v-col>
             </v-row>
@@ -392,15 +392,15 @@ export default {
             return err1 || err2 || null;
         },
         detailsColor() {
-            return this.action === 'create' ? 'blue lighten-5' : 'grey lighten-4';
+            return this.action === 'create' ? '#5DA4D6 ' : 'grey ';
         },
         detailsCantColor() {
-            return (this.readonly || this.disabled.Detalles) ? 'grey lighten-4' : 'blue lighten-5';
+            return (this.readonly || this.disabled.Detalles) ? 'grey ' : '#5DA4D6';
         },
         respHeaders() {
             let items = [
                 { text: "Nro", value: "nro", sortable: false, "width": "3rem" },
-                { text: "Codigo", value: "Codigo", sortable: true, "width": "5rem" },
+                { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
                 { text: "NombreProducto", value: "Nombre", sortable: true },
                 { text: "Lote", value: "Lote", sortable: false, "width": "5rem" },
                 { text: "F.Venc", value: "FechaVencimiento", sortable: false, "width": "5rem" },
@@ -892,7 +892,7 @@ export default {
             }
         },
         handlePacienteExt(data) {
-            this.form.PacienteExt = `${data.apellido_paterno} ${data.apellido_materno} ${data.nombres}`
+            this.form.PacienteExt = `${data.ApellidoPaterno} ${data.ApellidoMaterno} ${data.Nombres}`
         },
         removeDetail(index) {
             let rm = this.form.Detalles.splice(index, 1);

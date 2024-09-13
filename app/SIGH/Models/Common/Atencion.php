@@ -43,6 +43,7 @@ use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
+use App\SIGH\Models\Maestra\EstadoCuenta;
 use Modules\Refcon\Models\Solicitud as SolicitudRefcon;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
@@ -53,6 +54,10 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\EvolucionActual;
+
+use Modules\His\Models\HisAtencion;
+use Modules\His\Models\OtraActividad;
+use Modules\Refcon\Models\Referencia;
 
 class Atencion extends ModelSIGH
 {
@@ -319,6 +324,16 @@ class Atencion extends ModelSIGH
     public function procedimientos()
     {
         return $this->hasMany(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function otrasActividades()
+    {
+        return $this->hasMany(OtraActividad::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function hisAtencion()
+    {
+        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion');//->withDefault();
     }
 
     public function admisionProcedimientos()
@@ -902,6 +917,11 @@ class Atencion extends ModelSIGH
     public function getFechaHoraIngresoAttribute()
     {
         $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y') . ' ' . $this->HoraIngreso);
+        return $fechaHora;
+    }
+    public function getFechaHoraIngreso2Attribute()
+    {
+        $fechaHora = $this->FechaIngreso->format('d/m/Y') . ' ' . $this->HoraIngreso;
         return $fechaHora;
     }
 

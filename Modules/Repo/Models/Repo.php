@@ -42,7 +42,7 @@ class Repo extends ModelBase {
             ->where('idEstado', Servicio::ESTADO_HABILITADO)
             ->with('CodigoPrestacional')
             ->get();
-        $especialidades = Especialidad::get();
+        $especialidades = Especialidad::where('Estado',Especialidad::ESTADO_HABILITADO)->get();
         // $diagnosticos = Diagnostico::get();
 
         $data['medicos'] = RepoMedicoResource::collection($medicos);

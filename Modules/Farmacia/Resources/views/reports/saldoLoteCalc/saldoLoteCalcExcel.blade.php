@@ -16,7 +16,7 @@
 @endphp
 <table width="100%">
     <tr>
-        <td class="text-center" colspan="7">
+        <td class="text-center" colspan="8">
             <strong><span class="font-size-10">SALDO DE FARMACIA POR LOTES CALCULADOS</span></strong> <br>
             @if ($farm)
                 <span class="font-size-12">{{ capitalize($farm->descripcion) }}</span> <br>
@@ -45,6 +45,7 @@
             <th>Insumo</th>
             <th>Lote</th>
             <th>TipoSalida</th>
+            {{-- <th>saldoLoteCalcExcel</th> --}}
             <th>Ingreso</th>
             <th>Egreso</th>
             <th>Saldo</th>
@@ -58,12 +59,13 @@
                 <td>{{ $record['Insumo'] }}</td>
                 <td>{{ $record['Lote'] }}</td>
                 <td>{{ $record['TipoSalida'] }}</td>
+                {{-- <td>{{ $record['saldoLoteCalcExcel'] }}</td> --}}
                 <td>{{ $record['Ingreso'] }}</td>
                 <td>{{ $record['Egreso'] }}</td>
                 <td>{{ $record['Saldo'] }}</td>
         @endforeach
         <tr>
-            <th colspan="7" style="font-weight: bold;text-align: center;">REPORTE GENERADO POR:
+            <th colspan="8" style="font-weight: bold;text-align: center;">REPORTE GENERADO POR:
                 {{ Auth::user()->FullName }} - {{ \Carbon\Carbon::now()->format('Y-m-d H:i') }}</th>
         </tr>
     </tbody>

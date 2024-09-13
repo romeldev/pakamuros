@@ -83,7 +83,7 @@ export default {
         apiUrl: "/farmacia/intervencion-sanitaria",
         title: "FARMACIA - INTERVENCIÓN SANITARIA",
         icon: "img-informe-medico",
-        permissions: "NS",
+        permissions: "IntervencionS",
         form: new Form({
             almacenId: null,
             conceptoId: null,

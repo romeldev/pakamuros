@@ -15,4 +15,9 @@ export default [
         name: "laboratorio.cargafua",
         component: require('./views/CargaFua/IndexView.vue').default,
     },
+    {
+        path: "/spa/laboratorio/plantilla/prueba",
+        name: "lab.plantilla.prueba",
+        component: require('./views/PruebaPlantillaView.vue').default,
+    },
 ];

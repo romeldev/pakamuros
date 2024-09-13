@@ -6,6 +6,7 @@ use App\Models\Admision\TipoEdad;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Paciente;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\Diagnostico;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -16,6 +17,7 @@ use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Models\DestinoPaciente;
 use Modules\CentroQuirurgico\Models\Programacion;
+use Modules\CentroQuirurgico\Models\RQPlanAnestesico;
 use Modules\CentroQuirurgico\Models\Sala;
 use Modules\CentroQuirurgico\Models\SOPPEstado;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
@@ -175,22 +177,10 @@ class CommonController extends Controller
     public function getMetaCirugiaSeguraForm()
     {
         $data['itemsEntrada']  = [
-            [
-                'Tipo' => 'check',
-                'Label' => 'Se ha marcado la zona a ser operada',
-            ],
-            [
-                'Tipo' => 'check',
-                'Label' => 'No se aplica',
-            ],
-            [
-                'Tipo' => 'check',
-                'Label' => 'Se ha completado la revisión de seguridad de la anestesia',
-            ],
-            [
-                'Tipo' => 'check',
-                'Label' => 'Oxímetro colocado en el panciente y funcionando',
-            ],
+            ['Tipo' => 'check', 'Label' => 'Se ha marcado la zona a ser operada',],
+            ['Tipo' => 'check', 'Label' => 'No se aplica',],
+            ['Tipo' => 'check', 'Label' => 'Se ha completado la revisión de seguridad de la anestesia',],
+            ['Tipo' => 'check', 'Label' => 'Oxímetro colocado en el panciente y funcionando',],
         ];
         $data['itemsPausa']  = [];
         $data['itemsSalida']  = [];
@@ -201,27 +191,137 @@ class CommonController extends Controller
     public function getDisponibilidadSala($request)
     {
         $data = [];
-        if($request->Fecha && $request->IdSala){
+        if ($request->Fecha && $request->IdSala) {
 
             $programaciones = Programacion::whereDate('FechaProg', $request->Fecha)
                 ->where('IdSala', $request->IdSala)
-                ->when($request->IdProgramacion, function($q, $value){
+                ->when($request->IdProgramacion, function ($q, $value) {
                     return $q->where('IdProgramacion', '<>', $value);
                 })
-                ->get()
-                ;
+                ->get();
 
             $maxOrden = 10;
             for ($i = 1; $i <= $maxOrden; $i++) {
                 $programacion = $programaciones->firstWhere('Orden', $i);
                 $data[] = [
                     'Orden' => $i,
-                    'Disponible' => $programacion==null,
-                    'IdProgramacion' => $programacion? $programacion->IdProgramacion : null,
+                    'Disponible' => $programacion == null,
+                    'IdProgramacion' => $programacion ? $programacion->IdProgramacion : null,
                 ];
             }
         }
 
         return response()->json(['data' => $data]);
+    }
+
+    public function metaRQCardio()
+    {
+        $data['tiposRiesgos'] = \Modules\CentroQuirurgico\Models\RQTipoRiesgo::DisplaySelect();
+
+        return response()->json($data);
+    }
+
+    public function metaRQAnestesio()
+    {
+        $data['tiposRiesgos'] = \Modules\CentroQuirurgico\Models\RQTipoRiesgo::DisplaySelect();
+        $data['planesAnestesicos'] = RQPlanAnestesico::DisplaySelect();
+
+        return response()->json($data);
+    }
+
+    public function diagnosticos(Request $request)
+    {
+        $itemsPerPage = $request->itemsPerPage ?? -1;
+        $query = Diagnostico::select('IdDiagnostico', 'Descripcion', 'CodigoCIE10', 'EsActivo')
+            ->when($request->search, function ($query) use ($request) {
+                $search = trim($request->search);
+                return $query->where(function ($q) use ($search) {
+                    return $q->where('Descripcion', 'like', "%{$search}%")
+                        ->orWhere('CodigoCIE10', 'like', "{$search}%")
+                    ;
+                });
+            })
+            ->orderBy('Descripcion', 'asc');
+
+        $data = $query->paginate($itemsPerPage);
+        return \Modules\CentroQuirurgico\Http\Resources\DiagnosticoResource::collection($data);
+    }
+
+    public function servicios(Request $request)
+    {
+        $itemsPerPage = $request->itemsPerPage ?? -1;
+        $query = \App\SIGH\Models\Facturacion\CatalogoServicio::select('IdProducto', 'Nombre', 'Codigo', 'idEstado')
+            ->when($request->search, function ($query) use ($request) {
+                $search = trim($request->search);
+                return $query->where(function ($q) use ($search) {
+                    return $q->where('Nombre', 'like', "%{$search}%")
+                        ->orWhere('Codigo', 'like', "{$search}%")
+                    ;
+                });
+            })
+            ->orderBy('Nombre', 'asc');
+
+        $data = $query->paginate($itemsPerPage);
+        return \Modules\CentroQuirurgico\Http\Resources\ServicioResource::collection($data);
+    }
+
+    private function getAtenciones(Request $request)
+    {
+        $hideFutures = $request->hideFutures;
+        $query = \App\SIGH\Models\Common\Atencion::with([
+            'cuenta',
+            'Estancias',
+            'Estancias.Servicio',
+            'Estancias.Diagnostico',
+            'Estancias.MedicoRecibe.Empleado',
+            'Estancias.MedicoEnvia.Empleado',
+            'Estancias.Cama',
+            'Estancias.Cama.ServicioPropietario',
+            'Estancias.Cama.ServicioUbicacionActual',
+            'Estancias.Cama.TipoCama',
+            'Estancias.Cama.EstadoCama',
+
+            'AtencionDiagnosticos',
+            'AtencionDiagnosticos.Diagnostico',
+            'AtencionDiagnosticos.SubClasificacionDx',
+            'AtencionDiagnosticos.OrdenDx',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+
+            'RecetasServ',
+            'RecetasServ.Estado',
+            'RecetasServ.PuntoCarga',
+            'RecetasServ.Detalles.Item',
+
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+            'medicoIngreso.empleado',
+            'tipoServicio',
+            'servicioIngreso',
+            'datosAdicionales',
+        ])
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc');
+
+        isset($hideFutures) && $hideFutures && $query->whereDate('FechaIngreso', '<=', date('Y-m-d'));
+        isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
+        isset($request->servicioId) && $query->where('IdServicioIngreso', $request->servicioId);
+        isset($request->IdCuentaAtencion) && $query->where('IdCuentaAtencion', $request->IdCuentaAtencion);
+        isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroHistoriaClinica', $request->hc);
+        });
+        isset($request->doc) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->doc);
+        });
+        isset($request->apellidos) && $query->whereHas('paciente', function ($q) use ($request) {
+            $condition = "UPPER(CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ', PrimerNombre, ' ', SegundoNombre, ' ', TercerNombre))";
+            $q->whereRaw("$condition like '%$request->apellidos%'");
+        });
+
+        $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
+        return \Modules\CentroQuirurgico\Http\Resources\AtencionShowResource::collection($meta);
     }
 }

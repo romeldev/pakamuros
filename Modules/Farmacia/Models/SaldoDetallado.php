@@ -33,8 +33,8 @@ class SaldoDetallado extends ModelSIGH
         "IdTipoSalidaBienInsumo" => "integer",
         "idProducto" => "integer",
         "idAlmacen" => "integer",
-        "Cantidad" => "float:2",
-        "Precio" => "float:2",
+        "Cantidad" => "float",
+        "Precio" => "float",
         "FechaVencimiento" => "date:Y-m-d",
     ];
 

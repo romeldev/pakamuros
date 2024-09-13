@@ -10,6 +10,11 @@ export default [
         component: require('./views/seguridad/roles.vue').default,
     },
     {
+        path: "/spa/common/seguridad/tokens",
+        name: "common.seguridad.tokens",
+        component: require('./views/seguridad/tokens/Index.vue').default,
+    },
+    {
         path: "/spa/common/seguridad/auditoria",
         name: "common.seguridad.auditoria",
         component: require('./views/seguridad/auditoria.vue').default,

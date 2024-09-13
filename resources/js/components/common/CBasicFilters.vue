@@ -12,7 +12,7 @@
                         <label class="control-label font-custom">
                             <strong>Filtros de busqueda </strong>
                         </label>
-                        <template v-if="!see_more">
+                        <template v-if="see_more">
                             <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
                                     [+ Ver más]</strong></a>
                         </template>
@@ -31,7 +31,7 @@
                     </slot>
                 </div>
             </div>
-            <div class="row mt-2" v-if="see_more">
+            <div class="row mt-2" v-if="!see_more">
                 <slot name="filters" :meta="meta"></slot>
                 <template v-if="dateFilters">
                     <slot name="datefilters">

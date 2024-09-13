@@ -37,8 +37,10 @@ use Modules\Farmacia\Models\VentaDetalleView;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\FactIdenDoc;
 use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
+use Modules\Farmacia\Models\FarmMovimiento;
 
 class CommonController extends Controller
 {
@@ -60,7 +62,6 @@ class CommonController extends Controller
         $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
         $meta['tipoInventario'] = TipoInventario::DisplaySelect();
         $meta['estadoInventario'] = EstadoInventario::DisplaySelect();
-        // $meta['tipoInventario'] = Inventario::DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = User::whereHas('Cargos', function ($q) {
             $q->where('idTipoCargo', 2);
@@ -70,6 +71,7 @@ class CommonController extends Controller
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
         $meta['factDocsIdent'] = FactIdenDoc::DisplaySelect();
+        $meta['vendedores'] = User::whereHas('FarmMovimientos')->DisplaySelect();
         $meta['config'] = [
             '302' => Parametro::findKey('SIS.SIS_CONSULTA'),
         ];
@@ -192,6 +194,8 @@ class CommonController extends Controller
             'Saldos',
             'Origen',
             'TipoSalida',
+            'FuenteFinanciamiento',
+            'TipoFinanciamiento',
         ])->where('idEstadoMovimiento', 1)
             ->where('idCuentaAtencion', $request->IdCuenta)
             ->orderBy('MovNumero', 'asc')
@@ -379,7 +383,7 @@ class CommonController extends Controller
 
     public function CRUDAlmacenNotaSalida($request)
     {
-        $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
+        $conceptos = RelMod::where('TipoMov', 'S')->with(['concepto', 'Documento', 'DocumentoOrigen'])->get();
         $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
@@ -758,5 +762,62 @@ class CommonController extends Controller
         // dd($items->toArray());
 
         return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
+    }
+
+    private function regenerarNumeracionDoc()
+    {
+        $conceptos = RelMod::with(['concepto', 'Documento', 'DocumentoOrigen'])->get();
+        $relMods = collect(RelModConceptoResource::collection($conceptos)->resolve())
+        ->where('DocumentoEsAutomatico', 'S')
+        // ->where('TipoMov', 'E')
+        ->sortBy('text')->values()->all();
+        $news = [];
+        foreach ($relMods as $relMod) {
+            $almCond = function ($q) use ($relMod) {
+                $q->where('idTipoLocales', $relMod['TipoAlmacen'])  //pk of RelMod
+                    ->where('idTipoSuministro', $relMod['TipoSuministro']);  //pk of RelMod
+            };
+            $query =  FarmMovimiento::query()
+                ->selectRaw('max(TRY_CAST(DocumentoNumero as numeric)) as DocumentoNumero')
+                ->where('MovTipo', $relMod['TipoMov'])  //pk of RelMod
+                ->where('idTipoConcepto', $relMod['IdTipoConcepto']) //pk of RelMod
+                ->where('DocumentoIdtipo', $relMod['DocumentoId']) //pk aditional of RelMod
+                ->whereEsActivo()
+                ->when($relMod['DocumentoUniqueInYear'], function ($q) {
+                    $q->whereYear('fechaCreacion', date('Y'));
+                })
+                ->when($relMod['TipoMov'] == 'E', function ($q) use ($almCond) {
+                    $q->whereHas('destino', $almCond);
+                })
+                ->when($relMod['TipoMov'] == 'S', function ($q) use ($almCond) {
+                    $q->whereHas('origen', $almCond);
+                })
+                ->whereRaw("TRY_CAST(DocumentoNumero as numeric) IS NOT NULL");
+            $lastMov = $query->first();
+            if (!$lastMov || !$lastMov->DocumentoNumero) continue;
+            $docUltimoNumero = $relMod['DocumentoUltimoNumero'] ?? 0;
+            $maxDocNumMov = $lastMov->DocumentoNumero ?? 0;
+            if ($maxDocNumMov == $docUltimoNumero) continue;
+            $news[] = [
+                'TipoAlmacen' => $relMod['TipoAlmacen'],
+                'TipoMov' => $relMod['TipoMov'],
+                'TipoSuministro' => $relMod['TipoSuministro'],
+                'DocumentoId' => $relMod['DocumentoId'],
+                'IdTipoConcepto' => $relMod['IdTipoConcepto'],
+                'DocumentoUltimoNumero' => $docUltimoNumero,
+                'DocumentoUltimoNumeroNew' => $maxDocNumMov,
+                'mod'                      => $relMod,
+            ];
+            // $relMod = RelMod::where('TipoAlmacen', $relMod['TipoAlmacen'])
+            //     ->where('TipoMov', $relMod['TipoMov'])
+            //     ->where('TipoSuministro', $relMod['TipoSuministro'])
+            //     ->where('DocumentoId', $relMod['DocumentoId'])
+            //     ->whereIdTipoConcepto($relMod['IdTipoConcepto'])
+            //     ->lockForUpdate()
+            //     ->first();
+            // $relMod->DocumentoUltimoNumero = $maxDocNumMov;
+            // $relMod->save();
+        }
+        dd($news);
     }
 }

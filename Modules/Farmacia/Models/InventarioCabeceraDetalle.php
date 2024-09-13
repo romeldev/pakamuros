@@ -7,6 +7,7 @@ use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 
 /*El servio es un alias vinculado a la tabla especialidades */
@@ -15,7 +16,7 @@ class InventarioCabeceraDetalle  extends ModelSIGH
     protected $table = 'farmInventarioDetalle';
 
     protected $primaryKey = 'idInventario';
-    
+
     protected $fillable = [
         'idCabeceraDetalle',
         'idInventario',
@@ -32,7 +33,7 @@ class InventarioCabeceraDetalle  extends ModelSIGH
         'EsHistoricoSaldo',
         // 'Codigo',
         // 'Nombre',
-        
+
     ];
     protected $casts = [
         'idCabeceraDetalle' =>'integer',
@@ -41,10 +42,10 @@ class InventarioCabeceraDetalle  extends ModelSIGH
         'IdTipoSalidaBienInsumo' => 'integer',
         'Cantidad' => 'integer',
         'Precio' => 'float',
-       
-    
 
-    
+
+
+
     ];
     public function tipoSalida(){
         return $this->belongsTo(TipoSalidaBienInsumo::class, 'idTipoSalidaBienInsumo', 'IdTipoSalidaBienInsumo')->withDefault();
@@ -93,7 +94,7 @@ class InventarioCabeceraDetalle  extends ModelSIGH
 
     public function saveData($detallesProductos, $ultimoId)
     {
-        
+
 
             foreach ($detallesProductos as $detalleProducto) {
             $nuevoDetalle = new InventarioCabeceraDetalle();
@@ -101,7 +102,7 @@ class InventarioCabeceraDetalle  extends ModelSIGH
             $nuevoDetalle->idInventario = $ultimoId ?? null;
             $nuevoDetalle->idProducto = $detalleProducto['idProducto'];
             $nuevoDetalle->Lote = $detalleProducto['Lote'];
-            $nuevoDetalle->FechaVencimiento = $detalleProducto['FechaVencimiento'];
+            $nuevoDetalle->FechaVencimiento = $detalleProducto['FechaVencimiento'] = Carbon::now()->format('Y-m-d H:i:s');
             $nuevoDetalle->IdTipoSalidaBienInsumo = $detalleProducto['idTipoSalidaBienInsumo'];
             $nuevoDetalle->Cantidad = $detalleProducto['Cantidad'];
             $nuevoDetalle->Precio = $detalleProducto['Precio'];
@@ -155,6 +156,6 @@ class InventarioCabeceraDetalle  extends ModelSIGH
     //     })->toArray();
 
     //     $this->Almacen()->sync($data);
-    // } 
+    // }
 
 }

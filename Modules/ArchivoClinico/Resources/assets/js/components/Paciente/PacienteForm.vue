@@ -631,15 +631,25 @@ export default {
                 }
 
                 const {data} = await this.form.get('/emergencia/pacientes/buscar/reniec-local', {params})
-
-                if(!data.status) {
-                    this.$toast('warning', 'No se encontraron resultados')
-                    return
+                
+                if(data.source == 'NINGUNO'){
+                    this.form.reset()
+                    this.$toast('warning', data.message)
+                    return 
                 }
-
                 if(data.source=='LOCAL') {
                     this.form.reset()
                     this.$toast('warning', 'Ya existe un paciente con el mismo tipo y numero de documento')
+                    return
+                }
+
+                if(!data.success) {
+                    this.form.reset()
+                    if(data.message.includes('Error: 5114')){
+                        this.$toast('warning', 'No se encontraron resultados')
+                        return
+                    }
+                    this.$toast('warning', data.message)
                     return
                 }
 

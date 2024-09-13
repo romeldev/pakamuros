@@ -3,12 +3,9 @@
 namespace Modules\Caja\Http\Controllers;
 
 use App\Http\Resources\PacienteResource;
-use App\Models\Admision\TipoDocIdentidad;
 use App\Models\Paciente;
 use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
-use App\Services\ServicePersonData;
-use App\Services\WsReniecMQ;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
@@ -81,7 +78,9 @@ class CommonController extends Controller
         $data['tipos_financiamientos'] = TipoFinanciamiento::where('GeneraPago', 1)->DisplaySelect();
 
         $data['tipos_documento'] = FactIdenDoc::DisplaySelect();
-        $data['igv'] = Parametros::find(221)->ValorFloat;
+        // $data['igv'] = Parametros::find(221)->ValorFloat;
+        $data['igv'] = (float)Parametros::findKey('FACTURACION.IGV');
+        $data['igv_medicamento'] = (float)Parametros::findKey('FACTURACION.IGV_MEDICAMENTO');
         $data['serv_social'] = User::Activo()->whereHas('lugaresTrabajoPivot', function ($q) {
             $q->where('idLaboraArea', 4)->where('idLaboraSubArea', 9);
         })->DisplaySelect();
