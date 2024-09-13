@@ -16,21 +16,9 @@
             <v-card-text v-if="atencion">
                 <v-alert
                     outlined
-                    type="error"
-                    text
-                    icon="mdi-message-alert"
-                    v-if="_servicio.EsObservacionEmergencia===true"
-                    class="mb-0"
-                >
-                    El paciente <b>{{  atencion.Paciente }}</b> fua enviado al servicio de <b>{{ atencion.ServicioActual }}</b> y debe ser recepcionado por el <b>MÓDULO DE CAMAS.</b>
-                </v-alert>
-
-                <v-alert
-                    outlined
                     type="info"
                     text
                     icon="mdi-message-alert"
-                    v-if="_servicio.EsObservacionEmergencia===false"
                     class="mb-0"
                 >
                     ¿Confirma la recepción del paciente <b class="info--text">{{  atencion.Paciente }}</b> en el servicio <b class="green--text">{{ atencion.ServicioActual }}</b>?
@@ -41,7 +29,7 @@
                 <v-btn
                     color="primary"
                     @click="onSave()"
-                    v-if="_servicio.EsObservacionEmergencia===false && !!$user().IdMedico"
+                    v-if="!!$user().IdMedico"
                     block
                     :loading="saving"
                 >
@@ -53,7 +41,7 @@
                     dense
                     outlined
                     type="error"
-                    v-if="_servicio.EsObservacionEmergencia===false && !$user().IdMedico"
+                    v-if="!$user().IdMedico"
                 >   
                     Solo Profesionales de la Salud
                 </v-alert>

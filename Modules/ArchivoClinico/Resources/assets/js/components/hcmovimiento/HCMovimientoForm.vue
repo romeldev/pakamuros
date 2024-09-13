@@ -49,6 +49,7 @@
                   <v-row class="row-2">
                       <v-col class="d-flex pt-1 pb-0" cols="12" md="4"> 
                           <v-text-field
+                            ref="nroArchivo"
                             @keyup.enter="getDataCitasAsignadas()"
                             @input = "handleInputHc()"
                             v-model="form.hc"
@@ -219,7 +220,7 @@
                               <td></td>
                               <td>{{ item.paciente.NroHistoriaClinica }}</td>
                               <td class="text-truncate">
-                                {{ item.paciente.ApellidoPaterno + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
+                                {{ item.pacienteNombre }}
                               </td>
                               <td>{{ item.atencion?.forma_pago?.Descripcion ?? '' }}</td>
                               <td class="text-truncate">{{item.fecha_cita}}</td>
@@ -331,7 +332,7 @@ export default {
       IdServicioArchivo: null,
       empleadosTransporte: [],
       empleadosRecepcion: [],
-      message: null,
+      //message: null,
       transferencia: null,
       operadorFiltro: [
           { value : 'ninguno',    text : 'Ninguno'},
@@ -391,7 +392,7 @@ export default {
           { text: 'Servicio Destino'},
           { text: 'Observaciones'},
       ],
-      selectedItems: [],
+      //selectedItems: [],
     };
   },
 
@@ -493,7 +494,7 @@ export default {
             return;
           }
           const res = await axios.post(this.apiResource, {
-            elementos: { ...elementosSeleccionados },
+            historias: { ...elementosSeleccionados },
             formData: { ...this.form }
           });
           if (res.data.message) {
@@ -515,7 +516,7 @@ export default {
             item: data.data,
             index: this.index,
           });
-
+          this.closeForm();
         } else if (this.action == "delete") {
           const {data} = await this.form.submit('DELETE', `${this.apiResource}/${this.form.IdMovimiento}`)
           this.$toast("success", "Movimiento eliminado!");
@@ -524,8 +525,10 @@ export default {
             item: this.form.data(),
             index: this.index,
           });
+          this.closeForm();
         }
-        this.closeForm();
+        this.$refs.nroArchivo.focus();
+        //this.closeForm();
       } catch (error) {
         if (error.response && error.response.status != 422) {
           this.$toast("error", error.message);
@@ -593,6 +596,7 @@ export default {
       this.clearTransferencia()
       
     },
+
     clearTransferencia(){
       this.form.servicio_destino  = null
       this.origen                 = null
@@ -608,7 +612,8 @@ export default {
       this.item = null
       this.index = null
       this.dialog = false
-    },   
+    }, 
+      
     async getMeta() {
       try {
         this.loadingMeta = true;
@@ -616,7 +621,6 @@ export default {
         this.meta = data;
         this.IdServicioArchivo = data.idArchivoClinico['ValorInt'];
         this.loadedMeta = true;
-        console.log('meta::'+JSON.stringify(this.meta));
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
@@ -655,6 +659,13 @@ export default {
           params,
         });
         this.items = data.data;
+        if(this.items.length == 1){
+          const resp = this.mostrarMensaje(this.items[0])
+          if(resp === ''){
+            this.items[0].isSelected = true
+          }
+          
+        }
         if (this.items.length == 0)this.$toast("info", 'Sin resultados');
         this.tab = 0;
 

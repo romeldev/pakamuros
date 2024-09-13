@@ -45,7 +45,7 @@ class VentaListResource extends JsonResource
     }
 
     private function canEdit(){
-        return $this->movimiento->idEstadoMovimiento === 1;
+        return $this->movimiento->idEstadoMovimiento === 1 && false;
     }
 
     private function canDelete(){

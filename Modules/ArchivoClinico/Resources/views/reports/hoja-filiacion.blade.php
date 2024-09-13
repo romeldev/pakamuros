@@ -235,11 +235,15 @@
                 {{ $fuenteFinanciamiento? ucfirst(strtolower($fuenteFinanciamiento->Descripcion)): '' }}
                 {{ $filiacion? ': '.$filiacion->NroAfiliacion: ''}}
             </td>
+           
         </tr>
         <tr>
             <td colspan="1">Ocupación:</td>
             <td colspan="2">{{ ucfirst(strtolower($paciente->Ocupacion->descripcion)) }}</td>
-        </tr>        
+            <td colspan="1">N° Archivo:</td>
+            <td colspan="1">{{ ucfirst(strtolower($paciente->NroHistoriaClinica)) }}</td>  
+        </tr>   
+         
 
         <tr>
             <td colspan="7">

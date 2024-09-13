@@ -3,7 +3,7 @@
         <v-menu v-model="menu" offset-y top :close-on-content-click="false" :close-on-press-espace="true" ref="menu">
             <template v-slot:activator="{ on, attrs }">
                 <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
-                    :background-color="true ? 'blue lighten-5' : 'error lighten-4'" :readonly="readonly" v-bind="attrs">
+                    :background-color="true ? '' : 'error lighten-4'" :readonly="readonly" v-bind="attrs">
                     <template #append>
                         <v-btn icon dark color="error" @click="clickClear()" :disabled="readonly">
                             <v-icon>mdi-close</v-icon>

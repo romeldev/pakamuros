@@ -6,6 +6,8 @@ use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
 use Modules\Farmacia\Rules\StockPuedeDispensarRule;
+use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
 class VentaStoreRequest extends FormRequest
 {
@@ -41,6 +43,7 @@ class VentaStoreRequest extends FormRequest
             #D
             'IdPrescriptor'           => $IsVentaD ? 'required' : 'nullable',
             #P
+            'IdFactDocIdent'          => $IsPreVenta ? 'required' : 'nullable',
             'DocIdentidadExt'         => $IsPreVenta ? 'required' : 'nullable',
             'PacienteExt'             => $IsPreVenta ? 'required' : 'nullable',
             #P,D,N
@@ -79,6 +82,7 @@ class VentaStoreRequest extends FormRequest
             }
             $this->validateDetallesUnique($validator);
             $this->validateDetallesCantidad($validator);
+            $this->validateFinanciamientoPermitido($validator);
         });
     }
 
@@ -106,6 +110,31 @@ class VentaStoreRequest extends FormRequest
         }
     }
 
+    public function validateFinanciamientoPermitido($validator)
+    {
+        $tipoFinanciamiento = TipoFinanciamiento::find($this->IdTipoFinanciamiento);
+        $ids = array_unique(array_column($this->Detalles, 'IdTipoSalidaBienInsumo'));
+        //16: estrategia
+        if (in_array($tipoFinanciamiento->idTipoConcepto, [16]) || in_array(2, $ids)) {
+            $validator->errors()->add('IdTipoFinanciamiento', 'El tipo de financiamiento no permitido en venta');
+        }
+    }
+
+    // public function validateTipoSalidaDetalles($validator)
+    // {
+    //     dd($this->Detalles);
+    //     $ids = array_unique(array_column($this->Detalles, 'IdTipoSalidaBienInsumo'));
+    //     $salidas = TipoSalidaBienInsumo::whereIn('IdTipoSalidaBienInsumo', $ids)->get();
+    //     //2 intervencion sanitaria
+    //     //4 donacion
+    //     foreach ($this->Detalles as $key => $row) {
+    //         $tipoSalida = $salidas->where('IdTipoSalidaBienInsumo', $row['IdTipoSalidaBienInsumo'])->first();
+    //         if (in_array($tipoSalida->IdTipoSalidaBienInsumo, [2, 4])) {
+    //             $validator->errors()->add("Detalles.{$key}.IdProducto", "$tipoSalida->tipo no permitido en venta");
+    //         }
+    //     }
+    // }
+
     public function attributes()
     {
         $attr = [
@@ -117,7 +146,10 @@ class VentaStoreRequest extends FormRequest
             "IdTipoReceta" => "Tipo Receta",
         ];
         foreach ($this->Detalles as $key => $detalle) {
-            $attr["Detalles.{$key}.Cantidad"] = "";
+            $attr["Detalles.{$key}.Cantidad"] = "Cantidad";
+            $attr["Detalles.{$key}.IdProducto"] = "Producto";
+            $attr["Detalles.{$key}.Precio"] = "Precio";
+            $attr["Detalles.{$key}.Total"] = "Total";
         }
         return $attr;
     }

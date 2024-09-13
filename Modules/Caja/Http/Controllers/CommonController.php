@@ -3,12 +3,9 @@
 namespace Modules\Caja\Http\Controllers;
 
 use App\Http\Resources\PacienteResource;
-use App\Models\Admision\TipoDocIdentidad;
 use App\Models\Paciente;
 use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
-use App\Services\ServicePersonData;
-use App\Services\WsReniecMQ;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
@@ -81,7 +78,9 @@ class CommonController extends Controller
         $data['tipos_financiamientos'] = TipoFinanciamiento::where('GeneraPago', 1)->DisplaySelect();
 
         $data['tipos_documento'] = FactIdenDoc::DisplaySelect();
-        $data['igv'] = Parametros::find(221)->ValorFloat;
+        // $data['igv'] = Parametros::find(221)->ValorFloat;
+        $data['igv'] = (float)Parametros::findKey('FACTURACION.IGV');
+        $data['igv_medicamento'] = (float)Parametros::findKey('FACTURACION.IGV_MEDICAMENTO');
         $data['serv_social'] = User::Activo()->whereHas('lugaresTrabajoPivot', function ($q) {
             $q->where('idLaboraArea', 4)->where('idLaboraSubArea', 9);
         })->DisplaySelect();
@@ -177,19 +176,24 @@ class CommonController extends Controller
         $date_end = dateFormat($request->date_end);
         $query = null;
         if ($tipo == 'F') {
-            $query = FactOrdenBien::query();
+            $query = FactOrdenBien::with(['preventa']);
         } else {
             $query =  FactOrdenServicio::with([
+                'ServicioPago.Pagos',
                 'EstadoFact',
                 'Servicio',
-                'ServicioPago.Pagos'
-            ])->whereHas('ServicioPago');
+            ]);
         }
-        $query->with('paciente', 'puntoCarga')
+        $query->with([
+            'paciente',
+            'puntoCarga'
+        ])
             ->pendientePago()
             ->whereDate('FechaCreacion', '>=', $date_start)
             ->whereDate('FechaCreacion', '<=', $date_end)
             ->orderByDesc('FechaCreacion');
+
+        // dd($query->limit(10)->get()->toArray());
         isset($request->historiaClinica) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroHistoriaClinica', $request->historiaClinica);
         });

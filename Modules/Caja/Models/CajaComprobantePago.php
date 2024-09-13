@@ -318,12 +318,21 @@ class CajaComprobantePago extends ModelSIGH
         return $this->belongsTo(FactOrdenServicioPago::class,'IdOrdenPago', 'idOrdenPago')->withDefault();
     }
 
+    public function detallesPago(){
+        return $this->hasMany(ComprobanteDetalle::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
+
+    public function detallesView(){
+        return $this->hasMany(ComprobanteDetalleView::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
+
     public function getTicket($format = 80, $height = null)
     {
         /*boost the memory limit if it's low */
         ini_set('memory_limit', '256M');
         $data['document'] = $this;
         $html = view("caja::pdf.ticket", $data)->render();
+        ini_set('pcre.backtrack_limit', strlen($html) + 1000);
         return MPDFClass::makeTicket($html, $format) ;
     }
 

@@ -168,7 +168,7 @@ class AdmisionController extends Controller
 
             } else $detalle = [];
             $data['Detalle'] = RecetaVinculadaResource::collection($detalle);
-           
+
         }
 
         return $data;

@@ -1,17 +1,18 @@
 <template>
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
-            <v-text-field hide-details="auto" dense outlined label="N° Cuenta" v-mask="'############'" v-model="valueCmp"
-                :readonly="readonly" :disabled="disabled || disabledSearchedCmp" :loading="loading"
+            <v-text-field hide-details="auto" dense outlined label="N° Cuenta" v-mask="'############'"
+                v-model="valueCmp" :readonly="readonly" :disabled="disabled || disabledSearchedCmp" :loading="loading"
                 :error-messages="errorMessages" @change="$emit('change')" @keydown.enter="$emit('keydown:enter')">
                 <template v-slot:append>
-                    <v-btn v-if="isNull(value)" :disabled="disabled || disabledSearchedCmp  || readonly" icon small @click="openEvent()">
+                    <v-btn v-if="isNull(value)" :disabled="disabled || disabledSearchedCmp || readonly" icon small
+                        @click="openEvent()">
                         <v-icon>
                             mdi-account-search-outline
                         </v-icon>
                     </v-btn>
-                    <v-btn v-if="clearable && isNotNull(value)" :disabled="disabled || readonly" icon small color="primary"
-                        @click="clear()">
+                    <v-btn v-if="clearable && isNotNull(value)" :disabled="disabled || readonly" icon small
+                        color="primary" @click="clear()">
                         <v-icon>
                             mdi-close
                         </v-icon>
@@ -19,7 +20,8 @@
                 </template>
             </v-text-field>
         </template>
-        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" :apiUrl="apiUrl" returnObject :disableSelectFunction="disableSelectFunction">
+        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" :apiUrl="apiUrl" returnObject
+            :disableSelectFunction="disableSelectFunction">
         </SearchAtencionV2>
     </v-menu>
 </template>
@@ -39,6 +41,7 @@ export default {
         errorMessages: { type: Array / String, default: () => Array() },
         enterEvent: { type: Function },
         apiUrl: { type: String, default: "/common" },
+        service: { type: String, default: "getAtencionesV2" },
     },
     data: () => ({
         show: false,
@@ -86,7 +89,7 @@ export default {
             if (this.searched || !this.valueCmp) return;
             try {
                 this.searching = true;
-                let params = { service: 'getAtencionesV2' };
+                let params = { service: this.service };
                 params.IdCuentaAtencion = this.valueCmp;
                 let { data } = await axios.get(this.apiUrl, { params: params });
                 this.searched = true;

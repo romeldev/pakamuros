@@ -11,15 +11,6 @@ class AdmisionDestroyRequest extends FormRequest
 {
     public $admision;
     /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
-    }
-
-    /**
      *  Reglas de validación que se aplicaran al request
      * @return array
      */
@@ -38,7 +29,7 @@ class AdmisionDestroyRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                
+
                 $this->validarTriaje($validator);
 
                 $this->validarMovimientoHistoria($validator);
@@ -80,9 +71,8 @@ class AdmisionDestroyRequest extends FormRequest
                 ->where('IdMotivo', 9) // Devolucion al archivo
                 ->orderBy('FechaMovimiento', 'desc')
                 ->first();
-
             if($movEntrada==null){
-                $validator->errors()->add('MovimientoHistoria', 'La admisión historia del paciente no fue devuelta al archivo');
+                $validator->errors()->add('MovimientoHistoria', 'La historia del paciente no fue devuelta al archivo');
                 return false;
             }
             return true;

@@ -25,6 +25,10 @@ class Cama extends ModelSIGH {
         'IdCondicionOcupacion',
         'IdEstadoCama',
         'IdPaciente',
+        
+        // (new)
+        'IdEstancia',
+        'IdAtencion',
     ];
 
     protected $casts = [
@@ -34,7 +38,11 @@ class Cama extends ModelSIGH {
         'IdCondicionOcupacion' => 'integer',
         'IdEstadoCama' => 'integer',
         'IdPaciente' => 'integer',
+
+        'IdEstancia' => 'integer',
+        'IdAtencion' => 'integer',
     ];
+    
 
     public function getIdServicioActualAttribute()
     {
@@ -54,6 +62,26 @@ class Cama extends ModelSIGH {
     public function setIdEstadoAttribute($value)
     {
         $this->attributes['IdEstadoCama'] = $value;
+    }
+
+    public function getIdTipoAttribute()
+    {
+        return $this->IdTiposCama;
+    }
+
+    public function setIdTipoAttribute($value)
+    {
+        $this->attributes['IdTiposCama'] = $value;
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function estancia()
+    {
+        return $this->belongsTo(Estancia::class, 'IdEstancia', 'IdEstancia')->withDefault();
     }
 
     public function paciente()
@@ -170,5 +198,30 @@ class Cama extends ModelSIGH {
         $cama->IdEstadoCama = Cama::ESTADO_OCUPADA;
         $cama->save();
         return $cama;
+    }
+
+    public function ocupar2($IdCama=null, $IdPaciente=null)
+    {
+
+    }
+
+    public static function desocupar2($IdCama=null, $IdPaciente=null)
+    {
+        if($IdCama || $IdPaciente) {
+            $result = Cama::query()
+                ->when($IdPaciente, function($q, $value) {
+                    $q->where('IdPaciente', $value);
+                })
+                ->when($IdCama, function($q, $value) {
+                    $q->where('IdCama', $value);
+                })
+                ->update([
+                    'IdEstadoCama' => Cama::ESTADO_DISPONIBLE,
+                    'IdPaciente' => null,
+                ]);
+            return $result;
+        }
+
+        return null;
     }
 }

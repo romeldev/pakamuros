@@ -1,4 +1,5 @@
 # Desplegar contenedores
+cp docker-compose.example docker-compose.yml
 docker compose up -d
 
 # Instalar dependecias
@@ -8,6 +9,7 @@ docker exec -it pkm.fpm composer install
 cp .env.example .env
 docker exec -it pkm.fpm php artisan key:generate
 docker exec -it pkm.fpm php artisan storage:link
+docker exec -it pkm.fpm php artisan config:clear
 
 # dar permisos a carptes
 chmod -R 777 storage

@@ -64,20 +64,30 @@ Route::group(['prefix' => 'farmacia'], function () {
         //Saldos Calc
         Route::get('saldos', 'SaldoLoteCalcController@index');
         Route::get('saldos/export/{format}', 'SaldoLoteCalcController@export');
+        //conceptos
+        Route::get('conceptos', 'ConceptoController@index');
+        //informe de consumo integrado
+        Route::get('informe-consumo-integrado', 'InformeConsumoIntegradoController@index');
+        Route::get('informe-consumo-integrado/export/{format}', 'InformeConsumoIntegradoController@export');
+        //ici pecoseo
+        Route::get('ici-pecoseo', 'ICIPecoseoController@index');
+        Route::get('ici-pecoseo/export/{format}', 'ICIPecoseoController@export');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
-    Route::group(['prefix' => 'movimientos', 'namespace' => 'Reportes'], function () {
-        Route::get('records', 'MovimientoController@records');
-        Route::get('filter', 'MovimientoController@filters');
-        Route::get('{type}', 'MovimientoController@donwload');
-        Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
-    });
+    Route::apiResource('movimientos', 'Reportes\MovimientoController')->only(['index'])->parameters(['movimientos' => 'movimientos']);
+    Route::get('movimientos/export/{format}', 'Reportes\MovimientoController@export');
+    Route::post('movimientos/notificacionVencidos', 'Reportes\MovimientoController@movimientosVencidos');
+    // Route::group(['prefix' => 'movimientos', 'namespace' => 'Reportes'], function () {
+    //     Route::get('records', 'MovimientoController@records');
+    //     Route::get('filter', 'MovimientoController@filters');
+    //     Route::get('{type}', 'MovimientoController@donwload');
+    // });
 
     Route::apiResource('venta', 'VentaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['venta' => 'venta']);
     Route::get('venta/{venta}/ticket', 'VentaController@ticket');
     Route::get('venta/export/{format}', 'VentaController@export');
-    Route::apiResource('preventa', 'PreventaController')->only(['index', 'show', 'update'])->parameters(['preventa' => 'preventa']);
+    Route::apiResource('preventa', 'PreventaController')->only(['index', 'show', 'update', 'destroy'])->parameters(['preventa' => 'preventa']);
     Route::get('preventa/{preventa}/ticket', 'PreventaController@ticket');
     Route::apiResource('inventario', 'InventarioController')->only(['index', 'show', 'store', 'destroy', 'destroyC', 'update'])->parameters(['inventario' => 'inventario']);
     Route::get('inventario/{inventario}/index', 'InventarioController@index');
@@ -118,5 +128,6 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::group(['prefix' => 'tools'], function () {
         Route::apiResource('regenerar', 'RegenerarController')->only(['index', 'store', 'show', 'update'])->parameters(['regenerar' => 'regenerar']);
         Route::get('fix-negativos', 'RegenerarController@fixNegativos');
+        Route::get('fix-devoluciones', 'TestController@fix');
     });
 });

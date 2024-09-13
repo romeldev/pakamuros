@@ -527,33 +527,32 @@ export default {
                 }
 
                 const {data} = await this.form.get('/emergencia/pacientes/buscar/reniec-local', {params})
-                console.log('res paciente', data)
 
-                if(!data.status) {
-                    this.$toast('warning', 'No se encontraron resultados')
-                    return
+                if(data.source == 'NINGUNO'){
+                    this.form.reset()
+                    this.$toast('warning', data.message)
+                    return 
                 }
-
                 if(data.source=='LOCAL') {
+                    this.form.reset()
                     this.$toast('warning', 'Ya existe un paciente con el mismo tipo y numero de documento')
                     return
                 }
 
+                if(!data.success) {
+                    this.form.reset()
+                    if(data.message.includes('Error: 5114')){
+                        this.$toast('warning', 'No se encontraron resultados')
+                        return
+                    }
+                    this.$toast('warning', data.message)
+                    return
+                }
+
+
                 // setear formulario con los datos de reniec
 
-
                 const persona = data.data
-                let nombres = persona.Nombres.split(" ");
-                let PrimerNombre = nombres[0]?? null;
-                let SegundoNombre = nombres[1]?? null;
-                let TercerNombre = nombres[2]?? null;
-                // if(nombres.length>1){
-                //     PrimerNombre = nombres[0]
-                //     nombres.splice(0, 1)
-                //     SegundoNombre = Array.isArray(nombres)? nombres.join(" "): nombres
-                // }else {
-                //     PrimerNombre = nombres[0]
-                // }
 
                 this.form.ApellidoPaterno = persona.ApellidoPaterno
                 this.form.ApellidoMaterno = persona.ApellidoMaterno
@@ -561,7 +560,7 @@ export default {
                 this.form.SegundoNombre = persona.SegundoNombre
                 this.form.TercerNombre = persona.TercerNombre
                 this.form.IdTipoSexo = persona.IdTipoSexo
-                this.form.FechaNacimiento = persona.FechaNacimiento
+                this.form.FechaNacimiento = persona.FechaNacimiento? this.$moment(persona.FechaNacimiento).format('YYYY-MM-DD'): null
                 this.form.DireccionDomicilio = persona.DireccionDomicilio
                 this.form.IdPaisDomicilio = persona.IdPaisDomicilio
 

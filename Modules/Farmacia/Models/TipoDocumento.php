@@ -3,7 +3,6 @@
 namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
-use Illuminate\Support\Facades\DB;
 
 class TipoDocumento extends ModelSIGH
 {

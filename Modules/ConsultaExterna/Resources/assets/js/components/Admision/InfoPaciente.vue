@@ -54,8 +54,10 @@
                                 {{ Paciente.TipoSexo }}
                             </v-col>
                             <v-col cols="12" sm="6">
-                                F.Nacimiento: <br>
-                                {{ Paciente.FechaNacimiento? $moment(Paciente.FechaNacimiento).format('DD/MM/YYYY') : '' }}
+                                F.Nacimiento: <br> <span style="white-space: nowrap;">
+                                {{ Paciente.FechaNacimiento? $moment(Paciente.FechaNacimiento).format('DD/MM/YYYY') : ''  }} 
+                                ({{ calcularEdad(Paciente.FechaNacimiento) }})
+                            </span>
                             </v-col>
                             <v-col cols="12" sm="6">
                                 Tel:
@@ -63,7 +65,7 @@
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="4" class="d-flex justify-center align-center">
                         <v-card max-width="80" class="mx-auto" tile flat>
                             <img :src="`data:image/jpeg;base64,${Paciente.Imagen}`" width="100%" v-if="Paciente.Imagen" />
                             <img src="/img/avatar3.png" width="100%" v-else />
@@ -123,6 +125,26 @@ export default {
         removePaciente() {
             this.$emit('remove')
         },
+        
+        calcularEdad(fechaNacimiento) {
+            if (!fechaNacimiento) return '';
+
+            const nacimiento = this.$moment(fechaNacimiento);
+            const hoy = this.$moment();
+
+            const years = hoy.diff(nacimiento, 'years');
+            if (years > 0) {
+                return `${years} ${years === 1 ? 'año' : 'años'}`;
+            }
+
+            const months = hoy.diff(nacimiento, 'months');
+            if (months > 0) {
+                return `${months} ${months === 1 ? 'mes' : 'meses'}`;
+            }
+
+            const days = hoy.diff(nacimiento, 'days');
+            return `${days} ${days === 1 ? 'día' : 'días'}`;
+        }
     }
 }
 </script>

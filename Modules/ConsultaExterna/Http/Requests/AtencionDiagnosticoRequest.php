@@ -23,13 +23,15 @@ class AtencionDiagnosticoRequest extends FormRequest
      */
     public function rules()
     {
-        $id = 'NULL';
+        //$id = 'NULL';
+        $id = ($model = $this->route('atencionDiagnostico'))? $model->IdAtencionDiagnostico : 'NULL';
 
         $rules = [
             'IdAtencion' => 'required|integer',
             'IdDiagnostico' => "required|integer|unique:sigh.AtencionesDiagnosticos,IdDiagnostico,$id,IdAtencionDiagnostico,IdAtencion,$this->IdAtencion",
             'IdClasificacionDx' => 'required|integer',
             'IdSubClasificacionDx' => 'required|integer',
+            //'IdHisLab'    => 'required'
         ];
 
         return $rules;

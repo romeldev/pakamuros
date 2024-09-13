@@ -158,4 +158,5 @@ class NotaReporteController extends Controller
         // $pdf->loadHTML($view->render());
         return $pdf->stream("Nota.pdf");
     }
+
 }

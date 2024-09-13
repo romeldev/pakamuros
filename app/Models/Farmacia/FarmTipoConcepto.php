@@ -34,4 +34,8 @@ class FarmTipoConcepto extends Model
     public function relMod(){
         return $this->hasOne(RelMod::class, 'ConceptoCodigo', 'codigoMINSA');
     }
+
+    public function documentoOrigen(){
+        return $this->hasOne(TipoDocumento::class, 'NiDocumentoOrigenId', 'idTipoConcepto')->withDefault();
+    }
 }
