@@ -29,7 +29,7 @@
               v-model="form.AnioMes"
               hide-details="auto"
               :error="form.errors.has('AnioMes')"
-              :error-messages="form.errors.get('AnioMes')"            
+              :error-messages="form.errors.get('AnioMes')"
             ></v-text-field>
           </v-col>
         </v-row>
@@ -95,7 +95,7 @@ export default {
       if (action != "create") {
         this.form.fill(item);
       } else {
-        this.form.AnioMes = this.$moment().format("YYYY-MM");       
+        this.form.AnioMes = this.$moment().format("YYYY-MM");
       }
     },
 
@@ -107,7 +107,7 @@ export default {
       this.dialog = false;
     },
 
-    async onSubmit() {   
+    async onSubmit() {
 
       try {
         this.saving = true;
@@ -166,7 +166,7 @@ export default {
       this.item = null;
       this.index = null;
       this.dialog = false;
-    },       
+    },
   },
 };
 </script>
