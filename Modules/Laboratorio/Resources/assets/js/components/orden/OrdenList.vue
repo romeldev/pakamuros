@@ -161,8 +161,7 @@
                 </template>
             </CDataTable>
         </v-card-text>
-        <ModalEditarExamenes :return.sync="realizoCambios" :searchParam="searchParam"
-            :showModal.sync="showModalEditarExamenes" />
+        <ModalEditarExamenes ref="editExamns" />
         <DialogTipoReporte :parametro="idOrdenSelected" :lista="areas" :showDialog.sync="reportByArea" />
         <DialogCustomReports :parametro="idOrdenSelected" :lista="customViews" :showDialog.sync="reportByCustomView" />
         <FormPersonaRecogio :showModal.sync="showFormPersonaRecoge" :ordenId="idOrdenSelected" />
@@ -312,18 +311,11 @@ export default {
             this.reportByArea = true;
         },
         editarExamenes({ IdOrdenLaboratorio, EstadoImpresion }) {
-            if (EstadoImpresion === "Impreso") {
-                if (!this.cargos("Respons.Laboratorio")) {
-                    Toast.fire({
-                        icon: "warning",
-                        title: "No tienes autorización para editar examenes impresos",
-                    });
-                    return true;
-                }
+            if (EstadoImpresion === "Impreso" && !this.cargos("Respons.Laboratorio")) {
+                this.$toast2("warning", "No tienes autorización para editar examenes impresos");
+                return true;
             }
-            this.searchParam = IdOrdenLaboratorio;
-            this.showModalEditarExamenes = true;
-            this.realizoCambios = false;
+            this.$refs.editExamns.openForm(IdOrdenLaboratorio);
         },
         verificarPermiso(item) {
             let _estado = false;
@@ -362,15 +354,7 @@ export default {
                     },
                     id_empleado: id,
                 });
-                let params = new Object();
-                params.IdOrdenLaboratorio = orden.IdOrdenLaboratorio;
-                params.IdEmpleado = id;
-                let { data } = await axios.post(`/api/laboratorio/orden/eliminar`, params);
-                if (data.message == "OK") {
-                    this.searchOrdenes();
-                } else {
-                    this.swalMessage(data.message);
-                }
+                let { data } = await axios.delete(`/lab/orden/${orden.IdOrdenLaboratorio}`);
             } catch (error) {
                 this.$toast2("error", error);
             } finally {
@@ -401,7 +385,10 @@ export default {
                 case "Registrar":
                     customToast.info(message);
                     this.$refs.dataTable?.records.unshift(orden);
-                    this.$refs.dataTable?.records.splice(-1, 1);
+                    if (this.$refs.dataTable?.records.length > this.$refs.dataTable?.pagination.per_page) {
+                        this.$refs.dataTable?.records.pop();
+                    }
+                    // this.$refs.dataTable?.records.splice(-1, 1);
                     break;
                 case "Resultado":
                     customToast.warning(message);

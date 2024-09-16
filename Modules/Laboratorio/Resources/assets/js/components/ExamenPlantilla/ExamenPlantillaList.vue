@@ -5,8 +5,8 @@
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')">
                 <template #body.append>
                     <v-col cols="12" md="4">
-                        <v-text-field label="Descripción" v-model="form.Descripcion" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="Nombre|Codigo" v-model="form.Search" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="3">
@@ -16,7 +16,7 @@
                     </v-col>
                     <v-col cols="12" md="3">
                         <div class="ml-2 mt-2">
-                            <VueSwitch v-model="form.EsPlantilla" labelTrue="PLANTILLAS" @change="getData()"/>
+                            <VueSwitch v-model="form.EsPlantilla" labelTrue="PLANTILLAS" @change="getData()" />
                         </div>
                     </v-col>
                 </template>
@@ -77,13 +77,13 @@ export default {
         meta: [],
         form: new Form({
             seeMore: true,
-            Descripcion: null,
+            Search: null,
             IdArea: null,
             EsPlantilla: null,
         }),
         headers: [
             { text: "Id", value: "IdExamenPlantilla" },
-            { text: "Descripcion", value: "Descripcion" },
+            { text: "Nombre", value: "Descripcion" },
             { text: "CodigoCPT", value: "Codigo" },
             { text: "Estado", value: "Activo" },
             { text: "Confidencial", value: "Confidencial" },

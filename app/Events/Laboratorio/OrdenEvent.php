@@ -26,12 +26,9 @@ class OrdenEvent implements ShouldBroadcastNow
      */
     public function __construct(Int $orden_id, String $action, Int $user_id, $display_message = true, $message = null)
     {
-        if ($action === 'Eliminar') {
-            $ordenTemp = $message;
-        } else {
-            $ordenTemp = Orden::find($orden_id);
-            $ordenTemp = OrdenListResources::make($ordenTemp)->resolve();
-        }
+
+        $ordenTemp = Orden::find($orden_id);
+        $ordenTemp = OrdenListResources::make($ordenTemp)->resolve();
         $temp_user = User::find($user_id);
         $temp_mssg = "";
         switch ($action) {

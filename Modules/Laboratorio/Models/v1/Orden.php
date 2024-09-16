@@ -74,6 +74,18 @@ class Orden extends ModelBase
         'IdHematologiaInmunologiaEco'   => 'Integer',
     ];
 
+    public function scopeWhereCodigoRef($query, $codigo)
+    {
+        $value = trim($codigo);
+        if (esEntero($codigo)) {
+            $value = (int) $codigo;
+            return $query->where(DB::raw("TRY_CAST(CodigoReferencia AS BIGINT)"), $value);
+        } else {
+            return $query->where(DB::raw("RTRIM(LTRIM(CodigoReferencia))"), $value)
+                ->whereNotNull('CodigoReferencia');
+        }
+    }
+
     public function empleado()
     {
         return $this->belongsTo(User::class, 'empleado_id', 'IdEmpleado');
@@ -164,6 +176,57 @@ class Orden extends ModelBase
             'Ingresado' => 'primary',
         ];
         return $this->Estado ? $data[$this->Estado] : 'error';
+    }
+
+    public function saveData($data){
+        //1. Guarda datos de la orden
+        $this->TipoReferencia            = $data['TipoReferencia'];
+        $this->CodigoReferencia          = $data['CodigoReferencia'];
+        $this->IdPaciente                = $data['IdPaciente'];
+        $this->NroHistoriaClinica        = $data['NroHistoriaClinica'];
+        $this->NroDocumento              = $data['NroDocumento'];
+        $this->ApellidosNombres          = $data['ApellidosNombres'];
+        $this->DireccionDomicilio        = $data['DireccionDomicilio'];
+        $this->Sexo                      = $data['Sexo'];
+        $this->Edad                      = $data['Edad'];
+        $this->IdMedicoTratante          = $data['IdMedicoTratante'];
+        $this->DescripcionMedicoTratante = $data['DescripcionMedicoTratante'];
+        $this->IdTomaMuestra             = $data['IdTomaMuestra'];
+        $this->IdTipoSeguro              = $data['IdTipoSeguro'];
+        $this->TipoSeguro                = $data['TipoSeguro'];
+        $this->IdServicio                = $data['IdServicio'];
+        $this->DescripcionServicio       = $data['DescripcionServicio'];
+        $this->IdProcedencia             = $data['IdProcedencia'];
+        $this->DescripcionProcedencia    = $data['DescripcionProcedencia'];
+        $this->TriajeCOVID               = false;
+        $this->Estado                    = $data['Estado'];
+        $this->EsPrograma                = $data['EsPrograma'];
+        $this->id_atencion               = $data['IdCuenta'];
+        $this->empleado_id               = auth()->id();
+        $this->IdReceta                  = $data['IdReceta'];
+        if (!isset($this->IdOrdenLaboratorio)) {
+            $this->EstadoImpresion = 'No Impreso';
+        }
+
+        $this->save();
+
+        //2. Guarda examenes
+        foreach ($data['examenes'] as $examen) {
+            Examen::saveData($examen['IdExamenPlantilla'], $this->IdOrdenLaboratorio);
+        }
+
+        //3. Actializa estado de la orden
+        $this->despacharReceta();
+
+        //4. Inserta en interfazado
+        $this->insertInInterfazado();
+
+        //5. Registra en auditoria
+        auditStore($this);
+
+        //6. Dispara evento
+        event(new OrdenEvent($this->IdOrdenLaboratorio, "Registrar", auth()->id()));
+        return $this;
     }
 
     public function updateEstado()

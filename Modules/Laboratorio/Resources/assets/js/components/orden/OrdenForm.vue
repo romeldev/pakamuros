@@ -1,5 +1,5 @@
 <template>
-    <v-dialog persistent v-model="showDialog" max-width="1400px">
+    <v-dialog persistent v-model="showDialog" max-width="1400px" scrollable>
         <v-card>
             <v-card-title class="title font-weight-regular justify-space-between">
                 <span>{{ currentTitle }}</span>
@@ -56,8 +56,9 @@
                                                     <legend
                                                         style="display: flex !important; justify-content: space-around !important;">
                                                         <div class="form-check form-check-inline">
-                                                            <input type="radio" class="form-check-input" name="procedencia"
-                                                                id="cf_paciente" v-model="tab" value="1" />
+                                                            <input type="radio" class="form-check-input"
+                                                                name="procedencia" id="cf_paciente" v-model="tab"
+                                                                value="1" />
                                                             <label class="form-check-label" for="cf_paciente">
                                                                 Paciente (Con N° de cuenta)
                                                             </label>
@@ -112,14 +113,15 @@
                                                                     <div class="row">
                                                                         <div class="col-12">
                                                                             <v-btn-toggle multiple>
-                                                                                <v-text-field dense hide-details outlined
-                                                                                    label="SERIE"
+                                                                                <v-text-field dense hide-details
+                                                                                    outlined label="SERIE"
                                                                                     v-model="boleta.serie"></v-text-field>
-                                                                                <v-text-field dense hide-details outlined
-                                                                                    label="CORRELATIVO"
+                                                                                <v-text-field dense hide-details
+                                                                                    outlined label="CORRELATIVO"
                                                                                     v-model="boleta.nro_doc"
                                                                                     append-icon="mdi-account-search-outline"
-                                                                                    clearable clear-icon="mdi-close-circle"
+                                                                                    clearable
+                                                                                    clear-icon="mdi-close-circle"
                                                                                     @click:append="searchComprobante"
                                                                                     @click:clear="cleanForm"
                                                                                     v-on:keyup.enter="searchComprobante"></v-text-field>
@@ -144,8 +146,9 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <v-autocomplete :error-messages="form.errors.get('IdMedicoTratante')"
-                                                    tabIndex="-4" dense outlined hide-details="auto" label="Medico Tratante"
-                                                    v-model="form.IdMedicoTratante" :items="medicos">
+                                                    tabIndex="-4" dense outlined hide-details="auto"
+                                                    label="Medico Tratante" v-model="form.IdMedicoTratante"
+                                                    :items="medicos">
                                                 </v-autocomplete>
                                             </div>
                                         </div>
@@ -184,8 +187,9 @@
                                                 <tr>
                                                     <td>H.C:</td>
                                                     <td>
-                                                        <v-text-field dense flat readonly v-model="form.NroHistoriaClinica"
-                                                            hide-details="auto" :error-messages="form.errors.get('NroHistoriaClinica')
+                                                        <v-text-field dense flat readonly
+                                                            v-model="form.NroHistoriaClinica" hide-details="auto"
+                                                            :error-messages="form.errors.get('NroHistoriaClinica')
                                                                 " type="text" />
                                                     </td>
                                                 </tr>
@@ -194,14 +198,16 @@
                                                     <td>
                                                         <v-text-field dense flat v-model="form.id_atencion"
                                                             hide-details="auto"
-                                                            :error-messages="form.errors.get('id_atencion')" type="text" />
+                                                            :error-messages="form.errors.get('id_atencion')"
+                                                            type="text" />
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td>Paciente:</td>
                                                     <td>
-                                                        <v-text-field dense flat readonly v-model="form.ApellidosNombres"
-                                                            hide-details="auto" :error-messages="form.errors.get('ApellidosNombres')
+                                                        <v-text-field dense flat readonly
+                                                            v-model="form.ApellidosNombres" hide-details="auto"
+                                                            :error-messages="form.errors.get('ApellidosNombres')
                                                                 " type="text" />
                                                     </td>
                                                 </tr>
@@ -210,7 +216,8 @@
                                                     <td>
                                                         <v-text-field dense flat readonly v-model="form.NroDocumento"
                                                             hide-details="auto"
-                                                            :error-messages="form.errors.get('NroDocumento')" type="text" />
+                                                            :error-messages="form.errors.get('NroDocumento')"
+                                                            type="text" />
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -233,16 +240,17 @@
                                                 <tr>
                                                     <td>Edad:</td>
                                                     <td>
-                                                        <v-text-field dense flat :readonly="!isExterno" v-model="form.Edad"
-                                                            hide-details="auto" :error-messages="form.errors.get('Edad')"
-                                                            type="text" />
+                                                        <v-text-field dense flat :readonly="!isExterno"
+                                                            v-model="form.Edad" hide-details="auto"
+                                                            :error-messages="form.errors.get('Edad')" type="text" />
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td>Dirección:</td>
                                                     <td>
-                                                        <v-text-field dense flat readonly v-model="form.DireccionDomicilio"
-                                                            hide-details="auto" :error-messages="form.errors.get('DireccionDomicilio')
+                                                        <v-text-field dense flat readonly
+                                                            v-model="form.DireccionDomicilio" hide-details="auto"
+                                                            :error-messages="form.errors.get('DireccionDomicilio')
                                                                 " type="text" />
                                                     </td>
                                                 </tr>
@@ -250,8 +258,9 @@
                                                     <td>Seguro:</td>
                                                     <td>
                                                         <v-select dense :items="fuentesFinanciamiento" flat
-                                                            v-model="form.IdTipoSeguro" item-value="IdFuenteFinanciamiento"
-                                                            item-text="Descripcion" hide-details="auto"
+                                                            v-model="form.IdTipoSeguro"
+                                                            item-value="IdFuenteFinanciamiento" item-text="Descripcion"
+                                                            hide-details="auto"
                                                             :error-messages="form.errors.get('TipoSeguro')" />
                                                     </td>
                                                 </tr>
@@ -289,9 +298,11 @@
                     Atrás
                 </v-btn>
                 <v-spacer></v-spacer>
-                <v-btn :disabled="step === 3 || loading" color="primary" :loading="loading" depressed @click="siguiente">
+                <v-btn :disabled="step === 3 || form.busy" color="primary" :loading="form.busy" depressed
+                    @click="siguiente">
                     <v-icon left dark color="white" class="mx-0">
-                        {{ textoBotonSiguiente === 'Siguiente' ? 'mdi-arrow-right-bold-box-outline' : 'mdi-content-save' }}
+                        {{ textoBotonSiguiente === 'Siguiente' ? 'mdi-arrow-right-bold-box-outline' : 'mdi-content-save'
+                        }}
                     </v-icon>
                     {{ textoBotonSiguiente }}
                 </v-btn>
@@ -314,10 +325,10 @@ export default {
         ExamenesForm,
     },
     data: () => ({
-        loading: false,
         showDialog: false,
         automaticSearchOrdenPrevias: true,
         dialogoBusquedaOrdenesPrevias: false,
+        api: "/lab/orden",
         step: 1,
         tab: "1",
         currentTitle: "Orden de Laboratorio",
@@ -425,7 +436,7 @@ export default {
                 return this.serviciosRaw;
             }
         },
-        fuentesFinanciamiento(){
+        fuentesFinanciamiento() {
             return this._fuentesFinanciamiento.sort((a, b) => a.text.localeCompare(b.text));
         }
     },
@@ -566,7 +577,7 @@ export default {
             }
         },
         async searchComprobante() {
-            this.loading_btn = true;
+            this.form.busy = true;
             try {
                 let { data } = await axios.get(`/laboratorio/buscar/caja-comprobante?serie=${this.boleta.serie}&nro_doc=${this.boleta.nro_doc}`);
                 if (data.comprobante.length > 0) {
@@ -577,7 +588,7 @@ export default {
             } catch (error) {
                 this.$toast2('error', error)
             } finally {
-                this.loading_btn = false;
+                this.form.busy = false;
             }
         },
         async handleOrden(data) {
@@ -636,17 +647,10 @@ export default {
             let examenes = this.$store.getters.GET_EXAMENES_ORDEN;
             this.form.examenes = examenes;
             //Empleado
-            let id = this.$store.getters.GET_USER_ID;
-            this.form.IdEmpleado = id;
-            this.loading = true;
             try {
-                let { data } = await this.form.post(`/api/laboratorio/orden/store`);
-                if (data.status != 200) {
-                    this.swalMessage(data.message);
-                } else {
-                    Toast.fire({ icon: "success", title: data.message, });
-                    this.closeDialog();
-                }
+                let { data } = await this.form.post(this.api);
+                this.$toast2('success', data)
+                this.closeDialog();
             } catch (error) {
                 if (error.response?.status == 422) {
                     Toast.fire({ icon: "error", title: "Los datos ingresados no son validos" });
@@ -655,8 +659,6 @@ export default {
                 } else {
                     Toast.fire({ icon: "error", title: error.response.data.message });
                 }
-            } finally {
-                this.loading = false;
             }
         },
         swalMessage(message, title = "Advertencia!", icon = "warning") {

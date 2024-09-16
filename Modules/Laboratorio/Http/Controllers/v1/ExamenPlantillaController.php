@@ -39,6 +39,13 @@ class ExamenPlantillaController extends Controller
         $query = ExamenPlantilla::query()
             ->with(['Area'])
             ->withCount(['PruebasPlantilla'])
+            ->when($request->Search, function ($q, $value) {
+                $value = trim($value);
+                return $q->where(function ($q) use ($value) {
+                    $q->where('Descripcion', 'like', "$value%")
+                        ->orWhere('codigo', 'like', "$value%");
+                });
+            })
             ->orderBy('Descripcion', 'asc');
 
         isset($request->Descripcion) && $query->WhereDescripcion("%{$request->Descripcion}%");

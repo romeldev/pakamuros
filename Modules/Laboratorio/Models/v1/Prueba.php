@@ -30,6 +30,7 @@ class Prueba extends ModelBase
         'adicional',
         'ClaveInterfazado',
         'CodigoInterno',
+        'IdPlantilla',
     ];
 
     protected $casts = [
@@ -44,7 +45,7 @@ class Prueba extends ModelBase
 
     public function plantilla()
     {
-        return $this->belongsTo(PruebaPlantilla::class, 'clave_p');
+        return $this->belongsTo(PruebaPlantilla::class, 'IdPlantilla');
     }
 
     public function examen(){

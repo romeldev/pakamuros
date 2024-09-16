@@ -43,9 +43,19 @@ class PruebaPlantillaController extends Controller
         $query = PruebaPlantilla::query()
             ->with(['ExamenesPlantillas' => $examenFn])
             ->withCount(['ExamenesPlantillas' => $examenFn])
+            ->when($request->Descripcion, function ($q, $value) {
+                $value = trim($value);
+                return $q->where(function ($q) use ($value) {
+                    $q->where('Descripcion', 'like', "$value%")
+                        ->orWhere('CodigoInterno', 'like', "$value%");
+                });
+            })
             ->orderBy('Descripcion', 'asc');
 
         isset($request->Descripcion) && $query->WhereDescripcion("%{$request->Descripcion}%");
+        isset($request->IdExamenPlantilla) && $query->WhereHas('ExamenesPlantillas', function ($q) use ($request) {
+            $q->where('ExamenPlantillas.IdExamenPlantilla', $request->IdExamenPlantilla);
+        });
 
         return $query;
     }

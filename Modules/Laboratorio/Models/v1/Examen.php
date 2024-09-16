@@ -4,7 +4,6 @@ namespace Modules\Laboratorio\Models\v1;
 
 use Illuminate\Database\Eloquent\Collection;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
-use App\Models\ExamenPlantilla;
 use App\Models\ModelBase;
 use App\User;
 
@@ -96,7 +95,8 @@ class Examen extends ModelBase
         return $this->hasMany(Examen::class, 'examen_id')->Ordered();
     }
 
-    public function servicioByCodigoSis(){
+    public function servicioByCodigoSis()
+    {
         return $this->hasOneThrough(
             CatalogoServicio::class,
             ExamenPlantilla::class,
@@ -112,6 +112,7 @@ class Examen extends ModelBase
         $new_areas = $examenesGropedByArea->mapWithKeys(function ($examenes, $key) {
             return [
                 $key => $examenes->map(function ($examen) {
+                    $examen->load('childs', 'pruebas');
                     return parent::generateToAuditoriaExamen($examen->toArray());
                 })
             ];
@@ -126,14 +127,76 @@ class Examen extends ModelBase
         $examen = leftJoinKeysInArray($examen, $remove);
         $examen = removeNullFromArray($examen);
 
-        $examen['childrens'] = collect($examen['childrens'])->map(function ($subexam) {
-            return parent::generateToAuditoriaExamen($subexam);
-        });
-        $examen['pruebas'] = collect($examen['pruebas'])->map(function ($prueba) {
-            $prueba = removeNullFromArray($prueba);
-            return leftJoinKeysInArray($prueba, ['parentvalrefdet', 'DatosCombo']);
-        });
+        if (isset($examen['childs']) && count($examen['childs']) > 0) {
+            $examen['childs'] = collect($examen['childs'])->map(function ($subexam) {
+                return parent::generateToAuditoriaExamen($subexam);
+            });
+        }
 
+        if (isset($examen['pruebas'])) {
+            $examen['pruebas'] = collect($examen['pruebas'])->map(function ($prueba) {
+                $prueba = removeNullFromArray($prueba);
+                return leftJoinKeysInArray($prueba, ['parentvalrefdet', 'DatosCombo']);
+            });
+        }
+
+        return $examen;
+    }
+
+    public static function saveData(int $IdPlantilla, int $IdOrden, $ParentId = null, int $NroExamen = 1)
+    {
+        $plantilla = ExamenPlantilla::find($IdPlantilla);
+        //1._ save examen
+        $examen = new Examen();
+        $examen->IdOrdenLaboratorio = $IdOrden;
+        $examen->IdAreaLaboratorio  = $plantilla['IdAreaLaboratorio'];
+        $examen->Descripcion        = $plantilla['Descripcion'];
+        $examen->child              = $plantilla['child'];
+        $examen->prioridad          = $plantilla['prioridad'];
+        $examen->custom_view        = $plantilla['custom_view'];
+        $examen->clave_e            = $plantilla['IdExamenPlantilla'];
+        $examen->empleado_id        = auth()->id();
+        $examen->examen_id          = $ParentId;
+        $examen->NroExamen          = $NroExamen;
+        $examen->save();
+        //2._ save pruebas
+        if ($plantilla['child']) {
+            $pruebas = $plantilla->pruebasPlantilla->map(function ($prueba) {
+                return new Prueba([
+                    'Descripcion' => $prueba->Descripcion,
+                    'Orden' => $prueba->pivot->orden,
+                    'Medida' => $prueba->Medida,
+                    'TieneValorReferencial' => $prueba->TieneValorReferencial,
+                    'EsPlantilla' => false,
+                    'TipoValorReferencial' => $prueba->TipoValorReferencial,
+                    'MinimoValorReferencial' => $prueba->MinimoValorReferencial,
+                    'MaximoValorReferencial' => $prueba->MaximoValorReferencial,
+                    'Metodo' => $prueba->Metodo,
+                    'TipoCampo' => $prueba->TipoCampo,
+                    'DatosCombo' => $prueba->DatosCombo,
+                    // 'clave_p' => $prueba->IdPruebaPlantilla,
+                    'IdPlantilla' => $prueba->IdPruebaPlantilla,
+                    'tiene_val_ref_det' => $prueba->TieneValRefDet,
+                    'val_ref_det' => $prueba->ValRefDet,
+                    'adicional' => $prueba->Adicional,
+                    'ClaveInterfazado' => $prueba->ClaveInterfazado,
+                    'CodigoInterno' => $prueba->CodigoInterno,
+                ]);
+            });
+            $examen->pruebas()->saveMany($pruebas);
+        } else {
+            $childrens = $plantilla->childrens;
+            foreach ($childrens as $key => $child) {
+                Self::saveData($child['IdExamenPlantilla'], $IdOrden, $examen->IdExamen);
+            }
+        }
+
+        //3._ save audit
+        $audBody = [];
+        $audBody['clave_e'] = $examen->clave_e;
+        $audBody['IdOrdenLaboratorio'] = $examen->IdOrdenLaboratorio;
+        $json = json_encode($audBody);
+        auditStore($examen, 'REGISTRO', $examen->IdExamen, $json);
         return $examen;
     }
 }

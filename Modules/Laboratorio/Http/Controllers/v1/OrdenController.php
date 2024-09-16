@@ -12,6 +12,7 @@ use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
 use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
 use Illuminate\Support\Facades\Cache;
+use Modules\Laboratorio\Http\Requests\OrdenStoreRequest;
 
 class OrdenController extends Controller
 {
@@ -23,12 +24,27 @@ class OrdenController extends Controller
         return OrdenListResources::collection($data);
     }
 
+    public function store(OrdenStoreRequest $request)
+    {
+        try {
+            DB::beginTransaction();
+            $orden = (new Orden())->saveData($request);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            throw $th;
+        }
+        return response()->json('Ok');
+    }
+
     public function destroy(Orden $orden)
     {
+        $user = auth()->user();
+        $id = $orden->IdOrdenLaboratorio;
+        $ordenRes = OrdenListResources::make($orden)->resolve();
+        $event = new OrdenEvent($id, "Eliminar", auth()->id());
         DB::beginTransaction();
         try {
-            $user = auth()->user();
-            $id = $orden->IdOrdenLaboratorio;
             $identificador = $orden->interLabCabecera->identificador;
             if ($orden->Estado === "Completado" && !$user->canCargo("Respons.Laboratorio")) {
                 throw new \Exception("No tienes permisos para eliminar una orden completada");
@@ -39,20 +55,19 @@ class OrdenController extends Controller
             }
             // REVERTIR ESTADO DE RECETA
             $orden->revertirReceta();
-            $ordenRes = OrdenListResources::make($orden)->resolve();
-            $examenes = Examen::with(['Pruebas','Area','Valido'=> function ($query) {
+            $examenes = Examen::with(['Pruebas', 'Area', 'Valido' => function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])
-            ->withCount('Pruebas')
-            ->where('IdOrdenLaboratorio', $id)
-            ->orderBy('pruebas_count', 'asc')
-            ->get();
+                ->withCount('Pruebas')
+                ->where('IdOrdenLaboratorio', $id)
+                ->orderBy('pruebas_count', 'asc')
+                ->get();
 
             $examenesGrouped = $examenes->groupBy('Area.Nombre');
             $examenesPurged = Examen::purgarDataParaAuditoria($examenesGrouped);
             $js_detalles = json_encode(['orden' => $ordenRes, 'examenes' => $examenesPurged]);
             Auditoria::Registrar($user->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, $js_detalles);
-            DB::delete("delete from Pruebas where exits (select IdExamen from Examenes WHERE IdExamen = Pruebas.IdExamen AND IdOrdenLaboratorio = '$id')");
+            DB::delete("delete from Pruebas where EXISTS (select IdExamen from Examenes WHERE IdExamen = Pruebas.IdExamen AND IdOrdenLaboratorio = $id)");
             // DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
             DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
             DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");
@@ -66,7 +81,8 @@ class OrdenController extends Controller
             DB::rollBack();
             throw $th;
         }
-        return response()->json("Orden eliminada correctamente");
+        event($event);
+        return response()->json($ordenRes);
     }
 
     public function asociarPago(Request $request)

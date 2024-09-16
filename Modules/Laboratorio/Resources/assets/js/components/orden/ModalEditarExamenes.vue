@@ -14,10 +14,10 @@
                             <v-card>
                                 <v-card-title>
                                     <v-spacer></v-spacer>
-                                    <v-text-field v-model="searchItems" append-icon="mdi-magnify" label="Buscar" single-line
-                                        hide-details></v-text-field>
+                                    <v-text-field v-model="searchItems" append-icon="mdi-magnify" label="Buscar"
+                                        single-line hide-details></v-text-field>
                                 </v-card-title>
-                                <v-data-table :headers="headers" :items="items" :loading="loading" :search="searchItems"
+                                <v-data-table :headers="headers" :items="items" :loading="form.busy" :search="searchItems"
                                     :footer-props="{
                                         'items-per-page-options': [5, 10, 15],
                                     }" :items-per-page="5">
@@ -36,7 +36,7 @@
                                     <v-text-field v-model="searchItemsSelected" append-icon="mdi-magnify" label="Buscar"
                                         single-line hide-details></v-text-field>
                                 </v-card-title>
-                                <v-data-table :headers="headers" :items="itemsSelected" :loading="loading"
+                                <v-data-table :headers="headers" :items="form.examenes" :loading="form.busy"
                                     :search="searchItemsSelected">
                                     <template v-slot:item.actions="{ item }">
                                         <v-btn color="error" fab x-small dark @click="remove(item)">
@@ -51,7 +51,7 @@
                 <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn color="red darken-1" text @click="close()">Cancelar</v-btn>
-                    <v-btn color="blue darken-1" :loading="loadingSave" outlined @click="save()">Guardar</v-btn>
+                    <v-btn color="blue darken-1" :loading="form.busy" outlined @click="save()">Guardar</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>
@@ -60,52 +60,40 @@
 
 <script>
 export default {
-    props: {
-        showModal: { type: Boolean, default: false },
-        searchParam: { type: Number / String },
-        return: { type: Boolean, default: false },
-    },
     data: () => ({
-        loading: false,
-        loadingSave: false,
+        showModal: false,
         items: [],
+        form: new Form({
+            IdOrden: null,
+            examenes: [],
+        }),
         itemsSelected: [],
-        headers: [],
+        headers: [
+            { text: "Descripción", value: "Descripcion" },
+            { text: "", value: "actions", width: "3rem" },
+        ],
         searchItems: "",
         searchItemsSelected: "",
     }),
-    watch: {
-        modalState(val) {
-            if (val === true) {
-                this.initialForm();
-            }
-        },
-    },
     computed: {
-        modalState: {
-            get() {
-                return this.showModal;
-            },
-            set(val) {
-                this.$emit("update:showModal", val);
-            },
-        },
-    },
-    mounted() {
-        this.headers = [
-            { text: "Descripción", value: "Descripcion" },
-            { text: "", value: "actions", width: "3rem" },
-        ];
+
     },
     methods: {
-        initialForm() {
-            this.itemsSelected = [];
-            this.controladorEvento();
+        openForm(idOrden) {
+            this.form.IdOrden = idOrden;
+            this.showModal = true;
+            this.findMeta(idOrden);
         },
-        controladorEvento() {
-            var tipoVista = this.searchType;
-            this.list();
-            this.search();
+        async findMeta(idOrden) {
+            try {
+                let params = new Object();
+                params.IdOrden = idOrden;
+                params.service = "getMetaEditarExamenes";
+                let { data } = await axios.get(`/lab/common`, { params });
+
+            } catch (error) {
+
+            }
         },
         search() {
             this.loading = true;

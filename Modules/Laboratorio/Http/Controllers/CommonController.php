@@ -10,7 +10,6 @@ use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Cache;
 use Modules\Laboratorio\Http\Resources\OrdenMedResources;
 use Modules\Laboratorio\Http\Resources\v1\ExamenResource;
 use Modules\Laboratorio\Http\Resources\v1\OrdenResultResources;
@@ -39,35 +38,6 @@ class CommonController extends Controller
         $data['empleados'] = User::where('esActivo', true)->DisplaySelect();
         return response()->json($data);
     }
-
-    // public function getMedicos()
-    // {
-    //     $data = [];
-    //     $data['medicos'] = Medico::join("Empleados as e", "e.IdEmpleado", "=", "Medicos.IdEmpleado")
-    //         //->where('Medicos.carpet_id', 2)
-    //         ->select(
-    //             "Medicos.IdMedico",
-    //             "Medicos.Colegiatura",
-    //             "Medicos.IdEmpleado",
-    //             "Medicos.LoteHIS",
-    //             "Medicos.idColegioHIS",
-    //             "Medicos.rne",
-    //             DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres+' - '+Medicos.Colegiatura AS ApellidosNombres")
-    //         )
-    //         ->get();
-    //     return response()->json($data);
-    // }
-
-    // public function getServicios()
-    // {
-    //     $data = [];
-    //     $data['servicios'] = Servicio::select('IdServicio', 'Servicios.Nombre', 'Servicios.IdTipoServicio', 'Especialidades.IdEspecialidad', 'DepartamentosHospital.IdDepartamento')
-    //         ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
-    //         ->join('DepartamentosHospital', 'DepartamentosHospital.IdDepartamento', '=', 'Especialidades.IdDepartamento')
-    //         ->orderBy('Servicios.Nombre')
-    //         ->get();
-    //     return response()->json($data);
-    // }
 
     public function getExamPlantillas()
     {
@@ -137,6 +107,12 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    private function getMetaListPruebaPlantilla()
+    {
+        $meta['examenes'] = ExamenPlantilla::whereHas('PruebasPlantilla')->DisplaySelect();
+        return response()->json($meta);
+    }
+
     private function getMetaPruebaPlantilla()
     {
         $meta['pruebas'] = PruebaPlantilla::DisplaySelect();
@@ -148,6 +124,20 @@ class CommonController extends Controller
         $meta['areas'] = Area::DisplaySelect();
         $meta['parents'] = ExamenPlantilla::isParent()->DisplaySelect();
         $meta['customViews'] = ExamenPlantilla::customViewsOpt();
+        return response()->json($meta);
+    }
+
+    private function getMetaEditarExamenes($request)
+    {
+        $query = ExamenPlantilla::whereDoesntHave('parents')
+            ->IsActive()
+            ->select('IdExamenPlantilla', DB::raw("ExamenPlantillas.Descripcion COLLATE SQL_Latin1_General_CP1251_CS_AS as Descripcion"), 'codigo')
+            ->orderBy('ExamenPlantillas.Descripcion');
+
+        $meta['currents'] = $query->get();
+        $meta['examenes'] = $query->join('Examenes as e', 'e.clave_e', '=', 'ExamenPlantillas.IdExamenPlantilla')
+            ->where('e.IdOrdenLaboratorio', $request->IdOrden)
+            ->get();
         return response()->json($meta);
     }
 }
