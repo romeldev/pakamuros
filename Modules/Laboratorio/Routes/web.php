@@ -47,7 +47,7 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
 Route::get('lab/common', 'CommonController@index');
 Route::group(['prefix' => 'lab', 'middleware' => 'auth', 'namespace' => 'v1'], function () {
-    Route::apiResource('orden', 'OrdenController')->only(['index', 'show', 'store', 'destroy']);
+    Route::apiResource('orden', 'OrdenController')->only(['index', 'show', 'store', 'update', 'destroy']);
     Route::apiResource('orden/examen', 'ExamenController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['examen' => 'examen']);
     Route::post('orden/asociar-pago', 'OrdenController@asociarPago');
     Route::put('orden/examen/validar/{examen}', 'ExamenController@validar');

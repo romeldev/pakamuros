@@ -129,13 +129,14 @@ class CommonController extends Controller
 
     private function getMetaEditarExamenes($request)
     {
+        $select = "IdExamenPlantilla, ExamenPlantillas.Descripcion COLLATE SQL_Latin1_General_CP1251_CS_AS as Descripcion, codigo, ExamenPlantillas.child";
         $query = ExamenPlantilla::whereDoesntHave('parents')
             ->IsActive()
-            ->select('IdExamenPlantilla', DB::raw("ExamenPlantillas.Descripcion COLLATE SQL_Latin1_General_CP1251_CS_AS as Descripcion"), 'codigo')
             ->orderBy('ExamenPlantillas.Descripcion');
 
-        $meta['currents'] = $query->get();
-        $meta['examenes'] = $query->join('Examenes as e', 'e.clave_e', '=', 'ExamenPlantillas.IdExamenPlantilla')
+        $meta['examenes'] = $query->selectRaw($select)->get();
+        $meta['currents'] = $query->selectRaw("$select ,IdEmpleadoValido")
+            ->join('Examenes as e', 'e.clave_e', '=', 'ExamenPlantillas.IdExamenPlantilla')
             ->where('e.IdOrdenLaboratorio', $request->IdOrden)
             ->get();
         return response()->json($meta);

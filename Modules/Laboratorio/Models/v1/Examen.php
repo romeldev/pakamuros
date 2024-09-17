@@ -19,7 +19,10 @@ class Examen extends ModelBase
         'Descripcion',
         'Comentarios',
         'FechaValidacion',
-        'HoraValidadcion',
+        'HoraValidacion',
+        'IdEmpleadoValido',
+        'FechaVerificacion',
+        'IdEmpleadoVerifico',
         'FechaTomaPrueba',
         'HoraTomaPrueba',
         'TipoMuestra',
@@ -143,7 +146,7 @@ class Examen extends ModelBase
         return $examen;
     }
 
-    public static function saveData(int $IdPlantilla, int $IdOrden, $ParentId = null, int $NroExamen = 1)
+    public static function saveData(int $IdPlantilla, int $IdOrden, $ParentId = null, int $NroExamen = 1) : Self
     {
         $plantilla = ExamenPlantilla::find($IdPlantilla);
         //1._ save examen

@@ -37,6 +37,19 @@ class OrdenController extends Controller
         return response()->json('Ok');
     }
 
+    public function update(Request $request, Orden $orden)
+    {
+        try {
+            DB::beginTransaction();
+            $orden->updateExamenes($request->examenes);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            throw $th;
+        }
+        return response()->json('Ok');
+    }
+
     public function destroy(Orden $orden)
     {
         $user = auth()->user();

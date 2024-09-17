@@ -178,7 +178,8 @@ class Orden extends ModelBase
         return $this->Estado ? $data[$this->Estado] : 'error';
     }
 
-    public function saveData($data){
+    public function saveData($data)
+    {
         //1. Guarda datos de la orden
         $this->TipoReferencia            = $data['TipoReferencia'];
         $this->CodigoReferencia          = $data['CodigoReferencia'];
@@ -226,6 +227,50 @@ class Orden extends ModelBase
 
         //6. Dispara evento
         event(new OrdenEvent($this->IdOrdenLaboratorio, "Registrar", auth()->id()));
+        return $this;
+    }
+
+    public function updateExamenes($examenes)
+    {
+        $examenes = collect($examenes)->sortBy('child');
+        $examenesArr = $examenes->pluck('IdExamenPlantilla')->toArray();
+        $examenesReg = $this->examenes->load('childs');
+        $examenesRegArr = $examenesReg->pluck('clave_e')->toArray();
+        $examenesAdd = [];
+        $examenesRm = [];
+
+        //Agregar nuevos examenes a una orden
+        foreach ($examenesArr as $examen) {
+            if (in_array($examen, $examenesRegArr)) continue;
+            $temp = Examen::saveData($examen, $this->IdOrdenLaboratorio);
+            $examenesAdd[] = $temp->Descripcion;
+        }
+
+        //Eliminar examenes
+        foreach ($examenesReg->toArray() as $examen) {
+            if ($examen['examen_id'] || in_array($examen['clave_e'], $examenesArr)) continue;
+            $examenesRm[] = $examen['Descripcion'];
+            $audReg = Examen::generateToAuditoriaExamen($examen);
+            if ($examen['child']) {
+                DB::delete("DELETE FROM SISJAEN.dbo.Pruebas WHERE IdExamen = ?", [$examen['IdExamen']]);
+                DB::delete("DELETE FROM SISJAEN.dbo.Examenes WHERE IdExamen = ?", [$examen['IdExamen']]);
+            } else {
+                $childs = $examen['childs'];
+                foreach ($childs as $child) {
+                    DB::delete("DELETE FROM SISJAEN.dbo.Pruebas WHERE IdExamen = ?", [$child['IdExamen']]);
+                }
+                DB::delete("DELETE FROM SISJAEN.dbo.Examenes WHERE child = 1 and examen_id = ?", [$examen['IdExamen']]);
+                DB::delete("DELETE FROM SISJAEN.dbo.Examenes WHERE IdExamen = ?", [$examen['IdExamen']]);
+            }
+            auditStore("Examenes", "Eliminar", $examen['IdExamen'], $audReg);
+        }
+
+        $this->updateEstado();
+        $this->insertInInterfazado();
+        auditStore($this, 'EditarExamenes');
+        $message = ['added' => $examenesAdd, 'removed' => $examenesRm];
+        event(new OrdenEvent($this->IdOrdenLaboratorio, "EditarExamenes", auth()->id(), true, $message));
+
         return $this;
     }
 
@@ -283,7 +328,6 @@ class Orden extends ModelBase
 
         $recetaDetalle = $receta->detalles;
         $this->load('examenes.servicioByCodigoSis');
-        $items = [];
         foreach ($this->examenes as $key => $examen) {
             if (!$examen->servicioByCodigoSis) continue;
             $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function ($detalle) use (&$items) {
