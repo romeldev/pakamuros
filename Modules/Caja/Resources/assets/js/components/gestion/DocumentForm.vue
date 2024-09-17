@@ -5,10 +5,6 @@
             <v-card-title class="text-h5">
                 SERVICIOS
                 <div width="8rem" class="ml-2">
-                    <!-- <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')" hideFutures
-                        :errorMessages="form.errors.get('IdCuentaAtencion')" ref="nroCuentaRef" :disabled="disables.cuenta"
-                        @selected="handlerNroCuenta($event)">
-                    </SearchNroCuenta> -->
                     <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuentaAtencion"
                         @click:clear="clearAll()" @keydown:enter="searchCuenta()" @handleItem="handlerNroCuenta"
                         :errorMessages="form.errors.get('IdCuentaAtencion')" :loading="form.busy"
@@ -252,7 +248,7 @@
                     </v-col>
                     <v-spacer></v-spacer>
                     <v-col cols="4" md="1">
-                        <v-text-field class="rm-inputline" v-model="form.SubTotal" label="SubTotal" min="0" dense
+                        <v-text-field class="rm-inputline" v-model="subTotalCalc" label="SubTotal" min="0" dense
                             hide-details type="number" readonly>
                         </v-text-field>
                     </v-col>
@@ -274,8 +270,8 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
-                        <v-text-field class="rm-inputline" v-model="total" label="Total" dense hide-details readonly
-                            type="number">
+                        <v-text-field class="rm-inputline" v-model="form.Total" label="Total" dense hide-details
+                            readonly type="number">
                         </v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
@@ -409,27 +405,25 @@ export default {
             return this.meta['serv_social'] || [];
         },
         vuelto() {
-            let val = this.form.Efectivo - this.total;
+            let val = this.form.Efectivo - this.form.Total;
             return val > 0 ? parseFloat(val).toFixed(2) : 0;
         },
         falta() {
-            let val = this.total - this.form.Efectivo;
+            let val = this.form.Total - this.form.Efectivo;
             return val > 0 ? parseFloat(val).toFixed(2) : 0;
         },
         igv() {
             let igv = this.meta['igv'] || 0;
-            let total = this.form.SubTotal * igv;
+            let total = this.form.Total * igv;
+            if (!this.isNull(this.form.IdPreventa)) {
+                let igv_medicamento = this.meta['igv_medicamento'] || 0;
+                total += this.form.Total * igv_medicamento;
+            }
             return parseFloat(total).toFixed(2);
         },
-        total() {
-            let igv = this.meta['igv'] || 0;
-            let total = this.form.SubTotal;
-            total -= this.form.PagoCuenta;
-            total -= this.form.Exoneraciones;
-            total += this.form.SubTotal * igv;
-            total = parseFloat(total).toFixed(2);
-            this.form.Efectivo = total;
-            return total;
+        subTotalCalc() {
+            let subtotal = this.form.Total - this.igv;
+            return parseFloat(subtotal).toFixed(2);
         },
         docReglas() {
             if (this.form.fact_doc_id && this.meta['tipos_documento']) {
@@ -542,21 +536,22 @@ export default {
     },
     watch: {
         "form.fact_doc_id": {
+            deep: true,
             handler: function (val) {
                 this.form.RUC = null;
             },
         },
         "form.Exonerado": {
+            deep: true,
             handler: function () {
-                this.form.Efectivo = this.total;
+                this.calcTotal();
             },
         },
         "form.detalles": {
             deep: true,
             handler: function () {
                 if (!this.form.IdTipoOrden) {
-                    console.log("calculando subtotal");
-                    this.form.SubTotal = this.form.detalles.reduce((a, b) => parseFloat(a) + parseFloat(b.Total), 0);
+                    this.calcTotal();
                 }
             },
         },
@@ -936,8 +931,17 @@ export default {
             this.form.errors.clear(`detalles.${index}.PrecioUnitario`);
         },
         changeCantidad(item) {
-            //let index = this.form.detalles.indexOf(item);
-            item.Total = item.Cantidad * item.PrecioUnitario;
+            let total = item.Cantidad * item.PrecioUnitario;
+            item.Total = parseFloat(total).toFixed(2);
+        },
+        calcTotal() {
+            console.log("calculando total");
+            let total = this.form.detalles.reduce((a, b) => parseFloat(a) + parseFloat(b.Total), 0);
+            total -= this.form.PagoCuenta || 0;
+            total -= this.form.Exoneraciones || 0;
+            total = parseFloat(total).toFixed(2);
+            this.form.Total = total;
+            this.form.Efectivo = total;
         },
         async searchCuenta() {
             if (this.isNull(this.form.IdCuentaAtencion)) return;
@@ -957,8 +961,9 @@ export default {
             this.form.IdGestionCaja = this.idGestionCaja;
             this.form.idTurno = this.idTurno;
             this.form.idCaja = this.idCaja;
-            this.form.IGV = this.meta['igv'] || 0;
-            this.form.Total = this.total;
+            this.form.IGV = this.igv;
+            // this.form.Total = this.total;
+            this.form.SubTotal = this.subTotalCalc;
             this.form.post("/caja/document/store").then(({ data }) => {
                 if (data.hasOwnProperty("IdComprobantePago")) {
                     this.$store.dispatch("SHOW_SUCCESS", "COMPROBANTE EMITIDO CORRECTAMENTE");
@@ -994,6 +999,7 @@ export default {
             if (!(value > 0)) {
                 this.form.IdUsuarioExonera = null;
             }
+            this.calcTotal();
         },
         changeTipoOpe(value) {
             let temp = this.params.tipoOpeId;

@@ -105,9 +105,10 @@ class Inventario extends ModelSIGH
 
         $this->idAlmacen = $request->idAlmacen?? null;
         $this->numeroInventario = $numeroInventario;
-        $this->FechaCreacion = $request->FechaCreacion = Carbon::now()->format('Y-m-d');
-        $this->FechaModificacion = $request->FechaModificacion = Carbon::now()->format('Y-m-d');
-        $this->FechaCierre = $request->FechaCierre = Carbon::now()->format('Y-m-d');
+       // $this->FechaCreacion = $request->FechaCreacion = Carbon::now()->format('Y-m-d');
+       $this->FechaCreacion = $request->FechaCreacion  = Carbon::now()->format('Y-m-d H:i:s');
+        $this->FechaModificacion = $request->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
+        $this->FechaCierre = $request->FechaCierre = Carbon::now()->format('Y-m-d H:i:s');
 
         $this->idEstadoInventario = $request->idEstadoInventario?? null;
         $this->idUsuario = $request->idUsuario?? null;
@@ -118,6 +119,30 @@ class Inventario extends ModelSIGH
 
         return $this;
     }
+//     public function saveData($request): Inventario
+// {
+//     $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
+//     $numeroInventario = $nro !== null ? (intval($nro) + 1) : 1;
+
+//    // $fechaCreacion = Carbon::now(); // Utiliza Carbon para obtener la fecha y hora actual
+//     $fechaCreacion = $request->input('FechaCreacion') ? Carbon::parse($request->input('FechaCreacion')) : null;
+//     $fechaCierre = $request->input('FechaCierre') ? Carbon::parse($request->input('FechaCierre')) : null; // Formatea la fecha de cierre si existe
+//     $fechaModificacion = $request->input('FechaModificacion') ? Carbon::parse($request->input('FechaModificacion')) : null;
+//     //  $fechaModificacion = Carbon::now(); // Utiliza Carbon para obtener la fecha y hora actual
+
+//     $this->idAlmacen = $request->input('idAlmacen');
+//     $this->numeroInventario = $numeroInventario;
+//     $this->FechaCierre = $fechaCierre;
+//     $this->FechaCreacion = $fechaCreacion;
+//     $this->FechaModificacion = $fechaModificacion;
+//     $this->idEstadoInventario = $request->input('idEstadoInventario');
+//     $this->idUsuario = $request->input('idUsuario');
+//     $this->idTipoInventario = $request->input('idTipoInventario');
+
+//     $this->save();
+
+//     return $this;
+// }
 
     public function saveAlmacen($data)
     {

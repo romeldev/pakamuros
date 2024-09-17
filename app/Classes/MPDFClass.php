@@ -61,7 +61,8 @@ class MPDFClass
         $this->mpdf->watermark_font     = $this->getConfig('watermark_font');
         //$this->mpdf->watermarkTextAlpha = $this->getConfig('watermark_text_alpha');
         if ($style) {
-            $path_css = asset('css/style_pdf_print.css');
+            // $path_css = asset('css/style_pdf_print.css');
+            $path_css = public_path('css/style_pdf_print.css');
             $stylesheet = file_get_contents($path_css);
             $this->mpdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
         }
@@ -110,10 +111,10 @@ class MPDFClass
     /**
      * Load a Header View and convert to Header HTML
      *
-     * @param string $view
-     * @param array $data
-     * @param array $mergeData
-     * @return Pdf
+     *@param string|null $view
+     *@param \Illuminate\Contracts\Support\Arrayable|array $data
+     *@param array $mergeData
+     *
      */
     public function loadHeaderView($view, $data = [], $mergeData = [])
     {
@@ -123,10 +124,10 @@ class MPDFClass
     /**
      * Load a Header View and convert to Header HTML
      *
-     * @param string $view
-     * @param array $data
-     * @param array $mergeData
-     * @return Pdf
+     *@param string|null $view
+     *@param \Illuminate\Contracts\Support\Arrayable|array $data
+     *@param array $mergeData
+     *
      */
     public function loadFooterView($view, $data = [], $mergeData = [])
     {

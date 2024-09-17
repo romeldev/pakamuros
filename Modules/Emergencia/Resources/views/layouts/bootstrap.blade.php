@@ -11,8 +11,8 @@
 
 
        {{-- Laravel Mix - CSS File --}}
-       <link rel="stylesheet" href="{{ asset('/bootstrap336/css/bootstrap.min.css') }}">
-
+       {{-- <link rel="stylesheet" href="{{ asset('/bootstrap336/css/bootstrap.min.css') }}"> --}}
+        {!! cssInline('bootstrap336/css/bootstrap.min.css') !!}
 
         {{-- break page --}}
         <style type="text/css">

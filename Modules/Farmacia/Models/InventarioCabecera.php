@@ -11,6 +11,7 @@ use Modules\Farmacia\Models\InventarioCabeceraDetalle;
 use Modules\Farmacia\Http\Requests\InventarioCabeceraRequest;
 
 
+
 /*El servio es un alias vinculado a la tabla especialidades */
 class InventarioCabecera  extends ModelSIGH
 {
@@ -78,6 +79,103 @@ class InventarioCabecera  extends ModelSIGH
         return $newMovDetalles;
     }
 
+    // public function saveData($request)
+    // {
+    //     DB::connection('sigh')->beginTransaction();
+    //     dd($request->all());
+
+    //     $this->idProducto = $request->idProducto;
+    //    // $this->Cantidad = 1;
+    //    $this->Cantidad = $request->Cantidad;
+    //     $this->Precio = $request->Precio;
+    //     $this->Total = $request->Total;
+    //     $this->CantidadSaldo = $request->CantidadSaldo;
+    //     $this->CantidadFaltante = $request->CantidadFaltante;
+    //     $this->CantidadSobrante = $request->CantidadSobrante;
+    //     // $this->esPaquete = $request->esPaquete;
+    //     $this->save();
+
+    //   //  $this->savePrecios($request->Precios);
+    //     // dd('CatalogoBienInsumo', $this->load('Precios')->toArray());
+    //     return $this;
+    // }
+    // public function deleteData(){
+    //     return $this->delete();
+    // }
+    //   public function saveData($request)
+    //    {
+    //       DB::connection('sigh')->beginTransaction();
+
+    //    // $nro = DB::table('sigh.dbo.farmInventarioCabecera')->select('idInventario');
+    //    try {
+    //     $nro = DB::table('sigh.dbo.farmInventarioCabecera')->max('idInventario');
+    //     $id_inventario = ($nro != null ) ? ($nro+1):1;
+
+    //     //$this->idInventario = $request->idInventario;
+
+    //     $this->idInventario = $id_inventario->idInventario;
+    //     $this->idProducto = $request->idProducto;
+    //     $this->Cantidad = 1;
+    //   // $this->Cantidad = $request->Cantidad,
+    //     $this->Precio = $request->Precio;
+    //     $this->Total = $request->Total;
+    //     $this->CantidadSaldo = $request->CantidadSaldo;
+    //     $this->CantidadFaltante = $request->CantidadFaltante;
+    //     $this->CantidadSobrante = $request->CantidadSobrante;
+
+
+    //     // $this->esPaquete = $request->esPaquete;
+    //     $this->save();
+
+    //     // Realiza otras operaciones de escritura si es necesario
+
+    //     DB::connection('sigh')->commit();
+    //   } catch (\Exception $e) {
+    //     // Si hay algún error, revierte la transacción
+    //     DB::connection('sigh')->rollBack();
+    //     throw $e;
+    //   }
+    //     return $this;
+    //  }
+
+    /*
+    public function saveData($request)
+    {
+        DB::connection('sigh')->beginTransaction();
+
+        try {
+            // Obtener el máximo valor de idInventario y luego incrementarlo
+            $nro = DB::table('sigh.dbo.farmInventarioCabecera')->max('idInventario');
+            $id_inventario = ($nro != null) ? ($nro + 1) : 1;
+
+            // Asignar el nuevo valor de idInventario al modelo
+            $this->idInventario = $id_inventario;
+
+            // Asignar otros valores del request al modelo
+            $this->idProducto = $request->idProducto;
+            $this->Cantidad = 1;
+            $this->Precio = $request->Precio;
+            $this->Total = $request->Total;
+            $this->CantidadSaldo = $request->CantidadSaldo;
+            $this->CantidadFaltante = $request->CantidadFaltante;
+            $this->CantidadSobrante = $request->CantidadSobrante;
+
+            // Guardar el modelo en la base de datos
+            $this->save();
+
+            // Realizar otras operaciones de escritura si es necesario
+
+            // Confirmar la transacción
+            DB::connection('sigh')->commit();
+        } catch (\Exception $e) {
+            // Si hay algún error, revertir la transacción
+            DB::connection('sigh')->rollBack();
+            throw $e;
+        }
+
+        return $this;
+    }
+    */
 
     public function saveData($detallesinv,$ultimoId){
 
@@ -106,6 +204,26 @@ class InventarioCabecera  extends ModelSIGH
 
     }
 
+    // public function saveData($request)
+    // {
+    //    // $this->IdServicio = $request->IdServicio;
+    //     // $this->IdTipoServicio = $this->Servicio->IdTipoServicio;
+    //     $this->idProducto = $request->idProducto;
+    //     $this->Cantidad = $request->Cantidad;
+    //     $this->Precio = $request->Precio?? null;
+    //     $this->Total = $request->Total?? null;
+    //     $this->CantidadSaldo = $request->CantidadSaldo?? null;
+    //     $this->CantidadFaltante = $request->CantidadFaltante?? null;
+    //     $this->CantidadSobrante = $request->CantidadSobrante?? null;
+
+
+    //     $this->save();
+
+    //   //  $this->savePuntoCarga($request);
+    //     // dd('consultorio', $this->load(['PuntoCarga', 'ServiciosSis'])->toArray());
+    //     return $this;
+    // }
+
 
      public function storeD(InventarioCabeceraRequest $request)
      {
@@ -126,6 +244,9 @@ class InventarioCabecera  extends ModelSIGH
                  'CantidadSobrante'=>$request->CantidadSobrante
 
              ]);
+             // $establecimiento= (new Establecimiento())->saveData($request);
+             //return new TurnoResource($turno);
+             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
 
              return response()->json([
                  'success' => true,
@@ -141,5 +262,20 @@ class InventarioCabecera  extends ModelSIGH
 
         }
 
+
+    // public function saveProducto($data)
+    // {
+    //     $data = collect($data);
+
+    //     $data = $data->mapWithKeys(function($row){
+    //         return [
+    //             $row['idIdProducto'] => [
+    //                 'Nombre' => $this->Nombre,
+    //             ]
+    //         ];
+    //     })->toArray();
+
+    //     $this->Almacen()->sync($data);
+    // }
 
 }

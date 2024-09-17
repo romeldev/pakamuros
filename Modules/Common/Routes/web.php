@@ -103,7 +103,8 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/departamento','DepartamentoHospitalController')
     ->parameters(['departamento' => 'UpsDepartamentoHospital']);
 
-    Route::apiResource('/servicio','ServicioController');
+    Route::apiResource('/servicio','ServicioController')
+    ->parameters(['servicio' => 'servicio']);
     Route::apiResource('/servcicioCE','EspecialidadCEController');
     Route::apiResource('/catalogoServicio','CatalogoServicioController');
     Route::apiResource('/ups','UpsDepartamentoHospitalController');
@@ -161,6 +162,9 @@ Route::prefix('common')->group(function() {
     Route::put('camas/{cama}/desocupar','CamaController@desocupar');
     Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
     Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
+
+
+    Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
     Route::apiResource('/condiciontrabajo','CondicionTrabajoController')
     ->parameters(['condiciontrabajo' => 'condiciontrabajo']);

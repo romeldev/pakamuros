@@ -7,6 +7,7 @@ use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 
 /*El servio es un alias vinculado a la tabla especialidades */
@@ -57,13 +58,15 @@ class InventarioCabeceraDetalle  extends ModelSIGH
 
     public function saveData($detallesProductos, $ultimoId)
     {
-        foreach ($detallesProductos as $detalleProducto) {
+
+
+            foreach ($detallesProductos as $detalleProducto) {
             $nuevoDetalle = new InventarioCabeceraDetalle();
 
             $nuevoDetalle->idInventario = $ultimoId ?? null;
             $nuevoDetalle->idProducto = $detalleProducto['idProducto'];
             $nuevoDetalle->Lote = $detalleProducto['Lote'];
-            $nuevoDetalle->FechaVencimiento = $detalleProducto['FechaVencimiento'];
+            $nuevoDetalle->FechaVencimiento = $detalleProducto['FechaVencimiento'] = Carbon::now()->format('Y-m-d H:i:s');
             $nuevoDetalle->IdTipoSalidaBienInsumo = $detalleProducto['idTipoSalidaBienInsumo'];
             $nuevoDetalle->Cantidad = $detalleProducto['Cantidad'];
             $nuevoDetalle->Precio = $detalleProducto['Precio'];
@@ -104,5 +107,19 @@ class InventarioCabeceraDetalle  extends ModelSIGH
     public function deleteData(){
         return $this->delete();
     }
+    // public function saveProducto($data)
+    // {
+    //     $data = collect($data);
+
+    //     $data = $data->mapWithKeys(function($row){
+    //         return [
+    //             $row['idIdProducto'] => [
+    //                 'Nombre' => $this->Nombre,
+    //             ]
+    //         ];
+    //     })->toArray();
+
+    //     $this->Almacen()->sync($data);
+    // }
 
 }

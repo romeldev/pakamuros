@@ -21,7 +21,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Ticket</title>
-    <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}"> --}}
+
+    {!! cssInline('css/ticket.css') !!}
 </head>
 <style>
      .bordered {
@@ -43,7 +45,8 @@
 </style>
 <body>
     <div class="text-center">
-        <img src="{{ asset('img/hosp-logo.jpg') }}" alt="Logo" style="height: 50px;">
+        {{-- <img src="{{ asset('img/hosp-logo.jpg') }}" alt="Logo" style="height: 50px;"> --}}
+        <img src="{{ imgInline('img/hosp-logo.jpg') }}" alt="Logo" style="height: 50px;">
         <div class="text-bold" style="font-size: 12px">{{ $nombre }}</div>
         <div style="font-size: 9px;">RUC: {{ $ruc }}</div>
         <div style="font-size: 9px;">{{ $direccion }}</div>

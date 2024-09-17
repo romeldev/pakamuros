@@ -25,7 +25,6 @@ RUN echo "extension=pdo_sqlsrv.so" > /usr/local/etc/php/conf.d/pdo_sqlsrv.ini &&
 
 #READ SQLSRV.INI
 
-
 # Comando para iniciar los servicios y mantener el contenedor en ejecución
 CMD bash -c "service supervisor start && \
             supervisorctl stop all && \

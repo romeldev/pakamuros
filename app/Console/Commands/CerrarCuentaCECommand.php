@@ -43,9 +43,7 @@ class CerrarCuentaCECommand extends Command
     {
         try {
             $cuentas = [];
-            $tiempo = Parametro::where('Tipo', 'CE_ATENCION')
-                ->where('Codigo', 'TIEMPO_CIERRE')
-                ->first()->ValorTexto ?? 30;
+            $tiempo = Parametro::findKey('CE_ATENCION.TIEMPO_CIERRE') ?? 30;
             $lote_size = 1000;
             ini_set('memory_limit', '-1');
             $records = CuentaAtencion::join('Atenciones', 'Atenciones.IdCuentaAtencion', '=', 'FacturacionCuentasAtencion.IdCuentaAtencion')

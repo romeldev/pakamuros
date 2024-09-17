@@ -5,6 +5,8 @@ namespace Modules\Farmacia\Models;
 use App\Models\ModelSIGH;
 use Awobaz\Compoships\Compoships;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
+use Modules\Facturacion\Models\FuenteFinanciamiento;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class VentaDetalleView extends ModelSIGH
 {
@@ -34,6 +36,15 @@ class VentaDetalleView extends ModelSIGH
         'idAlmacenDestino',
         'idCuentaAtencion',
         'idComprobantePago',
+        'idReceta',
+        'idPreventa',
+        'idPaciente',
+        'idPrescriptor',
+        'idTipoReceta',
+        'idDiagnostico',
+        'IdServicioPaciente',
+        'idFuenteFinanciamiento',
+        'idTipoFinanciamiento',
         'fechaCreacion',
     ];
 
@@ -56,6 +67,15 @@ class VentaDetalleView extends ModelSIGH
         'idCuentaAtencion' => 'integer',
         'idComprobantePago' => 'integer',
         'fechaCreacion' => 'datetime',
+        'idReceta' => 'integer',
+        'idPreventa' => 'integer',
+        'idPaciente' => 'integer',
+        'idPrescriptor' => 'integer',
+        'idTipoReceta' => 'integer',
+        'idDiagnostico' => 'integer',
+        'IdServicioPaciente' => 'integer',
+        'idFuenteFinanciamiento' => 'integer',
+        'idTipoFinanciamiento' => 'integer',
     ];
 
 
@@ -107,6 +127,16 @@ class VentaDetalleView extends ModelSIGH
     public function bienesFinanciados()
     {
         return $this->hasMany(FacturacionBienFinanciamiento::class, ['MovNumero', 'MovTipo', 'IdProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
+    }
+
+    public function fuenteFinanciamiento()
+    {
+        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento')->withDefault();
+    }
+
+    public function tipoFinanciamiento()
+    {
+        return $this->belongsTo(TipoFinanciamiento::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento')->withDefault();
     }
 
 }

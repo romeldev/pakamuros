@@ -3,6 +3,7 @@
     $CodigoIpress = $fua->IpressRenaes;
 
     $CodigoIpress = fill($CodigoIpress, '0', 8);
+
 @endphp
 
 <table>
@@ -17,7 +18,6 @@
     <tr>
         <td colspan="5" class="bbrl bt text-left">
             <img src="{{ asset('fua/logo.png') }}" alt="" width="400px">
-            {{-- <img src="{{ imgInLine('fua/logo.png') }}" alt="" width="400px"> --}}
         </td>
         <td colspan="1" class="bbr bt">Cta: {{$fua->Atencion->IdCuenta}} ({{$tipoServicio}})</td>
     </tr>

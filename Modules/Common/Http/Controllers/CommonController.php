@@ -348,7 +348,7 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
 
         return response()->json($meta);
     }
@@ -1124,4 +1124,11 @@ class CommonController extends Controller
 
         return response()->json($data);
     }
+
+    public function getPublicIp()
+    {
+        $data['ip'] = file_get_contents('https://api64.ipify.org');
+        return response()->json(['data' => $data]);
+    }
+
 }

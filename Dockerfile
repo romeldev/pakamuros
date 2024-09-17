@@ -1,4 +1,4 @@
-FROM ubuntu:20.04
+FROM  --platform=linux/amd64 ubuntu:20.04
 
 ENV    DEBIAN_FRONTEND=noninteractive
 
@@ -72,6 +72,8 @@ WORKDIR /var/www/html/pakamuros
 # Instalar Net Tools
 RUN apt-get update -qq && \
     apt-get install -qq -y net-tools
+
+RUN apt-get install nano -y
 
 
 CMD bash -c "composer install && \
