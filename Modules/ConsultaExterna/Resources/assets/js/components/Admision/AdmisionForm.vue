@@ -595,7 +595,7 @@
                                             </template>
 
                                             <template v-slot:[`item.Cantidad`]="{ item, index }" >
-                                                <v-input
+                                                <input
                                                     v-model="item.Cantidad"
                                                     :readonly="action !='create'"
                                                     :class="{
@@ -603,7 +603,7 @@
                                                         'input-invalid': form.errors.has(`Procedimientos.${index}.Cantidad`)
                                                     }"
                                                 >
-                                                </v-input>
+                                                </input>
                                             </template>
 
                                             <template v-if="action =='create'" v-slot:[`item.delete`]="{ item }">
