@@ -25,8 +25,15 @@
                     @click:select="handleSelectPack"
                     v-if="readonly==false"
                 />
-
+                <v-switch
+                    dense hide-details="auto"
+                    class="mt-2 ml-4"
+                    v-model="form.RecetaInterna"
+                    label="Receta Interna"
+                ></v-switch>
+                
                 <v-spacer></v-spacer>
+                
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
@@ -344,6 +351,7 @@ export default {
                 IdEvolucion: null,
                 PuntoCarga: null,
                 Detalles: [],
+                RecetaInterna:false,
             }),
 
             index: null,

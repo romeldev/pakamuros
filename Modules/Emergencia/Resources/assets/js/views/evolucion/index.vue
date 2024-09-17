@@ -127,9 +127,9 @@ export default {
                 { title: 'Atencion', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
                 { title: 'Diagnosticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
                 { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
-                { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
+                { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
+                { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },  
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
             ],
         }

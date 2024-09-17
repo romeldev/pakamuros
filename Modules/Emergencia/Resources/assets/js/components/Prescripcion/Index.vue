@@ -5,6 +5,7 @@
                 @submited="$refs.PrescripcionHistory.updateItem($event)"
                 :IdEvolucion="IdEvolucion"
                 :readonly="readonly"
+                :evoluciones="evoluciones"
             />
         </v-col>
         <v-col cols="12" md="6">

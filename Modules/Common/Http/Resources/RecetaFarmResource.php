@@ -30,6 +30,7 @@ class RecetaFarmResource extends JsonResource
             'Estado' => $this->Estado->Estado,
             'EstadoColor' => $this->Estado->Color,
             'PuntoCarga' => $this->PuntoCarga->Descripcion,
+            'RecetaInterna' => $this->RecetaInterna,
 
             'Detalles' => $this->Detalles->map(function($detalle){
                 return [
@@ -56,6 +57,7 @@ class RecetaFarmResource extends JsonResource
                     'DosisUnitaria' => $detalle->DosisUnitaria,
                     'UnidadMedida' => $detalle->UnidadMedida,
                     'DuracionTratamiento' => $detalle->DuracionTratamiento,
+                    'Indicacion' => $detalle->Indicacion
                 ];
             }),
 

@@ -5,25 +5,76 @@
             {{ title }} {{ this.form.IdPrescripcion?? ''}}
 
             <v-spacer></v-spacer>
-            <v-btn color="primary" dark x-small
-                rounded
-                @click="onSubmit()"
-                v-if="!readonly"
-                :loading="saving"
-            >Guardar</v-btn>
+            
+            <v-menu
+                offset-y
+                >
+                <template v-slot:activator="{ attrs, on }">
+                    <v-btn
+                    rounded
+                    x-small
+                    color="teal darken-1"
+                    class="white--text ml-2"
+                    v-bind="attrs"
+                    v-on="on"
+                    >
+                    Obtener datos de Receta
+                    </v-btn>
+                </template>
+
+                <v-list dense>
+                    <v-list-item
+                        v-for="item in recetas"
+                        :key="item.Codigo"
+                        @click="selectReceta(item)"
+                        link
+                    >
+                        <v-list-item-title v-text="`${item.Codigo} - ${item.Fecha}`"></v-list-item-title>
+                    </v-list-item>
+                </v-list>
+            </v-menu>
         </v-card-subtitle>
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <v-textarea-list
+                    <v-textarea
+                        ref="textArea"
+                        v-if="isTextareaActive"
+                        v-model="form.Prescripcion"
+                        solo
+                        rows="10"
+                        hide-details="auto"
+                        @blur="handleBlur"
+                        ></v-textarea>
+
+                    <div v-else @focusin="handleFocus">
+                        <v-textarea-list
                         v-model="form.Prescripcion"
                         :readonly="readonly"
                         firstword="Dieta: "
                         :error="form.errors.has('Prescripcion')"
                         :error-messages="form.errors.get('Prescripcion')"
-                    ></v-textarea-list>
+                        ></v-textarea-list>
+                    </div>
+                    <!--v-textarea-list
+                        v-model="form.Prescripcion"
+                        :readonly="readonly"
+                        firstword="Dieta: "
+                        :error="form.errors.has('Prescripcion')"
+                        :error-messages="form.errors.get('Prescripcion')"
+                    ></v-textarea-list-->
                 </v-col>
+                <v-col cols="12" class="d-flex justify-end pt-0">
+                    <v-btn color="primary" dark x-small
+                        rounded
+                        @click="onSubmit()"
+                        v-if="!readonly"
+                        :loading="saving"
+                    >Guardar
+                    </v-btn>
+                </v-col>           
             </v-row>
+            
         </v-card-text>
     </v-card>
 </template>
@@ -35,6 +86,7 @@ export default {
     props: {
         readonly: { type: Boolean, default: false },
         IdEvolucion: { type: Number },
+        evoluciones: { type: Array, default: () => [] },
     },
 
     data() {
@@ -46,6 +98,7 @@ export default {
                 IdEvolucion: null,
                 Prescripcion: null,
             }),
+            isTextareaActive: false,
         }
     },
 
@@ -53,6 +106,20 @@ export default {
         action() {
             return this.form.IdPrescripcion ? 'edit' : 'create'
         },
+
+        evolucionActual(){
+            return this.evoluciones.find(evolucion =>evolucion.IdEvolucion == this.IdEvolucion)
+        },
+
+        recetas(){
+            return this.evolucionActual.RecetasFarm
+                        .filter(receta =>receta.Detalles.some(detalle => detalle.TipoProducto == '0'))        
+                        .map(receta =>({
+                            Codigo: receta.IdReceta,
+                            Fecha: this.$moment(receta.Fecha).format('DD/MM/YYYY HH:mm'),
+                            Detalles: receta.Detalles,
+                        }))
+        }
     },
 
     methods: {
@@ -87,6 +154,25 @@ export default {
                 this.saving = false
             }
         },
+
+        selectReceta(item){
+            item.Detalles.forEach(receta => {
+                if(receta.TipoProducto == '0'){
+                    this.form.Prescripcion += '\n'+receta.Indicacion;
+                }
+            });            
+        },
+
+        handleFocus(){
+            this.isTextareaActive = true
+            this.$nextTick(() => {
+                this.$refs.textArea.focus()
+            });
+        },
+
+        handleBlur() {
+            this.isTextareaActive = false
+        },
     }
 }
 </script>
@@ -109,5 +195,8 @@ export default {
         border: solid;
         border-width: 0 0 2px 0!important;
         border-color: red !important
+    }
+    .v-textarea {
+        font-size: 14px; /* Tamaño de la fuente reducido */
     }
 </style>
