@@ -2,15 +2,14 @@
 
 namespace Modules\Common\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class NumeroDocumento extends Model
+class NumeroDocumento extends ModelSIGH
 {
     // Especificar la tabla asociada a este modelo
-    protected $table = 'caja_numero_documento';
+    protected $table = 'SIGH.dbo.CajaNumDocumento';
 
-    // Especificar el nombre de la clave primaria si no es "id"
-    protected $primaryKey = 'idNumDocumento';
+    protected $primaryKey = 'IdNumDocumento';
 
     // Desactivar las marcas de tiempo si no existen en la tabla
     public $timestamps = false;
@@ -18,20 +17,20 @@ class NumeroDocumento extends Model
     // Especificar los campos que se pueden asignar en masa
     protected $fillable = [
 
-        'IdCajaCaja',
+        'IdCaja',
         'IdTipoComprobante',
 
-        'nroSerie',
-        'nroDocumento',
-        'nroDocInicial',
-        'nroDocFinal',
+        'NroSerie',
+        'NroDocumento',
+        'NroDocumentoInicial',
+        'NroDocumentoFinal',
 
-        'seImprime',
-        'facturaSinIGV',
+        'SeImprime',
+        'FacturaSinIGV',
     ];
 
     protected $casts = [
-        'IdCajaCaja' => 'integer',
+        'IdCaja' => 'integer',
         'IdTipoComprobante' => 'integer',
 
     ];
@@ -40,23 +39,23 @@ class NumeroDocumento extends Model
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->idNumDocumento,
-                'text'  => $item->nroDocumento
+                'value' => $item->IdNumDocumento,
+                'text'  => $item->NroDocumento
             ];
         });
     }
 
     public function saveData($request)
     {
-        $this->IdCajaCaja = $request->IdCajaCaja;
+        $this->IdCaja = $request->IdCaja;
         $this->IdTipoComprobante = $request->IdTipoComprobante;
 
-        $this->nroSerie = $request->nroSerie;
-        $this->nroDocumento = $request->nroDocumento;
-        $this->nroDocInicial = $request->nroDocInicial;
-        $this->nroDocFinal = $request->nroDocFinal;
-        $this->seImprime = $request->seImprime;
-        $this->facturaSinIGV = $request->facturaSinIGV;
+        $this->NroSerie = $request->NroSerie;
+        $this->NroDocumento = $request->NroDocumento;
+        $this->NroDocumentoInicial = $request->NroDocumentoInicial;
+        $this->NroDocumentoFinal = $request->NroDocumentoFinal;
+        $this->SeImprime = $request->SeImprime;
+        $this->FacturaSinIGV = $request->FacturaSinIGV;
 
         $this->save();
 
@@ -72,10 +71,10 @@ class NumeroDocumento extends Model
 
     public function tipoComprobante()
     {
-        return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante', 'id');
+        return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante', 'IdTipoComprobante');
     }
     public function cajaCaja()
     {
-        return $this->belongsTo(CajaCaja::class, 'IdCajaCaja', 'idcaja');
+        return $this->belongsTo(CajaCaja::class, 'IdCaja', 'IdCaja');
     }
 }

@@ -16,10 +16,10 @@ class TipoComprobanteController extends Controller
     public function index(Request $request)
     {
         $data = TipoComprobante::query()
-            ->when($request->descripcion, function ($query, $value) {
-                return $query->where('descripcion', 'like', "%$value%");
+            ->when($request->Descripcion, function ($query, $value) {
+                return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->orderBy('id')
+            ->orderBy('IdTipoComprobante')
             ->paginate($request->itemsPerPage?? 10);
 
         return TipoComprobanteResource::collection($data);
@@ -28,58 +28,52 @@ class TipoComprobanteController extends Controller
 
     public function store(TipoComprobanteRequest $request)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
+
         try {
-            // Crea un nuevo modelo y guarda los datos
-            $TipoComprobante = new TipoComprobante();
-            $TipoComprobante->saveData($request->descripcion);
+            // Crear el nuevo registro con el ID especificado manualmente
+            $tipocomprobante = TipoComprobante::create($request->only('IdTipoComprobante', 'Descripcion'));
 
-            DB::commit();
-            return new TipoComprobanteResource($TipoComprobante);
+            DB::connection('sigh')->commit();
+            return new TipoComprobanteResource($tipocomprobante);
         } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json(['error' => $e->getMessage()], '500');
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
         }
     }
 
-
-    public function update(Request $request, $id)
+    public function update(TipoComprobanteRequest $request, TipoComprobante $tipocomprobante)
     {
-        // Encuentra el registro por su ID
-        $TipoComprobante = TipoComprobante::find($id);
-
-        if (!$TipoComprobante) {
-            return response()->json(['error' => 'Registro no encontrado.'], 404);
+        DB::connection('sigh')->beginTransaction();
+        try{
+            $tipocomprobante->saveData($request);
+            DB::connection('sigh')->commit();
+            return new TipoComprobanteResource($tipocomprobante);
+        }catch(\Exception $e){
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(),500);
         }
-
-        // Actualiza los campos con los datos del request
-        $TipoComprobante->descripcion = $request->input('descripcion');
-
-        // Guarda los cambios en la base de datos
-        $TipoComprobante->save();
-
-        // Retorna una respuesta exitosa
-        return response()->json(['message' => 'Registro actualizado con éxito.', 'data' => $TipoComprobante], 200);
     }
 
-    public function show(TipoComprobante $TipoComprobante)
+    public function show(TipoComprobante $tipocomprobante)
     {
-        return new TipoComprobanteResource($TipoComprobante);
+        return new TipoComprobanteResource($tipocomprobante);
     }
 
 
     public function destroy($id)
     {
+        DB::connection('sigh')->beginTransaction();
         try {
-            // Buscar el registro por ID
-            $deleted = TipoComprobante::where('id', $id)->delete();
-
-            if ($deleted) {
-                return response()->json(['message' => 'Registro eliminado con éxito.'], 200);
-            } else {
-                return response()->json(['error' => 'Registro no encontrado o no se pudo eliminar.'], 404);
-            }
+            $tipocomprobante = TipoComprobante::findOrFail($id);
+            // return response()->json(['deleted' => $deleted]);
+            $tipocomprobante->delete();
+            DB::connection('sigh')->commit();
+            return response()->json(['message' => 'Registro eliminado exitosamente'], 200);
         } catch (\Exception $e) {
+            // Revierte la transacción en caso de error
+            DB::connection('sigh')->rollBack();
+
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }

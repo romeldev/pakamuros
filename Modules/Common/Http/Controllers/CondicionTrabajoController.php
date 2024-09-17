@@ -30,36 +30,27 @@ class CondicionTrabajoController extends Controller
     {
         DB::beginTransaction();
         try {
-            // Crea un nuevo modelo y guarda los datos
-            $CondicionTrabajo = new CondicionTrabajo();
-            $CondicionTrabajo->saveData($request->descripcion);
-
+            $condicionTrabajo = (new CondicionTrabajo())->saveData($request);
+            // return new CondicionTrabajoResource($condicionTrabajo);
             DB::commit();
-            return new CondicionTrabajoResource($CondicionTrabajo);
+            return new CondicionTrabajoResource($condicionTrabajo);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json($e->getMessage(), 500);
         }
     }
 
-
-    public function update(Request $request, $idCondicion)
+    public function update(CondicionTrabajoRequest $request, CondicionTrabajo $condicionTrabajo)
     {
-        // Encuentra el registro por su ID
-        $condicionTrabajo = CondicionTrabajo::find($idCondicion);
-
-        if (!$condicionTrabajo) {
-            return response()->json(['error' => 'Registro no encontrado.'], 404);
+        DB::beginTransaction();
+        try{
+            $condicionTrabajo->saveData($request);
+            DB::commit();
+            return new CondicionTrabajoResource($condicionTrabajo);
+        }catch(\Exception $e){
+            DB::rollBack();
+            return response()->json($e->getMessage(),500);
         }
-
-        // Actualiza los campos con los datos del request
-        $condicionTrabajo->descripcion = $request->input('descripcion');
-
-        // Guarda los cambios en la base de datos
-        $condicionTrabajo->save();
-
-        // Retorna una respuesta exitosa
-        return response()->json(['message' => 'Registro actualizado con éxito.', 'data' => $condicionTrabajo], 200);
     }
 
 

@@ -96,11 +96,6 @@
                 <v-row>
                         <!-- Detalles -->
                     <v-col cols="12">
-                        <template>
-                            <span class="text-center">
-                                DETALLES
-                            </span>
-                        </template>
                         <v-data-table dense
                             :items="form.Detalles"
                             :headers="headers"
@@ -188,7 +183,7 @@ export default {
             Detalles: [],
 
             idTipoFinanciamiento: 1, //tabla 01
-            FechaCreacion: null, //TABLA 01
+            // FechaCreacion: null, //TABLA 01
             idUsuario: null,
             idEstado: -1,
             TipoPaquete: 2,
@@ -366,7 +361,7 @@ export default {
         handleBuscarInsumo(item) {
             // Verificar si el insumo ya está en el array Detalles
             const existe = this.form.Detalles.some(detalle =>
-                detalle.idProducto === item.idProducto
+                detalle.nombreProducto === item.nombreProducto
             );
 
             // Si el insumo ya existe, mostrar un mensaje y no agregarlo
@@ -410,7 +405,7 @@ export default {
                     this.$toast('error', 'El Nombre del Paquete debe tener menos de 100 caracteres.');
                     return; // Salir del método para evitar el envío del formulario
                 }
-                if (this.form.Detalles.length < 1) {
+                if ((this.isEdit || this.isCreate) && this.form.Detalles.length < 1) {
                     this.$toast('error', 'Debes agregar Servicios o Insumos');
                     return;
                 }

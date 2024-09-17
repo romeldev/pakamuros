@@ -46,14 +46,14 @@ class FactCatalogoPaqueteController extends Controller
     public function store(FactCatalogoPaqueteRequest $request)
     {
             // Validar si el Código ya existe
-        $codigoExiste = FactCatalogoPaquete::where('Codigo', $request->Codigo)->exists();
-        if ($codigoExiste) {
-            return response()->json(['error' => 'El Código del paquete ya existe.'], 400);
-        }
-        $descripcionExiste = FactCatalogoPaquete::where('Descripcion', $request->Descripcion)->exists();
-        if ($descripcionExiste) {
-            return response()->json(['error' => 'El Nombre del Paquete ya existe.'], 400);
-        }
+        // $codigoExiste = FactCatalogoPaquete::where('Codigo', $request->Codigo)->exists();
+        // if ($codigoExiste) {
+        //     return response()->json(['error' => 'El Código del paquete ya existe.'], 400);
+        // }
+        // $descripcionExiste = FactCatalogoPaquete::where('Descripcion', $request->Descripcion)->exists();
+        // if ($descripcionExiste) {
+        //     return response()->json(['error' => 'El Nombre del Paquete ya existe.'], 400);
+        // }
         // Inicia una transacción en la conexión 'sigh'
         DB::connection('sigh')->beginTransaction();
         try {
@@ -94,52 +94,27 @@ class FactCatalogoPaqueteController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
-
-    public function update(FactCatalogoPaqueteRequest $request, $id)
+    public function update(FactCatalogoPaqueteRequest $request, FactCatalogoPaquete $factCatalogoPaquete)
     {
-        // Verifica si $id es un entero
-        if (!is_numeric($id) || intval($id) <= 0) {
-            return response()->json(['error' => 'ID inválido'], 400);
-        }
-
-        // Verificar si el Código ya existe, ignorando el registro actual
-        $codigoExiste = FactCatalogoPaquete::where('Codigo', $request->Codigo)
-            ->where('idFactPaquete', '<>', $id) // Ignora el registro actual
-            ->exists();
-
-        if ($codigoExiste) {
-            return response()->json(['error' => 'El código del paquete ya existe.'], 400);
-        }
-
-        // Verificar si la Descripción ya existe, ignorando el registro actual
-        $descripcionExiste = FactCatalogoPaquete::where('Descripcion', $request->Descripcion)
-            ->where('idFactPaquete', '<>', $id) // Ignora el registro actual
-            ->exists();
-
-        if ($descripcionExiste) {
-            return response()->json(['error' => 'El Nombre del Paquete ya existe.'], 400);
-        }
         // Inicia una transacción en la conexión 'sigh'
         DB::connection('sigh')->beginTransaction();
+
         try {
-            // Encuentra el registro en FactCatalogoPaquete por su ID
-            $paquete = FactCatalogoPaquete::findOrFail($id);
+            // Actualizar el registro en FactCatalogoPaquete
+            $factCatalogoPaquete->Codigo = $request->Codigo;
+            $factCatalogoPaquete->Descripcion = $request->Descripcion;
+            $factCatalogoPaquete->idTipoFinanciamiento = $request->idTipoFinanciamiento;
+            // $factCatalogoPaquete->FechaCreacion = now()->format('Y-m-d H:i');
+            // $factCatalogoPaquete->idUsuario = auth()->id();
+            $factCatalogoPaquete->idEstado = $request->idEstado;
+            $factCatalogoPaquete->TipoPaquete = $request->TipoPaquete;
+            $factCatalogoPaquete->IdPuntoCarga = $request->IdPuntoCarga;
+            $factCatalogoPaquete->save();
 
-            // Actualiza el registro en FactCatalogoPaquete
-            $paquete->Codigo = $request->Codigo;
-            $paquete->Descripcion = $request->Descripcion;
-            $paquete->idTipoFinanciamiento = $request->idTipoFinanciamiento;
-            // $paquete->FechaCreacion = now()->format('Y-m-d H:i:s');
-            // $paquete->idUsuario = auth()->id();
-            $paquete->idEstado = $request->idEstado;
-            $paquete->TipoPaquete = $request->TipoPaquete;
-            $paquete->IdPuntoCarga = $request->IdPuntoCarga;
-            $paquete->save();
+            // Eliminar los detalles existentes (si prefieres este enfoque)
+            FacturacionCatalogoPaquetes::where('idFactPaquete', $factCatalogoPaquete->idFactPaquete)->delete();
 
-            // Elimina los detalles existentes relacionados con este paquete
-            FacturacionCatalogoPaquetes::where('idFactPaquete', $id)->delete();
-
-            // Guarda los nuevos detalles en FacturacionCatalogoPaquetes
+            // Guardar los nuevos detalles
             foreach ($request->Detalles as $detalle) {
                 $facturacionDetalle = new FacturacionCatalogoPaquetes();
                 $facturacionDetalle->idPuntoCarga = $detalle['idPuntoCarga'];
@@ -147,7 +122,7 @@ class FactCatalogoPaqueteController extends Controller
                 $facturacionDetalle->Cantidad = $detalle['Cantidad'];
                 $facturacionDetalle->Precio = $detalle['Precio'];
                 $facturacionDetalle->Importe = $detalle['Importe'];
-                $facturacionDetalle->idFactPaquete = $paquete->idFactPaquete;
+                $facturacionDetalle->idFactPaquete = $factCatalogoPaquete->idFactPaquete;
                 $facturacionDetalle->save();
             }
 
@@ -155,7 +130,8 @@ class FactCatalogoPaqueteController extends Controller
             DB::connection('sigh')->commit();
 
             // Devuelve el recurso actualizado de FactCatalogoPaquete como respuesta
-            return new FactCatalogoPaqueteResource($paquete);
+            return new FactCatalogoPaqueteResource($factCatalogoPaquete);
+
         } catch (\Exception $e) {
             // Si hay un error, revierte la transacción
             DB::connection('sigh')->rollBack();

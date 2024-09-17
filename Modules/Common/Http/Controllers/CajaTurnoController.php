@@ -16,10 +16,10 @@ class CajaTurnoController extends Controller
     public function index(Request $request)
     {
         $data = CajaTurno::query()
-            ->when($request->descripcion, function ($query, $value) {
-                return $query->where('descripcion', 'like', "%$value%");
+            ->when($request->Descripcion, function ($query, $value) {
+                return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->orderBy('id')
+            ->orderBy('IdTurno')
             ->paginate($request->itemsPerPage?? 10);
 
         return CajaTurnoResource::collection($data);
@@ -28,58 +28,53 @@ class CajaTurnoController extends Controller
 
     public function store(CajaTurnoRequest $request)
     {
-        DB::beginTransaction();
-        try {
-            // Crea un nuevo modelo y guarda los datos
-            $CajaTurno = new CajaTurno();
-            $CajaTurno->saveData($request->descripcion);
+        DB::connection('sigh')->beginTransaction();
 
-            DB::commit();
+        try {
+            // Crear el nuevo registro con el ID especificado manualmente
+            $CajaTurno = CajaTurno::create($request->only('IdTurno', 'Descripcion'));
+
+            DB::connection('sigh')->commit();
             return new CajaTurnoResource($CajaTurno);
         } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json(['error' => $e->getMessage()], 500);
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function update(CajaTurnoRequest $request, CajaTurno $cajaturno)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try{
+            $cajaturno->saveData($request);
+            DB::connection('sigh')->commit();
+            return new CajaTurnoResource($cajaturno);
+        }catch(\Exception $e){
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(),500);
         }
     }
 
 
-    public function update(Request $request, $id)
+    public function show(CajaTurno $cajaturno)
     {
-        // Encuentra el registro por su ID
-        $CajaTurno = CajaTurno::find($id);
-
-        if (!$CajaTurno) {
-            return response()->json(['error' => 'Registro no encontrado.'], 404);
-        }
-
-        // Actualiza los campos con los datos del request
-        $CajaTurno->descripcion = $request->input('descripcion');
-
-        // Guarda los cambios en la base de datos
-        $CajaTurno->save();
-
-        // Retorna una respuesta exitosa
-        return response()->json(['message' => 'Registro actualizado con éxito.', 'data' => $CajaTurno], 200);
-    }
-
-    public function show(CajaTurno $cajaTurno)
-    {
-        return new CajaTurnoResource($cajaTurno);
+        return new CajaTurnoResource($cajaturno);
     }
 
 
     public function destroy($id)
     {
+        DB::connection('sigh')->beginTransaction();
         try {
-            // Buscar el registro por ID
-            $deleted = CajaTurno::where('id', $id)->delete();
-
-            if ($deleted) {
-                return response()->json(['message' => 'Registro eliminado con éxito.'], 200);
-            } else {
-                return response()->json(['error' => 'Registro no encontrado o no se pudo eliminar.'], 404);
-            }
+            $cajaturno = CajaTurno::findOrFail($id);
+            // return response()->json(['deleted' => $deleted]);
+            $cajaturno->delete();
+            DB::connection('sigh')->commit();
+            return response()->json(['message' => 'Registro eliminado exitosamente'], 200);
         } catch (\Exception $e) {
+            // Revierte la transacción en caso de error
+            DB::connection('sigh')->rollBack();
+
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }

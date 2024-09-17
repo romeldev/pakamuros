@@ -191,7 +191,7 @@ Route::prefix('common')->group(function() {
 
     // Nuevos modulos 9deagosto
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')
-     ->parameters(['factcatalogopaquete' => 'id']);
+     ->parameters(['factcatalogopaquete' => 'factCatalogoPaquete']);
 
      Route::apiResource('/nuevonuevo','NuevoNuevoController')
      ->parameters(['nuevonuevo' => 'nuevonuevo']);
