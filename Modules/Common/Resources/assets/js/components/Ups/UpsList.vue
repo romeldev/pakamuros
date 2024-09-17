@@ -62,14 +62,14 @@ export default {
             title: "Gestión de Ups",
             loading: false,
             form: new Form({
-                IdUpsDepartamentosHospital: null,                
+                IdUpsDepartamentosHospital: null,
                 BuscarPor: "NombreDepartamento",
                 BuscarTexto: null,
             }),
 
             headers: [
                 { text: "Departamento", value: "NombreDepartamento" },
-                { text: "Ups", value: "NombreUps" },                
+                { text: "Ups", value: "NombreUps" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
@@ -80,7 +80,7 @@ export default {
             pageOptions: [10, 25, 50, 100],
             filtros: [
                 { text: "Departamento", value: "NombreDepartamento" },
-                { text: "Ups", value: "NombreUps" },                 
+                { text: "Ups", value: "NombreUps" },
             ],
         };
     },
@@ -103,7 +103,7 @@ export default {
           params,
         });
         this.items = data.data;
-        this.totalItems = data.meta.total;        
+        this.totalItems = data.meta.total;
         this.pageCount = data.meta.last_page;
       } catch (error) {
         this.$toast("error", error.message);
@@ -115,18 +115,18 @@ export default {
       console.log(item);
     },
     updateItem({action, item}){
-            
+
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdUpsDepartamentosHospital==item.IdUpsDepartamentosHospital)
-                this.items.splice(index, 1, item)                                
+                this.items.splice(index, 1, item)
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdUpsDepartamentosHospital==item.IdUpsDepartamentosHospital)
                 this.items.splice(index, 1)
             }else{
                 this.getData()
             }
-        },       
-   
+        },
+
   },
 }
 
