@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
+use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -35,10 +36,17 @@ use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 use Modules\Farmacia\Models\VentaDetalleView;
 use App\Models\Farmacia\FarmAlmacen;
+use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\FactCatalogoBienInsumo;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\FactIdenDoc;
+use Modules\Common\Http\Resources\FactCatalogoBienInsumoResource;
+use Modules\Common\Http\Resources\FactCatalogoPaqueteResource;
+use Modules\Common\Http\Resources\FactCatalogoProductoResource;
+use Modules\Common\Models\FactCatalogoServiciosPtos as ModelsFactCatalogoServiciosPtos;
 use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
 use Modules\Farmacia\Models\FarmMovimiento;
 
@@ -284,6 +292,86 @@ class CommonController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
         return InventarioCabeceraResource::collection($data);
     }
+
+    // ESTE ES EL ORIGINAL
+    // public function serviciospuntocarga(Request $request)
+    // {
+    //     $idPuntoCargas = [2, 3, 11, 20, 21, 22, 23, 2040]; // Valores específicos de IdPuntoCarga
+
+    //     $query = FactCatalogoServiciosPtos::query()
+
+    //         ->with(['productoServicios', 'serviciosHosp'])
+    //         ->whereIn('idPuntoCarga', $idPuntoCargas)
+    //     // Filtrar por nombre si se proporciona
+    //     ->when($request->idProducto, function($q, $value){
+    //         $q->where('idProducto', 'like', "%{$value}%");
+    //     })
+    //         // Filtrar por Nombre dentro de la relación productoServicios si se proporciona
+    //     ->when($request->nombreProducto, function ($q, $value) {
+    //         $q->whereHas('productoServicios', function ($q) use ($value) {
+    //             $q->where('Nombre', 'like', "%{$value}%");
+    //         });
+    //     });
+
+    //     $servicios = $query->paginate($request->itemsPerPage ?? 10);
+
+    //     return FactCatalogoProductoResource::collection($servicios);
+    // }
+
+    //OFICIAL------------------------------------------------------------------------
+    public function serviciospuntocarga(Request $request)
+    {
+        // Asegurarnos de que IdPuntoCarga esté presente en la solicitud y que sea uno de los valores permitidos.
+        $idPuntoCargas = [2, 3, 11, 20, 21, 22, 23, 2040]; // Valores específicos permitidos de IdPuntoCarga
+        $idPuntoCarga = $request->input('IdPuntoCarga');
+
+        $query = FactCatalogoServiciosPtos::query()
+            ->with(['productoServicios', 'serviciosHosp', 'puntoCarga'])
+            ->whereHas('serviciosHosp', function ($query) {
+                $query->whereNotNull('PrecioUnitario');
+            })
+            // Filtrar por el IdPuntoCarga específico proporcionado en la solicitud
+            ->when($idPuntoCarga && in_array($idPuntoCarga, $idPuntoCargas), function ($q) use ($idPuntoCarga) {
+                $q->where('idPuntoCarga', $idPuntoCarga);
+            })
+            // Filtrar por idProducto si se proporciona
+            ->when($request->idProducto, function($q, $value){
+                $q->where('idProducto', 'like', "%{$value}%");
+            })
+            // Filtrar por Nombre dentro de la relación productoServicios si se proporciona
+            ->when($request->nombreProducto, function ($q, $value) {
+                $q->whereHas('productoServicios', function ($q) use ($value) {
+                    $q->where('Nombre', 'like', "%{$value}%");
+                });
+            });
+
+        $servicios = $query->paginate($request->itemsPerPage ?? 10);
+
+        return FactCatalogoProductoResource::collection($servicios);
+    }
+
+    public function insumospuntocarga(Request $request)
+    {
+
+        $query = CatalogoBienInsumo::query()
+            ->when($request->nombreProducto, function ($query, $value) {
+            return $query->where('Nombre', 'like', "%$value%");
+            })
+            ->when($request->idProducto, function ($query, $value) {
+                return $query->where('IdProducto', $value);
+            })
+            ->whereHas('preciosU', function ($query) {
+                $query->where('PrecioUnitario', '<', 100000);
+            })
+            ->with(['preciosU'])
+            ->orderBy('idProducto');
+
+        $medicamentos = $query->paginate($request->itemsPerPage ?? 10);
+
+        return FactCatalogoBienInsumoResource::collection($medicamentos);
+    }
+    //------------------------------------------------------------------------
+
 
     public function medicamentosNsFarm(Request $request)
     {

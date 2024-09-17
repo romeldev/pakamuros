@@ -87,6 +87,7 @@ use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
@@ -107,8 +108,13 @@ use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
+use Modules\Almacen\Models\Producto;
+use Modules\Common\Models\CajaCaja;
+use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
+
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RptIndicador;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
@@ -137,6 +143,47 @@ class CommonController extends Controller
     private function getMetaTipoEmpleadoForm(Request $request)
     {
         $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaCajaCajaForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['TipoComprobante'] = ModelsTipoComprobante::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaNroDocumentoForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['CajaCaja'] = CajaCaja::displaySelect();
+        $data['TipoComprobante'] = ModelsTipoComprobante::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
+
+    // Para factura catalogo paquete -----------------------------------------------------------------
+
+    public function getPuntoCargaForm(Request $request)
+    {
+        $data['PuntoCarga'] = PuntoCarga::whereIn('IdPuntoCarga', [2, 3, 5, 11, 20, 21, 22, 23, 2040])->displaySelect();
+
+        return response()->json(['data' => $data]);
+    }
+    //-------------------------------------------------------------------------------------------------
+
+    private function getMetaFactServiciosHospitalForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['FinanciamientoCatalogo'] = CajaCaja::displaySelect();
+        $data['Producto'] = TipoComprobante::displaySelect();
+        $data['TipoFinanciamiento'] = Servicio::displaySelect();
+
+        // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
     }
 
@@ -220,6 +267,21 @@ class CommonController extends Controller
         $data['partidas'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
         $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
+    }
+
+
+    public function getMedicamentosPorPuntoCarga(Request $request)
+    {
+        $idPuntoCarga = $request->input('idPuntoCarga');
+
+        $servicios = DB::table('FactCatalogoServiciosPtos AS f')
+            ->join('FactCatalogoServicios AS s', 'f.IdProducto', '=', 's.IdProducto')
+            ->select('f.*', 's.Nombre')
+            ->where('f.IdPuntoCarga', $idPuntoCarga)
+            ->orderBy('f.IdPuntoCarga', 'asc')
+            ->get();
+
+        return response()->json(['servicios' => $servicios]);
     }
 
     private function getMetaUpsForm($request)
