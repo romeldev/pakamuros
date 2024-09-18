@@ -80,7 +80,10 @@
     <td colspan="2" rowspan="2" class="dark">PC</td>
     {{-- <td>13</td> --}}
     <td rowspan="2">{{ $_PC }}</td>
-    <td rowspan="2" class="dark">PESO</td>
+    {{-- font-size: 4px !important" --}}
+    {{-- <td rowspan="2" class="dark" style="width:30%">PESOo</td> --}}
+    <td rowspan="2"  class="dark"  style="width:10px">Peso</td>
+
     <td rowspan="2">{{ $_Peso  }}</td>
     <td rowspan="2">{{ $_CondicionE==1? 'N': ''  }}</td>
     <td rowspan="2">{{ $_CondicionS==1? 'N': ''  }}</td>
@@ -99,6 +102,8 @@
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
+
+
 <tr>
     <?php $detalle = $_detalles->get(1); ?>
     <td class="nb">&nbsp;</td>
@@ -134,6 +139,7 @@
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
+
 <tr>
     <?php $detalle = $_detalles->get(2); ?>
     <td class="nb">&nbsp;</td>
@@ -150,7 +156,8 @@
     <td colspan="2" rowspan="2" class="dark">Pab</td>
     {{-- <td>13</td> --}}
     <td rowspan="2">{{ $_Pab  }}</td>
-    <td rowspan="2" class="dark">TALLA</td>
+    {{--     <td rowspan="2" class="dark">Tall</td>--}}
+    <td rowspan="2" class="dark">Talla</td>
     <td rowspan="2">{{ $_Talla  }}</td>
     <td rowspan="2">{{ $_CondicionE==3? 'C': ''  }}</td>
     <td rowspan="2">{{ $_CondicionS==3? 'C': ''  }}</td>
@@ -239,6 +246,7 @@
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
+
 <tr>
     <?php $detalle = $_detalles->get(5); ?>
     <td class="nb">&nbsp;</td>
@@ -274,6 +282,7 @@
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
+
 
 <tr>
     <td colspan="28" class="nb"></td>
