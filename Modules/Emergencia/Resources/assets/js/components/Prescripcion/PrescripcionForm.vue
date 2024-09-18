@@ -56,33 +56,39 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <v-textarea
-                        ref="textArea"
-                        v-if="isTextareaActive"
+
+                    <v-textarea-list
+                        v-if="readonly"
                         v-model="form.Prescripcion"
-                        solo
-                        rows="10"
-                        hide-details="auto"
-                        @blur="handleBlur"
                         :readonly="readonly"
+                        firstword="Dieta: "
+                        :error="form.errors.has('Prescripcion')"
+                        :error-messages="form.errors.get('Prescripcion')"
+                    ></v-textarea-list>
+
+                    <template v-else>
+                        <v-textarea
+                            ref="textArea"
+                            v-if="isTextareaActive"
+                            v-model="form.Prescripcion"
+                            solo
+                            rows="10"
+                            hide-details="auto"
+                            @blur="handleBlur"
+                            :readonly="readonly"
                         ></v-textarea>
 
-                    <div v-else @focusin="handleFocus">
-                        <v-textarea-list
-                        v-model="form.Prescripcion"
-                        :readonly="readonly"
-                        firstword="Dieta: "
-                        :error="form.errors.has('Prescripcion')"
-                        :error-messages="form.errors.get('Prescripcion')"
-                        ></v-textarea-list>
-                    </div>
-                    <!--v-textarea-list
-                        v-model="form.Prescripcion"
-                        :readonly="readonly"
-                        firstword="Dieta: "
-                        :error="form.errors.has('Prescripcion')"
-                        :error-messages="form.errors.get('Prescripcion')"
-                    ></v-textarea-list-->
+                        <div v-else @focusin="handleFocus">
+                            <v-textarea-list
+                                v-model="form.Prescripcion"
+                                :readonly="readonly"
+                                firstword="Dieta: "
+                                :error="form.errors.has('Prescripcion')"
+                                :error-messages="form.errors.get('Prescripcion')"
+                            ></v-textarea-list>
+                        </div>
+                    </template>
+                    
                 </v-col>
                 <v-col cols="12" class="d-flex justify-end pt-0">
                     <v-btn color="primary" dark x-small
