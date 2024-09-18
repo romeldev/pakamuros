@@ -71,11 +71,11 @@
                         </td>
                     </tr>
                 @endif
-                @if ($plantilla->empleadoValido != null)
+                @if ($plantilla->valido->IdEmpleado != null)
                     <tr>
                         <th colspan="2" class="border-top-bottom text-left">
                             <div>
-                                {{ 'VALIDADO POR: ' . $plantilla->empleadoValido->ApellidoPaterno . ' ' . $plantilla->empleadoValido->ApellidoMaterno . ' ' . $plantilla->empleadoValido->Nombres }}
+                                {{ 'VALIDADO POR: ' . $plantilla->valido->FullName }}
                             </div>
                         </th>
                         <th colspan="2" class="border-top-bottom text-left">
@@ -87,7 +87,7 @@
                         </th>
                     </tr>
                 @endif
-                @if ($plantilla->valido != null)
+                @if ($plantilla->valido->IdEmpleado != null)
                     <tr>
                         <th colspan="2" class="border-top-bottom text-left">
                             <div>

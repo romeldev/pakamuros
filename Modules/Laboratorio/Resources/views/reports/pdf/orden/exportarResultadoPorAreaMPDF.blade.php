@@ -89,7 +89,7 @@
                                 </td>
                             </tr>
                         @endif
-                        @if ($examen->valido != null)
+                        @if ($examen->valido->IdEmpleado != null)
                             <tr>
                                 <th colspan="2" class="border-top-bottom text-left">
                                     <div>
@@ -105,7 +105,7 @@
                                 </th>
                             </tr>
                         @endif
-                        @if ($examen->verifico != null)
+                        @if ($examen->verifico->IdEmpleado != null)
                             <tr>
                                 <th colspan="2" class="border-top-bottom text-left">
                                     <div>

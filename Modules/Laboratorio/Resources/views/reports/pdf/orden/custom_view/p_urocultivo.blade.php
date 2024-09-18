@@ -53,7 +53,7 @@
                     <tr>
                         <td colspan="2">Interpretación/Comentarios: {{ $examen->Comentarios }}</td>
                     </tr>
-                    @if ($examen->valido != null)
+                    @if ($examen->valido->IdEmpleado != null)
                         <tr>
                             <td class="text-left border-top-bottom">
                                 <div>
@@ -69,7 +69,7 @@
                             </td>
                         </tr>
                     @endif
-                    @if ($examen->verifico != null)
+                    @if ($examen->verifico->IdEmpleado != null)
                         <tr>
                             <td class="text-left border-top-bottom">
                                 <div>
