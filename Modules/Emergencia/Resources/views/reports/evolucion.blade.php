@@ -199,6 +199,7 @@
             </ul>
         </div>
         {{-- Medicamentos --}}
+        {{--
         <div>
             <div class="text-bold">Medicamentos:</div>
             <ul class="list">
@@ -209,6 +210,7 @@
                 @endforeach
             </ul>
         </div>
+        --}}
         {{-- Examenes auxiliares --}}
         <div>
             <div class="text-bold">Examenes auxiliares:</div>

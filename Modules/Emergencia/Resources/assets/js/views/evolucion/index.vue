@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="4">
+        <v-col cols="3">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>mdi-chart-line-variant</v-icon>
@@ -68,7 +68,7 @@
         </v-col>
 
         <!-- actions and content -->
-        <v-col cols="8">
+        <v-col cols="9">
             <v-row>
                 <!-- Menu Evolucion -->
                 <v-col cols="12">

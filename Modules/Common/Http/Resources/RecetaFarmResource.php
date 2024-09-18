@@ -57,7 +57,7 @@ class RecetaFarmResource extends JsonResource
                     'DosisUnitaria' => $detalle->DosisUnitaria,
                     'UnidadMedida' => $detalle->UnidadMedida,
                     'DuracionTratamiento' => $detalle->DuracionTratamiento,
-                    'Indicacion' => $detalle->Indicacion
+                    'Indicacion' => $detalle->IndicacionEvo
                 ];
             }),
 

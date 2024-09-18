@@ -7,6 +7,7 @@
             <v-spacer></v-spacer>
             
             <v-menu
+                v-if="!readonly"
                 offset-y
                 >
                 <template v-slot:activator="{ attrs, on }">
@@ -29,7 +30,25 @@
                         @click="selectReceta(item)"
                         link
                     >
-                        <v-list-item-title v-text="`${item.Codigo} - ${item.Fecha}`"></v-list-item-title>
+                        <v-list-item-title>
+                            {{`${item.Codigo} - ${item.Fecha}` }}
+                            <v-badge
+                                overlap
+                                color="green"
+                                :content="item.Count.Medicamento"
+                                >|
+                                <v-icon> mdi-medical-bag</v-icon>
+                            </v-badge>
+                            <v-chip
+                                v-if="item.RecetaInterna"
+                                x-small
+                                class="m-0 ml-3"
+                                color="orange"
+                                outlined
+                                >
+                                Interna
+                            </v-chip>
+                        </v-list-item-title>
                     </v-list-item>
                 </v-list>
             </v-menu>
@@ -45,6 +64,7 @@
                         rows="10"
                         hide-details="auto"
                         @blur="handleBlur"
+                        :readonly="readonly"
                         ></v-textarea>
 
                     <div v-else @focusin="handleFocus">
@@ -117,7 +137,16 @@ export default {
                         .map(receta =>({
                             Codigo: receta.IdReceta,
                             Fecha: this.$moment(receta.Fecha).format('DD/MM/YYYY HH:mm'),
+                            RecetaInterna: receta.RecetaInterna,
                             Detalles: receta.Detalles,
+                            //CountMed: receta.Detalles.filter(det => det.TipoProducto=='0').length,
+                            Count: receta.Detalles.reduce((count,det)=>{
+                                if(det.TipoProducto == '0'){
+                                    count.Medicamento += 1
+                                }else count.Insumo += 1
+
+                                return count
+                            },{ Medicamento: 0, Insumo: 0})
                         }))
         }
     },
@@ -197,6 +226,9 @@ export default {
         border-color: red !important
     }
     .v-textarea {
-        font-size: 14px; /* Tamaño de la fuente reducido */
+        font-size: 14px;
+    }
+    .v-icon {
+        font-size: 20px;
     }
 </style>
