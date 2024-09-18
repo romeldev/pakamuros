@@ -98,7 +98,7 @@ class CajaComprobantePago extends ModelSIGH
 
     public function scopeWhereNroDocumento($query, int $numero)
     {
-        return $query->where(DB::raw("TRY_CAST(NroDocumento AS NUMBER)"), $numero);
+        return $query->where(DB::raw("TRY_CAST(NroDocumento AS bigint)"), $numero);
     }
 
     public function scopeWhereSerieCorrelativo($query, $documento)
