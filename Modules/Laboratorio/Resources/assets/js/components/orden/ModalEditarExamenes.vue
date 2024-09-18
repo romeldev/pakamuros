@@ -14,11 +14,11 @@
                             <v-card>
                                 <v-card-title>
                                     <v-spacer></v-spacer>
-                                    <v-text-field v-model="searchItems" append-icon="mdi-magnify" label="Buscar" single-line
-                                        hide-details></v-text-field>
+                                    <v-text-field v-model="searchItems" append-icon="mdi-magnify" label="Buscar"
+                                        single-line hide-details></v-text-field>
                                 </v-card-title>
-                                <v-data-table :headers="headers" :items="items" :loading="loading" :search="searchItems"
-                                    :footer-props="{
+                                <v-data-table :headers="headers" :items="_items" :loading="form.busy"
+                                    :search="searchItems" :footer-props="{
                                         'items-per-page-options': [5, 10, 15],
                                     }" :items-per-page="5">
                                     <template v-slot:item.actions="{ item }">
@@ -36,7 +36,7 @@
                                     <v-text-field v-model="searchItemsSelected" append-icon="mdi-magnify" label="Buscar"
                                         single-line hide-details></v-text-field>
                                 </v-card-title>
-                                <v-data-table :headers="headers" :items="itemsSelected" :loading="loading"
+                                <v-data-table :headers="headers" :items="form.examenes" :loading="form.busy"
                                     :search="searchItemsSelected">
                                     <template v-slot:item.actions="{ item }">
                                         <v-btn color="error" fab x-small dark @click="remove(item)">
@@ -51,7 +51,7 @@
                 <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn color="red darken-1" text @click="close()">Cancelar</v-btn>
-                    <v-btn color="blue darken-1" :loading="loadingSave" outlined @click="save()">Guardar</v-btn>
+                    <v-btn color="blue darken-1" :loading="form.busy" outlined @click="save()">Guardar</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>
@@ -60,196 +60,88 @@
 
 <script>
 export default {
-    props: {
-        showModal: { type: Boolean, default: false },
-        searchParam: { type: Number / String },
-        return: { type: Boolean, default: false },
-    },
     data: () => ({
-        loading: false,
-        loadingSave: false,
+        showModal: false,
         items: [],
-        itemsSelected: [],
-        headers: [],
+        form: new Form({
+            IdOrden: null,
+            examenes: [],
+        }),
+        headers: [
+            { text: "Descripción", value: "Descripcion" },
+            { text: "", value: "actions", width: "3rem" },
+        ],
         searchItems: "",
         searchItemsSelected: "",
     }),
-    watch: {
-        modalState(val) {
-            if (val === true) {
-                this.initialForm();
-            }
-        },
-    },
     computed: {
-        modalState: {
-            get() {
-                return this.showModal;
-            },
-            set(val) {
-                this.$emit("update:showModal", val);
-            },
+        _items() {
+            return this.items.filter((item) => {
+                return !this.form.examenes.some((x) => x.IdExamenPlantilla === item.IdExamenPlantilla);
+            });
         },
-    },
-    mounted() {
-        this.headers = [
-            { text: "Descripción", value: "Descripcion" },
-            { text: "", value: "actions", width: "3rem" },
-        ];
     },
     methods: {
-        initialForm() {
-            this.itemsSelected = [];
-            this.controladorEvento();
+        async openForm(idOrden) {
+            this.form.IdOrden = idOrden;
+            await this.findMeta(idOrden);
+            this.showModal = true;
         },
-        controladorEvento() {
-            var tipoVista = this.searchType;
-            this.list();
-            this.search();
-        },
-        search() {
-            this.loading = true;
-            axios
-                .post(
-                    `/api/laboratorio/examen-plantilla/listar-without-pruebas-por-id-orden`,
-                    {
-                        IdOrdenLaboratorio: this.searchParam,
-                    }
-                )
-                .then(({ data }) => {
-                    this.itemsSelected = data.resultado;
-                    this.loading = false;
-                })
-                .catch((error) => {
-                    if (error.response) {
-                        if (error.response.status === 401) {
-                        }
-                    } else if (error.request) {
-                        // console.log(error.request);
-                    } else {
-                        // console.log("Error", error.message);
-                    }
-                    // console.log(error.config);
-                });
-        },
-        list() {
-            this.loading = true;
-            axios
-                .post(`/api/laboratorio/examen-plantilla/listar-without-id-orden`, {
-                    IdOrdenLaboratorio: this.searchParam,
-                })
-                .then(({ data }) => {
-                    if (data.message == "OK") {
-                        this.items = data.resultado;
-                    } else {
-                        this.swalMessage(data.message);
-                    }
-                    this.loading = false;
-                })
-                .catch((error) => {
-                    if (error.response) {
-                        if (error.response.status === 401) {
-                        }
-                    } else if (error.request) {
-                        // console.log(error.request);
-                    } else {
-                        // console.log("Error", error.message);
-                    }
-                    // console.log(error.config);
-                });
-        },
-        save() {
-            let id = this.$store.getters.GET_USER_ID;
-            this.loadingSave = true;
-            this.$store.dispatch("STORE_LOG", {
-                accion: "click-editar-examenes",
-                tabla: "Examenes",
-                id_referencia: this.searchParam,
-                detalle: {
-                    FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-                    detalles: this.itemsSelected,
-                },
-                id_empleado: id,
-            });
-            axios
-                .post(`/api/laboratorio/editar/examenes`, {
-                    IdOrdenLaboratorio: this.searchParam,
-                    examenes: this.itemsSelected,
-                    IdEmpleado: id,
-                })
-                .then(({ data }) => {
-                    this.modalState = false;
-                    this.$emit("update:return", true);
-                    Toast.fire({
-                        icon: "success",
-                        title: data.message,
-                    });
-                })
-                .catch((error) => {
-                    if (error.response) {
-                        if (error.response.status === 401) {
-                        }
-                    } else if (error.request) {
-                        // console.log(error.request);
-                    } else {
-                        // console.log("Error", error.message);
-                    }
-                    // console.log(error.config);
-                })
-                .finally(() => {
-                    this.loadingSave = false;
-                });
-        },
-        add(item) {
-            let index = this.items.indexOf(item);
-            var itemRemovido = this.items.splice(index, 1);
-            this.itemsSelected.push(itemRemovido[0]);
-        },
-        addAll() {
-            this.items.map((item) => {
-                this.itemsSelected.push(item);
-            });
-            this.items = [];
-        },
-        remove(item) {
-            if (
-                item.IdEmpleadoValido === undefined ||
-                item.IdEmpleadoValido === null
-            ) {
-                Swal.fire({
-                    title: "Estas seguro?",
-                    text: "Si hay datos ingresados en este examen, estos se borraran permanentemente!",
-                    icon: "warning",
-                    showCancelButton: true,
-                    confirmButtonColor: "#3085d6",
-                    cancelButtonColor: "#d33",
-                    confirmButtonText: "Si, borrar examen!",
-                    cancelButtonText: "Cancelar",
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        let index = this.itemsSelected.findIndex(
-                            (x) => x.Descripcion === item.Descripcion
-                        );
-                        var itemRemovido = this.itemsSelected.splice(index, 1);
-                        this.items.push(itemRemovido[0]);
-                    }
-                });
-            } else {
-                Toast.fire({
-                    icon: "warning",
-                    title: "Los exámenes validados no pueden ser eliminados",
-                });
+        async findMeta(idOrden) {
+            try {
+                let params = new Object();
+                params.IdOrden = idOrden;
+                params.service = "getMetaEditarExamenes";
+                let { data } = await axios.get(`/lab/common`, { params });
+                this.items = data.examenes;
+                this.form.examenes = data.currents;
+            } catch (error) {
+                this.$toast2('error', error)
             }
         },
+        async save() {
+            try {
+                let { data } = this.form.put(`/lab/orden/${this.form.IdOrden}`);
+                this.close();
+            } catch (error) {
+                this.$toast2('error', error)
+            }
+        },
+        add(item) {
+            this.form.examenes.push(item);
+        },
+        addAll() {
+            this._items.map((item) => {
+                this.form.examenes.push(item);
+            });
+        },
+        async remove(item) {
+            if (!this.isNull(item.IdEmpleadoValido)) return this.$toast2("warning", "No puedes eliminar un examen validado");
+            let { isConfirmed } = await Swal.fire({
+                title: "Estas seguro?",
+                text: "Si hay datos ingresados en este examen, estos se borraran permanentemente!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Si, borrar examen!",
+                cancelButtonText: "Cancelar",
+            });
+            if (!isConfirmed) return;
+            let index = this.form.examenes.findIndex(
+                (x) => x.IdExamenPlantilla === item.IdExamenPlantilla
+            );
+            this.form.examenes.splice(index, 1);
+        },
         removeAll() {
-            this.items = this.itemsSelected;
-            this.itemsSelected = [];
+            this.form.examenes = [];
         },
         close() {
-            this.items = [];
-            this.itemsSelected = [];
-            this.$emit("update:return", false);
-            this.modalState = false;
+            this.form.reset();
+            this.form.clear();
+            this.searchItems = "";
+            this.searchItemsSelected = "";
+            this.showModal = false;
         },
         swalMessage(message, title = "Advertencia!", icon = "warning") {
             Swal.fire({

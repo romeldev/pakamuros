@@ -24,36 +24,31 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/printserver/print','PrintServerController@print');
 
     Route::group(['namespace' => 'Laboratorio'], function () {
-        Route::group(['prefix' => 'laboratorio'], function () {
-            Route::post('orden', 'OrdenLaboratorioController@index');
-            Route::post('orden-recogida/store', 'OrdenRecogidaController@store');
-            Route::post('orden-recogida/recogieron-list', 'OrdenRecogidaController@recogieronList');
-            Route::post('orden/incomplete-list', 'OrdenLaboratorioController@incompleteList');
-            Route::post('orden/store', 'OrdenLaboratorioController@store');
-            Route::post('orden/buscar', 'OrdenLaboratorioController@buscar');
-            Route::post('orden/buscar-previas', 'OrdenLaboratorioController@buscarPrevias');
-            Route::post('orden/eliminar', 'OrdenLaboratorioController@delete');
-            Route::post('orden/completar', 'OrdenLaboratorioController@completarOrden');
-            Route::post('examen/completar', 'OrdenLaboratorioController@completarExamen');
-            //Areas Laboratorio
-            Route::post('areas/listar-select', 'AreaLaboratorioController@listar');
-            //Examenes without pruebas
-            Route::post('examen-plantilla/listar-without-pruebas-por-id-orden', 'ExamenPlantillaController@listarPorIdOrdenLaboratorio');
-            Route::post('examen-plantilla/listar-without-id-orden', 'ExamenPlantillaController@listarSinExamenesDeOrdenLaboratorio');
-            //Actualizar estado impresion
-            Route::post('orden/estado/impreso', 'OrdenLaboratorioController@cambiarEstadoImpresion');
-            //Editar examenes de una orden
-            Route::post('editar/examenes', 'OrdenLaboratorioController@editarExamenes');
-            //Examenes
-            Route::post('orden/examen/validar/{examen}', 'ExamenController@validarExamen');
-            Route::post('orden/examen/verificar/{examen}', 'ExamenController@verificarExamen');
-            //Items de plantilla de examen
-            Route::post('prueba/list-pluck', 'PruebaController@listPluck');
-            //rEPORTES
-            Route::get('reporte/last-eight-week', 'ReportsController@lastEightWeekReport');
-            Route::post('reporte/filtro-examenes-paciente', 'ReportsController@filtroExamenesporPaciente');
-            Route::post('reporte/meses-ordenes-paciente', 'ReportsController@filtrarMesesPorOrdenesPaciente');
-        });
+        // Route::group(['prefix' => 'laboratorio'], function () {
+        //     Route::post('orden', 'OrdenLaboratorioController@index');
+        //     Route::post('orden/incomplete-list', 'OrdenLaboratorioController@incompleteList');
+        //     Route::post('orden/buscar', 'OrdenLaboratorioController@buscar');
+        //     Route::post('orden/completar', 'OrdenLaboratorioController@completarOrden');
+        //     Route::post('examen/completar', 'OrdenLaboratorioController@completarExamen');
+        //     //Areas Laboratorio
+        //     Route::post('areas/listar-select', 'AreaLaboratorioController@listar');
+        //     //Examenes without pruebas
+        //     Route::post('examen-plantilla/listar-without-pruebas-por-id-orden', 'ExamenPlantillaController@listarPorIdOrdenLaboratorio');
+        //     Route::post('examen-plantilla/listar-without-id-orden', 'ExamenPlantillaController@listarSinExamenesDeOrdenLaboratorio');
+        //     //Actualizar estado impresion
+        //     Route::post('orden/estado/impreso', 'OrdenLaboratorioController@cambiarEstadoImpresion');
+        //     //Editar examenes de una orden
+        //     Route::post('editar/examenes', 'OrdenLaboratorioController@editarExamenes');
+        //     //Examenes
+        //     Route::post('orden/examen/validar/{examen}', 'ExamenController@validarExamen');
+        //     Route::post('orden/examen/verificar/{examen}', 'ExamenController@verificarExamen');
+        //     //Items de plantilla de examen
+        //     Route::post('prueba/list-pluck', 'PruebaController@listPluck');
+        //     //rEPORTES
+        //     Route::get('reporte/last-eight-week', 'ReportsController@lastEightWeekReport');
+        //     Route::post('reporte/filtro-examenes-paciente', 'ReportsController@filtroExamenesporPaciente');
+        //     Route::post('reporte/meses-ordenes-paciente', 'ReportsController@filtrarMesesPorOrdenesPaciente');
+        // });
         //Examenes
         Route::post('examen/listar-por-id-orden', 'ExamenController@listarConPruebasPorIdOrdenLaboratorio');
         //recursos
@@ -122,6 +117,4 @@ Route::middleware(['auth:sanctum'])->group(function () {
     include __DIR__ . '/modules_api/ConfiguracionRoute.php';
     include __DIR__ . '/modules_api/ConsultaExternaRoute.php';
     include __DIR__ . '/modules_api/EmergenciaRoute.php';
-
-    include __DIR__ . '/modules_api/AnatomiaPatologicaRoute.php';
 });
