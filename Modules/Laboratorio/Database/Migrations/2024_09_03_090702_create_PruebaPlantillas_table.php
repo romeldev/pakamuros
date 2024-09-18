@@ -16,11 +16,12 @@ class CreatePruebaPlantillasTable extends Migration
      */
     public function up()
     {
+        Schema::dropIfExists('LabPruebaPlantillas');
         Schema::create('LabPruebaPlantillas', function (Blueprint $table) {
             $table->id('IdPruebaPlantilla');
             $table->string('Descripcion');
             $table->integer('Orden');
-            $table->string('CodigoInterno', 50)->unique();
+            $table->string('CodigoInterno')->unique();
             $table->string('Metodo')->nullable();
             $table->string('Medida')->nullable();
             $table->boolean('TieneValorReferencial')->default(false);
