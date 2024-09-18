@@ -155,8 +155,7 @@ export default {
     },
 
     mounted() {
-        console.log('items::'+JSON.stringify(this.items))
-        
+     
     },
 
     computed:{
