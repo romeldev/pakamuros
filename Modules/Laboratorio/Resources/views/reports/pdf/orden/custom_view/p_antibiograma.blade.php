@@ -54,11 +54,11 @@
                     <tr>
                         <td colspan="2">Interpretación/Comentarios: {{ $examen->Comentarios }}</td>
                     </tr>
-                    @if ($examen->empleadoValido != null)
+                    @if ($examen->valido != null)
                         <tr>
                             <td class="text-left border-top-bottom">
                                 <div>
-                                    {{ 'VALIDADO POR: ' . $examen->empleadoValido->ApellidoPaterno . ' ' . $examen->empleadoValido->ApellidoMaterno . ' ' . $examen->empleadoValido->Nombres }}
+                                    {{ 'VALIDADO POR: ' . $examen->valido->FullName }}
                                 </div>
                             </td>
                             <td class="text-left border-top-bottom">
@@ -70,11 +70,11 @@
                             </td>
                         </tr>
                     @endif
-                    @if ($examen->empleadoVerifico != null)
+                    @if ($examen->verifico != null)
                         <tr>
                             <td class="text-left border-top-bottom">
                                 <div>
-                                    {{ 'VERIFICADO POR: ' . $examen->empleadoVerifico->ApellidoPaterno . ' ' . $examen->empleadoVerifico->ApellidoMaterno . ' ' . $examen->empleadoVerifico->Nombres }}
+                                    {{ 'VERIFICADO POR: ' . $examen->verifico->FullName }}
                                 </div>
                             </td>
                             <td class="text-left border-top-bottom">

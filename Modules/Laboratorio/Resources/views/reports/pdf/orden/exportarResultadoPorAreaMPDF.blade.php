@@ -89,11 +89,11 @@
                                 </td>
                             </tr>
                         @endif
-                        @if ($examen->empleadoValido != null)
+                        @if ($examen->valido != null)
                             <tr>
                                 <th colspan="2" class="border-top-bottom text-left">
                                     <div>
-                                        {{ 'VALIDADO POR: ' . $examen->empleadoValido->ApellidoPaterno . ' ' . $examen->empleadoValido->ApellidoMaterno . ' ' . $examen->empleadoValido->Nombres }}
+                                        {{ 'VALIDADO POR: ' . $examen->valido->FullName }}
                                     </div>
                                 </th>
                                 <th colspan="2" class="border-top-bottom text-left">
@@ -105,11 +105,11 @@
                                 </th>
                             </tr>
                         @endif
-                        @if ($examen->empleadoVerifico != null)
+                        @if ($examen->verifico != null)
                             <tr>
                                 <th colspan="2" class="border-top-bottom text-left">
                                     <div>
-                                        {{ 'VERIFICADO POR: ' . $examen->empleadoVerifico->ApellidoPaterno . ' ' . $examen->empleadoVerifico->ApellidoMaterno . ' ' . $examen->empleadoVerifico->Nombres }}
+                                        {{ 'VERIFICADO POR: ' . $examen->verifico->FullName }}
                                     </div>
                                 </th>
                                 <th colspan="2" class="border-top-bottom text-left">

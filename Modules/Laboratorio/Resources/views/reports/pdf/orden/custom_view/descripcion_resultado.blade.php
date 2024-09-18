@@ -87,11 +87,11 @@
                         </th>
                     </tr>
                 @endif
-                @if ($plantilla->empleadoVerifico != null)
+                @if ($plantilla->valido != null)
                     <tr>
                         <th colspan="2" class="border-top-bottom text-left">
                             <div>
-                                {{ 'VERIFICADO POR: ' . $plantilla->empleadoVerifico->ApellidoPaterno . ' ' . $plantilla->empleadoVerifico->ApellidoMaterno . ' ' . $plantilla->empleadoVerifico->Nombres }}
+                                {{ 'VERIFICADO POR: ' . $plantilla->valido->FullName }}
                             </div>
                         </th>
                         <th colspan="2" class="border-top-bottom text-left">

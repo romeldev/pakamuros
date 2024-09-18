@@ -16,7 +16,6 @@ class CreatePruebaPlantillasTable extends Migration
      */
     public function up()
     {
-        Schema::dropIfExists('LabPruebaPlantillas');
         Schema::create('LabPruebaPlantillas', function (Blueprint $table) {
             $table->id('IdPruebaPlantilla');
             $table->string('Descripcion');
