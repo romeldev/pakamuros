@@ -37,6 +37,11 @@
                         {{ item.EnUso ? 'Si' : 'No' }}
                     </v-chip>
                 </template>
+                <template #Estado="{ item }">
+                    <v-chip :color="item.Estado ? 'primary' : 'error'" x-small outlined>
+                        {{ item.Estado ? 'ACTIVO' : 'INACTIVO' }}
+                    </v-chip>
+                </template>
                 <template #ExamenesPlantillas="{ item }">
                     <template v-if="item.ExamenesPlantillas.length > 0">
                         <v-chip v-for="(row, index) in item.ExamenesPlantillas" :key="index" class="mr-2" x-small
@@ -80,6 +85,7 @@ export default {
             { text: "Datos seleccionables", value: "DatosCombo" },
             { text: "Método", value: "Metodo" },
             { text: "EnUso", value: "EnUso" },
+            { text: "Estado", value: "Estado" },
             { text: "ExamenesPlantillas", value: "ExamenesPlantillas" },
             { text: "Actions", value: "actions" },
         ]

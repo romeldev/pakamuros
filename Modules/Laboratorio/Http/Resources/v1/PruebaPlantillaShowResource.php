@@ -29,6 +29,7 @@ class PruebaPlantillaShowResource extends JsonResource
             "DatosCombo" => $this->DatosCombo,
             "TieneValRefDet" => $this->TieneValRefDet,
             "ValRefDet" => $this->ValRefDet,
+            'Estado' => $this->Estado,
             'ClaveInterfazado' => $this->ClaveInterfazado,
             'CodigoInterno' => $this->CodigoInterno,
         ];

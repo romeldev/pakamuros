@@ -5,6 +5,7 @@ namespace Modules\Laboratorio\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Laboratorio\Models\v1\ExamenPlantilla;
+use Modules\Laboratorio\Models\v1\PruebaPlantilla;
 
 class CargaFua extends Model
 {
@@ -15,9 +16,10 @@ class CargaFua extends Model
     protected $fillable = [
         'IdExamenPlantilla',
         'IdPrueba',
-        'OrdenFua',        
+        'OrdenFua',
         'MuestraResultado',
         'Estado',
+        'IdPruebaPlantilla'
     ];
 
     protected $casts = [
@@ -27,30 +29,36 @@ class CargaFua extends Model
         'OrdenFua'=>'integer',
         'Estado' => 'boolean',
         'MuestraResultado' => 'boolean',
-    ];  
-    
+        'IdPruebaPlantilla'=>'integer'
+    ];
+
     public function ExamenPlantilla(){
         return $this->hasOne(ExamenPlantilla::class,'IdExamenPlantilla','IdExamenPlantilla')->withDefault();
     }
 
-    public function VPruebas(){
-        return $this->hasOne(VPruebas::class,'IdPrueba','IdPrueba')->withDefault();
+    public function PruebaPlantilla(){
+        return $this->belongsTo(PruebaPlantilla::class,'IdPruebaPlantilla','IdPruebaPlantilla');
     }
 
-    public function saveData($request){        
+    // public function VPruebas(){
+    //     return $this->hasOne(VPruebas::class,'IdPrueba','IdPrueba')->withDefault();
+    // }
+
+    public function saveData($request){
 
         $this->IdExamenPlantilla=$request->IdExamenPlantilla;
         $this->IdPrueba=$request->IdPrueba;
-        $this->OrdenFua=$request->OrdenFua;        
+        $this->IdPruebaPlantilla=$request->IdPruebaPlantilla;
+        $this->OrdenFua=$request->OrdenFua;
         $this->MuestraResultado=$request->MuestraResultado;
         $this->Estado=$request->Estado;
-        
-        $this->save();   
+
+        $this->save();
         return $this;
     }
 
-    public function deleteData(){        
+    public function deleteData(){
         return $this->delete();
     }
-    
+
 }

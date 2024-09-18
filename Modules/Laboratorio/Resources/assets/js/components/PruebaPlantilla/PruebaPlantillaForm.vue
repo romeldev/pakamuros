@@ -9,9 +9,12 @@
                             <v-text-field label="Descripción" hide-details="auto" v-model="form.Descripcion"
                                 :loading="form.busy" :error-messages="form.errors.get('Descripcion')" outlined dense />
                         </v-col>
-                        <v-col cols="12" md="4">
+                        <v-col cols="12" md="2">
                             <v-text-field label="Método" hide-details="auto" v-model="form.Metodo" :loading="form.busy"
                                 :error-messages="form.errors.get('Metodo')" outlined dense />
+                        </v-col>
+                        <v-col cols="12" md="2">
+                            <VueSwitch labelFalse="Inactivo" labelTrue="Activo" v-model="form.Estado" />
                         </v-col>
                         <v-col cols="12" md="3">
                             <v-select label="Tipo Respuesta" hide-details="auto" :items="tiposCampo"
@@ -152,6 +155,8 @@
 </template>
 
 <script>
+import VueSwitch from '../../../../../../../resources/js/components/common/VueSwitch.vue';
+
 export default {
     data: () => ({
         title: "FORMULARIO DE PRUEBA",
@@ -165,6 +170,7 @@ export default {
             Metodo: null,
             Medida: null,
             Orden: 1,
+            Estado: true,
             TieneValorReferencial: false,
             TipoValorReferencial: null,
             MinimoValorReferencial: null,

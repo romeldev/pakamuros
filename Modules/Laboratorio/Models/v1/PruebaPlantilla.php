@@ -21,6 +21,7 @@ class PruebaPlantilla extends  ModelBase
         'MinimoValorReferencial',
         'MaximoValorReferencial',
         'Metodo',
+        'Estado',
         'TipoCampo',
         'DatosCombo',
         'TieneValRefDet',
@@ -38,6 +39,7 @@ class PruebaPlantilla extends  ModelBase
         'MinimoValorReferencial' => 'double',
         'MaximoValorReferencial' => 'double',
         'TieneValRefDet' => 'boolean',
+        'Estado' => 'boolean',
         'ValRefDet' => 'array',
     ];
 
@@ -53,7 +55,8 @@ class PruebaPlantilla extends  ModelBase
         return $query->whereRaw("Descripcion COLLATE Latin1_General_CI_AI LIKE ?", ["$description"]);
     }
 
-    public function examenesPlantillas(){
+    public function examenesPlantillas()
+    {
         return $this->belongsToMany(ExamenPlantilla::class, 'LabExamenPlantillaPruebaPlantilla', 'IdPruebaPlantilla', 'IdExamenPlantilla');
     }
 
@@ -64,10 +67,11 @@ class PruebaPlantilla extends  ModelBase
 
     public function scopeDisplaySelect()
     {
-        return $this->get()->map(function ($item) {
+        return $this->orderBy('Descripcion')->get()->map(function ($item) {
             return [
-                'value' => $item->IdPrueba,
-                'text' => $item->Descripcion
+                'value' => $item->IdPruebaPlantilla,
+                'text' => $item->Descripcion,
+                'disabled' => !$item->Estado,
             ];
         });
     }
@@ -119,6 +123,7 @@ class PruebaPlantilla extends  ModelBase
         $this->DatosCombo = $data['DatosCombo'];
         $this->TieneValRefDet = $data['TieneValRefDet'] ?? false;
         $this->ValRefDet = $data['ValRefDet'];
+        $this->Estado = $data['Estado'];
         $this->ClaveInterfazado = $data['ClaveInterfazado'];
         $this->CodigoInterno = $data['CodigoInterno'];
         $action = 'Registrar';

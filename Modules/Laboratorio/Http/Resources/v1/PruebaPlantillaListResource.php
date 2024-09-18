@@ -34,6 +34,7 @@ class PruebaPlantillaListResource extends JsonResource
             "ValRefDet" => $this->ValRefDet,
             'ClaveInterfazado' => $this->ClaveInterfazado,
             'CodigoInterno' => $this->CodigoInterno,
+            'Estado' => $this->Estado,
             'EnUso' => $examenesPlantillas->count() > 0,
             'ExamenesPlantillas' => $examenesPlantillas->map(function ($item) {
                 return $item->Descripcion;
