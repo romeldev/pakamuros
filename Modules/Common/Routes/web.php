@@ -193,6 +193,6 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')
      ->parameters(['factcatalogopaquete' => 'factCatalogoPaquete']);
 
-     Route::apiResource('/nuevonuevo','NuevoNuevoController')
-     ->parameters(['nuevonuevo' => 'nuevonuevo']);
+    //  Route::apiResource('/nuevonuevo','NuevoNuevoController')
+    //  ->parameters(['nuevonuevo' => 'nuevonuevo']);
 });
