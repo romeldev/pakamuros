@@ -75,60 +75,17 @@ class ArchiveroHCController extends Controller
             'IdEmpleado' => 'required',
             'IdServicio' => $request->check  ? 'nullable' : 'required'
         ]);
-        $result = array();
+        
         DB::connection('sigh')->beginTransaction();
         try {
-            if ($request->check) {
-                $result = $this->insertAllServices($request);
-            }else {
-                foreach($request->IdServicio as $servicio){
-                    $data = ArchiveroServicio::create([
-                        'IdEmpleado'    => $request->IdEmpleado,
-                        'IdServicio'    => $servicio
-                    ]);
-                    $nombreServicio = Consultorio::find($servicio)->Nombre;
-                    $result[] = [
-                        'IdArchivero' => $data->IdArchivero,
-                        'IdEmpleado' => $data->IdEmpleado,
-                        'IdServicio' => $servicio,
-                        'servicioNombre' => $nombreServicio,
-                    ];
-                }
-            }
+            $result = (new ArchiveroServicio())->saveData($request);
+
             DB::connection('sigh')->commit();
             return  response()->json($result);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e, 500);
         }
-    }
-
-    public function insertAllServices(Request $request){
-        $result = array();
-        $servicios = Consultorio::where('idEstado',1) // traigo los servicios de acuerdo al tipo de servicio seleccionado
-                                    ->when($request->IdTipoServicio, function($q, $value){
-                                        $q->where('IdTipoServicio',$value);
-                                    })
-                                    ->select('IdServicio','Nombre')->get();
-
-        $idsServicios = $servicios->pluck('IdServicio')->toArray();
-        $serviciosAsignados = ArchiveroServicio::where('IdEmpleado',$request->IdEmpleado) // busco si tiene servicios ya asignados
-                                                ->whereIn('IdServicio',$idsServicios)->get();
-        foreach ($servicios as $servicio) {
-            if (!$serviciosAsignados->contains('IdServicio', $servicio->IdServicio)) { // si no está en los servicios asignados los registro
-                $data = ArchiveroServicio::create([
-                    'IdEmpleado'    => $request->IdEmpleado,
-                    'IdServicio'    => $servicio->IdServicio
-                ]);
-                $result[] = [
-                    'IdArchivero' => $data->IdArchivero,
-                    'IdEmpleado' => $data->IdEmpleado,
-                    'IdServicio' => $data->IdServicio,
-                    'servicioNombre' => $servicio->Nombre,
-                ];
-            }
-        }
-        return $result;
     }
 
     public function destroy(Request $request)
