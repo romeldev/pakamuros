@@ -79,8 +79,6 @@ class CreatePruebaPlantillasTable extends Migration
                 'Adicional' => $record->Adicional,
                 'ClaveInterfazado' => $record->ClaveInterfazado,
                 'IdPruebaMigrada' => $record->IdPrueba,
-                'created_at' => now(),
-                'updated_at' => now(),
             ];
             DB::table('LabPruebaPlantillas')->insert($new);
         }
