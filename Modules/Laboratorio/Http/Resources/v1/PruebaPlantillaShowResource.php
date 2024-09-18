@@ -15,7 +15,7 @@ class PruebaPlantillaShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "IdPrueba" => $this->IdPrueba,
+            "IdPruebaPlantilla" => $this->IdPruebaPlantilla,
             "Descripcion" => $this->Descripcion,
             "Metodo" => $this->Metodo,
             "Medida" => $this->Medida,
@@ -27,9 +27,8 @@ class PruebaPlantillaShowResource extends JsonResource
             "TipoCampo" => $this->TipoCampo,
             'TipoCampoText' => $this->TipoCampoText,
             "DatosCombo" => $this->DatosCombo,
-            "ClaveP" => $this->clave_p,
-            "TieneValRefDet" => $this->tiene_val_ref_det,
-            "ValRefDet" => $this->val_ref_det,
+            "TieneValRefDet" => $this->TieneValRefDet,
+            "ValRefDet" => $this->ValRefDet,
             'ClaveInterfazado' => $this->ClaveInterfazado,
             'CodigoInterno' => $this->CodigoInterno,
         ];

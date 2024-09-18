@@ -6,7 +6,7 @@ use App\Models\ModelBase;
 
 class ExamenPlantilla extends ModelBase
 {
-    protected $table = 'ExamenPlantillas';
+    protected $table = 'SISJAEN.dbo.ExamenPlantillas';
     protected $primaryKey = 'IdExamenPlantilla';
     public $timestamps = false;
 

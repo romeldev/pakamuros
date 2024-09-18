@@ -1,13 +1,13 @@
 <template>
     <v-row justify="center">
-        <v-dialog v-model="modalState" persistent :max-width="recogieron.length > 0 ? '80vw' : '60vw'">
+        <v-dialog v-model="showModal" persistent :max-width="recogieron.length > 0 ? '80vw' : '60vw'">
             <v-card>
                 <v-card-text>
                     <v-row>
                         <v-col :cols="recogieron.length > 0 ? '7' : '12'">
                             <v-card-title>Registro de persona que recoge los resultados
                             </v-card-title>
-                            <v-tabs v-model="tab" @change="initialForm()">
+                            <v-tabs v-model="tab" @change="clearForm()">
                                 <v-tab key="0">EXTERNO</v-tab>
                                 <v-tab key="1">PERSONAL HOSPITALARIO</v-tab>
                                 <v-tab key="2">PACIENTE</v-tab>
@@ -16,21 +16,21 @@
                                         <v-row>
                                             <v-col cols="12">
                                                 <v-text-field class="form-control my-0 py-0" label="Apellido y Nombres"
-                                                    v-model="persona.apell_nom"></v-text-field>
+                                                    v-model="form.apell_nom"></v-text-field>
                                             </v-col>
                                             <v-col cols="3">
-                                                <v-select v-model="persona.tipo_persona" dense solo hide-details single-line
-                                                    :items="personal_types" label="Tipo Personal" item-text="descripcion"
-                                                    item-value="id"></v-select>
+                                                <v-select v-model="form.tipo_persona" dense solo hide-details
+                                                    single-line :items="personal_types" label="Tipo Personal"
+                                                    item-text="descripcion" item-value="id"></v-select>
                                             </v-col>
                                             <v-col cols="3">
-                                                <v-select v-model="persona.tipo_doc" dense solo hide-details single-line
+                                                <v-select v-model="form.tipo_doc" dense solo hide-details single-line
                                                     :items="doc_types" label="Tipo Documento" item-text="descripcion"
                                                     item-value="id"></v-select>
                                             </v-col>
                                             <v-col cols="6">
-                                                <v-text-field class="my-0 py-0" label="N° Documento" required type="number"
-                                                    :rules="rules" v-model="persona.nro_doc"></v-text-field>
+                                                <v-text-field class="my-0 py-0" label="N° Documento" required
+                                                    type="number" :rules="rules" v-model="form.nro_doc"></v-text-field>
                                             </v-col>
                                         </v-row>
                                     </v-card-text>
@@ -38,13 +38,14 @@
                                 <v-tab-item key="1">
                                     <v-col class="py-0" cols="12">
                                         <v-autocomplete dense filled clearable label="Personal hospitalario"
-                                            v-model="personalSelected" :items="personal" return-object class="px-0 py-0">
+                                            v-model="personalSelected" :items="personal" return-object
+                                            class="px-0 py-0">
                                         </v-autocomplete>
                                     </v-col>
                                 </v-tab-item>
                                 <v-tab-item key="2">
                                     <v-col class="py-0" cols="12">
-                                        <v-autocomplete v-model="paciente" :items="pacientes" :loading="isLoading"
+                                        <v-autocomplete v-model="paciente" :items="pacientes" :loading="form.busy"
                                             :search-input.sync="searchP" hide-no-data item-text="ApellidosNombres"
                                             item-value="DNI" label="Pacientes"
                                             placeholder="Ingresa apellidos y nombres para buscar"
@@ -98,21 +99,18 @@
 <script>
 import { mapGetters, mapActions } from "vuex";
 export default {
-    props: {
-        showModal: { type: Boolean, default: false },
-        ordenId: { type: Number / String },
-        return: { type: Boolean, default: false },
-    },
     data: () => ({
+        api: "/lab/orden-recoge",
         tab: 1,
-        isLoading: false,
-        persona: {
-            apell_nom: "",
+        showModal: false,
+        ordenId: null,
+        form: new Form({
+            apell_nom: null,
             tipo_doc: "DNI",
-            nro_doc: "",
-            id_empleado: "",
+            nro_doc: null,
+            id_empleado: null,
             tipo_persona: "EXTERNO",
-        },
+        }),
         doc_types: [
             { id: "DNI", descripcion: "DNI" },
             { id: "CEDULA", descripcion: "CEDULA" },
@@ -121,69 +119,35 @@ export default {
             { id: "EXTERNO", descripcion: "EXTERNO" },
             { id: "HOSPITALARIO", descripcion: "HOSPITALARIO" },
         ],
-        entries: [],
+        pacientesRaw: [],
         paciente: null,
         searchP: null,
         descriptionLimit: 40,
         rules: [(v) => (v && v.length >= 8) || "Debe tener 8 dígitos como mínimo"],
         personalSelected: null,
-        errors: null,
         recogieron: [],
     }),
     watch: {
-        ...mapGetters({
-            personal: "GET_EMPLEADOS",
-        }),
-        modalState(val) {
-            if (val === true) {
-                this.initialForm();
-                this.searchRecogieron();
+        searchP: async function (val) {
+            if (this.pacientesRaw.length > 0) return;
+            if (this.form.busy) return;
+            this.form.busy = true;
+            try {
+                let { data } = await axios.post(`/api/paciente/listar-all-select`);
+                this.pacientesRaw = data.personal;
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                this.form.busy = false;
             }
-        },
-        paciente(val) {
-            if (val) {
-                this.persona.id_orden = this.ordenId;
-                this.persona.apell_nom = val.ApellidosNombres;
-                this.persona.tipo_doc = "DNI";
-                this.persona.nro_doc = val.DNI;
-                this.persona.tipo_persona = "PACIENTE";
-            } else {
-                this.initialForm();
-            }
-        },
-        searchP(val) {
-            if (this.pacientes.length > 0) return;
-
-            // Items have already been requested
-            if (this.isLoading) return;
-
-            this.isLoading = true;
-            axios
-                .post(`/api/paciente/listar-all-select`)
-                .then(({ data }) => {
-                    if (data.message == "OK") {
-                        this.entries = data.personal;
-                    } else {
-                        this.swalMessage(data.message);
-                    }
-                })
-                .finally(() => (this.isLoading = false));
         },
     },
     computed: {
         ...mapGetters({
             personal: "GET_EMPLEADOS",
         }),
-        modalState: {
-            get() {
-                return this.showModal;
-            },
-            set(val) {
-                this.$emit("update:showModal", val);
-            },
-        },
         pacientes() {
-            return this.entries.map((entry) => {
+            return this.pacientesRaw.map((entry) => {
                 const ApellidosNombres =
                     entry.ApellidosNombres.length > this.descriptionLimit
                         ? entry.ApellidosNombres.slice(0, this.descriptionLimit) + "..."
@@ -200,35 +164,36 @@ export default {
         ...mapActions({
             fetchEmpleados: "FETCH_EMPLEADOS",
         }),
-        initialForm() {
-            this.persona = {
-                id_orden: null,
-                apell_nom: "",
-                id_empleado: null,
-                tipo_doc: "DNI",
-                nro_doc: "",
-                tipo_persona: "EXTERNO",
-            };
+        clearForm() {
+            this.form.reset();
+            this.form.clear();
+            this.recogieron = [];
+            this.personalSelected = null;
             this.paciente = null;
             this.searchP = null;
-            //
+            this.tab = 1;
+        },
+        async openForm(ordenId) {
+            this.ordenId = ordenId;
+            this.showModal = true;
+            this.searchRecogieron();
         },
         addPersona() {
             const id = this.$store.getters.GET_USER_ID;
-            this.persona.id_empleado = id;
+            this.form.id_empleado = id;
             if (this.personalSelected) {
-                this.persona.id_orden = this.ordenId;
-                this.persona.apell_nom = this.personalSelected.text;
-                this.persona.tipo_doc = "DNI";
-                this.persona.nro_doc = this.personalSelected.dni;
-                this.persona.tipo_persona = "HOSPITALARIO";
+                this.form.id_orden = this.ordenId;
+                this.form.apell_nom = this.personalSelected.text;
+                this.form.tipo_doc = "DNI";
+                this.form.nro_doc = this.personalSelected.dni;
+                this.form.tipo_persona = "HOSPITALARIO";
                 this.save();
             } else if (
-                this.persona.apell_nom.length > 0 &&
-                this.persona.nro_doc.length > 0
+                this.form.apell_nom.length > 0 &&
+                this.form.nro_doc.length > 0
             ) {
-                this.persona.id_orden = this.ordenId;
-                this.persona.apell_nom = this.persona.apell_nom.toUpperCase();
+                this.form.id_orden = this.ordenId;
+                this.form.apell_nom = this.form.apell_nom.toUpperCase();
                 this.save();
             } else {
                 this.swalMessage(
@@ -237,77 +202,26 @@ export default {
             }
         },
         async searchRecogieron() {
-            axios
-                .post(`/api/laboratorio/orden-recogida/recogieron-list`, {
-                    ordenId: this.ordenId,
-                })
-                .then(({ data }) => {
-                    if (data.status == 200) {
-                        this.recogieron = data.recogieron;
-                    }
-                });
+            try {
+                let params = { ordenId: this.ordenId };
+                let { data } = await axios.get(this.api, { params });
+                this.recogieron = data;
+            } catch (error) {
+                this.$toast2('error', error)
+            }
         },
-        save() {
-            axios
-                .post("/api/laboratorio/orden-recogida/store", this.persona)
-                .then(({ data }) => {
-                    if (data.status == "200") {
-                        Toast.fire({
-                            icon: "success",
-                            title: data.message,
-                        });
-                        this.cambiarEstadoImpresion();
-                        window.open(
-                            `/laboratorio/orden/resultado/exportar/${this.ordenId}`,
-                            "_blank"
-                        );
-                        this.close();
-                    }
-                })
-                .catch((error) => {
-                    Toast.fire({
-                        icon: "error",
-                        title: error.response.data.message,
-                    });
-                    if (error.response.status == 422) {
-                        //console.log(errors);
-                        this.errors = error.response.data.errors;
-                    } else {
-                        this.close();
-                    }
-                    // console.log(error.config);
-                });
-        },
-        cambiarEstadoImpresion() {
-            this.loading = true;
-            //Empleado
-            let id = this.$store.getters.GET_USER_ID;
-            axios
-                .post(`/api/laboratorio/orden/estado/impreso`, {
-                    IdOrdenLaboratorio: this.ordenId,
-                    IdEmpleado: id,
-                })
-                .then(({ data }) => {
-                })
-                .catch((error) => {
-                    if (error.response) {
-                        if (error.response.status === 401) {
-                        }
-                    } else if (error.request) {
-                        // console.log(error.request);
-                    } else {
-                        // console.log("Error", error.message);
-                    }
-                    // console.log(error.config);
-                })
-                .finally(() => {
-                });
+        async save() {
+            try {
+                await this.form.post(this.api);
+                window.open(`/lab/orden/export/${this.ordenId}?onlyview=0`, "_blank");
+                this.close();
+            } catch (error) {
+                this.$toast2('error', error)
+            }
         },
         close() {
-            this.$emit("update:showModal", false);
-            this.personalSelected = null;
-            this.tab = 1;
-            this.initialForm();
+            this.clearForm();
+            this.showModal = false;
         },
         swalMessage(message, title = "Advertencia!", icon = "warning") {
             Swal.fire({

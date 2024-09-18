@@ -319,6 +319,7 @@
 import ModalOrdenesPrevias from "./ModalOrdenesPrevias.vue";
 import ExamenesForm from "./FormularioExamenes.vue";
 import { mapActions, mapGetters, mapState } from "vuex";
+import ParametroFormVue from '../../../../../../General/Resources/assets/js/components/Parametro/ParametroForm.vue';
 export default {
     components: {
         ModalOrdenesPrevias,
@@ -568,9 +569,12 @@ export default {
         async buscarOrdenesPrevias(automatic) {
             if (!automatic) return;
             try {
-                let { data } = await axios.post(`/api/laboratorio/orden/buscar-previas`, { paciente: this.paciente });
-                if (data.message != "OK") return;
-                this.ordenesPrevias = data.resultado;
+                let params = {
+                    service: "buscarPrevias",
+                    ...this.paciente.data(),
+                }
+                let { data } = await axios.get(`/lab/common`, { params });
+                this.ordenesPrevias = data;
                 this.dialogoBusquedaOrdenesPrevias = this.ordenesPrevias.length > 0;
             } catch (error) {
                 this.$toast2('error', error)

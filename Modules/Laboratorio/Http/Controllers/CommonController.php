@@ -91,7 +91,11 @@ class CommonController extends Controller
         $records = Examen::where('IdAreaLaboratorio', $request->IdArea)
             ->haventParent()
             ->where('IdOrdenLaboratorio', $request->IdOrden)
-            ->with(['Pruebas', 'Childs.Pruebas', 'Plantilla', 'Valido' => function ($query) {
+            ->with([
+                'Pruebas',
+                'Childs.Pruebas.Plantilla',
+                'Plantilla',
+                'Valido' => function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])
             ->orderBy('prioridad', 'DESC')
@@ -140,5 +144,32 @@ class CommonController extends Controller
             ->where('e.IdOrdenLaboratorio', $request->IdOrden)
             ->get();
         return response()->json($meta);
+    }
+
+    public function buscarPrevias(Request $request)
+    {
+        $idPaciente = (int) $request['IdPaciente'];
+        $NroHistoriaClinica = (int) $request['NroHistoriaClinica'];
+        $NroDocumento = (int) $request['NroDocumento'];
+        $ApellidosNombres = $request['ApellidosNombres'];
+
+        $condition = " ";
+        if ($idPaciente !== 0) {
+            $condition = $condition . "IdPaciente = '$idPaciente' or ";
+        }
+        if ($NroHistoriaClinica !== 0) {
+            $condition = $condition . "NroHistoriaClinica = '$NroHistoriaClinica' or ";
+        }
+        if ($NroDocumento !== 0) {
+            $condition = $condition . "NroDocumento = '$NroDocumento' or ";
+        }
+
+        $condition = $condition . "ApellidosNombres = '$ApellidosNombres'";
+
+        $resultado = Orden::whereRaw("OrdenesLaboratorio.FechaCreacion >= DATEADD(day, -1, GETDATE()) AND (" . $condition . ")")
+            ->withCount('customviews')
+            ->orderBy('FechaCreacion', 'desc')
+            ->get();
+        return response()->json($resultado);
     }
 }

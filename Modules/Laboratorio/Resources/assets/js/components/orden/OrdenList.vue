@@ -105,7 +105,7 @@
                 <template #actions="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small>
+                            <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small :loading="form.busy">
                                 Acciones
                                 <v-icon right>
                                     mdi-arrow-down-drop-circle-outline
@@ -164,7 +164,7 @@
         <ModalEditarExamenes ref="editExamns" />
         <DialogTipoReporte :parametro="idOrdenSelected" :lista="areas" :showDialog.sync="reportByArea" />
         <DialogCustomReports :parametro="idOrdenSelected" :lista="customViews" :showDialog.sync="reportByCustomView" />
-        <FormPersonaRecogio :showModal.sync="showFormPersonaRecoge" :ordenId="idOrdenSelected" />
+        <FormPersonaRecogio ref="personaRecoge" />
         <PDFDialog ref="pdfDialog"></PDFDialog>
         <ModalAsociarPago ref="asociarPago" />
     </v-card>
@@ -191,7 +191,6 @@ export default {
         icon: "gif-jeringuilla",
         apiUrl: "/lab/orden",
         showModalEditarExamenes: false,
-        showFormPersonaRecoge: false,
         reportByCustomView: false,
         realizoCambios: false,
         searchParam: null,
@@ -293,12 +292,11 @@ export default {
             });
         },
         verReporte(item) {
-            let url = `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}?onlyview=1`;
+            let url = `${this.apiUrl}/export/${item.IdOrdenLaboratorio}?onlyview=1`;
             this.$refs.pdfDialog.openForm(url);
         },
         downloadInformePaciente(item) {
-            this.showFormPersonaRecoge = true;
-            this.idOrdenSelected = item.IdOrdenLaboratorio;
+            this.$refs.personaRecoge.openForm(item.IdOrdenLaboratorio);
         },
         displayReportByCustomViews({ CustomViews, IdOrdenLaboratorio }) {
             this.customViews = CustomViews;
@@ -354,14 +352,14 @@ export default {
                     },
                     id_empleado: id,
                 });
-                let { data } = await axios.delete(`/lab/orden/${orden.IdOrdenLaboratorio}`);
+                let { data } = await this.form.delete(`${this.apiUrl}/${orden.IdOrdenLaboratorio}`);
             } catch (error) {
                 this.$toast2("error", error);
             } finally {
                 this.loading = false;
             }
         },
-        echoAction({ action, orden, message }) {
+        echoAction({ action, orden, message, userId }) {
             if (!this.matchFilter(orden)) return;
             let foundIndex = null;
             let customToast = Toastr;
@@ -403,7 +401,24 @@ export default {
                     customToast.success(message);
                     break;
                 case "EditarExamenes":
-
+                    let id = this.$store.getters.GET_USER_ID;
+                    // if (userId == id) break;
+                    Swal.fire({
+                        title: "Mensaje informativo",
+                        text: message + " ¿Desea revisar la orden?",
+                        icon: "info",
+                        showCancelButton: true,
+                        confirmButtonColor: "#3085d6",
+                        cancelButtonColor: "#d33",
+                        confirmButtonText: "Si",
+                        cancelButtonText: "Ignorar",
+                    }).then(({ isConfirmed }) => {
+                        if (!isConfirmed) return;
+                        let params = new Object();
+                        params.name = "laboratorio.orden.resultados";
+                        params.params = { IdOrden: orden.IdOrdenLaboratorio };
+                        this.$router.push(params);
+                    });
                     break;
                 case "Eliminar":
                     customToast.error(message);

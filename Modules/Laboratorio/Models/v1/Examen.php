@@ -50,7 +50,23 @@ class Examen extends ModelBase
 
     public function scopeHaventParent($query)
     {
-        return $query->whereNull('examen_id');
+        return $query->whereNull('Examenes.examen_id');
+    }
+
+    public function scopeHaventCustomView($query)
+    {
+        return $query->whereNull('Examenes.custom_view');
+    }
+
+    public function scopeHaveCustomView($query)
+    {
+        return $query->whereNotNull('Examenes.custom_view');
+    }
+
+    public function scopeHaventConfidenciales($query)
+    {
+        return $query->join('ExamenPlantillas as plantilla', 'plantilla.IdExamenPlantilla', 'Examenes.clave_e')
+            ->where('plantilla.Confidencial', false);
     }
 
     public function scopeOrdered($query)
@@ -75,7 +91,7 @@ class Examen extends ModelBase
 
     public function pruebas()
     {
-        return $this->hasMany(Prueba::class, 'IdExamen', 'IdExamen')->orderBy('Orden', 'desc');
+        return $this->hasMany(Prueba::class, 'IdExamen', 'IdExamen')->orderBy('Orden', 'asc');
     }
 
     public function registro()
@@ -94,6 +110,12 @@ class Examen extends ModelBase
     }
 
     public function childs()
+    {
+        return $this->hasMany(Examen::class, 'examen_id')->Ordered();
+    }
+
+    //deprecated
+    public function subexamenes()
     {
         return $this->hasMany(Examen::class, 'examen_id')->Ordered();
     }
