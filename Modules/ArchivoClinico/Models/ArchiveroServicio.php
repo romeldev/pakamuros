@@ -54,28 +54,33 @@ class ArchiveroServicio extends ModelSIGH
 
     public function insertAllServices($request){
         $result = array();
-        $servicios = Consultorio::where('idEstado',1) // traigo los servicios de acuerdo al tipo de servicio seleccionado
+        $serviciosAsignados = ArchiveroServicio::where('IdEmpleado',$request->IdEmpleado)
+                                                ->when($request->IdTipoServicio, function($q,  $value){
+                                                    $q->with(['servicio' => function($q) use($value){
+                                                        $q->where('IdTipoServicio',$value);
+                                                    }]);
+                                                })
+                                                ->pluck('IdServicio');
+
+        $servicios = Consultorio::where('idEstado',1)
                                     ->when($request->IdTipoServicio, function($q, $value){
                                         $q->where('IdTipoServicio',$value);
                                     })
+                                    ->whereNotIn('IdServicio',$serviciosAsignados)
                                     ->select('IdServicio','Nombre')->get();
 
-        $idsServicios = $servicios->pluck('IdServicio')->toArray();
-        $serviciosAsignados = ArchiveroServicio::where('IdEmpleado',$request->IdEmpleado) // busco si tiene servicios ya asignados
-                                                ->whereIn('IdServicio',$idsServicios)->get();
         foreach ($servicios as $servicio) {
-            if (!$serviciosAsignados->contains('IdServicio', $servicio->IdServicio)) { // si no está en los servicios asignados los registro
-                $data = ArchiveroServicio::create([
-                    'IdEmpleado'    => $request->IdEmpleado,
-                    'IdServicio'    => $servicio->IdServicio
-                ]);
-                $result[] = [
-                    'IdArchivero' => $data->IdArchivero,
-                    'IdEmpleado' => $data->IdEmpleado,
-                    'IdServicio' => $data->IdServicio,
-                    'servicioNombre' => $servicio->Nombre,
-                ];
-            }
+
+            $data = ArchiveroServicio::create([
+                'IdEmpleado'    => $request->IdEmpleado,
+                'IdServicio'    => $servicio->IdServicio
+            ]);
+            $result[] = [
+                'IdArchivero' => $data->IdArchivero,
+                'IdEmpleado' => $data->IdEmpleado,
+                'IdServicio' => $data->IdServicio,
+                'servicioNombre' => $servicio->Nombre,
+            ];
         }
         return $result;
     }
