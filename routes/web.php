@@ -43,17 +43,17 @@ Route::get('numberformat', function () {
 //Route::get('mantenimiento/prestacion-sis', 'Mantenimiento\PrestacionSisController@clonar');
 
 //Laboratorio
-Route::group(['prefix' => 'laboratorio', 'namespace' => 'Laboratorio'], function () {
-    Route::get('orden/resultado/consolidado/{idcuenta}', 'OrdenLaboratorioController@ExportByCuenta')->middleware('auth');
-    Route::get('orden/resultado/exportar/{orden}', 'OrdenLaboratorioController@ExportPDF')->middleware('auth');
-    Route::get('orden/resultado/exportar/{orden}/{area}', 'OrdenLaboratorioController@ExportPDFPorArea')->middleware('auth');
-    Route::get('orden/resultado/custom-reports', 'OrdenLaboratorioController@CustomReports')->middleware('auth');
-    Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
-    Route::get('orden/informe/custom-reports', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
-    Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');
-    Route::get('reports/orden/resultados/area-servicio/custom-reports', 'ReportsController@ResultadosPorAreaServicio')->middleware('auth');
-    Route::get('reports/examenes-by-paciente', 'ReportsController@examenesByPaciente')->middleware('auth');
-});
+// Route::group(['prefix' => 'laboratorio', 'namespace' => 'Laboratorio'], function () {
+//     Route::get('orden/resultado/consolidado/{idcuenta}', 'OrdenLaboratorioController@ExportByCuenta')->middleware('auth');
+//     Route::get('orden/resultado/exportar/{orden}', 'OrdenLaboratorioController@ExportPDF')->middleware('auth');
+//     Route::get('orden/resultado/exportar/{orden}/{area}', 'OrdenLaboratorioController@ExportPDFPorArea')->middleware('auth');
+//     Route::get('orden/resultado/custom-reports', 'OrdenLaboratorioController@CustomReports')->middleware('auth');
+//     Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
+//     Route::get('orden/informe/custom-reports', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
+//     Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');
+    Route::get('laboratorio/reports/orden/resultados/area-servicio/custom-reports', 'laboratorio\ReportsController@ResultadosPorAreaServicio')->middleware('auth');
+//     Route::get('reports/examenes-by-paciente', 'ReportsController@examenesByPaciente')->middleware('auth');
+// });
 
 // Authentication Routes...
 Route::get('login', 'Auth\LoginController@showLoginForm')->name('login');
@@ -148,7 +148,7 @@ Route::group(['prefix' => 'buscar'], function () {
 
     Route::get('dx', 'BuscarController@buscarDx');
     Route::get('empleado', 'BuscarController@buscarEmpleado');
-    
+
 });
 
 Route::group(['prefix' => 'buscarV2'], function () {

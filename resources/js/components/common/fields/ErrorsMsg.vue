@@ -4,7 +4,7 @@
             <div v-for="(row, key) in errors" :key="key">
                 <div class="v-messages__wrappers">
                     <div class="v-v-messages__messages">
-                        {{ row }}
+                        *{{ row }}
                     </div>
                 </div>
             </div>
@@ -12,7 +12,7 @@
         <template v-else>
             <div class="v-messages__wrappers">
                 <div class="v-v-messages__messages">
-                    {{ errors }}
+                    *{{ errors }}
                 </div>
             </div>
         </template>

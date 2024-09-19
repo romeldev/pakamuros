@@ -11,6 +11,7 @@ use Awobaz\Compoships\Compoships;
 use App\Models\Facturacion\Proveedor;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
@@ -79,6 +80,11 @@ class NotaIngreso extends ModelSIGH
         }
     }
 
+    public function fuenteFinanciamiento()
+    {
+        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+    }
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'idPaciente', 'IdPaciente');
@@ -133,6 +139,7 @@ class NotaIngreso extends ModelSIGH
         $esDevolucionPaciente = ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "");
         if ($esDevolucionPaciente) {
             $request['IdTipoFinanciamiento'] = $detalles[0]['IdTipoFinanciamiento'];
+            $request['IdFuenteFinanciamiento'] = $detalles[0]['IdFuenteFinanciamiento'];
         }
 
         if ($request['IdComprobantePago'] > 0) {
@@ -190,9 +197,8 @@ class NotaIngreso extends ModelSIGH
         $param220 = $params->where('IdParametro', 220)->first()->ValorTexto;
         /*********  Elimina Devoluciones del Paciente ***************/
         if ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "") {
-            $cuenta = Atencion::where('IdCuentaAtencion', $request['IdCuenta'])->first();
-            $request['IdFuenteFinanciamiento'] = $cuenta->idFuenteFinanciamiento;
-            $request['IdTipoFinanciamiento'] = $cuenta->IdTipoFinanciamiento;
+            $request['IdFuenteFinanciamiento'] = $this->idFuenteFinanciamiento;
+            $request['IdTipoFinanciamiento'] = $this->fuenteFinanciamiento->IdTipoFinanciamiento;
             $this->anularBienDevoluciones($detalles, $request);
         }
         /*********  devuelve saldos de farmSaldo,farmSaldoDetalle  ***************/
@@ -264,6 +270,9 @@ class NotaIngreso extends ModelSIGH
                     ->where('IdProducto', $item['IdProducto'])
                     ->where('IdTipoFinanciamiento', $item['IdTipoFinanciamiento'])
                     ->first();
+                if (empty($bienFinan)) {
+                    throw new \Exception("HGJ NO SE ENCONTRO EL BIEN FINANCIADO EN LA TABLA 'FacturacionBienesFinanciamientos'", 1);
+                };
                 $bienFinan->PrecioFinanciado = $item['Precio'];
                 $bienFinan->CantidadFinanciada = $bienFinan->CantidadFinanciada - $item['Cantidad'];
                 $bienFinan->TotalFinanciado = $bienFinan->CantidadFinanciada * $item['Precio'];
@@ -292,11 +301,15 @@ class NotaIngreso extends ModelSIGH
                 $bienPago->TotalPagar = $bienPago->CantidadPagar * $bienPago->PrecioVenta;
                 $bienPago->save();
             } else {
-                $bienFinan = FacturacionBienFinanciamiento::where('MovNumero', $row->MovNumero)
+                $bienFinan = FacturacionBienFinanciamiento::query()
+                    ->where('MovNumero', $row->MovNumero)
                     ->where('MovTipo', $row->MovTipo)
                     ->where('IdProducto', $row->idProducto)
                     ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
                     ->first();
+                if (empty($bienFinan)) {
+                    throw new \Exception("HGJ NO SE ENCONTRO EL BIEN FINANCIADO EN LA TABLA 'FacturacionBienesFinanciamientos'", 1);
+                };
                 $bienFinan->CantidadFinanciada = $bienFinan->CantidadFinanciada + $cantidad;
                 $bienFinan->TotalFinanciado = $bienFinan->CantidadFinanciada * $bienFinan->PrecioFinanciado;
                 $bienFinan->save();
