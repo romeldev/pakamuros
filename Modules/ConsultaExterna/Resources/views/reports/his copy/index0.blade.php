@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>HIS</title>
-    <link href="{{ asset('his/style.css') }}" rel="stylesheet">
+    {{-- <link rel="stylesheet" href="{{ asset('his/style.css') }}"> --}}
+    {!! cssInLine('his/style.css') !!}
 </head>
 <body>
     <table style="page-break-inside: auto !important">

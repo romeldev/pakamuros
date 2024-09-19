@@ -11,15 +11,13 @@ use Modules\Common\Http\Resources\TiposOrdenResource;
 
 class TiposOrdenController extends Controller
 {
-
-
     public function index(Request $request)
     {
         $data = TiposOrden::query()
-            ->when($request->descripcion, function ($query, $value) {
-                return $query->where('descripcion', 'like', "%$value%");
+            ->when($request->Descripcion, function ($query, $value) {
+                return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->orderBy('id')
+            ->orderBy('IdTipoOrden')
             ->paginate($request->itemsPerPage?? 10);
 
         return TiposOrdenResource::collection($data);
@@ -28,58 +26,51 @@ class TiposOrdenController extends Controller
 
     public function store(TiposOrdenRequest $request)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
+
         try {
-            // Crea un nuevo modelo y guarda los datos
-            $TiposOrden = new TiposOrden();
-            $TiposOrden->saveData($request->descripcion);
+            // Crear el nuevo registro con el ID especificado manualmente
+            $tiposorden = TiposOrden::create($request->only('IdTipoOrden', 'Descripcion'));
 
-            DB::commit();
-            return new TiposOrdenResource($TiposOrden);
+            DB::connection('sigh')->commit();
+            return new TiposordenResource($tiposorden);
         } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json(['error' => $e->getMessage()], 500);
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
         }
     }
 
-
-    public function update(Request $request, $id)
+    public function update(TiposOrdenRequest $request, TiposOrden $tiposorden)
     {
-        // Encuentra el registro por su ID
-        $TiposOrden = TiposOrden::find($id);
-
-        if (!$TiposOrden) {
-            return response()->json(['error' => 'Registro no encontrado.'], 404);
+        DB::connection('sigh')->beginTransaction();
+        try{
+            $tiposorden->saveData($request);
+            DB::connection('sigh')->commit();
+            return new TiposOrdenResource($tiposorden);
+        }catch(\Exception $e){
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(),500);
         }
-
-        // Actualiza los campos con los datos del request
-        $TiposOrden->descripcion = $request->input('descripcion');
-
-        // Guarda los cambios en la base de datos
-        $TiposOrden->save();
-
-        // Retorna una respuesta exitosa
-        return response()->json(['message' => 'Registro actualizado con éxito.', 'data' => $TiposOrden], 200);
     }
 
-    public function show(TiposOrden $TiposOrden)
+    public function show(TiposOrden $tiposorden)
     {
-        return new TiposOrdenResource($TiposOrden);
+        return new TiposOrdenResource($tiposorden);
     }
-
 
     public function destroy($id)
     {
+        DB::connection('sigh')->beginTransaction();
         try {
-            // Buscar el registro por ID
-            $deleted = TiposOrden::where('id', $id)->delete();
-
-            if ($deleted) {
-                return response()->json(['message' => 'Registro eliminado con éxito.'], 200);
-            } else {
-                return response()->json(['error' => 'Registro no encontrado o no se pudo eliminar.'], 404);
-            }
+            $tiposorden = TiposOrden::findOrFail($id);
+            // return response()->json(['deleted' => $deleted]);
+            $tiposorden->delete();
+            DB::connection('sigh')->commit();
+            return response()->json(['message' => 'Registro eliminado exitosamente'], 200);
         } catch (\Exception $e) {
+            // Revierte la transacción en caso de error
+            DB::connection('sigh')->rollBack();
+
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }

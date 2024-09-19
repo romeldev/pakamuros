@@ -19,7 +19,7 @@
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         label="Descripcion"
-                        v-model="form.descripcion"
+                        v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -99,18 +99,18 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'idcaja' },
-                { text: 'Codigo', value: 'codigo' },
-                { text: 'Descripcion', value: 'descripcion' },
-                { text: 'Login PC', value: 'loginPC' },
-                { text: 'Impresora Default', value: 'impresoraDefault' },
-                { text: 'Impresora 02', value: 'impresora2' },
-                { text: 'Tipo Comprobante', value: 'IdTipoComprobante' },
+                { text: 'ID', value: 'IdCaja' },
+                { text: 'Codigo', value: 'Codigo' },
+                { text: 'Descripcion', value: 'Descripcion' },
+                // { text: 'Login PC', value: 'loginPC' },
+                { text: 'Impresora Default', value: 'ImpresoraDefault' },
+                { text: 'Impresora 02', value: 'Impresora2' },
+                { text: 'Tipo Comprobante', value: 'idTipoComprobante' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
-                descripcion: null,
+                Descripcion: null,
             }),
 
             items: [],
@@ -151,10 +151,10 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.idcaja == item.idcaja)
+                const foundIndex = this.items.findIndex(x => x.IdCaja == item.IdCaja)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.idcaja == item.idcaja)
+                const foundIndex = this.items.findIndex(x => x.IdCaja == item.IdCaja)
                 this.items.splice(foundIndex, 1, item)
             }
         },

@@ -126,13 +126,6 @@ export default {
                         console.log(response.data); // Puedes imprimir la respuesta del servidor en la consola
 
                         // Eliminar el detalle localmente en el formulario después de la respuesta exitosa del servidor
-                        this.form.forEach((frm,indice) => {
-                            if(frm.idCabeceraDetalle === index.idCabeceraDetalle){
-                                this.form.splice(indice, 1);
-                            }
-                        });
-
-                        
                         this.form.splice(index, 1);
 
                     })
