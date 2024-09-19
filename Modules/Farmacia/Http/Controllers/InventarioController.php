@@ -138,7 +138,7 @@ class InventarioController extends Controller
             //     try {
             //         // Realizar una selección para obtener el registro que se va a eliminar
             //         $result = DB::table('sigh.dbo.farmInventarioDetalle')->where('idCabeceraDetalle', $id)->first();
-                    
+
             //         // Verificar si se encontró el registro antes de intentar eliminarlo
             //         if ($result) {
             //             // Eliminar el registro
@@ -147,21 +147,20 @@ class InventarioController extends Controller
             //             // Si el registro no se encuentra, lanzar una excepción o manejar el error según sea necesario
             //             throw new \Exception("El registro con ID $id no existe.");
             //         }
-            
+
             //         // Confirmar la transacción si la operación de eliminación fue exitosa
             //         DB::connection('sigh')->commit();
-            
+
             //         // Devolver una respuesta JSON indicando que se eliminó el registro correctamente
             //         return response()->json(['message' => 'Registro eliminado correctamente']);
             //     } catch (\Exception $e) {
             //         // Revertir la transacción en caso de error
             //         DB::connection('sigh')->rollBack();
-            
+
             //         // Devolver una respuesta JSON con el mensaje de error
             //         return response()->json($e->getMessage(), 500);
             //     }
             //   }
-
             public function destroyD($id)
             {
                 DB::connection('sigh')->beginTransaction();

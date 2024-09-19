@@ -135319,11 +135319,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           console.log(response.data); // Puedes imprimir la respuesta del servidor en la consola
 
           // Eliminar el detalle localmente en el formulario después de la respuesta exitosa del servidor
-          _this.form.forEach(function (frm, indice) {
-            if (frm.idCabeceraDetalle === index.idCabeceraDetalle) {
-              _this.form.splice(indice, 1);
-            }
-          });
           _this.form.splice(index, 1);
         })["catch"](function (error) {
           // Manejar errores en la solicitud
@@ -135443,8 +135438,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         Nombre: null,
         idUsuario: 738,
         numeroInventario: null,
-        //  FechaCreacion: Moment().format('Y-m-d H:i'),
-        FechaCreacion: Moment().format('YYYY-MM-DD'),
+        FechaCreacion: Moment().format('Y-m-d H:i'),
         idAlmacen: null,
         idEstadoInventario: 1,
         idTipoInventario: null,
@@ -135452,14 +135446,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         estadoI: null,
         cabecnom: null,
         idProductoSeleccionado: null,
-        //  IdAlmacenDestino: null,
-        // TipoSalidaBienInsumo: null,
-        // RegistroSanitario: null,
-
-        // FechaVencimiento: null,
-        //  IdTipoSalidaBienInsumo: null,
         idTipoSalidaBienInsumo: null,
-        //PrecioDistribucion: null,
         IdTipoConcepto: null,
         Detalles: [],
         TipoPrecioNiNs: null,
@@ -135669,10 +135656,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               throw new Error('El Lote debe tener al menos 6 dígitos.');
             case 7:
               _this3.form.DetallesProductos.push({
-                cont: _this3.i++,
-                // IdPuntoCarga: e.value,
-                // RegistroSanitario: text,
-                // EsPreVenta: false,
                 RegistroSanitario: _this3.form.RegistroSanitario,
                 idProducto: _this3.form.idProducto,
                 //  Lote: this.form.Lote,
@@ -136011,18 +135994,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.dialog = false;
       this.tab = 'tab-1';
     },
-    //     async refreshForm() {
-    //     // Realizar una solicitud para obtener los datos actualizados de la API
-    //           axios.get(this.apiUrl)
-    //          .then(response => {
-    //         // Actualizar el estado del formulario con los datos obtenidos
-    //           this.form = response.saving; // Suponiendo que response.data contiene los datos actualizados
-    //           })
-    //         .catch(error => {
-    //           console.error('Error al obtener los datos actualizados:', error);
-    //         // Manejar cualquier error que ocurra al obtener los datos
-    //       });
-    //    },
     submit: function submit() {
       var _this9 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
@@ -136091,12 +136062,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 33:
               _this9.$toast('success', "Operación realizada con éxito");
               _this9.closeForm();
-
-              // setTimeout(() => {
-              //     window.location.reload();
-              // }, 100);
-
-              //    this.refreshForm();
               _context8.next = 40;
               break;
             case 37:
@@ -136583,62 +136548,28 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var idCabecera = index.idCabecera;
       //  let idCabecera = this.form.idCabecera;
       console.log('---->', index.Cantidad);
-      if (index.Cantidad != 0) {
-        this.$toast('waning', 'debe borrar su detalle....');
-        return;
-      }
-      if (idCabecera != undefined) {
-        // Realizar la solicitud para eliminar el detalle al backend
-        //  axios.post(`/farmacia/inventario/eliminarDetalle/${idCabecera}`)
-        axios.get("/farmacia/detalle_del/".concat(idCabecera)).then(function (response) {
-          // Manejar la respuesta del servidor, si es necesario
-          var rpta = response.data;
-          console.log(rpta); // Puedes imprimir la respuesta del servidor en la consola
-          console.log(rpta.response); // Puedes imprimir la respuesta del servidor en la consola
 
-          if (rpta.response == 'success') {
-            console.log('elimino1'); // Puedes imprimir la respuesta del servidor en la consola
+      // Realizar la solicitud para eliminar el detalle al backend
+      axios.get("/farmacia/detalle_del/".concat(idCabecera)).then(function (response) {
+        // Manejar la respuesta del servidor, si es necesario
+        var rpta = response.data;
+        console.log(rpta); // Puedes imprimir la respuesta del servidor en la consola
+        console.log(rpta.response); // Puedes imprimir la respuesta del servidor en la consola
 
-            _this20.$toast('success', rpta.message);
-            _this20.form.Detalles.splice(index.idx_xyz, 1);
-            _this20.form.Detalles;
-          } else {
-            console.log('elimino2'); // Puedes imprimir la respuesta del servidor en la consola
+        if (idCabecera != undefined) {
+          _this20.$toast('success', rpta.message);
+          _this20.form.Detalles.splice(index.idx_xyz, 1);
+          _this20.form.Detalles;
+        } else {
+          console.log('elimino2'); // Puedes imprimir la respuesta del servidor en la consola
 
-            _this20.$toast('error', rpta.message);
-          }
-        })["catch"](function (error) {
-          // Manejar errores en la solicitud
-          console.error('Error al eliminar detalle:', error);
-        });
-      } else {
-        this.form.Detalles.splice(index.idx_xyz, 1);
-      }
+          _this20.$toast('error', rpta.message);
+        }
+      })["catch"](function (error) {
+        // Manejar errores en la solicitud
+        console.error('Error al eliminar detalle:', error);
+      });
     },
-    // removeDetail(index) {
-    //     let rm = this.form.Detalles.splice(index, 1);
-    //     let idCabecera = index.idCabecera;
-    //     // Realizar la solicitud para eliminar el detalle al backend
-    //     if (idCabecera !== undefined) {
-    //         axios.delete(`/farmacia/inventario/${idCabecera}`)
-    //             .then(response => {
-    //                 // Manejar la respuesta del servidor, si es necesario
-    //                 console.log(response.data); // Puedes imprimir la respuesta del servidor en la consola
-    //                 // Eliminar el detalle localmente en el formulario después de la respuesta exitosa del servidor
-    //                 this.form.splice(index, 1);
-    //             })
-    //             .catch(error => {
-    //                 // Manejar errores en la solicitud
-    //                 console.error('Error al eliminar detalle:', error);
-    //             });
-    //     } else {
-    //         // Si no hay un id definido, simplemente elimina el detalle localmente en el formulario
-    //         this.form.splice(index, 1);
-    //     }
-    // },
-    // removeDetail(index) {
-    //     let rm = this.form.Detalles.splice(index, 1);
-    // },
     validateForm: function validateForm() {
       this.form.errors.clear();
       var pass = true;
@@ -283502,7 +283433,7 @@ var render = function render() {
             "hide-details": "auto",
             dense: "",
             outlined: "",
-            readonly: _vm.action != "create",
+            readonly: _vm.readonly,
             type: "date",
             loading: _vm.form.busy,
             "error-messages": _vm.form.errors.get("FechaCreacion"),
@@ -283713,7 +283644,7 @@ var render = function render() {
           on: {
             click: _vm.addClose
           }
-        }, [_c("v-col", [_c("v-row", [_vm._v("Cierre")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _vm.ocultoetiquetas ? _c("v-col", {
+        }, [_c("v-col", [_c("v-row", [_vm._v("Cierre")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_vm.ocultoetiquetas ? _c("v-col", {
           attrs: {
             cols: "12"
           }
@@ -283947,7 +283878,7 @@ var render = function render() {
           on: {
             click: _vm.addAll
           }
-        }, [_c("v-col", [_c("v-row", [_vm._v("Agregar")])], 1)], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _vm.ocultoetiquetas ? _c("v-row", {
+        }, [_c("v-col", [_c("v-row", [_vm._v("Agregar")])], 1)], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _vm.ocultoetiquetas ? _c("v-row", {
           staticClass: "ma-2"
         }, [_c("center", [_c("b", {
           staticStyle: {
@@ -387571,7 +387502,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.input-cell[data-v-0ae6d83e] {\r\n    width: 100% !important;\r\n    outline: 0 !important;\r\n\r\n    -moz-text-align-last: center !important;\r\n\r\n         text-align-last: center !important;\r\n\r\n    background: rgb(211, 211, 211);\n}\n.input-cell[data-v-0ae6d83e]:focus {\r\n    border: solid;\r\n    border-width: 1px !important;\r\n    border-color: #2B81D6 !important\n}\n.input-invalid[data-v-0ae6d83e] {\r\n    border: solid;\r\n    border-width: 1px !important;\r\n    border-color: red !important\n}\r\n", ""]);
+exports.push([module.i, "\n.input-cell[data-v-0ae6d83e] {\n    width: 100% !important;\n    outline: 0 !important;\n\n    -moz-text-align-last: center !important;\n\n         text-align-last: center !important;\n\n    background: rgb(211, 211, 211);\n}\n.input-cell[data-v-0ae6d83e]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.input-invalid[data-v-0ae6d83e] {\n    border: solid;\n    border-width: 1px !important;\n    border-color: red !important\n}\n", ""]);
 
 // exports
 
@@ -387590,7 +387521,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.rm-inputline[data-v-b1564292] ::before,[data-v-b1564292]::after {\r\n    content: none !important;\n}\n.rm-inputline[data-v-b1564292] .v-input__slot::after {\r\n    content: none !important;\n}\n.pt-0-fix[data-v-b1564292] .v-input__prepend-outer {\r\n    margin-top: 0px !important;\n}\n.fix-check-lbl[data-v-b1564292] label {\r\n    margin-bottom: 20px !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.rm-inputline[data-v-b1564292] ::before,[data-v-b1564292]::after {\n    content: none !important;\n}\n.rm-inputline[data-v-b1564292] .v-input__slot::after {\n    content: none !important;\n}\n.pt-0-fix[data-v-b1564292] .v-input__prepend-outer {\n    margin-top: 0px !important;\n}\n.fix-check-lbl[data-v-b1564292] label {\n    margin-bottom: 20px !important;\n}\n", ""]);
 
 // exports
 
