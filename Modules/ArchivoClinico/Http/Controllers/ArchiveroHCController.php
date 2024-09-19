@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\DB;
 use Modules\ArchivoClinico\Http\Resources\ArchiveroHcResource;
 use Modules\ArchivoClinico\Http\Resources\ArchiveroServicioResource;
 use Modules\ArchivoClinico\Models\ArchiveroServicio;
-use Modules\Programacion\Models\Consultorio;
 
 class ArchiveroHCController extends Controller
 {
