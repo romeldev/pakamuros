@@ -8,6 +8,8 @@ use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Laboratorio\Models\v1\Orden;
 use App\SIGH\Models\Common\Atencion;
 
+use function PHPUnit\Framework\isNull;
+
 class OrdenStoreRequest extends FormRequest
 {
     public function rules()
@@ -126,7 +128,7 @@ class OrdenStoreRequest extends FormRequest
             if (count($parts) != 2) return false;
             $serie = $parts[0];
             $correlativo = $parts[1];
-            if ($tipoRef == 'N° Boleta' && !is_numeric($serie)) return false;
+            if ($tipoRef == 'N° Boleta' && (is_numeric($serie) && !is_numeric($correlativo))) return false;
             return is_numeric($correlativo);
         };
         $fmtIsVal = $valFmtFn();
@@ -161,6 +163,7 @@ class OrdenStoreRequest extends FormRequest
     {
         $IdCuenta = $this->id_atencion;
         $Examenes = $this->examenes;
+        if (isNull($IdCuenta)) return;
         $IdsExamenes = array_column($Examenes, 'IdExamenPlantilla');
         $orden = Orden::where('id_atencion', $IdCuenta)
             ->with(['examenes' => function ($query) use ($IdsExamenes) {
