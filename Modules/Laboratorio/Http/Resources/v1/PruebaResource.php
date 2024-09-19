@@ -14,11 +14,11 @@ class PruebaResource extends JsonResource
      */
     public function toArray($request)
     {
-        $plantilla = $this->plantilla;
+        $plantilla = $this->Plantilla;
         return [
             "IdPrueba" => $this->IdPrueba,
             "Orden" => $this->Orden,
-            "Descripcion" => $plantilla->Descripcion. (strlen($this->Medida) > 0 ? " (".$this->Medida.")" : ""),
+            "Descripcion" => $plantilla->Descripcion . (strlen($this->Medida) > 0 ? " (" . $this->Medida . ")" : ""),
             "Metodo" => $this->Metodo,
             "Medida" => $this->Medida,
             "EsPlantilla" => $this->EsPlantilla,
@@ -30,13 +30,13 @@ class PruebaResource extends JsonResource
             "DatosCombo" => $this->DatosCombo,
             "Resultado" => $this->Resultado,
             "IdExamen" => $this->IdExamen,
-            "clave_p" => $this->clave_p,
-            "tiene_val_ref_det" => $this->tiene_val_ref_det,
-            "val_ref_det" => $this->val_ref_det,
-            "previos_res" => $this->previos_res,
-            "in_sync" => $this->in_sync,
-            "adicional" => $this->adicional,
-            "parentvalrefdet" => $this->parentvalrefdet,
+            "ClaveP" => $this->clave_p,
+            "TieneValRefDet" => $this->tiene_val_ref_det,
+            "ValRefDet" => $this->val_ref_det,
+            "PreviosRes" => $this->previos_res,
+            "InSync" => $this->in_sync,
+            "Adicional" => $this->adicional,
+            "ParentValRefDet" => PruebaPlantillaShowResource::make($this->Plantilla),
         ];
         return parent::toArray($request);
     }

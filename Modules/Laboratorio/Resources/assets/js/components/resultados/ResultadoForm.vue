@@ -7,7 +7,7 @@
                 </v-icon>
                 Atrás
             </v-btn>
-            <v-icon dark>{{ this.form.orden.Sexo != 'Femenino' ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
+            <v-icon dark>{{ this.form.orden?.Sexo != 'Femenino' ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
             <span class="mr-3 text-white">
                 <strong>
                     {{ `${this.form.orden?.ApellidosNombres} - ${this.form.orden?.Edad}` }}
@@ -22,36 +22,14 @@
             </v-btn>
         </v-toolbar>
         <v-row dense no-gutters justify="space-between">
-            <!-- <v-col cols="auto">
-                <template>
-                    <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'error' : 'primary'" small
-                        text @click="see_more = !see_more">
-                        <strong>LINEA DE TIEMPO</strong>
-                        <strong> {{ see_more ? "[- Ocultar]" : "[+ Visualizar]" }}
-                        </strong>
-                    </v-btn>
-                </template>
-            </v-col> -->
             <v-col class="text-center" cols="12">
                 <v-progress-circular v-if="busy" size="200" indeterminate color="success"></v-progress-circular>
             </v-col>
             <v-col cols="12">
-                <AreaForm v-for="(area, i) in areasCmp" :key="i" :IdOrden="IdOrden" :Area="area" />
+                <AreaForm v-for="(area, i) in areasCmp" :key="i" :IdOrden="IdOrden" :Area="area" :Paciente="form.orden" />
                 <TimeLine :showModal.sync="see_more" :idOrden="IdOrden" />
             </v-col>
         </v-row>
-        <!-- <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem; z-index: 10000">
-            <v-btn color="error" class="mx-3" @click="back()" :loading="busy">
-                <v-icon left dark class="mr-1">
-                    mdi-arrow-left-bold-box-outline
-                </v-icon>
-                Atrás
-            </v-btn>
-            <span v-if="form.orden" class="deep-orange--text accent-4">
-                PACIENTE: {{ fotter }}
-            </span>
-            <v-spacer></v-spacer>
-        </v-footer> -->
     </div>
 </template>
 
