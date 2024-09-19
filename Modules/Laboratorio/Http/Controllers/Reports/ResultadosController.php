@@ -34,13 +34,15 @@ class ResultadosController extends Controller
         $pdf = new MPDFClass(['margin_top' => 20]);
         $watermark = $user->generateWatermark();
         $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
-        $pdf->loadHeaderView('pdf.laboratorio.reports.header');
+        $filtros = eliminarNulos($request->all());
+        $html = view('pdf.laboratorio.reports.header', compact('filtros'))->render();
+        $pdf->loadHeaderHtml($html);
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $view = view('laboratorio::reports.pdf.orden.reports.laboratorioInmunologia', compact('records'))->render();
         $pcre = strlen($view) + 1000;
         ini_set('pcre.backtrack_limit', $pcre);
         $pdf->loadHTML($view);
-        auditStore("OrdenesLaboratorio", "Reporte.Resultados", 0, json_encode(eliminarNulos($request->all())));
+        auditStore("OrdenesLaboratorio", "Reporte.Resultados", 0, json_encode($filtros));
         return $pdf->stream('reporte de laboratorio por inmunologia.pdf');
     }
 
