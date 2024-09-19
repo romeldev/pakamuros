@@ -93,13 +93,15 @@ class ArchiveroHCController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             if ($request->deleteArchivero) {
-                $deleted = ArchiveroServicio::where('IdEmpleado',$request->IdEmpleado)->delete();
+                ArchiveroServicio::where('IdEmpleado',$request->IdEmpleado)->delete();
+                $count = 0;
             }else{
-                $deleted = ArchiveroServicio::find($request->IdArchivero)->delete();
+                ArchiveroServicio::find($request->IdArchivero)->delete();
+                $count  = ArchiveroServicio::where('IdEmpleado',$request->IdEmpleado)->count();
             }
             
             DB::connection('sigh')->commit();
-            return response()->json(['deleted' => $deleted]);
+            return response()->json(['count' => $count]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

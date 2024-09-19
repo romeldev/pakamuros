@@ -91,12 +91,14 @@
           >
           </v-text-field>
           <v-data-table class="mt-2" :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-          hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" dense density="compact">
+                      hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" dense density="compact">
+
             <template v-if="action !='delete'" v-slot:[`item.actions`]="{ item }">
               <v-btn  color="transparent" dark x-small @click="deleteServicio(item.IdArchivero,item.IdServicio)">
                 <v-icon color="red"> mdi-delete </v-icon>
               </v-btn>
             </template>
+            
           </v-data-table>
           <v-card-actions  v-if="items.length>0">
               <div style="width: 180px">
@@ -154,10 +156,10 @@ export default {
         tipoServicioOptions: [],
       },
       headers: [
-        /*{ text: "ID", value: "IdArchivero" },*/
         { text: "Servicio", value: "servicioNombre"},
         { text: "Operación", value: "actions", width: 100, align: "center" },
       ],
+
       page: 1,
       pageCount: 0,
       itemsPerPage: 10,
@@ -180,6 +182,7 @@ export default {
     ...mapActions({
       fetchCommon: "archivo/config/FETCH_TO_COMMON",
     }),
+
     async open({ action = "create", item = null }) {
       this.form.clear()
       this.form.reset()
@@ -213,6 +216,7 @@ export default {
       }
       
     },
+
     close() {
       if (this.action == 'create' && this.form.IdEmpleado) {
         this.$emit("submited", {
@@ -232,6 +236,7 @@ export default {
       this.page       = 1
       this.pageCount  = 0
     },
+    
     limpiarRegistro(){
       this.form.IdTipoServicio  = null
       this.form.IdServicio      = []
@@ -278,7 +283,7 @@ export default {
       this.form.deleteArchivero       = false // importante, sino va a borrar todos los registros del archivero
       this.form.IdArchivero           = IdArchivero
       const url                       = `${this.apiResource}/${IdArchivero}`
-      await this.form.submit('DELETE', url)
+      const {data} = await this.form.submit('DELETE', url)
                                       // eliminno de la lista de servicios
       const index                     = this.items.findIndex(x => x.IdArchivero==IdArchivero)
       this.items.splice(index, 1)
@@ -286,17 +291,23 @@ export default {
       const index2                    = this.archiveroServicios.findIndex(x => x.IdServicio==IdServicio)
       this.archiveroServicios.splice(index2, 1)
       this.$toast('info',`Servicio eliminado!!`);
-      if (this.items.length ==  0) { // se asigna como action delete y se elimina al archivero
+      
+      if (this.items.length ==  0) {
+        
         if(this.pageCount != 1){ // si tiene mas de una página, se vuelve a cargar la data
           this.getData()
           return false
         }
-        this.action = 'delete'
-        this.$emit("submited", {
-          action: this.action,
-          item: this.form,
-        });
-        this.closeForm();
+
+        if(data.count == 0){ // si ya no tiene servicios asignados se elimina archivador
+          this.action = 'delete'
+          this.$emit("submited", {
+            action: this.action,
+            item: this.form,
+          });
+          this.closeForm();
+        } 
+        
       }
     },
 
@@ -352,6 +363,7 @@ export default {
         this.loading = false;
       }
     },
+
     async serviciosAsignados() { // servicios sin paginar para filtrar que no se muestren en el select
         try {
           this.loadingMeta = true;
@@ -368,18 +380,19 @@ export default {
           this.loadingMeta = false;
         }
     },
+
     async getMeta() {
-        try {
-          this.loadingMeta = true;
-          const { data } = await this.fetchCommon('getMetaArchiveroHCForm');
-          this.meta = data;
-          this.loadedMeta = true;
-        } catch (error) {
-          this.$toast("error", error.message);
-        } finally {
-          this.loadingMeta = false;
-        }
-      },
+      try {
+        this.loadingMeta = true;
+        const { data } = await this.fetchCommon('getMetaArchiveroHCForm');
+        this.meta = data;
+        this.loadedMeta = true;
+      } catch (error) {
+        this.$toast("error", error.message);
+      } finally {
+        this.loadingMeta = false;
+      }
+    },
 
   },
 };

@@ -117,36 +117,39 @@ export default {
         };
     },
     mounted() {
-    this.getData();
-  },
-  methods: {
-    clickCrud(action='create', item=null) {
+        this.getData();
+    },
+    methods: {
+        clickCrud(action='create', item=null) {
             this.$emit('click:crud', {action, item})
         },
-    async getData(resetPage=true) {
-        if(resetPage) this.page = 1
-     try {
-        this.loading = true;
-        this.form.clear();
-        const params = {
-          ...this.form.data(),
-          page: this.page,
-          itemsPerPage: this.itemsPerPage,
-        };
-        const { data } = await this.form.get("/archivoclinico/archivero-hc", {
-          params,
-        });
-        this.items = data.data;
-        this.totalItems = data.meta.total;        
-        this.pageCount = data.meta.last_page;
-        
-      } catch (error) {
-        this.$toast("error", error.message);
-      } finally {
-        this.loading = false;
-      }
-    },
-    updateItem({action, item}){
+
+        async getData(resetPage=true) {
+
+            if(resetPage) this.page = 1
+            try {
+                this.loading = true;
+                this.form.clear();
+                const params = {
+                ...this.form.data(),
+                page: this.page,
+                itemsPerPage: this.itemsPerPage,
+                };
+                const { data } = await this.form.get("/archivoclinico/archivero-hc", {
+                params,
+                });
+                this.items = data.data;
+                this.totalItems = data.meta.total;        
+                this.pageCount = data.meta.last_page;
+                
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loading = false;
+            }
+
+        },
+        updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdEmpleado==item.IdEmpleado)
                 this.items.splice(index, 1, item)                                
@@ -161,7 +164,7 @@ export default {
             }
         },
    
-  },
+    },
 }
 
 </script>
