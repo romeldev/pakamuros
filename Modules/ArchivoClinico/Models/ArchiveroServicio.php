@@ -31,9 +31,8 @@ class ArchiveroServicio extends ModelSIGH
 
     public function saveData($request){
         $result = array();
-        if ($request->check) {
-            $result = $this->insertAllServices($request);
-        }else {
+        if ($request->check) $result = $this->insertAllServices($request);
+        else {
             foreach($request->IdServicio as $servicio){
                 $data = ArchiveroServicio::create([
                     'IdEmpleado'    => $request->IdEmpleado,
