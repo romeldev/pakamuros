@@ -163,7 +163,7 @@ Route::prefix('common')->group(function() {
     Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
     Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
 
-<<<<<<<<< Temporary merge branch 1
+
     Route::apiResource('/condiciontrabajo','CondicionTrabajoController')
     ->parameters(['condiciontrabajo' => 'condiciontrabajo']);
 
@@ -195,9 +195,8 @@ Route::prefix('common')->group(function() {
 
      Route::apiResource('/nuevonuevo','NuevoNuevoController')
      ->parameters(['nuevonuevo' => 'nuevonuevo']);
-=========
 
     Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
->>>>>>>>> Temporary merge branch 2
+
 });
