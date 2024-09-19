@@ -28,7 +28,7 @@
                                 <strong>Paciente:
                                 </strong>{{ $paciente->Orden->ApellidosNombres }}
                             </div>
-                            <div class="column"><strong> H.C.:
+                            <div class="column"><strong> N°Archivo:
                                 </strong>{{ $paciente->Orden->NroHistoriaClinica }}
                             </div>
                         </div>
