@@ -40,6 +40,7 @@ class ResultadosController extends Controller
         $pcre = strlen($view) + 1000;
         ini_set('pcre.backtrack_limit', $pcre);
         $pdf->loadHTML($view);
+        auditStore("OrdenesLaboratorio", "Reporte.Resultados", 0, json_encode(eliminarNulos($request->all())));
         return $pdf->stream('reporte de laboratorio por inmunologia.pdf');
     }
 
@@ -54,12 +55,6 @@ class ResultadosController extends Controller
                 'Childs.Pruebas',
             ])
             ->orderBy('FechaCreacion', 'desc');
-
-        // $user = auth()->user();
-        // $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
-        // if (!$canSeeCondifencial) {
-        //     $query->HaventConfidenciales();
-        // }
 
         isset($request->IdExamenPlantilla) && $query->where('clave_e', $request->IdExamenPlantilla);
         isset($request->fechaInicio) && $query->whereDate('FechaCreacion', '>=', $request->fechaInicio);
