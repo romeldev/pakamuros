@@ -11,6 +11,8 @@ class ResultadosController extends Controller
 {
     public function export(Request $request)
     {
+        ini_set('max_execution_time', -1);
+        ini_set('memory_limit', -1);
         $records = $this->data($request)->get();
         $records = $records->groupBy(function ($item) {
             return $item->FechaCreacion->format('d-m-Y');
@@ -36,6 +38,8 @@ class ResultadosController extends Controller
         $pdf->loadHeaderView('pdf.laboratorio.reports.header');
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $view = view('laboratorio::reports.pdf.orden.reports.laboratorioInmunologia', compact('records'))->render();
+        $pcre = strlen($view) + 1000;
+        ini_set('pcre.backtrack_limit', $pcre);
         $pdf->loadHTML($view);
         return $pdf->stream('reporte de laboratorio por inmunologia.pdf');
     }
