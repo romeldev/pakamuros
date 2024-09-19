@@ -52,7 +52,7 @@ class ResultadosController extends Controller
                 'Pruebas',
                 'Childs.Pruebas',
             ])
-            ->orderBy('Examenes.FechaCreacion', 'desc');
+            ->orderBy('FechaCreacion', 'desc');
 
         $user = auth()->user();
         $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
@@ -60,8 +60,8 @@ class ResultadosController extends Controller
             $query->HaventConfidenciales();
         }
 
-        isset($request->fechaInicio) && $query->whereDate('Examenes.FechaCreacion', '>=', $request->fechaInicio);
-        isset($request->fechaFin) && $query->whereDate('Examenes.FechaCreacion', '<=', $request->fechaFin);
+        isset($request->fechaInicio) && $query->whereDate('FechaCreacion', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('FechaCreacion', '<=', $request->fechaFin);
         isset($request->IdArea) && $query->where('IdAreaLaboratorio', $request->IdArea);
         isset($request->IdServicio) && $query->whereHas('Orden', function ($q) use ($request) {
             $q->where('IdServicio', $request->IdServicio);
