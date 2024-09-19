@@ -8,7 +8,8 @@
 
     {{-- importar hce.css --}}
     {{-- {{ !! cssInLine('css/oficio.css') !! }} --}}
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInLine('css/oficio.css') !!}
 </head>
 <body>
     @php
