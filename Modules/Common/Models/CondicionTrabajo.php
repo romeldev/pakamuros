@@ -27,10 +27,10 @@ class CondicionTrabajo extends Model
             ];
         });
     }
-    public function saveData($descripcion)
+    public function saveData($request)
     {
         // Asigna la descripción al modelo
-        $this->descripcion = $descripcion;
+        $this->descripcion = $request->descripcion;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();

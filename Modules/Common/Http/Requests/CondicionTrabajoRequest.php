@@ -21,7 +21,7 @@ class CondicionTrabajoRequest extends FormRequest
      */
     public function rules()
     {
-        $id = ($model = $this->route('condicionTrabajo'))? $model->idCondicion: 'NULL';
+        $id = ($model = $this->route('condiciontrabajo'))? $model->idCondicion: 'NULL';
 
         $rules = [
 

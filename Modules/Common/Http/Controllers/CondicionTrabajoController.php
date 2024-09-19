@@ -30,23 +30,23 @@ class CondicionTrabajoController extends Controller
     {
         DB::beginTransaction();
         try {
-            $condicionTrabajo = (new CondicionTrabajo())->saveData($request);
-            // return new CondicionTrabajoResource($condicionTrabajo);
+            $condiciontrabajo = (new CondicionTrabajo())->saveData($request);
+            // return new CondicionTrabajoResource($condiciontrabajo);
             DB::commit();
-            return new CondicionTrabajoResource($condicionTrabajo);
+            return new CondicionTrabajoResource($condiciontrabajo);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function update(CondicionTrabajoRequest $request, CondicionTrabajo $condicionTrabajo)
+    public function update(CondicionTrabajoRequest $request, CondicionTrabajo $condiciontrabajo)
     {
         DB::beginTransaction();
         try{
-            $condicionTrabajo->saveData($request);
+            $condiciontrabajo->saveData($request);
             DB::commit();
-            return new CondicionTrabajoResource($condicionTrabajo);
+            return new CondicionTrabajoResource($condiciontrabajo);
         }catch(\Exception $e){
             DB::rollBack();
             return response()->json($e->getMessage(),500);
@@ -54,9 +54,9 @@ class CondicionTrabajoController extends Controller
     }
 
 
-    public function show(CondicionTrabajo $CondicionTrabajo)
+    public function show(CondicionTrabajo $condiciontrabajo)
     {
-        return new CondicionTrabajoResource($CondicionTrabajo);
+        return new CondicionTrabajoResource($condiciontrabajo);
     }
 
 
