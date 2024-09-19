@@ -5,7 +5,8 @@
     <div class="login-section">
 
         <div style="position: relative; top:35px;">
-            <img src="{{ asset('img/logo-pakamuros-s.png') }}"
+            {{-- <img src="{{ asset('img/logo-pakamuros-s.png') }}" --}}
+            <img src="{{imgInLine('img/logo-pakamuros-s.png')}}"
                 style="display: block; margin: 0 auto 7px;transform: translateY(-27px); font-family: 'Montserrat', Roboto" />
             <h4
                 style="color: white; font-size: 15px; margin: 0; text-align: center; transform: translateY(-27px); font-family: 'Montserrat', sans-serif; ">
@@ -46,7 +47,7 @@
                     <strong>{{ $message }}</strong>
                 </span>
             @enderror
-      
+
             <div class="form-group row" style="display: none;" >
                 <div class="col-md-12">
                     <div class="form-check">
@@ -57,7 +58,7 @@
                     </div>
                 </div>
             </div>
-       
+
             <button type="submit"
                 style=" font-family: 'Montserrat', sans-serif; transform: translateY(5px)">ACCEDER</button>
 
@@ -109,7 +110,7 @@
 
         <img src="{{ asset('storage/' . $Parametro->ValorTexto) }}" alt="Logo" style="width:80%">
         <p
-            style="color: rgb(5, 33, 114);font-size: 14px; font-family: 'Montserrat', Roboto; margin-top: 15px; transform: translateY(20px) ; 
+            style="color: rgb(5, 33, 114);font-size: 14px; font-family: 'Montserrat', Roboto; margin-top: 15px; transform: translateY(20px) ;
             text-decoration: underline; text-align: center;">
             {{ $nombre }}
         </p>
@@ -130,7 +131,7 @@
 
         },
     });
-        
+
         @endif
     </script>
 
@@ -155,7 +156,7 @@
     }
      .swal2-icon.swal2-error {
         background: none; /* Elimina el fondo del círculo */
-        border: none;     
+        border: none;
         box-shadow: none; /* Elimina cualquier sombra del círculo */
     }
 

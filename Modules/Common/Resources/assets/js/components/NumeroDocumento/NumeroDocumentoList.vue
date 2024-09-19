@@ -19,7 +19,7 @@
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         label="N° de Documento"
-                        v-model="form.nroDocumento"
+                        v-model="form.NroDocumento"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -99,25 +99,25 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'idNumDocumento' },
-                { text: 'ID Caja', value: 'IdCajaCaja' },
+                // { text: 'ID', value: 'IdNumDocumento' },
+                { text: 'ID Caja', value: 'IdCaja' },
                 { text: 'ID Tipo Comprobante', value: 'IdTipoComprobante' },
-                { text: 'N° de Serie', value: 'nroSerie' },
-                { text: 'N° de Documento', value: 'nroDocumento' },
-                { text: 'N° de Doc Inicial', value: 'nroDocInicial' },
-                { text: 'N° de Doc Final', value: 'nroDocFinal' },
-                { text: 'Se Imprime', value: 'seImprime' },
-                { text: 'Factura Sin IGV', value: 'facturaSinIGV' },
+                { text: 'N° de Serie', value: 'NroSerie' },
+                { text: 'N° de Documento', value: 'NroDocumento' },
+                { text: 'N° de Doc Inicial', value: 'NroDocumentoInicial' },
+                { text: 'N° de Doc Final', value: 'NroDocumentoFinal' },
+                // { text: 'Se Imprime', value: 'SeImprime' },
+                // { text: 'Factura Sin IGV', value: 'FacturaSinIGV' },
 
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
-                nroDocumento: null,
+                NroDocumento: null,
             }),
 
             items: [],
-            itemsPerPage: 50,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
         }
@@ -154,10 +154,10 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.idNumDocumento == item.idNumDocumento)
+                const foundIndex = this.items.findIndex(x => x.IdNumDocumento == item.IdNumDocumento)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.idNumDocumento == item.idNumDocumento)
+                const foundIndex = this.items.findIndex(x => x.IdNumDocumento == item.IdNumDocumento)
                 this.items.splice(foundIndex, 1, item)
             }
         },

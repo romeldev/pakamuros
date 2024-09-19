@@ -5,7 +5,8 @@
     <table width="100%">
         <tr class="">
             <td width="15%" rowspan="3" class="border-bottom">
-                <img src="{{ asset('img/hosp-svg.jpg') }}" alt="" style="width: 120px; height: 40px;">
+                {{-- <img src="{{ asset('img/hosp-svg.jpg') }}" alt="" style="width: 120px; height: 40px;"> --}}
+                <img src="{{imgInLine('img/hosp-svg.jpg')}}" alt="" style="width: 120px; height: 40px;">
             </td>
             <td width="70%" class="text-center border-bottom">
                 <strong class="title">{{ $headerPage->nombre_establecimiento }}</strong> <br>

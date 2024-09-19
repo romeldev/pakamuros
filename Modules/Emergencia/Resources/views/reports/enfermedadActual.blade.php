@@ -7,7 +7,8 @@
     <title>Enfermedad</title>
 
     {{-- importar hce.css --}}
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInLine('css/oficio.css') !!}
     <style>
         .ml{
             margin-left: 18px
@@ -134,12 +135,12 @@
         <div class="text-bold mb-1">1. ENFERMEDAD ACTUAL</div>
         <div class="text-justify ml">
             @if ($evolucionCero->Motivo)
-                <div> <em><strong> Motivo:</strong> </em> {{ $evolucionCero->Motivo}}</div> 
+                <div> <em><strong> Motivo:</strong> </em> {{ $evolucionCero->Motivo}}</div>
             @endif
             @if ($evolucionCero->TiempoEnfermedad)
                 <div> <em><strong>Tiempo de enfermedad:</strong> </em>{{ $evolucionCero->TiempoEnfermedad }}</div>
             @endif
-            
+
             <div>{{ $evolucionCero->Relato }}</div>
         </div>
     </div>
@@ -207,7 +208,7 @@
                 </td>
 
             </tr>
-        </table>    
+        </table>
     </div-->
 
      <!-- EXAMENES AUXILIARES -->

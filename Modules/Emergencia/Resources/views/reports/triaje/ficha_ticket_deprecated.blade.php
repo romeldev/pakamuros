@@ -48,7 +48,8 @@
     <table class="table" width="100%">
         <tr>
             <td class="text-bold text-center">
-                <img src="{{asset('/img/logo/logo-ticket.png')}}" height="80">
+                {{-- <img src="{{asset('/img/logo/logo-ticket.png')}}" height="80"> --}}
+                <img src="{{imgInLine('/img/logo/logo-ticket.png')}}" height="80">
             </td>
         </tr>
         <tr>
