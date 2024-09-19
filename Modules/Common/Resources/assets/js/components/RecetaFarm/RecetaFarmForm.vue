@@ -397,7 +397,7 @@ export default {
 
         _itemsSinStock() {
             return this.form.Detalles.filter(x => !x.Hay)
-        }
+        },
     },
 
     methods: {
@@ -545,6 +545,9 @@ export default {
 
             const frecuencia = IdFrecuencia? this.meta.frecuencias.find(x => x.IdFrecuencia == IdFrecuencia): null
 
+            if (!IdDiagnostico && this.diagnosticos.length === 1) { // si hay un solo diagnostico colocar por defecto
+                IdDiagnostico = this.diagnosticos[0].IdDiagnostico
+            }
             const med = {
                 IdItem: IdProducto,
                 Cantidad: Cantidad,
