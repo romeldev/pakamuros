@@ -22,7 +22,7 @@
                         @endphp
                         <div style="row">
                             <div class="column">
-                                <strong>row:
+                                <strong>Paciente:
                                 </strong>{{ $paciente->Orden->ApellidosNombres }}
                             </div>
                             <div  class="column"><strong> H.C.:
@@ -51,12 +51,12 @@
                                     @foreach ($examen->Pruebas as $key => $prueba)
                                         <tr class="border-box">
                                             @if ($key === 0)
-                                            <td class="border-box" style="font-size: 10px;" rowspan="{{$examen->Pruebas->count()}}">{{ $examen->Descripcion }}
+                                            <td class="border-box text-center" style="font-size: 10px;" rowspan="{{$examen->Pruebas->count()}}">{{ $examen->Descripcion }}
                                             </td>
                                             @endif
                                             <td class="border-box" style="font-size: 10px;">{{ $prueba->Descripcion}}
                                             </td>
-                                            <td class="border-box" style="font-size: 10px;">
+                                            <td class="border-box text-center" style="font-size: 10px;">
                                                 {{ $prueba->Resultado }}</td>
                                         </tr>
                                     @endforeach
