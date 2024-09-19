@@ -75,7 +75,8 @@
                                         {{ input.PreviosRes }}
                                     </td>
                                     <td v-else>
-                                        <v-btn tabindex="-100" icon @click="searchPreviousResul(input)" :loading="input.Loading">
+                                        <v-btn tabindex="-100" icon @click="searchPreviousResul(input)"
+                                            :loading="input.Loading">
                                             <v-icon>mdi-eye-off</v-icon>
                                         </v-btn>
                                     </td>
@@ -269,9 +270,9 @@ export default {
         },
         async searchPreviousResul(input) {
             let idPrueba = input.IdPrueba;
-            if (input.ClaveP == null) return true;
-            if (input.PreviosRes != null) return true;
-            if (input.InSync) return true;
+            if (this.isNull(input.IdPlantilla)) return;
+            if (input.PreviosRes != null) return;
+            if (input.InSync) return;
             this.streamVal.total += 1;
             input.Loading = true;
             try {
