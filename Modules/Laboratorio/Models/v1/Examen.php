@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Collection;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\Models\ModelBase;
 use App\User;
+use DateTimeInterface;
 
 class Examen extends ModelBase
 {
@@ -65,8 +66,11 @@ class Examen extends ModelBase
 
     public function scopeHaventConfidenciales($query)
     {
-        return $query->join('ExamenPlantillas as plantilla', 'plantilla.IdExamenPlantilla', 'Examenes.clave_e')
-            ->where('plantilla.Confidencial', false);
+        // return $query->join('ExamenPlantillas as plantilla', 'plantilla.IdExamenPlantilla', 'Examenes.clave_e')
+        //     ->where('plantilla.Confidencial', false);
+        return $query->whereHas('plantilla', function ($q) {
+            $q->where('Confidencial', false);
+        });
     }
 
     public function scopeOrdered($query)
@@ -168,7 +172,7 @@ class Examen extends ModelBase
         return $examen;
     }
 
-    public static function saveData(int $IdPlantilla, int $IdOrden, $ParentId = null, int $NroExamen = 1) : Self
+    public static function saveData(int $IdPlantilla, int $IdOrden, $ParentId = null, int $NroExamen = 1): Self
     {
         $plantilla = ExamenPlantilla::find($IdPlantilla);
         //1._ save examen
