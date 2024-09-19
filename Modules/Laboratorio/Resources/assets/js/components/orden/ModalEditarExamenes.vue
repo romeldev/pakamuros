@@ -101,7 +101,7 @@ export default {
         },
         async save() {
             try {
-                let { data } = this.form.put(`/lab/orden/${this.form.IdOrden}`);
+                let { data } = await this.form.put(`/lab/orden/${this.form.IdOrden}`);
                 this.close();
             } catch (error) {
                 this.$toast2('error', error)

@@ -147,7 +147,7 @@ class Orden extends ModelBase
 
     public function paciente()
     {
-        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
     public function medico()

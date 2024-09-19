@@ -51,7 +51,7 @@ Route::get('numberformat', function () {
 //     Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
 //     Route::get('orden/informe/custom-reports', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
 //     Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');
-//     Route::get('reports/orden/resultados/area-servicio/custom-reports', 'ReportsController@ResultadosPorAreaServicio')->middleware('auth');
+    Route::get('laboratorio/reports/orden/resultados/area-servicio/custom-reports', 'laboratorio\ReportsController@ResultadosPorAreaServicio')->middleware('auth');
 //     Route::get('reports/examenes-by-paciente', 'ReportsController@examenesByPaciente')->middleware('auth');
 // });
 
