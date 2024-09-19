@@ -301,7 +301,6 @@
 </template>
 
 <script>
-import CBuscadorEmpleado from '../../../../../../../resources/js/components/common/CBuscadorEmpleado.vue';
 import { mapActions } from "vuex";
 
 export default {
@@ -560,7 +559,7 @@ export default {
     },
 
     addTransferenciaServicios(){
-      let aux = { // creamos el objeto item
+      let aux = {
         NroArchivo : null,
         IdPaciente: null,
         IdServicio: null,
@@ -577,18 +576,21 @@ export default {
         this.$toast("info", 'Seleccione Historia Clínica')
         return false
       }
+
       if (!this.form.servicio_destino) {
         this.servicioDestinomsg = true
         this.$toast("info", 'Seleccione Servicio de Destino')
         return false
       }
+
       // verificamos si ya existe el registro 
-      const existe = this.items.findIndex(item => item.paciente_id === this.transferencia.IdPaciente)
+      const existe = this.items.findIndex(item => item.IdPaciente === this.transferencia.IdPaciente)
       if(existe >= 0) {
         this.$toast("info", 'Historia ya registrada')
         this.clearTransferencia()
         return false
       }
+
       aux.NroArchivo        = this.transferencia.NroArchivo
       aux.IdPaciente        = this.transferencia.IdPaciente
       aux.PacienteNombre    = this.transferencia.PacienteNombre
@@ -664,14 +666,15 @@ export default {
         const { data } = await this.form.get(this.ApiFilter[this.form.IdMotivo], {
           params,
         });
-        this.items = data.data;
+        this.items = data.data
+
         if(this.items.length == 1){
           const resp = this.mostrarMensaje(this.items[0])
           if(resp === ''){
             this.items[0].isSelected = true
           }
-          
         }
+        
         if (this.items.length == 0)this.$toast("info", 'Sin resultados');
         this.tab = 0;
 

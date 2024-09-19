@@ -22,10 +22,7 @@ use Modules\Common\Models\Parametro;
 class MovimientoHCController extends Controller
 {
     use ValidatesRequests;
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
+
     public function index(Request $request)
     {       
         $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica,NroDocumento', 
