@@ -7,13 +7,15 @@
                 </v-icon>
                 Atrás
             </v-btn>
-            <v-icon dark>{{ this.form.orden?.Sexo != 'Femenino' ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
-            <span class="mr-3 text-white">
-                <strong>
-                    {{ `${this.form.orden?.ApellidosNombres} - ${this.form.orden?.Edad}` }}
-                </strong>
-            </span>
-            <span class="mr-3 text-white"> <strong>({{ this.form.orden?.DescripcionServicio }})</strong> </span>
+            <template v-if="this.form.orden">
+                <v-icon dark>{{ this.form.orden?.Sexo != 'Femenino' ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
+                <span class="mr-3 text-white">
+                    <strong>
+                        {{ `${this.form.orden?.ApellidosNombres} - ${this.form.orden?.Edad}` }}
+                    </strong>
+                </span>
+                <span class="mr-3 text-white"> <strong>({{ this.form.orden?.DescripcionServicio }})</strong> </span>
+            </template>
 
             <v-spacer></v-spacer>
             <v-btn rounded small @click="see_more = !see_more" depressed>
@@ -26,7 +28,8 @@
                 <v-progress-circular v-if="busy" size="200" indeterminate color="success"></v-progress-circular>
             </v-col>
             <v-col cols="12">
-                <AreaForm v-for="(area, i) in areasCmp" :key="i" :IdOrden="IdOrden" :Area="area" :Paciente="form.orden" />
+                <AreaForm v-for="(area, i) in areasCmp" :key="i" :IdOrden="IdOrden" :Area="area"
+                    :Paciente="form.orden" />
                 <TimeLine :showModal.sync="see_more" :idOrden="IdOrden" />
             </v-col>
         </v-row>
