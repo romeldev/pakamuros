@@ -61,6 +61,7 @@ class ResultadosController extends Controller
         //     $query->HaventConfidenciales();
         // }
 
+        isset($request->IdExamenPlantilla) && $query->where('clave_e', $request->IdExamenPlantilla);
         isset($request->fechaInicio) && $query->whereDate('FechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('FechaCreacion', '<=', $request->fechaFin);
         isset($request->IdArea) && $query->where('IdAreaLaboratorio', $request->IdArea);
