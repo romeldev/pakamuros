@@ -50,7 +50,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
         //     Route::post('reporte/meses-ordenes-paciente', 'ReportsController@filtrarMesesPorOrdenesPaciente');
         // });
         //Examenes
-        Route::post('examen/listar-por-id-orden', 'ExamenController@listarConPruebasPorIdOrdenLaboratorio');
+        // Route::post('examen/listar-por-id-orden', 'ExamenController@listarConPruebasPorIdOrdenLaboratorio');
         //recursos
         Route::post('paciente/buscar', 'PacienteController@buscar');
         Route::post('paciente/buscar-param', 'PacienteController@buscarParam');

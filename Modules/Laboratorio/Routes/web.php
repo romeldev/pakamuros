@@ -44,24 +44,31 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 });
 
 
+Route::group(['prefix' => 'lab', 'middleware' => 'auth'], function () {
+    Route::get('common', 'CommonController@index');
 
-Route::get('lab/common', 'CommonController@index');
-Route::group(['prefix' => 'lab', 'middleware' => 'auth', 'namespace' => 'v1'], function () {
-    Route::apiResource('orden', 'OrdenController')->only(['index', 'show', 'store', 'update', 'destroy']);
-    Route::apiResource('orden-recoge', 'OrdenRecogeController')->only(['index', 'store'])->parameter('orden-recoge', 'orden');
-    Route::get('orden/export/{orden}', 'OrdenController@export');
-    Route::get('orden/export/custom-reports', 'OrdenController@CustomReports');
-    Route::apiResource('orden/examen', 'ExamenController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['examen' => 'examen']);
-    Route::post('orden/asociar-pago', 'OrdenController@asociarPago');
-    Route::put('orden/examen/validar/{examen}', 'ExamenController@validar');
-    Route::delete('orden/examen/validar/{examen}', 'ExamenController@rmValidar');
-    Route::put('orden/examen/verificar/{examen}', 'ExamenController@verificar');
-    Route::delete('orden/examen/verificar/{examen}', 'ExamenController@rmVerificar');
-    Route::put('orden/examen/interfaz/{examen}', 'ExamenController@interfaz');
+    Route::group(['namespace' => 'v1'], function () {
+        Route::apiResource('orden', 'OrdenController')->only(['index', 'show', 'store', 'update', 'destroy']);
+        Route::apiResource('orden-recoge', 'OrdenRecogeController')->only(['index', 'store'])->parameter('orden-recoge', 'orden');
+        Route::get('orden/export/{orden}', 'OrdenController@export');
+        Route::get('orden/export/custom-reports', 'OrdenController@CustomReports');
+        Route::apiResource('orden/examen', 'ExamenController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['examen' => 'examen']);
+        Route::post('orden/asociar-pago', 'OrdenController@asociarPago');
+        Route::put('orden/examen/validar/{examen}', 'ExamenController@validar');
+        Route::delete('orden/examen/validar/{examen}', 'ExamenController@rmValidar');
+        Route::put('orden/examen/verificar/{examen}', 'ExamenController@verificar');
+        Route::delete('orden/examen/verificar/{examen}', 'ExamenController@rmVerificar');
+        Route::put('orden/examen/interfaz/{examen}', 'ExamenController@interfaz');
 
-    //PLANTILLAS
-    Route::group(['prefix' => 'plantilla'], function () {
-        Route::apiResource('prueba', 'PruebaPlantillaController')->only(['index', 'show', 'store', 'update', 'destroy']);
-        Route::apiResource('examen', 'ExamenPlantillaController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['examen' => 'examen']);
+        //PLANTILLAS
+        Route::group(['prefix' => 'plantilla'], function () {
+            Route::apiResource('prueba', 'PruebaPlantillaController')->only(['index', 'show', 'store', 'update', 'destroy']);
+            Route::apiResource('examen', 'ExamenPlantillaController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['examen' => 'examen']);
+        });
+    });
+
+    //REPORTS
+    Route::group(['prefix' => 'reporte', 'namespace' => 'Reports'], function () {
+        Route::get('resultados', 'ResultadosController@export');
     });
 });
