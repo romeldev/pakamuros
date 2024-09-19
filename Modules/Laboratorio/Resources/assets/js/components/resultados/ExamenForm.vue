@@ -75,7 +75,8 @@
                                         {{ input.PreviosRes }}
                                     </td>
                                     <td v-else>
-                                        <v-btn tabindex="-100" icon @click="searchPreviousResul(input)">
+                                        <v-btn tabindex="-100" icon @click="searchPreviousResul(input)"
+                                            :loading="input.Loading">
                                             <v-icon>mdi-eye-off</v-icon>
                                         </v-btn>
                                     </td>
@@ -269,20 +270,21 @@ export default {
         },
         async searchPreviousResul(input) {
             let idPrueba = input.IdPrueba;
-            if (input.ClaveP == null) return true;
-            if (input.PreviosRes != null) return true;
-            if (input.InSync) return true;
+            if (this.isNull(input.IdPlantilla)) return;
+            if (input.PreviosRes != null) return;
+            if (input.InSync) return;
             this.streamVal.total += 1;
-            axios
-                .get(
-                    `/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.ClaveP}`,
-                    { cancelToken: this.streamVal.cancelToken.token }
-                )
-                .then(({ data }) => {
-                    input.InSync = true;
-                    input.PreviosRes = data.respuesta;
-                    this.streamVal.loaded += 1;
-                });
+            input.Loading = true;
+            try {
+                let { data } = await axios.get(`/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.ClaveP}`, { cancelToken: this.streamVal.cancelToken.token });
+                input.InSync = true;
+                input.PreviosRes = data.respuesta;
+                this.streamVal.loaded += 1;
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                input.Loading = false;
+            }
         },
         getValorReferencial(item) {
             let tipoValorReferencial = item.TipoValorReferencial;
