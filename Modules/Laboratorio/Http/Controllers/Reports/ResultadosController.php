@@ -50,15 +50,16 @@ class ResultadosController extends Controller
                 'Area',
                 'Orden',
                 'Pruebas',
+                'Plantilla',
                 'Childs.Pruebas',
             ])
             ->orderBy('FechaCreacion', 'desc');
 
-        $user = auth()->user();
-        $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
-        if (!$canSeeCondifencial) {
-            $query->HaventConfidenciales();
-        }
+        // $user = auth()->user();
+        // $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
+        // if (!$canSeeCondifencial) {
+        //     $query->HaventConfidenciales();
+        // }
 
         isset($request->fechaInicio) && $query->whereDate('FechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('FechaCreacion', '<=', $request->fechaFin);

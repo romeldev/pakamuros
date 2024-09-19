@@ -9,7 +9,10 @@
 </head>
 
 <body>
-    {{-- <watermarkimage src="{{ public_path('img/hosp-svg.jpg') }}" alpha="0.1" size="140,80" /> --}}
+    @php
+        $user = auth()->user();
+        $canSeeConfidencial = $user->can('Ver examenes confidenciales (Laboratorio)');
+    @endphp
     <div class="container">
         @if ($records->count() > 0)
             @foreach ($records as $fecha => $servicios)
@@ -39,32 +42,50 @@
                             </div>
                         </div>
                         @foreach ($examenes as $examen)
-                            <table class="full-width mt-10 mb-10 table-breaker">
-                                <thead>
-                                    <tr class="border-box">
-                                        <th class="border-box" width="33%">Examen</th>
-                                        <th class="border-box" width="33%">Prueba</th>
-                                        <th class="border-box" width="34%">Resultado</th>
+                            @if ($examen->Plantilla->confidencial && !$canSeeConfidencial)
+                                <table class="full-width mt-10 mb-10 table-breaker">
+                                    <tr class="confidencial">
+                                        <td class="border-box" style="font-size: 10px;">
+                                            <strong>RESULTADOS CONFIDENCIALES</strong>
+                                        </td>
                                     </tr>
-                                </thead>
-                                <tbody class="border-box">
-                                    @foreach ($examen->Pruebas as $key => $prueba)
+                                </table>
+                            @else
+                                <table class="full-width mt-10 mb-10 table-breaker">
+                                    <thead>
                                         <tr class="border-box">
-                                            @if ($key === 0)
-                                                <td class="border-box text-center" style="font-size: 10px;"
-                                                    rowspan="{{ $examen->Pruebas->count() }}">{{ $examen->Descripcion }}
-                                                </td>
-                                            @endif
-                                            <td class="border-box" style="font-size: 10px;">{{ $prueba->Descripcion }}
-                                            </td>
-                                            <td class="border-box text-center" style="font-size: 10px;">
-                                                <strong>{{ $prueba->Resultado }}</strong>
-                                            </td>
+                                            <th class="border-box" width="33%">Examen</th>
+                                            <th class="border-box" width="33%">Prueba</th>
+                                            <th class="border-box" width="34%">Resultado</th>
                                         </tr>
-                                    @endforeach
-                                </tbody>
-
-                            </table>
+                                    </thead>
+                                    <tbody class="border-box">
+                                        @foreach ($examen->Pruebas as $key => $prueba)
+                                            <tr class="border-box">
+                                                @if ($key === 0)
+                                                    <td class="border-box text-center" style="font-size: 10px;"
+                                                        rowspan="{{ $examen->Pruebas->count() }}">
+                                                        {{ $examen->Descripcion }}
+                                                    </td>
+                                                @endif
+                                                <td class="border-box" style="font-size: 10px;">
+                                                    {{ $prueba->Descripcion }}
+                                                </td>
+                                                <td class="border-box text-center" style="font-size: 10px;">
+                                                    <strong>{{ $prueba->Resultado }}</strong>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                        @if (strlen($examen->Comentarios) > 0)
+                                            <tr>
+                                                <td class="border-box text-center"> <strong>Comentarios:</strong>
+                                                    {{ $examen->Comentarios }}
+                                                </td>
+                                            </tr>
+                                        @endif
+                                    </tbody>
+                                </table>
+                            @endif
                         @endforeach
                     @endforeach
                 @endforeach
@@ -84,3 +105,8 @@
 </body>
 
 </html>
+<style>
+    .confidencial {
+        background-color: #a9a8a8;
+    }
+</style>
