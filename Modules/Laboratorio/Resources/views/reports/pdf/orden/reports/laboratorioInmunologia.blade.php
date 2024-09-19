@@ -9,33 +9,36 @@
 </head>
 
 <body>
-    <watermarkimage src="{{ public_path('img/hosp-svg.jpg') }}" alpha="0.1" size="140,80" />
+    {{-- <watermarkimage src="{{ public_path('img/hosp-svg.jpg') }}" alpha="0.1" size="140,80" /> --}}
     <div class="container">
         @if ($records->count() > 0)
             @foreach ($records as $fecha => $servicios)
                 <div class="title">FECHA: {{ $fecha }}</div>
                 @foreach ($servicios as $servicio => $pacientes)
                     <div class="title pb-4">Servicio: {{ $servicio }}</div>
-                    @foreach ($pacientes as $hc => $paciente)
+                    @foreach ($pacientes as $hc => $examenes)
+                        @php
+                            $paciente = $examenes[0];
+                        @endphp
                         <div style="row">
                             <div class="column">
-                                <strong>Paciente:
-                                </strong>{{ $paciente['ApellidosNombres'] }}
+                                <strong>row:
+                                </strong>{{ $paciente->Orden->ApellidosNombres }}
                             </div>
                             <div  class="column"><strong> H.C.:
-                                </strong>{{ $hc }}
+                                </strong>{{ $paciente->Orden->NroHistoriaClinica }}
                             </div>
                         </div>
                         <div style="row">
                             <div class="column"><strong>
                                 Doc. Ident.:
-                                </strong>{{ $paciente['NroDocumento'] }}
+                                </strong>{{ $paciente->Orden->NroDocumento }}
                             </div>
                             <div  class="column"><strong> Teléfono:
-                            </strong>{{ $paciente['Telefono'] }}
+                            </strong>{{ $paciente->Orden->Paciente->Telefono }}
                             </div>
                         </div>
-                        @foreach ($paciente['Examenes'] as $examen => $pruebas)
+                        @foreach ($examenes as $examen)
                             <table class="full-width mt-10 mb-10 table-breaker">
                                 <thead>
                                     <tr class="border-box">
@@ -45,14 +48,16 @@
                                     </tr>
                                 </thead>
                                 <tbody class="border-box">
-                                    @foreach ($pruebas as $prueba)
+                                    @foreach ($examen->Pruebas as $key => $prueba)
                                         <tr class="border-box">
-                                            <td class="border-box" style="font-size: 10px;">{{ $prueba['Examen'] }}
+                                            @if ($key === 0)
+                                            <td class="border-box" style="font-size: 10px;" rowspan="{{$examen->Pruebas->count()}}">{{ $examen->Descripcion }}
                                             </td>
-                                            <td class="border-box" style="font-size: 10px;">{{ $prueba['Prueba'] }}
+                                            @endif
+                                            <td class="border-box" style="font-size: 10px;">{{ $prueba->Descripcion}}
                                             </td>
                                             <td class="border-box" style="font-size: 10px;">
-                                                {{ $prueba['Resultado'] }}</td>
+                                                {{ $prueba->Resultado }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>

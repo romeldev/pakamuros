@@ -6,6 +6,7 @@ use App\Http\Resources\CAtencionResource;
 use App\Http\Resources\PacienteResource;
 use App\Models\Atencion;
 use App\SIGH\Models\Common\RecetaServ;
+use App\SIGH\Models\Common\Servicio;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -171,5 +172,11 @@ class CommonController extends Controller
             ->orderBy('FechaCreacion', 'desc')
             ->get();
         return response()->json($resultado);
+    }
+
+    public function getMetaResultadoServicio(){
+        $meta['areas'] = Area::DisplaySelect();
+        $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
+        return response()->json($meta);
     }
 }

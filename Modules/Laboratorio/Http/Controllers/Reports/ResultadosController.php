@@ -1,0 +1,90 @@
+<?php
+
+namespace Modules\Laboratorio\Http\Controllers\Reports;
+
+use App\Classes\MPDFClass;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\Laboratorio\Models\v1\Examen;
+
+class ResultadosController extends Controller
+{
+    public function export(Request $request)
+    {
+        $records = $this->data($request)->get();
+        $records = $records->groupBy(function ($item) {
+            return $item->FechaCreacion->format('d-m-Y');
+        });
+        $records = $records->mapWithKeys(function ($item, $key) {
+            $servicios = $item->groupBy(function ($item) {
+                return $item->Orden->DescripcionServicio;
+            });
+            // dd($servicios->toArray());
+            $servicios = $servicios->mapWithKeys(function ($item, $key) {
+                $pacientes = $item->groupBy(function ($item) {
+                    return $item->Orden->ApellidosNombres;
+                });
+                return [$key => $pacientes];
+            });
+            return [$key => $servicios];
+        });
+        $user = auth()->user();
+        $usuarioGenera = $user->FullName;
+        $pdf = new MPDFClass(['margin_top' => 20]);
+        $watermark = $user->generateWatermark();
+        $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
+        $pdf->loadHeaderView('pdf.laboratorio.reports.header');
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $view = view('laboratorio::reports.pdf.orden.reports.laboratorioInmunologia', compact('records'))->render();
+        $pdf->loadHTML($view);
+        return $pdf->stream('reporte de laboratorio por inmunologia.pdf');
+    }
+
+    private function data($request)
+    {
+        $query = Examen::query()
+            ->with([
+                'Area',
+                'Orden',
+                'Pruebas',
+                'Childs.Pruebas',
+            ]);
+
+        $user = auth()->user();
+        $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
+        if (!$canSeeCondifencial) {
+            $query->HaventConfidenciales();
+        }
+
+        isset($request->IdArea) && $query->where('IdAreaLaboratorio', $request->IdArea);
+        isset($request->fechaFin) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->whereDate('FechaCreacion', '<=', $request->fechaFin);
+        });
+        isset($request->IdServicio) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->where('IdServicio', $request->IdServicio);
+        });
+        isset($request->Estado) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->where('Estado', $request->Estado);
+        });
+        isset($request->hc) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->where('NroHistoriaClinica', $request->hc);
+        });
+        isset($request->IdReceta) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->where('IdReceta', $request->IdReceta);
+        });
+        isset($request->Cuenta) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->where('id_atencion', $request->Cuenta);
+        });
+        isset($request->CodigoReferencia) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->where('CodigoReferencia', $request->CodigoReferencia);
+        });
+        isset($request->ApellidosNombres) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->where('ApellidosNombres', 'like', '%' . $request->ApellidosNombres . '%');
+        });
+        isset($request->fechaInicio) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->whereDate('FechaCreacion', '>=', $request->fechaInicio);
+        });
+
+        return $query;
+    }
+}

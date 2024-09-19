@@ -44,8 +44,8 @@ class Examen extends ModelBase
         'empleado_id'           => 'integer',
         'clave_e'               => 'integer',
         'NroExamen'             => 'integer',
-        'FechaVerificacion'     => 'datetime:d-m-Y h:i A',
-        'FechaCreacion'         => 'datetime:d-m-Y h:i A'
+        'FechaVerificacion'     => 'datetime',
+        'FechaCreacion'         => 'datetime'
     ];
 
     public function scopeHaventParent($query)
