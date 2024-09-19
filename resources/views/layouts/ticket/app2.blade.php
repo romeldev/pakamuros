@@ -90,7 +90,8 @@
 
 <body>
     <div id="app" class="bk_container">
-        <img id="background-image" class="bk-img" src="{{ asset('img/background.jpg') }}" alt="background" width="100vw" height="100vh">
+        {{-- <img id="background-image" class="bk-img" src="{{ asset('img/background.jpg') }}" --}}
+        <img id="background-image" class="bk-img" src="{{imgInLine('img/background.jpg')}}" alt="background" width="100vw" height="100vh">
         <div class="bk_center">
             <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
                 <div class="container">

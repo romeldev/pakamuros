@@ -21,17 +21,20 @@ class FactCatalogoPaqueteRequest extends FormRequest
      */
     public function rules()
     {
+        $paquete = ($model = $this->route('factCatalogoPaquete'))? $model->idFactPaquete: 'NULL';
 
         return [
-            'Codigo' => 'required|string|max:255',
-            'Descripcion' => 'required|string|max:255',
+            // 'Codigo' => 'required|string|max:255',
+            // 'Descripcion' => 'required|string|max:255',
+            'Codigo' => 'required|string|max:10|unique:sigh.FactCatalogoPaquete,Codigo,' . $paquete.',idFactPaquete',
+            'Descripcion' => 'required|string|max:100|unique:sigh.FactCatalogoPaquete,Descripcion,' . $paquete.',idFactPaquete',
             'idTipoFinanciamiento' => 'required|integer',
             'FechaCreacion' => 'nullable|date',
             'idUsuario' => 'nullable|integer',
             'idEstado' => 'required|integer',
             'TipoPaquete' => 'required|integer',
             'IdPuntoCarga' => 'required',
-            'Detalles' => 'required|array',
+            'Detalles' => 'required|array|min:1',
             'Detalles.*.idPuntoCarga' => 'required',
             'Detalles.*.idProducto' => 'required|integer',
             'Detalles.*.Cantidad' => 'required|integer|min:1',

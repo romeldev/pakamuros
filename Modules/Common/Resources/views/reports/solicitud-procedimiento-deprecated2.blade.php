@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Ticket</title>
-    <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}"> --}}
+    {!! cssInLine('/css/ticket.css') !!}
 </head>
 <body>
     @php
@@ -48,7 +49,7 @@
     </div>
 
     <br><br><br><br><br><br>
-    
+
     <hr class="line">
     <div class="text-italic text-right">Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
     <div class="text-center">

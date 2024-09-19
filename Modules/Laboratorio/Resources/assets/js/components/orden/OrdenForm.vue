@@ -532,6 +532,8 @@ export default {
         cleanForm() {
             this.form.clear();
             this.form.reset();
+            this.boleta.clear();
+            this.boleta.reset();
             this.atencion.clear();
             this.atencion.reset();
             this.paciente.clear();

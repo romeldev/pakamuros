@@ -164,10 +164,10 @@ Route::prefix('common')->group(function() {
     Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
 
 
-    Route::post('ws/chat', 'ChatController@store')->middleware('auth');
-
     Route::apiResource('/condiciontrabajo','CondicionTrabajoController')
     ->parameters(['condiciontrabajo' => 'condiciontrabajo']);
+
+    Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
 
     // 6 nuevos modulos
@@ -191,13 +191,16 @@ Route::prefix('common')->group(function() {
 
     // Nuevos modulos 9deagosto
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')
-     ->parameters(['factcatalogopaquete' => 'id']);
+     ->parameters(['factcatalogopaquete' => 'factCatalogoPaquete']);
 
      Route::apiResource('/nuevonuevo','NuevoNuevoController')
      ->parameters(['nuevonuevo' => 'nuevonuevo']);
 
+    Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
-     Route::prefix('paciente-reportado')->group(function() {
+
+
+    Route::prefix('paciente-reportado')->group(function() {
         Route::apiResource('action','PacienteReportadoController')
             ->parameters(['action' => 'pacienteReportado']);
         Route::get('historial','PacienteReportadoController@historialPaciente');

@@ -117,6 +117,29 @@
                         </v-data-table>
                     </v-col>
                 </v-row>
+
+                <v-row>
+                    <!-- Firma Digital -->
+                    <v-col cols="12" class="d-flex justify-center align-center">
+                        <canvas
+                            ref="signatureCanvas"
+                            width="500"
+                            height="250"
+                            rounded
+                            @mousedown="startDrawing"
+                            @mousemove="draw"
+                            @mouseup="stopDrawing"
+                            @mouseout="stopDrawing"
+                            style="border: 2px solid #000;"
+                        ></canvas>
+
+                    </v-col>
+                    <v-col cols="12" class="d-flex justify-center align-center">
+                        <v-btn color="red" @click="clearCanvas">Limpiar Firma</v-btn>
+                    </v-col>
+
+                </v-row>
+
             </v-card-text>
         </template>
     </CDataForm>
@@ -172,6 +195,8 @@ export default {
 
         }),
 
+        isDrawing: false,
+
         headers: [
 
               //  { text: '', value: 'select', width: 40 },
@@ -205,6 +230,45 @@ export default {
     },
 
     methods: {
+
+        getMousePos(event) {
+      const canvas = this.$refs.signatureCanvas;
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: Math.min(event.clientX - rect.left, canvas.width),
+        y: Math.min(event.clientY - rect.top, canvas.height)
+      };
+    },
+    startDrawing(event) {
+      const canvas = this.$refs.signatureCanvas;
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 5; // Grosor de línea delgado
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#000';
+
+      this.isDrawing = true;
+      const pos = this.getMousePos(event);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    },
+    draw(event) {
+      if (!this.isDrawing) return;
+      const canvas = this.$refs.signatureCanvas;
+      const ctx = canvas.getContext('2d');
+      const pos = this.getMousePos(event);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    },
+    stopDrawing() {
+      if (!this.isDrawing) return;
+      this.isDrawing = false;
+    },
+    clearCanvas() {
+      const canvas = this.$refs.signatureCanvas;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    },
+
 
         clearForm() {
             this.form.reset();

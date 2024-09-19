@@ -23,10 +23,10 @@
                         <v-autocomplete dense outlined clearable
                             :items="meta.CajaCaja"
                             label="Id Caja"
-                            v-model="form.IdCajaCaja"
+                            v-model="form.IdCaja"
                             hide-details="auto"
-                            :error="form.errors.has('IdCajaCaja')"
-                            :error-messages="form.errors.get('IdCajaCaja')"
+                            :error="form.errors.has('IdCaja')"
+                            :error-messages="form.errors.get('IdCaja')"
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdTipoComprobante-->
@@ -46,10 +46,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="N° de Serie"
-                            v-model="form.nroSerie"
+                            v-model="form.NroSerie"
                             hide-details="auto"
-                            :error="form.errors.has('nroSerie')"
-                            :error-messages="form.errors.get('nroSerie')"
+                            :error="form.errors.has('NroSerie')"
+                            :error-messages="form.errors.get('NroSerie')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -58,10 +58,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="N° de Documento"
-                            v-model="form.nroDocumento"
+                            v-model="form.NroDocumento"
                             hide-details="auto"
-                            :error="form.errors.has('nroDocumento')"
-                            :error-messages="form.errors.get('nroDocumento')"
+                            :error="form.errors.has('NroDocumento')"
+                            :error-messages="form.errors.get('NroDocumento')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -71,10 +71,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="N° de Documento Inicial"
-                            v-model="form.nroDocInicial"
+                            v-model="form.NroDocumentoInicial"
                             hide-details="auto"
-                            :error="form.errors.has('nroDocInicial')"
-                            :error-messages="form.errors.get('nroDocInicial')"
+                            :error="form.errors.has('NroDocumentoInicial')"
+                            :error-messages="form.errors.get('NroDocumentoInicial')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -83,10 +83,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="N° de Documento Final"
-                            v-model="form.nroDocFinal"
+                            v-model="form.NroDocumentoFinal"
                             hide-details="auto"
-                            :error="form.errors.has('nroDocFinal')"
-                            :error-messages="form.errors.get('nroDocFinal')"
+                            :error="form.errors.has('NroDocumentoFinal')"
+                            :error-messages="form.errors.get('NroDocumentoFinal')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -95,10 +95,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="Se Imprime"
-                            v-model="form.seImprime"
+                            v-model="form.SeImprime"
                             hide-details="auto"
-                            :error="form.errors.has('seImprime')"
-                            :error-messages="form.errors.get('seImprime')"
+                            :error="form.errors.has('SeImprime')"
+                            :error-messages="form.errors.get('SeImprime')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -107,10 +107,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="Factura Sin IGV"
-                            v-model="form.facturaSinIGV"
+                            v-model="form.FacturaSinIGV"
                             hide-details="auto"
-                            :error="form.errors.has('facturaSinIGV')"
-                            :error-messages="form.errors.get('facturaSinIGV')"
+                            :error="form.errors.has('FacturaSinIGV')"
+                            :error-messages="form.errors.get('FacturaSinIGV')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -158,16 +158,16 @@ export default {
             loading: false,
 
             form: new Form({
-                idNumDocumento: null,
-                IdCajaCaja: null,
+                IdNumDocumento: null,
+                IdCaja: null,
                 IdTipoComprobante: null,
 
-                nroSerie: null,
-                nroDocumento: null,
-                nroDocInicial: null,
-                nroDocFinal: null,
-                seImprime: null,
-                facturaSinIGV: null,
+                NroSerie: null,
+                NroDocumento: null,
+                NroDocumentoInicial: null,
+                NroDocumentoFinal: null,
+                SeImprime: null,
+                FacturaSinIGV: 0,
 
             }),
 
@@ -236,7 +236,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.idNumDocumento}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdNumDocumento}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

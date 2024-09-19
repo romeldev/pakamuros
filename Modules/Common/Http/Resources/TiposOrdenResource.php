@@ -15,8 +15,8 @@ class TiposOrdenResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
-            'descripcion' => $this->descripcion,
+            'IdTipoOrden' => $this->IdTipoOrden,
+            'Descripcion' => $this->Descripcion,
 
         ];
     }

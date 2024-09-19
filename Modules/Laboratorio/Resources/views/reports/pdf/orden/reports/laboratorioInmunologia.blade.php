@@ -22,13 +22,14 @@
                     @foreach ($pacientes as $hc => $examenes)
                         @php
                             $paciente = $examenes[0];
+                            $examenes = $examenes->sortByDesc('prioridad')->sortBy('IdExamen');
                         @endphp
                         <div style="row">
                             <div class="column">
                                 <strong>Paciente:
                                 </strong>{{ $paciente->Orden->ApellidosNombres }}
                             </div>
-                            <div class="column"><strong> H.C.:
+                            <div class="column"><strong> N°Archivo:
                                 </strong>{{ $paciente->Orden->NroHistoriaClinica }}
                             </div>
                         </div>
@@ -60,7 +61,10 @@
                                         </tr>
                                     </thead>
                                     <tbody class="border-box">
-                                        @foreach ($examen->Pruebas as $key => $prueba)
+                                        @php
+                                            $pruebas = $examen->Pruebas->sortBy('prioridad');
+                                        @endphp
+                                        @foreach ($pruebas as $key => $prueba)
                                             <tr class="border-box">
                                                 @if ($key === 0)
                                                     <td class="border-box text-center" style="font-size: 10px;"
