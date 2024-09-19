@@ -25,17 +25,17 @@
                                 <strong>Paciente:
                                 </strong>{{ $paciente->Orden->ApellidosNombres }}
                             </div>
-                            <div  class="column"><strong> H.C.:
+                            <div class="column"><strong> H.C.:
                                 </strong>{{ $paciente->Orden->NroHistoriaClinica }}
                             </div>
                         </div>
                         <div style="row">
                             <div class="column"><strong>
-                                Doc. Ident.:
+                                    Doc. Ident.:
                                 </strong>{{ $paciente->Orden->NroDocumento }}
                             </div>
-                            <div  class="column"><strong> Teléfono:
-                            </strong>{{ $paciente->Orden->Paciente->Telefono }}
+                            <div class="column"><strong> Teléfono:
+                                </strong>{{ $paciente->Orden->Paciente->Telefono }}
                             </div>
                         </div>
                         @foreach ($examenes as $examen)
@@ -51,13 +51,15 @@
                                     @foreach ($examen->Pruebas as $key => $prueba)
                                         <tr class="border-box">
                                             @if ($key === 0)
-                                            <td class="border-box text-center" style="font-size: 10px;" rowspan="{{$examen->Pruebas->count()}}">{{ $examen->Descripcion }}
-                                            </td>
+                                                <td class="border-box text-center" style="font-size: 10px;"
+                                                    rowspan="{{ $examen->Pruebas->count() }}">{{ $examen->Descripcion }}
+                                                </td>
                                             @endif
-                                            <td class="border-box" style="font-size: 10px;">{{ $prueba->Descripcion}}
+                                            <td class="border-box" style="font-size: 10px;">{{ $prueba->Descripcion }}
                                             </td>
                                             <td class="border-box text-center" style="font-size: 10px;">
-                                                {{ $prueba->Resultado }}</td>
+                                                <strong>{{ $prueba->Resultado }}</strong>
+                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>

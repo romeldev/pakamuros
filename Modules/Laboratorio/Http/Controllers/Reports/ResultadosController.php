@@ -21,7 +21,6 @@ class ResultadosController extends Controller
             $servicios = $item->groupBy(function ($item) {
                 return $item->Orden->DescripcionServicio;
             });
-            // dd($servicios->toArray());
             $servicios = $servicios->mapWithKeys(function ($item, $key) {
                 $pacientes = $item->groupBy(function ($item) {
                     return $item->Orden->ApellidosNombres;
@@ -52,7 +51,8 @@ class ResultadosController extends Controller
                 'Orden',
                 'Pruebas',
                 'Childs.Pruebas',
-            ]);
+            ])
+            ->orderBy('Examenes.FechaCreacion', 'desc');
 
         $user = auth()->user();
         $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
@@ -60,10 +60,9 @@ class ResultadosController extends Controller
             $query->HaventConfidenciales();
         }
 
+        isset($request->fechaInicio) && $query->whereDate('Examenes.FechaCreacion', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('Examenes.FechaCreacion', '<=', $request->fechaFin);
         isset($request->IdArea) && $query->where('IdAreaLaboratorio', $request->IdArea);
-        isset($request->fechaFin) && $query->whereHas('Orden', function ($q) use ($request) {
-            $q->whereDate('FechaCreacion', '<=', $request->fechaFin);
-        });
         isset($request->IdServicio) && $query->whereHas('Orden', function ($q) use ($request) {
             $q->where('IdServicio', $request->IdServicio);
         });
@@ -85,9 +84,7 @@ class ResultadosController extends Controller
         isset($request->ApellidosNombres) && $query->whereHas('Orden', function ($q) use ($request) {
             $q->where('ApellidosNombres', 'like', '%' . $request->ApellidosNombres . '%');
         });
-        isset($request->fechaInicio) && $query->whereHas('Orden', function ($q) use ($request) {
-            $q->whereDate('FechaCreacion', '>=', $request->fechaInicio);
-        });
+
 
         return $query;
     }
