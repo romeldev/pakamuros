@@ -126,7 +126,7 @@ class OrdenStoreRequest extends FormRequest
             if (count($parts) != 2) return false;
             $serie = $parts[0];
             $correlativo = $parts[1];
-            if ($tipoRef == 'N° Boleta' && !is_numeric($serie)) return false;
+            if ($tipoRef == 'N° Boleta' && (is_numeric($serie) && !is_numeric($correlativo))) return false;
             return is_numeric($correlativo);
         };
         $fmtIsVal = $valFmtFn();
