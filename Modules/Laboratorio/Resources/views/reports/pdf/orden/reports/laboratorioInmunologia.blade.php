@@ -78,7 +78,7 @@
                                         @endforeach
                                         @if (strlen($examen->Comentarios) > 0)
                                             <tr>
-                                                <td class="border-box text-center" colspan="3">
+                                                <td class="border-box" colspan="3">
                                                     <strong>Comentarios:</strong>
                                                     {{ $examen->Comentarios }}
                                                 </td>
