@@ -193,6 +193,7 @@ if (!function_exists('perdiodohelper')) {
 
 if (!function_exists('auditStore')) {
     /**
+     * @tabla string|Illuminate\Database\Eloquent\Model
      * @param string $accion REGISTRO, ACTUALIZO, ELIMINO, CONSULTO
      */
     function auditStore($tabla, $accion = 'REGISTRO', $id = null, $detalle = '', bool $showDetails = true, $userId = null)

@@ -89,5 +89,7 @@ Route::prefix('cqx')->group(function () {
 
         Route::apiResource('otro', 'RQOtroController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['otro' => 'seguimiento']);
         Route::get('otro/{seguimiento}/{format}', 'RQOtroController@export');
+
+        Route::apiResource('carga-lab', 'RQCargaLabController')->only(['index', 'show', 'store', 'destroy'])->parameters(['carga-lab' => 'cargaLab']);
     });
 });

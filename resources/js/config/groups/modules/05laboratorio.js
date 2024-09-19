@@ -9,17 +9,16 @@ export default {
             to: { name: "laboratorio.orden.index" },
             clave: "OrdenesPatologia",
         },
+        // {
+        //     icon: "mdi-notebook-outline",
+        //     title: "Plantillas",
+        //     to: { name: "examen-plantillas" },
+        //     clave: "LabPlantillas",
+        // },
         {
-            icon: "mdi-account-outline",
-            icon: "mdi-check-bold",
-            title: "Personal",
-            to: { name: "personal-index" },
-            clave: "restringido",
-        },
-        {
-            icon: "mdi-notebook-outline",
-            title: "Plantillas",
-            to: { name: "examen-plantillas" },
+            icon: "mdi-clipboard-check-outline",
+            title: "Examenes",
+            to: { name: "lab.plantilla.examen" },
             clave: "LabPlantillas",
         },
         // {

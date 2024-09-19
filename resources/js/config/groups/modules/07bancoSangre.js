@@ -13,15 +13,6 @@ export default {
             to: { name: "bs.seleccion" },
             clave: "bs.seleccion",
         },
-        {
-            // icon: "img-gota-de-sangre",
-            icon: "mdi-blood-bag",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Banco Sangre",
-            to: { name: "bs.ordenes" },
-            clave: "BS",
-        },
 
     ],
 };

@@ -35,29 +35,9 @@ class InventarioCabeceraDetalleResource extends JsonResource
             'CantidadFaltante' => $this->CantidadFaltante,
             'CantidadSobrante' => $this->CantidadSobrante,
             'EsHistoricoSaldo' => $this->EsHistoricoS,
-        
 
-            //'Precio' => $this->precio($TipoPrecioNiNs),
-           // 'PrecioUnitario' => $this->precios->PrecioUnitario,
-            //'PrecioUnitario' => $this->PrecioUnitario,
-            // 'Precio' => $this->PrecioUnitario,
-           // 'PrecioDistribucion' => $this->PrecioDistribucion,
+
         ];
     }
 
-    // private function precio($TipoPrecioNiNs)
-    // {
-    //     // dd($TipoPrecioNiNs);
-    //   switch ($TipoPrecioNiNs) {
-    //         case CatalogoBienInsumo::PRECIO_COMPRA:
-    //             return $this->PrecioCompra;
-    //         case CatalogoBienInsumo::PRECIO_DISTRIBUCION:
-    //             return $this->PrecioDistribucion;
-    //         case CatalogoBienInsumo::PRECIO_VENTA_CONTADO:
-    //             $precio = $this->precios->first();
-    //             return $precio->PrecioUnitario;
-    //         case CatalogoBienInsumo::PRECIO_DONACION:
-    //             return $this->PrecioDonacion;
-    //     }
-    // }
 }
