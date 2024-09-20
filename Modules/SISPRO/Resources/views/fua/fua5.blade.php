@@ -83,7 +83,7 @@
     </tr>
     <tr>
         <td colspan="2" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>DE LA GESTANTE</td>
-        <td colspan="5" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>RECIEN NACIDO</td>
+        <td colspan="5" class="bbr bold dark" style=' font-weight: bold !important; padding: 1px;'>RECIEN NACIDO</td>
         <td colspan="5" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>GESTANTE/ RN/ NIÑO/ ADOLESCENTE/ JOVEN Y ADULTO/ ADULTO MAYOR</td>
         <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>JOVEN Y ADULTO</td>
     </tr>
@@ -154,11 +154,11 @@
     </tr>
     <tr>
         <td colspan="3" class="bbr">&nbsp</td>
-        <td colspan="2" class="bbr dark" style='font-weight: bold !important; padding: 1px;'>HB.GLICOSILADA (mg/dL)</td>
-        <td colspan="1" class="bbr">{!! $hbGlicolisada?? '&nbsp' !!}</td>
+        <td colspan="2" class="bbr dark" style='width: 10px; font-weight: bold !important; padding: 1px;'>HB.GLICOSILADA (mg/dL)</td>
+        <td colspan="1" class="bbr" style="width: 50px;" >{!! $hbGlicolisada?? '&nbsp' !!}</td>
         <td colspan="2" class="bbr dark" style="width: 60px; font-weight: bold !important;" >DOSAJE DE ALBUMINA EN ORINA (ug/mL)</td>
         <td colspan="1" class="bbr">{!! $dosajeAlbuminaOrina?? '&nbsp' !!}</td>
         <td colspan="1" class="bbr dark" style="width: 64px; font-weight: bold !important;" >DEPURACION DE CREATININA (mL/min)</td>
-        <td colspan="2" class="bbr">{!! $depuracionCreatina?? '&nbsp' !!}</td>
+        <td colspan="2" class="bbr" style="width: 50px;" >{!! $depuracionCreatina?? '&nbsp' !!}</td>
     </tr>
 </table>
