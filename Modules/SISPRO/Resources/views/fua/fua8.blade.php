@@ -29,7 +29,7 @@
         <td colspan="1" width=""></td>
         <td colspan="1" width="5%"></td>
         <td colspan="1" width=""></td>
-        <td colspan="1" width="5%"></td>
+        <td colspan="1" width="%"></td>
         <td colspan="1" width=""></td>
         <td colspan="1" width="5%"></td>
         <td colspan="1" width=""></td>
@@ -41,21 +41,21 @@
         <td colspan="2" class="bbr bold dark bt" style=' font-weight: bold !important;' width="100">N° DE COLEGIATURA</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl" style='font-size: 9pt; padding: 1px;'>{{ $ResponsableDni }}</td>
-        <td colspan="5" class="bbr" style='font-size: 9pt; padding: 1px;'>{!! $ResponsableNombre !!}</td>
-        <td colspan="2" class="bbr" style='font-size: 9pt, padding: 1px;'>{{ $ResponsableColegiatura }}</td>
+        <td colspan="1" class="bbrl" style='font-size: 8pt; padding: 1px;'>{{ $ResponsableDni }}</td>
+        <td colspan="5" class="bbr" style='font-size: 8pt; padding: 1px;'>{!! $ResponsableNombre !!}</td>
+        <td colspan="2" class="bbr" style='font-size: 8pt, padding: 1px;'>{{ $ResponsableColegiatura }}</td>
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>RESPONSABLE DE LA ATENCIÓN</td>
-        <td colspan="1" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $ResponsableTipoPersonal }}</td>
+        <td colspan="1" class="bbr" style='font-size: 8pt; padding: 1px;'>{{ $ResponsableTipoPersonal }}</td>
         <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>ESPECIALIDAD</td>
         <td colspan="1" class="bbr" style="width: 200px !important; font-size: 9px" >
             {{ $ResponsableEspecialidad }}
         </td>
         <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px; '>N° RNE</td>
-        <td colspan="1" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $ResponsableRne }}</td>
+        <td colspan="1" class="bbr" style='font-size: 8pt; padding: 1px;'>{{ $ResponsableRne }}</td>
         <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>EGRESADO</td>
-        <td colspan="1" class="bbr wx" style='font-size: 9pt; padding: 1px;'>{{ $ResponsableEgresado }}</td>
+        <td colspan="1" class="bbr wx" style='font-size: 8pt; padding: 1px;'>{{ $ResponsableEgresado }}</td>
     </tr>
     <tr>
         <td colspan="12" class="bl br bb bt">

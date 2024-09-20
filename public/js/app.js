@@ -606515,14 +606515,14 @@ __webpack_require__.r(__webpack_exports__);
       name: "farmacia"
     },
     clave: "FarmAlmacen"
-  }, {
-    icon: "mdi-cash",
-    title: "Precio Históricos",
-    to: {
-      name: "farmacia.precio"
-    },
-    clave: "FarmAlmacen"
-  }]
+  }
+  // {
+  //     icon: "mdi-cash",
+  //     title: "Precio Históricos",
+  //     to: { name: "farmacia.precio" },
+  //     clave: "FarmAlmacen",
+  // },
+  ]
 });
 
 /***/ }),
