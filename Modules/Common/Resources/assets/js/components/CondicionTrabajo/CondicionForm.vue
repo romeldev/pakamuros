@@ -124,10 +124,11 @@ export default {
         const method =
           this.action == 'edit'
             ? 'PUT'
-            : (this.action == 'delete'
-              ? 'DELETE'
-              : 'POST')
-              const url = method=='POST'
+            :  this.action == 'delete'
+            ? 'DELETE'
+            : 'POST';
+          const url = 
+            method=='POST'
               ? `${this.apiResource}`:
               `${this.apiResource}/${this.form.idCondicion}`
 

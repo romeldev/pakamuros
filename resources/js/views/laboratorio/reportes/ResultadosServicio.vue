@@ -55,6 +55,11 @@
                             hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete label="Examen" :items="meta['examenes']" v-model="form.IdExamenPlantilla"
+                            hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-autocomplete>
+                    </v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="12" class="d-flex justify-space-between" align-self="end">
@@ -236,6 +241,7 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
             IdReceta: null,
             IdServicio: null,
+            IdExamenPlantilla: null,
             Cuenta: null,
             CodigoReferencia: null,
         }),

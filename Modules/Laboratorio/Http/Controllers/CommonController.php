@@ -97,8 +97,9 @@ class CommonController extends Controller
                 'Childs.Pruebas.Plantilla',
                 'Plantilla',
                 'Valido' => function ($query) {
-                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
-            }])
+                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+                }
+            ])
             ->orderBy('prioridad', 'DESC')
             ->orderBy('IdExamen', 'ASC')
             ->get();
@@ -174,9 +175,13 @@ class CommonController extends Controller
         return response()->json($resultado);
     }
 
-    public function getMetaResultadoServicio(){
+    public function getMetaResultadoServicio()
+    {
         $meta['areas'] = Area::DisplaySelect();
         $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
+        $meta['examenes'] = ExamenPlantilla::whereDoesntHave('parents')
+            ->IsActive()
+            ->displaySelect();
         return response()->json($meta);
     }
 }
