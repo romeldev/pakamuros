@@ -7,7 +7,7 @@
     <title>HIS</title>
     <link href="{{ asset('his/style.css') }}" rel="stylesheet">
 </head>
-<body style='font-size: 10px'>
+<body >
     <table>
         <thead>
             <tr>

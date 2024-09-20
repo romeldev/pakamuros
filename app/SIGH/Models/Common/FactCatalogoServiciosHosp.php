@@ -2,6 +2,7 @@
 
 namespace App\SIGH\Models\Common;
 
+use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
 use App\Models\ModelSIGH;
 
 class FactCatalogoServiciosHosp extends ModelSIGH {

@@ -67,60 +67,60 @@
         <td colspan="1" width="20px"></td>
     </tr>
     <tr>
-        <td colspan="14" class="bbrl bold dark bt">ATIVIDADES PREVENTIVAS Y OTROS</td>
+        <td colspan="14" class="bbrl bold dark bt" style='font-weight: bold !important;'>ATIVIDADES PREVENTIVAS Y OTROS</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">PESO (Kg)</td>
-        <td colspan="1" class="bbr">{{ $peso }}</td>
-        <td colspan="3" class="bbr bold dark">TALLA (cm)</td>
-        <td colspan="1" class="bbr">{{ $talla }}</td>
-        <td colspan="2" class="bbr bold dark">P.A.(mmHg)</td>
-        <td colspan="2" class="bbr">{{ $presion }}</td>
-        <td colspan="1" class="bbr bold dark">IMC(Kg/m2)</td>
-        <td colspan="1" class="bbr">{{ $imc }}</td>
-        <td colspan="1" class="bbr bold dark">P.AB(cm)</td>
-        <td colspan="1" class="bbr">{{ $pab }}</td>
+        <td colspan="1" class="bbrl bold dark"  style='font-weight: bold !important;'>PESO (Kg)</td>
+        <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $peso }}</td>
+        <td colspan="3" class="bbr bold dark"  style='font-weight: bold !important;'>TALLA (cm)</td>
+        <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $talla }}</td>
+        <td colspan="2" class="bbr bold dark"  style='font-weight: bold !important;'>P.A.(mmHg)</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt'>{{ $presion }}</td>
+        <td colspan="1" class="bbr bold dark"  style='font-weight: bold !important;'>IMC(Kg/m2)</td>
+        <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $imc }}</td>
+        <td colspan="1" class="bbr bold dark"  style='font-weight: bold !important;'>P.AB(cm)</td>
+        <td colspan="1" class="bbr" style='font-size: 9pt'>{{ $pab }}</td>
     </tr>
     <tr>
-        <td colspan="2" class="bbrl bold dark">DE LA GESTANTE</td>
-        <td colspan="5" class="bbr bold dark">RECIEN NACIDO</td>
-        <td colspan="5" class="bbr bold dark">GESTANTE/ RN/ NIÑO/ ADOLESCENTE/ JOVEN Y ADULTO/ ADULTO MAYOR</td>
-        <td colspan="2" class="bbr bold dark">JOVEN Y ADULTO</td>
+        <td colspan="2" class="bbrl bold dark" style='font-weight: bold !important;'>DE LA GESTANTE</td>
+        <td colspan="5" class="bbr bold dark" style='font-weight: bold !important;'>RECIEN NACIDO</td>
+        <td colspan="5" class="bbr bold dark" style='font-weight: bold !important;'>GESTANTE/ RN/ NIÑO/ ADOLESCENTE/ JOVEN Y ADULTO/ ADULTO MAYOR</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>JOVEN Y ADULTO</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">CPN (N°)</td>
+        <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important;'>CPN (N°)</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="4" class="bbr bold dark">EDAD GEST RN (SEM)</td>
+        <td colspan="4" class="bbr bold dark" style='font-weight: bold !important;'>EDAD GEST RN (SEM)</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="2" class="bbr bold dark">CRED N°</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>CRED N°</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark"></td>
         <td colspan="1" class="bbr wx"></td>
-        {{-- <td colspan="1" class="bbr bold dark">PAB (cm)</td>
+        {{-- <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>PAB (cm)</td>
         <td colspan="1" class="bbr wx">{{$pab}}</td> --}}
-        <td colspan="1" class="bbr bold dark">EVALUACION INTEGRAL</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>EVALUACION INTEGRAL</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>
 
     <tr>
-        <td colspan="1" class="bbrl bold dark">EDAD GEST</td>
-        <td colspan="1" class="bbr wx">
+        <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important;'>EDAD GEST</td>
+        <td colspan="1" class="bbr wx" style='font-size: 9pt'>
             {{ $edadGestacional }}
         </td>
-        <td colspan="1" class="bbr" rowspan="2">APGAR</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">1°</td>
+        <td colspan="1" class="bbr" rowspan="2" style='font-weight: bold !important;'>APGAR</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>1°</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{--*--}}</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">5°</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>5°</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{--*--}}</td>
-        <td colspan="2" class="bbr bold dark">R.N PREMATURO</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>R.N PREMATURO</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="1" class="bbr bold dark">TAP/EEPD o TEPSI</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>TAP/EEPD o TEPSI</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="2" class="bbr bold dark">ALDULTO MAYOR</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>ALDULTO MAYOR</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">ALTURA UTERINA</td>
-        <td colspan="1" class="bbr wx">
+        <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important;'>ALTURA UTERINA</td>
+        <td colspan="1" class="bbr wx" style='font-size: 9pt'>
             {{ $alturaUterina }}
         </td>
         <!-- <td colspan="1" class="bbr">APGAR</td>
@@ -128,37 +128,37 @@
         <td colspan="1" class="bbr">{{--*--}}</td>
         <td colspan="1" class="bbr">5°</td>
         <td colspan="1" class="bbrl">{{--*--}}</td> -->
-        <td colspan="2" class="bbr bold dark">BAJO PESO AL NACER</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>BAJO PESO AL NACER</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="1" class="bbr bold dark">CONSEJERIA NUTRICIONAL</td>
-        <td colspan="1" class="bbr wx">{{ $consejeriaNutricional }}</td>
-        <td colspan="1" class="bbr bold dark">VACAM</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;' >CONSEJERIA NUTRICIONAL</td>
+        <td colspan="1" class="bbr wx" style='font-size: 9pt'>{{ $consejeriaNutricional }}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>VACAM</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">PARTO VERTICAL</td>
+        <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important;'>PARTO VERTICAL</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="4" class="bbr bold dark">Corte Tardio de Cordón (2 a 3 min)</td>
+        <td colspan="4" class="bbr bold dark" style='font-weight: bold !important;'>Corte Tardio de Cordón (2 a 3 min)</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="2" class="bbr bold dark">ENFER. CONGENITA / SECUELA AL NACER</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>ENFER. CONGENITA / SECUELA AL NACER</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="1" class="bbr bold dark">CONSEJERIA INTEGRAL</td>
-        <td colspan="1" class="bbr wx">{{$consejeriaIntegral}}</td>
-        <td colspan="1" class="bbr bold dark">TAMIZAJE DE SALUD MENTAL</td>
-        <td colspan="1" class="bbr wx">{{$tamizajeSaludMental}}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>CONSEJERIA INTEGRAL</td>
+        <td colspan="1" class="bbr wx" style='font-size: 9pt'>{{$consejeriaIntegral}}</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>TAMIZAJE DE SALUD MENTAL</td>
+        <td colspan="1" class="bbr wx" style='font-size: 9pt'>{{$tamizajeSaludMental}}</td>
     </tr>
     <tr>
-        <td colspan="1" rowspan="2" class="bbrl bold dark">CONTROL PUERP (N°)</td>
-        <td colspan="1" rowspan="2" class="bbr wx">{{$controlPuerperio}}</td>
-        <td colspan="12" class="bbr bold dark">TAMIZAJE DE PATOLOGÍAS CRÓNICAS</td>
+        <td colspan="1" rowspan="2" class="bbrl bold dark" style='font-weight: bold !important;'>CONTROL PUERP (N°)</td>
+        <td colspan="1" rowspan="2" class="bbr wx" style='font-size: 9pt'>{{$controlPuerperio}}</td>
+        <td colspan="12" class="bbr bold dark" style='font-weight: bold !important;'>TAMIZAJE DE PATOLOGÍAS CRÓNICAS</td>
     </tr>
     <tr>
         <td colspan="3" class="bbr">&nbsp</td>
-        <td colspan="2" class="bbr dark">HB.GLICOSILADA (mg/dL)</td>
+        <td colspan="2" class="bbr dark" style='font-weight: bold !important;'>HB.GLICOSILADA (mg/dL)</td>
         <td colspan="1" class="bbr">{!! $hbGlicolisada?? '&nbsp' !!}</td>
-        <td colspan="2" class="bbr dark" style="width: 60px">DOSAJE DE ALBUMINA EN ORINA (ug/mL)</td>
+        <td colspan="2" class="bbr dark" style="width: 60px; font-weight: bold !important;" >DOSAJE DE ALBUMINA EN ORINA (ug/mL)</td>
         <td colspan="1" class="bbr">{!! $dosajeAlbuminaOrina?? '&nbsp' !!}</td>
-        <td colspan="1" class="bbr dark" style="width: 64px">DEPURACION DE CREATININA (mL/min)</td>
+        <td colspan="1" class="bbr dark" style="width: 64px; font-weight: bold !important;" >DEPURACION DE CREATININA (mL/min)</td>
         <td colspan="2" class="bbr">{!! $depuracionCreatina?? '&nbsp' !!}</td>
     </tr>
 </table>

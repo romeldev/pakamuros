@@ -20,21 +20,21 @@
             {{-- <img src="{{ asset('fua/logo.png') }}" alt="" width="400px"> --}}
             <img src="{{ imgInline('fua/logo.png') }}" alt="" width="400px">
         </td>
-        <td colspan="1" class="bbr bt">Cta: {{$fua->Atencion->IdCuenta}} ({{$tipoServicio}})</td>
+        <td colspan="1" class="bbr bt" style='font-size: 11pt'>Cta: {{$fua->Atencion->IdCuenta}} ({{$tipoServicio}})</td>
     </tr>
     <tr>
-        <td colspan="6" class="bbrl bold dark">FORMATO ÚNICO DE ATENCION - FUA</td>
+        <td colspan="6" class="bbrl bold dark" style='font-weight: bold !important;'>FORMATO ÚNICO DE ATENCION - FUA</td>
     </tr>
     <tr>
         <td colspan="1" class="bb bl" rowspan="2"></td>
-        <td colspan="3" class="bbr bl bold dark">NUMERO DE FORMATO</td>
+        <td colspan="3" class="bbr bl bold dark" style='font-weight: bold !important;' >NUMERO DE FORMATO</td>
         <td colspan="2" class="bbr" rowspan="2"></td>
     </tr>
     <tr>
         <!-- <td colspan="1" class="bbrl"></td> -->
-        <td colspan="1" class="bbr bl">{{ $CodigoIpress }}</td>
-        <td colspan="1" class="bbr">{{ $fua->Lote }}</td>
-        <td colspan="1" class="bbr">{{ $fua->Correlativo }}</td>
+        <td colspan="1" class="bbr bl" style='font-size: 11pt'>{{ $CodigoIpress }}</td>
+        <td colspan="1" class="bbr" style='font-size: 11pt'>{{ $fua->Lote }}</td> 
+        <td colspan="1" class="bbr" style='font-size: 11pt'> {{ $fua->Correlativo }}</td>
         <!-- <td colspan="2" class="bbr"></td> -->
     </tr>
 </table>

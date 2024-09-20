@@ -1,4 +1,3 @@
-
 <table>
     <tr>
         <td colspan="1" width="40%"></td>
@@ -24,16 +23,16 @@
     </tr>
     <tr>
         <td colspan="1" class="bl"></td>
-        <td colspan="1" class="">FIRMA</td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
-        <td colspan="1" class="bbrl bt" rowspan="5">HUELLA</td>
+        <td colspan="1" class=""></td>
+        <td colspan="1" class="bbrl bt" rowspan="5" style= 'height: 10pt'>HUELLA</td>
         <td colspan="1" class="br"></td>
     </tr>
     <tr>
         <td colspan="1" class="bl"></td>
-        <td colspan="1" class="">ASEGURADO</td>
+        <td colspan="1" class="">ASEGURADO (FIRMA)</td>
         <td colspan="1" class="bbrl bt"></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
@@ -42,7 +41,7 @@
     </tr>
     <tr>
         <td colspan="1" class="bl"></td>
-        <td colspan="1" class="">APODERADO</td>
+        <td colspan="1" class="">APODERADO (FIRMA)</td>
         <td colspan="1" class="bbrl bt"></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class="bb"></td>
@@ -51,7 +50,7 @@
     </tr>
     <tr>
         <td colspan="1" class="bl"></td>
-        <td colspan="1" class="">-</td>
+        <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
@@ -77,8 +76,7 @@
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
-        {{-- <td colspan="1" class="bb fz5" rowspan="2"> --}}
-        <td colspan="1" class="bb " rowspan="2" style ='font-size: 6.2pt'>
+        <td colspan="1" class="bb fz5" rowspan="2">
             Huella Digital del Asegurado o del Apoderado
         </td>
         <td colspan="1" class="br"></td>
