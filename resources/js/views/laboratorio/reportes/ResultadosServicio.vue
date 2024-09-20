@@ -227,7 +227,6 @@ export default {
         api: "/lab/common",
         meta: new Object(),
         estados: [
-            { text: "Todos", value: "Todos" },
             { text: "Ingresado", value: "Ingresados" },
             { text: "Procesando", value: "Procesando" },
             { text: "Completado", value: "Completados" },
