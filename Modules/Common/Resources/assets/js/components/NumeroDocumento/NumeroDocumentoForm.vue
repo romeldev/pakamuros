@@ -92,7 +92,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- seImprime -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-text-field dense outlined
                             label="Se Imprime"
                             v-model="form.SeImprime"
@@ -102,7 +102,7 @@
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
-                    </v-col>
+                    </v-col> -->
                     <!-- facturaSinIGV -->
                     <v-col cols="12">
                         <v-text-field dense outlined

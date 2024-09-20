@@ -37,7 +37,7 @@
         align-items: center;    /* Centra verticalmente */        /* Ocupa el 100% de la altura de la ventana */
     }
     .clock {
-        font-size: 35px;        /* Tamaño de fuente más grande para el reloj */
+        font-size: 30px;        /* Tamaño de fuente más grande para el reloj */
         font-weight: bold;
         padding: 2px;          /* Espaciado interno */
         border-radius: 10px;    /* Bordes redondeados */

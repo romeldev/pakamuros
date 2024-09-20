@@ -17,7 +17,9 @@ class NumeroDocumentoResource extends JsonResource
         return [
             'IdNumDocumento' => $this->IdNumDocumento,
             'IdTipoComprobante' => $this->IdTipoComprobante,
+            // 'nombreComprobante' => $this->tipoComprobante->Descripcion,
             'IdCaja' => $this->IdCaja,
+            // 'nombreCaja' => $this->cajaCaja->Descripcion,
 
             'NroSerie' => $this->NroSerie,
             'NroDocumento' => $this->NroDocumento,
