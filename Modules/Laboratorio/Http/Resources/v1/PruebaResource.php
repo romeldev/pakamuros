@@ -35,7 +35,9 @@ class PruebaResource extends JsonResource
             "ValRefDet" => $this->val_ref_det,
             "PreviosRes" => $this->previos_res,
             "InSync" => $this->in_sync,
+            "Loading" => false,
             "Adicional" => $this->adicional,
+            "IdPlantilla" => $this->IdPlantilla,
             "ParentValRefDet" => PruebaPlantillaShowResource::make($this->Plantilla),
         ];
         return parent::toArray($request);

@@ -15,19 +15,27 @@ class CajaTurnoRequest extends FormRequest
         return true;
     }
 
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
+
     public function rules()
     {
-        // $id = ($model = $this->route('tipocomprobante'))? $model->id: 'NULL';
+        // Obtener el ID del modelo desde la ruta o definirlo como NULL si es creación
+        $id = ($model = $this->route('cajaturno')) ? $model->IdTurno : null;
 
-        $rules = [
-            'descripcion' => 'required|unique:caja_tipo_comprobante,descripcion',
+        if ($this->isMethod('post')) {
+            // Validación para creación (método POST)
+            return [
+                'IdTurno' => 'required|integer|unique:sigh.CajaTurno,IdTurno',
+                'Descripcion' => 'required|string|max:20|unique:sigh.CajaTurno,Descripcion',
+            ];
+        }
 
-        ];
+        if ($this->isMethod('put') || $this->isMethod('patch')) {
+            // Validación para actualización (método PUT o PATCH)
+            return [
+                'Descripcion' => 'required|string|max:20|unique:sigh.CajaTurno,Descripcion,' . $id . ',IdTurno',
+            ];
+        }
 
-        return $rules;
+        return [];
     }
 }

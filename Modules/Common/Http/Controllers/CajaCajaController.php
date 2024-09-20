@@ -14,10 +14,10 @@ class CajaCajaController extends Controller
     public function index(Request $request)
     {
         $data = CajaCaja::query()
-            ->when($request->descripcion, function ($query, $value) {
-                return $query->where('descripcion', 'like', "%$value%");
+            ->when($request->Descripcion, function ($query, $value) {
+                return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->orderBy('descripcion')
+            ->orderBy('IdCaja')
             ->paginate($request->itemsPerPage?? 10);
 
         return CajaCajaResource::collection($data);
@@ -25,28 +25,28 @@ class CajaCajaController extends Controller
 
     public function store(CajaCajaRequest $request)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $cajaCaja = (new CajaCaja())->saveData($request);
             // return new CajaCajaResource($cajaCaja);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return new CajaCajaResource($cajaCaja);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
     public function update(CajaCajaRequest $request, CajaCaja $cajaCaja)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $cajaCaja->saveData($request);
             // return new CajaCajaResource($cajaCaja);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return new CajaCajaResource($cajaCaja);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
@@ -58,14 +58,14 @@ class CajaCajaController extends Controller
 
     public function destroy(CajaCaja $cajaCaja)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $cajaCaja->deleteData();
             // return response()->json(['deleted' => $deleted]);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }

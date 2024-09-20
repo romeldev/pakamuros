@@ -2,26 +2,47 @@
 
 namespace Modules\Laboratorio\Http\Controllers\v1;
 
-use App\Models\OrdenLaboratorio;
 use App\Models\Paciente;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Laboratorio\Models\v1\Orden;
+use Modules\Laboratorio\Models\v1\Prueba;
 
 class PruebaController extends Controller
 {
     public function getResultadosPrevios(Request $request)
     {
         $respuesta = '';
-        $res =  DB::select("SET NOCOUNT ON; EXEC hgj_previously_result_in_prueba ?,?,?", [$request->IdPrueba, $request->clave_p, 2]);
-        if (count($res) == 0) return compact('respuesta');
-        $fecha = $res[0]->fecha . " " . $res[0]->time;
-        $res = collect($res)->where('FechaCreacion', '<', $fecha);
-        foreach ($res as $key => $value) {
-            if ($value->Resultado != '') {
-                $respuesta .= "($value->Resultado) ";
-            }
-        }
+        $IdPrueba = $request->IdPrueba;
+        $prueba = Prueba::with(['Examen.Orden'])->find($IdPrueba);
+        $examen = $prueba->Examen;
+
+        $pruebas = Prueba::whereHas('Examen', function ($q) use ($examen) {
+            $q->whereDate('FechaCreacion', '<', $examen->FechaCreacion->format('Y-m-d'))
+                ->whereHas('Orden', function ($q) use ($examen) {
+                    $orden = $examen->Orden;
+                    if ($orden->IdPaciente > 0) return $q->where('IdPaciente', $orden->IdPaciente);
+                    if (trim($orden->NroHistoriaClinica) != '') return $q->where('NroHistoriaClinica', $orden->NroHistoriaClinica);
+                    if (trim($orden->NroDocumento) != '') return $q->where('NroDocumento', $orden->NroDocumento);
+                    if (trim($orden->ApellidosNombres) != '') return $q->where('ApellidosNombres', $orden->ApellidosNombres);
+                })
+                ->whereHas('Plantilla', function ($q) use ($examen) {
+                    $q->where('IdExamenPlantilla', $examen->clave_e);
+                });
+        })->whereHas('Plantilla', function ($q) use ($prueba) {
+            $q->where('IdPruebaPlantilla', $prueba->IdPlantilla);
+        })
+            ->where('Resultado', '<>', '')
+            ->whereNotNull('Resultado')
+            ->orderBy('IdPrueba', 'desc')
+            ->limit(3)
+            ->get();
+
+        $respuesta = '';
+        if (count($pruebas) == 0) return response()->json(['respuesta' => $respuesta]);
+        $respuesta = $pruebas->pluck('Resultado')->implode(', ');
+        $respuesta = '(' . $respuesta . ')';
         return compact('respuesta');
     }
 
@@ -29,7 +50,7 @@ class PruebaController extends Controller
     {
         if (isset($request->date)) {
             $date = $request->date;
-            $ordenes = OrdenLaboratorio::orderby('IdOrdenLaboratorio', 'DESC')->where('FechaCreacion', '>', $date)->get();
+            $ordenes = Orden::orderby('IdOrdenLaboratorio', 'DESC')->where('FechaCreacion', '>', $date)->get();
             $ordenes->each(function ($item) {
                 if ($item->IdPaciente != 0) {
                     $paciente = Paciente::find($item->IdPaciente);

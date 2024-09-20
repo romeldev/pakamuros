@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Ticket</title>
-    <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}"> --}}
+    {!! cssInLine('css/ticket.css') !!}
+
     <style>
         .style-detalles {
             font-size: 16px;

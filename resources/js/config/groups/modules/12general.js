@@ -216,11 +216,11 @@ export default {
             to: { name: "common.factcatalogopaquete" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
-        {
-            icon: "mdi-pokeball",
-            title: "Nuevo Nuevo",
-            to: { name: "common.nuevonuevo" }, //debe coincidir con el name de mi routes.js de mi component
-            clave: "Especialidades",
-        },
+        // {
+        //     icon: "mdi-pokeball",
+        //     title: "Nuevo Nuevo",
+        //     to: { name: "common.nuevonuevo" }, //debe coincidir con el name de mi routes.js de mi component
+        //     clave: "Especialidades",
+        // },
     ],
 };

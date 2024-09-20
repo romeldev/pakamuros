@@ -21,7 +21,7 @@ $fua->load('FuaMedicamentos.Producto');
         <td colspan="1" width="5%"></td>
     </tr>
     <tr>
-        <td colspan="14" class="bbrl bt bold dark">
+        <td colspan="14" class="bbrl bt bold dark" >
             PRODUCTOS FARMACEUTICOS / MEDICAMENTOS
         </td>
     </tr>

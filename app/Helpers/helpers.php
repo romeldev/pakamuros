@@ -640,3 +640,21 @@ function imgInline($file, $isPublicPath=true)
         return "";
     }
 }
+
+function eliminarNulos($data) {
+    if (is_array($data)) {
+        return array_filter($data, function($value) {
+            return $value !== null;
+        });
+    } elseif (is_object($data)) {
+        foreach ($data as $key => $value) {
+            if ($value === null) {
+                unset($data->$key);
+            } elseif (is_array($value) || is_object($value)) {
+                $data->$key = eliminarNulos($value);
+            }
+        }
+        return $data;
+    }
+    return $data;
+}

@@ -415,7 +415,7 @@ class Orden extends ModelBase
 
         $interCab = new InterLabCabecera;
         $interCab->num_orden = $this->IdOrdenLaboratorio;
-        if ($paciente) {
+        if ($paciente->IdPaciente) {
             $interCab->aPaterno = $paciente->ApellidoPaterno;
             $interCab->aMaterno = $paciente->ApellidoMaterno;
             $interCab->primerNombre = $paciente->PrimerNombre;
