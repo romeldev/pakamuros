@@ -13,6 +13,35 @@
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
 
+                <!-- IdTipoServicio -->
+                <v-col cols="12" md="3" sm="6">
+                    <v-autocomplete dense outlined clearable
+                        :items="_tiposServicios"
+                        label="Tipo de servicio"
+                        v-model="form.IdTipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTipoServicio')"
+                        :error-messages="form.errors.get('IdTipoServicio')"
+                        @change="() => {
+                            form.IdServicio = null
+                            getData()
+                        }"
+                    ></v-autocomplete>
+                </v-col>
+
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6" md="5">
+                    <v-autocomplete dense outlined clearable
+                        :items="_servicios"
+                        label="Servicio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+
                 <!-- Fecha -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense clearable outlined
@@ -24,19 +53,6 @@
                         :error-messages="form.errors.get('Fecha')"
                         @keyup.enter="getData()"
                     ></v-text-field>
-                </v-col>
-
-                <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-autocomplete dense outlined clearable
-                        :items="serviciosEmergencia"
-                        label="Servicio"
-                        v-model="form.IdServicio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        @change="getData()"
-                    ></v-autocomplete>
                 </v-col>
 
                 <!-- BuscarTexto / BuscarPor -->
@@ -173,7 +189,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES DE EMERGENCIA',
+            title: 'ANTENCIONES DE EMERGENCIA | HOSPITALIZACIÓN',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
@@ -241,11 +257,20 @@ export default {
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios,
+            tiposServicios: state => state.repo.maestras.tiposServicios,
         }),
 
-        serviciosEmergencia() {
+        /*serviciosEmergencia() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
-        }
+        },*/
+
+        _tiposServicios() {
+            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio))
+        },
+
+        _servicios() {
+            return this.servicios.filter( x => x.IdTipoServicio === this.form.IdTipoServicio)
+        },
     },
 
     mounted() {

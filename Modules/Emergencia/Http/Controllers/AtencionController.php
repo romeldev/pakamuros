@@ -36,6 +36,7 @@ use Modules\Emergencia\Models\AtencionAlta;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeDiagnostico;
+use App\SIGH\Models\Maestra\TipoServicio;
 
 class AtencionController extends Controller
 {
@@ -51,7 +52,11 @@ class AtencionController extends Controller
             'EstanciaActual.Servicio',
             'EstanciaActual.MedicoRecibe.Empleado',
         ])
-        ->where('IdTipoServicio', [2, 4]) //emergencia
+        ->when($request->IdTipoServicio, function($query) use($request) {
+            $query->where('IdTipoServicio', $request->IdTipoServicio);
+        }, function($query){
+            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
+        })
         ->where('EsPacienteExterno', '<>', 1);
 
         $query->when($request->Fecha, function($query) use($request){
