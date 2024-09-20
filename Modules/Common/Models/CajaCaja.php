@@ -2,29 +2,29 @@
 
 namespace Modules\Common\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class CajaCaja extends Model
+class CajaCaja extends ModelSIGH
 {
     // Especificar la tabla asociada a este modelo
-    protected $table = 'caja_caja';
+    protected $table = 'SIGH.dbo.CajaCaja';
 
     // Especificar el nombre de la clave primaria si no es "id"
-    protected $primaryKey = 'idcaja';
+    protected $primaryKey = 'IdCaja';
 
     // Desactivar las marcas de tiempo si no existen en la tabla
     public $timestamps = false;
 
     // Especificar los campos que se pueden asignar en masa
     protected $fillable = [
-        'codigo',
-        'descripcion',
+        'Codigo',
+        'Descripcion',
         'loginPC',
-        'impresoraDefault',
-        'impresora2',
-        'IdTipoComprobante',
-        'serieImpresoraDefault',
-        'serieImpresora2',
+        'ImpresoraDefault',
+        'Impresora2',
+        'idTipoComprobante',
+        'SerieImpresoraDefault',
+        'SerieImpresora2',
     ];
 
     protected $casts = [
@@ -35,23 +35,23 @@ class CajaCaja extends Model
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->idcaja,
-                'text'  => $item->descripcion
+                'value' => $item->IdCaja,
+                'text'  => $item->Descripcion
             ];
         });
     }
 
     public function saveData($request)
     {
-        $this->codigo = $request->codigo;
-        $this->descripcion = $request->descripcion;
+        $this->Codigo = $request->Codigo;
+        $this->Descripcion = $request->Descripcion;
         $this->loginPC = $request->loginPC;
-        $this->impresoraDefault = $request->impresoraDefault;
-        $this->impresora2 = $request->impresora2;
+        $this->ImpresoraDefault = $request->ImpresoraDefault;
+        $this->Impresora2 = $request->Impresora2;
 
-        $this->IdTipoComprobante = $request->IdTipoComprobante;
-        $this->serieImpresoraDefault = $request->serieImpresoraDefault;
-        $this->serieImpresora2 = $request->serieImpresora2;
+        $this->idTipoComprobante = $request->idTipoComprobante;
+        $this->SerieImpresoraDefault = $request->SerieImpresoraDefault;
+        $this->SerieImpresora2 = $request->SerieImpresora2;
 
         $this->save();
 
@@ -66,13 +66,13 @@ class CajaCaja extends Model
 
 
     public function tipoComprobante()
-    {
-        return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante', 'id');
+    {                                                   //actual            pk de la otra tabla
+        return $this->belongsTo(TipoComprobante::class, 'idTipoComprobante', 'IdTipoComprobante');
     }
 
     public function numeroDocumento()
     {
-        return $this->hasMany(NumeroDocumento::class, 'IdCajaCaja', 'idcaja');
+        return $this->hasMany(NumeroDocumento::class, 'IdCaja', 'IdNumDocumento');
     }
 
 }

@@ -18,34 +18,44 @@ class PruebaPlantillaController extends Controller
         return PruebaPlantillaListResource::collection($records);
     }
 
-    public function store(PruebaPlantillaStoreRequest $request){
+    public function store(PruebaPlantillaStoreRequest $request)
+    {
         $record = (new PruebaPlantilla())->saveData($request);
         return response()->json('Ok');
     }
 
-    public function update(PruebaPlantillaUpdateRequest $request, PruebaPlantilla $prueba){
+    public function update(PruebaPlantillaUpdateRequest $request, PruebaPlantilla $prueba)
+    {
         $record = $prueba->saveData($request);
         return response()->json('Ok');
     }
 
-    public function show(PruebaPlantilla $prueba){
+    public function show(PruebaPlantilla $prueba)
+    {
         return new PruebaPlantillaShowResource($prueba);
     }
 
     private function getData($request)
     {
+        $examenFn = function ($query) {
+            $query->where('Estado', 'Activo');
+        };
         $query = PruebaPlantilla::query()
-            ->with(['ExamenesPlantillas' => function ($query) {
-                $query->where('Estado', 'Activo');
-            }])
-            ->withCount(['ExamenesPlantillas' => function ($query) {
-                $query->where('Estado', 'Activo');
-            }])
+            ->with(['ExamenesPlantillas' => $examenFn])
+            ->withCount(['ExamenesPlantillas' => $examenFn])
+            ->when($request->Descripcion, function ($q, $value) {
+                $value = trim($value);
+                return $q->where(function ($q) use ($value) {
+                    $q->where('Descripcion', 'like', "$value%")
+                        ->orWhere('CodigoInterno', 'like', "$value%");
+                });
+            })
             ->orderBy('Descripcion', 'asc');
 
-        isset($request->Descripcion) && $query->whereRaw("Descripcion COLLATE Latin1_General_CI_AI LIKE ?", ["%{$request->Descripcion}%"]);
-
-        // dd($query->toSql());
+        isset($request->Descripcion) && $query->WhereDescripcion("%{$request->Descripcion}%");
+        isset($request->IdExamenPlantilla) && $query->WhereHas('ExamenesPlantillas', function ($q) use ($request) {
+            $q->where('ExamenPlantillas.IdExamenPlantilla', $request->IdExamenPlantilla);
+        });
 
         return $query;
     }

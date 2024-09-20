@@ -27,7 +27,8 @@
                 RUC: {{$telefono}}<br/>
             </td>
             <td class="text-center" width="200px">
-                <img src="{{asset('img/logo/logo-ticket-exact.png') }}" width="150" />
+                {{-- <img src="{{asset('img/logo/logo-ticket-exact.png') }}" width="150" /> --}}
+                <img src="{{imgInLine('img/logo/logo-ticket-exact.png')}}" width="150" />
             </td>
         </tr>
     </table>

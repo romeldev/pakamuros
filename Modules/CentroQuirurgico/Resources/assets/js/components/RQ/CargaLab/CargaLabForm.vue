@@ -1,16 +1,10 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent max-width="90rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable persistent max-width="50rem" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
             <v-card-title>
                 <span class="headline">
                     <v-icon left> {{ icon }} </v-icon> {{ title }}
                 </span>
-                <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuenta"
-                    @handleItem="handleCuenta" :readonly="readonly || !isCreate" apiUrl="/cqx/common"
-                    service="getAtenciones" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
-                    :error="form.errors.has('IdCuenta')" :error-messages="form.errors.get('IdCuenta')"
-                    @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
-                </AtencionField>
                 <v-spacer></v-spacer>
                 <v-btn elevation="0" x-small @click="close()" :disabled="form.busy" color="error" title="Cerrar" fab
                     absolute right>
@@ -18,9 +12,26 @@
                 </v-btn>
             </v-card-title>
             <hr class="my-0" />
-            <v-card-text class="mt-2">
-                <v-row dense>
-
+            <v-card-text>
+                <v-row dense class="mt-2">
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined label="CAMPO LABORATORIO" :items="meta['CamposLab']"
+                            v-model="form.Campo" hide-details="auto" :error-messages="form.errors.get('Campo')"
+                            :readonly="readonly">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="6">
+                        <v-autocomplete dense outlined label="EXAMEN PLANTILLA" :items="_examenes"
+                            v-model="form.IdExamenPlantilla" hide-details="auto" @change="getPruebas()"
+                            :error-messages="form.errors.get('IdExamenPlantilla')" :readonly="readonly">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="6">
+                        <v-autocomplete dense outlined label="PRUEBA PLANTILLA" :items="_pruebas"
+                            :disabled="!form.IdExamenPlantilla" v-model="form.CodigoInternoPrueba" hide-details="auto"
+                            :error-messages="form.errors.get('CodigoInternoPrueba')" :readonly="readonly">
+                        </v-autocomplete>
+                    </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -38,67 +49,17 @@ import { mapActions, mapState } from "vuex";
 import moment from "moment";
 export default {
     data: () => ({
-        title: "FORMULARIO OTRO RIESGO QUIRÚRGICO",
+        title: "FORMULARIO CARGA LABORATORIO",
         dialog: false,
         action: "create",
-        apiUrl: "/cqx/rq/otro",
+        apiUrl: "/cqx/rq/carga-lab",
         srv_id: null,
         meta: [],
         form: new Form({
-            IdSeguimiento: null,
-            IdTipo: 3,
-            IdCuenta: null,
-            CuentaInfo: null,
-            CuentaColor: null,
-            IdPaciente: null,
-            IdEspecialidadMed: null,
-            IdEspecialidadQX: null,
-            IdDiagnostico: null,
-            Diagnostico: null,
-            IdProcedimiento: null,
-            Procedimiento: null,
-            DescripcionEKG: null,
-            IdTipoRiesgo: null,
-            Apto: false,
-            Indicaciones: [''],
-            Antecedentes: {
-                Quirurgicos: null,
-                Patologicos: null,
-                Obstetricos: null,
-                Alergicos: null,
-                Familiares: null,
-                Otros: null,
-            },
-            EF: {
-                General: null,
-                Cardiovascular: null,
-                Neurologico: null,
-                Locomotor: null,
-                Respiratorio: null,
-                Abdomen: null,
-                Genitourinario: null,
-                Otros: null,
-            },
-            Laboratorio: {
-                Hemoglobina: null,
-                Hematocrito: null,
-                Plaquetas: null,
-                GrupoSanguineo: null,
-                FactorRH: null,
-                TiempoProtrombina: null,
-                TiempoTromboplastina: null,
-                INR: null,
-                Glucosa: null,
-                Urea: null,
-                Creatinina: null,
-                Sodio: null,
-                Potasio: null,
-                Cloro: null,
-                VIH: null,
-                HepatitisB: null,
-                Sifilis: null,
-                Otros: null,
-            },
+            id: null,
+            Campo: null,
+            IdExamenPlantilla: null,
+            CodigoInternoPrueba: null,
         }),
     }),
     computed: {
@@ -123,9 +84,18 @@ export default {
                     return "Guardar";
             }
         },
+        _examenes() {
+            if (!this.meta['examenes']) return [];
+            if (!this.isCreate) return this.meta['examenes'];
+            return this.meta['examenes'].filter(x => !x.disabled);
+        },
+        _pruebas() {
+            if (!this.meta['pruebas']) return [];
+            return this.meta['pruebas'];
+        },
     },
     mounted() {
-        // this.getMeta();
+        this.getMeta();
     },
     methods: {
         clear() {
@@ -181,61 +151,26 @@ export default {
                 this.$toast2("error", error);
             }
         },
-        // async getMeta() {
-        //   try {
-        //     let params = { service: "metaRQCardio" };
-        //     let { data } = await axios.get("/cqx/common", { params });
-        //   } catch (error) {
-        //     this.$toast2("error", error);
-        //   }
-        // },
-        async handleCuenta(data) {
-            this.form.IdCuenta = data.IdCuenta;
-            this.form.CuentaInfo = data.CuentaInfo;
-            this.form.CuentaColor = data.CuentaColor;
-            this.form.IdPaciente = data.IdPaciente;
-            this.form.IdEspecialidadMed = data.IdEspecialidadActual || data.IdEspecialidadIngreso;
-            this.form.Antecedentes.Quirurgicos = data.Antecedentes.Quirurgicos;
-            this.form.Antecedentes.Patologicos = data.Antecedentes.Patologicos;
-            this.form.Antecedentes.Obstetricos = data.Antecedentes.Obstetricos;
-            this.form.Antecedentes.Alergicos = data.Antecedentes.Alergicos;
-            this.form.Antecedentes.Familiares = data.Antecedentes.Familiares;
-            this.form.Antecedentes.Otros = data.Antecedentes.Otros;
-            this.form.EF.General = data.EF.General;
-            this.form.EF.Cardiovascular = data.EF.Cardiovascular;
-            this.form.EF.Neurologico = data.EF.Neurologico;
-            this.form.EF.Locomotor = data.EF.Locomotor;
-            this.form.EF.Respiratorio = data.EF.Respiratorio;
-            this.form.EF.Abdomen = data.EF.Abdomen;
-            this.form.EF.Genitourinario = data.EF.Genitourinario;
-            this.form.EF.Otros = data.EF.Otros;
-            this.form.Laboratorio.Hemoglobina = data.Laboratorio.Hemoglobina ?? null;
-            this.form.Laboratorio.Hematocrito = data.Laboratorio.Hematocrito ?? null;
-            this.form.Laboratorio.Plaquetas = data.Laboratorio.Plaquetas ?? null;
-            this.form.Laboratorio.GrupoSanguineo = data.Laboratorio.GrupoSanguineo ?? null;;
-            this.form.Laboratorio.FactorRH = data.Laboratorio.FactorRH ?? null;
-            this.form.Laboratorio.TiempoProtrombina = data.Laboratorio.TiempoProtrombina ?? null;;
-            this.form.Laboratorio.TiempoTromboplastina = data.Laboratorio.TiempoTromboplastina ?? null;;
-            this.form.Laboratorio.INR = data.Laboratorio.INR ?? null;
-            this.form.Laboratorio.Glucosa = data.Laboratorio.Glucosa ?? null;
-            this.form.Laboratorio.Urea = data.Laboratorio.Urea ?? null;
-            this.form.Laboratorio.Creatinina = data.Laboratorio.Creatinina ?? null;
-            this.form.Laboratorio.Sodio = data.Laboratorio.Sodio ?? null;
-            this.form.Laboratorio.Potasio = data.Laboratorio.Potasio ?? null;
-            this.form.Laboratorio.Cloro = data.Laboratorio.Cloro ?? null;
-            this.form.Laboratorio.VIH = data.Laboratorio.VIH ?? null;
-            this.form.Laboratorio.HepatitisB = data.Laboratorio.HepatitisB ?? null;
-            this.form.Laboratorio.Sifilis = data.Laboratorio.Sifilis ?? null;
-            this.form.Laboratorio.Otros = data.Laboratorio.Otros ?? null;
+        async getMeta() {
+            try {
+                let params = { service: "metaRQCargaLab" };
+                let { data } = await axios.get("/cqx/common", { params });
+                this.meta = data;
+            } catch (error) {
+                this.$toast2("error", error);
+            }
         },
-        async searchCuenta() {
-            if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
-            this.clearCuenta();
-            this.form.busy = true;
-            await this.$refs.atencionFieldRef.search();
-            this.form.busy = false;
-        },
-        async clearCuenta() { },
+        async getPruebas() {
+            try {
+                let params = { service: "getPruebasByExamenPlantilla" };
+                params.IdExamenPlantilla = this.form.IdExamenPlantilla;
+                let { data } = await axios.get("/cqx/common", { params });
+                console.log(data);
+                this.meta.pruebas = data;
+            } catch (error) {
+                this.$toast2("error", error);
+            }
+        }
     },
 };
 </script>

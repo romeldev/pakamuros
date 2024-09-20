@@ -3,8 +3,9 @@
     //dd($data);
 @endphp
 <html>
-    <link rel="stylesheet" href="css/style_pdf_print.css">
-    
+    {{-- <link rel="stylesheet" href="css/style_pdf_print.css"> --}}
+    {!! cssInLine('css/style_pdf_print.css') !!}
+
 <style>
     body{
         font-family: 'Roboto', sans-serif !important
@@ -31,7 +32,7 @@
                 <td><strong>CUI:</strong> </td>
                 <td>{{ $data['NroDocumento'] }} - {{ $data['DigitoVerificacion'] ?? ''}}</td>
                 <td style="font-size: 10px"><strong>Foto del Ciudadano</strong></td>
-                
+
             </tr>
             <tr>
                 <td><strong>Apellido Paterno:</strong> </td>
@@ -72,9 +73,9 @@
             <tr>
                 <td><strong>Estado Civil:</strong> </td>
                 <td colspan="2">{{ $data['EstadoCivil'] =='1' ? 'SOLTERO' : 'CASADO' }}</td>
-                
+
             @endif
-            
+
             <tr>
                 <td><strong>Nombre del Padre:</strong> </td>
                 <td colspan="2">{{ $data['NombrePadre'] ?? '' }}</td>
@@ -113,5 +114,5 @@
     <div><strong>Fecha :</strong> {{ now()->format('d/m/Y') }}</div>
     <div><strong>Hora :</strong> {{ now()->format('h:i A') }}</div>
   </div>
-    
+
 </html>

@@ -21,13 +21,25 @@ class TipoComprobanteRequest extends FormRequest
      */
     public function rules()
     {
-        // $id = ($model = $this->route('tipocomprobante'))? $model->id: 'NULL';
+        // Obtener el ID del modelo desde la ruta o definirlo como NULL si es creación
+        $id = ($model = $this->route('tipocomprobante')) ? $model->IdTipoComprobante : null;
 
-        $rules = [
-            'descripcion' => 'required|unique:caja_tipo_comprobante,descripcion',
+        if ($this->isMethod('post')) {
+            // Validación para creación (método POST)
+            return [
+                'IdTipoComprobante' => 'required|integer|unique:sigh.CajaTiposComprobante,IdTipoComprobante',
+                'Descripcion' => 'required|string|max:40|unique:sigh.CajaTiposComprobante,Descripcion',
+            ];
+        }
 
-        ];
+        if ($this->isMethod('put') || $this->isMethod('patch')) {
+            // Validación para actualización (método PUT o PATCH)
+            return [
+                'Descripcion' => 'required|string|max:40|unique:sigh.CajaTiposComprobante,Descripcion,' . $id . ',IdTipoComprobante',
+            ];
+        }
 
-        return $rules;
+        return [];
     }
+
 }

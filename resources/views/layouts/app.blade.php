@@ -17,11 +17,12 @@
 
 
     {{-- <link rel="icon" href="{{asset('img/logo-pakamuros3.jpg')}}" type="image/jpg"> --}}
-    <link rel="icon" href="{{asset('img/favicon.ico')}}" type="image/x-icon">
+    {{-- <link rel="icon" href="{{asset('img/favicon.ico')}}" type="image/x-icon"> --}}
+    <link rel="icon" href="{{imgInLine('img/favicon.ico')}}" type="image/x-icon">
 
 
     <link rel="stylesheet" media="screen" href="{{ asset('particles/css/style.css') }}">
-    
+
 
     <style>
         *, ::before, ::after {
@@ -32,7 +33,7 @@
         h4{
             font-size: 67px;
         }
-        
+
         body,
         html {
             height: 100%;
@@ -68,7 +69,7 @@
             z-index: 2;
 
         }
-     
+
         .login-section,
         .info-section {
             flex: 1;
@@ -76,12 +77,12 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-   
+
         }
 
         .login-section {
             /* padding: 25px 40px;   */
-            padding: 30px 50px;  
+            padding: 30px 50px;
             flex-direction: column;
             text-align: center;
             display: flex;
@@ -89,16 +90,16 @@
             align-items: center;
             /* gap: 1rem; */
             overflow: hidden; /* Evita el desbordamiento */
-            
+
 
 
         }
 
-        .login-section img { 
-            width: 30%; 
-            align-items: center; 
+        .login-section img {
+            width: 30%;
+            align-items: center;
         }
-        
+
         .custom-logo {
             /* display: block; */
             display: inline-block; /* Hace que la imagen se comporte como texto en línea */
@@ -120,9 +121,9 @@
             /* Ajusta el valor según sea necesario */
 
         }
-        
 
-      
+
+
         .login-section h2 {
              margin-left: 70px;
              margin-top: -50px;
@@ -146,9 +147,9 @@
             margin-inline-end: 0px;
             font-weight: bold;
             unicode-bidi: isolate;
-        
+
         }
-      
+
 
         .login-section form {
             width: 100%;
@@ -157,7 +158,7 @@
         }
 
         .login-section input {
-    
+
             border-width: initial;
             border-style: none;
             border-color: initial;
@@ -169,7 +170,7 @@
          }
 
         .login-section button {
-          
+
             /* padding: 10px; */
             padding: 12px 45px;
             background-color: #4bafe9;
@@ -181,23 +182,23 @@
             font-size: 12px;
             border-radius: 20px;
             cursor: pointer;
-            margin-top: 10px;  
+            margin-top: 10px;
             text-transform: uppercase;
             letter-spacing: 1px;
-           
+
         }
 
-        .info-section { 
+        .info-section {
             /* background: linear-gradient(to right, #ff7e5f, #feb47b);  */
             /* background: linear-gradient(to right, #f0f2f5, #e5e7eb); */
             background: linear-gradient(to right, #ffffff, #ffffff);
 
             color: white;
-           
+
             flex-direction: column;
             justify-content: center;
             text-align: center;
-            padding: 20px; 
+            padding: 20px;
         }
 
         .info-image {
@@ -241,12 +242,12 @@
                 display: none;
             }
 
-           
+
 
             .login-section img {
                 width: 120px;
             }
-         
+
 
 
             .login-section h2 {

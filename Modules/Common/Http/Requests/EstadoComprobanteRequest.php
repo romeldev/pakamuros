@@ -21,10 +21,11 @@ class EstadoComprobanteRequest extends FormRequest
      */
     public function rules()
     {
-        // $id = ($model = $this->route('tipocomprobante'))? $model->id: 'NULL';
+        $id = ($model = $this->route('estadocomprobante'))? $model->IdEstadoComprobante: 'NULL';
 
         $rules = [
-            'descripcion' => 'required|unique:caja_tipo_comprobante,descripcion',
+
+            'Descripcion' => 'required|unique:sigh.CajaEstadosComprobante,Descripcion,' . $id.',IdEstadoComprobante',
 
         ];
 

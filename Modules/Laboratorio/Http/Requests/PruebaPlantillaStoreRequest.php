@@ -22,7 +22,7 @@ class PruebaPlantillaStoreRequest extends FormRequest
 
         return [
             'IdPrueba' => ['nullable'],
-            'Descripcion' => ['required','unique:Pruebas,Descripcion'],
+            'Descripcion' => ['required','unique:LabPruebaPlantillas,Descripcion'],
             'Medida' => ['nullable'],
             'TieneValorReferencial' => ['required'],
             'Orden' => ['required','numeric'],

@@ -7,11 +7,6 @@ let temp = [
         component: require('../../views/laboratorio/reportes/Index.vue').default,
     },
     {
-        path: "/spa/laboratorio/patologia/orden",
-        name: "anatomiaPatologica.orden.index",
-        component: require('../../views/laboratorio/anatomiaPatologica/orden/Index.vue').default
-    },
-    {
         path: "/spa/personal",
         name: "personal-index",
         component: require('../../views/laboratorio/personal/Index.vue').default,
@@ -61,7 +56,7 @@ let temp = [
         name: "lb.reportes.atencion.diaria",
         component: require('@moduleLab/views/reports/AtencionDiaria.vue').default
     },
-   
+
 ];
 
 export default [

@@ -15,16 +15,16 @@ class NumeroDocumentoResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'idNumDocumento' => $this->idNumDocumento,
-            'IdCajaCaja' => $this->IdCajaCaja,
+            'IdNumDocumento' => $this->IdNumDocumento,
             'IdTipoComprobante' => $this->IdTipoComprobante,
+            'IdCaja' => $this->IdCaja,
 
-            'nroSerie' => $this->nroSerie,
-            'nroDocumento' => $this->nroDocumento,
-            'nroDocInicial' => $this->nroDocInicial,
-            'nroDocFinal' => $this->nroDocFinal,
-            'seImprime' => $this->seImprime,
-            'facturaSinIGV' => $this->facturaSinIGV,
+            'NroSerie' => $this->NroSerie,
+            'NroDocumento' => $this->NroDocumento,
+            'NroDocumentoInicial' => $this->NroDocumentoInicial,
+            'NroDocumentoFinal' => $this->NroDocumentoFinal,
+            'SeImprime' => $this->SeImprime,
+            'FacturaSinIGV' => $this->FacturaSinIGV,
 
         ];
     }

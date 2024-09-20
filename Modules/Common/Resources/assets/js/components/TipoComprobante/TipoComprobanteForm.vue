@@ -20,18 +20,31 @@
             <v-text-field
               dense
               outlined
+              type="number"
+              label="ID"
+              v-model="form.IdTipoComprobante"
+              hide-details="auto"
+              :error="form.errors.has('IdTipoComprobante')"
+              :error-messages="form.errors.get('IdTipoComprobante')"
+              :loading="loadingMeta"
+              :readonly="idCampo()"
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" md="12">
+            <v-text-field
+              dense
+              outlined
               type="text"
               label="Descripcion"
-              v-model="form.descripcion"
+              v-model="form.Descripcion"
               hide-details="auto"
-              :error="form.errors.has('descripcion')"
-              :error-messages="form.errors.get('descripcion')"
+              :error="form.errors.has('Descripcion')"
+              :error-messages="form.errors.get('Descripcion')"
               :loading="loadingMeta"
               :readonly="readonly"
             ></v-text-field>
           </v-col>
         </v-card-text>
-
 
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -77,8 +90,8 @@ export default {
       loading: false,
 
       form: new Form({
-        id: null,
-        descripcion: null,
+        IdTipoComprobante: null,
+        Descripcion: null,
       }),
       action: null,
       loadingMeta: false,
@@ -90,7 +103,7 @@ export default {
 
   computed: {
         readonly() {
-            return ['delelte', 'show'].includes(this.action)
+            return ['delete', 'show'].includes(this.action)
         }
     },
 
@@ -116,6 +129,10 @@ export default {
       this.form.reset()
       this.dialog = false
     },
+
+    idCampo() {
+            return ['delete', 'show', 'edit'].includes(this.action)
+        },
     async onSubmit() {
       try {
         this.saving = true
@@ -129,7 +146,7 @@ export default {
               : 'POST')
               const url = method=='POST'
               ? `${this.apiResource}`:
-              `${this.apiResource}/${this.form.id}`
+              `${this.apiResource}/${this.form.IdTipoComprobante}`
 
 
         const { data } = await this.form.submit(method, url)

@@ -15,8 +15,8 @@ class TipoComprobanteResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
-            'descripcion' => $this->descripcion,
+            'IdTipoComprobante' => $this->IdTipoComprobante,
+            'Descripcion' => $this->Descripcion,
 
         ];
     }
