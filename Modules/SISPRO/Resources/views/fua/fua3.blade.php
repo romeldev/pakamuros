@@ -21,7 +21,7 @@
 @endphp
 <table>
     <tr>
-        <td colspan="19" class="bbrl bt bold dark" style='font-weight: bold !important;'>DE LA ATENCIÓN</td>
+        <td colspan="111" class="bbrl bt bold dark" style='font-weight: bold !important;'>DE LA ATENCIÓN</td>
     </tr>
     <tr>
         <td colspan="5" class="bbrl bold dark" style='font-weight: bold !important;'>FECHA DE LA ATENCIÓN</td>
@@ -40,11 +40,11 @@
         <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important;'>DIA</td>
         <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>MES</td>
         <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>AÑO</td>
-        <td colspan="1" class="bbr" rowspan="2" style='font-size: 9pt'>{{ $FAteHora }}</td>
-        <td colspan="3" class="bbr" rowspan="2" style='font-size: 9pt'> {{ $AteUps }}</td>
-        <td colspan="1" class="bbr" rowspan="2" style='font-size: 9pt'>
+        <td colspan="1" class="bbr" rowspan="2" style='font-size: 11pt; padding: 1px;'>{{ $FAteHora }}</td>
+        <td colspan="3" class="bbr" rowspan="2" style='font-size: 11pt; padding: 1px;'> {{ $AteUps }}</td>
+        <td colspan="1" class="bbr" rowspan="2" style='font-size: 11pt'>
             {{ $CodPres }} <br>
-            <span style="font-size: 9pt; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-height: 4em; width: 100px" >
+            <span style="font-size: 11pt; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-height: 4em; width: 100px" >
                 {{ $CodPresServicio}}
             </span>
         </td>
@@ -55,9 +55,9 @@
         <td colspan="2" class="bbr">{{--*--}}</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl" style='font-size: 9pt'>{{ $FAteDia }}</td>
-        <td colspan="2" class="bbr" style='font-size: 9pt'>{{ $FAteMes }}</td>
-        <td colspan="2" class="bbr" style='font-size: 9pt'> {{ $FAteAnio }}</td>
+        <td colspan="1" class="bbrl" style='font-size: 11pt; padding: 1px;'>{{ $FAteDia }}</td>
+        <td colspan="2" class="bbr" style='font-size: 11pt; padding: 1px;'>{{ $FAteMes }}</td>
+        <td colspan="2" class="bbr" style='font-size: 11pt; padding: 1px;'> {{ $FAteAnio }}</td>
         <!-- <td colspan="1" class="bbr">10:00</td>
         <td colspan="3" class="bbr">223500</td>
         <td colspan="1" class="bbr">056</td>
@@ -79,8 +79,8 @@
 
     <tr>
         <!-- <td colspan="4" class="bbrl">REPORTE VINCULADO</td> -->
-        <td colspan="4" class="bbr">{!! $fua->CodigoAutorizacionFormat?? '&nbsp;' !!}</td>
-        <td colspan="4" class="bbr">{!! $fua->FuaVinculadoFormat?? '&nbsp;' !!}</td>
+        <td colspan="4" class="bbr" style='font-size: 11pt; padding: 1px;'>{!! $fua->CodigoAutorizacionFormat?? '&nbsp;' !!}</td>
+        <td colspan="4" class="bbr" style='font-size: 11pt; padding: 1px;'>{!! $fua->FuaVinculadoFormat?? '&nbsp;' !!}</td>
         <!-- <td colspan="2" class="bbr">DE CORTE ADMINISTRATIVO</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
@@ -88,13 +88,13 @@
     </tr>
 
     <tr>
-        <td colspan="19" class="bbrl bold dark bt" style='font-weight: bold !important;'>CONCEPTO PRESTACIONAL</td>
+        <td colspan="111" class="bbrl bold dark bt" style='font-weight: bold !important;'>CONCEPTO PRESTACIONAL</td>
     </tr>
 
     <tr>
         <td colspan="2" class="bbrl bold dark" rowspan="3" style='font-weight: bold !important;'>ATENCIÓN DIRECTA</td>
-        <td colspan="1" class="bbr" rowspan="3" style='font-size: 9pt'>{{ $EsAtencionDirecta }}</td>
-        <td colspan="8" class="bbr bold" rowspan="3" style='font-size: 9pt'>
+        <td colspan="1" class="bbr" rowspan="3" style='font-size: 11pt; padding: 1px;'>{{ $EsAtencionDirecta }}</td>
+        <td colspan="8" class="bbr bold" rowspan="3" style='font-size: 11pt'>
             {{-- COB EXTRAORDINARIA --}}
         </td>
         {{-- <td colspan="1" class="bbr bold dark" rowspan="3" style='font-weight: bold !important;'> TRASLADO</td> --}}
