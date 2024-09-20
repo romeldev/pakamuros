@@ -24,7 +24,7 @@
                             $paciente = $examenes[0];
                             $examenes = $examenes->sortByDesc('prioridad')->sortBy('IdExamen');
                             $examenes = $examenes->filter(function ($examen) {
-                                return $examen->Pruebas->count() > 0;
+                                return $examen->Pruebas->count() > 0 || strlen($examen->Comentarios) > 0;
                             });
                         @endphp
                         <div style="row">
