@@ -258,6 +258,7 @@ class OrdenController extends Controller
         isset($request->IdExamenPlantilla) && $query->whereHas('Examenes', function ($q) use ($request) {
             $q->where('clave_e', $request->IdExamenPlantilla);
         });
+        isset($request->NroDocumento) && $query->where('NroDocumento', $request->NroDocumento);
         isset($request->IdServicio) && $query->where('IdServicio', $request->IdServicio);
         isset($request->Estado) && $query->where('Estado', $request->Estado);
         isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);

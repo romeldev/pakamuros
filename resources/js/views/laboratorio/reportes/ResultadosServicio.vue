@@ -26,9 +26,9 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-select label="Área" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
-                        </v-select>
+                    <v-text-field label="N°DOC.IDENTIDAD" v-model="form.NroDocumento" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
@@ -59,6 +59,11 @@
                         <v-text-field label="Referencia" v-model="form.CodigoReferencia" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-select label="Área" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-select>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-autocomplete label="Servicio" :items="meta['servicios']" v-model="form.IdServicio"
@@ -151,6 +156,7 @@ export default {
         form: new Form({
             hc: null,
             ApellidosNombres: null,
+            NroDocumento: null,
             Estado: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
