@@ -140,17 +140,16 @@
                                             </th>
                                         </tr>
                                         <tr>
-                                                <th colspan="2" class="border-top-bottom  text-left">
-                                                    <div>Fecha y hora de toma de prueba:
-                                                        @if ($subexamen->FechaTomaPrueba && $subexamen->child)
-                                                            {{ $subexamen->FechaTomaPrueba }}
-                                                        @endif
-                                                        @if ($subexamen->HoraTomaPrueba && $subexamen->child)
-                                                            {{ date('h:i A', strtotime($subexamen->HoraTomaPrueba)) }}
-                                                        @endif
-                                                    </div>
-                                                </th>
-                                            @endif
+                                            <th colspan="2" class="border-top-bottom  text-left">
+                                                <div>Fecha y hora de toma de prueba:
+                                                    @if ($subexamen->FechaTomaPrueba && $subexamen->child)
+                                                        {{ $subexamen->FechaTomaPrueba }}
+                                                    @endif
+                                                    @if ($subexamen->HoraTomaPrueba && $subexamen->child)
+                                                        {{ date('h:i A', strtotime($subexamen->HoraTomaPrueba)) }}
+                                                    @endif
+                                                </div>
+                                            </th>
                                             @if ($subexamen->TipoMuestra && $subexamen->child)
                                                 <th colspan="2" class="border-top-bottom  text-left">
                                                     <div>Tipo de muestra:
