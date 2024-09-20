@@ -185,6 +185,7 @@
       0 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
     ),
   ),
+<<<<<<< HEAD
   'romanzipp/laravel-queue-monitor' => 
   array (
     'providers' => 
@@ -192,4 +193,6 @@
       0 => 'romanzipp\\QueueMonitor\\Providers\\QueueMonitorProvider',
     ),
   ),
+=======
+>>>>>>> 1f4d94e02886ba8714f9b10dfd132716933276ee
 );

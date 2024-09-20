@@ -43,6 +43,7 @@
     39 => 'NunoMaduro\\Collision\\Adapters\\Laravel\\CollisionServiceProvider',
     40 => 'Nwidart\\Modules\\LaravelModulesServiceProvider',
     41 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
+<<<<<<< HEAD
     42 => 'romanzipp\\QueueMonitor\\Providers\\QueueMonitorProvider',
     43 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
     44 => 'Milon\\Barcode\\BarcodeServiceProvider',
@@ -54,6 +55,18 @@
     50 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
     51 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
     52 => 'Barryvdh\\Snappy\\ServiceProvider',
+=======
+    42 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
+    43 => 'Milon\\Barcode\\BarcodeServiceProvider',
+    44 => 'App\\Providers\\AppServiceProvider',
+    45 => 'App\\Providers\\AuthServiceProvider',
+    46 => 'App\\Providers\\BroadcastServiceProvider',
+    47 => 'App\\Providers\\EventServiceProvider',
+    48 => 'App\\Providers\\RouteServiceProvider',
+    49 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
+    50 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
+    51 => 'Barryvdh\\Snappy\\ServiceProvider',
+>>>>>>> 1f4d94e02886ba8714f9b10dfd132716933276ee
   ),
   'eager' => 
   array (
@@ -85,6 +98,7 @@
     25 => 'NunoMaduro\\Collision\\Adapters\\Laravel\\CollisionServiceProvider',
     26 => 'Nwidart\\Modules\\LaravelModulesServiceProvider',
     27 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
+<<<<<<< HEAD
     28 => 'romanzipp\\QueueMonitor\\Providers\\QueueMonitorProvider',
     29 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
     30 => 'Milon\\Barcode\\BarcodeServiceProvider',
@@ -96,6 +110,18 @@
     36 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
     37 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
     38 => 'Barryvdh\\Snappy\\ServiceProvider',
+=======
+    28 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
+    29 => 'Milon\\Barcode\\BarcodeServiceProvider',
+    30 => 'App\\Providers\\AppServiceProvider',
+    31 => 'App\\Providers\\AuthServiceProvider',
+    32 => 'App\\Providers\\BroadcastServiceProvider',
+    33 => 'App\\Providers\\EventServiceProvider',
+    34 => 'App\\Providers\\RouteServiceProvider',
+    35 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
+    36 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
+    37 => 'Barryvdh\\Snappy\\ServiceProvider',
+>>>>>>> 1f4d94e02886ba8714f9b10dfd132716933276ee
   ),
   'deferred' => 
   array (
