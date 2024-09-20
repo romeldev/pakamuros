@@ -22,24 +22,24 @@
         <td colspan="1" width="6%"></td>
     </tr>
     <tr>
-        <td colspan="9" class="bbrl bt bold dark">DIAGNÓSTICOS</td>
+        <td colspan="9" class="bbrl bt bold dark" style='font-weight: bold !important; '>DIAGNÓSTICOS</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark" rowspan="2">N°</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2">DESCRIPCIÓN</td>
-        <td colspan="4" class="bbr bold dark">INGRESO</td>
-        <td colspan="3" class="bbr bold dark">EGRESO</td>
+        <td colspan="1" class="bbrl bold dark" rowspan="2" style='font-weight: bold !important;'>N°</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>DESCRIPCIÓN</td>
+        <td colspan="4" class="bbr bold dark" style='font-weight: bold !important;'>INGRESO</td>
+        <td colspan="3" class="bbr bold dark" style='font-weight: bold !important;'>EGRESO</td>
     </tr>
     <tr>
         <!-- <td colspan="1" class="bbrl">N°</td>
         <td colspan="1" class="bbr">DESCRIPCIÓN</td> -->
-        <td colspan="1" class="bbr bold dark">P</td>
-        <td colspan="1" class="bbr bold dark">D</td>
-        <td colspan="1" class="bbr bold dark">R</td>
-        <td colspan="1" class="bbr bold dark">CIE-10</td>
-        <td colspan="1" class="bbr bold dark">D</td>
-        <td colspan="1" class="bbr bold dark">R</td>
-        <td colspan="1" class="bbr bold dark">CIE-10</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>P</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>D</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>R</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>CIE-10</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>D</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>R</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>CIE-10</td>
     </tr>
 
     @foreach ($diagnosticos as $key => $dx)
@@ -49,19 +49,19 @@
                 $esIngreso = $dx->TipoIE=='I';
             @endphp
             <tr>
-                <td colspan="1" class="bbrl">{{ $key+1 }}</td>
-                <td colspan="1" class="bbr text-left">{{ $dx->Diagnostico->Descripcion }}</td>
-                <td colspan="1" class="bbr">{{ $esIngreso? ($dx->TipoDPR=='P'? 'X': null): null }}</td>
-                <td colspan="1" class="bbr">{{ $esIngreso? ($dx->TipoDPR=='D'? 'X': null): null }}</td>
-                <td colspan="1" class="bbr">{{ $esIngreso? ($dx->TipoDPR=='R'? 'X': null): null }}</td>
-                <td colspan="1" class="bbr">{{ $esIngreso? $dx->Diagnostico->Codigo: null }}</td>
-                <td colspan="1" class="bbr">{{ !$esIngreso? ($dx->TipoDPR=='D'? 'X': null): null }}</td>
-                <td colspan="1" class="bbr">{{ !$esIngreso? ($dx->TipoDPR=='R'? 'X': null): null }}</td>
-                <td colspan="1" class="bbr">{{ !$esIngreso? $dx->Diagnostico->Codigo: null }}</td>
+                <td colspan="1" class="bbrl" style='font-size: 6.5pt'>{{ $key+1 }}</td>
+                <td colspan="1" class="bbr text-left" style='font-size: 6.5pt'>{{ $dx->Diagnostico->Descripcion }}</td>
+                <td colspan="1" class="bbr"  style='font-size: 6.5pt'>{{ $esIngreso? ($dx->TipoDPR=='P'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr" style='font-size: 6.5pt'>{{ $esIngreso? ($dx->TipoDPR=='D'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr" style='font-size: 6.5pt'>{{ $esIngreso? ($dx->TipoDPR=='R'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr" style='font-size: 6.5pt'>{{ $esIngreso? $dx->Diagnostico->Codigo: null }}</td>
+                <td colspan="1" class="bbr" style='font-size: 6.5pt'>{{ !$esIngreso? ($dx->TipoDPR=='D'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr" style='font-size: 6.5pt'>{{ !$esIngreso? ($dx->TipoDPR=='R'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr" style='font-size: 6.5pt'>{{ !$esIngreso? $dx->Diagnostico->Codigo: null }}</td>
             </tr>          
         @else
             <tr>
-                <td colspan="1" class="bbrl">{{ $key+1 }}</td>
+                <td colspan="1" class="bbrl" style='font-size: 6.5pt'>{{ $key+1 }}</td>
                 <td colspan="1" class="bbr"></td>
                 <td colspan="1" class="bbr"></td>
                 <td colspan="1" class="bbr"></td>

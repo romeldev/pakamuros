@@ -2,7 +2,7 @@
     $CodigoIpress = $fua->IpressRenaes;
 @endphp
 
-<table>
+<table class="table-manual">
     <tr>
         <td colspan="1" width="50%"></td>
         <td colspan="1" width="20%"></td>
@@ -11,18 +11,18 @@
     </tr>
     <tr>
         <td colspan="1" rowspan="2" class="bbrl bt">
-            <div class="card dark bold">
+            <div class="card dark bold" style='font-weight: bold !important; '>
                 TERAPEUTICA, INSUMOS, PROCEDIMIENTOS Y APOYO AL DIAGNÓSTICO
             </div>
         </td>
-        <td colspan="3"  class="bbrl bt  bold dark">FORMATO DE ATENCION N°</td>
+        <td colspan="3"  class="bbrl bt  bold dark" style='font-weight: bold !important; '>FORMATO DE ATENCION N°</td>
     </tr>
 
     <tr>
         <!-- <td colspan="1" class="bbrl"></td> -->
-        <td colspan="1" class="bbr">{{ $CodigoIpress }}</td>
-        <td colspan="1" class="bbr">{{ $fua->Lote }}</td>
-        <td colspan="1" class="bbr">{{ $fua->Correlativo }}</td>
+        <td colspan="1" class="bbr" style=' font-size: 6.5pt'>{{ $CodigoIpress }}</td>
+        <td colspan="1" class="bbr" style=' font-size: 6.5pt'>{{ $fua->Lote }}</td>
+        <td colspan="1" class="bbr" style=' font-size: 6.5pt'>{{ $fua->Correlativo }}</td>
     </tr>
 </table>
 
