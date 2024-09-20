@@ -21,7 +21,7 @@
         <td colspan="1" width="5%"></td>
     </tr>
     <tr>
-        <td colspan="14" class="bbrl bt bold dark">
+        <td colspan="14" class="bbrl bt bold dark" >
             DISPOSITIVOS MÉDICOS / PRODUCTOS SANITARIOS
         </td>
     </tr>

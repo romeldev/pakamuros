@@ -8,7 +8,7 @@
     {{-- <link rel="stylesheet" href="{{ asset('his/style.css') }}"> --}}
     {!! cssInLine('his/style.css') !!}
 </head>
-<body>
+<body >
     <table>
         <thead>
             <tr>
