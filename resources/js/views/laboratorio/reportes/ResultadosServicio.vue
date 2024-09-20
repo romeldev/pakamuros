@@ -97,7 +97,7 @@
                     <template #item.FechaCreacion="{ item }">
                         {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
                     </template>
-                    <template #Estado="{ item }">
+                    <template #item.Estado="{ item }">
                         <v-chip :color="item.EstadoColor" label x-small>{{ item.Estado }}</v-chip>
                         <v-chip v-if='item.NumeroImpresion' :color="item.EstadoColorImpresion" label x-small outlined>
                             {{ item.NumeroImpresion }}
