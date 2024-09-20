@@ -22,24 +22,24 @@
         <td colspan="1" width="6%"></td>
     </tr>
     <tr>
-        <td colspan="9" class="bbrl bt bold dark" style='font-weight: bold !important; '>DIAGNÓSTICOS</td>
+        <td colspan="9" class="bbrl bt bold dark" style='font-weight: bold !important; padding: 1px;'>DIAGNÓSTICOS</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark" rowspan="2" style='font-weight: bold !important;'>N°</td>
-        <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>DESCRIPCIÓN</td>
-        <td colspan="4" class="bbr bold dark" style='font-weight: bold !important;'>INGRESO</td>
-        <td colspan="3" class="bbr bold dark" style='font-weight: bold !important;'>EGRESO</td>
+        <td colspan="1" class="bbrl bold dark" rowspan="2" style='font-weight: bold !important; padding: 1px;'>N°</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important; padding: 1px;'>DESCRIPCIÓN</td>
+        <td colspan="4" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>INGRESO</td>
+        <td colspan="3" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>EGRESO</td>
     </tr>
     <tr>
         <!-- <td colspan="1" class="bbrl">N°</td>
         <td colspan="1" class="bbr">DESCRIPCIÓN</td> -->
-        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>P</td>
-        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>D</td>
-        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>R</td>
-        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>CIE-10</td>
-        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>D</td>
-        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>R</td>
-        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>CIE-10</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>P</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>D</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>R</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>CIE-10</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>D</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>R</td>
+        <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>CIE-10</td>
     </tr>
 
     @foreach ($diagnosticos as $key => $dx)
