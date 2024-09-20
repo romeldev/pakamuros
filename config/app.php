@@ -187,7 +187,6 @@ return [
         Rap2hpoutre\LaravelLogViewer\LaravelLogViewerServiceProvider::class,
 
         Barryvdh\Snappy\ServiceProvider::class,
-        Gilbitron\LaravelQueueMonitor\LaravelQueueMonitorProvider::class,
     ],
 
     /*

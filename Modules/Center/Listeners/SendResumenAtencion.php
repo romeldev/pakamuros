@@ -7,27 +7,31 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Modules\Center\Events\AtencionFinalizada;
 use Modules\Center\Models\ResumenAtencion;
 use Illuminate\Support\Facades\Http;
-
+use romanzipp\QueueMonitor\Traits\IsMonitored;
 
 class SendResumenAtencion
 implements ShouldQueue
 {
-    use InteractsWithQueue;
+    // use InteractsWithQueue;
 
-    public $connection = 'database';
+    use IsMonitored;
+
+    // public $connection = 'database';
 
     public $queue = 'resumenes';
 
-    public $delay = 10; // segundos
+    // public $delay = 10; // segundos
 
     public function handle(AtencionFinalizada $event)
     {
+        
         $resumenAtencion = ResumenAtencion::where('IdAtencion', $event->atencion->IdAtencion)->first();
         $resumen = $resumenAtencion->Resumen;
 
         $estado = null;
         $codigo = null;
         $respuesta = null;
+
 
         try {
             $res = Http::withHeaders([

@@ -185,16 +185,11 @@
       0 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
     ),
   ),
-  'tymon/jwt-auth' => 
+  'romanzipp/laravel-queue-monitor' => 
   array (
-    'aliases' => 
-    array (
-      'JWTAuth' => 'Tymon\\JWTAuth\\Facades\\JWTAuth',
-      'JWTFactory' => 'Tymon\\JWTAuth\\Facades\\JWTFactory',
-    ),
     'providers' => 
     array (
-      0 => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
+      0 => 'romanzipp\\QueueMonitor\\Providers\\QueueMonitorProvider',
     ),
   ),
 );
