@@ -53,6 +53,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Center\Models\AtencionSync;
 use Modules\Emergencia\Models\EvolucionActual;
 
 use Modules\His\Models\HisAtencion;

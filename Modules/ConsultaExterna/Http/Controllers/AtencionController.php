@@ -18,6 +18,7 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\Maestra\EstadoAtencion;
+use Modules\Center\Events\AtencionFinalizada;
 use Modules\Facturacion\Models\OrdenServicioPago;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
@@ -188,6 +189,9 @@ class AtencionController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $atencion->saveEgreso($request);
+
+            event(new AtencionFinalizada($atencion));
+
             // return new EgresoResource($atencion);
             DB::connection('sigh')->commit();
             return new EgresoResource($atencion);

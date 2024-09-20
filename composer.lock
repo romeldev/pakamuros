@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5627a1823b4eb5b65b1ec1d82dd2b34b",
+    "content-hash": "e6826bb26337e086204ba19b8e39ea53",
     "packages": [
         {
             "name": "aranyasen/hl7",
@@ -1835,6 +1835,48 @@
                 "source": "https://github.com/PHPJasper/phpjasper/tree/3.3.1"
             },
             "time": "2020-03-18T14:10:39+00:00"
+        },
+        {
+            "name": "gilbitron/laravel-queue-monitor",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/gilbitron/laravel-queue-monitor.git",
+                "reference": "2aeaa0edefd3ba1d96f08caf87a6c177f14bf953"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/gilbitron/laravel-queue-monitor/zipball/2aeaa0edefd3ba1d96f08caf87a6c177f14bf953",
+                "reference": "2aeaa0edefd3ba1d96f08caf87a6c177f14bf953",
+                "shasum": ""
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Gilbitron\\LaravelQueueMonitor\\": "/src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Gilbert Pellegrom",
+                    "email": "gilbert@pellegrom.me"
+                }
+            ],
+            "description": "A Laravel package to monitor queue jobs.",
+            "keywords": [
+                "laravel",
+                "monitor",
+                "queue"
+            ],
+            "support": {
+                "issues": "https://github.com/gilbitron/laravel-queue-monitor/issues",
+                "source": "https://github.com/gilbitron/laravel-queue-monitor/tree/master"
+            },
+            "time": "2017-01-17T13:53:07+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",

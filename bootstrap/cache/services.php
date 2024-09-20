@@ -53,6 +53,7 @@
     49 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
     50 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
     51 => 'Barryvdh\\Snappy\\ServiceProvider',
+    52 => 'Gilbitron\\LaravelQueueMonitor\\LaravelQueueMonitorProvider',
   ),
   'eager' => 
   array (
@@ -94,6 +95,7 @@
     35 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
     36 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
     37 => 'Barryvdh\\Snappy\\ServiceProvider',
+    38 => 'Gilbitron\\LaravelQueueMonitor\\LaravelQueueMonitorProvider',
   ),
   'deferred' => 
   array (
