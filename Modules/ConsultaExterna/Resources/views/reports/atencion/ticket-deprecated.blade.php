@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Ticket</title>
-    <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}"> --}}
+    {!! cssInLine('/css/ticket.css') !!}
 </head>
 <body>
     @php
@@ -20,11 +21,11 @@
     </div>
     <hr class="line">
 
-    <div class="text-center text-bold" style="font-size: 22px;">TICKET DE CITA</div>  
+    <div class="text-center text-bold" style="font-size: 22px;">TICKET DE CITA</div>
     @if ($cita->EsCitaAdicional===true)
     <div class="text-center text-bold" style="font-size: 18px;">(Adicional)</div>
     <br>
-    @endif    
+    @endif
     <div class="text-bold" style="font-size: 20px;">
         Cupo: {{ $cupo }}
 

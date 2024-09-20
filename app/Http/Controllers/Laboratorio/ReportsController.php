@@ -3,16 +3,14 @@
 namespace App\Http\Controllers\Laboratorio;
 
 use App\Classes\MPDFClass;
-use App\Exports\Laboratorio\ConsolidadoMensualPacienteExport;
 use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
-use App\Models\Examen;
-use App\Models\OrdenLaboratorio;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Maatwebsite\Excel\Facades\Excel;
+use Modules\Laboratorio\Models\v1\Examen;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class ReportsController extends Controller
 {
@@ -89,9 +87,9 @@ class ReportsController extends Controller
     {
         ini_set("pcre.backtrack_limit", "9999999");
         $condition = "e.IdAreaLaboratorio = $request->id_area ";
-        if ($request->servicioId != "null") {
-            $condition = $condition . "AND ol.IdServicio = $request->servicioId ";
-        }
+        // if ($request->servicioId != "null") {
+        //     $condition = $condition . "AND ol.IdServicio = $request->servicioId ";
+        // }
         if ($request->filtrarFechas == "true") {
             $fechaMenor = $request->fechaMenor;
             $fechaMayor = $request->fechaMayor;
@@ -229,7 +227,7 @@ class ReportsController extends Controller
             if ($key > 0) {
                 $pdf->getMpdf()->WriteHTML('<pagebreak>');
             }
-            $orden = OrdenLaboratorio::find($idOrden);
+            $orden = Orden::find($idOrden);
             $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '=', NULL]])
                 ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                     $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');

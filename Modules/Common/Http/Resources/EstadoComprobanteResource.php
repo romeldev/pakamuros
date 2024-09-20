@@ -15,8 +15,8 @@ class EstadoComprobanteResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
-            'descripcion' => $this->descripcion,
+            'IdEstadoComprobante' => $this->IdEstadoComprobante,
+            'Descripcion' => $this->Descripcion,
 
         ];
     }

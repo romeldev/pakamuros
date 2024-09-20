@@ -2,17 +2,25 @@
 
 namespace Modules\Common\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class EstadoComprobante extends Model
+class EstadoComprobante extends ModelSIGH
 {
-    protected $table = 'caja_estado_comprobante'; // Asegúrate de que el nombre de la tabla sea correcto
+    protected $table = 'SIGH.dbo.CajaEstadosComprobante'; // Asegúrate de que el nombre de la tabla sea correcto
+    protected $connection = 'sigh';
+    protected $primaryKey = 'IdEstadoComprobante';
 
-    protected $primaryKey = 'id';
+    protected $fillable = [
 
-    protected $fillable = ['descripcion'];
+        'Descripcion'
+    ];
 
 
+
+    protected $casts = [
+        'IdEstadoComprobante' => 'integer',
+        // 'Descripcion'  => 'integer',
+    ];
 
     public $timestamps = false; // Si no estás usando timestamps
 
@@ -20,19 +28,24 @@ class EstadoComprobante extends Model
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->id,
-                'text'  => $item->descripcion,
+                'value' => $item->IdEstadoComprobante,
+                'text'  => $item->Descripcion,
             ];
         });
     }
-    public function saveData($descripcion)
+    public function saveData($request)
     {
         // Asigna la descripción al modelo
-        $this->descripcion = $descripcion;
+        $this->Descripcion = $request->Descripcion;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();
 
         return $this;
+    }
+    public function deleteData()
+    {
+        $this->delete();
+        return true;
     }
 }

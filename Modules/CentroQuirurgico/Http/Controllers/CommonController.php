@@ -17,6 +17,7 @@ use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Models\DestinoPaciente;
 use Modules\CentroQuirurgico\Models\Programacion;
+use Modules\CentroQuirurgico\Models\RQCargaLab;
 use Modules\CentroQuirurgico\Models\RQPlanAnestesico;
 use Modules\CentroQuirurgico\Models\Sala;
 use Modules\CentroQuirurgico\Models\SOPPEstado;
@@ -28,6 +29,7 @@ use Modules\CentroQuirurgico\Models\TipoRecuentoGasa;
 use Modules\CentroQuirurgico\Models\Turno;
 use Modules\Common\Models\CatalogoEspecialidad;
 use Modules\Common\Models\Consultorio;
+use Modules\Laboratorio\Models\v1\ExamenPlantilla;
 use Modules\Maestro\Models\TipoServicio;
 
 class CommonController extends Controller
@@ -323,5 +325,17 @@ class CommonController extends Controller
 
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return \Modules\CentroQuirurgico\Http\Resources\AtencionShowResource::collection($meta);
+    }
+
+    private function metaRQCargaLab(){
+        $meta['CamposLab'] = RQCargaLab::CamposLaboratorio();
+        $meta['examenes'] = ExamenPlantilla::whereDoesntHave('parents')->DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function getPruebasByExamenPlantilla(Request $request){
+        $examen = ExamenPlantilla::find($request->IdExamenPlantilla);
+        $pruebas = $examen->AllPruebasPlantilla;
+        return response()->json($pruebas);
     }
 }

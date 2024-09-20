@@ -15,10 +15,10 @@ class NumeroDocumentoController extends Controller
     public function index(Request $request)
     {
         $data = NumeroDocumento::query()
-            ->when($request->nroDocumento, function ($query, $value) {
-                return $query->where('nroDocumento', 'like', "%$value%");
+            ->when($request->NroDocumento, function ($query, $value) {
+                return $query->where('NroDocumento', 'like', "%$value%");
             })
-            ->orderBy('nroDocumento')
+            ->orderBy('IdCaja')
             ->paginate($request->itemsPerPage?? 10);
 
         return NumeroDocumentoResource::collection($data);
@@ -26,28 +26,28 @@ class NumeroDocumentoController extends Controller
 
     public function store(NumeroDocumentoRequest $request)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $nroDocumento = (new NumeroDocumento())->saveData($request);
             // return new NumeroDocumentoResource($nroDocumento);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return new NumeroDocumentoResource($nroDocumento);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
     public function update(NumeroDocumentoRequest $request, NumeroDocumento $nroDocumento)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $nroDocumento->saveData($request);
             // return new NumeroDocumentoResource($nroDocumento);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return new NumeroDocumentoResource($nroDocumento);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
@@ -59,14 +59,14 @@ class NumeroDocumentoController extends Controller
 
     public function destroy(NumeroDocumento $nroDocumento)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $nroDocumento->deleteData();
             // return response()->json(['deleted' => $deleted]);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }

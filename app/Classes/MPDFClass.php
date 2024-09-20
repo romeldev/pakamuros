@@ -121,6 +121,11 @@ class MPDFClass
         return $this->mpdf->SetHTMLHeader(View::make($view, $data, $mergeData)->render());
     }
 
+    public function loadHeaderHtml($html)
+    {
+        return $this->mpdf->SetHTMLHeader($html);
+    }
+
     /**
      * Load a Header View and convert to Header HTML
      *

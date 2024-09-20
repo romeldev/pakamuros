@@ -4,7 +4,7 @@
         <label v-if="label"> {{ label }}</label>
         <label class="ml-2" v-if="labelFalse"> {{ labelFalse }}</label>
         <label class="switch">
-            <input type="checkbox" v-model="valueCmp">
+            <input type="checkbox" v-model="valueCmp" @change="$emit('change', valueCmp)">
             <span class="slider round"></span>
         </label>
         <label class="ml-2" v-if="labelTrue">{{ labelTrue }}</label>

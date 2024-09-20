@@ -21,13 +21,24 @@ class TiposOrdenRequest extends FormRequest
      */
     public function rules()
     {
-        // $id = ($model = $this->route('tipocomprobante'))? $model->id: 'NULL';
+        // Obtener el ID del modelo desde la ruta o definirlo como NULL si es creación
+        $id = ($model = $this->route('tiposorden')) ? $model->IdTipoOrden : null;
 
-        $rules = [
-            'descripcion' => 'required|unique:caja_tipo_comprobante,descripcion',
+        if ($this->isMethod('post')) {
+            // Validación para creación (método POST)
+            return [
+                'IdTipoOrden' => 'required|integer|unique:sigh.CajasTiposOrden,IdTipoOrden',
+                'Descripcion' => 'required|string|max:20|unique:sigh.CajasTiposOrden,Descripcion',
+            ];
+        }
 
-        ];
+        if ($this->isMethod('put') || $this->isMethod('patch')) {
+            // Validación para actualización (método PUT o PATCH)
+            return [
+                'Descripcion' => 'required|string|max:20|unique:sigh.CajasTiposOrden,Descripcion,' . $id . ',IdTipoOrden',
+            ];
+        }
 
-        return $rules;
+        return [];
     }
 }
