@@ -49,6 +49,12 @@
         @endif
         <tr>
             <td colspan="2">
+                <b>CREADO POR:</b>
+                {{ $ingreso->Movimiento->empleado->FullName }}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
                 <b>OBSERVACIONES:</b>
                 {{ $mov->Observaciones }}
             </td>

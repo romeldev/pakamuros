@@ -1,4 +1,5 @@
 # Desplegar contenedores
+cp docker-compose.example docker-compose.yml
 docker compose up -d
 
 # Instalar dependecias

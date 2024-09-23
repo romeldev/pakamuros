@@ -2,44 +2,47 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
-use App\Classes\MPDFClass;
-use App\Services\TicketGenerator;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Medico;
-use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\Parametro;
-use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\Maestra\EstadoAtencion;
-use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
+use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
+use Modules\Common\Models\Rol;
+use App\Services\TicketGenerator;
+use App\SIGH\Models\Common\Medico;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Modules\Common\Models\Empleado;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use Modules\Facturacion\Models\OrdenServicioPago;
 use Modules\Common\Models\Parametro as ModelsParametro;
-use Modules\Common\Models\Rol;
-use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
-use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
-use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
+use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
+use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 
+use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
-use Modules\Facturacion\Models\OrdenServicioPago;
 
 class AtencionController extends Controller
 {
     public function index(Request $request)
     {
+
+
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
-    
+
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
@@ -95,6 +98,9 @@ class AtencionController extends Controller
             ->orderBy('FechaIngreso', $sort)
             ->orderBy('HoraIngreso', $sort)
             ->paginate($request->itemsPerPage ?? 10);
+
+
+
 
         return AtencionResource::collection($data);
     }
@@ -237,11 +243,11 @@ class AtencionController extends Controller
     }
 
     public function reporteHis(Request $request)
-    {   
+    {
         $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;
         $incuyeOm       = $request->Ordenes == 'true' ? true : false;
         $incuyeTriaje   = $request->Triaje == 'true' ? true : false;
-        
+
 
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
@@ -338,43 +344,43 @@ class AtencionController extends Controller
     }
 
     public function updateSincronizaLab(Request $request, Atencion $atencion){
-        
-        $query="select  ol.IdOrdenLaboratorio, ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta,	e.IdExamen, 
-        e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion, 	ep.codigo, s.IdProducto, cf.MuestraResultado, 
+
+        $query="select  ol.IdOrdenLaboratorio, ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta,	e.IdExamen,
+        e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion, 	ep.codigo, s.IdProducto, cf.MuestraResultado,
         STUFF(( SELECT  ' / ' + p.Resultado
                 FROM sisjaen..Pruebas p inner join
-                     sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPrueba=p.clave_p
+                     sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPruebaPlantilla=p.IdPlantilla
                 WHERE p.IdExamen = e.IdExamen and cf.Estado=1
                 order by  cf.OrdenFua  asc
-                FOR XML PATH('')), 1, 3, '') AS Resultado 
-    
-    from 
-        SISJAEN..OrdenesLaboratorio ol inner join 
-        sisjaen..Examenes e on ol.IdOrdenLaboratorio=e.IdOrdenLaboratorio inner join 
+                FOR XML PATH('')), 1, 3, '') AS Resultado
+
+    from
+        SISJAEN..OrdenesLaboratorio ol inner join
+        sisjaen..Examenes e on ol.IdOrdenLaboratorio=e.IdOrdenLaboratorio inner join
         sisjaen..ExamenPlantillas ep on ep.IdExamenPlantilla=e.clave_e inner join
         sigh..FactCatalogoServicios s on s.Codigo  COLLATE Modern_Spanish_CI_AS =ep.codigo  COLLATE Modern_Spanish_CI_AS inner join
         sisjaen..Pruebas p on p.IdExamen=e.IdExamen inner join
-        sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPrueba=p.clave_p
-        
+        sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPruebaPlantilla=p.IdPlantilla
+
     where
         ol.IdReceta=? or ol.id_atencion=?
-    GROUP BY 
-        ol.IdOrdenLaboratorio,	ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta, 	e.IdExamen, 
+    GROUP BY
+        ol.IdOrdenLaboratorio,	ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta, 	e.IdExamen,
         e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion,  ep.codigo,s.idproducto,cf.MuestraResultado";
 
         DB::beginTransaction();
         try{
             $resultados=DB::select($query,[$request->IdRecetaV, $request->IdAtencion]);
-            
-            
+
+
             foreach ($atencion->procedimientos as $procedimiento) {
                 $ejecuciones =0;
-                $ultima=-1;          
+                $ultima=-1;
                 foreach($resultados as $resultado){
                     $hayResultado=false;
                        if($procedimiento->IdProducto==$resultado->IdProducto ){
                           if($resultado->Resultado !==null){
-                              $ejecuciones++;                                  
+                              $ejecuciones++;
                               $hayResultado=true;
                           } else{
                             $hayResultado=false;
@@ -385,15 +391,15 @@ class AtencionController extends Controller
                             if($resultado->MuestraResultado !== null){
                                 $procedimiento->Resultado=$resultado->Resultado;
                             }
-                          }                         
+                          }
                        }
                 }
                 $procedimiento->CantidadEjecutada=$ejecuciones;
                 $procedimiento->save();
-           }           
+           }
           DB::commit();
           return AtencionProcedimientoResource::collection($atencion->procedimientos);
-          
+
         }catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);

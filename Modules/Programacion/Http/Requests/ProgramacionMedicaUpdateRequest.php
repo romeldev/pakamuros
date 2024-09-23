@@ -89,8 +89,16 @@ class ProgramacionMedicaUpdateRequest extends FormRequest
         
         $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
               ->where('IdServicio', $idServcio)   
-              ->where('IdProgramacion', '<>', $idProgramacion)               
-               ->where(
+              ->where('IdProgramacion', '<>', $idProgramacion)
+              ->get();
+        $programacion = $programacionExistente->first(function($prog) use($horaInicio,$horaFin){
+            $progInicio    = Carbon::parse($prog->HoraInicio);
+            $progFin       = Carbon::parse($prog->HoraFin);
+            return $horaInicio->between($progInicio, $progFin->addMinutes(-1)) || $horaFin->between($progInicio->addMinutes(1), $progFin)
+                    || $progInicio->between($horaInicio, $horaFin->addMinutes(-1)) || $progFin->between($horaInicio->addMinutes(1), $horaFin);
+        });
+        return $programacion;             
+               /*->where(
                     function ($query) use ($horaInicio, $horaFin) {                       
                         $query->whereBetween('HoraInicio', [
                             $horaInicio->copy()->addMinute(1)->format('H:i'),
@@ -103,17 +111,17 @@ class ProgramacionMedicaUpdateRequest extends FormRequest
                         ;
                     }
                 )
-                ->orWhereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
+                /*->orWhereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
                 ->where('IdServicio', $idServcio)               
                 ->where(     
                      function ($query) use ($horaInicio, $horaFin) {  
                          $query->where('HoraInicio', $horaInicio->copy()->addMinute(0)->format('H:i'));
                          $query->where('horaFin', $horaFin->copy()->addMinute(0)->format('H:i'));
                      }
-                 )
-              ->first();         
+                 )*/
+              //->first();         
              // ->toSql();
-         return $programacionExistente;
+         //return $programacionExistente;
       }
 
       private function medicoProgramado($fecha, $horaInicio, $horaFin, $idMedico,$idProgramacion)
@@ -124,8 +132,17 @@ class ProgramacionMedicaUpdateRequest extends FormRequest
         
         $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
               ->where('IdMedico', $idMedico) 
-              ->where('IdProgramacion', '<>', $idProgramacion)            
-               ->where(
+              ->where('IdProgramacion', '<>', $idProgramacion)
+              ->get();
+        $programacion = $programacionExistente->first(function($prog) use($horaInicio,$horaFin){
+            $progInicio    = Carbon::parse($prog->HoraInicio);
+            $progFin       = Carbon::parse($prog->HoraFin);
+            return $horaInicio->between($progInicio, $progFin->addMinutes(-1)) || $horaFin->between($progInicio->addMinutes(1), $progFin)
+                    || $progInicio->between($horaInicio, $horaFin->addMinutes(-1)) || $progFin->between($horaInicio->addMinutes(1), $horaFin);
+        });
+        
+        return $programacion;
+               /*->where(
                     function ($query) use ($horaInicio, $horaFin) {                       
                         $query->whereBetween('HoraInicio', [
                             $horaInicio->copy()->addMinute(1)->format('H:i'),
@@ -138,17 +155,17 @@ class ProgramacionMedicaUpdateRequest extends FormRequest
                         ;
                     }
                 ) 
-                ->orWhereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
+                /*->orWhereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
                 ->where('IdMedico', $idMedico)               
                 ->where(     
                      function ($query) use ($horaInicio, $horaFin) {  
                          $query->where('HoraInicio', $horaInicio->copy()->addMinute(0)->format('H:i'));
                          $query->where('horaFin', $horaFin->copy()->addMinute(0)->format('H:i'));
                      }
-                 )               
-              ->first();         
+                 )    */           
+              //->first();         
              // ->toSql();
-         return $programacionExistente;
+         //return $programacionExistente;
       }   
 
 

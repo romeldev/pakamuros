@@ -61,10 +61,7 @@ export default {
         },
         downloadInformePacienteByItem({ IdExamen, custom_view }) {
             let param = `?idordenlaboratorio=${this.parametro}&idexamen=${IdExamen}&custom_view=${custom_view}`;
-            window.open(
-                `/laboratorio/orden/resultado/custom-reports/${param}`,
-                "_blank"
-            );
+            window.open(`/lab/orden/export/${this.parametro}${param}`, "_blank");
             this.dialogState = false;
         },
         close() {

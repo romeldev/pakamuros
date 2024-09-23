@@ -18,6 +18,7 @@ use Modules\Enfermeria\Models\Egreso24Detalle;
 use Modules\Enfermeria\Models\SignoVital;
 use Modules\Enfermeria\Models\Turno;
 use Modules\OpenClinic\Models\SisTrama;
+use Modules\Pkcenter\Http\Services\TokenHandler;
 use Modules\Pkcenter\Http\Services\TramaAtencionCentral;
 use Modules\Pkcenter\Jobs\AtencionCreated;
 use Modules\Refcon\Models\Estab;
@@ -28,13 +29,23 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $data = TramaAtencionCentral::build('793709');
+        // obtener la ip publica
+        $this->getPublicIp();
 
-        dd('final trama', $data);
 
-        $atencion = AtencionCreated::dispatch($data);
+
+        dd('test....');
+        // crear solicitar token pkc
+        $tokenHandler = new TokenHandler();
+        $accessToken = $tokenHandler->getAccessToken();
+        dd('accessToken', $accessToken);
     }
 
+    public function getPublicIp()
+    {
+        $ip = file_get_contents('https://api64.ipify.org');
+        dd($ip);
+    }
 
     public function testSem()
     {

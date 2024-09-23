@@ -49,11 +49,11 @@
               <v-row>
                 <v-col cols="12" md="12">
                   <v-text-field dense outlined type="text" :label="'Hora Inicio'" v-model="form.HoraInicio"
-                    hide-details="auto" :error="form.errors.has('HoraInicio') || form.errors.has('HoraFin')"></v-text-field>
+                    hide-details="auto" :error-messages="form.errors.get('HoraInicio')" :error="form.errors.has('HoraInicio')"></v-text-field>
                 </v-col>
                 <v-col class="d-flex" cols="12" md="12">
                   <v-text-field dense outlined type="text" :label="'Hora Fin'" v-model="form.HoraFin" hide-details="auto"
-                    :error="form.errors.has('HoraFin') || form.errors.has('HoraInicio')" ></v-text-field>
+                  :error-messages="form.errors.get('HoraFin')" :error="form.errors.has('HoraFin')" ></v-text-field>
                 </v-col>
               </v-row>
             </v-row>
@@ -211,6 +211,7 @@ export default {
       fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');
       let fechaEvento = this.$moment(this.dates[0], 'YYYY-MM-DD');
 
+      if(!this.validateHours()) return
       const esmultipo = this.ValidaMultipoHora();
 
       if (this.form.TiempoPromedioAtencion == null || esmultipo) {
@@ -296,7 +297,8 @@ export default {
       } else {
         this.$store.dispatch("SWAL_MESSAGE", {
           title: "PROGRAMACIÓN",
-          message: "Los tiempos asignados no son multiplos o divisores de 60",
+          //message: "Los tiempos asignados no son multiplos o divisores de 60",
+          message: "Los tiempos asignados no son multiplos de "+this.form.TiempoPromedioAtencion,
           icon: "warning",
         });
 
@@ -367,7 +369,8 @@ export default {
           } else {
             this.$store.dispatch("SWAL_MESSAGE", {
               title: "REPROGRAMACIÓN",
-              message: "Los tiempos asignados no son multiplos o divisores de 60",
+              //message: "Los tiempos asignados no son multiplos o divisores de 60",
+              message: "Los tiempos asignados no son multiplos de "+this.form.TiempoPromedioAtencion,
               icon: "warning",
             });
 
@@ -428,10 +431,10 @@ export default {
       // Parsear las cadenas de hora a objetos de fecha
       const fechaInicio = new Date(`01/01/2000 ${this.form.HoraInicio}`);
       const fechaFin = new Date(`01/01/2000 ${this.form.HoraFin}`);
-      var multiplo = false;
+      var multiplo = false;      
       // Obtener la diferencia en minutos
       const minutosDiferencia = Math.abs((fechaFin - fechaInicio) / (60 * 1000));
-      if (this.form.TiempoPromedioAtencion <= 60) {
+      /*if (this.form.TiempoPromedioAtencion <= 60) {
         if (60 % this.form.TiempoPromedioAtencion == 0) {
           multiplo = minutosDiferencia % this.form.TiempoPromedioAtencion === 0;
         }
@@ -442,7 +445,8 @@ export default {
       }
       if(this.form.TiempoPromedioAtencion == 45){
         multiplo =true;
-      }
+      }*/
+      multiplo = minutosDiferencia % this.form.TiempoPromedioAtencion === 0
 
       // Verificar si la diferencia es un múltiplo de 60
       return multiplo;
@@ -518,6 +522,33 @@ export default {
         this.$toast("error", error.message);
       }
     },
+
+    validateHours(){
+      this.form.clear()
+      let start   = this.form.HoraInicio
+      let end     = this.form.HoraFin
+
+      const regex = /^([01]\d|2[0-3]):([0-5]\d)$/; //24h
+      if (!regex.test(start)) {
+        this.form.errors.set('HoraInicio','El formato debe ser HH:mm en 24h')
+        return false
+      }
+      if (!regex.test(end)) {
+        this.form.errors.set('HoraFin','El formato debe ser HH:mm en 24h')
+        return  false
+      }
+
+      start   = this.$moment(start, 'HH:mm');
+      end     = this.$moment(end, 'HH:mm');
+
+      if (end <= start) {
+        this.form.errors.set('HoraFin','Debe ser mayor a la hora de inicio')
+        return false
+      }
+
+      return true
+    }
+    
 
   },
 };

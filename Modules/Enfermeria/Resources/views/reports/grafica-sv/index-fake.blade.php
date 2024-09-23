@@ -7,7 +7,8 @@
     <title>Grafica SV</title>
 
     {{-- importar grafica-sv.css --}}
-    <link rel="stylesheet" href="{{ asset('build/css/grafica-sv.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('build/css/grafica-sv.css') }}"> --}}
+    {!! cssInline('build/css/grafica-sv.css') !!}
 
 </head>
 <body>
@@ -54,7 +55,7 @@
 
 
 
-        
+
         $datasets = [
             // 'PA' => [
             //     'minValue' => 0,
@@ -109,9 +110,9 @@
 
         // dd($datasets);
 
-        
 
-        
+
+
     @endphp
 
 
@@ -131,7 +132,7 @@
                 }
 
                 td.cell {
-                    height: {$hCell}px; 
+                    height: {$hCell}px;
                 }
 
 
@@ -155,7 +156,7 @@
                     border-left: 1px solid black !important;
                 }
             </style>
-        ";   
+        ";
     @endphp
 
 
@@ -214,7 +215,7 @@
                 <td class="td-cell td-size"></td>
                 <td class="td-cell td-size"></td>
             </tr>
-    
+
             <!-- CABECERA -->
             <tr>
                 <td class="cell nb" rowspan="5" colspan="3">
@@ -256,7 +257,7 @@
                 <td class="cell" colspan="3"></td>
                 <td class="cell" colspan="6"></td>
             </tr>
-            
+
             <!-- break -->
             <tr><td colspan="30" class="cell-break"></td></tr>
             <!-- UPS -->
@@ -2567,7 +2568,7 @@
                 <td></td>
                 <td></td>
             </tr>
-    
+
             <!-- SATURACION -->
             <tr>
                 <td class="cell" colspan="9">Sat O2 (%)</td>
@@ -2594,14 +2595,15 @@
             </tr>
             <!-- break -->
             <tr><td colspan="30" class="cell-break bg-grey"></td></tr>
-    
+
             <!-- Diuresis -->
             <tr>
                 {{-- <td class="cell text-vertical" colspan="3" rowspan="7">
                     EGRESOS EN<br>24 HORAS
                 </td> --}}
                 <td class="cell" colspan="3" rowspan="7">
-                    <img src="{{ asset('build/img/egresos_24h.png')}}" alt="" width="28px">
+                    {{-- <img src="{{ asset('build/img/egresos_24h.png')}}" alt="" width="28px"> --}}
+                    <img src="{{imgInLine('build/img/egresos_24h.png')}}" alt="" width="28px">
                 </td>
                 <td class="cell" colspan="6">Diuresis</td>
                 <td class="cell" colspan="3"></td>
@@ -2634,7 +2636,7 @@
                 <td class="cell" colspan="3"></td>
                 <td class="cell" colspan="3"></td>
             </tr>
-            
+
             <!-- Aspiración -->
             <tr>
                 <td class="cell" colspan="6">Aspiración</td>
@@ -2706,3 +2708,4 @@
     </div>
 </body>
 </html>
+

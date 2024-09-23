@@ -8,7 +8,8 @@
         <title>Ticket</title>
 
        {{-- Laravel Mix - CSS File --}}
-       <link rel="stylesheet" href="{{ asset('/bootstrap336/css/bootstrap.min.css') }}">
+       {{-- <link rel="stylesheet" href="{{ asset('/bootstrap336/css/bootstrap.min.css') }}"> --}}
+       {!! cssInLine('/bootstrap336/css/bootstrap.min.css') !!}
 
        <style>
             @page { margin: 10px; }

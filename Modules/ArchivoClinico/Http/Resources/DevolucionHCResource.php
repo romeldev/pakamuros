@@ -36,6 +36,7 @@ class DevolucionHCResource extends JsonResource
         return [
             'IdMovimiento' => $this->IdMovimiento,
             'paciente_id' => $this->IdPaciente,
+            "atencion_id" => $this->IdAtencion,
             'FechaMovimiento'=>Carbon::parse($this->FechaMovimiento)->format('Y-m-d H:i:s'),
             'fecha_cita'    => Carbon::parse($this->FechaMovimiento)->format('Y-m-d H:i:s'),
             'IdMotivo' => $this->IdMotivo,

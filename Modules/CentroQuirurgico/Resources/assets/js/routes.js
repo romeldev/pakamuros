@@ -55,4 +55,29 @@ export default [
             },
         ],
     },
+
+    // RQ
+
+    {
+        path: "/spa/cqx/rq/cardio",
+        name: "cqx.rq.cardio",
+        component: require('./views/RQCardioView').default,
+    },
+
+    {
+        path: "/spa/cqx/rq/anestesio",
+        name: "cqx.rq.anestesio",
+        component: require('./views/RQAnestesioView').default,
+    },
+
+    {
+        path: "/spa/cqx/rq/otros",
+        name: "cqx.rq.otros",
+        component: require('./views/RQOtroView').default,
+    },
+    {
+        path: "/spa/cqx/rq/carga-laboratorio",
+        name: "cqx.rq.cargaLab",
+        component: require('./views/RQCargaLabView').default,
+    },
 ];

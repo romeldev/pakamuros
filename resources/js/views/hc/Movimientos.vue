@@ -11,7 +11,7 @@
       >
         <template v-slot:title> MOVIMIENTOS DE HC </template>
         <template slot="filters" slot-scope="{ meta }">
-          <div class="col-md-2 col-lg-2">
+          <div class="col-md-1 col-lg-1">
             <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
           <div class="col-md-2 col-lg-2">
@@ -21,6 +21,9 @@
           <div class="col-md-2 col-lg-2">
             <input type="checkbox" v-model="filters.vencidos" />
             VENCIDOS
+          </div>
+          <div class="col-md-7 col-lg-7">
+            
           </div>
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
@@ -56,7 +59,8 @@
               </template>
             </v-autocomplete>
           </div>
-          <div class="col-md-3 col-lg-3">
+
+          <!-- <div class="col-md-3 col-lg-3">
             <v-text-field
               dense
               hide-details
@@ -85,7 +89,7 @@
               v-model="filters.apeMaterno"
               label="Ape. Materno"
             ></v-text-field>
-          </div>
+          </div> -->
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
               :items="meta.empleados"
@@ -116,6 +120,16 @@
               clearable
               v-model="filters.observaciones"
               label="Observaciones"
+            ></v-text-field>
+          </div>
+          <div class="col-md-2 col-lg-2">
+            <v-text-field
+              dense
+              hide-details
+              outlined
+              clearable
+              v-model="filters.IdAtencion"
+              label="Nro Cuenta"
             ></v-text-field>
           </div>
         </template>
@@ -219,6 +233,7 @@ export default {
       ServDestId: null,
       departamentoId: null,
       nroHistoria: null,
+      IdAtencion:null,
       observaciones: null,
       apePaterno: null,
       apeMaterno: null,
@@ -316,12 +331,12 @@ export default {
         sortable: false,
         value: "empleadoArchivo",
       },
-      {
-        text: "Fecha Sol.",
-        align: "start",
-        sortable: false,
-        value: "fechaSolicitud",
-      },
+      // {
+      //   text: "Fecha Sol.",
+      //   align: "start",
+      //   sortable: false,
+      //   value: "fechaSolicitud",
+      // },
       {
         text: "Observacion",
         align: "start",
