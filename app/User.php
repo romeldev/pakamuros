@@ -42,6 +42,14 @@ class User extends Authenticatable
     //     'ApellidosNombres'
     // ];
 
+    public function scopeWhereFullName($query, $fullName)
+    {
+        $query->where(function ($query) use ($fullName) {
+            $query->whereRaw("upper(ApellidoPaterno + ' ' + ApellidoMaterno + ' ' + Nombres) like '%$fullName%'")
+                ->orWhereRaw("upper(Nombres + ' ' + ApellidoPaterno + ' ' + ApellidoMaterno) like '%$fullName%'");
+        });
+    }
+
     public function getApellidosNombresAttribute()
     {
         return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));

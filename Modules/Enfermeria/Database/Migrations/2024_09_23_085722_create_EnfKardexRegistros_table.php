@@ -23,7 +23,6 @@ class CreateEnfKardexRegistrosTable extends Migration
             $table->dateTime('Fecha');
             $table->time('Hora');
             $table->integer('Cantidad');
-            $table->timestamps();
         });
     }
 

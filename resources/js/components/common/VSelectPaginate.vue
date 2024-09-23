@@ -3,8 +3,9 @@
         <v-menu v-model="menu" offset-y :top="top" :close-on-content-click="false" :close-on-press-espace="true"
             ref="menu">
             <template v-slot:activator="{ on, attrs }">
-                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef" :placeholder="placeholder" :label="label"
-                    :outlined="outlined" :readonly="readonly || !search" v-bind="attrs">
+                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
+                    :placeholder="placeholder" :label="label" :errors="errors" :outlined="outlined"
+                    :readonly="readonly || !search" v-bind="attrs">
                     <template #append>
                         <v-btn v-if="isNull(value)" @click="clickClear()" icon dark color="primary" :disabled="readonly"
                             tabindex="-1">
@@ -16,19 +17,23 @@
                     </template>
                 </v-text-field>
             </template>
-            <v-list ref="scrollContainer" class="scrollable-list">
-                <v-list-item-group v-model="selectedItem" color="primary">
-                    <v-list-item v-for="(item, idx) in items" :key="idx" :ref="`item${idx}`" :id="`item${idx}`"
-                        :aria-selected="idx == selectedItem" @click="clickItem(item, idx)" :disabled="item.Disabled">
-                        {{ item.text }}
-                    </v-list-item>
-                </v-list-item-group>
+            <v-list ref="scrollContainer" class="scrollable-list" dense>
+                <slot name="body" :items="items" :selectedItem="selectedItem" :clickItem="clickItem">
+                    <v-list-item-group v-model="selectedItem" color="primary">
+                        <v-list-item v-for="(item, idx) in items" :key="idx" :ref="`item${idx}`" :id="`item${idx}`"
+                            :aria-selected="idx == selectedItem" @click="clickItem(item, idx)"
+                            :disabled="item.Disabled || item.disabled">
+                            {{ item[itemText] }}
+                        </v-list-item>
+                    </v-list-item-group>
+                </slot>
                 <v-list-item v-if="form.busy">
                     <v-progress-linear indeterminate color="green"></v-progress-linear>
                 </v-list-item>
                 <div v-if="form.page != form.last_page" v-observe-visibility="visibilityChanged"></div>
             </v-list>
         </v-menu>
+        <!-- <ErrorsMsg :errors="form.errors.get('IdProcedimiento')" /> -->
     </div>
 </template>
 
@@ -38,6 +43,8 @@ export default {
     props: {
         label: { type: String },
         placeholder: { type: String },
+        itemText: { type: String, default: 'text' },
+        itemValue: { type: String, default: 'value' },
         outlined: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         value: { type: String, default: null },
@@ -45,6 +52,7 @@ export default {
         top: { type: Boolean, default: false },
         api: { type: String, required: true },
         service: { type: String },
+        errors: { type: String / Array }
     },
 
     data: () => ({
@@ -179,17 +187,20 @@ export default {
                 this.form.page++;
             }
             let params = this.getParameters();
-            this.form.get(this.api, { params }).then(({ data }) => {
+            try {
+                let { data } = await this.form.get(this.api, { params });
                 this.form.last_page = data.meta.last_page;
                 if (data.data.length) {
                     this.items.push(...data.data);
                 }
-            }).finally(() => {
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
                 this.searchTimeout = null;
-            });
+            }
         },
         clickItem(item, idx) {
-            if (item.Disabled) return;
+            if (item.Disabled || item.disabled) return;
             this.$emit('click:item', item);
             this.selectedItem = null;
             this.menu = false;

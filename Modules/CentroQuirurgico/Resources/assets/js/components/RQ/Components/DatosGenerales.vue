@@ -10,7 +10,8 @@
                 </v-col>
                 <v-col cols="12" md="6">
                     <v-autocomplete dense outlined label="ESPECIALIDAD MÉDICA" :items="especialidades"
-                        v-model="form.IdEspecialidadMed" hide-details="auto" :error="form.errors.has('IdEspecialidadMed')"
+                        v-model="form.IdEspecialidadMed" hide-details="auto"
+                        :error="form.errors.has('IdEspecialidadMed')"
                         :error-messages="form.errors.get('IdEspecialidadMed')" :readonly="readonly">
                     </v-autocomplete>
                 </v-col>
@@ -24,15 +25,15 @@
                     <VSelectPaginate outlined v-model="form.Diagnostico" ref="diagnostico" :readonly="readonly"
                         @click:item="handleDiagnostico($event)" @click:clear="clearDiagnostico()"
                         label="Diagnóstico PRE-SOP" api="/cqx/common" service="diagnosticos"
-                        :search="isNull(form.IdDiagnostico)" />
-                    <ErrorsMsg :errors="form.errors.get('IdDiagnostico')" />
+                        :search="isNull(form.IdDiagnostico)" :errors="form.errors.get('IdDiagnostico')" />
+                    <!-- <ErrorsMsg :errors="form.errors.get('IdDiagnostico')" /> -->
                 </v-col>
                 <v-col cols="12" md="6">
                     <VSelectPaginate outlined v-model="form.Procedimiento" ref="procedimiento" :readonly="readonly"
                         @click:item="handleProcedimiento($event)" @click:clear="clearProcedimiento()"
                         label="CIRUGÍA PROPUESTA" api="/cqx/common" service="servicios"
-                        :search="isNull(form.IdProcedimiento)" />
-                    <ErrorsMsg :errors="form.errors.get('IdProcedimiento')" />
+                        :search="isNull(form.IdProcedimiento)" :errors="form.errors.get('IdProcedimiento')" />
+                    <!-- <ErrorsMsg :errors="form.errors.get('IdProcedimiento')" /> -->
                 </v-col>
             </v-row>
         </v-card-text>

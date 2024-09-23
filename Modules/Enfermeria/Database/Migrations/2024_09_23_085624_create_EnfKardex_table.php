@@ -16,13 +16,11 @@ class CreateEnfKardexTable extends Migration
         Schema::create('EnfKardex', function (Blueprint $table) {
             $table->id('IdKardex');
             $table->unsignedBigInteger('IdAtencion');
-            $table->unsignedBigInteger('IdEmpleadoRegistro');
-            $table->unsignedBigInteger('IdEmpleadoResponsable');
+            $table->unsignedBigInteger('IdEmpleado');
             $table->unsignedBigInteger('IdServicio');
             $table->integer('Secuencia');
             $table->dateTime('FechaApertura');
             $table->dateTime('FechaCierre')->nullable();
-            $table->timestamps();
         });
     }
 

@@ -17,6 +17,7 @@ use Modules\Enfermeria\Models\NandaDominio;
 use Modules\Enfermeria\Models\NocResultado;
 use Modules\Enfermeria\Models\NicIntervencion;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
+use App\User;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 
@@ -60,7 +61,7 @@ class CommonController extends Controller
         return response()->json($data);
 
 
-        $data['NandaDominios'] = NandaDominio::all()->map(function($item) {
+        $data['NandaDominios'] = NandaDominio::all()->map(function ($item) {
             return [
                 $item->IdDominio,
                 $item->Nombre,
@@ -68,7 +69,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NandaClases'] = NandaClase::all()->map(function($item) {
+        $data['NandaClases'] = NandaClase::all()->map(function ($item) {
             return [
                 $item->IdClase,
                 $item->IdDominio,
@@ -77,7 +78,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NandaDiagnosticos'] = NandaDiagnostico::all()->map(function($item) {
+        $data['NandaDiagnosticos'] = NandaDiagnostico::all()->map(function ($item) {
             return [
                 $item->IdDiagnostico,
                 $item->IdClase,
@@ -86,7 +87,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NocDominios'] = NocDominio::all()->map(function($item) {
+        $data['NocDominios'] = NocDominio::all()->map(function ($item) {
             return [
                 $item->IdDominio,
                 $item->Nombre,
@@ -94,7 +95,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NocClases'] = NocClase::all()->map(function($item) {
+        $data['NocClases'] = NocClase::all()->map(function ($item) {
             return [
                 $item->IdClase,
                 $item->IdDominio,
@@ -104,7 +105,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NocResultados'] = NocResultado::all()->map(function($item) {
+        $data['NocResultados'] = NocResultado::all()->map(function ($item) {
             return [
                 $item->IdResultado,
                 $item->IdClase,
@@ -113,7 +114,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NicCampos'] = NicCampo::all()->map(function($item) {
+        $data['NicCampos'] = NicCampo::all()->map(function ($item) {
             return [
                 $item->IdCampo,
                 $item->Nombre,
@@ -121,7 +122,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NicClases'] = NicClase::all()->map(function($item) {
+        $data['NicClases'] = NicClase::all()->map(function ($item) {
             return [
                 $item->IdClase,
                 $item->IdCampo,
@@ -131,7 +132,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NicIntervenciones'] = NicIntervencion::all()->map(function($item) {
+        $data['NicIntervenciones'] = NicIntervencion::all()->map(function ($item) {
             return [
                 $item->IdIntervencion,
                 $item->IdClase,
@@ -146,11 +147,11 @@ class CommonController extends Controller
     public function getMetaBalanceHidrico($request)
     {
         $data['ParametrosIngreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::INGRESO)
-                                                                    ->orderBy('Orden')
-                                                                    ->get();
+            ->orderBy('Orden')
+            ->get();
         $data['ParametrosEgreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)
-                                                                    ->orderBy('Orden')
-                                                                    ->get();
+            ->orderBy('Orden')
+            ->get();
         return response()->json($data);
     }
 
@@ -159,12 +160,12 @@ class CommonController extends Controller
     {
         $parametros = [];
         $bhParametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
-        $addParam = function($codigo, $editable=null) use ($bhParametros, &$parametros) {
+        $addParam = function ($codigo, $editable = null) use ($bhParametros, &$parametros) {
             $item = $bhParametros->where('Codigo', $codigo)->first();
             $parametros[] = [
                 'Codigo' => $item->Codigo,
                 'Descripcion' => $item->Nombre,
-                'Editable' => $editable===null? $item->Editable: $editable,
+                'Editable' => $editable === null ? $item->Editable : $editable,
             ];
         };
 
@@ -187,5 +188,23 @@ class CommonController extends Controller
         // $data['provincias'] = Provincias::displaySelect();
         // $data['departamentos'] = Departamentos::displaySelect();
         return response()->json(['data' => $data]);
+    }
+
+    private function resposableKardex($request)
+    {
+        $itemsPerPage = $request->itemsPerPage ?? -1;
+        $query = User::query()
+            ->when($request->search, function ($query) use ($request) {
+                $search = trim($request->search);
+                return $query->where(function ($q) use ($search) {
+                    return $q->WhereFullName($search)
+                        ->orWhere('DNI', 'like', "{$search}%");
+                });
+            })->OrderBy('ApellidoPaterno')
+            ->OrderBy('ApellidoMaterno')
+            ->OrderBy('Nombres');
+
+        $data = $query->paginate($itemsPerPage);
+        return \Modules\Enfermeria\Http\Resources\ResponsableKardexResource::collection($data);
     }
 }
