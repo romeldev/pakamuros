@@ -84,7 +84,7 @@
                 </v-col>
 
                 <!-- SoloSinEgreso -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="2">
                     <v-switch dense inset
                         class="mt-1"
                         true-value="1"
