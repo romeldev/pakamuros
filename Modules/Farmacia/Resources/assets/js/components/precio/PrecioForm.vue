@@ -14,14 +14,58 @@
                         :error-messages="form.errors.get('Codigo')">
                     </v-text-field>
                 </v-col> -->
-                <v-col cols="6">
+                <!-- <v-col cols="6">
                     <CatalogoBienesInsumosField clearable returnObject ref="catalogoFieldRef"
                         v-model="form.Codigo" :loading="form.busy" :readonly="readonly"
                         :errorMessages="form.errors.get('Codigo') || form.errors.get('IdProducto')"
                         @keydown:enter="searchCatalogo()" @change="searchCatalogo()"
                         @handleItem="handleCatalogo" @click:clear="clearCatalogo()">
                     </CatalogoBienesInsumosField>
-                </v-col>
+                </v-col> -->
+                <!-- <v-col cols="6" class="text-left" >
+                        <v-btn color="info" dark rounded small @click="$refs.BuscarMedicamento.open()">
+                        <v-icon left>mdi-magnify</v-icon>
+                        FARMACIA
+                        </v-btn>
+                        <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
+                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" />
+                </v-col> -->
+                <v-col cols="6" class="text-left">
+                    <!-- Campo de texto que reemplaza el botón -->
+                    <v-text-field
+                      v-model="form.CodigoMedicamento"
+                      label="Buscar Medicamento"
+                      outlined
+                      clearable
+                      append-icon="mdi-magnify"
+                      @keydown.enter="$refs.BuscarMedicamento.open()"
+                      @click="$refs.BuscarMedicamento.open()"
+                    ></v-text-field>
+                
+                    <!-- Componente BuscarMedicamento -->
+                    <BuscarMedicamento
+                      ref="BuscarMedicamento"
+                      @click:select="handleBuscarMedicamento"
+                      :closeAfterSelect="false"
+                   
+                    />
+                  </v-col>
+                  <v-row>
+                    <v-col class="d-flex" cols="12" >
+                      <v-select
+                        :loading="loadingMeta"
+                        :items="meta.tipos"
+                         v-model="form.idTipoSalidaBienInsumo"
+                        hide-details="auto"
+                        :error="form.errors.has('idTipoSalidaBienInsumo')"
+                        :error-messages="form.errors.get('idTipoSalidaBienInsumo')"
+                        label="Tipo"
+                        dense
+                        outlined
+                      >
+                      </v-select>
+                    </v-col>
+                  </v-row>
           
 
 
@@ -91,12 +135,14 @@
 <script>
 import { mapActions } from "vuex";
 import CatalogoBienesInsumosField from './CatalogoBienesInsumosField.vue'
+import BuscarMedicamento from './BuscarMedicamento.vue'
 
 
 
 export default {
     components: {
         CatalogoBienesInsumosField,
+        BuscarMedicamento,
     },
     data: () => ({
         tab: 'tab-1',
@@ -104,6 +150,8 @@ export default {
         dialog: false,
         action: "create",
         apiUrl: "/farmacia/precio",
+        loading: false,
+        loadingForm: false,
         srv_id: null,
         meta: [],
         form: new Form({
@@ -119,9 +167,18 @@ export default {
             Codigo: null,
             Nombre: null,
             PrecioCompra: null,
+            idTipoSalidaBienInsumo: null,
             // CatalogoBienesInsumosField: []
 
         }),
+        meta: {
+          //TipoSubsector: [],
+          tipos:[],
+   
+        },
+        loadingMeta: false,
+        loadedMeta: false,
+        action: null,
     }),
     computed: {
         icon() {
@@ -136,6 +193,7 @@ export default {
     },
     mounted() {
         this.getResources();
+        if(!this.loadedMeta) this.getMeta();
     },
     methods: {
         ...mapActions({
@@ -150,6 +208,7 @@ export default {
         openForm(action = 'create', data) {
             this.action = action;
             this.dialog = true;
+          
             if (data) {
                 this.form.fillMatch(data);
                 // this.findVenta(data.MovNumero);
@@ -174,6 +233,54 @@ export default {
             this.clearPaciente();
             await this.$refs.catalogoFieldRef.search()
         },
+        // async handleBuscarMedicamento({ item }) {
+        //     this.disable.DetallesHeaderAdd = true;
+        //     this.form.idTipoSalidaBienInsumo = this.idTipoSalidaBienInsumo;
+        //     let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
+        //   if (this.form.Detalles.find(x => x.codigo === item.codigo)) return;
+        //     this.form.Detalles.push({
+        //      //   IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
+        //         Nombre: item.nombreProducto,
+        //        // Nombre: item.Descripcion,
+        //         codigo: item.codigo,
+        //         nombreProducto: item.nombreProducto,
+        //         Cantidad: item.Cantidad,
+        //         Precio: item.Precio,
+        //         idProducto: item.idProducto,
+        //         Cantidad: 0,
+        //         tipoSalida:item.tipoSalida,
+        //       //  Cantidad: item.Cantidad,
+        //         Total: 0,
+        //     });
+        //     // let tt = await this.select(item.PrecioDistribucion);
+        //         console.log('---->',item);
+        // },
+        
+      async getMeta() {
+        try {
+          this.loadingMeta = true;
+          const params = {service: "getFarmTipos" };
+          const { data } = await this.form.get("/farmacia/common", { params });
+          // this.meta = data;
+          console.log(data);
+     
+        //   if (data.tipos.length > 0) {
+        //     data.tipos.forEach(element => {
+        //       this.meta.tipos.push({
+        //         'text': element.text,
+        //         'value': element.value
+        //       })
+        //     });
+        //   }
+
+        // this.meta = data.data
+          this.loadedMeta = true;
+        } catch (error) {
+          this.$toast("error", error.message);
+        } finally {
+          this.loadingMeta = false;
+        }
+      },
         async submit() {
             try {
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
