@@ -7,7 +7,8 @@
     <title>RECETA ESPECIAL PARA ESTUPEFACIENTES Y PSICOTROPICOS</title>
 
     {{-- importar hce.css --}}
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInLine('css/oficio.css') !!}
     <style>
         .card-title {
             display: inline-block;

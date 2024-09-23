@@ -12,7 +12,8 @@
     <table width="100%">
         <tr>
             <td>
-                <img src="http://sgh.hospitaljaen.gob.pe/img/logo/logo.png" alt="logo" height="100px">
+                {{-- <img src="http://sgh.hospitaljaen.gob.pe/img/logo/logo.png" alt="logo" height="100px"> --}}
+                <img src="{{ imgInline('img/logo/logo.png') }}" alt="logo" height="100px">
             </td>
             <td class="text-right">
                 <span>{{$direccion}}</span> <br>

@@ -1,13 +1,18 @@
 <template>
-    <Diagnosticos class="ma-5" />
+
+    <div class="ma-3">
+        <ChatExample />
+    </div>
 </template>
 
 <script>
-import Diagnosticos from '@moduleEmer/components/Admision/DiagnosticosIngreso.vue'
+
+import ChatExample from '../components/ChatExample.vue';
+
 export default {
     components: {
-        Diagnosticos
-    },
+        ChatExample
+    }
 }
 </script>
 

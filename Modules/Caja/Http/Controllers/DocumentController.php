@@ -29,6 +29,8 @@ use Modules\Farmacia\Models\Saldo;
 use Modules\Farmacia\Models\SaldoDetallado;
 use Modules\Farmacia\Models\TipoDocumento;
 use App\Models\Parametros;
+use Modules\Caja\Models\ComprobanteDetalle;
+use Illuminate\Support\Collection;
 
 class DocumentController extends Controller
 {
@@ -100,6 +102,7 @@ class DocumentController extends Controller
             $factControl->enviado = 0;
             //$factControl->fecha = $currentDate;
             $factControl->origen = isset($request->idFarmacia) ? 'FARMACIA' : 'CAJA';
+            $TipoDetalle = isset($request->idFarmacia) ? 'B' : 'S';
             //FARMACIA
             if ($request->idFarmacia) {
                 $query = FactOrdenBien::query();
@@ -253,7 +256,9 @@ class DocumentController extends Controller
                     $receta->save();
                 }
             }
-            //new NuevoComprobanteFarmacia job
+            //CajaComprobanteDetallesAgregar
+            $detalles = $this->buildDetails($detalles, $TipoDetalle);
+            $comprobante->detallesPago()->saveMany($detalles);
             if ($sendApiFact) {
                 $job = new ComprobantePagoJob($comprobante->IdComprobantePago);
                 dispatch($job);
@@ -374,5 +379,27 @@ class DocumentController extends Controller
             $farmMovVtaDet->total = $detalle['Total'];
             $farmMovVtaDet->save();
         }
+    }
+
+    private function buildDetails(array $detalles, $tipo): Collection
+    {
+        $news = collect([]);
+        $IdUser = auth()->user()->IdEmpleado;
+        foreach ($detalles as $row) {
+            $Cantidad = (int)$row['Cantidad'];
+            $PrecioUnit = (float)$row['PrecioUnitario'];
+            $SubTotal = $Cantidad * $PrecioUnit;
+            $new = new ComprobanteDetalle();
+            $new->Tipo = $tipo;
+            $new->IdProducto = $row['IdProducto'];
+            $new->Cantidad = $Cantidad;
+            $new->PrecioUnitario = $PrecioUnit;
+            $new->SubTotal = $SubTotal;
+            $new->Descuento = 0;
+            $new->Total = $SubTotal;
+            $new->IdUsuarioCreacion = $IdUser;
+            $news->push($new);
+        }
+        return $news;
     }
 }

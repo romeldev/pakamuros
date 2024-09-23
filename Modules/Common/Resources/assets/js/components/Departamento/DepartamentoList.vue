@@ -103,9 +103,9 @@ export default {
             form: new Form({
                 Codigo: null,
                 Nombre: null,
-                
+
             }),
-         
+
 
             items: [],
             itemsPerPage: 10,

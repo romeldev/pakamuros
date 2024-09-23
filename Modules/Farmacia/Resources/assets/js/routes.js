@@ -51,6 +51,11 @@ export default [
         component: require('@moduleFarm/views/FarmaciaView.vue').default,
     },
     {
+        path: "/spa/farmacia/precio",
+        name: "farmacia.precio",
+        component: require('@moduleFarm/views/PrecioView.vue').default,
+    },
+    {
         path: "/spa/farmacia/regenerar",
         name: "farmacia.regenerar",
         component: require('@moduleFarm/views/RegenerarView.vue').default,
@@ -140,9 +145,14 @@ export default [
                 component: require('@moduleFarm/views/ConceptoView').default,
             },
             {
-                path: "informe-consumo-integrado",
+                path: "ici-calc",
                 name: "farmacia.reporte.informeconsumointegrado",
                 component: require('@moduleFarm/views/InformeConsumoIntegradoView').default,
+            },
+            {
+                path: "ici-pecoseo",
+                name: "farmacia.reporte.ici-pecoseo",
+                component: require('@moduleFarm/views/ICIPecoseoView').default,
             },
         ],
     },

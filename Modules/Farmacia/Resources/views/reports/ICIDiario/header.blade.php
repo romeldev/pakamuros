@@ -12,7 +12,8 @@
     <table width="100%">
         <tr>
             <td width="10%" class="text-center">
-                <img src="{{ url('img/logo-minsa.png') }}" alt="" width="150px">
+                {{-- <img src="{{ url('img/logo-minsa.png') }}" alt="" width="150px"> --}}
+                <img src="{{imgInLine('img/logo-minsa.png')}}" alt="" width="150px">
             </td>
             <td class="text-center">
                 <span>FORMATO ICI</span> <br>
@@ -20,6 +21,9 @@
                     Almacen: {{ $meta['almacen'] }}
                     F.Movimiento: ({{ $meta['fechaIni'] }} al {{ $meta['fechaFin'] }})
                 </strong> <br>
+                @if (isset($meta['insumo']))
+                    <strong>INSUMO: {{ $meta['insumo'] }}</strong>
+                @endif
                 {{-- <span>EXISTEN: </span> <br> --}}
             </td>
             <td width="10%" class="text-center">

@@ -11,7 +11,6 @@ use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Models\EvolucionActual;
-use Modules\Emergencia\Models\Ingreso;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\Egreso24;
@@ -19,6 +18,9 @@ use Modules\Enfermeria\Models\Egreso24Detalle;
 use Modules\Enfermeria\Models\SignoVital;
 use Modules\Enfermeria\Models\Turno;
 use Modules\OpenClinic\Models\SisTrama;
+use Modules\Pkcenter\Http\Services\TokenHandler;
+use Modules\Pkcenter\Http\Services\TramaAtencionCentral;
+use Modules\Pkcenter\Jobs\AtencionCreated;
 use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
@@ -27,20 +29,23 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        // obtener la ip publica
+        $this->getPublicIp();
 
-        $ingreso = Ingreso::find(44077);
 
-        dd($ingreso->Triaje->Atencion);
 
-        // $atencion = Atencion::find(565112);
-        // dd($atencion->Evoluciones->count(), $atencion->UltimaEvolucion->toArray(), $atencion->EvolucionActual);
-
-        $evolucionActual = EvolucionActual::first();
-        // $evolucionActual->Motivo = "motivo demo....";
-        // $evolucionActual->save();
-        dd($evolucionActual->toArray());
+        dd('test....');
+        // crear solicitar token pkc
+        $tokenHandler = new TokenHandler();
+        $accessToken = $tokenHandler->getAccessToken();
+        dd('accessToken', $accessToken);
     }
 
+    public function getPublicIp()
+    {
+        $ip = file_get_contents('https://api64.ipify.org');
+        dd($ip);
+    }
 
     public function testSem()
     {

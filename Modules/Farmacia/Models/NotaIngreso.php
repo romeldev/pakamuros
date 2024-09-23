@@ -11,7 +11,9 @@ use Awobaz\Compoships\Compoships;
 use App\Models\Facturacion\Proveedor;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\FactBienPago;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
@@ -66,6 +68,23 @@ class NotaIngreso extends ModelSIGH
         });
     }
 
+    public function scopeWhereNroDocumento($query, $nroDocumento)
+    {
+        $value = trim($nroDocumento);
+        if (esEntero($nroDocumento)) {
+            $value = (int) $nroDocumento;
+            return $query->where(DB::raw("TRY_CAST(OrigenNumero AS BIGINT)"), $value);
+        } else {
+            return $query->where(DB::raw("RTRIM(LTRIM(OrigenNumero))"), $value)
+                ->whereNotNull('OrigenNumero');
+        }
+    }
+
+    public function fuenteFinanciamiento()
+    {
+        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+    }
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'idPaciente', 'IdPaciente');
@@ -117,6 +136,12 @@ class NotaIngreso extends ModelSIGH
                 $request['IdComprobantePago'] = $comprobante->IdComprobantePago;
             }
         }
+        $esDevolucionPaciente = ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "");
+        if ($esDevolucionPaciente) {
+            $request['IdTipoFinanciamiento'] = $detalles[0]['IdTipoFinanciamiento'];
+            $request['IdFuenteFinanciamiento'] = $detalles[0]['IdFuenteFinanciamiento'];
+        }
+
         if ($request['IdComprobantePago'] > 0) {
             $DocumentoNumero = strtoupper($request['Serie']) . '-' . cajaDocNumeroFormat($request['Correlativo']);
             foreach ($detalles as $key => $item) {
@@ -142,7 +167,7 @@ class NotaIngreso extends ModelSIGH
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
         $movDetalles = $movIngreso->storeDetalles($detalles);
         /*********  graba Devoluciones  de Pacientes***************/
-        if ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "") {
+        if ($esDevolucionPaciente) {
             $temps = $notaIngreso->storeBienDevoluciones($detalles, $request);
         }
         /********* solo actualiza PRECIO ULTIMA COMPRA para CONCEPTOS=Compra/Encargo***/
@@ -172,9 +197,8 @@ class NotaIngreso extends ModelSIGH
         $param220 = $params->where('IdParametro', 220)->first()->ValorTexto;
         /*********  Elimina Devoluciones del Paciente ***************/
         if ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "") {
-            $cuenta = Atencion::where('IdCuentaAtencion', $request['IdCuenta'])->first();
-            $request['IdFuenteFinanciamiento'] = $cuenta->idFuenteFinanciamiento;
-            $request['IdTipoFinanciamiento'] = $cuenta->IdTipoFinanciamiento;
+            $request['IdFuenteFinanciamiento'] = $this->idFuenteFinanciamiento;
+            $request['IdTipoFinanciamiento'] = $this->fuenteFinanciamiento->IdTipoFinanciamiento;
             $this->anularBienDevoluciones($detalles, $request);
         }
         /*********  devuelve saldos de farmSaldo,farmSaldoDetalle  ***************/
@@ -218,12 +242,17 @@ class NotaIngreso extends ModelSIGH
         $new->IdComprobantePago = 0;
         $new->IdUsuarioAutoriza = auth()->id();
         $new->FechaAutoriza = Carbon::now()->format('Y-m-d H:i:s');
+        $new->LockWeb = 1;
         $temps = collect();
         foreach ($detalles as $key => $item) {
             $temp = clone $new;
             $temp->MovNumero = $item['MovNumero'];
             $temp->MovTipo = $item['MovTipo'];
             $temp->idProducto = $item['IdProducto'];
+            $temp->IdTipoSalidaBienInsumo = $item['IdTipoSalidaBienInsumo'];
+            $temp->Lote = $item['Lote'];
+            $temp->FechaVencimiento = $item['FechaVencimiento'];
+            $temp->RegistroSanitario = $item['RegistroSanitario'];
             $temp->CantidadAdevolver = $item['Cantidad'];
             $temp->save();
 
@@ -235,11 +264,15 @@ class NotaIngreso extends ModelSIGH
                 $bienPago->TotalPagar = $bienPago->CantidadPagar * $item['Precio'];
                 $bienPago->save();
             } else {
-                $bienFinan = FacturacionBienFinanciamiento::where('MovNumero', $item['MovNumero'])
+                $bienFinan = FacturacionBienFinanciamiento::query()
+                    ->where('MovNumero', $item['MovNumero'])
                     ->where('MovTipo', $item['MovTipo'])
                     ->where('IdProducto', $item['IdProducto'])
-                    ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
+                    ->where('IdTipoFinanciamiento', $item['IdTipoFinanciamiento'])
                     ->first();
+                if (empty($bienFinan)) {
+                    throw new \Exception("HGJ NO SE ENCONTRO EL BIEN FINANCIADO EN LA TABLA 'FacturacionBienesFinanciamientos'", 1);
+                };
                 $bienFinan->PrecioFinanciado = $item['Precio'];
                 $bienFinan->CantidadFinanciada = $bienFinan->CantidadFinanciada - $item['Cantidad'];
                 $bienFinan->TotalFinanciado = $bienFinan->CantidadFinanciada * $item['Precio'];
@@ -268,11 +301,15 @@ class NotaIngreso extends ModelSIGH
                 $bienPago->TotalPagar = $bienPago->CantidadPagar * $bienPago->PrecioVenta;
                 $bienPago->save();
             } else {
-                $bienFinan = FacturacionBienFinanciamiento::where('MovNumero', $row->MovNumero)
+                $bienFinan = FacturacionBienFinanciamiento::query()
+                    ->where('MovNumero', $row->MovNumero)
                     ->where('MovTipo', $row->MovTipo)
                     ->where('IdProducto', $row->idProducto)
                     ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
                     ->first();
+                if (empty($bienFinan)) {
+                    throw new \Exception("HGJ NO SE ENCONTRO EL BIEN FINANCIADO EN LA TABLA 'FacturacionBienesFinanciamientos'", 1);
+                };
                 $bienFinan->CantidadFinanciada = $bienFinan->CantidadFinanciada + $cantidad;
                 $bienFinan->TotalFinanciado = $bienFinan->CantidadFinanciada * $bienFinan->PrecioFinanciado;
                 $bienFinan->save();

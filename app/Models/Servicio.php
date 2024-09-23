@@ -4,12 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Servicio extends Model
+class Servicio extends ModelSIGH
 {
     public $timestamps = false;
     protected $table = 'Servicios';
     protected $primaryKey = 'IdServicio';
-    protected $connection = 'sqlsrv_sigh';
 
     protected $casts = [
         'IdTipoServicio' => 'integer',

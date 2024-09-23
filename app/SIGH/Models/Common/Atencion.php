@@ -451,7 +451,7 @@ class Atencion extends ModelSIGH
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
     }
 
-    // public function solicitudesProcedimientosCab()
+    // public function solici tudesProcedimientosCab()
     // {
     //     return $this->hasMany(SolicitudProcedimientoCab::class, 'IdCuenta', 'IdCuentaAtencion');
     // }

@@ -7,8 +7,10 @@
     <script src="{{ asset('js/app.js') }}" defer></script>
     -->
     <!-- Styles -->
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/style_pdf_print.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
+    {!! cssInLine('css/app.css') !!}
+    {{-- <link href="{{ asset('css/style_pdf_print.css') }}" rel="stylesheet"> --}}
+    {!! cssInLine('css/style_pdf_print.css') !!}
     <script>
         function subst() {
             var vars = {};
@@ -36,7 +38,8 @@ $factCatTratamientosGroped = $factCatTratamientos->groupBy('diagnostico_text');
 @endphp
 
 <body onload="subst()">
-    <img id="watermark" src="{{ asset('img/hosp-svg.jpg') }}" />
+    {{-- <img id="watermark" src="{{ asset('img/hosp-svg.jpg') }}" /> --}}
+    <img id="watermark" src="{{imgInLine('img/hosp-svg.jpg')}}" />
     <table width="100%" class="mt-3">
         <tr>
             <td>

@@ -3,12 +3,9 @@
 namespace Modules\Caja\Http\Controllers;
 
 use App\Http\Resources\PacienteResource;
-use App\Models\Admision\TipoDocIdentidad;
 use App\Models\Paciente;
 use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
-use App\Services\ServicePersonData;
-use App\Services\WsReniecMQ;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;

@@ -21,9 +21,18 @@ class TriajeCe extends AtencionCe {
         if($this->Atencion) {
             $this->NroHistoriaClinica = $this->Atencion->Paciente->NroHistoria;
             $this->TriajeEdad = $this->Atencion->EdadAnios;
-         //   $this->CondicionMaterna = $this->Atencion->CondicionMaterna;
-        }
+          
 
+
+        }
+        // if($this->Paciente)
+        // {
+        //     $this->Paciente->IdCondicionMaterna = $request->IdCondicionMaterna;
+        //     $this->Paciente->EsGestante = $request->IdCondicionMaterna;
+
+        //     $this->Paciente->save();  
+        // }
+  
         if(!$this->TriajaFechaRegistro) {
             $this->TriajeFechaRegistro = now();
         }
@@ -47,6 +56,9 @@ class TriajeCe extends AtencionCe {
         // dd('TriajeCe', $this->toArray());
         return $this;
     }
+
+
+
 
     public function deleteData()
     {

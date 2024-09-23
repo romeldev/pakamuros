@@ -2,7 +2,7 @@ version: '3.8'
 services:
 
     web:
-        container_name: pakamuros.web
+        container_name: pk.web
         restart: on-failure
         working_dir: /var/www/html/pakamuros
         volumes:
@@ -20,7 +20,7 @@ services:
             - dockernet
 
     scheduling:
-        container_name: pakamuros.scheduling
+        container_name: pk.scheduling
         build: ./docker/scheduling
         working_dir: /var/www/html/pakamuros
         volumes:
@@ -31,7 +31,7 @@ services:
         restart: always
 
     supervisor:
-        container_name: pakamuros.supervisor
+        container_name: pk.supervisor
         build: ./docker/supervisor
         working_dir: /var/www/html/pakamuros
         volumes:

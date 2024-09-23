@@ -3,14 +3,14 @@
       v-model="dialog"
       width="700"
       scrollable
-      persistent    
+      persistent
       :fullscreen="$vuetify.breakpoint.smAndDown"
     >
       <v-card :loading="loading">
         <v-card-title>
           <v-icon left v-if="icon">{{ icon }}</v-icon>
           {{ title }}
-  
+
           <v-spacer></v-spacer>
           <v-btn icon @click="close()">
             <v-icon>mdi-close</v-icon>
@@ -18,7 +18,7 @@
         </v-card-title>
         <v-card-text>
           <br />
-        
+
           <v-row>
             <!-- Nombre -->
             <v-col cols="12" md="8">
@@ -31,14 +31,13 @@
                 hide-details="auto"
                 :error="form.errors.has('Nombre')"
                 :error-messages="form.errors.get('Nombre')"
-                
+
               ></v-text-field>
             </v-col>
             <!-- Codigo -->
             <v-col cols="12" md="4">
               <v-text-field
                 dense
-                :readonly="action !='create'"
                 outlined
                 type="text"
                 :label="'Codigo'"
@@ -86,12 +85,12 @@
                           >
                           </v-select>
                         </v-col>
-                      </v-row> 
+                      </v-row>
 
                       </v-row>
                   </v-card-text>
               </v-card>
-          </v-col> 
+          </v-col>
 
           <v-col cols="12">
             <v-card outlined>
@@ -120,11 +119,11 @@
                             >
                             </v-select>
                           </v-col>
-                        </v-row> 
+                        </v-row>
                     </v-row>
                 </v-card-text>
             </v-card>
-        </v-col>            
+        </v-col>
         <v-col cols="12">
           <v-card outlined>
               <v-card-subtitle class="d-flex py-2">
@@ -151,11 +150,11 @@
                           >
                           </v-select>
                         </v-col>
-                      </v-row> 
+                      </v-row>
                   </v-row>
               </v-card-text>
           </v-card>
-      </v-col>            
+      </v-col>
 
             <!-- <v-col cols="12" md="4">
               <v-text-field
@@ -180,10 +179,10 @@
                   :error-messages="form.errors.get('Estado')"
               ></v-checkbox>
           </v-col>
-            
+
           </v-row>
           <v-row>
-          </v-row>       
+          </v-row>
           <v-row>
             <v-col class="d-flex" cols="12" md="12">
               <v-select
@@ -199,7 +198,7 @@
               >
               </v-select>
             </v-col>
-          </v-row> 
+          </v-row>
 
           <!--Tipo Subsector -->
            <v-row>
@@ -217,7 +216,7 @@
               >
               </v-select>
             </v-col>
-          </v-row> 
+          </v-row>
 
           <v-row>
             <v-col class="d-flex" cols="12" md="12">
@@ -234,10 +233,10 @@
               >
               </v-select>
             </v-col>
-          </v-row> 
+          </v-row>
 
-       
-        
+
+
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -269,10 +268,10 @@
       </v-card>
     </v-dialog>
   </template>
-  
+
   <script>
- 
-  
+
+
   export default {
     data() {
       return {
@@ -281,7 +280,7 @@
         dialog: false,
         saving: false,
         loading: false,
-        loadingForm: false,     
+        loadingForm: false,
         form: new Form({
           IdEstablecimiento: null,
           Codigo: null,
@@ -322,18 +321,18 @@
         distritos_new:[]
       };
     },
-  
+
     methods: {
       async open({ action = "create", item = null }) {
         this.form.clear();
         this.form.reset();
         this.dialog = true;
         this.action = action;
-        
-        
+
+
          if(!this.loadedMeta) this.getMeta()
               if(action!='create'){
-                  try{                    
+                  try{
                       this.loading=true;
                       const itemTemp=  JSON.parse(JSON.stringify(item));
                       // console.log(itemTemp);
@@ -346,7 +345,7 @@
                       this.form.Codigo = itemTemp.Codigo
                       this.form.IdTipo = itemTemp.IdTipo
                       this.form.IdTipoSubsector = itemTemp.IdTipoSubsector
-            
+
                       //console.log(this.form);
                   }catch(error){
                       this.toast('error', 'No se pudo recuperar la informacion de turnos.')
@@ -355,21 +354,21 @@
                   }
               }
       },
-  
+
       close() {
         this.form.clear();
         this.form.reset();
         this.action = null;
         this.item = null;
         this.dialog = false;
-     
-      },   
-  
+
+      },
+
       async onSubmit() {
         try {
           this.saving = true;
           this.form.clear();
-  
+
           const method =
             this.action == "edit"
               ? "PUT"
@@ -381,9 +380,9 @@
               ? `/common/establecimientos`
               : `/common/establecimientos/${this.form.IdEstablecimiento}`;
           const { data } = await this.form.submit(method, url);
-  
+
           // return
-  
+
           if (this.action == "create") {
             this.$toast("success", "Establecimiento Registrado!");
             this.$emit("submited", {
@@ -415,7 +414,7 @@
           this.saving = false;
         }
       },
-  
+
       closeForm(){
               this.form.clear()
               this.form.reset()
@@ -425,7 +424,7 @@
               this.dialog = false
 
           },
-   
+
       async getMeta() {
         try {
           this.loadingMeta = true;
@@ -450,7 +449,7 @@
               })
             });
           }
-          
+
           if (data.departamentos.length > 0) {
             data.departamentos.forEach(element => {
               this.meta.departamentos.push({
@@ -461,7 +460,7 @@
           }
           this.fndepartamento();
           this.fnprovincia();
-          
+
         // this.meta = data.data
           this.loadedMeta = true;
         } catch (error) {
@@ -470,11 +469,11 @@
           this.loadingMeta = false;
         }
       },
-     
+
 
       async fndepartamento() {
           let departamentoId = this.form.IdDepartamento
-          
+
           const params = {service: "getIdProvincia", departamentoId};
           const { data } = await this.form.get("/common", { params });
           console.log(data);
@@ -499,11 +498,10 @@
       // $departamento->iddepartamento  = 1
 
 
-  
+
     }
   };
   </script>
-  
+
   <style>
   </style>
-  
