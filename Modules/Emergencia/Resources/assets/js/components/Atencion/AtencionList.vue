@@ -189,7 +189,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES DE EMERGENCIA | HOSPITALIZACIÓN',
+            title: 'ANTENCIONES - EMERGENCIA | HOSPITALIZACIÓN',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
