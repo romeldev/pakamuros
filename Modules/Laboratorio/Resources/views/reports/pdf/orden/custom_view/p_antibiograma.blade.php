@@ -107,17 +107,16 @@
                     </td>
                 </tr>
                 <tr class="border-top-bottom">
-                        <td class="text-left border-top-bottom" style="font-weight: bold;">
-                            <div>Fecha y hora de toma de prueba:
-                                @if ($examen->FechaTomaPrueba && $examen->child)
-                                    {{ $examen->FechaTomaPrueba }}
-                                @endif
-                                @if ($examen->HoraTomaPrueba && $examen->child)
-                                    {{ date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
-                                @endif
-                            </div>
-                        </td>
-                    @endif
+                    <td class="text-left border-top-bottom" style="font-weight: bold;">
+                        <div>Fecha y hora de toma de prueba:
+                            @if ($examen->FechaTomaPrueba && $examen->child)
+                                {{ $examen->FechaTomaPrueba }}
+                            @endif
+                            @if ($examen->HoraTomaPrueba && $examen->child)
+                                {{ date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
+                            @endif
+                        </div>
+                    </td>
                     @if ($examen->TipoMuestra && $examen->child)
                         <td class="text-left border-top-bottom" style="font-weight: bold;">
                             <div>Tipo de muestra:
