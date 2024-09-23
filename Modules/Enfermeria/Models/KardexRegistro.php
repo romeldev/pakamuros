@@ -8,7 +8,7 @@ class KardexRegistro extends ModelBase {
 
     use \Awobaz\Compoships\Compoships;
 
-    protected $table = 'enf_kardex_registros';
+    protected $table = 'EnfKardexRegistros';
 
     protected $primaryKey = 'IdRegistro';
 

@@ -11,7 +11,7 @@ class Kardex extends ModelBase {
 
     use \Awobaz\Compoships\Compoships;
 
-    protected $table = 'enf_kardex';
+    protected $table = 'EnfKardex';
 
     protected $primaryKey = 'IdKardex';
 
@@ -19,7 +19,8 @@ class Kardex extends ModelBase {
 
     protected $fillable = [
         'IdAtencion',
-        'IdEmpleado',
+        'IdEmpleadoRegistro',
+        'IdEmpleadoResponsable',
         'IdServicio',
         'Secuencia',
         'FechaApertura',
