@@ -55,18 +55,18 @@
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark" rowspan="2" style='font-weight: bold !important;'>ALTA</td>
-        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt'>{{ $destinoAlta }}</td>
+        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt; padding: 1px;'>{{ $destinoAlta }}</td>
         <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>CITA</td>
-        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt'>{{ $destinoCita }}</td>
+        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt; padding: 1px;'>{{ $destinoCita }}</td>
         <td colspan="2" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'> HOSPITALIZACION</td>
-        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt'>{{ $destinoHosp }}</td>
+        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt; padding: 1px;'>{{ $destinoHosp }}</td>
         <td colspan="6" class="bbr bold dark" style='font-weight: bold !important;'>REFERIDO</td>
         <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>CONTRA REFERIDO</td>
-        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt'>{{ $destinoContraReferido }}</td>
+        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt; padding: 1px;'>{{ $destinoContraReferido }}</td>
         <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>FALLECIDO</td>
-        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt'>{{ $destinoFallecido }}</td>
+        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt; padding: 1px;'>{{ $destinoFallecido }}</td>
         <td colspan="1" class="bbr bold dark" rowspan="2" style='font-weight: bold !important;'>CORTE ADMINIS.</td>
-        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt'>{{ $destinoCorteAdmin }}</td>
+        <td colspan="1" class="bbr wx" rowspan="2" style='font-size: 11pt; padding: 1px;'>{{ $destinoCorteAdmin }}</td>
     </tr>
     <tr>
         <!-- <td colspan="1" class="bbrl">ALTA</td>
@@ -76,11 +76,11 @@
         <td colspan="2" class="bbr">HOSPITALIZACION</td>
         <td colspan="1" class="bbr">X</td> -->
         <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>EMERGENCIA</td>
-        <td colspan="1" class="bbr wx" style='font-size: 11pt'>{{ $destinoRefEmergencia }}</td>
+        <td colspan="1" class="bbr wx" style='font-size: 11pt; padding: 1px;'>{{ $destinoRefEmergencia }}</td>
         <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>CONSULTA EXTERNA</td>
-        <td colspan="1" class="bbr wx" style='font-size: 11pt'>{{ $destinoRefCe }}</td>
+        <td colspan="1" class="bbr wx" style='font-size: 11pt; padding: 1px;'>{{ $destinoRefCe }}</td>
         <td colspan="1" class="bbr bold dark" style='font-weight: bold !important;'>APOYO AL DIAGNÓSTICO</td>
-        <td colspan="1" class="bbr wx" style='font-size: 11pt'>{{ $destinoRefApoyoDx }}</td>
+        <td colspan="1" class="bbr wx" style='font-size: 11pt; padding: 1px;'>{{ $destinoRefApoyoDx }}</td>
         <!-- <td colspan="1" class="bbr">CONTRA REFERIDO</td>
         <td colspan="1" class="bbr">X</td>
         <td colspan="1" class="bbr">FALLECIDO</td>
@@ -98,8 +98,8 @@
         <td colspan="5" class="bbr bold dark" style='font-weight: bold !important;'>HOJA REFER/ CONTRAREF.</td>
     </tr>
     <tr>
-        <td colspan="5" class="bbrl" style='font-size: 11pt'>{{ $DestinoRefRenaes }}</td>
-        <td colspan="11" class="bbr" style='font-size: 11pt'>{{ $DestinoRefEstab }}</td>
-        <td colspan="5" class="bbr" style='font-size: 11pt'>{{ $DestinoRefNumero }}</td>
+        <td colspan="5" class="bbrl" style='font-size: 11pt; padding: 1px;'>{{ $DestinoRefRenaes }}</td>
+        <td colspan="11" class="bbr" style='font-size: 11pt; padding: 1px;'>{{ $DestinoRefEstab }}</td>
+        <td colspan="5" class="bbr" style='font-size: 11pt; padding: 1px;'>{{ $DestinoRefNumero }}</td>
     </tr>
 </table>

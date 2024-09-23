@@ -193,6 +193,7 @@ if (!function_exists('perdiodohelper')) {
 
 if (!function_exists('auditStore')) {
     /**
+     * @tabla string|Illuminate\Database\Eloquent\Model
      * @param string $accion REGISTRO, ACTUALIZO, ELIMINO, CONSULTO
      */
     function auditStore($tabla, $accion = 'REGISTRO', $id = null, $detalle = '', bool $showDetails = true, $userId = null)
@@ -638,4 +639,22 @@ function imgInline($file, $isPublicPath=true)
     }else {
         return "";
     }
+}
+
+function eliminarNulos($data) {
+    if (is_array($data)) {
+        return array_filter($data, function($value) {
+            return $value !== null;
+        });
+    } elseif (is_object($data)) {
+        foreach ($data as $key => $value) {
+            if ($value === null) {
+                unset($data->$key);
+            } elseif (is_array($value) || is_object($value)) {
+                $data->$key = eliminarNulos($value);
+            }
+        }
+        return $data;
+    }
+    return $data;
 }

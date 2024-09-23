@@ -1,23 +1,11 @@
 <template>
-    <v-dialog v-model="dialog" width="80%">
+    <v-dialog v-model="dialog" width="80%" scrollable>
         <v-card>
-            <v-card-text>
-                <v-btn elevation="0" small @click="closeForm()" color="error" title="Cerrar" fab right top absolute
-                    class="btn-close">
-                    <v-icon color="white">mdi-close</v-icon>
-                </v-btn>
-                <!-- <v-btn elevation="0" small @click="closeForm()" color="error" title="Cerrar" fab absolute
-                    right top style="margin-top: 1.5rem; z-index: 10000;">
-                    <v-icon color="white">mdi-close</v-icon>
-                </v-btn> -->
-                <PDFViewer :url="url" :secondaryToolbar="secondaryToolbar" height="100rem"></PDFViewer>
-                <!-- <v-fab-transition>
-                    <v-btn color="error" fab small dark top right absolute
-                        style="margin-top: 30px; margin-right: 10px" @click="closeForm()">
-                        <v-icon>mdi-close</v-icon>
-                    </v-btn>
-                </v-fab-transition> -->
-            </v-card-text>
+            <v-btn elevation="0" small @click="closeForm()" color="error" title="Cerrar" fab right top absolute
+                class="btn-close">
+                <v-icon color="white">mdi-close</v-icon>
+            </v-btn>
+            <PDFViewer :url="url" :secondaryToolbar="secondaryToolbar" height="100rem"></PDFViewer>
         </v-card>
     </v-dialog>
 </template>
@@ -54,7 +42,6 @@ export default {
 }
 </script>
 <style lang="css" scoped>
-
 /* .btn-container{
     display: flex;
     flex-direction: row-reverse;
@@ -62,7 +49,7 @@ export default {
 .btn-close {
     /* position: fixed; */
     z-index: 10000;
-    top: 0px!important;
-    right: 0px!important;
+    top: 0px !important;
+    right: 0px !important;
 }
 </style>

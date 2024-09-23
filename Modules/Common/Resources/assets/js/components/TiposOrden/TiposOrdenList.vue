@@ -24,7 +24,7 @@
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         label="Descripcion"
-                        v-model="form.descripcion"
+                        v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -110,13 +110,13 @@
       apiResource: '/common/tiposorden', //referencia a mi Routes/web.php
       loading: false,
       headers: [
-        { text: 'Id', value: 'id' },
-        { text: 'Descripción', value: 'descripcion' },
+        { text: 'Id', value: 'IdTipoOrden' },
+        { text: 'Descripción', value: 'Descripcion' },
         { text: 'Operaciones', value: 'actions', width: 100, align: 'center' },
       ],
       form: new Form({
         // id: null,
-        descripcion: null,
+        Descripcion: null,
       }),
       items: [],
         itemsPerPage: 10,
@@ -169,12 +169,12 @@
       if (action === 'create') {
         this.items.unshift(item)
       } else if (action === 'delete') {
-        const foundIndex = this.items.findIndex(x => x.id === item.id)
+        const foundIndex = this.items.findIndex(x => x.IdTipoOrden === item.IdTipoOrden)
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1)
         // }
       } else if (action === 'edit') {
-        const foundIndex = this.items.findIndex(x => x.id === item.id);
+        const foundIndex = this.items.findIndex(x => x.IdTipoOrden === item.IdTipoOrden);
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1, item);
         // }

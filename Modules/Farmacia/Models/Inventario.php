@@ -143,7 +143,6 @@ class Inventario extends ModelSIGH
 
 //     return $this;
 // }
-
     public function saveAlmacen($data)
     {
         $data = collect($data);

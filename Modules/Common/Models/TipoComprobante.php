@@ -2,35 +2,42 @@
 
 namespace Modules\Common\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class TipoComprobante extends Model
+class TipoComprobante extends ModelSIGH
 {
-    protected $table = 'caja_tipo_comprobante'; // Asegúrate de que el nombre de la tabla sea correcto
+    protected $table = 'SIGH.dbo.CajaTiposComprobante'; // Asegúrate de que el nombre de la tabla sea correcto
+    protected $connection = 'sigh';
+    protected $primaryKey = 'IdTipoComprobante';
 
-    protected $primaryKey = 'id';
+    protected $fillable = [
+        'IdTipoComprobante',
+        'Descripcion'
+    ];
 
-    protected $fillable = ['descripcion'];
-
-
-
+    protected $casts = [
+        'IdTipoComprobante' => 'integer',
+        // 'Descripcion'  => 'integer',
+    ];
+    public $incrementing = false; // No es autoincrementable
     public $timestamps = false; // Si no estás usando timestamps
 
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->id,
-                'text'  => $item->descripcion,
+                'value' => $item->IdTipoComprobante,
+                'text'  => $item->Descripcion,
 
 
             ];
         });
     }
-    public function saveData($descripcion)
+    public function saveData($request)
     {
         // Asigna la descripción al modelo
-        $this->descripcion = $descripcion;
+        $this->IdTipoComprobante = $request->IdTipoComprobante;
+        $this->Descripcion = $request->Descripcion;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();

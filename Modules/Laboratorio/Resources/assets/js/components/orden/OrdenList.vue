@@ -105,7 +105,7 @@
                 <template #actions="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small>
+                            <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small :loading="form.busy">
                                 Acciones
                                 <v-icon right>
                                     mdi-arrow-down-drop-circle-outline
@@ -151,7 +151,7 @@
                                     Editar exámenes</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="eliminar(item)" color="red" v-if="verificarPermiso(item) && puedeEliminar
-                ">
+                            ">
                                 <v-list-item-title class="red--text">
                                     <v-icon color="red" left>mdi-trash-can-outline</v-icon>
                                     Eliminar</v-list-item-title>
@@ -161,11 +161,10 @@
                 </template>
             </CDataTable>
         </v-card-text>
-        <ModalEditarExamenes :return.sync="realizoCambios" :searchParam="searchParam"
-            :showModal.sync="showModalEditarExamenes" />
+        <ModalEditarExamenes ref="editExamns" />
         <DialogTipoReporte :parametro="idOrdenSelected" :lista="areas" :showDialog.sync="reportByArea" />
         <DialogCustomReports :parametro="idOrdenSelected" :lista="customViews" :showDialog.sync="reportByCustomView" />
-        <FormPersonaRecogio :showModal.sync="showFormPersonaRecoge" :ordenId="idOrdenSelected" />
+        <FormPersonaRecogio ref="personaRecoge" />
         <PDFDialog ref="pdfDialog"></PDFDialog>
         <ModalAsociarPago ref="asociarPago" />
     </v-card>
@@ -192,7 +191,6 @@ export default {
         icon: "gif-jeringuilla",
         apiUrl: "/lab/orden",
         showModalEditarExamenes: false,
-        showFormPersonaRecoge: false,
         reportByCustomView: false,
         realizoCambios: false,
         searchParam: null,
@@ -294,12 +292,11 @@ export default {
             });
         },
         verReporte(item) {
-            let url = `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}?onlyview=1`;
+            let url = `${this.apiUrl}/export/${item.IdOrdenLaboratorio}?onlyview=1`;
             this.$refs.pdfDialog.openForm(url);
         },
         downloadInformePaciente(item) {
-            this.showFormPersonaRecoge = true;
-            this.idOrdenSelected = item.IdOrdenLaboratorio;
+            this.$refs.personaRecoge.openForm(item.IdOrdenLaboratorio);
         },
         displayReportByCustomViews({ CustomViews, IdOrdenLaboratorio }) {
             this.customViews = CustomViews;
@@ -312,18 +309,11 @@ export default {
             this.reportByArea = true;
         },
         editarExamenes({ IdOrdenLaboratorio, EstadoImpresion }) {
-            if (EstadoImpresion === "Impreso") {
-                if (!this.cargos("Respons.Laboratorio")) {
-                    Toast.fire({
-                        icon: "warning",
-                        title: "No tienes autorización para editar examenes impresos",
-                    });
-                    return true;
-                }
+            if (EstadoImpresion === "Impreso" && !this.cargos("Respons.Laboratorio")) {
+                this.$toast2("warning", "No tienes autorización para editar examenes impresos");
+                return true;
             }
-            this.searchParam = IdOrdenLaboratorio;
-            this.showModalEditarExamenes = true;
-            this.realizoCambios = false;
+            this.$refs.editExamns.openForm(IdOrdenLaboratorio);
         },
         verificarPermiso(item) {
             let _estado = false;
@@ -337,8 +327,8 @@ export default {
             }
             return _estado;
         },
-        eliminar(orden) {
-            Swal.fire({
+        async eliminar(orden) {
+            let result = await Swal.fire({
                 title: "Estas seguro?",
                 text: "Esta acción no se podrá revertir!",
                 icon: "warning",
@@ -347,51 +337,29 @@ export default {
                 cancelButtonColor: "#d33",
                 confirmButtonText: "Si, borrar!",
                 cancelButtonText: "Cancelar",
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.loading = true;
-                    //Empleado
-                    let id = this.$store.getters.GET_USER_ID;
-                    this.$store.dispatch("STORE_LOG", {
-                        accion: "click-eliminar-orden",
-                        tabla: "OrdenesLaboratorio",
-                        id_referencia: orden.IdOrdenLaboratorio,
-                        detalle: {
-                            FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-                            detalles: orden,
-                        },
-                        id_empleado: id,
-                    });
-                    axios
-                        .post(`/api/laboratorio/orden/eliminar`, {
-                            IdOrdenLaboratorio: orden.IdOrdenLaboratorio,
-                            IdEmpleado: id,
-                        })
-                        .then(({ data }) => {
-                            if (data.message == "OK") {
-                                this.searchOrdenes();
-                            } else {
-                                this.swalMessage(data.message);
-                            }
-                        })
-                        .catch((error) => {
-                            if (error.response) {
-                                if (error.response.status === 401) {
-                                }
-                            } else if (error.request) {
-                                // console.log(error.request);
-                            } else {
-                                // console.log("Error", error.message);
-                            }
-                            // console.log(error.config);
-                        })
-                        .finally(() => {
-                            this.loading = false;
-                        });
-                }
             });
+            if (!result.isConfirmed) return;
+            try {
+                this.loading = true;
+                let id = this.$store.getters.GET_USER_ID;
+                this.$store.dispatch("STORE_LOG", {
+                    accion: "click-eliminar-orden",
+                    tabla: "OrdenesLaboratorio",
+                    id_referencia: orden.IdOrdenLaboratorio,
+                    detalle: {
+                        FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
+                        detalles: orden,
+                    },
+                    id_empleado: id,
+                });
+                let { data } = await this.form.delete(`${this.apiUrl}/${orden.IdOrdenLaboratorio}`);
+            } catch (error) {
+                this.$toast2("error", error);
+            } finally {
+                this.loading = false;
+            }
         },
-        echoAction({ action, orden, message }) {
+        echoAction({ action, orden, message, userId }) {
             if (!this.matchFilter(orden)) return;
             let foundIndex = null;
             let customToast = Toastr;
@@ -415,7 +383,10 @@ export default {
                 case "Registrar":
                     customToast.info(message);
                     this.$refs.dataTable?.records.unshift(orden);
-                    this.$refs.dataTable?.records.splice(-1, 1);
+                    if (this.$refs.dataTable?.records.length > this.$refs.dataTable?.pagination.per_page) {
+                        this.$refs.dataTable?.records.pop();
+                    }
+                    // this.$refs.dataTable?.records.splice(-1, 1);
                     break;
                 case "Resultado":
                     customToast.warning(message);
@@ -430,6 +401,8 @@ export default {
                     customToast.success(message);
                     break;
                 case "EditarExamenes":
+                    let id = this.$store.getters.GET_USER_ID;
+                    // if (userId == id) break;
                     Swal.fire({
                         title: "Mensaje informativo",
                         text: message + " ¿Desea revisar la orden?",
@@ -439,16 +412,12 @@ export default {
                         cancelButtonColor: "#d33",
                         confirmButtonText: "Si",
                         cancelButtonText: "Ignorar",
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            this.$router.push({
-                                name: "laboratorio.orden.resultados",
-                                params: {
-                                    IdOrdenLaboratorio: orden.IdOrdenLaboratorio,
-                                    Paciente: orden.ApellidosNombres,
-                                },
-                            });
-                        }
+                    }).then(({ isConfirmed }) => {
+                        if (!isConfirmed) return;
+                        let params = new Object();
+                        params.name = "laboratorio.orden.resultados";
+                        params.params = { IdOrden: orden.IdOrdenLaboratorio };
+                        this.$router.push(params);
                     });
                     break;
                 case "Eliminar":

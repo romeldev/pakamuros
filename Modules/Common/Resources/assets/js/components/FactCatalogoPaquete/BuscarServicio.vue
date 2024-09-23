@@ -78,7 +78,7 @@ export default {
 
             headers: [
                 { text: '', value: 'Select', width: 40 },
-                { text: 'Pto. C', value: 'idPuntoCarga', width: 120 },
+                { text: 'Pto. C', value: 'idPuntoCarga', width: 120, align: 'center'},
                 { text: 'Codigo', value: 'idProducto', width: 120 },
                 { text: 'Nombre', value: 'nombreProducto' },
                 { text: 'Precio', value: 'Precio', width: 40 },

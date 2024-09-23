@@ -25,7 +25,6 @@ class FactCatalogoPaquete extends ModelSIGH
 
         'idTipoFinanciamiento',
 
-        'FechaCreacion',
 
         'idUsuario',
         'idEstado',
@@ -35,12 +34,9 @@ class FactCatalogoPaquete extends ModelSIGH
     ];
     protected $casts = [
         'IdPuntoCarga' => 'integer', //nECESARIO PARA CARAGAR METADATOS
+        'FechaCreacion' => 'datetime',
     ];
-    //Para enlazar con el usuario logueado
-    // public function usuario()
-    // {
-    //     return $this->belongsTo(User::class, 'idUsuario');
-    // }
+    // protected $dates = ['FechaCreacion'];
 
     public function puntoCarga()
     {

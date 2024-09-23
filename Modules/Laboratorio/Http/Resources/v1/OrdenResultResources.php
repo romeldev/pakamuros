@@ -14,6 +14,7 @@ class OrdenResultResources extends JsonResource
      */
     public function toArray($request)
     {
+        $paciente = $this->Paciente;
         return [
             'IdOrdenLaboratorio'    => $this->IdOrdenLaboratorio,
             'ApellidosNombres'      => $this->ApellidosNombres,
@@ -29,7 +30,9 @@ class OrdenResultResources extends JsonResource
             'FechaCreacion'         => $this->FechaCreacion,
             'DescripcionServicio'   => $this->DescripcionServicio,
             'DescripcionProcedencia'=> $this->DescripcionProcedencia,
-            'Areas'                 => $this->Areas->unique('IdAreaLaboratorio')->sortBy('Nombre')
+            'Areas'                 => $this->Areas->unique('IdAreaLaboratorio')->sortBy('Nombre'),
+            'EtapaVidaValDet'       => $paciente ?  $paciente->EtapaVidaLaboratorio : 'indefinido',
+            'SexoValDet'            => $this->Sexo === 'Femenino' ? 'mujer' : 'hombre',
         ];
     }
 }
