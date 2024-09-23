@@ -65,6 +65,9 @@ class ResultadosController extends Controller
         isset($request->IdServicio) && $query->whereHas('Orden', function ($q) use ($request) {
             $q->where('IdServicio', $request->IdServicio);
         });
+        isset($request->NroDocumento) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->NroDocumento);
+        });
         isset($request->Estado) && $query->whereHas('Orden', function ($q) use ($request) {
             $q->where('Estado', $request->Estado);
         });

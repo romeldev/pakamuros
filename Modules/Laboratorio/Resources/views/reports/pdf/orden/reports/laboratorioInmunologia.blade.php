@@ -51,7 +51,7 @@
                                 <table class="full-width mb-10 table-breaker">
                                     <tr class="confidencial">
                                         <td class="border-box" style="font-size: 10px;">
-                                            <strong>RESULTADOS CONFIDENCIALES</strong>
+                                            <strong>RESULTADOS CONFIDENCIALES, NO TIENE PERMISOS PARA VER EXAMENES CONFIDENCIALES</strong>
                                         </td>
                                     </tr>
                                 </table>
