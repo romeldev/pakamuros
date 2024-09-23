@@ -26,8 +26,8 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                    <v-text-field label="N°DOC.IDENTIDAD" v-model="form.NroDocumento" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="N°DOC.IDENTIDAD" v-model="form.NroDocumento" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -129,7 +129,8 @@
                         </v-chip>
                     </template>
                     <template #item.actions="{ item }">
-                        <v-btn icon @click="verReporte(item)"><v-icon color="error" left> mdi-file-document </v-icon></v-btn>
+                        <v-btn icon @click="verReporte(item)"><v-icon color="error" left> mdi-file-document
+                            </v-icon></v-btn>
                     </template>
                 </v-data-table>
                 <PDFDialog ref="pdfDialog"></PDFDialog>
@@ -237,7 +238,7 @@ export default {
             });
         },
         generarReporte() {
-            window.open(`/lab/reporte/resultados?${this.getParams()}`, "_blank");
+            window.open(`/lab/reporte/resultados?${queryString.stringify(this.form.data())}`, "_blank");
         },
         limpiar() {
             this.form.reset();
