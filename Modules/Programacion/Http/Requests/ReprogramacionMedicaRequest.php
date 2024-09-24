@@ -121,7 +121,9 @@ class ReprogramacionMedicaRequest extends FormRequest
 
                      if ($NhorasAnt->h == $NHorasAct->h && $NhorasAnt->i == $NHorasAct->i) { //compara propiedades ->h Horas yu ->i minutos 
                          if ($this->TiempoPromedioAtencion == $this->programacionMedica->TiempoPromedioAtencion) {
-                             if (Carbon::parse($this->programacionMedica->Fecha)->gte(Carbon::now())) { //valida mayor o igual a la fecha actual
+                            $fechaProg=Carbon::parse($this->programacionMedica->Fecha)->format('Y-m-d');
+                            $fechaHoraProg=$fechaProg.' '.$this->programacionMedica->HoraInicio. ':00';
+                             if (Carbon::parse($fechaHoraProg)->gte(Carbon::now())) { //valida mayor o igual a la fecha actual
                                  foreach ($this->Fechas as $key => $fecha) {
                                      $consultorioProgramado = $this->consultorioProgramado($fecha, $this->HoraInicio, $this->HoraFin, $this->IdServicio, $this->IdProgramacion, $this->IdTurno);
                                      $medicoProgramado = $this->medicoProgramado($fecha, $this->HoraInicio, $this->HoraFin, $this->IdMedico, $this->IdProgramacion, $this->IdTurno);
