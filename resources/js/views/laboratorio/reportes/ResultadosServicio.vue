@@ -3,6 +3,16 @@
         <v-card elevation="0">
             <v-card-title>
                 <h3>REPORTE RESULTADOS DE LABORATORIO </h3>
+                <v-spacer></v-spacer>
+                <v-btn depressed class="btn btn-outline-secondary ml-2" color="secundary" :loading="form.busy"
+                    @click="limpiar()">
+                    <v-icon left>mdi-broom</v-icon>
+                    LIMPIAR
+                </v-btn>
+                <v-btn depressed class="ml-2" color="error" :loading="form.busy" @click="generarReporte()">
+                    <v-icon left>mdi-file-pdf-box</v-icon>
+                    GENERAR PDF CONSOLIDADO
+                </v-btn>
             </v-card-title>
             <v-card-subtitle>
                 <v-row dense>
@@ -16,9 +26,9 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-select label="Área" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
+                        <v-text-field label="N°DOC.IDENTIDAD" v-model="form.NroDocumento" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
-                        </v-select>
+                        </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
@@ -51,165 +61,81 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
+                        <v-select label="Área" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-select>
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-autocomplete label="Servicio" :items="meta['servicios']" v-model="form.IdServicio"
                             hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                </v-row>
-                <v-row>
-                    <v-col cols="12" class="d-flex justify-space-between" align-self="end">
-                        <v-alert type="info" elevation="0" border="left" outlined>
-                            LOS EXAMENES CONFIDENCIALES SOLO SE MOSTRARÁN SI EL USUARIO TIENE PERMISOS PARA VERLOS
-                        </v-alert>
-                    </v-col>
-                    <v-col cols="6" class="d-flex justify-space-between" align-self="end">
-                        <v-btn depressed class="btn btn-outline-secondary mb-2" block color="secundary"
-                            :loading="form.busy" @click="limpiar()">
-                            Limpiar
-                        </v-btn>
-                    </v-col>
-                    <v-col cols="6" class="d-flex justify-space-between" align-self="end">
-                        <v-btn depressed class="btn btn-outline-secondary mb-2" block color="primary" type="submit"
-                            :loading="form.busy" @click="generarReporte()">
-                            Generar reporte
-                        </v-btn>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete label="Examen" :items="meta['examenes']" v-model="form.IdExamenPlantilla"
+                            hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-autocomplete>
                     </v-col>
                 </v-row>
             </v-card-subtitle>
+            <v-card-text>
+                <v-data-table :headers="headers" :items="items" :loading="form.busy"
+                    :items-per-page="pagination.per_page" class="elevation-1" @update:page="handlePageChange"
+                    @update:items-per-page="handlePageSizeChange" :server-items-length="pagination.total"
+                    :loading-text="'Consultando items...'">
+                    <template slot="item.IdOrdenLaboratorio" slot-scope="{ item }">
+                        <v-chip label x-small outlined>{{ item.IdOrdenLaboratorio }}</v-chip>
+                        <v-chip label x-small outlined
+                            :color="item.GeneraPago && isNull(item.CodigoReferencia) ? 'error' : ''">
+                            <v-icon left v-if="item.GeneraPago && isNull(item.CodigoReferencia)"
+                                title="NO TIENE PAGO EN CAJA">mdi-alert</v-icon>
+                            {{ item.CodigoReferencia }}
+                        </v-chip>
+                    </template>
+                    <template slot="item.ApellidosNombres" slot-scope="{ item }">
+                        {{ item.ApellidosNombres | capitalize }}
+                    </template>
+                    <template #item.FechaCreacion="{ item }">
+                        {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
+                    </template>
+                    <template #item.Estado="{ item }">
+                        <v-chip :color="item.EstadoColor" label x-small>{{ item.Estado }}</v-chip>
+                        <v-chip v-if='item.NumeroImpresion' :color="item.EstadoColorImpresion" label x-small outlined>
+                            {{ item.NumeroImpresion }}
+                        </v-chip>
+                    </template>
+                    <template #item.Areas="{ item }">
+                        <ul class="p-0 m-0">
+                            <li v-for="(area, i) in item.Areas" :key="i" class="p-0 m-0 font-weight-bold">
+                                <span style="font-size: 0.6rem" class="py-0 my-0">{{ area.Nombre }}</span>
+                            </li>
+                        </ul>
+                    </template>
+                    <template #item.DescripcionServicio="{ item }">
+                        <v-chip class="ma-2 py-0 my-0 font-weight-bold" label outlined x-small
+                            v-text="item.DescripcionServicio">
+                        </v-chip><br />
+                        <v-chip class="ma-2 py-0 my-0" v-if="item.TipoServicio != null" label x-small
+                            :color="item.TipoServicio.Color">
+                            <b>{{ item.TipoServicio?.Descripcion }}</b>
+                        </v-chip>
+                    </template>
+                    <template #item.Sexo="{ item }">
+                        <v-chip class="ma-2 py-0 my-0" label small outlined :set="isMen = (item.Sexo != 'Femenino')"
+                            :color="isMen ? 'primary' : 'error'">
+                            <v-icon left>
+                                {{ isMen ? 'mdi-face-man' : 'mdi-face-woman' }}
+                            </v-icon>
+                            <b>{{ item.Edad }}</b>
+                        </v-chip>
+                    </template>
+                    <template #item.actions="{ item }">
+                        <v-btn icon @click="verReporte(item)"><v-icon color="error" left> mdi-file-document
+                            </v-icon></v-btn>
+                    </template>
+                </v-data-table>
+                <PDFDialog ref="pdfDialog"></PDFDialog>
+            </v-card-text>
         </v-card>
-        <!-- <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h3>Reportes de Examenes de Inmunologia</h3>
-                    <hr />
-                    <form @submit.prevent="generarReporte">
-                        <fieldset class="mb-1">
-                            <legend style="font-size: 11px !important">FILTRAR POR ÁREA</legend>
-                            <v-row>
-                                <v-col cols="auto">
-                                    <div class="form-group">
-                                        <div class="input-group">
-                                            <span class="input-group-text" id="inputGroup-sizing-default"
-                                                style="width: 180px !important">Área:</span>
-                                            <div>
-                                                <v-select dense solo hide-details single-line class="form-control"
-                                                    auto-select-first label="Seleccione el area"
-                                                    v-model="parametros.IdAreaLaboratorio" :items="meta.areas">
-                                                </v-select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </v-col>
-                            </v-row>
-                        </fieldset>
-                        <fieldset class="mb-1">
-                            <legend style="font-size: 11px !important">
-                                FILTRAR POR SERVICIOS
-                            </legend>
-                            <v-row>
-                                <v-col cols="auto">
-                                    <div class="form-group">
-                                        <div class="input-group">
-                                            <span class="input-group-text" id="inputGroup-sizing-default"
-                                                style="width: 180px !important">Servicio:</span>
-                                            <div>
-                                                <v-autocomplete dense solo hide-details single-line class="form-control"
-                                                    auto-select-first label="Seleccione el servicio"
-                                                    v-model="parametros.servicioId" :items="meta.servicios" clearable>
-                                                </v-autocomplete>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </v-col>
-                            </v-row>
-                        </fieldset>
-                        <fieldset class="mb-1">
-                            <legend style="font-size: 11px !important">
-                                <input type="checkbox" id="cbox_cpt" v-model="parametros.filtrarPaciente"
-                                    value="first_checkbox" class="blue--color" />
-                                FILTRAR POR PACIENTE Y ESTADO DE LA ORDEN
-                            </legend>
-                            <v-row>
-                                <v-col cols="9">
-                                    <div class="input-group">
-                                        <span class="input-group-text" id="inputGroup-sizing-default"
-                                            style="width: 220px !important">Tipo búsqueda de paciente:</span>
-                                        <div style="width: 200px !important">
-                                            <v-select dense solo hide-details single-line
-                                                :disabled="!parametros.filtrarPaciente" class="form-control"
-                                                label="Tip. Busq. Paciente" v-model="parametros.tipBusSelecOrd"
-                                                :items="tiposBusquedasOrd" item-value="id" item-text="value"
-                                                persistent-hint></v-select>
-                                        </div>
-                                        <v-text-field class="form-control my-0 py-0" style="width: 170px !important"
-                                            :disabled="!parametros.filtrarPaciente" v-model="parametros.searchValue"
-                                            label="Parámetro búsqueda de paciente" single-line hide-details
-                                            v-on:keyup.enter="generarReporte"></v-text-field>
-                                        <div style="width: 200px !important">
-                                            <v-select dense solo :dark="parametros.estadoBusSelecOrd === 'Incompleto'"
-                                                hide-details single-line :class="parametros.estadoBusSelecOrd === 'Incompleto'
-                                                    ? 'form-control error'
-                                                    : 'form-control'
-                                                    " label="Estados" v-model="parametros.estadoBusSelecOrd"
-                                                :items="estadosBusquedasOrd" :disabled="!parametros.filtrarPaciente"
-                                                item-value="id" item-text="value" persistent-hint></v-select>
-                                        </div>
-                                    </div>
-                                </v-col>
-                            </v-row>
-                        </fieldset>
-                        <v-divider></v-divider>
-                        <fieldset class="mb-1">
-                            <legend style="font-size: 11px !important">
-                                FILTRAR POR FECHAS
-                            </legend>
-                            <v-row>
-                                <v-col cols="auto">
-                                    <div class="form-group">
-                                        <div class="input-group">
-                                            <span class="input-group-text" style="width: 150px !important"
-                                                id="input-date">Fecha inicio:
-                                            </span>
-                                            <v-text-field class="form-control my-0 py-0" name="txtFecha" type="date"
-                                                :disabled="!parametros.filtrarFechas"
-                                                v-model="parametros.fechaMenor"></v-text-field>
-                                        </div>
-                                    </div>
-                                </v-col>
-                                <v-col cols="auto">
-                                    <div class="form-group">
-                                        <div class="input-group">
-                                            <span class="input-group-text" style="width: 150px !important"
-                                                id="input-date">Fecha fin:
-                                            </span>
-                                            <v-text-field class="form-control my-0 py-0" name="txtFecha" type="date"
-                                                :disabled="!parametros.filtrarFechas"
-                                                v-model="parametros.fechaMayor"></v-text-field>
-                                        </div>
-                                    </div>
-                                </v-col>
-                            </v-row>
-                        </fieldset>
-
-
-                        <v-row>
-                            <v-col cols="6" class="d-flex justify-space-between" align-self="end">
-                                <v-btn depressed class="btn btn-outline-secondary mb-2" block color="secundary"
-                                    :loading="loading" @click="limpiar()">
-                                    Limpiar
-                                </v-btn>
-                            </v-col>
-                            <v-col cols="6" class="d-flex justify-space-between" align-self="end">
-                                <v-btn depressed class="btn btn-outline-secondary mb-2" block color="primary"
-                                    type="submit" :loading="loading" @click="generarReporte()">
-                                    Generar reporte
-                                </v-btn>
-                            </v-col>
-                        </v-row>
-                    </form>
-                </div>
-            </div>
-        </div> -->
     </div>
 </template>
 
@@ -222,30 +148,78 @@ export default {
         api: "/lab/common",
         meta: new Object(),
         estados: [
-            { text: "Todos", value: "Todos" },
             { text: "Ingresado", value: "Ingresados" },
             { text: "Procesando", value: "Procesando" },
             { text: "Completado", value: "Completados" },
             { text: "Incompleto", value: "Incompletos" },
         ],
+        items: [],
         form: new Form({
             hc: null,
             ApellidosNombres: null,
+            NroDocumento: null,
             Estado: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
             IdReceta: null,
             IdServicio: null,
+            IdExamenPlantilla: null,
             Cuenta: null,
             CodigoReferencia: null,
         }),
+        pagination: new Form({
+            per_page: 10,
+            current_page: 1,
+            page: 1,
+            total: 0,
+        }),
+        headers: [
+            { text: "N°Orden/ Codigo", value: "IdOrdenLaboratorio", width: "4rem" },
+            { text: "N°Orden Med.", value: "IdReceta", width: "4rem" },
+            { text: "Estados", value: "Estado", width: "5rem", sortable: false },
+            { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
+            { text: "N°HC", value: "NroDocumento", sortable: false },
+            { text: "N°Archivo", value: "NroHistoriaClinica", sortable: false },
+            { text: "Paciente", value: "ApellidosNombres", sortable: false },
+            { text: "Sexo/Edad", value: "Sexo", sortable: false },
+            { text: "Servicio", value: "DescripcionServicio", sortable: false },
+            { text: "Areas", value: "Areas", sortable: false },
+            //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante", sortable: false },
+            { text: "Fecha", value: "FechaCreacion", sortable: false },
+            { text: "", value: "actions", sortable: false },
+        ],
     }),
     async mounted() {
         await this.getMeta();
     },
     methods: {
-        async getData() {
-
+        async handlePageChange(page) {
+            this.pagination.page = page;
+            this.pagination.current_page = page;
+            await this.getData(false);
+        },
+        async handlePageSizeChange(size) {
+            this.pagination.per_page = size;
+            this.pagination.current_page = 1;
+            await this.getData();
+        },
+        async getData(reset = true) {
+            if (reset) this.pagination.current_page = 1;
+            try {
+                this.items = [];
+                let { data } = await this.form.get(`/lab/orden?${this.getParams()}`);
+                this.items = data.data;
+                this.pagination.total = data.meta.total;
+                this.pagination.per_page = parseInt(data.meta.per_page);
+                this.pagination.current_page = data.meta.current_page;
+                console.log(data);
+            } catch (error) {
+                this.$toast2('error', 'Error al obtener los datos');
+            }
+        },
+        verReporte(item) {
+            let url = `/lab/orden/export/${item.IdOrdenLaboratorio}?onlyview=1`;
+            this.$refs.pdfDialog.openForm(url);
         },
         async getMeta() {
             try {
@@ -259,15 +233,19 @@ export default {
         },
         getParams() {
             return queryString.stringify({
+                ...this.pagination.data(),
                 ...this.form.data(),
             });
         },
         generarReporte() {
-            window.open(`/lab/reporte/resultados?${this.getParams()}`, "_blank");
+            window.open(`/lab/reporte/resultados?${queryString.stringify(this.form.data())}`, "_blank");
         },
         limpiar() {
             this.form.reset();
             this.form.clear();
+            this.pagination.reset();
+            this.pagination.clear();
+            this.items = [];
         },
 
     },

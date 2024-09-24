@@ -34,12 +34,15 @@ class ResultadosController extends Controller
         $pdf = new MPDFClass(['margin_top' => 20]);
         $watermark = $user->generateWatermark();
         $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
-        $pdf->loadHeaderView('pdf.laboratorio.reports.header');
+        $filtros = eliminarNulos($request->all());
+        $html = view('pdf.laboratorio.reports.header', compact('filtros'))->render();
+        $pdf->loadHeaderHtml($html);
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $view = view('laboratorio::reports.pdf.orden.reports.laboratorioInmunologia', compact('records'))->render();
         $pcre = strlen($view) + 1000;
         ini_set('pcre.backtrack_limit', $pcre);
         $pdf->loadHTML($view);
+        auditStore("OrdenesLaboratorio", "Reporte.Resultados", 0, json_encode($filtros));
         return $pdf->stream('reporte de laboratorio por inmunologia.pdf');
     }
 
@@ -55,17 +58,15 @@ class ResultadosController extends Controller
             ])
             ->orderBy('FechaCreacion', 'desc');
 
-        // $user = auth()->user();
-        // $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
-        // if (!$canSeeCondifencial) {
-        //     $query->HaventConfidenciales();
-        // }
-
+        isset($request->IdExamenPlantilla) && $query->where('clave_e', $request->IdExamenPlantilla);
         isset($request->fechaInicio) && $query->whereDate('FechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('FechaCreacion', '<=', $request->fechaFin);
         isset($request->IdArea) && $query->where('IdAreaLaboratorio', $request->IdArea);
         isset($request->IdServicio) && $query->whereHas('Orden', function ($q) use ($request) {
             $q->where('IdServicio', $request->IdServicio);
+        });
+        isset($request->NroDocumento) && $query->whereHas('Orden', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->NroDocumento);
         });
         isset($request->Estado) && $query->whereHas('Orden', function ($q) use ($request) {
             $q->where('Estado', $request->Estado);

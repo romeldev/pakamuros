@@ -21,6 +21,9 @@
 <div class="text-center">
 
     @if ($logoHospital)
+    {{-- <img src="{{imgInLine('')}}"> --}}
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+
         <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 100px;">
     @endif
 

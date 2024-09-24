@@ -2,35 +2,45 @@
 
 namespace Modules\Common\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class CajaTurno extends Model
+class CajaTurno extends ModelSIGH
 {
-    protected $table = 'caja_turno'; // Asegúrate de que el nombre de la tabla sea correcto
+    protected $table = 'SIGH.dbo.CajaTurno'; // Asegúrate de que el nombre de la tabla sea correcto
 
-    protected $primaryKey = 'id';
+    protected $connection = 'sigh';
+    protected $primaryKey = 'IdTurno';
 
-    protected $fillable = ['descripcion'];
+    protected $fillable = [
 
+        'IdTurno',
+        'Descripcion'
+    ];
 
+    protected $casts = [
+        'IdTurno' => 'integer',
+        // 'Descripcion'  => 'integer',
+    ];
 
+    public $incrementing = false; // No es autoincrementable
     public $timestamps = false; // Si no estás usando timestamps
 
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->id,
-                'text'  => $item->descripcion,
+                'value' => $item->IdTurno,
+                'text'  => $item->Descripcion,
 
 
             ];
         });
     }
-    public function saveData($descripcion)
+    public function saveData($request)
     {
+        $this->IdTurno = $request->IdTurno;
         // Asigna la descripción al modelo
-        $this->descripcion = $descripcion;
+        $this->Descripcion = $request->Descripcion;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();

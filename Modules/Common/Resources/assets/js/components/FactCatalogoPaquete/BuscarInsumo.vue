@@ -96,11 +96,6 @@ export default {
 
     methods: {
 
-        // async selectItem(item) {
-        //     console.log('item--->',item)
-        //     this.$emit('click:select', { item })
-        // },
-
         open(IdEstab = null) {
             this.IdEstab = IdEstab
             this.dialog = true
@@ -135,24 +130,6 @@ export default {
                 this.loading = false
             }
         },
-
-
-        // async getSearch() {
-        //     try {
-        //         this.loading = true
-        //         const params = {
-        //             idProducto: this.form.idProducto,
-        //             nombreProducto: this.form.nombreProducto
-        //         }
-        //         const {data} = await this.form.get(this.apiResource, {params})
-        //         this.items = data.data
-        //         this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page
-        //     } catch (error) {
-        //         this.$toast('error', error.message)
-        //     } finally {
-        //         this.loading = false
-        //     }
-        // },
     }
 }
 </script>

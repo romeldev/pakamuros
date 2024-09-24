@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     @php
-        $logoHospital = logoHospital('base64'); 
+        $logoHospital = logoHospital('base64');
     @endphp
 <head>
 <head>
@@ -10,7 +10,8 @@
 
     <title>ticket</title>
     <!-- Styles -->
-    <link rel="stylesheet" href="{{ asset('css/style_pdf_print.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('css/style_pdf_print.css') }}"> --}}
+    {!! cssInLine('css/style_pdf_print.css') !!}
     <style>
         table tr td {
             font-size: 10px;

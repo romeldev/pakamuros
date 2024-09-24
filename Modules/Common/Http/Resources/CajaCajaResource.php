@@ -15,18 +15,18 @@ class CajaCajaResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'idcaja' => $this->idcaja,
-            'codigo' => $this->codigo,
-            'descripcion' => $this->descripcion,
+            'IdCaja' => $this->IdCaja,
+            'Codigo' => $this->Codigo,
+            'Descripcion' => $this->Descripcion,
 
             'loginPC' => $this->loginPC,
-            'impresoraDefault' => $this->impresoraDefault,
-            'impresora2' => $this->impresora2,
+            'ImpresoraDefault' => $this->ImpresoraDefault,
+            'Impresora2' => $this->Impresora2,
 
-            'IdTipoComprobante' => $this->IdTipoComprobante,
+            'idTipoComprobante' => $this->idTipoComprobante,
 
-            'serieImpresoraDefault' => $this->serieImpresoraDefault,
-            'serieImpresora2' => $this->serieImpresora2,
+            'SerieImpresoraDefault' => $this->SerieImpresoraDefault,
+            'SerieImpresora2' => $this->SerieImpresora2,
 
         ];
     }

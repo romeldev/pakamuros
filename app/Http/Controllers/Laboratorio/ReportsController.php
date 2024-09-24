@@ -191,7 +191,6 @@ class ReportsController extends Controller
     }
     public function examenesByPaciente(Request $request)
     {
-
         $user = Auth::user();
         $id_atencion       = $request->id_atencion;
         $apellidos_nombres = $request->apellidos_nombres;

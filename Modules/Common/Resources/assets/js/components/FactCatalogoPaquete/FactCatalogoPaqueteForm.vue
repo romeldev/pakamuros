@@ -15,7 +15,7 @@
                             <!-- Codigo -->
                             <v-col cols="3">
                                 <v-text-field dense outlined
-                                    label="Codigo"
+                                    label="Codigo del Paquete"
                                     v-model="form.Codigo"
                                     hide-details="auto"
                                     :error="form.errors.has('Codigo')"
@@ -28,7 +28,7 @@
                             <!-- Nombre -->
                             <v-col >
                                 <v-text-field dense outlined
-                                    label="Nombre Fact Paquete"
+                                    label="Nombre del Paquete"
                                     v-model="form.Descripcion"
                                     hide-details="auto"
                                     :error="form.errors.has('Descripcion')"
@@ -183,7 +183,7 @@ export default {
             Detalles: [],
 
             idTipoFinanciamiento: 1, //tabla 01
-            FechaCreacion: null, //TABLA 01
+            // FechaCreacion: null, //TABLA 01
             idUsuario: null,
             idEstado: -1,
             TipoPaquete: 2,
@@ -361,7 +361,7 @@ export default {
         handleBuscarInsumo(item) {
             // Verificar si el insumo ya está en el array Detalles
             const existe = this.form.Detalles.some(detalle =>
-                detalle.idProducto === item.idProducto
+                detalle.nombreProducto === item.nombreProducto
             );
 
             // Si el insumo ya existe, mostrar un mensaje y no agregarlo
@@ -404,6 +404,10 @@ export default {
                 if (this.form.Descripcion && this.form.Descripcion.length > 100) {
                     this.$toast('error', 'El Nombre del Paquete debe tener menos de 100 caracteres.');
                     return; // Salir del método para evitar el envío del formulario
+                }
+                if ((this.isEdit || this.isCreate) && this.form.Detalles.length < 1) {
+                    this.$toast('error', 'Debes agregar Servicios o Insumos');
+                    return;
                 }
                 // Validación: verificar que todas las cantidades sean mayores que cero o sean nulas
                 for (const item of this.form.Detalles) {
