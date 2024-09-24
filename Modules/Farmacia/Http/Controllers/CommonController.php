@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
+use Log;
 use App\User;
 use App\Models\Servicio;
 use Illuminate\Http\Request;
@@ -304,7 +305,33 @@ class CommonController extends Controller
             return CatBienesInsumosResource::collection($data);
 
     }
-    public function getFarmTipos($request)
+
+
+    // public function insumos_filtro(Request $request)
+    // {
+    //     // Obtener los datos desde la tabla FactCatalogoBienesInsumos usando la clase CatalogoBienInsumo
+    //     $search = $request->input('query');
+    //     $results = Precio::where('Codigo', 'LIKE', "%$search%")->get();
+    //     return response()->json($results);
+
+
+
+    // }
+    public function insumos_filtro(Request $request)
+{
+    $search = $request->input('query');
+
+    if (empty($search)) {
+        return response()->json([]); // Devuelve un array vacío si no hay búsqueda
+    }
+
+    $results = Precio::where('Codigo', 'LIKE', "%$search%")->get();
+    return response()->json($results);
+}
+
+
+
+    public function getMetaSelectFormInsumos($request)
     {
         $data['tipos'] = TipoSalidaBienInsumo::displaySelect();
       

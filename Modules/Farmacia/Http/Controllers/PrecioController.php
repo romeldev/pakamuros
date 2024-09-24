@@ -10,6 +10,8 @@ use Modules\Farmacia\Models\Almacen;
 use Modules\Farmacia\Http\Resources\DependenciaResource;
 use Modules\Farmacia\Http\Resources\CatBienesInsumosResource;
 use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Http\Resources\HisPrecioResource;
+use Modules\Farmacia\Models\farmHistPrecio;
 
 class PrecioController extends Controller
 {
@@ -37,13 +39,11 @@ class PrecioController extends Controller
     {
         DB::beginTransaction();
         try {
-            $precio = (new Precio())->saveData($request);
-
-         
+            $precio = (new farmHistPrecio())->saveData($request);
             // dd($programacion->toArray());
             // return new ProgramacionResource($programacion);
             DB::commit();
-            return new CatBienesInsumosResource($precio);
+            return new HisPrecioResource($precio);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
