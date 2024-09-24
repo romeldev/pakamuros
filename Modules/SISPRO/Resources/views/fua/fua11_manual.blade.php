@@ -16,7 +16,7 @@
         <td colspan="1" width="5%"></td>
     </tr>
     <tr>
-        <td colspan="10" class="bbrl bt bold dark" style='font-weight: bold !important; '>
+        <td colspan="10" class="bbrl bt bold dark" style=' font-size: 6.3pt; font-weight: bold !important;' >
             DISPOSITIVOS MÉDICOS / PRODUCTOS SANITARIOS
         </td>
     </tr>

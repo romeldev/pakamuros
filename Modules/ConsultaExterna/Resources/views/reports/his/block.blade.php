@@ -107,6 +107,8 @@
     <td class="custom-font " >{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark custom-font">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
+
+
 <tr>
     <?php $detalle = $_detalles->get(1); ?>
     <td class="nb">&nbsp;</td>
@@ -142,6 +144,7 @@
     <td class="custom-font " > {{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark custom-font">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
+
 <tr>
     <?php $detalle = $_detalles->get(2); ?>
     <td class="nb">&nbsp;</td>
@@ -247,6 +250,7 @@
     <td class="custom-font ">{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark custom-font">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
+
 <tr>
     <?php $detalle = $_detalles->get(5); ?>
     <td class="nb">&nbsp;</td>

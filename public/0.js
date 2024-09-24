@@ -1,5 +1,6 @@
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[0],{
 
+<<<<<<< HEAD
 /***/ "./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue":
 /*!*****************************************************************************************************!*\
   !*** ./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue ***!
@@ -87,6 +88,8 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+=======
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
 /***/ "./Modules/Common/Resources/assets/js/components/GestionCama/Cama.vue":
 /*!****************************************************************************!*\
   !*** ./Modules/Common/Resources/assets/js/components/GestionCama/Cama.vue ***!
@@ -363,6 +366,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue?vue&type=script&lang=js&":
 /*!**************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue?vue&type=script&lang=js& ***!
@@ -563,6 +567,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
+=======
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Common/Resources/assets/js/components/GestionCama/Cama.vue?vue&type=script&lang=js&":
 /*!*************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Common/Resources/assets/js/components/GestionCama/Cama.vue?vue&type=script&lang=js& ***!
@@ -1725,7 +1731,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_Tools_ZoomPicker_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/Tools/ZoomPicker.vue */ "./resources/js/components/Tools/ZoomPicker.vue");
 /* harmony import */ var _components_Tools_ClearCache_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/Tools/ClearCache.vue */ "./resources/js/components/Tools/ClearCache.vue");
 /* harmony import */ var _components_Tools_ModoTema_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/Tools/ModoTema.vue */ "./resources/js/components/Tools/ModoTema.vue");
+<<<<<<< HEAD
 /* harmony import */ var _moduleArchivo_components_reportarPaciente_ReportarPaciente_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @moduleArchivo/components/reportarPaciente/ReportarPaciente.vue */ "./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue");
+=======
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -1736,14 +1745,21 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ["rightDrawer", "right"],
   components: {
     ZoomPicker: _components_Tools_ZoomPicker_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     ClearCache: _components_Tools_ClearCache_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+<<<<<<< HEAD
     ModoTema: _components_Tools_ModoTema_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
     ReportarPaciente: _moduleArchivo_components_reportarPaciente_ReportarPaciente_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
+=======
+    ModoTema: _components_Tools_ModoTema_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
   },
   data: function data() {
     return {
@@ -1857,6 +1873,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue?vue&type=template&id=461686b0&scoped=true&":
 /*!************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue?vue&type=template&id=461686b0&scoped=true& ***!
@@ -2052,6 +2069,8 @@ render._withStripped = true;
 
 /***/ }),
 
+=======
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Common/Resources/assets/js/components/GestionCama/Cama.vue?vue&type=template&id=f3b4d5e6&":
 /*!***********************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Common/Resources/assets/js/components/GestionCama/Cama.vue?vue&type=template&id=f3b4d5e6& ***!
@@ -3620,6 +3639,7 @@ var render = function render() {
     }
   }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-magnify")]), _vm._v("\n                Colegio Médico\n            ")], 1), _vm._v(" "), _c("ConsultaColegioMedico", {
     ref: "ConsultaColegioMedico"
+<<<<<<< HEAD
   })], 1), _vm._v(" "), _vm.$canItem("FuaObservaciones", "Agregar") ? _c("v-list-item", {
     on: {
       click: function click($event) {
@@ -3630,6 +3650,9 @@ var render = function render() {
   }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-account-search")]), _vm._v("\n                Reportar Paciente\n            ")], 1), _vm._v(" "), _c("ReportarPaciente", {
     ref: "ReportarPaciente"
   })], 1) : _vm._e()], 1)], 1);
+=======
+  })], 1)], 1)], 1);
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -3710,6 +3733,7 @@ render._withStripped = true;
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue?vue&type=style&index=0&id=461686b0&scoped=true&lang=css&":
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue?vue&type=style&index=0&id=461686b0&scoped=true&lang=css& ***!
@@ -3729,6 +3753,8 @@ exports.push([module.i, "\n.text-center-header th[data-v-461686b0] {\n    text-a
 
 /***/ }),
 
+=======
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Clock.vue?vue&type=style&index=0&id=6693475a&scoped=true&lang=css&":
 /*!********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Clock.vue?vue&type=style&index=0&id=6693475a&scoped=true&lang=css& ***!
@@ -3805,6 +3831,7 @@ exports.push([module.i, "\n.sin-notificaciones[data-v-5ee70f34]{\r\n   backgroun
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue?vue&type=style&index=0&id=461686b0&scoped=true&lang=css&":
 /*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/reportarPaciente/ReportarPaciente.vue?vue&type=style&index=0&id=461686b0&scoped=true&lang=css& ***!
@@ -3835,6 +3862,8 @@ if(false) {}
 
 /***/ }),
 
+=======
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Clock.vue?vue&type=style&index=0&id=6693475a&scoped=true&lang=css&":
 /*!************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Clock.vue?vue&type=style&index=0&id=6693475a&scoped=true&lang=css& ***!

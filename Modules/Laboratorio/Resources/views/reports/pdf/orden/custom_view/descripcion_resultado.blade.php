@@ -31,13 +31,16 @@
     <table class="mt-10" style="border: none!important;" width="100%">
         <thead>
             <tr>
-                @if ($plantilla->HoraTomaPrueba != null && $plantilla->FechaTomaPrueba != null && $plantilla->child)
-                    <th colspan="2" class="border-top-bottom text-left">
-                        <div>Fecha y hora de toma de prueba:
-                            {{ $plantilla->FechaTomaPrueba . '  ' . date('h:i A', strtotime($plantilla->HoraTomaPrueba)) }}
-                        </div>
-                    </th>
-                @endif
+                <th colspan="2" class="border-top-bottom text-left">
+                    <div>Fecha y hora de toma de prueba:
+                        @if ($examen->FechaTomaPrueba && $examen->child)
+                            {{ $examen->FechaTomaPrueba }}
+                        @endif
+                        @if ($examen->HoraTomaPrueba && $examen->child)
+                            {{ date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
+                        @endif
+                    </div>
+                </th>
                 @if ($plantilla->TipoMuestra && $plantilla->child)
                     <th colspan="2" class="border-top-bottom text-left">
                         <div>Tipo de muestra:
@@ -97,7 +100,7 @@
                         <th colspan="2" class="border-top-bottom text-left">
                             @if ($plantilla->FechaVerificacion != null)
                                 <div>
-                                    {{ 'VERIFICADO EL: ' . $plantilla->FechaVerificacion}}
+                                    {{ 'VERIFICADO EL: ' . $plantilla->FechaVerificacion }}
                                 </div>
                             @endif
                         </th>
@@ -119,13 +122,16 @@
                                     </th>
                                 </tr>
                                 <tr>
-                                    @if ($subexamen->HoraTomaPrueba != null && $subexamen->FechaTomaPrueba != null && $subexamen->child)
-                                        <th colspan="2" class="border-top-bottom  text-left">
-                                            <div>Fecha y hora de toma de prueba:
-                                                {{ $subexamen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($subexamen->HoraTomaPrueba)) }}
-                                            </div>
-                                        </th>
-                                    @endif
+                                    <th colspan="2" class="border-top-bottom  text-left">
+                                        <div>Fecha y hora de toma de prueba:
+                                            @if ($subexamen->FechaTomaPrueba && $subexamen->child)
+                                                {{ $subexamen->FechaTomaPrueba }}
+                                            @endif
+                                            @if ($subexamen->HoraTomaPrueba && $subexamen->child)
+                                                {{ date('h:i A', strtotime($subexamen->HoraTomaPrueba)) }}
+                                            @endif
+                                        </div>
+                                    </th>
                                     @if ($subexamen->TipoMuestra && $subexamen->child)
                                         <th colspan="2" class="border-top-bottom  text-left">
                                             <div>Tipo de muestra:
@@ -185,7 +191,7 @@
                                         <th colspan="2" class="border-top-bottom  text-left">
                                             @if ($subexamen->FechaVerificacion != null)
                                                 <div>
-                                                    {{ 'VERIFICADO EL: ' . $subexamen->FechaVerificacion}}
+                                                    {{ 'VERIFICADO EL: ' . $subexamen->FechaVerificacion }}
                                                 </div>
                                             @endif
                                         </th>

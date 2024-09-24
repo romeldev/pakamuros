@@ -57,7 +57,7 @@
         <td colspan="14" class="bbrl bold dark bt">ATIVIDADES PREVENTIVAS Y OTROS</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">PESO (Kg)</td>
+        <td colspan="1" class="bbrl bold dark;">PESO (Kg)</td>
         <td colspan="1" class="bbr">{{ $peso }}</td>
         <td colspan="3" class="bbr bold dark">TALLA (cm)</td>
         <td colspan="1" class="bbr">{{ $talla }}</td>

@@ -55,38 +55,38 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::post('paciente/buscar', 'PacienteController@buscar');
         Route::post('paciente/buscar-param', 'PacienteController@buscarParam');
         Route::post('paciente/listar-all-select', 'PacienteController@listAllSelect');
-        Route::post('medico/listar', 'MedicoController@listar');
-        Route::post('diagnostico/buscar', 'DiagnosticoController@buscar');
-        Route::post('personal/listar-select', 'PersonalController@listarSelect');
-        Route::post('personal/listar-all-select', 'PersonalController@listarAllSelect');
-        Route::post('personal/', 'PersonalController@index');
-        Route::post('personal/store', 'PersonalController@store');
-        Route::post('personal/update', 'PersonalController@update');
+        // Route::post('medico/listar', 'MedicoController@listar');
+        // Route::post('diagnostico/buscar', 'DiagnosticoController@buscar');
+        // Route::post('personal/listar-select', 'PersonalController@listarSelect');
+        // Route::post('personal/listar-all-select', 'PersonalController@listarAllSelect');
+        // Route::post('personal/', 'PersonalController@index');
+        // Route::post('personal/store', 'PersonalController@store');
+        // Route::post('personal/update', 'PersonalController@update');
         //Tipos Financiamiento
-        Route::post('tipos-financiamiento/listar-select', 'TipoFinanciamientoController@listarSelect');
-        //Fuentes Financiamiento
-        Route::post('fuentes-financiamiento/listar-select', 'FuenteFinanciamientoController@listarSelect');
+        // Route::post('tipos-financiamiento/listar-select', 'TipoFinanciamientoController@listarSelect');
+        // //Fuentes Financiamiento
+        // Route::post('fuentes-financiamiento/listar-select', 'FuenteFinanciamientoController@listarSelect');
 
         Route::post('procedencias/listar-select', 'ProcedenciaController@listarSelect');
         Route::post('procedencias/listar-por-id-servicio', 'ProcedenciaController@buscarPorIdServicio');
-        Route::post('servicios/listar', 'ServicioController@listar');
-        Route::post('servicios/listar-por-procedencia-select', 'ServicioController@listarPorIdProcedenciaSelect');
-        Route::post('tipos-sexo/listar-select', 'TipoSexoController@listarSelect');
+        // Route::post('servicios/listar', 'ServicioController@listar');
+        // Route::post('servicios/listar-por-procedencia-select', 'ServicioController@listarPorIdProcedenciaSelect');
+        // Route::post('tipos-sexo/listar-select', 'TipoSexoController@listarSelect');
         //Plantillas de examen
-        Route::post('examen-plantillas/', 'ExamenPlantillaController@index');
-        Route::post('examen-plantillas/listar-select', 'ExamenPlantillaController@listarSelect');
-        Route::post('examen-plantillas/listar-padres-select', 'ExamenPlantillaController@listarPadreSelect');
-        Route::post('examen-plantillas/store', 'ExamenPlantillaController@store');
-        Route::post('examen-plantillas/update', 'ExamenPlantillaController@update');
-        Route::post('examen-plantillas/sincronizarItems', 'ExamenPlantillaController@sincronizarItems');
+        // Route::post('examen-plantillas/', 'ExamenPlantillaController@index');
+        // Route::post('examen-plantillas/listar-select', 'ExamenPlantillaController@listarSelect');
+        // Route::post('examen-plantillas/listar-padres-select', 'ExamenPlantillaController@listarPadreSelect');
+        // Route::post('examen-plantillas/store', 'ExamenPlantillaController@store');
+        // Route::post('examen-plantillas/update', 'ExamenPlantillaController@update');
+        // Route::post('examen-plantillas/sincronizarItems', 'ExamenPlantillaController@sincronizarItems');
         //Items de plantilla de examen
-        Route::post('prueba', 'PruebaController@index');
-        Route::post('prueba/listar-por-id-examen-plantilla-select', 'PruebaController@listarPorIdExamenplantilla');
-        Route::post('prueba/store', 'PruebaController@store');
-        Route::post('prueba/update', 'PruebaController@update');
+        // Route::post('prueba', 'PruebaController@index');
+        // Route::post('prueba/listar-por-id-examen-plantilla-select', 'PruebaController@listarPorIdExamenplantilla');
+        // Route::post('prueba/store', 'PruebaController@store');
+        // Route::post('prueba/update', 'PruebaController@update');
         //Atenciones
-        Route::post('atenciones/buscar-por-id-paciente', 'AtencionController@buscarPorPacienteId');
-        Route::get('atenciones/buscar-por-id-paciente', 'AtencionController@buscarPorPacienteId');
+        // Route::post('atenciones/buscar-por-id-paciente', 'AtencionController@buscarPorPacienteId');
+        // Route::get('atenciones/buscar-por-id-paciente', 'AtencionController@buscarPorPacienteId');
         //Route::get('atenciones/buscar-por-id-paciente', 'AtencionController@probar');
     });
     Route::group(['prefix' => 'sis', 'namespace' => 'SSis'], function () {

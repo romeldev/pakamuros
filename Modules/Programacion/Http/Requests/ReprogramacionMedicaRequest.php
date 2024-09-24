@@ -9,6 +9,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmMovimientoVenta;
+use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Programacion\Models\Consultorio;
 use Modules\Programacion\Models\Medico;
 
@@ -79,7 +80,7 @@ class ReprogramacionMedicaRequest extends FormRequest
                     if($consumos>0) break;
                     $atencion = $cita->atencion;
                     $atencionCe = $atencion->atencionCe;
-                    $ordenLab = OrdenLaboratorio::where('id_atencion', $atencion->IdCuentaAtencion)->first();
+                    $ordenLab = Orden::where('id_atencion', $atencion->IdCuentaAtencion)->first();
                    // $ordenBien = FactOrdenBien::where('idCuentaAtencion', $atencion->IdCuentaAtencion)->first();
                    // $movVentas = FarmMovimientoVenta::where('idCuentaAtencion', $atencion->IdCuentaAtencion)->first();                    
                     //dd($movVentas->toArray());                    
