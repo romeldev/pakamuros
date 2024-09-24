@@ -75,7 +75,7 @@
 import { mapActions, mapState } from "vuex";
 export default {
     data: () => ({
-        title: 'CAPTACIÓN',
+        title: 'RESUMEN',
     }),
     computed: {
         ...mapState({

@@ -16,7 +16,8 @@
 
                     <v-icon dark>{{ registro.Seguimiento.IdSexo == 1 ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
 
-                    <span class="mr-3">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}` }}</span>
+                    <span class="mr-3">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
+                        }}</span>
 
                     <span class="mr-3">({{ registro.Atencion.TipoFinanciamiento }})</span>
 
@@ -32,10 +33,10 @@
                 </v-col>
             </v-row>
         </v-card-subtitle>
-        <v-bottom-navigation dense v-model="btnNav" color="primary">
+        <v-bottom-navigation dense v-model="btnNav" color="purple">
             <template v-for="(menu, key ) in menus">
                 <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`" @click="navigateTo(menu.path)"
-                    :disabled="canNavEpidemio === false">
+                    :disabled="altered">
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn>
@@ -57,15 +58,15 @@
 </template>
 
 <script>
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapState, mapGetters } from "vuex";
 export default {
     data: () => ({
         btnNav: null,
         canNavEpidemio: true,
         prevRoute: null,
-        menus: [
+        menusRaw: [
             { text: 'Resumen', path: 'epi.diabetes.resumen', icon: 'mdi-card-account-details-outline' },
-            { text: 'Control', path: 'epi.diabetes.control', icon: 'mdi-clipboard-text-outline' },
+            { text: 'Control', path: 'epi.diabetes.captacion', icon: 'mdi-clipboard-text-outline' },
             { text: 'Laboratorio', path: 'epi.diabetes.laboratorio', icon: 'mdi-flask-outline' },
             { text: 'Comorbilidades', path: 'epi.diabetes.comorbilidades', icon: 'mdi-loupe' },
             { text: 'Complicaciones', path: 'epi.diabetes.complicaciones', icon: 'mdi-alert-outline' },
@@ -76,7 +77,20 @@ export default {
     computed: {
         ...mapState({
             registro: state => state.epidemio.diabetes.form || [],
-        })
+        }),
+        ...mapGetters({
+            altered: 'epidemio/diabetes/altered',
+        }),
+        menus() {
+            let esControl = this.registro.Seguimiento.EsControl;
+            if (esControl) return this.menusRaw;
+            return this.menusRaw.map(menu => {
+                if (menu.path === 'epi.diabetes.captacion') {
+                    return { ...menu, text: 'Captación' }
+                }
+                return menu;
+            });
+        }
     },
     beforeRouteEnter(to, from, next) {
         next((vm) => {
@@ -84,12 +98,16 @@ export default {
         });
     },
     mounted() {
+        this.getMaestras()
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
     },
     methods: {
+        ...mapActions({
+            getMaestras: "epidemio/diabetes/FETCH_MAESTRAS",
+        }),
         back() {
-           this.isNull(this.prevRoute?.name)
+            this.isNull(this.prevRoute?.name)
                 ? this.$router.push({ name: "epi.diabetes" })
                 : this.$router.back();
         },

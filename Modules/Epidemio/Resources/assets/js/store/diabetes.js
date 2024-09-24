@@ -4,6 +4,7 @@ export default {
     state: () => ({
         meta: new Object(),
         diabetesLoaded: false,
+        dataOriginal: null,
         form: new Form({
             IdCuentaAtencion: null,
             Atencion: new Object(),
@@ -135,6 +136,11 @@ export default {
             }
         })
     }),
+    getters: {
+        altered: state => {
+            return state.dataOriginal != JSON.stringify(state.form.data());
+        }
+    },
     mutations: {
         SET_MAESTRAS(state, value) {
             state.meta = value;
@@ -183,6 +189,7 @@ export default {
                 let { data } = await state.form.get(`/epidemio/diabetes/${IdRegistro}`);
                 state.form.fill(data);
                 state.diabetesLoaded = true;
+                dispatch('resetDataOriginal');
             } catch (error) {
                 let { COMMON } = providers;
                 console.error(COMMON.http_msg(error));
@@ -199,6 +206,9 @@ export default {
             state.form.reset();
             state.form.clear();
             state.diabetesLoaded = false;
+        },
+        resetDataOriginal({ state }) {
+            state.dataOriginal = JSON.stringify(state.form.data());
         }
 
     }

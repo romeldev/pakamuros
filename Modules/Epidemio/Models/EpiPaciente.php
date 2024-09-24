@@ -63,4 +63,14 @@ class EpiPaciente extends Paciente
         return $this->hasMany(Seguimiento::class, 'IdPaciente', 'IdPaciente')->where('EsControl', 0);
     }
 
+    public function getTiempoEnfermedadAttribute()
+    {
+        $atencion = $this->cuentaDetectoDiabetes;
+        if (!$atencion) return [null, null];
+        $fecha = $atencion->FechaIngreso;
+        $hoy = Carbon::now();
+        $interval = $fecha->diff($hoy);
+        return [$interval->y, $interval->m];
+    }
+
 }

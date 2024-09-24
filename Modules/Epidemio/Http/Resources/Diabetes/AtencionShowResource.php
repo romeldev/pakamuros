@@ -29,7 +29,7 @@ class AtencionShowResource extends JsonResource
             'Paciente' => new PacienteShowResource($this->EpiPaciente),
             'Triaje' => new TriajeCeResource($this->Atencion->AtencionCe),
             //calculados
-            'TiempoEnfermedad' => $this->tiempoEnfermedad(),
+            'TiempoEnfermedad' => $this->EpiPaciente->TiempoEnfermedad,
             'CEPorDiabetes12Meses' => $this->EpiPaciente->cePorDiabetes12Meses->count(),
             'HospPorDiabetes12Meses' => $this->EpiPaciente->hospPorDiabetes12Meses->count(),
             'Laboratorio' => $this->laboratorio(),

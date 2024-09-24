@@ -3,6 +3,8 @@
 namespace Modules\Epidemio\Http\Controllers;
 
 use App\Models\Admision\TipoDocIdentidad;
+use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\GradoInstruccion;
 use Illuminate\Http\Request;
@@ -15,6 +17,12 @@ use Modules\Epidemio\Models\Diabetes\TipoSeguro;
 use App\SIGH\Models\Maestra\Pais;
 use Modules\Common\Models\HisColegio;
 use Modules\Common\Models\Parametro;
+use Modules\Epidemio\Models\Diabetes\ConfigComorbilidad;
+use Modules\Epidemio\Models\Diabetes\ConfigComplicacion;
+use Modules\Epidemio\Models\Diabetes\ConfigLab;
+use Modules\Epidemio\Models\Diabetes\ConfigTratamiento;
+use Modules\Epidemio\Models\EpiCuentaAtencion;
+use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Maestro\Models\TipoSexo;
 
 class CommonController extends Controller
@@ -32,7 +40,8 @@ class CommonController extends Controller
     }
 
 
-    public function diabetesMeta(){
+    public function diabetesMeta()
+    {
         $meta['EESS'] = Parametro::findKey('DATOS_GENERALES.CODIGO');
         $meta['Sexos'] = TipoSexo::DisplaySelect();
         $meta['Paises'] = Pais::DisplaySelect();
@@ -56,5 +65,147 @@ class CommonController extends Controller
         return response()->json($departamentos);
     }
 
+    public function diabetesCaptacionByCuenta(Request $request)
+    {
+        $cuenta = EpiCuentaAtencion::find($request->IdCuenta);
+        $data = [
+            'Peso' => $cuenta->Atencion->AtencionCe->TriajePeso,
+            'Talla' => $cuenta->Atencion->AtencionCe->TriajeTalla,
+            'Presion' => $cuenta->Atencion->AtencionCe->TriajePresion,
+            'PerimetroCintura' => $cuenta->Atencion->AtencionCe->TriajePab,
+            'IdTipoEdad' => $cuenta->Atencion->IdTipoEdad,
+            'Edad' => $cuenta->Atencion->Edad,
+            'IdTipoSexo' => $cuenta->EpiPaciente->IdTipoSexo,
+            'TiempoEnfAnios' => $cuenta->EpiPaciente->TiempoEnfermedad[0] ?? 0,
+            'TiempoEnfMeses' => $cuenta->EpiPaciente->TiempoEnfermedad[1] ?? 0,
+            'NroConsultas' => $cuenta->EpiPaciente->cePorDiabetes12Meses->count(),
+            'NroHosp' => $cuenta->EpiPaciente->hospPorDiabetes12Meses->count(),
+        ];
+        return response()->json($data);
+    }
 
+    public function diabetesLaboratorioByCuenta(Request $request)
+    {
+        $cuenta = EpiCuentaAtencion::find($request->IdCuenta);
+        $values = [];
+        $configsLab = ConfigLab::all();
+        $codigos = $configsLab->pluck('Codigo');
+        $ordenesLab = Orden::query()
+            ->where('IdPaciente', $cuenta->IdPaciente)
+            ->whereHas('Examenes', function ($query) use ($codigos) {
+                $query->whereHas('Plantilla', function ($query) use ($codigos) {
+                    $query->whereIn('codigo', $codigos->toArray());
+                });
+            })
+            ->with(['Examenes' => function ($query) use ($codigos) {
+                $query->whereHas('Plantilla', function ($query) use ($codigos) {
+                    $query->whereIn('codigo', $codigos->toArray());
+                })->with(['Pruebas', 'Plantilla']);
+            }])
+            ->get();
+
+        foreach ($ordenesLab as $value) {
+            foreach ($value->Examenes as $examen) {
+                $config = $configsLab->where('Codigo', $examen->Plantilla->codigo)->first();
+                if (!$config)  continue;
+                foreach ($examen->Pruebas as $prueba) {
+                    $values[$config->Parametro] = $prueba->Resultado;
+                    continue;
+                }
+            }
+        }
+        return response()->json($values);
+    }
+
+    public function diabetesComorbilidadByCuenta(Request $request)
+    {
+        $cuenta = EpiCuentaAtencion::find($request->IdCuenta);
+        $values = array();
+        $configs = ConfigComorbilidad::all();
+        $codigos = $configs->pluck('Codigo')->toArray();
+        $codigos = array_reduce($codigos, 'array_merge', array());
+        $diagnosticos = AtencionDiagnostico::query()
+            ->with(['diagnostico'])
+            ->whereHas('atencion', function ($query) use ($cuenta) {
+                $query->where('IdPaciente', $cuenta->IdPaciente);
+            })
+            ->whereHas('diagnostico', function ($query) use ($codigos) {
+                $query->whereIn('CodigoCIE10', $codigos);
+            })
+            ->whereHas('subClasificacionDx', function ($query) use ($codigos) {
+                $query->where('Codigo', 'D');
+            })
+            ->get();
+        foreach ($configs as $config) {
+            $values[$config->Parametro] = null;
+            $temps = $diagnosticos->filter(function ($item) use ($config) {
+                return  in_array(trim($item->diagnostico->CodigoCIE10), $config->Codigo);
+            });
+            if ($temps->count() == 0) continue;
+            $values[$config->Parametro] = 1;
+        }
+        return response()->json($values);
+    }
+
+    public function diabetesComplicacionByCuenta(Request $request)
+    {
+        $cuenta = EpiCuentaAtencion::find($request->IdCuenta);
+        $values = array();
+        $configs = ConfigComplicacion::all();
+        $codigos = $configs->pluck('Codigo')->toArray();
+        $codigos = array_reduce($codigos, 'array_merge', array());
+        $diagnosticos = AtencionDiagnostico::query()
+            ->with(['diagnostico'])
+            ->whereHas('atencion', function ($query) use ($cuenta) {
+                $query->where('IdPaciente', $cuenta->IdPaciente);
+            })
+            ->whereHas('diagnostico', function ($query) use ($codigos) {
+                $query->whereIn('CodigoCIE10', $codigos);
+            })
+            ->whereHas('subClasificacionDx', function ($query) use ($codigos) {
+                $query->where('Codigo', 'D');
+            })
+            ->get();
+        foreach ($configs as $config) {
+            $values[$config->Parametro] = null;
+            $temps = $diagnosticos->filter(function ($item) use ($config) {
+                return  in_array(trim($item->diagnostico->CodigoCIE10), $config->Codigo);
+            });
+            if ($temps->count() == 0) continue;
+            $values[$config->Parametro] = 1;
+        }
+        return response()->json($values);
+    }
+
+    public function diabetesTratamientoByCuenta(Request $request)
+    {
+        $cuenta = EpiCuentaAtencion::find($request->IdCuenta);
+        $values = array();
+        $configs = ConfigTratamiento::all();
+        $codigos = $configs->pluck('Codigo')->toArray();
+        $codigos = array_reduce($codigos, 'array_merge', array());
+        $recetas = RecetaFarm::query()
+            ->with(['detalles.item'])
+            ->whereHas('atencion', function ($query) use ($cuenta) {
+                $query->where('IdPaciente', $cuenta->IdPaciente);
+            })
+            ->whereHas('detalles', function ($query) use ($codigos) {
+                $query->whereHas('item', function ($query) use ($codigos) {
+                    $query->whereIn('Codigo', $codigos);
+                });
+            })
+            ->get();
+        foreach ($configs as $config) {
+            $values[$config->Parametro] = null;
+            $temps = $recetas->filter(function ($item) use ($config) {
+                $exits = $item->detalles->filter(function ($detalle) use ($config) {
+                    return in_array(trim($detalle->item->Codigo), $config->Codigo);
+                });
+                return $exits->count() > 0;
+            });
+            if ($temps->count() == 0) continue;
+            $values[$config->Parametro] = 1;
+        }
+        return response()->json($values);
+    }
 }
