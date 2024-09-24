@@ -86,7 +86,7 @@ export default {
         apiUrl: "/epidemio/diabetes",
         title: "EPIDEMIOLOGÍA-DIABETES",
         icon: "mdi-clipboard-arrow-up-outline",
-        permissions: "NS",
+        permissions: "Diabetes",
         form: new Form({
             almacenId: null,
             conceptoId: null,

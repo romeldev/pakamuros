@@ -64,7 +64,7 @@
 
         </v-card-text>
         <v-card-actions>
-            <v-btn color="error" outlined @click="fetchCuenta" :loading="busy" :disabled="readonly">
+            <v-btn color="error" outlined @click="fetchCuenta" :loading="busy">
                 <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
                 CONSULTAR DATOS DE CUENTA
             </v-btn>
@@ -77,12 +77,9 @@
 </template>
 
 <script>
-import { mapState, mapActions } from "vuex";
+import { mapState, mapActions, mapGetters } from "vuex";
 import { Errors } from 'vform';
 export default {
-    props: {
-        readonly: { type: Boolean, default: false, },
-    },
     data() {
         return {
             busy: false,
@@ -108,6 +105,19 @@ export default {
             control: state => state.epidemio.diabetes.form.Seguimiento.EsControl,
             errors: state => state.epidemio.diabetes.form.errors || new Errors(),
         }),
+        ...mapGetters({
+            altered: 'epidemio/diabetes/altered',
+        }),
+        canEdit() {
+            return this.$can('Diabetes', 'E')
+        },
+        canCreate() {
+            return this.$can('Diabetes', 'C')
+        },
+        readonly() {
+            // console.log({ busy: this.busy, canEdit: this.canEdit, canCreate: this.canCreate })
+            return this.busy || !this.canEdit || !this.canCreate
+        },
 
         edadDias() {
             let tipoEdad = this.data.IdTipoEdad

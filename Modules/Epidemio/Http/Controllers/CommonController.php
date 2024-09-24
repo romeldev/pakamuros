@@ -208,4 +208,13 @@ class CommonController extends Controller
         }
         return response()->json($values);
     }
+
+    public function diabetesAprobacionByCuenta(Request $request){
+        $cuenta = EpiCuentaAtencion::find($request->IdCuenta);
+        $data = [
+            'IdMedicoTratante' => $cuenta->Atencion->MedicoIngreso->IdMedico,
+            'CmpMedicoTratante' => $cuenta->Atencion->MedicoIngreso->Colegiatura,
+        ];
+        return response()->json($data);
+    }
 }
