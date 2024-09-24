@@ -62,6 +62,10 @@
                             </v-btn>
                         </template>
                     </CDataActionsDial>
+                    <v-btn fab x-small icon color="purple" @click="openRegistro(item)"
+                        :disabled="!($can(permissions, 'C') || $can(permissions, 'E'))">
+                        <v-icon>mdi-play </v-icon>
+                    </v-btn>
                 </template>
             </CDataTable>
             <CPrintTicket ref="PrintTicket" />
@@ -192,7 +196,10 @@ export default {
                     this.$refs.dataTable.records.splice(foundIndex, 1, registro)
                 }
             }
-        }
+        },
+        openRegistro(item) {
+            this.$router.push({ name: 'epi.diabetes.resumen', params: { id: item.IdSeguimiento } })
+        },
     },
 };
 </script>

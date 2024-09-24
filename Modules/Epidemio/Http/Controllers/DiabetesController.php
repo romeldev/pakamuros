@@ -37,6 +37,7 @@ class DiabetesController extends Controller
     public function show(Seguimiento $diabetes)
     {
         $diabetes->load([
+            'Atencion.Cuenta.Estado',
             'Captacion',
             'Laboratorio',
             'Comorbilidad',

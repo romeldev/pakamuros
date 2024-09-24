@@ -6,6 +6,7 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\GradoInstruccion;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Parametro;
 use Modules\Epidemio\Events\SaveDiabetesEvent;
@@ -60,6 +61,11 @@ class Seguimiento extends ModelBase
         return $this->hasOne(Captacion::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
     }
 
+    public function gradoInstruccion()
+    {
+        return $this->belongsTo(GradoInstruccion::class, 'IdGradoInstruccion')->withDefault();
+    }
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente')->withDefault();
@@ -67,7 +73,7 @@ class Seguimiento extends ModelBase
 
     public function atencion()
     {
-        return $this->belongsTo(Atencion::class, 'IdAtencion')->withDefault();
+        return $this->belongsTo(Atencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->withDefault();
     }
 
     public function laboratorio()
@@ -98,6 +104,10 @@ class Seguimiento extends ModelBase
     public function seguimientos()
     {
         return $this->hasMany(Seguimiento::class, 'IdPaciente', 'IdPaciente')->where('IdSeguimiento', '!=', $this->IdSeguimiento);
+    }
+
+    public function tipoSeguro(){
+        return $this->belongsTo(TipoSeguro::class, 'IdTipoSeguro')->withDefault();
     }
 
     public function distrito()
@@ -265,7 +275,7 @@ class Seguimiento extends ModelBase
         ])->post($url, $data);
 
         $dataResp = $resp->json();
-        if(!isset($dataResp)){
+        if (!isset($dataResp)) {
             $this->ApiResponse = json_encode("Error en la respuesta del servidor CDC");
             $this->save();
             event(new SaveDiabetesEvent($this, 'U'));
@@ -386,7 +396,7 @@ class Seguimiento extends ModelBase
         ])->post($url, $data);
 
         $dataResp = $resp->json();
-        if(!isset($dataResp)){
+        if (!isset($dataResp)) {
             $this->ApiResponse = json_encode("Error en la respuesta del servidor CDC");
             $this->save();
             event(new SaveDiabetesEvent($this, 'U'));
