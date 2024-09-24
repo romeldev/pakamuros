@@ -12,7 +12,8 @@
     <table width="100%">
         <tr>
             <td width="10%" class="text-center">
-                <img src="{{ url('img/logo-minsa.png') }}" alt="" width="150px">
+                {{-- <img src="{{ url('img/logo-minsa.png') }}" alt="" width="150px"> --}}
+                <img src="{{imgInLine('img/logo-minsa.png')}}" alt="" width="150px">
             </td>
             <td class="text-center">
                 <span>FORMATO ICI</span> <br>
@@ -23,7 +24,8 @@
                 {{-- <span>EXISTEN: </span> <br> --}}
             </td>
             <td width="10%" class="text-center">
-                <img src="{{ url('img/logo-sismed.png') }}" alt="" width="150px">
+                {{-- <img src="{{ url('img/logo-sismed.png') }}" alt="" width="150px"> --}}
+                <img src="{{imgInLine('img/logo-sismed.png')}}" alt="" width="150px">
             </td>
         </tr>
     </table>

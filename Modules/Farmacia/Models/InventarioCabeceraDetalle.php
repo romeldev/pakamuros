@@ -17,6 +17,7 @@ class InventarioCabeceraDetalle  extends ModelSIGH
 
     protected $primaryKey = 'idInventario';
 
+
     protected $fillable = [
         'idCabeceraDetalle',
         'idInventario',

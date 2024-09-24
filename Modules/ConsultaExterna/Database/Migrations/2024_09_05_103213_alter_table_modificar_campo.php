@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateCajaTipoComprobanteTable extends Migration
+class AlterTableModificarCampo extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,10 @@ class CreateCajaTipoComprobanteTable extends Migration
      */
     public function up()
     {
-        Schema::create('caja_tipo_comprobante', function (Blueprint $table) {
-            $table->id();
-            $table->text('descripcion');
-            $table->timestamps();
+        Schema::table('atencionesCE', function (Blueprint $table) {
+            //
+            $table->bit('CondicionMaterna')->nullable()->change();
+
         });
     }
 
@@ -27,6 +27,9 @@ class CreateCajaTipoComprobanteTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('caja_tipo_comprobante');
+        Schema::table('atencionesCE', function (Blueprint $table) {
+            //
+            $table->dropColumn('CondicionMaterna');
+        });
     }
 }

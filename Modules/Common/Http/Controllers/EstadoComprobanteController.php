@@ -14,71 +14,64 @@ class EstadoComprobanteController extends Controller
     public function index(Request $request)
     {
         $data = EstadoComprobante::query()
-            ->when($request->descripcion, function ($query, $value) {
-                return $query->where('descripcion', 'like', "%$value%");
+            ->when($request->Descripcion, function ($query, $value) {
+                return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->orderBy('descripcion')
+            ->orderBy('IdEstadoComprobante')
             ->paginate($request->itemsPerPage?? 10);
 
         return EstadoComprobanteResource::collection($data);
     }
 
-
     public function store(EstadoComprobanteRequest $request)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
-            // Crea un nuevo modelo y guarda los datos
-            $EstadoComprobante = new EstadoComprobante();
-            $EstadoComprobante->saveData($request->descripcion);
-
-            DB::commit();
-            return new EstadoComprobanteResource($EstadoComprobante);
+            $estadocomprobante = new EstadoComprobante();
+            $estadocomprobante->Descripcion = $request->Descripcion;
+            $estadocomprobante->save();
+            // return new estadoComprobanteResource($estadocomprobante);
+            DB::connection('sigh')->commit();
+            return new EstadoComprobanteResource($estadocomprobante);
         } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json(['error' => $e->getMessage()], 500);
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function update(EstadoComprobanteRequest $request, EstadoComprobante $estadocomprobante)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try{
+            $estadocomprobante->Descripcion = $request->Descripcion;
+            $estadocomprobante->save();
+            DB::connection('sigh')->commit();
+            return new EstadoComprobanteResource($estadocomprobante);
+        }catch(\Exception $e){
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(),500);
         }
     }
 
 
-    public function update(Request $request, $idEstado)
+    public function show(EstadoComprobante $estadocomprobante)
     {
-        // Encuentra el registro por su ID
-        $EstadoComprobante = EstadoComprobante::find($idEstado);
-
-        if (!$EstadoComprobante) {
-            return response()->json(['error' => 'Registro no encontrado.'], 404);
-        }
-
-        // Actualiza los campos con los datos del request
-        $EstadoComprobante->descripcion = $request->input('descripcion');
-
-        // Guarda los cambios en la base de datos
-        $EstadoComprobante->save();
-
-        // Retorna una respuesta exitosa
-        return response()->json(['message' => 'Registro actualizado con éxito.', 'data' => $EstadoComprobante], 200);
+        return new EstadoComprobanteResource($estadocomprobante);
     }
-
-
-    public function show(EstadoComprobante $estadoComprobante)
-    {
-        return new EstadoComprobanteResource($estadoComprobante);
-    }
-
 
     public function destroy($id)
     {
+        DB::connection('sigh')->beginTransaction();
         try {
-            // Buscar el registro por ID
-            $deleted = EstadoComprobante::where('id', $id)->delete();
-
-            if ($deleted) {
-                return response()->json(['message' => 'Registro eliminado con éxito.'], 200);
-            } else {
-                return response()->json(['error' => 'Registro no encontrado o no se pudo eliminar.'], 404);
-            }
+            $estadocomprobante = EstadoComprobante::findOrFail($id);
+            // return response()->json(['deleted' => $deleted]);
+            $estadocomprobante->delete();
+            DB::connection('sigh')->commit();
+            return response()->json(['message' => 'Registro eliminado exitosamente'], 200);
         } catch (\Exception $e) {
+            // Revierte la transacción en caso de error
+            DB::connection('sigh')->rollBack();
+
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }

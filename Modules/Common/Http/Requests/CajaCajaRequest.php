@@ -21,20 +21,20 @@ class CajaCajaRequest extends FormRequest
      */
     public function rules()
     {
-        $id = ($model = $this->route('cajaCaja'))? $model->idcaja: 'NULL';
+        $id = ($model = $this->route('cajaCaja'))? $model->IdCaja: 'NULL';
 
         $rules = [
-            'codigo' => 'nullable|string',
-            'descripcion' => 'required|unique:caja_caja,descripcion,'.$id.',idcaja',
+            'Codigo' => 'required|string|unique:sigh.CajaCaja,Codigo,'.$id.',IdCaja',
+            'Descripcion' => 'required|string|unique:sigh.CajaCaja,Descripcion,'.$id.',IdCaja',
 
             'loginPC' => 'nullable|string',
-            'impresoraDefault' => 'nullable|string',
-            'impresora2' => 'nullable|string',
+            'ImpresoraDefault' => 'nullable|string',
+            'Impresora2' => 'nullable|string',
 
-            'IdTipoComprobante' => 'required',
+            'idTipoComprobante' => 'required',
 
-            'serieImpresoraDefault' => 'nullable|string',
-            'serieImpresora2' => 'nullable|string',
+            'SerieImpresoraDefault' => 'nullable|string',
+            'SerieImpresora2' => 'nullable|string',
 
         ];
 

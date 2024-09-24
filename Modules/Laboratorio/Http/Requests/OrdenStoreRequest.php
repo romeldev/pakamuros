@@ -53,7 +53,7 @@ class OrdenStoreRequest extends FormRequest
             'DescripcionServicio'           => 'nullable',
             'IdEmpleado'                    => 'nullable',
             'EsPrograma'                    => 'required',
-            'id_atencion'                   =>  $EsExterno ? 'nullable' : 'required',
+            'id_atencion'                   => 'nullable',
             'examenes'                      => 'required|array|min:1',
         ];
     }

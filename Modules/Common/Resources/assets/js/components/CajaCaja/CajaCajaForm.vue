@@ -21,10 +21,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="Codigo"
-                            v-model="form.codigo"
+                            v-model="form.Codigo"
                             hide-details="auto"
-                            :error="form.errors.has('codigo')"
-                            :error-messages="form.errors.get('codigo')"
+                            :error="form.errors.has('Codigo')"
+                            :error-messages="form.errors.get('Codigo')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -33,10 +33,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="Descripción"
-                            v-model="form.descripcion"
+                            v-model="form.Descripcion"
                             hide-details="auto"
-                            :error="form.errors.has('descripcion')"
-                            :error-messages="form.errors.get('descripcion')"
+                            :error="form.errors.has('Descripcion')"
+                            :error-messages="form.errors.get('Descripcion')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -58,10 +58,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="Impresora Default"
-                            v-model="form.impresoraDefault"
+                            v-model="form.ImpresoraDefault"
                             hide-details="auto"
-                            :error="form.errors.has('impresoraDefault')"
-                            :error-messages="form.errors.get('impresoraDefault')"
+                            :error="form.errors.has('ImpresoraDefault')"
+                            :error-messages="form.errors.get('ImpresoraDefault')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -70,10 +70,10 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="Impresora 02"
-                            v-model="form.impresora2"
+                            v-model="form.Impresora2"
                             hide-details="auto"
-                            :error="form.errors.has('impresora2')"
-                            :error-messages="form.errors.get('impresora2')"
+                            :error="form.errors.has('Impresora2')"
+                            :error-messages="form.errors.get('Impresora2')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -85,10 +85,10 @@
                         <v-autocomplete dense outlined clearable
                             :items="meta.TipoComprobante"
                             label="Tipo de Comprobante"
-                            v-model="form.IdTipoComprobante"
+                            v-model="form.idTipoComprobante"
                             hide-details="auto"
-                            :error="form.errors.has('IdTipoComprobante')"
-                            :error-messages="form.errors.get('IdTipoComprobante')"
+                            :error="form.errors.has('idTipoComprobante')"
+                            :error-messages="form.errors.get('idTipoComprobante')"
                         ></v-autocomplete>
                     </v-col>
 
@@ -159,15 +159,17 @@ export default {
             loading: false,
 
             form: new Form({
-                idcaja: null,
-                codigo: null,
-                descripcion: null,
+                IdCaja: null,
+                Codigo: null,
+                Descripcion: null,
+
                 loginPC: null,
-                impresoraDefault: null,
-                impresora2: null,
-                IdTipoComprobante: null,
-                serieImpresoraDefault: null,
-                serieImpresora2: null,
+
+                ImpresoraDefault: null,
+                Impresora2: null,
+                idTipoComprobante: null,
+                SerieImpresoraDefault: null,
+                SerieImpresora2: null,
 
             }),
 
@@ -234,7 +236,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.idcaja}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdCaja}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

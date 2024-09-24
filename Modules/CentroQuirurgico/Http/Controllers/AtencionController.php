@@ -23,9 +23,9 @@ class AtencionController extends Controller
             'ProgramacionCqx.ProgramacionProcedimientos.Procedimiento',
             'ProgramacionCqx.ProgramacionProfesionales.Profesional',
 
-            'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDiagnosticos.Diagnostico',
-            'ProgramacionCqx.ReporteCirujano.ReporteCirujanoProcedimientos.Procedimiento',
-            'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDrenajes.Drenaje',
+            // 'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDiagnosticos.Diagnostico',
+            // 'ProgramacionCqx.ReporteCirujano.ReporteCirujanoProcedimientos.Procedimiento',
+            // 'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDrenajes.Drenaje',
         ]);
 
         return new AtencionPCQXResource($atencion);

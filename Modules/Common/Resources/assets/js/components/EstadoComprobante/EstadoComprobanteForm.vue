@@ -22,10 +22,10 @@
               outlined
               type="text"
               label="Descripcion"
-              v-model="form.descripcion"
+              v-model="form.Descripcion"
               hide-details="auto"
-              :error="form.errors.has('descripcion')"
-              :error-messages="form.errors.get('descripcion')"
+              :error="form.errors.has('Descripcion')"
+              :error-messages="form.errors.get('Descripcion')"
               :loading="loadingMeta"
               :readonly="readonly"
             ></v-text-field>
@@ -77,8 +77,8 @@ export default {
         loading: false,
 
         form: new Form({
-            id: null,
-            descripcion: null,
+            IdEstadoComprobante: null,
+            Descripcion: null,
         }),
         action: null,
         loadingMeta: false,
@@ -129,7 +129,7 @@ export default {
               : 'POST')
               const url = method=='POST'
               ? `${this.apiResource}`:
-              `${this.apiResource}/${this.form.id}`
+              `${this.apiResource}/${this.form.IdEstadoComprobante}`
 
 
         const { data } = await this.form.submit(method, url)

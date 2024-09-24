@@ -117,7 +117,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     RepreguntaForm: function RepreguntaForm() {
+<<<<<<< HEAD
       return __webpack_require__.e(/*! import() */ 13).then(__webpack_require__.bind(null, /*! ./RepreguntaForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/RepreguntaForm.vue"));
+=======
+      return __webpack_require__.e(/*! import() */ 12).then(__webpack_require__.bind(null, /*! ./RepreguntaForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/RepreguntaForm.vue"));
+>>>>>>> 39cd6747828052e3c8511c9f13a8564bbbe1b594
     }
   },
   data: function data() {
