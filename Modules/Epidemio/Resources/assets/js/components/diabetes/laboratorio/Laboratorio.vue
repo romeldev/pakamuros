@@ -107,12 +107,13 @@ export default {
             altered: 'epidemio/diabetes/altered',
         }),
         canEdit() {
-            this.$can('Diabetes', 'E')
+            this.$can('Diabetes', 'M')
         },
         canCreate() {
             this.$can('Diabetes', 'C')
         },
         readonly() {
+            return false;
             return this.busy || !this.canEdit || !this.canCreate
         },
     },

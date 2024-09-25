@@ -109,10 +109,17 @@ export default {
             altered: 'epidemio/diabetes/altered',
         }),
         canEdit() {
-            return this.$can('Diabetes', 'E')
+            return this.$can('Diabetes', 'M')
         },
         canCreate() {
             return this.$can('Diabetes', 'C')
+        },
+        canActions() {
+            if (this.isNull(this.data.IdCaptacion)) {
+                return this.canCreate
+            } else {
+                return this.canEdit
+            }
         },
         readonly() {
             // console.log({ busy: this.busy, canEdit: this.canEdit, canCreate: this.canCreate })
