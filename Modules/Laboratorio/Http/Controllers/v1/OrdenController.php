@@ -149,72 +149,6 @@ class OrdenController extends Controller
         return $pdf->stream("Orden_" . $orden->IdOrdenLaboratorio . ".pdf");
     }
 
-    // public function CustomReports(Orden $orden, Request $request)
-    // {
-    //     $user = Auth::user();
-    //     $usuarioGenera = $user->FullName;
-    //     $onlyView = (bool)$request->onlyview ?? false;
-    //     $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
-    //     $idOrden = $orden->IdOrdenLaboratorio;
-    //     $query = Examen::query()
-    //         ->where('IdOrdenLaboratorio', $idOrden)
-    //         ->haventParent()
-    //         ->with([
-    //             'childs.valido',
-    //             'childs.verifico',
-    //             'childs.pruebas',
-    //             'valido',
-    //             'verifico',
-    //             'area',
-    //             'pruebas',
-    //         ]);
-    //     if (!$canSeeCondifencial) {
-    //         $query = $query->HaventConfidenciales();
-    //     }
-    //     $tempQuery = clone $query;
-    //     $items = $tempQuery->haventCustomView()->get()->groupBy('area.Nombre');
-    //     $pdf = new MPDFClass();
-    //     if ($onlyView) {
-    //         $watermark = $user->generateWatermark();
-    //         $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
-    //     } else {
-    //         $pdf->getMpdf()->SetWatermarkImage(asset("img/hosp-svg.jpg"), 0.1, 'F', 'P');
-    //     }
-    //     $html = view('laboratorio::reports.pdf.orden.header', compact('orden'))->render();
-    //     $pdf->loadHeaderHtml($html);
-    //     $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . "Generado por: " . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-    //     $pageBreaker = true;
-    //     $cantSinPlantilla = count($items);
-    //     if ($cantSinPlantilla > 0) {
-    //         $pdf->loadView('laboratorio::reports.pdf.orden.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
-    //     }
-
-    //     $items = $query->haveCustomView()->get()->groupBy('area.Nombre', true);
-    //     $p_area = null;
-    //     $num = 0;
-    //     foreach ($items as $akey => $area) {
-    //         foreach ($area as $plkey => $plantilla) {
-    //             if ($p_area === $akey) {
-    //                 $num++;
-    //             } else {
-    //                 $num = 0;
-    //             }
-    //             if ($p_area === null) {
-    //                 $p_area = $akey;
-    //             } elseif ($p_area != $akey) {
-    //                 $p_area = $akey;
-    //             }
-    //             if ($cantSinPlantilla === 0 || $plantilla->child) {
-    //                 $pageBreaker = false;
-    //             } elseif (!$plantilla->child) {
-    //                 $pageBreaker = true;
-    //             }
-    //             $pdf->addView('laboratorio::reports.pdf.orden.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'), [], $pageBreaker);
-    //         }
-    //     }
-    //     return $pdf->stream("Orden_" . $orden->IdOrdenLaboratorio . ".pdf");
-    // }
-
     public function asociarPago(Request $request)
     {
         $request->validate([
@@ -255,6 +189,11 @@ class OrdenController extends Controller
         ])
             ->orderBy('IdOrdenLaboratorio', 'desc');
 
+        isset($request->IdExamenPlantilla) && $query->whereHas('Examenes', function ($q) use ($request) {
+            $q->where('clave_e', $request->IdExamenPlantilla);
+        });
+        isset($request->NroDocumento) && $query->where('NroDocumento', $request->NroDocumento);
+        isset($request->IdServicio) && $query->where('IdServicio', $request->IdServicio);
         isset($request->Estado) && $query->where('Estado', $request->Estado);
         isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
         isset($request->IdReceta) && $query->where('IdReceta', $request->IdReceta);

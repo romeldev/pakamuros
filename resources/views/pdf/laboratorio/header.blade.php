@@ -5,10 +5,13 @@
         <table width="100%">
             <tr>
                 <td width="20%" rowspan="3">
-                    <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 160px; height: 60px;">
+                    {{-- <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 160px; height: 60px;"> --}}
+                    <img src="{{ asset($logo) }}" alt="" style="width: 160px; height: 60px;">
+
                 </td>
                 <td width="80%" class="title text-center">
-                    HOSPITAL GENERAL JAÉN
+                    {{-- HOSPITAL GENERAL JAÉN --}}
+                    {{$nombre}}
                 </td>
                 <td width="20%" class="sub-title text-left">
                     ORDEN   N° {{ $orden->IdOrdenLaboratorio }}

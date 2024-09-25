@@ -45,13 +45,16 @@
                         </tr>
                     @endif
                     <tr>
-                        @if ($examen->HoraTomaPrueba != null && $examen->FechaTomaPrueba != null && $examen->child)
-                            <th colspan="2" class="border-top-bottom text-left">
-                                <div>Fecha y hora de toma de prueba:
-                                    {{ $examen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
-                                </div>
-                            </th>
-                        @endif
+                        <th colspan="2" class="border-top-bottom text-left">
+                            <div>Fecha y hora de toma de prueba:
+                                @if ($examen->FechaTomaPrueba && $examen->child)
+                                    {{ $examen->FechaTomaPrueba }}
+                                @endif
+                                @if ($examen->HoraTomaPrueba && $examen->child)
+                                    {{ date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
+                                @endif
+                            </div>
+                        </th>
                         @if ($examen->TipoMuestra && $examen->child)
                             <th colspan="2" class="border-top-bottom text-left">
                                 <div>Tipo de muestra:
@@ -115,7 +118,7 @@
                                 <th colspan="2" class="border-top-bottom text-left">
                                     @if ($examen->FechaVerificacion != null)
                                         <div>
-                                            {{ 'VERIFICADO EL: ' . $examen->FechaVerificacion}}
+                                            {{ 'VERIFICADO EL: ' . $examen->FechaVerificacion }}
                                         </div>
                                     @endif
                                 </th>
@@ -137,21 +140,24 @@
                                             </th>
                                         </tr>
                                         <tr>
-                                                @if ($subexamen->HoraTomaPrueba != null && $subexamen->FechaTomaPrueba != null && $subexamen->child)
-                                                <th colspan="2" class="border-top-bottom  text-left">
-                                                    <div>Fecha y hora de toma de prueba:
-                                                        {{ $subexamen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($subexamen->HoraTomaPrueba)) }}
-                                                    </div>
-                                                </th>
-                                                @endif
-                                                @if ($subexamen->TipoMuestra && $subexamen->child)
+                                            <th colspan="2" class="border-top-bottom  text-left">
+                                                <div>Fecha y hora de toma de prueba:
+                                                    @if ($subexamen->FechaTomaPrueba && $subexamen->child)
+                                                        {{ $subexamen->FechaTomaPrueba }}
+                                                    @endif
+                                                    @if ($subexamen->HoraTomaPrueba && $subexamen->child)
+                                                        {{ date('h:i A', strtotime($subexamen->HoraTomaPrueba)) }}
+                                                    @endif
+                                                </div>
+                                            </th>
+                                            @if ($subexamen->TipoMuestra && $subexamen->child)
                                                 <th colspan="2" class="border-top-bottom  text-left">
                                                     <div>Tipo de muestra:
                                                         {{ $subexamen->TipoMuestra }}
                                                     </div>
                                                 </th>
-                                                @endif
-                                            </tr>
+                                            @endif
+                                        </tr>
                                         @if ($subexamen->child)
                                             <tr class="border-box">
                                                 <th class="border-box" width="25%">Descripción</th>
@@ -207,7 +213,7 @@
                                                 <th colspan="2" class="border-top-bottom  text-left">
                                                     @if ($subexamen->FechaVerificacion != null)
                                                         <div>
-                                                            {{ 'VERIFICADO EL: ' . $subexamen->FechaVerificacion}}
+                                                            {{ 'VERIFICADO EL: ' . $subexamen->FechaVerificacion }}
                                                         </div>
                                                     @endif
                                                 </th>
