@@ -128,7 +128,7 @@ export default {
     computed: {
         ...mapState({
             indicadores: state => state.epidemio.diabetes.meta.IndicadoresCumplimientos || [],
-            data: state => state.epidemio.diabetes.form.Comorbilidad || {},
+            data: state => state.epidemio.diabetes.form.Tratamiento || {},
             idCuenta: state => state.epidemio.diabetes.form.IdCuentaAtencion,
             errors: state => state.epidemio.diabetes.form.errors || new Errors(),
         }),

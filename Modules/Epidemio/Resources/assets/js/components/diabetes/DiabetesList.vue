@@ -48,7 +48,7 @@
                             <v-icon>mdi-alert-decagram-outline </v-icon>
                         </v-btn>
                         <v-btn small color="success" title="ENVIADO" v-if="item.Enviado">
-                            <v-icon>mdi-check-decagram-outline" </v-icon>
+                            <v-icon>mdi-check-decagram-outline </v-icon>
                         </v-btn>
                     </v-btn-toggle>
                 </template>
@@ -63,7 +63,7 @@
                         </template>
                     </CDataActionsDial>
                     <v-btn fab x-small icon color="purple" @click="openRegistro(item)"
-                        :disabled="!($can(permissions, 'C') || $can(permissions, 'E'))">
+                        :disabled="!($can(permissions, 'C') || $can(permissions, 'M'))">
                         <v-icon>mdi-play </v-icon>
                     </v-btn>
                 </template>
