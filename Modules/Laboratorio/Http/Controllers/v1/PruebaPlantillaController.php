@@ -43,7 +43,7 @@ class PruebaPlantillaController extends Controller
         $query = PruebaPlantilla::query()
             ->with(['ExamenesPlantillas' => $examenFn])
             ->withCount(['ExamenesPlantillas' => $examenFn])
-            ->when($request->Descripcion, function ($q, $value) {
+            ->when($request->Search, function ($q, $value) {
                 $value = trim($value);
                 return $q->where(function ($q) use ($value) {
                     $q->where('Descripcion', 'like', "$value%")
