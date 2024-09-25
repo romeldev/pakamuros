@@ -22,7 +22,7 @@
                     <v-col cols="12">
                         <v-autocomplete dense outlined clearable
                             :items="meta.CajaCaja"
-                            label="Id Caja"
+                            label="Caja"
                             v-model="form.IdCaja"
                             hide-details="auto"
                             :error="form.errors.has('IdCaja')"
@@ -68,7 +68,7 @@
                     </v-col>
 
                     <!-- nrodocinicial -->
-                    <v-col cols="12">
+                    <v-col cols="6">
                         <v-text-field dense outlined
                             label="N° de Documento Inicial"
                             v-model="form.NroDocumentoInicial"
@@ -80,7 +80,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- nroDocFinal -->
-                    <v-col cols="12">
+                    <v-col cols="6">
                         <v-text-field dense outlined
                             label="N° de Documento Final"
                             v-model="form.NroDocumentoFinal"
@@ -103,8 +103,8 @@
                             :readonly="readonly"
                         ></v-text-field>
                     </v-col> -->
-                    <!-- facturaSinIGV -->
-                    <v-col cols="12">
+                    <!-- facturaSinIGV PUEDES MOSTRARLA SI GUSTAS-->
+                    <!-- <v-col cols="12">
                         <v-text-field dense outlined
                             label="Factura Sin IGV"
                             v-model="form.FacturaSinIGV"
@@ -114,7 +114,7 @@
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
-                    </v-col>
+                    </v-col> -->
                 </v-row>
             </v-card-text>
 

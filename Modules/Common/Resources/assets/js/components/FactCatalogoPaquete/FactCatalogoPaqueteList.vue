@@ -117,14 +117,14 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'idFactPaquete', align: 'center', width: 80},
+                // { text: 'ID', value: 'idFactPaquete', align: 'center', width: 80},
                 { text: 'Codigo', value: 'Codigo', align: 'left' },
-                { text: 'Descripcion', value: 'Descripcion', align: 'left' },
+                { text: 'Nombre del Paquete', value: 'Descripcion', align: 'left' },
 
-                { text: 'Fecha', value: 'FechaCreacion', align: 'center'  },
+                { text: 'Fecha de Creacion', value: 'FechaCreacion', align: 'center'  },
                 // { text: 'Usuario', value: 'idUsuario', align: 'center' },
-                { text: 'Nombre', value: 'nombreUsuario', align: 'center' },
-                { text: 'PuntoCarga', value: 'nombrePuntoCarga', align: 'center' },
+                { text: 'Nombre Usuario', value: 'nombreUsuario', align: 'center' },
+                { text: 'Punto de Carga', value: 'nombrePuntoCarga', align: 'center' },
 
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],

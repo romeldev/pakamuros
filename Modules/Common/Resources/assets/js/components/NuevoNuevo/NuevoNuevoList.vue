@@ -1,191 +1,231 @@
 <template>
-    <v-card outlined>
-        <v-card-title class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
-                @click="clickCrud()"
-                v-if="$canItem('CatalogoEspecialidades', 'Agregar')"
-            >
-                <v-icon>mdi-plus</v-icon>
-            </v-btn>
+    <v-container fluid>
+        <v-row justify="center" align="center" class="ma-0">
+            <v-col>
+                <v-card width="400" height="215" loading outlined color="success">
+                    <v-card-title class="white--text">
+                            <v-icon left class="white--text">mdi-account-injury</v-icon>
+                            Atenciones: {{ atenciones.total_atenciones }}
+                            <v-spacer></v-spacer>
+                    </v-card-title>
+                    <v-card-text>
+                        <v-row>
+                            <v-col cols="5" class="mt-n2">
+                                Anulado: {{ atenciones.total_anulado }}
+                            </v-col>
+                            <v-col cols="7" class="mt-n2">
 
-            <v-spacer></v-spacer>
-        </v-card-title>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
+                                <v-progress-linear
+                                    :value="getPercentage('total_anulado')"
+                                    color="red"
+                                    height="15"
+                                    rounded
+                                    outlined
+                                    class="rotate-bar"
+                                ></v-progress-linear>
+                            </v-col>
+                        </v-row>
+                        <v-row>
+                            <v-col cols="5" class="mt-n2">
+                                Registrado: {{ atenciones.total_registrado }}
+                            </v-col>
+                            <v-col cols="7" class="mt-n2">
 
-            <v-row class="pa-3">
+                                <v-progress-linear
+                                    :value="getPercentage('total_registrado')"
+                                    color="primary"
+                                    height="15"
+                                    rounded
+                                    outlined
+                                    class="rotate-bar"
+                                ></v-progress-linear>
+                            </v-col>
+                        </v-row>
+                        <v-row>
+                            <v-col cols="5" class="mt-n2">
+                                Cerrado: {{ atenciones.total_cerrado }}
+                            </v-col>
+                            <v-col cols="7" class="mt-n2">
 
-                <v-col cols="12" sm="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Nombre del Paquete"
-                        v-model="form.Descripcion"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
+                                <v-progress-linear
+                                    :value="getPercentage('total_cerrado')"
+                                    color="blue-grey"
+                                    height="15"
+                                    rounded
+                                    outlined
+                                    class="rotate-bar"
+                                ></v-progress-linear>
+                            </v-col>
+                        </v-row>
+                        <v-row>
+                            <v-col cols="5" class="mt-n2">
+                                Ausente: {{ atenciones.total_ausente }}
+                            </v-col>
+                            <v-col cols="7" class="mt-n2">
 
-                <v-col cols="12" sm="4">
-                    <v-btn class="primary right" @click="getData()">Buscar</v-btn>
-                </v-col>
-            </v-row>
-            <v-data-table dense
-                :headers="_headers"
-                :items="items"
-                disable-filtering
-                disable-pagination
-                disable-sort
-                hide-default-footer
-                :loading="loading"
-            >
-                <!-- <template v-slot:[`item.Financiamiento`]="{ item }" >
-                    {{ item.Precios.length? 'SI': 'NO' }}
-                </template>
-                <template v-slot:[`item.Precio`]="{ item }" >
-                    {{ item.Precios.find(x => x.IdTipoFinanciamiento==form.IdTipoFinanciamiento)?.PrecioUnitario || '' }}
-                </template>
-                <template v-slot:[`item.EsActivo`]="{ item }" >
-                    <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
-                    <v-icon small color="error" v-else>mdi-check</v-icon>
-                </template> -->
+                                <v-progress-linear
+                                    :value="getPercentage('total_ausente')"
+                                    color="orange"
+                                    height="15"
+                                    rounded
+                                    outlined
+                                    class="rotate-bar"
+                                ></v-progress-linear>
+                            </v-col>
+                        </v-row>
+                        <v-spacer></v-spacer>
+                    </v-card-text>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                                v-if="$canItem('FacturacionCatalogoServicios', 'Consultar') || $canItem('FacturacionCatalogoServicios', 'Modificar') || $canItem('FacturacionCatalogoServicios', 'Eliminar')"
-                            >
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
-                        </template>
-                        <v-list class="py-0 align-items-left" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Consultar')">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Eliminar')">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
-                </template>
-            </v-data-table>
-        </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
-    </v-card>
+                </v-card>
+            </v-col>
+            <v-col>
+                <v-card width="400" height="215" loading outlined color="#F5BD69">
+                    <v-card-title class="white--text">
+                            <v-icon left class="white--text">mdi-account-group</v-icon>
+                            Pacientes: {{ pacientes.total_pacientes }}
+                            <v-spacer></v-spacer>
+                    </v-card-title>
+                    <v-card-text>
+                        <v-row>
+                            <v-col cols="6" class="d-flex flex-column justify-center align-center">
+                                <v-icon color="#ff3e99" :size="64" class="mb-2" center>mdi-gender-female</v-icon>
+                                <v-progress-linear
+                                    :value="getPercentageHM('total_H')"
+                                    color="#ff3e99"
+                                    height="15"
+                                    rounded
+                                    outlined
+                                    class="rotate-bar mb-2"
+                                ></v-progress-linear>
+                                <div>{{ pacientes.total_H }}</div>
+                            </v-col>
+
+                            <v-col cols="6" class="d-flex flex-column justify-center align-center">
+                                <v-icon color="blue" :size="64" class="mb-2" center>mdi-gender-male</v-icon>
+                                <v-progress-linear
+                                    :value="getPercentageHM('total_M')"
+                                    color="primary"
+                                    height="15"
+                                    rounded
+                                    outlined
+                                    class="rotate-bar mb-2"
+                                ></v-progress-linear>
+                                <div>{{ pacientes.total_M }}</div>
+                            </v-col>
+                        </v-row>
+                    </v-card-text>
+
+                </v-card>
+            </v-col>
+            <v-col>
+                <v-card width="400" height="215" loading outlined color="cyan">
+                    <v-card-title class="white--text">
+                            <v-icon left class="white--text">mdi-bed-outline</v-icon>
+                            Camas: {{ camas.total_camas }}
+                    </v-card-title>
+                    <v-card-text>
+                        <v-row>
+                            <v-col cols="4" class="d-flex flex-column justify-center align-center">
+                                <strong>Disponibles</strong>
+                                <v-icon color="success" :size="60" class="mb-2" center>mdi-bed-empty</v-icon>
+                                <v-progress-linear
+                                    :value="getPercentageCamas('total_disponible')"
+                                    color="success"
+                                    height="15"
+                                    rounded
+                                    outlined
+                                    class="rotate-bar mb-2"
+                                ></v-progress-linear>
+                                <div>{{ camas.total_disponible }}</div>
+                            </v-col>
+
+                            <v-col cols="4" class="d-flex flex-column justify-center align-center">
+                                <strong>Reservadas</strong>
+                                <v-icon color="orange" :size="60" class="mb-2" center>mdi-bed-clock</v-icon>
+                                <v-progress-linear
+                                    :value="getPercentageCamas('total_reservada')"
+                                    color="orange"
+                                    height="15"
+                                    rounded
+                                    outlined
+                                    class="rotate-bar mb-2"
+                                ></v-progress-linear>
+                                <div>{{ camas.total_reservada }}</div>
+                            </v-col>
+
+                            <v-col cols="4" class="d-flex flex-column justify-center align-center">
+                                <strong>Ocupadas</strong>
+                                <v-icon color="red" :size="60" class="mb-2" center>mdi-bed</v-icon>
+                                <v-progress-linear
+                                    :value="getPercentageCamas('total_ocupada')"
+                                    color="red"
+                                    height="15"
+                                    rounded
+                                    outlined
+                                    class="rotate-bar mb-2"
+                                ></v-progress-linear>
+                                <div>{{ camas.total_ocupada }}</div>
+                            </v-col>
+                        </v-row>
+                    </v-card-text>
+
+                </v-card>
+            </v-col>
+        </v-row>
+    </v-container>
 </template>
 
 <script>
+import { ref, onMounted } from 'vue';
+import axios from 'axios';
+
 export default {
-    data() {
-        return {
-            icon: 'mdi-pokeball',
-            title: 'Nuevo Nuevo',
-            apiResource: '/common/nuevonuevo',
-            loading: false,
+  setup() {
+    const atenciones = ref({});
+    const pacientes = ref({}); // Nueva referencia para pacientes
+    const camas = ref({});
+    const totalAtenciones = ref(0);
+    const totalPacientes = ref(0);
+    const totalCamas = ref(0);
 
-            headers: [
-                { text: 'ID', value: 'idFactPaquete', align: 'center', width: 80},
-                { text: 'Codigo', value: 'Codigo', align: 'left' },
-                { text: 'Descripcion', value: 'Descripcion', align: 'left' },
+    const obtenerEstadisticas = async () => {
+      try {
+        const response = await axios.get('/common/nuevonuevo'); // Ajusta la URL según sea necesario
+        atenciones.value = response.data.atenciones; // Asigna los datos de atenciones
+        pacientes.value = response.data.pacientes; // Asigna los datos de pacientes
+        camas.value = response.data.camas;
+        totalAtenciones.value = atenciones.value.total_atenciones; // Total de atenciones
+        totalPacientes.value = pacientes.value.total_pacientes; // Total de pacientes
+        totalCamas.value = camas.value.total_camas;
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
-                { text: 'Fecha', value: 'FechaCreacion', align: 'center'  },
-                { text: 'Usuario', value: 'idUsuario', align: 'center' },
-                { text: 'PuntoCarga', value: 'IdPuntoCarga', align: 'center' },
+    const getPercentage = (tipo) => {
+      return (atenciones.value[tipo] / totalAtenciones.value) * 100;
+    };
+    const getPercentageHM = (tipo) => {
+      return (pacientes.value[tipo] / totalPacientes.value) * 100;
+    };
+    const getPercentageCamas = (tipo) => {
+      return (camas.value[tipo] / totalCamas.value) * 100;
+    };
 
-                { text: '', value: 'actions', width: 80, align: 'center' },
-            ],
+    onMounted(() => {
+      obtenerEstadisticas(); // Llama a la función al montar el componente
+    });
 
-            form: new Form({
-                Descripcion: null,
-            }),
-
-            items: [],
-            itemsPerPage: 10,
-            pageCount: 0,
-            page: 1,
-
-            loadedMeta: false,
-            loadingMeta: false,
-
-        }
-    },
-    mounted() {
-        this.getData()
-    },
-    computed: {
-        _headers() {
-            if(this.form.idFactPaquete){
-                return this.headers
-            }
-            else {
-                return this.headers.filter(x => x.value != 'Precio')
-            }
-        }
-    },
-
-    methods: {
-        clickCrud(action='create', item=null){
-            this.$emit('click:crud',{action, item})
-        },
-
-        async getData(resetPage=true) {
-            if(resetPage) this.page = 1
-            try {
-                this.loading = true
-                const params = {
-                    ...this.form.data(),
-                    itemsPerPage: this.itemsPerPage,
-                    page: this.page,
-                }
-                const {data} = await axios.get(`${this.apiResource}`, {params})
-                this.items = data.data
-                this.pageCount = data.data.length==0? 0: data.meta.last_page
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
-        },
-
-        updateItem({action, item}){
-            if(action=='create'){
-                this.items.unshift(item)
-            } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.idFactPaquete == item.idFactPaquete)
-                this.items.splice(foundIndex, 1)
-            } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.idFactPaquete == item.idFactPaquete)
-                this.items.splice(foundIndex, 1, item)
-            }
-        },
-
-    }
-}
+    return { atenciones, pacientes, camas, totalAtenciones, totalPacientes, totalCamas, getPercentage, getPercentageHM, getPercentageCamas };
+  },
+};
 </script>
 
-<style scoped>
-
-</style>
+<!-- <style>
+    .rotate-bar {
+    /*transform: rotate(-90deg);  Gira la barra 90 grados a la izquierda */
+    transform-origin: center; /* Mantiene el origen de rotación en la parte izquierda */
+    width: 20px; /* Ancho de la barra (equivalente a la altura de la barra en horizontal) */
+    height: 120px; /* Ajusta la altura para la longitud de la barra */
+    }
+</style> -->

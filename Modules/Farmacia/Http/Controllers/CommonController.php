@@ -338,6 +338,15 @@ class CommonController extends Controller
             ->when($request->idProducto, function($q, $value){
                 $q->where('idProducto', 'like', "%{$value}%");
             })
+
+            // Filtrar por Codigo dentro de la relación productoServicios si se proporciona
+            ->when($request->CodigoDet, function ($q, $value) {
+                $q->whereHas('productoServicios', function ($q) use ($value) {
+                    $q->where('Codigo', 'like', "%{$value}%");
+                });
+            })
+
+
             // Filtrar por Nombre dentro de la relación productoServicios si se proporciona
             ->when($request->nombreProducto, function ($q, $value) {
                 $q->whereHas('productoServicios', function ($q) use ($value) {
@@ -359,6 +368,9 @@ class CommonController extends Controller
             })
             ->when($request->idProducto, function ($query, $value) {
                 return $query->where('IdProducto', $value);
+            })
+            ->when($request->CodigoDet, function ($query, $value) {
+                return $query->where('Codigo', 'like', "%$value%");
             })
             ->whereHas('preciosU', function ($query) {
                 $query->where('PrecioUnitario', '<', 100000);

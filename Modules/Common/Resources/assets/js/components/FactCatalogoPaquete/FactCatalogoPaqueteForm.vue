@@ -179,7 +179,7 @@ export default {
             IdPuntoCarga: null, //debe ser solo para tabla FactCatalogoPaquete como IdPunto's'Carga
             serviciospuntocarga: [],
             insumospuntocarga: [],
-
+            //CodigoDet: null, EL CODIGO DE CADA SERVICIO - BIEN O INSUMO
             Detalles: [],
 
             idTipoFinanciamiento: 1, //tabla 01
@@ -193,8 +193,8 @@ export default {
         headers: [
 
               //  { text: '', value: 'select', width: 40 },
-                { text: "Pto Carga", value: "idPuntoCarga", sortable: false, "width": "6rem", align: 'center' }, //PARA DETALLES
-                { text: "Código", value: "idProducto", sortable: false, "width": "6rem", align: 'center' },
+                // { text: "Pto Carga", value: "idPuntoCarga", sortable: false, "width": "6rem", align: 'center' }, //PARA DETALLES
+                { text: "Código", value: "CodigoDet", sortable: false, "width": "6rem", align: 'center' },
                 { text: "Nombre Producto", value: "nombreProducto", sortable: false },
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "4rem", align: 'center' },
                 { text: "Precio", value: "Precio", sortable: false, "width": "6rem", align: 'center' },
@@ -349,6 +349,7 @@ export default {
                 this.form.Detalles.push({
                 idPuntoCarga: item.idPuntoCarga, //PARA DETALLES
                 idProducto: item.idProducto,
+                CodigoDet: item.CodigoDet,
                 nombreProducto: item.nombreProducto,
                 Precio: item.Precio,
 
@@ -374,6 +375,7 @@ export default {
             this.form.Detalles.push({
                 idPuntoCarga: item.idPuntoCarga,
                 idProducto: item.idProducto,
+                CodigoDet: item.CodigoDet,
                 nombreProducto: item.nombreProducto,
                 Precio: item.Precio,
                 Cantidad: 0,

@@ -20,17 +20,49 @@ use Modules\Common\Models\FacturacionCatalogoPaquetes;
 
 class NuevoNuevoController extends Controller
 {
-    public function index(Request $request)
+    public function index() // Para manejar las solicitudes GET a /nuevonuevo
     {
-        $data = FactCatalogoPaquete::query()
+        $estadisticasAtenciones = DB::table('SIGH.dbo.Atenciones')
+            ->selectRaw('
+                COUNT(*) AS total_atenciones,
+                SUM(CASE WHEN idEstadoAtencion = 0 THEN 1 ELSE 0 END) AS total_anulado,
+                SUM(CASE WHEN idEstadoAtencion = 1 THEN 1 ELSE 0 END) AS total_registrado,
+                SUM(CASE WHEN idEstadoAtencion = 2 THEN 1 ELSE 0 END) AS total_cerrado,
+                SUM(CASE WHEN idEstadoAtencion = 3 THEN 1 ELSE 0 END) AS total_ausente
+            ')
+            ->first();
 
-            ->when($request->Descripcion, function($q, $value){
-                $q->where("Descripcion", "like", "%{$value}%");
-            })
-            ->orderBy('idFactPaquete', 'desc')
-            ->paginate($request->itemsPerPage ?? 10);
+        $estadisticasPacientes = DB::table('SIGH.dbo.Pacientes')
+            ->selectRaw('
+                COUNT(*) AS total_pacientes,
+                SUM(CASE WHEN IdTipoSexo = 1 THEN 1 ELSE 0 END) AS total_H,
+                SUM(CASE WHEN IdTipoSexo = 2 THEN 1 ELSE 0 END) AS total_M,
+                (SUM(CASE WHEN IdTipoSexo = 1 THEN 1 ELSE 0 END) +
+                 SUM(CASE WHEN IdTipoSexo = 2 THEN 1 ELSE 0 END)) AS suma_PACIENTES
+            ')
+            ->first();
 
-        return FactCatalogoPaqueteResource::collection($data);
+            $estadisticasCamas = DB::table('SIGH.dbo.Camas')
+            ->selectRaw('
+                COUNT(*) AS total_camas,
+                SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) AS total_disponible,
+                SUM(CASE WHEN IdEstadoCama = 2 THEN 1 ELSE 0 END) AS total_reservada,
+                SUM(CASE WHEN IdEstadoCama = 3 THEN 1 ELSE 0 END) AS total_ocupada,
+                (SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) +
+                 SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) +
+                 SUM(CASE WHEN IdEstadoCama = 2 THEN 1 ELSE 0 END)) AS suma_CAMAS
+            ')
+            ->first();
+
+        // Combina ambos resultados en un solo objeto
+        $resultados = [
+            'atenciones' => $estadisticasAtenciones,
+            'pacientes' => $estadisticasPacientes,
+            'camas' => $estadisticasCamas,
+        ];
+
+        return response()->json($resultados);
+
     }
     public function store(FactCatalogoPaqueteRequest $request)
     {
