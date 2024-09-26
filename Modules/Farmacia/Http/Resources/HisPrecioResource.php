@@ -16,18 +16,18 @@ class HisPrecioResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'idHisPrecio' => $this->idHisPrecio,
+            'idHistPrecio' => $this->idHistPrecio,
             'idProducto' => $this->idProducto,
             'fecha' => $this->fecha,
+            'PrecioCompra' => $this->PrecioCompra,
             'PrecioCompra' => $this->PrecioCompra,
             'PrecioDistribucion' => $this->PrecioDistribucion,
             'PrecioVenta' => $this->PrecioVenta,
             'PrecioDonacion' => $this->PrecioDonacion,
             'IdUsuario' => $this->IdUsuario,
-            'Codigo' => $this->Catalogo->Catalogo, // 'TipoSuministro' => $this->idTipoSuministro,
-            'Nombre' => $this->Catalogo->Nombre, // 'TipoSuministro' => $this->idTipoSuministro,
-
-
+            'Codigo' => $this->catalogo->Codigo, 
+            'Nombre' => $this->catalogo->Nombre 
+            
 
         ];
     }

@@ -320,12 +320,21 @@ class CommonController extends Controller
     public function insumos_filtro(Request $request)
 {
     $search = $request->input('query');
-
+    $idsalidainsumo = $request->input('idsalidainsumo');
+    
     if (empty($search)) {
         return response()->json([]); // Devuelve un array vacío si no hay búsqueda
     }
 
-    $results = Precio::where('Codigo', 'LIKE', "%$search%")->get();
+    // $results = Precio::where('Codigo', 'LIKE', "%$search%")
+    // ->where('idTipoSalidaBienInsumo',$idsalidainsumo)
+    // ->get();
+    $results = Precio::where(function ($query) use ($search) {
+        $query->where('Codigo', 'LIKE', "%$search%")
+              ->orWhere('Nombre', 'LIKE', "%$search%");
+    })
+    ->where('idTipoSalidaBienInsumo', $idsalidainsumo)
+    ->get();
     return response()->json($results);
 }
 

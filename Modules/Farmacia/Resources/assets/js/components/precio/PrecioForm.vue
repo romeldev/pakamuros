@@ -8,43 +8,28 @@
         </template>
         <template v-slot:body>
             <v-row dense>
-                <!-- <v-col cols="6">
-                    <v-text-field label="Código" hide-details="auto" dense outlined clearable v-model="form.Codigo"
-                        maxlength="50" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('Codigo')">
-                    </v-text-field>
-                </v-col> -->
-                <!-- <v-col cols="6">
-                    <CatalogoBienesInsumosField clearable returnObject ref="catalogoFieldRef"
-                        v-model="form.Codigo" :loading="form.busy" :readonly="readonly"
-                        :errorMessages="form.errors.get('Codigo') || form.errors.get('IdProducto')"
-                        @keydown:enter="searchCatalogo()" @change="searchCatalogo()"
-                        @handleItem="handleCatalogo" @click:clear="clearCatalogo()">
-                    </CatalogoBienesInsumosField>
-
-                </v-col> -->
-                <v-col  cols="12">
-                <v-autocomplete   style="width: 100%;"
-                    label="Catálogo Insumos"
-                    v-model="form.idProducto"
-                    :items="items"
-                    item-text="Nombre"
-                    item-value="Codigo"
-                    return-object
-                    @keyup.enter="querySearch">
-                    
-                </v-autocomplete>
-            </v-col>
-
-
-                    <v-col  cols="6">
-                        <v-select :loading="loadingMeta" :items="meta.tipos" v-model="form.idTipoSalidaBienInsumo"
-                         
-                            hide-details="auto" :error="form.errors.has('idTipoSalidaBienInsumo')"
-                            :error-messages="form.errors.get('idTipoSalidaBienInsumo')" label="Tipo Insumo" dense outlined >
-                        </v-select>
-                    </v-col>
-
+                <v-col cols="12">
+                    <v-select :loading="loadingMeta" :items="meta.tipos" v-model="form.idTipoSalidaBienInsumo"
+                        hide-details="auto" :error="form.errors.has('idTipoSalidaBienInsumo')"
+                        :error-messages="form.errors.get('idTipoSalidaBienInsumo')" label="Tipo Insumo" dense outlined>
+                    </v-select>
+                </v-col>
+                <v-col cols="12">
+                    <!-- <v-autocomplete   style="width: 100%;"
+                            label="Catálogo Insumos"
+                            v-model="form.idProducto"
+                            :items="items"
+                            item-text="Nombre"
+                            item-value="Codigo"
+                            return-object
+                            @keyup.enter="querySearch">
+                            
+                        </v-autocomplete> -->
+                    <v-autocomplete style="width: 100%;" label="Catálogo Insumos" v-model="form.idProducto"
+                        :items="items" item-text="Nombre" item-value="Codigo" return-object
+                        @keyup.enter="querySearch($event.target.value)">
+                    </v-autocomplete>
+                </v-col>
                 <v-col cols="6">
                     <v-text-field label="Precio Compra" hide-details="auto" dense outlined clearable maxlength="11"
                         v-model="form.PrecioCompra" :readonly="readonly" :loading="form.busy" @change="calcular"
@@ -53,8 +38,8 @@
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="Precio Distribución" hide-details="auto" dense outlined clearable
-                        maxlength="11" v-model="form.PrecioDistribucion" :readonly="readonly" :loading="form.busy" disabled
-                        :error-messages="form.errors.get('PrecioDistribucion')">
+                        maxlength="11" v-model="form.PrecioDistribucion" :readonly="readonly" :loading="form.busy"
+                        disabled :error-messages="form.errors.get('PrecioDistribucion')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="6">
@@ -69,7 +54,6 @@
                         :error-messages="form.errors.get('PrecioDonacion')">
                     </v-text-field>
                 </v-col>
-
             </v-row>
         </template>
     </CDataForm>
@@ -79,8 +63,6 @@
 import { mapActions } from "vuex";
 import CatalogoBienesInsumosField from './CatalogoBienesInsumosField.vue'
 import BuscarMedicamento from './BuscarMedicamento.vue'
-
-
 
 export default {
     components: {
@@ -103,15 +85,6 @@ export default {
         searchInput: '',
         // meta: [],
         form: new Form({
-            IdAlmacen: null,
-            Descripcion: null,
-            IdTipoLocales: null,
-            IdTipoSuministro: null,
-            IdEstado: true,
-            CodigoSISMED: null,
-            RegenerarDias: null,
-            RegenerarHora: null,
-            RegenerarEstado: null,
             Codigo: null,
             Nombre: null,
             PrecioCompra: null,
@@ -122,7 +95,6 @@ export default {
             IdProducto: null,
             idProducto: null,
             // CatalogoBienesInsumosField: []
-
         }),
         meta: {
             //TipoSubsector: [],
@@ -144,11 +116,11 @@ export default {
             return this.action === 'create';
         },
     },
-    created(){
+    created() {
         this.getMeta()
     },
     mounted() {
-       this.getMeta();
+        this.getMeta();
     },
     methods: {
         ...mapActions({
@@ -156,11 +128,15 @@ export default {
         }),
         async querySearch(search) {
             console.log(search)
-            if (!search) return; // Evita hacer la búsqueda si search está vacío
+            let idTipoSalidaBienInsumo = this.form.idTipoSalidaBienInsumo
+            if (!idTipoSalidaBienInsumo) {
+                this.$toast('error', "Por favor seleccione tipo de salida del bien insumo");
 
+            }
+            if (!search) return; // Evita hacer la búsqueda si search está vacío
             this.loading = true;
             try {
-                const response = await axios.get(`/farmacia/buscar-catalago?query=${search}`);
+                const response = await axios.get(`/farmacia/buscar-catalago?query=${search}&idsalidainsumo=${idTipoSalidaBienInsumo}`);
                 // this.items = response.data;
                 this.items = response.data;  // Asegúrate de que items sea un array
 
@@ -170,14 +146,14 @@ export default {
                 this.loading = false;
             }
         },
-        calcular(){
-            let bien_insumo =this.form.idTipoSalidaBienInsumo
-            let catalogo =this.form.idProducto
-            console.log(bien_insumo,'bien_insumo');
-            console.log(catalogo,'catalogo');
+        calcular() {
+            let bien_insumo = this.form.idTipoSalidaBienInsumo
+            let catalogo = this.form.idProducto
+            console.log(bien_insumo, 'bien_insumo');
+            console.log(catalogo, 'catalogo');
             console.log(this.form.idProducto);  // Para verificar que los datos se cargan correctamente
 
-            if (!bien_insumo  ) {
+            if (!bien_insumo) {
                 this.form.PrecioCompra = "";
                 this.$toast('error', "Por favor seleccione el bien de insumo");
                 return;
@@ -187,65 +163,57 @@ export default {
                 this.$toast('error', "Por favor seleccione un Producto del Catálogo");
                 return; // Detiene la ejecución si no se selecciona catalogo
             }
-       
 
             switch (bien_insumo) {
                 case 2:
-                let precioC = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
-                let precioD = precioC + (precioC * 0.125);  // Realiza el cálculo
-                this.form.PrecioDistribucion = precioD.toFixed(2);  // Redondea a 2 decimales
+                    let precioC = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+                    let precioD = precioC + (precioC * 0.125);  // Realiza el cálculo
+                    this.form.PrecioDistribucion = precioD.toFixed(2);  // Redondea a 2 decimales
 
-                this.form.PrecioDonacion= parseFloat(0.0000).toFixed(2)
-                // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
-                // let precioV = precioD + (precioD * 0.125);
-                // this.form.PrecioVenta = precioV.toFixed(2);
-                this.form.PrecioVenta = this.form.PrecioDistribucion;
-                break; 
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(2)
+                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+                    // let precioV = precioD + (precioD * 0.125);
+                    // this.form.PrecioVenta = precioV.toFixed(2);
+                    this.form.PrecioVenta = this.form.PrecioDistribucion;
+                    break;
                 case 3:
-                let precioCo = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
-                let precioDi = precioCo + (precioCo * 0.125);  // Realiza el cálculo
-                this.form.PrecioDistribucion = precioDi.toFixed(2);  // Redondea a 2 decimales
-                this.form.PrecioDonacion= parseFloat(0.0000).toFixed(2)
-                // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
-                let precioVe = precioDi + (precioDi * 0.125);
-                this.form.PrecioVenta = precioVe.toFixed(2);
-                break; 
+                    let precioCo = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+                    let precioDi = precioCo + (precioCo * 0.125);  // Realiza el cálculo
+                    this.form.PrecioDistribucion = precioDi.toFixed(2);  // Redondea a 2 decimales
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(2)
+                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+                    let precioVe = precioDi + (precioDi * 0.125);
+                    this.form.PrecioVenta = precioVe.toFixed(2);
+                    break;
                 case 4:
-                // let precioCom = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
-                // let precioDis = precioCom + (precioCom * 0.125);  // Realiza el cálculo
-                // this.form.PrecioDistribucion = precioDis.toFixed(2);  // Redondea a 2 decimales
-                this.form.PrecioDistribucion = this.form.PrecioCompra;
+                    // let precioCom = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+                    // let precioDis = precioCom + (precioCom * 0.125);  // Realiza el cálculo
+                    // this.form.PrecioDistribucion = precioDis.toFixed(2);  // Redondea a 2 decimales
+                    this.form.PrecioDistribucion = this.form.PrecioCompra;
 
+                    // this.form.PrecioDonacion= parseFloat(0.0000).toFixed(2)
+                    this.form.PrecioDonacion = this.form.PrecioCompra;
 
-                // this.form.PrecioDonacion= parseFloat(0.0000).toFixed(2)
-                this.form.PrecioDonacion = this.form.PrecioCompra;
-
-
-                // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
-                // let precioVen = precioDis + (precioDis * 0.125);
-                // this.form.PrecioVenta = precioVen.toFixed(2);
-                this.form.PrecioVenta = this.form.PrecioCompra;
-                break; 
+                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+                    // let precioVen = precioDis + (precioDis * 0.125);
+                    // this.form.PrecioVenta = precioVen.toFixed(2);
+                    this.form.PrecioVenta = this.form.PrecioCompra;
+                    break;
 
                 case 1:
-                let precioCompra = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
-                let precioDistribucion = precioCompra + (precioCompra * 0.125);  // Realiza el cálculo
-                this.form.PrecioDistribucion = precioDistribucion.toFixed(2);  // Redondea a 2 decimales
+                    let precioCompra = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+                    let precioDistribucion = precioCompra + (precioCompra * 0.125);  // Realiza el cálculo
+                    this.form.PrecioDistribucion = precioDistribucion.toFixed(2);  // Redondea a 2 decimales
 
-                this.form.PrecioDonacion= parseFloat(0.0000).toFixed(2)
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(2)
 
-                // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
-                let precioVent = precioDistribucion + (precioDistribucion * 0.125);
-                this.form.PrecioVenta = precioVent.toFixed(2);
-         
-
-                break;
-
+                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+                    let precioVent = precioDistribucion + (precioDistribucion * 0.125);
+                    this.form.PrecioVenta = precioVent.toFixed(2);
+                    break;
                 default:
                     break;
             }
-
-
         },
         clearForm() {
             this.form.reset();
@@ -259,9 +227,12 @@ export default {
 
             if (data) {
                 this.form.fillMatch(data);
-                // this.form.idTipoSalidaBienInsumo = itemTemp.idTipoSalidaBienInsumo
-                // this.findVenta(data.MovNumero);
+                this.find(data.idProducto);
+                this.form.idProducto = data.idProducto;
+                this.form.idTipoSalidaBienInsumo = data.idTipoSalidaBienInsumo;
+              
             }
+        
         },
         closeForm() {
             this.clearForm();

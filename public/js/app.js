@@ -143168,15 +143168,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       searchInput: '',
       // meta: [],
       form: new Form({
-        IdAlmacen: null,
-        Descripcion: null,
-        IdTipoLocales: null,
-        IdTipoSuministro: null,
-        IdEstado: true,
-        CodigoSISMED: null,
-        RegenerarDias: null,
-        RegenerarHora: null,
-        RegenerarEstado: null,
         Codigo: null,
         Nombre: null,
         PrecioCompra: null,
@@ -143220,42 +143211,45 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     querySearch: function querySearch(search) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var response;
+        var idTipoSalidaBienInsumo, response;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               console.log(search);
+              idTipoSalidaBienInsumo = _this.form.idTipoSalidaBienInsumo;
+              if (!idTipoSalidaBienInsumo) {
+                _this.$toast('error', "Por favor seleccione tipo de salida del bien insumo");
+              }
               if (search) {
-                _context.next = 3;
+                _context.next = 5;
                 break;
               }
               return _context.abrupt("return");
-            case 3:
+            case 5:
               // Evita hacer la búsqueda si search está vacío
-
               _this.loading = true;
-              _context.prev = 4;
-              _context.next = 7;
-              return axios.get("/farmacia/buscar-catalago?query=".concat(search));
-            case 7:
+              _context.prev = 6;
+              _context.next = 9;
+              return axios.get("/farmacia/buscar-catalago?query=".concat(search, "&idsalidainsumo=").concat(idTipoSalidaBienInsumo));
+            case 9:
               response = _context.sent;
               // this.items = response.data;
               _this.items = response.data; // Asegúrate de que items sea un array
-              _context.next = 14;
+              _context.next = 16;
               break;
-            case 11:
-              _context.prev = 11;
-              _context.t0 = _context["catch"](4);
+            case 13:
+              _context.prev = 13;
+              _context.t0 = _context["catch"](6);
               console.error("Error al cargar los datos:", _context.t0);
-            case 14:
-              _context.prev = 14;
+            case 16:
+              _context.prev = 16;
               _this.loading = false;
-              return _context.finish(14);
-            case 17:
+              return _context.finish(16);
+            case 19:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[4, 11, 14, 17]]);
+        }, _callee, null, [[6, 13, 16, 19]]);
       }))();
     },
     calcular: function calcular() {
@@ -143339,8 +143333,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.dialog = true;
       if (data) {
         this.form.fillMatch(data);
-        // this.form.idTipoSalidaBienInsumo = itemTemp.idTipoSalidaBienInsumo
-        // this.findVenta(data.MovNumero);
+        this.find(data.idProducto);
+        this.form.idProducto = data.idProducto;
+        this.form.idTipoSalidaBienInsumo = data.idTipoSalidaBienInsumo;
       }
     },
     closeForm: function closeForm() {
@@ -143548,30 +143543,46 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     return {
       apiUrl: "/farmacia/precio",
+      // apiResource: '/farmacia/precio',
       title: "Precios Históricos",
       icon: "mdi-cash",
       permissions: "FarmAlmacen",
+      items: [],
+      page: 1,
+      loading: false,
       form: new Form({
-        descripcion: null,
-        codigoSISMED: null,
-        idEstado: null
+        // descripcion: null,
+        // codigoSISMED: null,
+        idEstado: null,
+        Codigo: null,
+        Nombre: null
       }),
       meta: [],
       headers: [{
-        text: 'Codigo',
+        text: 'Fecha',
+        value: 'fecha'
+      }, {
+        text: 'Código',
         value: 'Codigo'
       }, {
         text: 'Nombre',
         value: 'Nombre'
-      },
-      // { text: 'Precio', value: 'TipoLocal' },
-      // { text: 'TipoSuministro', value: 'TipoSuministro' },
-      // { text: 'CódigoSISMED', value: 'CodigoSISMED' },
-      // { text: 'Días Reg.', value: 'RegenerarDiasText' },
-      // { text: 'Hora Reg.', value: 'RegenerarHora' },
-      // { text: 'Estado Reg.', value: 'RegenerarEstadoText' },
-      // { text: 'Estado', value: 'Estado' },
-      {
+      }, {
+        text: 'PrecioCompra',
+        value: 'PrecioCompra'
+      }, {
+        text: 'PrecioDistribución',
+        value: 'PrecioDistribucion'
+      }, {
+        text: 'PrecioVenta',
+        value: 'PrecioVenta'
+      }, {
+        text: 'PrecioDonación',
+        value: 'PrecioDonacion'
+      }, {
+        text: 'idHistPrecio',
+        value: 'idHistPrecio'
+      }, {
         text: '',
         value: 'actions',
         width: '2rem'
@@ -143590,49 +143601,49 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
     fetchCommon: "farmacia/maestras/FETCH_TO_COMMON"
   })), {}, {
-    clearForm: function clearForm() {
-      this.form.reset();
-      this.getData();
+    formatPrice: function formatPrice(value) {
+      return parseFloat(value).toFixed(2);
     },
-    getData: function getData() {
-      var _this = this;
-      var reset = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
-      this.$nextTick(function () {
-        _this.$refs.dataTable.getRecords(reset);
+    formatDate: function formatDate(value) {
+      if (!value) return ''; // Retornar vacío si no hay valor
+      var date = new Date(value);
+      var day = String(date.getDate()).padStart(2, '0'); // Asegurarse de que el día tenga dos dígitos
+      var month = String(date.getMonth() + 1).padStart(2, '0'); // Los meses comienzan desde 0
+      var year = date.getFullYear();
+      return "".concat(day, "/").concat(month, "/").concat(year);
+    },
+    clickCrud: function clickCrud() {
+      var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
+      var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      this.$emit('click:crud', {
+        action: action,
+        item: item
       });
+      if (action === 'show') {
+        this.loadItemData(item);
+      }
     },
-    getResources: function getResources() {
-      var _this2 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$_this2$fetchCo, data;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              _context.prev = 0;
-              _this2.form.busy = true;
-              _context.next = 4;
-              return _this2.fetchCommon('getMetaDependenciaForm');
-            case 4:
-              _yield$_this2$fetchCo = _context.sent;
-              data = _yield$_this2$fetchCo.data;
-              _this2.meta = data;
-              _context.next = 12;
-              break;
-            case 9:
-              _context.prev = 9;
-              _context.t0 = _context["catch"](0);
-              _this2.$toast2('error', _context.t0);
-            case 12:
-              _context.prev = 12;
-              _this2.form.busy = false;
-              return _context.finish(12);
-            case 15:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, null, [[0, 9, 12, 15]]);
-      }))();
+    // clearForm() {
+    //     this.form.reset();
+    //     this.getData();
+    // },
+    clearForm: function clearForm() {
+      // Reiniciar los valores del formulario
+      this.form.Codigo = null;
+      this.form.Nombre = null;
+      // this.form.idProducto = null; // Limpia todos los campos relevantes
+      this.items = []; // Opcional: limpiar la lista de elementos
+      this.getData(); // Volver a cargar los datos después de limpiar el formulario
     },
+    loadItemData: function loadItemData(item) {
+      // Aquí puedes implementar la lógica para cargar los datos del item
+      console.log('Cargando datos para:', item);
+    },
+    // getData(reset = true) {
+    //     this.$nextTick(() => {
+    //         this.$refs.dataTable.getRecords(reset)
+    //     });
+    // },
     print: function print(formato) {
       var params = QueryString.stringify(this.form.data());
       var url = "".concat(this.apiUrl, "/export/").concat(formato, "?").concat(params);
@@ -143644,6 +143655,68 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     selectedInsumo: function selectedInsumo(event) {
       this.form.codigo = event.Codigo;
+    },
+    updateItem: function updateItem(_ref) {
+      var action = _ref.action,
+        item = _ref.item;
+      if (action === 'create') {
+        this.items.unshift(item);
+      } else if (action === 'delete') {
+        var foundIndex = this.items.findIndex(function (x) {
+          return x.idHistPrecio === item.idHistPrecio;
+        });
+        this.items.splice(foundIndex, 1);
+      } else if (action === 'edit') {
+        var _foundIndex = this.items.findIndex(function (x) {
+          return x.idHistPrecio === item.idHistPrecio;
+        });
+        this.items.splice(_foundIndex, 1, item);
+        console.log('Elemento editado en el índice:', _foundIndex);
+      } else {
+        this.getData();
+      }
+    },
+    getData: function getData() {
+      var _arguments = arguments,
+        _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var resetPage, params, _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              resetPage = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : true;
+              if (resetPage) _this.page = 1;
+              _context.prev = 2;
+              _this.loading = true;
+              params = _objectSpread(_objectSpread({}, _this.form.data()), {}, {
+                itemsPerPage: _this.itemsPerPage,
+                page: _this.page
+              });
+              _context.next = 7;
+              return axios.get("".concat(_this.apiUrl), {
+                params: params
+              });
+            case 7:
+              _yield$axios$get = _context.sent;
+              data = _yield$axios$get.data;
+              _this.items = data.data;
+              console.log('holaGetD', _this.items);
+              _this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page;
+              _context.next = 16;
+              break;
+            case 14:
+              _context.prev = 14;
+              _context.t0 = _context["catch"](2);
+            case 16:
+              _context.prev = 16;
+              _this.loading = false;
+              return _context.finish(16);
+            case 19:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[2, 14, 16, 19]]);
+      }))();
     }
   })
 });
@@ -291106,34 +291179,6 @@ var render = function render() {
           attrs: {
             cols: "12"
           }
-        }, [_c("v-autocomplete", {
-          staticStyle: {
-            width: "100%"
-          },
-          attrs: {
-            label: "Catálogo Insumos",
-            items: _vm.items,
-            "item-text": "Nombre",
-            "item-value": "Codigo",
-            "return-object": ""
-          },
-          on: {
-            keyup: function keyup($event) {
-              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-              return _vm.querySearch.apply(null, arguments);
-            }
-          },
-          model: {
-            value: _vm.form.idProducto,
-            callback: function callback($$v) {
-              _vm.$set(_vm.form, "idProducto", $$v);
-            },
-            expression: "form.idProducto"
-          }
-        })], 1), _vm._v(" "), _c("v-col", {
-          attrs: {
-            cols: "6"
-          }
         }, [_c("v-select", {
           attrs: {
             loading: _vm.loadingMeta,
@@ -291151,6 +291196,34 @@ var render = function render() {
               _vm.$set(_vm.form, "idTipoSalidaBienInsumo", $$v);
             },
             expression: "form.idTipoSalidaBienInsumo"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12"
+          }
+        }, [_c("v-autocomplete", {
+          staticStyle: {
+            width: "100%"
+          },
+          attrs: {
+            label: "Catálogo Insumos",
+            items: _vm.items,
+            "item-text": "Nombre",
+            "item-value": "Codigo",
+            "return-object": ""
+          },
+          on: {
+            keyup: function keyup($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.querySearch($event.target.value);
+            }
+          },
+          model: {
+            value: _vm.form.idProducto,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "idProducto", $$v);
+            },
+            expression: "form.idProducto"
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
@@ -291322,11 +291395,11 @@ var render = function render() {
             }
           },
           model: {
-            value: _vm.form.descripcion,
+            value: _vm.form.Nombre,
             callback: function callback($$v) {
-              _vm.$set(_vm.form, "descripcion", $$v);
+              _vm.$set(_vm.form, "Nombre", $$v);
             },
-            expression: "form.descripcion"
+            expression: "form.Nombre"
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
@@ -291348,11 +291421,11 @@ var render = function render() {
             }
           },
           model: {
-            value: _vm.form.codigoSISMED,
+            value: _vm.form.Codigo,
             callback: function callback($$v) {
-              _vm.$set(_vm.form, "codigoSISMED", $$v);
+              _vm.$set(_vm.form, "Codigo", $$v);
             },
-            expression: "form.codigoSISMED"
+            expression: "form.Codigo"
           }
         })], 1), _vm._v(" "), _c("v-spacer")];
       },
@@ -291368,36 +291441,55 @@ var render = function render() {
       filters: _vm.form
     },
     scopedSlots: _vm._u([{
-      key: "TipoConcepto",
+      key: "Nombre",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.TipoConcepto)) + "\n            ")];
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Nombre)) + "\n            ")];
       }
     }, {
-      key: "Insumo",
+      key: "Codigo",
       fn: function fn(_ref2) {
         var item = _ref2.item;
-        return [_vm._v("\n                (" + _vm._s(item.Codigo) + ") - " + _vm._s(_vm._f("capitalize")(item.Insumo)) + "\n            ")];
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Codigo)) + "\n            ")];
       }
     }, {
-      key: "Estado",
+      key: "PrecioCompra",
       fn: function fn(_ref3) {
         var item = _ref3.item;
-        return [_c("v-chip", {
-          attrs: {
-            color: item.EstadoColor,
-            label: "",
-            outlined: "",
-            small: ""
-          }
-        }, [_vm._v(_vm._s(item.Estado))])];
+        return [_vm._v("\n                " + _vm._s(_vm.formatPrice(item.PrecioCompra)) + "\n            ")];
+      }
+    }, {
+      key: "PrecioDistribucion",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_vm._v("\n                " + _vm._s(_vm.formatPrice(item.PrecioDistribucion)) + " ")];
+      }
+    }, {
+      key: "PrecioVenta",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
+        return [_vm._v("\n                " + _vm._s(_vm.formatPrice(item.PrecioVenta)) + " ")];
+      }
+    }, {
+      key: "PrecioDonacion",
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
+        return [_vm._v("\n                " + _vm._s(_vm.formatPrice(item.PrecioDonacion)) + " ")];
+      }
+    }, {
+      key: "fecha",
+      fn: function fn(_ref7) {
+        var item = _ref7.item;
+        return [_vm._v("\n                " + _vm._s(_vm.formatDate(item.fecha)) + " ")];
       }
     }, {
       key: "actions",
-      fn: function fn(_ref4) {
-        var item = _ref4.item;
+      fn: function fn(_ref8) {
+        var item = _ref8.item;
         return [_c("CDataActionsDial", {
           attrs: {
+            hiddeEdit: true,
+            hiddeDelete: true,
             permissions: _vm.permissions
           },
           on: {
@@ -291409,7 +291501,9 @@ var render = function render() {
       }
     }])
   }), _vm._v(" "), _c("CPrintTicket", {
-    ref: "PrintTicket"
+    attrs: {
+      renf: "PrintTicket"
+    }
   }), _vm._v(" "), _c("CModalFarmInsumo", {
     ref: "seleccionfarmref",
     on: {

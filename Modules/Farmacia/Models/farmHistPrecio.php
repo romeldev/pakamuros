@@ -13,7 +13,7 @@ class farmHistPrecio extends ModelSIGH
     protected $table = 'farmHistPrecio';
 
     protected $fillable = [
-        'idHisPrecio',
+        'idHistPrecio',
         'idProducto',
         'fecha',
         'PrecioCompra',
@@ -26,12 +26,12 @@ class farmHistPrecio extends ModelSIGH
     ];
 
     public $casts = [
-        'idHisPrecio' => 'integer',
+        'idHistPrecio' => 'integer',
     ];
     
     public function catalogo()
     {
-        return $this->belongsTo(Precio::class, 'IdProducto', 'idProducto');
+        return $this->hasOne(Precio::class, 'IdProducto', 'idProducto');
     }
 
     public function saveData($request)
@@ -45,11 +45,11 @@ class farmHistPrecio extends ModelSIGH
        $this->PrecioDonacion = $request->PrecioDonacion;
        $this->save();
 
-       $catalogo = new Precio();
-       $catalogo->Codigo = $request->Codigo;
-       $catalogo->Nombre = $request->Nombre;
-       $catalogo->idTipoSalidaBienInsumo = $request->idTipoSalidaBienInsumo;
-       $catalogo->save(); // Guardar el precio en la tabla farmHisPrecio
+    //    $catalogo = new Precio();
+    // //    $catalogo->Codigo = $request->Codigo;
+    // //    $catalogo->Nombre = $request->Nombre;
+    //    $catalogo->idTipoSalidaBienInsumo = $request->idTipoSalidaBienInsumo;
+    //    $catalogo->save(); // Guardar el precio en la tabla farmHisPrecio
        Log::info('Datos del request: ', $request->all()); // Para ver todos los datos recibidos
 
        
