@@ -53,7 +53,7 @@
                     </v-btn-toggle>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial :hiddeDelete="item.EstadoId == 0" @click="dispatchEvent($event, item)"
+                    <CDataActionsDial :hiddeDelete="item.Enviado" @click="dispatchEvent($event, item)"
                         :permissions="permissions">
                         <template #body.prepend>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="OFICIO"
