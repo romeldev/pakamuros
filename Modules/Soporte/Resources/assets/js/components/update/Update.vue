@@ -8,7 +8,7 @@
                 <v-btn @click.prevent="start()" :loading="form.busy">Iniciar Proceso</v-btn>
             </div>
             <p class="text-center text-muted mb-0 mt-2">Versión actual: <span>{{ version }}</span></p>
-            <p class="text-right mb-0 mt-2"><a
+            <!-- <p class="text-right mb-0 mt-2"><a
                     href="https://gitlab.com/b.mendoza/facturadorpro3/-/wikis/Script-Update-Docker" class="text-info"
                     target="BLANK">Actualización alternativa con script</a></p>
             <p class="text-right mb-0 mt-2">
@@ -16,31 +16,33 @@
                     <a href="https://gitlab.com/b.mendoza/facturadorpro3/-/wikis/config-auto-update" class="text-info"
                         target="BLANK">Configuación para disponer de actualiciones automáticas</a>
                 </v-tooltip>
-            </p>
+            </p> -->
         </v-card-title>
         <v-card-text>
-            <v-timeline align-top :dense="$vuetify.breakpoint.smAndDown">
-                <v-timeline-item v-for="(event, k) in form.events" :key="k" fill-dot :icon="event.icon">
-                    <v-card flat>
-                        <h4 :class="`headline font-weight-light ${event.color}--text`">
-                            {{ event.title }}
-                        </h4>
-                        <v-progress-linear v-if="event.loading" indeterminate color="primary"></v-progress-linear>
-                        <span v-if="event.status" v-html="event.content"></span>
-                        <span v-else class="red--text">
-                            <v-icon color="error">mdi-alert-octagram-outline</v-icon> {{ event.error }}
-                        </span>
-                    </v-card>
-                </v-timeline-item>
-                <v-timeline-item v-if="form.updated" fill-dot icon="mdi-check-underline-circle-outline">
-                    <v-card flat>
-                        <h4 :class="`headline font-weight-light primary--text`">
-                            Actualización completada
-                        </h4>
-                        <span>La actualización se ha completado con éxito</span>
-                    </v-card>
-                </v-timeline-item>
-            </v-timeline>
+            <v-container style="max-width: 70vw">
+                <v-timeline align-top :dense="$vuetify.breakpoint.smAndDown">
+                    <v-timeline-item v-for="(event, k) in form.events" :key="k" fill-dot :icon="event.icon">
+                        <v-card flat>
+                            <h4 :class="`headline font-weight-light ${event.color}--text`">
+                                {{ event.title }}
+                            </h4>
+                            <v-progress-linear v-if="event.loading" indeterminate color="primary"></v-progress-linear>
+                            <span v-if="event.status" v-html="event.content"></span>
+                            <span v-else class="red--text">
+                                <v-icon color="error">mdi-alert-octagram-outline</v-icon> {{ event.error }}
+                            </span>
+                        </v-card>
+                    </v-timeline-item>
+                    <v-timeline-item v-if="form.updated" fill-dot icon="mdi-check-underline-circle-outline">
+                        <v-card flat>
+                            <h4 :class="`headline font-weight-light primary--text`">
+                                Actualización completada
+                            </h4>
+                            <span>La actualización se ha completado con éxito</span>
+                        </v-card>
+                    </v-timeline-item>
+                </v-timeline>
+            </v-container>
         </v-card-text>
     </v-card>
 </template>
@@ -123,7 +125,6 @@ export default {
                     event.content = data
                     if (data.includes('Already up to date.') === true) {
                         event.content = 'Ya cuenta con la última versión disponible'
-                        // this.form.updated = true
                     } else {
                         this.execComposer()
                     }

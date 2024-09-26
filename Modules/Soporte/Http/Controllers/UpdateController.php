@@ -69,7 +69,8 @@ class UpdateController extends Controller
 
     public function composerInstall()
     {
-        $process = new Process([system('composer', 'install', '-d', base_path())]);
+        $cmd = system('composer install -d '. base_path());
+        $process = new Process([$cmd]);
         $process->run();
         $output = $process->getOutput();
 
