@@ -1,6 +1,6 @@
 export default {
     icon: "mdi-eye-outline",
-    clave: "SG",
+    clave: "SGX",
     title: "Supervisor",
     items: [
         {

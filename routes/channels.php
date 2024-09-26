@@ -73,3 +73,9 @@ Broadcast::channel('common', function ($user) {
         return $user->datos();
     }
 });
+
+Broadcast::channel('epidemio', function ($user) {
+    if (auth()->check()) {
+        return $user->datos();
+    }
+});

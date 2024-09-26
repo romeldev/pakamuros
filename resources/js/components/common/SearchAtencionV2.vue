@@ -68,7 +68,7 @@
                 </v-col>
             </v-row>
             <v-fab-transition>
-                <v-btn color="error" fab small top right absolute tabindex="-1"
+                <v-btn color="error" fab x-small top right absolute tabindex="-1"
                     style="margin-top: 20px; margin-right: -10px" @click="closeEvent()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
