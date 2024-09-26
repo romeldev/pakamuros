@@ -143176,7 +143176,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         PrecioVenta: null,
         PrecioDistribucion: null,
         IdProducto: null,
-        idProducto: null
+        idProducto: null,
+        tipo: null
         // CatalogoBienesInsumosField: []
       }),
 
@@ -143332,11 +143333,35 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.action = action;
       this.dialog = true;
       if (data) {
+        console.log('Datos recibidos:', data); // Verifica qué datos se están recibiendo
         this.form.fillMatch(data);
         this.find(data.idProducto);
         this.form.idProducto = data.idProducto;
         this.form.idTipoSalidaBienInsumo = data.idTipoSalidaBienInsumo;
+        this.form.Nombre = data.Nombre;
+        console.log('Formulario después de asignar idProducto e idTipoSalidaBienInsumo:', this.form);
       }
+      // if(!this.loadedMeta) this.getMeta()
+      //   if(action!='create'){
+      //     console.log('Datos recibidos:', data);  // Verifica qué datos se están recibiendo
+      //       try{
+      //           this.loading=true;
+      //           const itemTemp=  JSON.parse(JSON.stringify(item));
+      //           // console.log(itemTemp);
+      //           this.form.fill(itemTemp);
+
+      //           this.form.idProducto = itemTemp.idProducto;
+      //           this.form.idTipoSalidaBienInsumo = itemTemp.idTipoSalidaBienInsumo;
+      //           this.form.Nombre = itemTemp.Nombre;
+      //           console.log('Formulario después de asignar idProducto e idTipoSalidaBienInsumo:', this.form);
+
+      //           //console.log(this.form);
+      //       }catch(error){
+      //           this.toast('error', 'No se pudo recuperar la informacion de turnos.')
+      //       }finally{
+      //           this.loading=false
+      //       }
+      //   }
     },
     closeForm: function closeForm() {
       this.clearForm();
@@ -291175,7 +291200,7 @@ var render = function render() {
           attrs: {
             dense: ""
           }
-        }, [_c("v-col", {
+        }, [_vm.action === "create" ? _c("v-col", {
           attrs: {
             cols: "12"
           }
@@ -291197,7 +291222,7 @@ var render = function render() {
             },
             expression: "form.idTipoSalidaBienInsumo"
           }
-        })], 1), _vm._v(" "), _c("v-col", {
+        })], 1) : _vm._e(), _vm._v(" "), _vm.action === "create" ? _c("v-col", {
           attrs: {
             cols: "12"
           }
@@ -291225,7 +291250,61 @@ var render = function render() {
             },
             expression: "form.idProducto"
           }
-        })], 1), _vm._v(" "), _c("v-col", {
+        })], 1) : _vm._e(), _vm._v(" "), _vm.action === "read" ? _c("v-col", {
+          attrs: {
+            cols: "12"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Tipo Insumo",
+            "hide-details": "auto",
+            dense: "",
+            outlined: "",
+            clearable: "",
+            maxlength: "11",
+            readonly: _vm.readonly,
+            loading: _vm.form.busy,
+            disabled: "",
+            "error-messages": _vm.form.errors.get("tipo")
+          },
+          on: {
+            change: _vm.calcular
+          },
+          model: {
+            value: _vm.form.tipo,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "tipo", $$v);
+            },
+            expression: "form.tipo"
+          }
+        })], 1) : _vm._e(), _vm._v(" "), _vm.action === "read" ? _c("v-col", {
+          attrs: {
+            cols: "12"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Nombre",
+            "hide-details": "auto",
+            dense: "",
+            outlined: "",
+            clearable: "",
+            maxlength: "11",
+            readonly: _vm.readonly,
+            loading: _vm.form.busy,
+            disabled: "",
+            "error-messages": _vm.form.errors.get("Nombre")
+          },
+          on: {
+            change: _vm.calcular
+          },
+          model: {
+            value: _vm.form.Nombre,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "Nombre", $$v);
+            },
+            expression: "form.Nombre"
+          }
+        })], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
           attrs: {
             cols: "6"
           }

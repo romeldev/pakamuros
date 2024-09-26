@@ -8,13 +8,13 @@
         </template>
         <template v-slot:body>
             <v-row dense>
-                <v-col cols="12">
-                    <v-select :loading="loadingMeta" :items="meta.tipos" v-model="form.idTipoSalidaBienInsumo"
-                        hide-details="auto" :error="form.errors.has('idTipoSalidaBienInsumo')"
+                <v-col cols="12"  v-if="action === 'create'">
+                    <v-select :loading="loadingMeta" :items="meta.tipos" v-model="form.idTipoSalidaBienInsumo" 
+                        hide-details="auto" :error="form.errors.has('idTipoSalidaBienInsumo')" 
                         :error-messages="form.errors.get('idTipoSalidaBienInsumo')" label="Tipo Insumo" dense outlined>
                     </v-select>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" v-if="action === 'create'">
                     <!-- <v-autocomplete   style="width: 100%;"
                             label="Catálogo Insumos"
                             v-model="form.idProducto"
@@ -29,6 +29,18 @@
                         :items="items" item-text="Nombre" item-value="Codigo" return-object
                         @keyup.enter="querySearch($event.target.value)">
                     </v-autocomplete>
+                </v-col>
+                <v-col cols="12" v-if="action === 'read'" >
+                    <v-text-field label="Tipo Insumo" hide-details="auto" dense outlined clearable maxlength="11"
+                        v-model="form.tipo" :readonly="readonly" :loading="form.busy" disabled @change="calcular"
+                        :error-messages="form.errors.get('tipo')">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="12" v-if="action === 'read'" >
+                    <v-text-field label="Nombre" hide-details="auto" dense outlined clearable maxlength="11"
+                        v-model="form.Nombre" :readonly="readonly" :loading="form.busy" disabled @change="calcular"
+                        :error-messages="form.errors.get('Nombre')">
+                    </v-text-field>
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="Precio Compra" hide-details="auto" dense outlined clearable maxlength="11"
@@ -94,6 +106,7 @@ export default {
             PrecioDistribucion: null,
             IdProducto: null,
             idProducto: null,
+            tipo: null
             // CatalogoBienesInsumosField: []
         }),
         meta: {
@@ -226,12 +239,37 @@ export default {
             this.dialog = true;
 
             if (data) {
+                console.log('Datos recibidos:', data);  // Verifica qué datos se están recibiendo
                 this.form.fillMatch(data);
                 this.find(data.idProducto);
                 this.form.idProducto = data.idProducto;
                 this.form.idTipoSalidaBienInsumo = data.idTipoSalidaBienInsumo;
-              
+                this.form.Nombre =data.Nombre;
+                console.log('Formulario después de asignar idProducto e idTipoSalidaBienInsumo:', this.form);
+
             }
+            // if(!this.loadedMeta) this.getMeta()
+            //   if(action!='create'){
+            //     console.log('Datos recibidos:', data);  // Verifica qué datos se están recibiendo
+            //       try{
+            //           this.loading=true;
+            //           const itemTemp=  JSON.parse(JSON.stringify(item));
+            //           // console.log(itemTemp);
+            //           this.form.fill(itemTemp);
+
+            //           this.form.idProducto = itemTemp.idProducto;
+            //           this.form.idTipoSalidaBienInsumo = itemTemp.idTipoSalidaBienInsumo;
+            //           this.form.Nombre = itemTemp.Nombre;
+            //           console.log('Formulario después de asignar idProducto e idTipoSalidaBienInsumo:', this.form);
+
+            //           //console.log(this.form);
+            //       }catch(error){
+            //           this.toast('error', 'No se pudo recuperar la informacion de turnos.')
+            //       }finally{
+            //           this.loading=false
+            //       }
+            //   }
+         
         
         },
         closeForm() {
