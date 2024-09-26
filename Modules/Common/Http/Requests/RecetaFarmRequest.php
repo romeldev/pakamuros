@@ -52,21 +52,24 @@ class RecetaFarmRequest extends FormRequest
 
             $rules['Detalles.'.$key.'.TipoProducto'] = 'required';
             $rules['Detalles.'.$key.'.IdItem'] = 'required';
-            $rules['Detalles.'.$key.'.IdDiagnostico'] = 'required';
             $rules['Detalles.'.$key.'.Cantidad'] = 'required|integer|gt:0';
-            $rules['Detalles.'.$key.'.IdFrecuencia'] = 'required|integer';
-            // $rules['Detalles.'.$key.'.IdDosis'] = 'required|integer';
-            // $rules['Detalles.'.$key.'.Observaciones'] = 'required';
-            $rules['Detalles.'.$key.'.IdEstadoDetalle'] = 'required|integer';
-            // dd($detalle);
+            $rules['Detalles.'.$key.'.IdDiagnostico'] = 'required';
 
-            if($tipoProducto==0) { //medicamento
-                $rules['Detalles.'.$key.'.IdVia'] = 'required|integer';
-                $rules['Detalles.'.$key.'.DosisUnitaria'] = 'required|numeric|gt:0';
-                $rules['Detalles.'.$key.'.UnidadMedida'] = 'required';
-                // $rules['Detalles.'.$key.'.DuracionTratamiento'] = 'required';
-            }else if($tipoProducto==1){ // insumo
+            if(!$this->RecetaInterna){
+                
+                $rules['Detalles.'.$key.'.IdFrecuencia'] = 'required|integer';
+                // $rules['Detalles.'.$key.'.IdDosis'] = 'required|integer';
+                // $rules['Detalles.'.$key.'.Observaciones'] = 'required';
+                $rules['Detalles.'.$key.'.IdEstadoDetalle'] = 'required|integer';
 
+                if($tipoProducto==0) { //medicamento
+                    $rules['Detalles.'.$key.'.IdVia'] = 'required|integer';
+                    $rules['Detalles.'.$key.'.DosisUnitaria'] = 'required|numeric|gt:0';
+                    $rules['Detalles.'.$key.'.UnidadMedida'] = 'required';
+                    // $rules['Detalles.'.$key.'.DuracionTratamiento'] = 'required';
+                }else if($tipoProducto==1){ // insumo
+
+                }
             }
         }
 

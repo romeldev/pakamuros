@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="4">
+        <v-col cols="3">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>mdi-chart-line-variant</v-icon>
@@ -68,7 +68,7 @@
         </v-col>
 
         <!-- actions and content -->
-        <v-col cols="8">
+        <v-col cols="9">
             <v-row>
                 <!-- Menu Evolucion -->
                 <v-col cols="12">
@@ -127,9 +127,9 @@ export default {
                 { title: 'Atencion', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
                 { title: 'Diagnosticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
                 { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
-                { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
+                { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
+                { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },  
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
             ],
         }

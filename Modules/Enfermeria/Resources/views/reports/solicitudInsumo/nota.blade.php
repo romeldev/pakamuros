@@ -306,12 +306,20 @@
             <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
         </tr>
     @endforeach
+
+    @php
+    // Ordenar las intervenciones por FechaRegistro y HoraRegistro
+    $intervencionesOrdenadas = $notaenfermeria->notasIntervencion->sortBy(function($item) {
+        return strtotime($item->FechaRegistro);
+    });
+    @endphp
     <tr>
         <th class="items-desc" style="text-transform: uppercase;"></th>
         <th class="items-desc" style="text-transform: uppercase;"></th>
         <th class="items-desc"colspan="4" style="text-transform: uppercase;">I (Intervenciones)</th>
     </tr>
-    @foreach ($notaenfermeria->notasIntervencion as $item)
+    {{-- @foreach ($notaenfermeria->notasIntervencion as $item) --}}
+    @foreach ($intervencionesOrdenadas as $item)
         @php
             [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
             $horaRegistro = substr($horaRegistro, 0, 5);
@@ -323,13 +331,21 @@
             <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
         </tr>
     @endforeach
+        @php
+        // Ordenar las intervenciones por FechaRegistro y HoraRegistro
+        $intervencionesOrdenadas = $notaenfermeria->notasEvaluacion->sortBy(function($item) {
+            return strtotime($item->FechaRegistro);
+        });
+    @endphp
     <tr>
         <th class="items-desc"style="text-transform: uppercase;"></th>
         <th class="items-desc" style="text-transform: uppercase;"></th>
         <th class="items-desc" colspan="4" style="text-transform: uppercase;">E (Evaluación de las intervenciones
             ejecutadas)</th>
     </tr>
-    @foreach ($notaenfermeria->notasEvaluacion as $item)
+    {{-- @foreach ($notaenfermeria->notasEvaluacion as $item) --}}
+    @foreach ($intervencionesOrdenadas as $item)
+
         @php
             [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
             $horaRegistro = substr($horaRegistro, 0, 5);

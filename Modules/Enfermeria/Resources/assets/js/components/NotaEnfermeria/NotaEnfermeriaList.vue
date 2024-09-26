@@ -54,6 +54,7 @@
                                     </v-list-item-icon>
                                     <v-list-item-title>Editar</v-list-item-title>
                                 </v-list-item>
+                               
 
                                 <v-list-item @click="clickCrud('delete', item, index)">
                                     <v-list-item-icon>
@@ -72,7 +73,7 @@
                                 </v-list-item>
                                 <v-list-item @click="generaReporte(item)">
                                     <v-list-item-title>
-                                        <v-icon left>mdi mdi-printer theme--light</v-icon>
+                                        <v-icon left color="blue">mdi mdi-printer theme--light</v-icon>
                                         Imprimir
                                     </v-list-item-title>
                                 </v-list-item>

@@ -263,7 +263,7 @@
             </ul>
         </div>
         {{-- Medicamentos --}}
-        <div style="margin-left: 10px;">
+        {{-- <div style="margin-left: 10px;">
             <div class="text-bold">Medicamentos:</div>
             <ul class="list">
                 @foreach ($medicamentos as $item)
@@ -272,7 +272,7 @@
                     @endif
                 @endforeach
             </ul>
-        </div>
+        </div>--}}
     </div>
 
     <br>

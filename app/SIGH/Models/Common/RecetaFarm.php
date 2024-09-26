@@ -86,7 +86,7 @@ class RecetaFarm extends Receta
     }
 
     public function saveData($request)
-    {
+    {//dd($this->RecetaInterna); 
         if (!$this->idReceta) {
             $diasVigencia = parametro(356) ?? 0;
             $this->FechaReceta = now();
@@ -100,16 +100,19 @@ class RecetaFarm extends Receta
             $this->IdAtencion = $request->IdAtencion;
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
-            $this->save();
+            $this->RecetaInterna = $request->RecetaInterna ?? false;
+            
         } else {
+            $this->RecetaInterna = $request->RecetaInterna ?? false;   
             // $this->detalles()->delete();
         }
+        $this->save();
         // $this->saveDetalles($request->Detalles);
 
-
+        
         $data = collect($request->Detalles);
 
-        $data = $data->mapWithKeys(function ($row) {
+        $data = $data->mapWithKeys(function ($row) use($request) {
             $tipoProducto = $row['TipoProducto'];
 
             return [
@@ -128,14 +131,14 @@ class RecetaFarm extends Receta
                     'observaciones' => $row['Observaciones'],
 
                     // new
-                    'IdFrecuencia' => $row['IdFrecuencia'],
+                    'IdFrecuencia' => !$request->RecetaInterna ? $row['IdFrecuencia'] : 1,
                     'DosisUnitaria' => $tipoProducto == 0 ? $row['DosisUnitaria'] : null,
                     'UnidadMedida' => $tipoProducto == 0 ? $row['UnidadMedida'] : null,
                     'DuracionTratamiento' => $tipoProducto == 0 ? $row['DuracionTratamiento'] : null,
                 ]
             ];
         })->toArray();
-
+        //dd($data);
         $x = $this->items()->sync($data);
         // dd($x, $this->items->toArray());
         // dd('RecetaFarm', $this->toArray());
