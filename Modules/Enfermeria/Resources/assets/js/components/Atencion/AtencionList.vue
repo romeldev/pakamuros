@@ -12,8 +12,23 @@
 
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
+                <!-- Tipo Servicio -->
+                <v-col cols="12" md="3" sm="6">
+                    <v-autocomplete dense outlined clearable
+                        :items="_tiposServicios"
+                        label="Tipo de servicio"
+                        v-model="form.IdTipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTipoServicio')"
+                        :error-messages="form.errors.get('IdTipoServicio')"
+                        @change="() => {
+                            form.IdServicio = null
+                            getData()
+                        }"
+                    ></v-autocomplete>
+                </v-col>
                 <!-- Fecha -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="2">
                     <v-text-field dense clearable outlined type="date" label="Fecha" v-model="form.Fecha"
                         hide-details="auto" :error="form.errors.has('Fecha')" :error-messages="form.errors.get('Fecha')"
                         @change="getData()"></v-text-field>
@@ -21,13 +36,13 @@
 
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
-                    <v-select dense outlined clearable :items="serviciosEmergencia" label="Servicio"
+                    <v-select dense outlined clearable :items="_servicios" label="Servicio"
                         v-model="form.IdServicio" hide-details="auto" :error="form.errors.has('IdServicio')"
                         :error-messages="form.errors.get('IdServicio')" @change="getData()"></v-select>
                 </v-col>
 
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field dense outlined type="search" placeholder="Buscar filtro" v-model="form.BuscarTexto"
                         hide-details="auto" :error="form.errors.has('BuscarTexto')"
                         :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
@@ -70,6 +85,12 @@
                             </v-btn>
                         </template>
                         <v-list dense class="py-0">
+                            <v-list-item @click="$refs.Nacimientos.open( item )"  :disabled="item.TieneAlta"> <!-- v-if="$canItem('EstadoCuenta', 'Modificar')" -->
+                                <v-list-item-title>
+                                    <v-icon left>mdi-human-child</v-icon>
+                                    Nacimientos
+                                </v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="generatePapeleta(item)" :disabled="!item.TieneAlta">
                                 <v-list-item-title>
                                     <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
@@ -121,6 +142,7 @@
 
             </v-data-table>
             <BrazaleteDoc ref="don_mdl_rep_vw" @selected="cargarPaciente($event)"></BrazaleteDoc>
+            <Nacimientos ref="Nacimientos" />
         </v-card-text>
 
         <v-card-actions>
@@ -137,13 +159,14 @@
 <script>
 import { mapState } from 'vuex'
 import BrazaleteDoc from "@moduleHosp/components/admision/BrazaleteDoc";
+import Nacimientos  from "../Atencion/Nacimiento.vue";
 
 export default {
-    components: { BrazaleteDoc },
+    components: { BrazaleteDoc, Nacimientos },
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES - EFERMERIA',
+            title: 'ANTENCIONES - ENFERMERIA',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
@@ -199,11 +222,20 @@ export default {
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios,
+            tiposServicios: state => state.repo.maestras.tiposServicios,
         }),
 
         serviciosEmergencia() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
-        }
+        },
+
+        _tiposServicios() {
+            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio))
+        },
+
+        _servicios() {
+            return this.servicios.filter( x => x.IdTipoServicio === this.form.IdTipoServicio)
+        },
     },
 
     mounted() {
@@ -243,7 +275,7 @@ export default {
         },
 
         updateItem({ action, item, index }) {
-            console.log(action, item, index)
+            //console.log(action, item, index)
             if (action == 'edit') {
                 const index = this.items.findIndex(x => x.IdPaciente == item.IdPaciente)
                 this.items.splice(index, 1, item)

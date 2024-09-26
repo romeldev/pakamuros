@@ -4,6 +4,8 @@ namespace Modules\Enfermeria\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\TipoCondicionRecienNacido;
+use App\Models\TipoSexo;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoCama;
@@ -17,6 +19,7 @@ use Modules\Enfermeria\Models\NandaDominio;
 use Modules\Enfermeria\Models\NocResultado;
 use Modules\Enfermeria\Models\NicIntervencion;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 
@@ -187,5 +190,12 @@ class CommonController extends Controller
         // $data['provincias'] = Provincias::displaySelect();
         // $data['departamentos'] = Departamentos::displaySelect();
         return response()->json(['data' => $data]);
+    }
+
+    public function getMetaRecienNacidosForm(){
+        $data['TipoCondicionRN'] = TipoCondicionRecienNacido::DisplaySelect();
+        $data['TiposSexo'] = TipoSexo::DisplaySelect();
+        $data['TiposDocIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad',[5,7])->DisplaySelect();
+        return response()->json($data);
     }
 }

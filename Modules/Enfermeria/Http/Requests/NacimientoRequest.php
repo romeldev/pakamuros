@@ -1,0 +1,50 @@
+<?php
+
+namespace Modules\Enfermeria\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class NacimientoRequest extends FormRequest
+{
+    /**
+     * Determina si el usuario tiene autorización
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     *  Reglas de validación que se aplicaran al request
+     * @return array
+     */
+    public function rules()
+    {
+        $rules = [
+            'FechaNacimiento' => 'required|date',
+            'EdadSemanas' => 'required|integer',
+            'Talla' => 'required|integer',
+            'Peso' => 'required|integer',
+            'IdTipoSexo' => 'required|integer',
+            'IdCondicionRN' => 'required|integer',
+            'IdAtencion' => 'required|integer',
+            'ClamplajeFecha' => 'required|date',
+            'NroOrdenHijoEnParto' => 'required|integer',
+            'NroOrdenHijo' => 'required|integer',
+            #'Diagnosticos' => 'required|array|min:1',
+
+        ];
+
+        return $rules;
+    }
+
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
+
+            });
+        }
+    }
+}

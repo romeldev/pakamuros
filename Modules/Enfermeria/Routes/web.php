@@ -94,4 +94,9 @@ Route::prefix('enfermeria')->group(function() {
    
     //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
 
+
+    Route::apiResource('nacimiento', 'NacimientoController')->parameters([
+        'nacimiento' => 'nacimiento'
+    ]);
+
 });

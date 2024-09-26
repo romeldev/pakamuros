@@ -160,7 +160,7 @@
 
         <v-card-actions class="mx-3" v-if="form.IdEvolucion">
             <v-btn
-                v-if="form.IdEvolucion != evolucionCero.IdEvolucion"
+                v-if="form.IdEvolucion != evolucionCero.IdEvolucion || esHospi"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
                 class="info"
@@ -190,7 +190,7 @@
             </v-btn>
 
             <v-btn
-                v-if="form.IdEvolucion == evolucionCero.IdEvolucion"
+                v-if="form.IdEvolucion == evolucionCero.IdEvolucion && !esHospi"
                 @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
@@ -291,7 +291,12 @@ export default {
         ...mapState({
             medicos: state => state.repo.maestras.medicos,
             evolucion: state => state.emergencia.evolucion.form,
+            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
         }),
+
+        esHospi(){
+            return this.estanciaActual.IdTipoServicio === 3
+        }
     },
 
     methods: {

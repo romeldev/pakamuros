@@ -17,7 +17,7 @@
                         @click="openNuevaEvolucion()"
                         v-if="evoluciones.length==0 && !ateEmTieneAlta"
                     >
-                        <v-icon small left>mdi-folder-open</v-icon> HISTORIA
+                        <v-icon small left>mdi-folder-open</v-icon> {{ esHospi ? 'EVOLUCIÓN' :  'HISTORIA'}}
                     </v-btn>
 
 
@@ -46,7 +46,7 @@
                                             <v-list-item-title class="d-flex">
                                                 {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm') }}
                                                 <v-spacer></v-spacer>
-                                                <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==evolucionCero.IdEvolucion">Historia</v-chip>
+                                                <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==evolucionCero.IdEvolucion && !esHospi">Historia</v-chip>
                                             </v-list-item-title>
                                             <v-list-item-subtitle class="text--primary">
                                                 ID: {{ evolucion.IdEvolucion }}
@@ -172,6 +172,10 @@ export default {
         hasEvoluciones() {
             return this.evoluciones.length > 0
         },
+
+        esHospi(){
+            return this.estanciaActual.IdTipoServicio === 3
+        }
     },
 
     methods: {

@@ -3,6 +3,10 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\Models\TipoCondicionRecienNacido;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Sexo;
+
 use function App\SIGH\SIGHCommon\dd;
 
 class AtencionNacimiento extends ModelSIGH {
@@ -29,6 +33,51 @@ class AtencionNacimiento extends ModelSIGH {
         'docIdentidad',
         'IdDocIdentidad',
     ];
+
+    protected $casts = [
+        'IdAtencion' => 'integer',
+        'IdTipoSexo' => 'integer',
+        'IdCondicionRN' => 'integer',
+        'IdPacienteNacido' => 'integer',
+        'IdDocIdentidad' => 'integer',
+        'FechaNacimiento' => 'datetime',
+        'ClamplajeFecha' => 'datetime',
+    ];
+
+    public function sexo(){
+        return $this->belongsTo(Sexo::class, 'IdTipoSexo');
+    }
+
+    public function condicion(){
+        return $this->belongsTo(TipoCondicionRecienNacido::class, 'IdCondicionRN');
+    }
+
+    public function tipoDocumento(){
+        return $this->belongsTo(DocIdentidad::class, 'IdDocIdentidad');
+    }
+
+
+    public function saveData($request){
+
+        $this->FechaNacimiento  = $request->FechaNacimiento;
+        $this->EdadSemanas  = $request->EdadSemanas;
+        $this->Talla  = $request->Talla;
+        $this->Peso  = $request->Peso;
+        $this->IdTipoSexo  = $request->IdTipoSexo;
+        $this->IdCondicionRN  = $request->IdCondicionRN;
+        $this->IdAtencion  = $request->IdAtencion;
+        $this->IdPacienteNacido  = $request->IdPacienteNacido;
+        $this->apgar_1  = $request->apgar_1;
+        $this->apgar_5  = $request->apgar_5;
+        $this->Clamplaje  = $request->Clamplaje;
+        $this->ClamplajeFecha  = $request->ClamplajeFecha;
+        $this->NroOrdenHijoEnParto  = $request->NroOrdenHijoEnParto;
+        $this->NroOrdenHijo  = $request->NroOrdenHijo;
+        $this->docIdentidad  = $request->docIdentidad;
+        $this->IdDocIdentidad  = $request->IdDocIdentidad;
+        $this->save();
+        return $this;
+    }
 
     public static function ActualizarNacimientosAtencion()
     {

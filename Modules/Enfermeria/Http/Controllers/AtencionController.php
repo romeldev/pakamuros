@@ -3,6 +3,7 @@
 namespace Modules\Enfermeria\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Enfermeria\Http\Resources\AtencionShowResource;
@@ -20,7 +21,12 @@ class AtencionController extends Controller
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
         ])
-        ->where('IdTipoServicio', [2, 4]) //emergencia
+        ->when($request->IdTipoServicio, function($query) use($request) {
+            $query->where('IdTipoServicio', $request->IdTipoServicio);
+        }, function($query){
+            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
+        })
+        //->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
 
         $query->when($request->Fecha, function($query) use($request){
