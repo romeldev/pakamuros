@@ -21,8 +21,6 @@ class farmHistPrecio extends ModelSIGH
         'PrecioVenta',
         'PrecioDonacion',
         'IdUsuario'
-     
-
     ];
 
     public $casts = [

@@ -14,10 +14,6 @@
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <!-- <v-col cols="12" md="2">
-                        <VCheckbox3 v-model="form.idEstado" valueTrue="1" valueFalse="0" label="ESTADO"
-                            @keydown.enter="getData()"></VCheckbox3>
-                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -36,16 +32,16 @@
                     {{ formatPrice(item.PrecioCompra) }}
                 </template>
                 <template slot="PrecioDistribucion" slot-scope="{ item }">
-                    {{ formatPrice(item.PrecioDistribucion) }} <!-- Formatear PrecioDistribucion -->
+                    {{ formatPrice(item.PrecioDistribucion) }}
                 </template>
                 <template slot="PrecioVenta" slot-scope="{ item }">
-                    {{ formatPrice(item.PrecioVenta) }} <!-- Formatear PrecioDistribucion -->
+                    {{ formatPrice(item.PrecioVenta) }}
                 </template>
                 <template slot="PrecioDonacion" slot-scope="{ item }">
-                    {{ formatPrice(item.PrecioDonacion) }} <!-- Formatear PrecioDistribucion -->
+                    {{ formatPrice(item.PrecioDonacion) }}
                 </template>
                 <template slot="fecha" slot-scope="{ item }">
-                    {{ formatDate(item.fecha) }} <!-- Formatear fecha -->
+                    {{ formatDate(item.fecha) }}
                 </template>
    
                 <template #actions="{ item }">
@@ -65,7 +61,6 @@ import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
         apiUrl: "/farmacia/precio",
-        // apiResource: '/farmacia/precio',
         title: "Precios Históricos",
         icon: "mdi-cash",
         permissions: "FarmAlmacen",
@@ -73,8 +68,6 @@ export default {
             page: 1,
             loading: false,
         form: new Form({
-            // descripcion: null,
-            // codigoSISMED: null,
             idEstado: null,
             Codigo: null,
             Nombre: null
@@ -122,10 +115,7 @@ export default {
                 this.loadItemData(item);
             }
         },
-        // clearForm() {
-        //     this.form.reset();
-        //     this.getData();
-        // },
+
         clearForm() {
             // Reiniciar los valores del formulario
             this.form.Codigo = null;
@@ -135,18 +125,9 @@ export default {
             this.getData(); // Volver a cargar los datos después de limpiar el formulario
         },
         loadItemData(item) {
-            // Aquí puedes implementar la lógica para cargar los datos del item
             console.log('Cargando datos para:', item);
-          
-            
         },
-        // getData(reset = true) {
-        //     this.$nextTick(() => {
-        //         this.$refs.dataTable.getRecords(reset)
-        //     });
-        // },
 
-   
         print(formato) {
             let params = QueryString.stringify(this.form.data());
             let url = `${this.apiUrl}/export/${formato}?${params}`;
@@ -173,24 +154,29 @@ export default {
                 this.getData();
             }
         },
-        async getData(resetPage=true) {
-              if(resetPage) this.page = 1
-              try {
-                 this.loading = true
-                  const params = {
-                     ...this.form.data(),
-                   itemsPerPage: this.itemsPerPage,
-                    page: this.page,
-                }
-               const {data} = await axios.get(`${this.apiUrl}`, {params}) 
-                this.items = data.data
-                console.log('holaGetD',this.items)
-               this.pageCount = data.data.length==0? 0: data.meta.last_page
-            } catch (error) {
-             } finally {
-                  this.loading = false
-             }
-         },
+        // async getData(resetPage=true) {
+        //       if(resetPage) this.page = 1
+        //       try {
+        //          this.loading = true
+        //           const params = {
+        //              ...this.form.data(),
+        //            itemsPerPage: this.itemsPerPage,
+        //             page: this.page,
+        //         }
+        //        const {data} = await axios.get(`${this.apiUrl}`, {params}) 
+        //         this.items = data.data
+        //         console.log('holaGetD',this.items)
+        //        this.pageCount = data.data.length==0? 0: data.meta.last_page
+        //     } catch (error) {
+        //      } finally {
+        //           this.loading = false
+        //      }
+        //  },
+        getData(reset = true) {
+            this.$nextTick(() => {
+                this.$refs.dataTable.getRecords(reset)
+            });
+        },
     },
 };
 </script>

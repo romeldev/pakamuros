@@ -41,29 +41,7 @@ class PrecioController extends Controller
 
     //     return CatBienesInsumosResource::collection($data);
     // }
-    // public function index(Request $request)
-    // {
-    //     // Consulta a farmHistPrecio con la relación a Precio
-    //     $data = farmHistPrecio::query()
-    //     ->with(['catalogo' => function ($query) {
-    //         $query->select('Codigo', 'Nombre');
-    //     }])
-    //     ->whereHas('catalogo')  // Solo obtener los registros donde exista una relación con Precio
-    //     ->when($request->Codigo, function ($q, $value) {
-    //         $q->whereHas('catalogo', function ($q) use ($value) {
-    //             $q->where("Codigo", "like", "%{$value}%");
-    //         });
-    //     })
-    //     ->when($request->Nombre, function ($q, $value) {
-    //         $q->whereHas('catalogo', function ($q) use ($value) {
-    //             $q->where("Nombre", "like", "%{$value}%");
-    //         });
-    //     })
-    //     ->paginate($request->itemsPerPage ?? 15);
 
-    //     // Retornar los datos formateados con el recurso adecuado
-    //     return HisPrecioResource::collection($data);
-    // }
     public function index(Request $request)
     {
         $data = farmHistPrecio::query()
@@ -111,8 +89,6 @@ class PrecioController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
-    
 
     public function destroy(Almacen $almacen)
     {

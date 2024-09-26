@@ -15,16 +15,6 @@
                     </v-select>
                 </v-col>
                 <v-col cols="12" v-if="action === 'create'">
-                    <!-- <v-autocomplete   style="width: 100%;"
-                            label="Catálogo Insumos"
-                            v-model="form.idProducto"
-                            :items="items"
-                            item-text="Nombre"
-                            item-value="Codigo"
-                            return-object
-                            @keyup.enter="querySearch">
-                            
-                        </v-autocomplete> -->
                     <v-autocomplete style="width: 100%;" label="Catálogo Insumos" v-model="form.idProducto"
                         :items="items" item-text="Nombre" item-value="Codigo" return-object
                         @keyup.enter="querySearch($event.target.value)">
@@ -248,27 +238,6 @@ export default {
                 console.log('Formulario después de asignar idProducto e idTipoSalidaBienInsumo:', this.form);
 
             }
-            // if(!this.loadedMeta) this.getMeta()
-            //   if(action!='create'){
-            //     console.log('Datos recibidos:', data);  // Verifica qué datos se están recibiendo
-            //       try{
-            //           this.loading=true;
-            //           const itemTemp=  JSON.parse(JSON.stringify(item));
-            //           // console.log(itemTemp);
-            //           this.form.fill(itemTemp);
-
-            //           this.form.idProducto = itemTemp.idProducto;
-            //           this.form.idTipoSalidaBienInsumo = itemTemp.idTipoSalidaBienInsumo;
-            //           this.form.Nombre = itemTemp.Nombre;
-            //           console.log('Formulario después de asignar idProducto e idTipoSalidaBienInsumo:', this.form);
-
-            //           //console.log(this.form);
-            //       }catch(error){
-            //           this.toast('error', 'No se pudo recuperar la informacion de turnos.')
-            //       }finally{
-            //           this.loading=false
-            //       }
-            //   }
          
         
         },
