@@ -1,0 +1,13 @@
+{
+    "name": "Epidemio",
+    "alias": "epidemio",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Epidemio\\Providers\\EpidemioServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

@@ -45,7 +45,7 @@ class CommonController extends Controller
         $data = [];
         $data['exam_plantillas'] = ExamenPlantilla::whereDoesntHave('parents')
             ->IsActive()
-            ->select('IdExamenPlantilla', DB::raw("Descripcion COLLATE SQL_Latin1_General_CP1251_CS_AS as Descripcion"), 'IdAreaLaboratorio', 'child', 'prioridad', 'custom_view', 'codigo')
+            ->select('IdExamenPlantilla', DB::raw("Descripcion COLLATE SQL_Latin1_General_CP1_CI_AI as Descripcion"), 'IdAreaLaboratorio', 'child', 'prioridad', 'custom_view', 'codigo')
             ->orderBy('Descripcion')
             ->get();
 
@@ -135,7 +135,7 @@ class CommonController extends Controller
 
     private function getMetaEditarExamenes($request)
     {
-        $select = "IdExamenPlantilla, ExamenPlantillas.Descripcion COLLATE SQL_Latin1_General_CP1251_CS_AS as Descripcion, codigo, ExamenPlantillas.child";
+        $select = "IdExamenPlantilla, ExamenPlantillas.Descripcion COLLATE SQL_Latin1_General_CP1_CI_AI as Descripcion, codigo, ExamenPlantillas.child";
         $query = ExamenPlantilla::whereDoesntHave('parents')
             ->IsActive()
             ->orderBy('ExamenPlantillas.Descripcion');
