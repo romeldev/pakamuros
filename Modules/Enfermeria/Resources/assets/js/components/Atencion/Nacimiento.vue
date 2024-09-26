@@ -159,7 +159,7 @@
                             disable-sort
                         >
                             <template v-slot:[`item.actions`]="{ item }" >
-                                <v-btn icon small @click="removeItem(item)">
+                                <v-btn icon small @click="onSubmit('delete', item.IdNacimiento)">
                                     <v-icon>mdi-delete-outline</v-icon>
                                 </v-btn>
                             </template>
@@ -221,9 +221,11 @@ export default {
         return {
             icon: 'mdi-human-child',
             title: 'NACIMIENTOS',
+            apiResource: "/enfermeria/nacimiento",
             dialog: false,
             saving: false,
             form: new Form({
+                IdNacimiento: null,
                 FechaNacimiento: null,
                 IdAtencion: null,
                 Talla: null,
@@ -269,6 +271,7 @@ export default {
             loadedMeta: false,
 
             IdAtencion : null,
+            action: null,
         }
     },
 
@@ -291,27 +294,18 @@ export default {
         },
 
         async open(data){
+            this.form.clear()
+            this.form.reset()
             //console.log('item::'+JSON.stringify(data))
-
-            this.IdAtencion = data.IdAtencion
-            //console.log('atencion::'+this.IdAtencion);
+            //console.log('idatencion::'+data.IdAtencion)
+            
+            this.form.IdAtencion = data.IdAtencion
+            //console.log('atencion::'+this.form.IdAtencion)
             
             if(!this.loadedMeta) await this.getMeta()
             await this.getNacimientos()
-            this.form.clear()
-            this.form.reset()
+           
             this.dialog = true
-
-            this.form.IdAtencion = data.IdAtencion
-            this.form.IdServicio = data.IdServicio
-            this.form.SecuenciaEstancia = data.SecuenciaEstancia
-            this.form.Fecha = data.Fecha
-
-            //asignar medico automatico
-            if(this.$user().IdMedico){
-                this.form.IdMedico = this.$user().IdMedico
-                this.form.Medico = this.$user().ApellidosNombres
-            }
         },
 
         close(){
@@ -320,13 +314,29 @@ export default {
             this.dialog = false
         },
 
-        async onSubmit() {
+        async onSubmit(action = "create", Id = null) {
             try {
-                this.saving = true
-                const {data} = await this.form.post(`/enfermeria/nacimiento`)
-                this.items.push(data.data)
-                //this.$emit('submited', data.data)
-                //this.close()
+
+                this.action = action
+                this.saving = action != 'delete'
+                this.form.clear();
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${Id}`
+                const {data} = await this.form.submit(method, url)
+
+                if (this.action == "create") {
+                    this.items.push(data.data)
+                    this.$toast("success", "Nacimiento registrado!")
+                } else if(this.action == "delete"){
+                    const index = this.items.findIndex(item => item.IdNacimiento == Id)
+                    if (index > 0) {
+                        this.items.splice(index, 1)
+                    }
+                    this.$toast("success", "Nacimiento eliminado!")
+                }
+
+                this.form.reset()
+
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -338,27 +348,6 @@ export default {
 
         },
 
-        /*addNacido() {
-            if(!this.validateForm()) return
-            this.items.push({
-                IdDiagnostico: this.formCrud.Diagnostico.IdDiagnostico,
-                Codigo: this.formCrud.Diagnostico.Codigo,
-                Descripcion: this.formCrud.Diagnostico.Descripcion,
-                IdOrden: this.formCrud.Orden.value,
-                Orden: this.formCrud.Orden.text,
-                IdTipo: this.formCrud.Tipo.value,
-                Tipo: this.formCrud.Tipo.text,
-            })
-
-            this.$toast('info', 'Diagnostico agregado!')
-            this.formCrud.reset()
-
-            if(this.items.length) {
-                this.formCrud.Orden = this.ordenesDx.find(item => item.value === 2)
-                this.$refs.SelectDx.initFocus()
-            }
-        },*/
-
         async getMeta() {
             try {
                 this.loadingMeta = true;
@@ -367,8 +356,6 @@ export default {
                 this.meta = data;
                 this.loadedMeta = true;
 
-                //console.log('meta::'+JSON.stringify(this.meta.TipoCondicionRN));
-                
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {
@@ -380,8 +367,7 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion : this.IdAtencion,
-                    cuenta: 15
+                    IdAtencion : this.form.IdAtencion
                 }
                 const {data} = await axios.get("/enfermeria/nacimiento", {params})
                 this.items = data.data

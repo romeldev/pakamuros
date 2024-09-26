@@ -74,9 +74,13 @@ class AtencionNacimiento extends ModelSIGH {
         $this->NroOrdenHijoEnParto  = $request->NroOrdenHijoEnParto;
         $this->NroOrdenHijo  = $request->NroOrdenHijo;
         $this->docIdentidad  = $request->docIdentidad;
-        $this->IdDocIdentidad  = $request->IdDocIdentidad;
+        $this->IdDocIdentidad  = $request->IdDocIdentidad ?? 0;
         $this->save();
         return $this;
+    }
+
+    public function deleteData(){
+        $this->delete();
     }
 
     public static function ActualizarNacimientosAtencion()

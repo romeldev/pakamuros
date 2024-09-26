@@ -62,11 +62,11 @@ class NacimientoController extends Controller
         }
     }
 
-    public function destroy(Evolucion $evolucion)
+    public function destroy(AtencionNacimiento $nacimiento)
     {
         DB::connection()->beginTransaction();
         try {
-            $deleted = $evolucion->deleteData();
+            $deleted = $nacimiento->deleteData();
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
             return response()->json([ 'deleted' => $deleted ]);
