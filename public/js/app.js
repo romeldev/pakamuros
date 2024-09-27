@@ -16278,6 +16278,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue":
+/*!*****************************************************************************!*\
+  !*** ./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue ***!
+  \*****************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Female_vue_vue_type_template_id_47e4a9c4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Female.vue?vue&type=template&id=47e4a9c4& */ "./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=template&id=47e4a9c4&");
+/* harmony import */ var _Female_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Female.vue?vue&type=script&lang=js& */ "./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Female_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Female_vue_vue_type_template_id_47e4a9c4___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Female_vue_vue_type_template_id_47e4a9c4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************!*\
+  !*** ./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Female_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Female.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Female_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=template&id=47e4a9c4&":
+/*!************************************************************************************************************!*\
+  !*** ./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=template&id=47e4a9c4& ***!
+  \************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Female_vue_vue_type_template_id_47e4a9c4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Female.vue?vue&type=template&id=47e4a9c4& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=template&id=47e4a9c4&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Female_vue_vue_type_template_id_47e4a9c4___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Female_vue_vue_type_template_id_47e4a9c4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/Common/Resources/assets/js/components/NuevoNuevo/Index.vue":
 /*!****************************************************************************!*\
   !*** ./Modules/Common/Resources/assets/js/components/NuevoNuevo/Index.vue ***!
@@ -37778,6 +37847,2701 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_camas_vue_vue_type_template_id_26f1ea6a___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_camas_vue_vue_type_template_id_26f1ea6a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue":
+/*!***********************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue ***!
+  \***********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _DiabetesForm_vue_vue_type_template_id_10071713_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DiabetesForm.vue?vue&type=template&id=10071713&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=template&id=10071713&scoped=true&");
+/* harmony import */ var _DiabetesForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DiabetesForm.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _DiabetesForm_vue_vue_type_style_index_0_id_10071713_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _DiabetesForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _DiabetesForm_vue_vue_type_template_id_10071713_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _DiabetesForm_vue_vue_type_template_id_10071713_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "10071713",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_style_index_0_id_10071713_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_style_index_0_id_10071713_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_style_index_0_id_10071713_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_style_index_0_id_10071713_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_style_index_0_id_10071713_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=template&id=10071713&scoped=true&":
+/*!******************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=template&id=10071713&scoped=true& ***!
+  \******************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_template_id_10071713_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesForm.vue?vue&type=template&id=10071713&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=template&id=10071713&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_template_id_10071713_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesForm_vue_vue_type_template_id_10071713_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue":
+/*!***********************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue ***!
+  \***********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _DiabetesList_vue_vue_type_template_id_44003ded_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DiabetesList.vue?vue&type=template&id=44003ded&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=template&id=44003ded&scoped=true&");
+/* harmony import */ var _DiabetesList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DiabetesList.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _DiabetesList_vue_vue_type_style_index_0_id_44003ded_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _DiabetesList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _DiabetesList_vue_vue_type_template_id_44003ded_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _DiabetesList_vue_vue_type_template_id_44003ded_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "44003ded",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesList.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_style_index_0_id_44003ded_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_style_index_0_id_44003ded_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_style_index_0_id_44003ded_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_style_index_0_id_44003ded_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_style_index_0_id_44003ded_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=template&id=44003ded&scoped=true&":
+/*!******************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=template&id=44003ded&scoped=true& ***!
+  \******************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_template_id_44003ded_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesList.vue?vue&type=template&id=44003ded&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=template&id=44003ded&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_template_id_44003ded_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesList_vue_vue_type_template_id_44003ded_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue":
+/*!******************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue ***!
+  \******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ShowMsg_vue_vue_type_template_id_25caa4c8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ShowMsg.vue?vue&type=template&id=25caa4c8&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=template&id=25caa4c8&scoped=true&");
+/* harmony import */ var _ShowMsg_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ShowMsg.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _ShowMsg_vue_vue_type_style_index_0_id_25caa4c8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _ShowMsg_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ShowMsg_vue_vue_type_template_id_25caa4c8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ShowMsg_vue_vue_type_template_id_25caa4c8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "25caa4c8",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ShowMsg.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css&":
+/*!***************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css& ***!
+  \***************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_style_index_0_id_25caa4c8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_style_index_0_id_25caa4c8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_style_index_0_id_25caa4c8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_style_index_0_id_25caa4c8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_style_index_0_id_25caa4c8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=template&id=25caa4c8&scoped=true&":
+/*!*************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=template&id=25caa4c8&scoped=true& ***!
+  \*************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_template_id_25caa4c8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ShowMsg.vue?vue&type=template&id=25caa4c8&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=template&id=25caa4c8&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_template_id_25caa4c8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ShowMsg_vue_vue_type_template_id_25caa4c8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue":
+/*!********************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue ***!
+  \********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Aprobacion_vue_vue_type_template_id_4a1952b3_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Aprobacion.vue?vue&type=template&id=4a1952b3&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=template&id=4a1952b3&scoped=true&");
+/* harmony import */ var _Aprobacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Aprobacion.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Aprobacion_vue_vue_type_style_index_0_id_4a1952b3_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Aprobacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Aprobacion_vue_vue_type_template_id_4a1952b3_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Aprobacion_vue_vue_type_template_id_4a1952b3_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "4a1952b3",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Aprobacion.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_style_index_0_id_4a1952b3_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_style_index_0_id_4a1952b3_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_style_index_0_id_4a1952b3_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_style_index_0_id_4a1952b3_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_style_index_0_id_4a1952b3_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=template&id=4a1952b3&scoped=true&":
+/*!***************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=template&id=4a1952b3&scoped=true& ***!
+  \***************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_template_id_4a1952b3_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Aprobacion.vue?vue&type=template&id=4a1952b3&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=template&id=4a1952b3&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_template_id_4a1952b3_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Aprobacion_vue_vue_type_template_id_4a1952b3_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue":
+/*!******************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue ***!
+  \******************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Captacion_vue_vue_type_template_id_58c276bd_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Captacion.vue?vue&type=template&id=58c276bd&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=template&id=58c276bd&scoped=true&");
+/* harmony import */ var _Captacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Captacion.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Captacion_vue_vue_type_style_index_0_id_58c276bd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Captacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Captacion_vue_vue_type_template_id_58c276bd_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Captacion_vue_vue_type_template_id_58c276bd_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "58c276bd",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Captacion.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css&":
+/*!***************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css& ***!
+  \***************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_58c276bd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_58c276bd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_58c276bd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_58c276bd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_58c276bd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=template&id=58c276bd&scoped=true&":
+/*!*************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=template&id=58c276bd&scoped=true& ***!
+  \*************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_template_id_58c276bd_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Captacion.vue?vue&type=template&id=58c276bd&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=template&id=58c276bd&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_template_id_58c276bd_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_template_id_58c276bd_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue":
+/*!************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue ***!
+  \************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Comorbilidad_vue_vue_type_template_id_19924553_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Comorbilidad.vue?vue&type=template&id=19924553&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=template&id=19924553&scoped=true&");
+/* harmony import */ var _Comorbilidad_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Comorbilidad.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Comorbilidad_vue_vue_type_style_index_0_id_19924553_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Comorbilidad_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Comorbilidad_vue_vue_type_template_id_19924553_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Comorbilidad_vue_vue_type_template_id_19924553_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "19924553",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Comorbilidad.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css&":
+/*!*********************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css& ***!
+  \*********************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_19924553_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_19924553_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_19924553_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_19924553_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_19924553_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=template&id=19924553&scoped=true&":
+/*!*******************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=template&id=19924553&scoped=true& ***!
+  \*******************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_template_id_19924553_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Comorbilidad.vue?vue&type=template&id=19924553&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=template&id=19924553&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_template_id_19924553_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_template_id_19924553_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue":
+/*!************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue ***!
+  \************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Complicacion_vue_vue_type_template_id_16c5a15a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Complicacion.vue?vue&type=template&id=16c5a15a&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=template&id=16c5a15a&scoped=true&");
+/* harmony import */ var _Complicacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Complicacion.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Complicacion_vue_vue_type_style_index_0_id_16c5a15a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Complicacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Complicacion_vue_vue_type_template_id_16c5a15a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Complicacion_vue_vue_type_template_id_16c5a15a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "16c5a15a",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Complicacion.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css&":
+/*!*********************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css& ***!
+  \*********************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_16c5a15a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_16c5a15a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_16c5a15a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_16c5a15a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_16c5a15a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=template&id=16c5a15a&scoped=true&":
+/*!*******************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=template&id=16c5a15a&scoped=true& ***!
+  \*******************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_template_id_16c5a15a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Complicacion.vue?vue&type=template&id=16c5a15a&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=template&id=16c5a15a&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_template_id_16c5a15a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_template_id_16c5a15a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue":
+/*!*******************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue ***!
+  \*******************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Captacion_vue_vue_type_template_id_3fe9cab7_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Captacion.vue?vue&type=template&id=3fe9cab7&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=template&id=3fe9cab7&scoped=true&");
+/* harmony import */ var _Captacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Captacion.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Captacion_vue_vue_type_style_index_0_id_3fe9cab7_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Captacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Captacion_vue_vue_type_template_id_3fe9cab7_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Captacion_vue_vue_type_template_id_3fe9cab7_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "3fe9cab7",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Captacion.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css&":
+/*!****************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css& ***!
+  \****************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_3fe9cab7_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_3fe9cab7_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_3fe9cab7_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_3fe9cab7_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_style_index_0_id_3fe9cab7_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=template&id=3fe9cab7&scoped=true&":
+/*!**************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=template&id=3fe9cab7&scoped=true& ***!
+  \**************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_template_id_3fe9cab7_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Captacion.vue?vue&type=template&id=3fe9cab7&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=template&id=3fe9cab7&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_template_id_3fe9cab7_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Captacion_vue_vue_type_template_id_3fe9cab7_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue":
+/*!**********************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue ***!
+  \**********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Comorbilidad_vue_vue_type_template_id_70dc877c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Comorbilidad.vue?vue&type=template&id=70dc877c&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=template&id=70dc877c&scoped=true&");
+/* harmony import */ var _Comorbilidad_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Comorbilidad.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Comorbilidad_vue_vue_type_style_index_0_id_70dc877c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Comorbilidad_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Comorbilidad_vue_vue_type_template_id_70dc877c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Comorbilidad_vue_vue_type_template_id_70dc877c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "70dc877c",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Comorbilidad.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_70dc877c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_70dc877c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_70dc877c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_70dc877c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_style_index_0_id_70dc877c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=template&id=70dc877c&scoped=true&":
+/*!*****************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=template&id=70dc877c&scoped=true& ***!
+  \*****************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_template_id_70dc877c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Comorbilidad.vue?vue&type=template&id=70dc877c&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=template&id=70dc877c&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_template_id_70dc877c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Comorbilidad_vue_vue_type_template_id_70dc877c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue":
+/*!**********************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue ***!
+  \**********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Complicacion_vue_vue_type_template_id_4713f7e8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Complicacion.vue?vue&type=template&id=4713f7e8&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=template&id=4713f7e8&scoped=true&");
+/* harmony import */ var _Complicacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Complicacion.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Complicacion_vue_vue_type_style_index_0_id_4713f7e8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Complicacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Complicacion_vue_vue_type_template_id_4713f7e8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Complicacion_vue_vue_type_template_id_4713f7e8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "4713f7e8",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Complicacion.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_4713f7e8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_4713f7e8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_4713f7e8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_4713f7e8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_style_index_0_id_4713f7e8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=template&id=4713f7e8&scoped=true&":
+/*!*****************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=template&id=4713f7e8&scoped=true& ***!
+  \*****************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_template_id_4713f7e8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Complicacion.vue?vue&type=template&id=4713f7e8&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=template&id=4713f7e8&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_template_id_4713f7e8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Complicacion_vue_vue_type_template_id_4713f7e8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue":
+/*!**************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue ***!
+  \**************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _DatosAdicionales_vue_vue_type_template_id_c1911a34_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DatosAdicionales.vue?vue&type=template&id=c1911a34&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=template&id=c1911a34&scoped=true&");
+/* harmony import */ var _DatosAdicionales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DatosAdicionales.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _DatosAdicionales_vue_vue_type_style_index_0_id_c1911a34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _DatosAdicionales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _DatosAdicionales_vue_vue_type_template_id_c1911a34_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _DatosAdicionales_vue_vue_type_template_id_c1911a34_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "c1911a34",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DatosAdicionales.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css&":
+/*!***********************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css& ***!
+  \***********************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_style_index_0_id_c1911a34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_style_index_0_id_c1911a34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_style_index_0_id_c1911a34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_style_index_0_id_c1911a34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_style_index_0_id_c1911a34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=template&id=c1911a34&scoped=true&":
+/*!*********************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=template&id=c1911a34&scoped=true& ***!
+  \*********************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_template_id_c1911a34_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DatosAdicionales.vue?vue&type=template&id=c1911a34&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=template&id=c1911a34&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_template_id_c1911a34_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DatosAdicionales_vue_vue_type_template_id_c1911a34_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue":
+/*!**************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue ***!
+  \**************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _FiliacionIngreso_vue_vue_type_template_id_27c4a248___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FiliacionIngreso.vue?vue&type=template&id=27c4a248& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=template&id=27c4a248&");
+/* harmony import */ var _FiliacionIngreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FiliacionIngreso.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _FiliacionIngreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FiliacionIngreso_vue_vue_type_template_id_27c4a248___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FiliacionIngreso_vue_vue_type_template_id_27c4a248___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionIngreso.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=template&id=27c4a248&":
+/*!*********************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=template&id=27c4a248& ***!
+  \*********************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_template_id_27c4a248___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionIngreso.vue?vue&type=template&id=27c4a248& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=template&id=27c4a248&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_template_id_27c4a248___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionIngreso_vue_vue_type_template_id_27c4a248___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue":
+/*!******************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue ***!
+  \******************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _FiliacionSeguimiento_vue_vue_type_template_id_06d25780_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FiliacionSeguimiento.vue?vue&type=template&id=06d25780&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=template&id=06d25780&scoped=true&");
+/* harmony import */ var _FiliacionSeguimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FiliacionSeguimiento.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _FiliacionSeguimiento_vue_vue_type_style_index_0_id_06d25780_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _FiliacionSeguimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FiliacionSeguimiento_vue_vue_type_template_id_06d25780_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FiliacionSeguimiento_vue_vue_type_template_id_06d25780_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "06d25780",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionSeguimiento.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css&":
+/*!***************************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css& ***!
+  \***************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_style_index_0_id_06d25780_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_style_index_0_id_06d25780_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_style_index_0_id_06d25780_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_style_index_0_id_06d25780_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_style_index_0_id_06d25780_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=template&id=06d25780&scoped=true&":
+/*!*************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=template&id=06d25780&scoped=true& ***!
+  \*************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_template_id_06d25780_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionSeguimiento.vue?vue&type=template&id=06d25780&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=template&id=06d25780&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_template_id_06d25780_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FiliacionSeguimiento_vue_vue_type_template_id_06d25780_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue":
+/*!*********************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue ***!
+  \*********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Laboratorio_vue_vue_type_template_id_75081e1f_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Laboratorio.vue?vue&type=template&id=75081e1f&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=template&id=75081e1f&scoped=true&");
+/* harmony import */ var _Laboratorio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Laboratorio.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Laboratorio_vue_vue_type_style_index_0_id_75081e1f_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Laboratorio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Laboratorio_vue_vue_type_template_id_75081e1f_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Laboratorio_vue_vue_type_template_id_75081e1f_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "75081e1f",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Laboratorio.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_75081e1f_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_75081e1f_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_75081e1f_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_75081e1f_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_75081e1f_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=template&id=75081e1f&scoped=true&":
+/*!****************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=template&id=75081e1f&scoped=true& ***!
+  \****************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_template_id_75081e1f_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Laboratorio.vue?vue&type=template&id=75081e1f&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=template&id=75081e1f&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_template_id_75081e1f_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_template_id_75081e1f_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue":
+/*!*********************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue ***!
+  \*********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Tratamiento_vue_vue_type_template_id_45775a7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Tratamiento.vue?vue&type=template&id=45775a7a&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=template&id=45775a7a&scoped=true&");
+/* harmony import */ var _Tratamiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Tratamiento.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Tratamiento_vue_vue_type_style_index_0_id_45775a7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Tratamiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Tratamiento_vue_vue_type_template_id_45775a7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Tratamiento_vue_vue_type_template_id_45775a7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "45775a7a",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Tratamiento.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_45775a7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_45775a7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_45775a7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_45775a7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_45775a7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=template&id=45775a7a&scoped=true&":
+/*!****************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=template&id=45775a7a&scoped=true& ***!
+  \****************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_template_id_45775a7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Tratamiento.vue?vue&type=template&id=45775a7a&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=template&id=45775a7a&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_template_id_45775a7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_template_id_45775a7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue":
+/*!**********************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue ***!
+  \**********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Laboratorio_vue_vue_type_template_id_3e4dbfcd_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Laboratorio.vue?vue&type=template&id=3e4dbfcd&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=template&id=3e4dbfcd&scoped=true&");
+/* harmony import */ var _Laboratorio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Laboratorio.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Laboratorio_vue_vue_type_style_index_0_id_3e4dbfcd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Laboratorio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Laboratorio_vue_vue_type_template_id_3e4dbfcd_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Laboratorio_vue_vue_type_template_id_3e4dbfcd_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "3e4dbfcd",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Laboratorio.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_3e4dbfcd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_3e4dbfcd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_3e4dbfcd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_3e4dbfcd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_style_index_0_id_3e4dbfcd_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=template&id=3e4dbfcd&scoped=true&":
+/*!*****************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=template&id=3e4dbfcd&scoped=true& ***!
+  \*****************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_template_id_3e4dbfcd_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Laboratorio.vue?vue&type=template&id=3e4dbfcd&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=template&id=3e4dbfcd&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_template_id_3e4dbfcd_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Laboratorio_vue_vue_type_template_id_3e4dbfcd_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue":
+/*!**********************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue ***!
+  \**********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Panel_vue_vue_type_template_id_e6f73986___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Panel.vue?vue&type=template&id=e6f73986& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=template&id=e6f73986&");
+/* harmony import */ var _Panel_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Panel.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Panel_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Panel_vue_vue_type_template_id_e6f73986___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Panel_vue_vue_type_template_id_e6f73986___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Panel_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Panel.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Panel_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=template&id=e6f73986&":
+/*!*****************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=template&id=e6f73986& ***!
+  \*****************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Panel_vue_vue_type_template_id_e6f73986___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Panel.vue?vue&type=template&id=e6f73986& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=template&id=e6f73986&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Panel_vue_vue_type_template_id_e6f73986___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Panel_vue_vue_type_template_id_e6f73986___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue":
+/*!**************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue ***!
+  \**************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Ingreso_vue_vue_type_template_id_2a3f4687___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Ingreso.vue?vue&type=template&id=2a3f4687& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=template&id=2a3f4687&");
+/* harmony import */ var _Ingreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Ingreso.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Ingreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Ingreso_vue_vue_type_template_id_2a3f4687___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Ingreso_vue_vue_type_template_id_2a3f4687___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Ingreso.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=template&id=2a3f4687&":
+/*!*********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=template&id=2a3f4687& ***!
+  \*********************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_template_id_2a3f4687___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Ingreso.vue?vue&type=template&id=2a3f4687& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=template&id=2a3f4687&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_template_id_2a3f4687___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_template_id_2a3f4687___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue":
+/*!**************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue ***!
+  \**************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Resumen_vue_vue_type_template_id_ec658c92___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Resumen.vue?vue&type=template&id=ec658c92& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=template&id=ec658c92&");
+/* harmony import */ var _Resumen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Resumen.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Resumen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Resumen_vue_vue_type_template_id_ec658c92___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Resumen_vue_vue_type_template_id_ec658c92___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Resumen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Resumen.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Resumen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=template&id=ec658c92&":
+/*!*********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=template&id=ec658c92& ***!
+  \*********************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Resumen_vue_vue_type_template_id_ec658c92___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Resumen.vue?vue&type=template&id=ec658c92& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=template&id=ec658c92&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Resumen_vue_vue_type_template_id_ec658c92___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Resumen_vue_vue_type_template_id_ec658c92___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue":
+/*!**********************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue ***!
+  \**********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Tratamiento_vue_vue_type_template_id_03ef59d6_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Tratamiento.vue?vue&type=template&id=03ef59d6&scoped=true& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=template&id=03ef59d6&scoped=true&");
+/* harmony import */ var _Tratamiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Tratamiento.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Tratamiento_vue_vue_type_style_index_0_id_03ef59d6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css& */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Tratamiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Tratamiento_vue_vue_type_template_id_03ef59d6_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Tratamiento_vue_vue_type_template_id_03ef59d6_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "03ef59d6",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Tratamiento.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_03ef59d6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_03ef59d6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_03ef59d6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_03ef59d6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_style_index_0_id_03ef59d6_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=template&id=03ef59d6&scoped=true&":
+/*!*****************************************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=template&id=03ef59d6&scoped=true& ***!
+  \*****************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_template_id_03ef59d6_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Tratamiento.vue?vue&type=template&id=03ef59d6&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=template&id=03ef59d6&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_template_id_03ef59d6_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Tratamiento_vue_vue_type_template_id_03ef59d6_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/routes.js":
+/*!********************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/routes.js ***!
+  \********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ([{
+  path: "/spa/epi/diabetes",
+  name: "epi.diabetes",
+  component: __webpack_require__(/*! @moduleEpi/views/diabetes/DiabetesView.vue */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue")["default"]
+}, {
+  path: "/spa/epi/diabetes/registro/:id",
+  component: __webpack_require__(/*! @moduleEpi/views/diabetes/DiabetesPanelView.vue */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue")["default"],
+  children: [{
+    path: "",
+    redirect: "resumen",
+    name: "epi.diabetes.resumen.index"
+  }, {
+    path: "resumen",
+    name: "epi.diabetes.resumen",
+    component: __webpack_require__(/*! @moduleEpi/views/diabetes/ResumenView.vue */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue")["default"]
+  }, {
+    path: "captacion",
+    name: "epi.diabetes.captacion",
+    component: __webpack_require__(/*! @moduleEpi/views/diabetes/CaptacionView.vue */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue")["default"]
+  }, {
+    path: "laboratorio",
+    name: "epi.diabetes.laboratorio",
+    component: __webpack_require__(/*! @moduleEpi/views/diabetes/LaboratorioView.vue */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue")["default"]
+  }, {
+    path: "comorbilidades",
+    name: "epi.diabetes.comorbilidades",
+    component: __webpack_require__(/*! @moduleEpi/views/diabetes/ComorbilidadView.vue */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue")["default"]
+  }, {
+    path: "complicaciones",
+    name: "epi.diabetes.complicaciones",
+    component: __webpack_require__(/*! @moduleEpi/views/diabetes/ComplicacionView.vue */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue")["default"]
+  }, {
+    path: "tratamiento",
+    name: "epi.diabetes.tratamiento",
+    component: __webpack_require__(/*! @moduleEpi/views/diabetes/TratamientoView.vue */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue")["default"]
+  }, {
+    path: "aprobacion",
+    name: "epi.diabetes.aprobacion",
+    component: __webpack_require__(/*! @moduleEpi/views/diabetes/AprobacionView.vue */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue")["default"]
+  }]
+}]);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/store sync recursive \\.js$":
+/*!***************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/store sync \.js$ ***!
+  \***************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+var map = {
+	"./diabetes.js": "./Modules/Epidemio/Resources/assets/js/store/diabetes.js",
+	"./index.js": "./Modules/Epidemio/Resources/assets/js/store/index.js"
+};
+
+
+function webpackContext(req) {
+	var id = webpackContextResolve(req);
+	return __webpack_require__(id);
+}
+function webpackContextResolve(req) {
+	if(!__webpack_require__.o(map, req)) {
+		var e = new Error("Cannot find module '" + req + "'");
+		e.code = 'MODULE_NOT_FOUND';
+		throw e;
+	}
+	return map[req];
+}
+webpackContext.keys = function webpackContextKeys() {
+	return Object.keys(map);
+};
+webpackContext.resolve = webpackContextResolve;
+module.exports = webpackContext;
+webpackContext.id = "./Modules/Epidemio/Resources/assets/js/store sync recursive \\.js$";
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/store/diabetes.js":
+/*!****************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/store/diabetes.js ***!
+  \****************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_0__);
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  namespaced: true,
+  state: function state() {
+    return {
+      meta: new Object(),
+      diabetesLoaded: false,
+      dataOriginal: null,
+      form: new Form({
+        IdCuentaAtencion: null,
+        Atencion: new Object(),
+        Seguimiento: {
+          EsControl: true,
+          IdSeguimiento: null,
+          IdPaciente: null,
+          EESS: null,
+          NroHistoriaClinica: null,
+          NroFicha: null,
+          ApellidosNombres: null,
+          ApellidoPaterno: null,
+          ApellidoMaterno: null,
+          Nombres: null,
+          IdSexo: null,
+          IdPais: null,
+          IdDepartamento: null,
+          IdProvincia: null,
+          IdDistrito: null,
+          FechaNacimiento: null,
+          Edad: null,
+          IdGradoInstruccion: null,
+          IdDocIdentidad: null,
+          NroDocumento: null,
+          UbigeoRes: null,
+          Direccion: null,
+          Telefono: null,
+          TelefonoAcompanante: null,
+          Asegurado: 2,
+          IdTipoSeguro: null,
+          OtroSeguro: null
+        },
+        Captacion: {
+          IdCaptacion: null,
+          FechaCaptacion: moment__WEBPACK_IMPORTED_MODULE_0___default()().startOf('month').format('YYYY-MM-DD'),
+          IdTipoCaso: null,
+          TiempoEnfAnios: null,
+          TiempoEnfMeses: null,
+          IdTipoDiabetes: null,
+          OtroTipoDiabetes: null,
+          Peso: null,
+          Talla: null,
+          IMC: null,
+          PerimetroCintura: null,
+          Presion: null,
+          NroConsultas: null,
+          NroHospi: null
+        },
+        Laboratorio: {
+          IdLab: null,
+          Glicemia: null,
+          GlicemiaPostPrandial: null,
+          TTG: null,
+          HemoGlicolisada: null,
+          Microalbuminuria: null,
+          Proteinuria: null,
+          ColesterolLDL: null,
+          ColesterolHDL: null,
+          ColesterolTotal: null,
+          Trigliceridos: null,
+          CreatininaSerica: null,
+          IdEstadoCaso: null
+        },
+        Comorbilidad: {
+          IdComorbilidad: null,
+          HipertensionArt: 0,
+          Obesidad: null,
+          Dislipidemia: null,
+          Anemia: null,
+          HigadoGraso: null,
+          EnfTiroidea: null,
+          Tuberculosis: null,
+          Tabaquismo: null,
+          Cancer: null,
+          OtroCancer: null,
+          Otros: 0,
+          OtraComorbilidad: null
+        },
+        Complicacion: {
+          IdComplicacion: null,
+          Evaluado: 2,
+          Neuropatia: null,
+          NoProliferativa: null,
+          Proliferativa: null,
+          SinAmputacion: null,
+          ConAmputacion: null,
+          Hipoglicemia: null,
+          Nefropatia: null,
+          EnfIsquemica: null,
+          EnfCerebroVascular: null,
+          EnfArterial: null
+        },
+        Tratamiento: {
+          IdTratamiento: null,
+          TratamientoNoMed: false,
+          Metformina: null,
+          Sulfolinurea: null,
+          InhibidoresDPP4: null,
+          InsulinaHuman: null,
+          InsulinaAnalogas: null,
+          Glargina100: null,
+          Glargina300: null,
+          Lyspro: null,
+          Glusilina: null,
+          Aspart: null,
+          Deglude: null,
+          Glitazonas: null,
+          Glifozinas: null,
+          Agonistas: null,
+          OtroTratamiento: null,
+          TiempoAnios: null,
+          TiempoMeses: null,
+          Educacion: 2,
+          IdCumplimiento: null,
+          Medico: null,
+          cmp: null
+        },
+        DatosAdicionales: {
+          IdAdicional: null,
+          IdSeguimiento: null,
+          IdMedicoTratante: null,
+          CmpMedicoTratante: null,
+          IdProfesionalCompleto: null,
+          IdColegioProfCompleto: null,
+          ColegiaturaProf: null,
+          PuedeEnviar: false,
+          Observaciones: null
+        }
+      })
+    };
+  },
+  getters: {
+    altered: function altered(state) {
+      return state.dataOriginal != JSON.stringify(state.form.data());
+    }
+  },
+  mutations: {
+    SET_MAESTRAS: function SET_MAESTRAS(state, value) {
+      state.meta = value;
+    },
+    SET_SEGUIMIENTO: function SET_SEGUIMIENTO(state, value) {
+      state.form.Seguimiento = value;
+    },
+    SET_CAPTACION: function SET_CAPTACION(state, value) {
+      state.form.Captacion = value;
+    },
+    SET_LABORATORIO: function SET_LABORATORIO(state, value) {
+      state.form.Laboratorio = value;
+    },
+    SET_COMORBILIDAD: function SET_COMORBILIDAD(state, value) {
+      state.form.Comorbilidad = value;
+    },
+    SET_COMPLICACION: function SET_COMPLICACION(state, value) {
+      state.form.Complicacion = value;
+    },
+    SET_TRATAMIENTO: function SET_TRATAMIENTO(state, value) {
+      state.form.Tratamiento = value;
+    },
+    SET_DATOS_ADICIONALES: function SET_DATOS_ADICIONALES(state, value) {
+      state.form.DatosAdicionales = value;
+    }
+  },
+  actions: {
+    FETCH_TO_COMMON: function () {
+      var _FETCH_TO_COMMON = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(_ref, values) {
+        var dispatch, _providers, FETCH, fallback;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              dispatch = _ref.dispatch;
+              _providers = providers, FETCH = _providers.FETCH;
+              fallback = function fallback(error) {
+                store.dispatch("SHOW_ERROR", error);
+              };
+              return _context.abrupt("return", FETCH['COMMON_V2']('/epidemio/common', values, fallback));
+            case 4:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }));
+      function FETCH_TO_COMMON(_x, _x2) {
+        return _FETCH_TO_COMMON.apply(this, arguments);
+      }
+      return FETCH_TO_COMMON;
+    }(),
+    FETCH_MAESTRAS: function () {
+      var _FETCH_MAESTRAS = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2(_ref2) {
+        var commit, dispatch, _yield$dispatch, data, _providers2, COMMON;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              commit = _ref2.commit, dispatch = _ref2.dispatch;
+              _context2.prev = 1;
+              _context2.next = 4;
+              return dispatch('FETCH_TO_COMMON', "diabetesMeta");
+            case 4:
+              _yield$dispatch = _context2.sent;
+              data = _yield$dispatch.data;
+              commit('SET_MAESTRAS', data);
+              return _context2.abrupt("return", data);
+            case 10:
+              _context2.prev = 10;
+              _context2.t0 = _context2["catch"](1);
+              _providers2 = providers, COMMON = _providers2.COMMON;
+              console.error(COMMON.http_msg(_context2.t0));
+              return _context2.abrupt("return", null);
+            case 15:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[1, 10]]);
+      }));
+      function FETCH_MAESTRAS(_x3) {
+        return _FETCH_MAESTRAS.apply(this, arguments);
+      }
+      return FETCH_MAESTRAS;
+    }(),
+    fetchSeguimiento: function fetchSeguimiento(_ref3, IdRegistro) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var dispatch, commit, state, _yield$state$form$get, data, _providers3, COMMON;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              dispatch = _ref3.dispatch, commit = _ref3.commit, state = _ref3.state;
+              _context3.prev = 1;
+              _context3.next = 4;
+              return state.form.get("/epidemio/diabetes/".concat(IdRegistro));
+            case 4:
+              _yield$state$form$get = _context3.sent;
+              data = _yield$state$form$get.data;
+              state.form.fill(data);
+              state.diabetesLoaded = true;
+              dispatch('resetDataOriginal');
+              _context3.next = 15;
+              break;
+            case 11:
+              _context3.prev = 11;
+              _context3.t0 = _context3["catch"](1);
+              _providers3 = providers, COMMON = _providers3.COMMON;
+              console.error(COMMON.http_msg(_context3.t0));
+            case 15:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3, null, [[1, 11]]);
+      }))();
+    },
+    getRegistro: function getRegistro(_ref4, IdRegistro) {
+      var dispatch = _ref4.dispatch,
+        state = _ref4.state;
+      if (state.diabetesLoaded) {
+        return state.form;
+      } else {
+        return dispatch('fetchSeguimiento', IdRegistro);
+      }
+    },
+    resetState: function resetState(_ref5) {
+      var state = _ref5.state;
+      state.form.reset();
+      state.form.clear();
+      state.diabetesLoaded = false;
+    },
+    resetDataOriginal: function resetDataOriginal(_ref6) {
+      var state = _ref6.state;
+      state.dataOriginal = JSON.stringify(state.form.data());
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/store/index.js":
+/*!*************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/store/index.js ***!
+  \*************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+var modules = new Object();
+var req = __webpack_require__("./Modules/Epidemio/Resources/assets/js/store sync recursive \\.js$");
+req.keys().forEach(function (file) {
+  var filename = file.replace(/(\.\/|\.js)/g, '');
+  if (filename != 'index') {
+    modules[filename] = req(file)["default"];
+  }
+});
+/* harmony default export */ __webpack_exports__["default"] = ({
+  namespaced: true,
+  modules: modules
+});
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue":
+/*!********************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue ***!
+  \********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _AprobacionView_vue_vue_type_template_id_2b635797___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AprobacionView.vue?vue&type=template&id=2b635797& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=template&id=2b635797&");
+/* harmony import */ var _AprobacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AprobacionView.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _AprobacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _AprobacionView_vue_vue_type_template_id_2b635797___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _AprobacionView_vue_vue_type_template_id_2b635797___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AprobacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AprobacionView.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AprobacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=template&id=2b635797&":
+/*!***************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=template&id=2b635797& ***!
+  \***************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AprobacionView_vue_vue_type_template_id_2b635797___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AprobacionView.vue?vue&type=template&id=2b635797& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=template&id=2b635797&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AprobacionView_vue_vue_type_template_id_2b635797___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AprobacionView_vue_vue_type_template_id_2b635797___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue":
+/*!*******************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue ***!
+  \*******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _CaptacionView_vue_vue_type_template_id_359259d2___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CaptacionView.vue?vue&type=template&id=359259d2& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=template&id=359259d2&");
+/* harmony import */ var _CaptacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CaptacionView.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _CaptacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _CaptacionView_vue_vue_type_template_id_359259d2___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _CaptacionView_vue_vue_type_template_id_359259d2___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CaptacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./CaptacionView.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CaptacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=template&id=359259d2&":
+/*!**************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=template&id=359259d2& ***!
+  \**************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_CaptacionView_vue_vue_type_template_id_359259d2___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./CaptacionView.vue?vue&type=template&id=359259d2& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=template&id=359259d2&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_CaptacionView_vue_vue_type_template_id_359259d2___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_CaptacionView_vue_vue_type_template_id_359259d2___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue":
+/*!**********************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue ***!
+  \**********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ComorbilidadView_vue_vue_type_template_id_dbcd3774___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ComorbilidadView.vue?vue&type=template&id=dbcd3774& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=template&id=dbcd3774&");
+/* harmony import */ var _ComorbilidadView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ComorbilidadView.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _ComorbilidadView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ComorbilidadView_vue_vue_type_template_id_dbcd3774___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ComorbilidadView_vue_vue_type_template_id_dbcd3774___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ComorbilidadView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ComorbilidadView.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ComorbilidadView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=template&id=dbcd3774&":
+/*!*****************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=template&id=dbcd3774& ***!
+  \*****************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ComorbilidadView_vue_vue_type_template_id_dbcd3774___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ComorbilidadView.vue?vue&type=template&id=dbcd3774& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=template&id=dbcd3774&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ComorbilidadView_vue_vue_type_template_id_dbcd3774___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ComorbilidadView_vue_vue_type_template_id_dbcd3774___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue":
+/*!**********************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue ***!
+  \**********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ComplicacionView_vue_vue_type_template_id_648218d6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ComplicacionView.vue?vue&type=template&id=648218d6& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=template&id=648218d6&");
+/* harmony import */ var _ComplicacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ComplicacionView.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _ComplicacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ComplicacionView_vue_vue_type_template_id_648218d6___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ComplicacionView_vue_vue_type_template_id_648218d6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ComplicacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ComplicacionView.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ComplicacionView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=template&id=648218d6&":
+/*!*****************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=template&id=648218d6& ***!
+  \*****************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ComplicacionView_vue_vue_type_template_id_648218d6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ComplicacionView.vue?vue&type=template&id=648218d6& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=template&id=648218d6&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ComplicacionView_vue_vue_type_template_id_648218d6___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ComplicacionView_vue_vue_type_template_id_648218d6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue":
+/*!***********************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue ***!
+  \***********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _DiabetesPanelView_vue_vue_type_template_id_1cb709d4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DiabetesPanelView.vue?vue&type=template&id=1cb709d4& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=template&id=1cb709d4&");
+/* harmony import */ var _DiabetesPanelView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DiabetesPanelView.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _DiabetesPanelView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _DiabetesPanelView_vue_vue_type_template_id_1cb709d4___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _DiabetesPanelView_vue_vue_type_template_id_1cb709d4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesPanelView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesPanelView.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesPanelView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=template&id=1cb709d4&":
+/*!******************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=template&id=1cb709d4& ***!
+  \******************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesPanelView_vue_vue_type_template_id_1cb709d4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesPanelView.vue?vue&type=template&id=1cb709d4& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=template&id=1cb709d4&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesPanelView_vue_vue_type_template_id_1cb709d4___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesPanelView_vue_vue_type_template_id_1cb709d4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue":
+/*!******************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue ***!
+  \******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _DiabetesView_vue_vue_type_template_id_7b49b9ea___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DiabetesView.vue?vue&type=template&id=7b49b9ea& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=template&id=7b49b9ea&");
+/* harmony import */ var _DiabetesView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DiabetesView.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _DiabetesView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _DiabetesView_vue_vue_type_template_id_7b49b9ea___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _DiabetesView_vue_vue_type_template_id_7b49b9ea___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesView.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=template&id=7b49b9ea&":
+/*!*************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=template&id=7b49b9ea& ***!
+  \*************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesView_vue_vue_type_template_id_7b49b9ea___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesView.vue?vue&type=template&id=7b49b9ea& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=template&id=7b49b9ea&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesView_vue_vue_type_template_id_7b49b9ea___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_DiabetesView_vue_vue_type_template_id_7b49b9ea___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue":
+/*!*********************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue ***!
+  \*********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _LaboratorioView_vue_vue_type_template_id_bc7e9082___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./LaboratorioView.vue?vue&type=template&id=bc7e9082& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=template&id=bc7e9082&");
+/* harmony import */ var _LaboratorioView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./LaboratorioView.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _LaboratorioView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _LaboratorioView_vue_vue_type_template_id_bc7e9082___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _LaboratorioView_vue_vue_type_template_id_bc7e9082___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_LaboratorioView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./LaboratorioView.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_LaboratorioView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=template&id=bc7e9082&":
+/*!****************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=template&id=bc7e9082& ***!
+  \****************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_LaboratorioView_vue_vue_type_template_id_bc7e9082___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./LaboratorioView.vue?vue&type=template&id=bc7e9082& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=template&id=bc7e9082&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_LaboratorioView_vue_vue_type_template_id_bc7e9082___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_LaboratorioView_vue_vue_type_template_id_bc7e9082___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue":
+/*!*****************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue ***!
+  \*****************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ResumenView_vue_vue_type_template_id_c1599318___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ResumenView.vue?vue&type=template&id=c1599318& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=template&id=c1599318&");
+/* harmony import */ var _ResumenView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ResumenView.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _ResumenView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ResumenView_vue_vue_type_template_id_c1599318___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ResumenView_vue_vue_type_template_id_c1599318___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ResumenView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ResumenView.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ResumenView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=template&id=c1599318&":
+/*!************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=template&id=c1599318& ***!
+  \************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ResumenView_vue_vue_type_template_id_c1599318___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ResumenView.vue?vue&type=template&id=c1599318& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=template&id=c1599318&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ResumenView_vue_vue_type_template_id_c1599318___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ResumenView_vue_vue_type_template_id_c1599318___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue":
+/*!*********************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue ***!
+  \*********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _TratamientoView_vue_vue_type_template_id_71c9fa63___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./TratamientoView.vue?vue&type=template&id=71c9fa63& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=template&id=71c9fa63&");
+/* harmony import */ var _TratamientoView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./TratamientoView.vue?vue&type=script&lang=js& */ "./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _TratamientoView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _TratamientoView_vue_vue_type_template_id_71c9fa63___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _TratamientoView_vue_vue_type_template_id_71c9fa63___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TratamientoView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./TratamientoView.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TratamientoView_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=template&id=71c9fa63&":
+/*!****************************************************************************************************************!*\
+  !*** ./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=template&id=71c9fa63& ***!
+  \****************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_TratamientoView_vue_vue_type_template_id_71c9fa63___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./TratamientoView.vue?vue&type=template&id=71c9fa63& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=template&id=71c9fa63&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_TratamientoView_vue_vue_type_template_id_71c9fa63___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_TratamientoView_vue_vue_type_template_id_71c9fa63___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -91824,7 +94588,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         TipoPaquete: 2
       }),
       headers: [
-      //  { text: '', value: 'select', width: 40 },
+      // { text: '', value: 'select', width: 40 },
       // { text: "Pto Carga", value: "idPuntoCarga", sortable: false, "width": "6rem", align: 'center' }, //PARA DETALLES
       {
         text: "Código",
@@ -91872,6 +94636,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     isEdit: function isEdit() {
       return this.action === 'edit';
     },
+    isShow: function isShow() {
+      return this.action === 'show';
+    },
     isDelete: function isDelete() {
       return this.action === 'delete';
     },
@@ -91886,6 +94653,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   methods: {
+    generatePDF: function generatePDF() {
+      window.open("/common/factcatalogopaquete/".concat(this.form.idFactPaquete, "/paquete"), '_blank');
+    },
     openBuscarServicio: function openBuscarServicio() {
       this.$refs.BuscarServicio.open();
     },
@@ -92293,6 +95063,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         action: action,
         item: item
       });
+    },
+    generateReport: function generateReport() {
+      window.open("/common/paquete/lista", '_blank');
     },
     getData: function getData() {
       var _arguments = arguments,
@@ -94594,6 +97367,84 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      icon: 'mdi-gender-female',
+      title: 'Estadisticas Femeninas',
+      apiResource: '/common/nuevonuevo',
+      saving: false,
+      loading: false,
+      isOpen: false,
+      // Estado del diálogo
+
+      form: new Form({
+        IdNumDocumento: null,
+        IdCaja: null
+      }),
+      loadingMeta: false,
+      loadedMeta: false,
+      labels: ['Bebe', 'Niño', 'Adolescente', 'Joven', 'Adulto', 'Adulto mayor'],
+      // Categorías
+      data: [120, 150, 180, 130, 200, 170],
+      // Datos correspondientes a las categorías
+      width: 500,
+      height: 300,
+      maxDataValue: 200,
+      // Valor máximo de los datos para escalar el gráfico
+      hoveredValue: null,
+      // Valor actual cuando se pasa el ratón
+      hoveredX: 0,
+      // Posición X del valor
+      hoveredY: 0 // Posición Y del valor
+    };
+  },
+
+  computed: {
+    points: function points() {
+      var _this = this;
+      return this.data.map(function (point, index) {
+        return "".concat(_this.xPos(index), ",").concat(_this.yPos(point));
+      }).join(' ');
+    }
+  },
+  methods: {
+    open: function open() {
+      this.isOpen = true; // Abre el diálogo
+    },
+    close: function close() {
+      this.isOpen = false; // Cierra el diálogo
+    },
+    xPos: function xPos(index) {
+      var spacing = 80; // Espacio entre puntos en el eje X
+      return 50 + index * spacing;
+    },
+    yPos: function yPos(value) {
+      var scaledValue = value / this.maxDataValue * 200; // Escalar el valor al tamaño del gráfico
+      return 250 - scaledValue; // Invertir el eje Y para que 0 esté en la parte inferior
+    },
+    showValue: function showValue(index, value, event) {
+      this.hoveredValue = value; // Muestra el valor correspondiente
+      this.hoveredX = this.xPos(index); // Establece la posición X del texto
+      this.hoveredY = this.yPos(value) - 10; // Coloca el texto un poco por encima del punto
+    },
+    hideValue: function hideValue() {
+      this.hoveredValue = null; // Oculta el valor cuando el ratón se aleja
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Index.vue?vue&type=script&lang=js&":
 /*!*************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Index.vue?vue&type=script&lang=js& ***!
@@ -94928,13 +97779,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _Female_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Female.vue */ "./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
 
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Female: _Female_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
+  methods: {
+    openFemaleDialog: function openFemaleDialog() {
+      this.$refs.femaleDialog.open(); // Llama al método open() del componente Female
+    }
+  },
   setup: function setup() {
     var atenciones = Object(vue__WEBPACK_IMPORTED_MODULE_0__["ref"])({});
     var pacientes = Object(vue__WEBPACK_IMPORTED_MODULE_0__["ref"])({}); // Nueva referencia para pacientes
@@ -131041,6 +133902,3031 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee3, null, [[0, 9, 13, 16]]);
       }))();
     }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _components_FiliacionIngreso_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/FiliacionIngreso.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue");
+/* harmony import */ var _components_FiliacionSeguimiento_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/FiliacionSeguimiento.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue");
+/* harmony import */ var _components_Captacion_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/Captacion.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue");
+/* harmony import */ var _components_Laboratorio_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/Laboratorio.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue");
+/* harmony import */ var _components_Comorbilidad_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/Comorbilidad.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue");
+/* harmony import */ var _components_Complicacion_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/Complicacion.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue");
+/* harmony import */ var _components_Tratamiento_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./components/Tratamiento.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue");
+/* harmony import */ var _components_DatosAdicionales_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./components/DatosAdicionales.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+
+
+
+
+
+
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    FiliacionIngreso: _components_FiliacionIngreso_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    FiliacionSeguimiento: _components_FiliacionSeguimiento_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    Captacion: _components_Captacion_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+    Laboratorio: _components_Laboratorio_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
+    Comorbilidad: _components_Comorbilidad_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
+    Complicacion: _components_Complicacion_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
+    Tratamiento: _components_Tratamiento_vue__WEBPACK_IMPORTED_MODULE_8__["default"],
+    DatosAdicionales: _components_DatosAdicionales_vue__WEBPACK_IMPORTED_MODULE_9__["default"]
+  },
+  data: function data() {
+    return {
+      title: "FORMULARIO DIABETES",
+      dialog: false,
+      action: "create",
+      apiUrl: "/epidemio/diabetes",
+      meta: [],
+      metaLoaded: false,
+      tab: 'tab-1',
+      dataOriginal: null,
+      form: new Form({
+        IdCuentaAtencion: null,
+        Seguimiento: {
+          EsControl: true,
+          IdSeguimiento: null,
+          IdPaciente: null,
+          EESS: null,
+          NroHistoriaClinica: null,
+          NroFicha: null,
+          ApellidosNombres: null,
+          ApellidoPaterno: null,
+          ApellidoMaterno: null,
+          Nombres: null,
+          IdSexo: null,
+          IdPais: null,
+          IdDepartamento: null,
+          IdProvincia: null,
+          IdDistrito: null,
+          FechaNacimiento: null,
+          Edad: null,
+          IdGradoInstruccion: null,
+          IdDocIdentidad: null,
+          NroDocumento: null,
+          UbigeoRes: null,
+          Direccion: null,
+          Telefono: null,
+          TelefonoAcompanante: null,
+          Asegurado: 2,
+          IdTipoSeguro: null,
+          OtroSeguro: null
+        }
+      })
+    };
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    eess: function eess(state) {
+      return state.epidemio.diabetes.meta.EESS;
+    }
+  })), {}, {
+    readonly: function readonly() {
+      return this.action === 'read' || this.action === 'delete';
+    },
+    isCreate: function isCreate() {
+      return this.action === 'create';
+    },
+    icon: function icon() {
+      return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
+    },
+    changed: function changed() {
+      return JSON.stringify(this.form.data()) !== this.dataOriginal;
+    }
+  }),
+  created: function created() {},
+  methods: {
+    closeForm: function closeForm() {
+      this.clearForm();
+      this.dialog = false;
+      this.tab = 'tab-1';
+    },
+    clearForm: function clearForm() {
+      this.form.reset();
+      this.form.clear();
+      this.form.errors.clear();
+      this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
+    },
+    saved: function saved() {
+      this.dataOriginal = JSON.stringify(this.form.data());
+    },
+    openForm: function openForm() {
+      var _arguments = arguments,
+        _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var action, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              action = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : 'create';
+              data = _arguments.length > 1 ? _arguments[1] : undefined;
+              _this.action = action;
+              _this.dialog = true;
+              _this.form.Seguimiento.EESS = _this.eess;
+              if (data) {
+                _context.next = 7;
+                break;
+              }
+              return _context.abrupt("return");
+            case 7:
+              _this.form.fillMatch(data);
+              _context.next = 10;
+              return _this.find(data.IdSeguimiento);
+            case 10:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    },
+    find: function find(id) {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var _yield$_this2$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this2.form.busy = true;
+              _context2.next = 4;
+              return _this2.form.get("".concat(_this2.apiUrl, "/").concat(id));
+            case 4:
+              _yield$_this2$form$ge = _context2.sent;
+              data = _yield$_this2$form$ge.data;
+              _this2.form.fillMatch(data);
+              _context2.next = 9;
+              return _this2.$nextTick();
+            case 9:
+              _this2.$refs.seguimientoRef.getProvincias();
+              _this2.$refs.seguimientoRef.getDistritos();
+              _this2.dataOriginal = JSON.stringify(_this2.form.data());
+              _context2.next = 17;
+              break;
+            case 14:
+              _context2.prev = 14;
+              _context2.t0 = _context2["catch"](0);
+              _this2.$toast2('error', _context2.t0);
+            case 17:
+              _context2.prev = 17;
+              _this2.form.busy = false;
+              return _context2.finish(17);
+            case 20:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 14, 17, 20]]);
+      }))();
+    },
+    loadByCuenta: function loadByCuenta(IdAtencion) {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.next = 2;
+              return _this3.$nextTick();
+            case 2:
+              _context3.prev = 2;
+              _this3.form.busy = true;
+              _context3.next = 6;
+              return axios.get("/epidemio/diabetes/".concat(IdAtencion, "/atencion"));
+            case 6:
+              _yield$axios$get = _context3.sent;
+              data = _yield$axios$get.data;
+              _this3.handleAtencion(data);
+              _context3.next = 15;
+              break;
+            case 11:
+              _context3.prev = 11;
+              _context3.t0 = _context3["catch"](2);
+              _this3.$toast2('error', _context3.t0);
+              if (_context3.t0.response && _context3.t0.response.status === 422) {
+                _this3.form.errors.set(_this3.extractErrors(_context3.t0.response));
+              }
+            case 15:
+              _context3.prev = 15;
+              _this3.form.busy = false;
+              return _context3.finish(15);
+            case 18:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3, null, [[2, 11, 15, 18]]);
+      }))();
+    },
+    searchCuenta: function searchCuenta() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              if (!(_this4.isNull(_this4.form.IdCuentaAtencion) || _this4.$refs.atencionFieldRef.searched)) {
+                _context4.next = 2;
+                break;
+              }
+              return _context4.abrupt("return");
+            case 2:
+              _this4.clearCuenta();
+              _this4.form.busy = true;
+              _context4.next = 6;
+              return _this4.$refs.atencionFieldRef.search();
+            case 6:
+              _this4.form.busy = false;
+            case 7:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4);
+      }))();
+    },
+    clearCuenta: function clearCuenta() {
+      this.form.atencion = new Object();
+      this.form.diagnosticos = new Array();
+    },
+    handleAtencion: function handleAtencion(data) {
+      var _this5 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
+            case 0:
+              _this5.form.IdCuentaAtencion = data.IdCuenta;
+              _this5.form.Seguimiento.IdPaciente = data.Paciente.IdPaciente;
+              _this5.form.Seguimiento.NroHistoriaClinica = data.Paciente.NroHistoriaClinica;
+              _this5.form.Seguimiento.ApellidoPaterno = data.Paciente.ApellidoPaterno;
+              _this5.form.Seguimiento.ApellidoMaterno = data.Paciente.ApellidoMaterno;
+              _this5.form.Seguimiento.Nombres = data.Paciente.Nombres;
+              _this5.form.Seguimiento.ApellidosNombres = data.Paciente.ApellidosNombres;
+              _this5.form.Seguimiento.Sexo = data.Paciente.Sexo;
+              _this5.form.Seguimiento.IdSexo = data.Paciente.IdTipoSexo;
+              _this5.form.Seguimiento.IdPais = data.Paciente.IdPaisDomicilio;
+              _this5.form.Seguimiento.IdDepartamento = data.Paciente.IdDepartamentoDomicilio;
+              _this5.form.Seguimiento.IdProvincia = data.Paciente.IdProvinciaDomicilio;
+              _this5.form.Seguimiento.IdDistrito = data.Paciente.IdDistritoDomicilio;
+              _this5.form.Seguimiento.Direccion = data.Paciente.DireccionDomicilio;
+              _this5.form.Seguimiento.FechaNacimiento = data.Paciente.FechaNacimiento;
+              _this5.form.Seguimiento.Edad = data.Paciente.Edad;
+              _this5.form.Seguimiento.IdGradoInstruccion = data.Paciente.IdGradoInstruccion;
+              _this5.form.Seguimiento.IdDocIdentidad = data.Paciente.IdDocIdentidad;
+              _this5.form.Seguimiento.NroDocumento = data.Paciente.NroDocumento;
+              _this5.form.Seguimiento.Telefono = data.Paciente.Telefono;
+              _this5.form.Seguimiento.TieneSeguro = data.Paciente.TieneSeguro ? 1 : 2;
+              _context5.next = 23;
+              return _this5.$nextTick();
+            case 23:
+              _this5.$refs.seguimientoRef.getProvincias();
+              _this5.$refs.seguimientoRef.getDistritos();
+            case 25:
+            case "end":
+              return _context5.stop();
+          }
+        }, _callee5);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _ShowMsg__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ShowMsg */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    ShowMsg: _ShowMsg__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
+  data: function data() {
+    return {
+      apiUrl: "/epidemio/diabetes",
+      title: "EPIDEMIOLOGÍA-DIABETES",
+      icon: "mdi-clipboard-arrow-up-outline",
+      permissions: "Diabetes",
+      form: new Form({
+        almacenId: null,
+        conceptoId: null,
+        comprobante: null,
+        movNumero: null,
+        documentoNumero: null,
+        fechaInicio: moment__WEBPACK_IMPORTED_MODULE_0___default()().startOf('month').format('YYYY-MM-DD'),
+        fechaFin: moment__WEBPACK_IMPORTED_MODULE_0___default()().format('YYYY-MM-DD')
+      }),
+      meta: [],
+      headers: [{
+        text: 'N°Cuenta',
+        value: 'IdCuentaAtencion'
+      }, {
+        text: 'Tipo',
+        value: 'EsControl'
+      }, {
+        text: 'EESS',
+        value: 'EESS'
+      }, {
+        text: 'N°HC',
+        value: 'NroDocumento'
+      }, {
+        text: 'N°Archivo',
+        value: 'NroHistoriaClinica'
+      }, {
+        text: 'Paciente',
+        value: 'Paciente'
+      }, {
+        text: 'Edad',
+        value: 'Edad'
+      }, {
+        text: 'Progreso',
+        value: 'Progreso'
+      }, {
+        text: 'Envio',
+        value: 'Envio'
+      }, {
+        text: 'Fecha Creación',
+        value: 'FechaCreacion'
+      }, {
+        text: 'Ultima actualización',
+        value: 'UltimaActualizacion'
+      }, {
+        text: '',
+        value: 'actions',
+        sortable: false,
+        "width": "1rem"
+      }]
+    };
+  },
+  created: function created() {
+    this.getMaestras();
+    this.connectSocket();
+    // this.getResources();
+  },
+  beforeDestroy: function beforeDestroy() {
+    Echo.leave("epidemio");
+  },
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])({
+    getMaestras: "epidemio/diabetes/FETCH_MAESTRAS"
+  })), {}, {
+    connectSocket: function connectSocket() {
+      var _this = this;
+      Echo["private"]("epidemio").listen(".save-diabetes", function (e) {
+        _this.echoAction(e);
+      });
+    },
+    clearForm: function clearForm() {
+      this.form.reset();
+      this.getData();
+    },
+    getData: function getData() {
+      var _this2 = this;
+      var reset = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+      this.$nextTick(function () {
+        _this2.$refs.dataTable.getRecords(reset);
+      });
+    },
+    formato: function formato(item) {
+      var formato = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'ticket';
+      var url = "".concat(this.apiUrl, "/").concat(item.MovNumero, "/").concat(formato);
+      this.$refs.PrintTicket.open(url);
+    },
+    colorPorcentaje: function colorPorcentaje(value) {
+      if (value < 50) return 'error';
+      if (value < 80) return 'warning';
+      return 'success';
+    },
+    send: function send(item) {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var _yield$axios$put, data, foundIndex;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this3.form.busy = true;
+              _context.next = 4;
+              return axios.put("".concat(_this3.apiUrl, "/").concat(item.IdCuentaAtencion, "/send"));
+            case 4:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              foundIndex = _this3.$refs.dataTable.records.findIndex(function (x) {
+                return x.IdSeguimiento == data.IdSeguimiento;
+              });
+              _this3.$refs.dataTable.records.splice(foundIndex, 1, data);
+              _context.next = 13;
+              break;
+            case 10:
+              _context.prev = 10;
+              _context.t0 = _context["catch"](0);
+              _this3.$toast2('error', _context.t0);
+            case 13:
+              _context.prev = 13;
+              _this3.form.busy = false;
+              return _context.finish(13);
+            case 16:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 10, 13, 16]]);
+      }))();
+    },
+    showMessage: function showMessage(item) {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.next = 2;
+              return _this4.$refs.ShowMsg.open(item.ApiResponse);
+            case 2:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2);
+      }))();
+    },
+    dispatchEvent: function dispatchEvent(event, item) {
+      var _this5 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              if (event == 'delete') {
+                _this5.deleteItem(item);
+              } else {
+                _this5.$emit('click:crud', event, item);
+              }
+            case 1:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3);
+      }))();
+    },
+    deleteItem: function deleteItem(item) {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var _yield$Swal$fire, isConfirmed, resp;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              _context4.prev = 0;
+              _context4.next = 3;
+              return Swal.fire({
+                text: "¿Está seguro de eliminar el registro?",
+                icon: 'question',
+                showDenyButton: true,
+                confirmButtonText: "Si, eliminar!",
+                denyButtonText: "Cancelar"
+              });
+            case 3:
+              _yield$Swal$fire = _context4.sent;
+              isConfirmed = _yield$Swal$fire.isConfirmed;
+              if (isConfirmed) {
+                _context4.next = 7;
+                break;
+              }
+              return _context4.abrupt("return");
+            case 7:
+              _context4.next = 9;
+              return axios["delete"]("".concat(_this6.apiUrl, "/").concat(item.IdSeguimiento));
+            case 9:
+              resp = _context4.sent;
+              _context4.next = 15;
+              break;
+            case 12:
+              _context4.prev = 12;
+              _context4.t0 = _context4["catch"](0);
+              _this6.$toast2('error', _context4.t0);
+            case 15:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4, null, [[0, 12]]);
+      }))();
+    },
+    echoAction: function echoAction(_ref) {
+      var registro = _ref.registro,
+        evento = _ref.evento;
+      var foundIndex = this.$refs.dataTable.records.findIndex(function (x) {
+        return x.IdSeguimiento == registro.IdSeguimiento;
+      });
+      if (evento == 'D') {
+        if (foundIndex < 0) return;
+        this.$refs.dataTable.records.splice(foundIndex, 1);
+      } else {
+        if (foundIndex < 0) {
+          this.$refs.dataTable.records.unshift(registro);
+        } else {
+          this.$refs.dataTable.records.splice(foundIndex, 1, registro);
+        }
+      }
+    },
+    openRegistro: function openRegistro(item) {
+      this.$router.push({
+        name: 'epi.diabetes.resumen',
+        params: {
+          id: item.IdSeguimiento
+        }
+      });
+    }
+  })
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      dialog: false,
+      resolve: null,
+      msg: null
+    };
+  },
+  computed: {
+    error: function error() {
+      return this.msg ? JSON.parse(this.msg) : null;
+    }
+  },
+  methods: {
+    open: function open(msg) {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _this.dialog = true;
+              _this.msg = msg;
+              return _context.abrupt("return", new Promise(function (resolve) {
+                _this.resolve = resolve;
+              }));
+            case 3:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    },
+    close: function close() {
+      this.dialog = false;
+      this.msg = null;
+      this.resolve("Valor de retorno");
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    readonly: {
+      type: Boolean,
+      "default": false
+    }
+  },
+  data: function data() {
+    return {
+      busy: false
+    };
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+    medicos: function medicos(state) {
+      return state.repo.maestras.medicos || [];
+    },
+    colegios: function colegios(state) {
+      return state.epidemio.diabetes.meta.HisColegios || [];
+    },
+    data: function data(state) {
+      return state.epidemio.diabetes.form.Comorbilidad || {};
+    },
+    idCuenta: function idCuenta(state) {
+      return state.epidemio.diabetes.form.IdCuentaAtencion;
+    },
+    errors: function errors(state) {
+      return state.epidemio.diabetes.form.errors || new vform__WEBPACK_IMPORTED_MODULE_0__["Errors"]();
+    }
+  })),
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])({
+    resetDataOriginal: "epidemio/diabetes/resetDataOriginal"
+  })), {}, {
+    changeMedico: function changeMedico() {
+      var _this = this;
+      var medico = this.medicos.find(function (m) {
+        return m.value === _this.data.IdMedicoTratante;
+      });
+      this.data.CmpMedicoTratante = null;
+      if (!medico) return;
+      this.data.CmpMedicoTratante = medico.Colegiatura;
+    },
+    changeProfesionalCompleto: function changeProfesionalCompleto() {
+      var _this2 = this;
+      var medico = this.medicos.find(function (m) {
+        return m.value === _this2.data.IdProfesionalCompleto;
+      });
+      this.data.ColegiaturaProf = null;
+      this.data.IdColegioProfCompleto = null;
+      this.data.ColegiaturaProf = null;
+      if (!medico) return;
+      this.data.ColegiaturaProf = medico.Colegiatura;
+      this.data.IdColegioProfCompleto = medico.IdColegioHIS;
+      this.data.ColegiaturaProf = medico.Colegiatura;
+    },
+    onSave: function onSave() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this3.errors.clear();
+              _this3.busy = true;
+              params = _this3.data;
+              console.log(params);
+              _context.next = 7;
+              return axios.put("/epidemio/diabetes/".concat(_this3.idCuenta, "/adicionales"), params);
+            case 7:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this3.data.fill(data);
+              _this3.$toast('success', 'Datos de consulta guardados!');
+              _this3.$emit('success', _this3.data);
+              _this3.resetDataOriginal();
+              _context.next = 19;
+              break;
+            case 15:
+              _context.prev = 15;
+              _context.t0 = _context["catch"](0);
+              _this3.$toast('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this3.errors.set(_this3.extractErrors(_context.t0.response));
+              }
+            case 19:
+              _context.prev = 19;
+              _this3.busy = false;
+              return _context.finish(19);
+            case 22:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 15, 19, 22]]);
+      }))();
+    },
+    fetchCuenta: function fetchCuenta() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$_this4$$fetchC, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this4.busy = true;
+              params = {
+                service: 'diabetesAprobacionByCuenta'
+              };
+              params.params = {
+                IdCuenta: _this4.idCuenta
+              };
+              _context2.next = 6;
+              return _this4.$fetchCommon('/epidemio/common', params);
+            case 6:
+              _yield$_this4$$fetchC = _context2.sent;
+              data = _yield$_this4$$fetchC.data;
+              _this4.data.fill(data);
+              _context2.next = 14;
+              break;
+            case 11:
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
+              _this4.$toast2('error', _context2.t0);
+            case 14:
+              _context2.prev = 14;
+              _this4.busy = false;
+              return _context2.finish(14);
+            case 17:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 11, 14, 17]]);
+      }))();
+    }
+  })
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      busy: false,
+      PESO: 1,
+      //no
+      TALLA: 2,
+      //no
+      PS: 4,
+      PD: 5,
+      TEMP: 6,
+      FC: 7,
+      FR: 8,
+      PULSO: 9,
+      SAT: 10
+    };
+  },
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    tiposCasos: function tiposCasos(state) {
+      return state.epidemio.diabetes.meta.TiposCasos || [];
+    },
+    tiposDiabetes: function tiposDiabetes(state) {
+      return state.epidemio.diabetes.meta.TiposDiabetes || [];
+    },
+    valoresNormales: function valoresNormales(state) {
+      return state.repo.maestras.triajeValoresNormales;
+    },
+    data: function data(state) {
+      return state.epidemio.diabetes.form.Captacion || {};
+    },
+    idCuenta: function idCuenta(state) {
+      return state.epidemio.diabetes.form.IdCuentaAtencion;
+    },
+    control: function control(state) {
+      return state.epidemio.diabetes.form.Seguimiento.EsControl;
+    },
+    errors: function errors(state) {
+      return state.epidemio.diabetes.form.errors || new vform__WEBPACK_IMPORTED_MODULE_1__["Errors"]();
+    }
+  })), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
+    altered: 'epidemio/diabetes/altered'
+  })), {}, {
+    canEdit: function canEdit() {
+      return this.$can('Diabetes', 'M');
+    },
+    canCreate: function canCreate() {
+      return this.$can('Diabetes', 'C');
+    },
+    canActions: function canActions() {
+      if (this.isNull(this.data.IdCaptacion)) {
+        return this.canCreate;
+      } else {
+        return this.canEdit;
+      }
+    },
+    readonly: function readonly() {
+      // console.log({ busy: this.busy, canEdit: this.canEdit, canCreate: this.canCreate })
+      return this.busy || !this.canEdit || !this.canCreate;
+    },
+    edadDias: function edadDias() {
+      var tipoEdad = this.data.IdTipoEdad;
+      var edad = this.isNull(this.data.Edad) ? 0 : parseInt(this.data.Edad);
+      if (isNaN(edad)) edad = 0;
+      if (!this.isNull(tipoEdad)) {
+        if (tipoEdad == 1) {
+          //anios
+          return edad * 365;
+        }
+        if (tipoEdad == 2) {
+          //mes
+          return edad * 30;
+        }
+        if (tipoEdad == 3) {
+          //dias
+          return edad;
+        }
+      }
+      return 0;
+    },
+    _valoresNormales: function _valoresNormales() {
+      var _this = this;
+      var IdTipoSexo = parseInt(this.data.IdTipoSexo);
+      var EdadDias300Anios = 300 * 365;
+      return this.valoresNormales.filter(function (x) {
+        var EdadFinalEnDia = x.EdadFinalEnDia != null ? x.EdadFinalEnDia : EdadDias300Anios;
+        var matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente);
+        var matchEdad = x.EdadInicialEnDia <= _this.edadDias && _this.edadDias <= EdadFinalEnDia;
+        return matchSexo && matchEdad;
+      });
+    },
+    vnPS: function vnPS() {
+      return this.getValorNormal(this.PS);
+    },
+    vnPD: function vnPD() {
+      return this.getValorNormal(this.PD);
+    },
+    vnFR: function vnFR() {
+      return this.getValorNormal(this.FR);
+    },
+    vnFC: function vnFC() {
+      return this.getValorNormal(this.FC);
+    },
+    vnSAT: function vnSAT() {
+      return this.getValorNormal(this.SAT);
+    },
+    vnPulso: function vnPulso() {
+      return this.getValorNormal(this.PULSO);
+    },
+    vnTemp: function vnTemp() {
+      return this.getValorNormal(this.TEMP);
+    }
+  }),
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
+    resetDataOriginal: "epidemio/diabetes/resetDataOriginal"
+  })), {}, {
+    changeTipoDiabetes: function changeTipoDiabetes() {
+      this.data.OtroTipoDiabetes = null;
+    },
+    rangeStr: function rangeStr(vn) {
+      var dev = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+      var range = this.rangeArr(vn);
+      if (dev) {
+        console.log({
+          vn: vn,
+          range: range
+        });
+      }
+      if (range.length > 0) {
+        return '[' + range.join(' - ') + ' ]';
+      }
+      return '';
+    },
+    rangeArr: function rangeArr(vn) {
+      var range = [];
+      if (vn) {
+        range = [parseInt(vn.ValorNormalMinimo), parseInt(vn.ValorNormalMaximo)];
+      }
+      return range;
+    },
+    getValorNormal: function getValorNormal(key) {
+      var range = [];
+      var item = this._valoresNormales.find(function (x) {
+        return x.IdTriajeVariable == key;
+      }) || null;
+      return item;
+    },
+    onSave: function onSave() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this2.errors.clear();
+              _this2.busy = true;
+              params = _this2.data;
+              _context.next = 6;
+              return axios.put("/epidemio/diabetes/".concat(_this2.idCuenta, "/captacion"), params);
+            case 6:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this2.data.fill(data);
+              _this2.$toast2('success', 'Datos de consulta guardados!');
+              _this2.$emit('success', _this2.data);
+              _this2.resetDataOriginal();
+              _context.next = 18;
+              break;
+            case 14:
+              _context.prev = 14;
+              _context.t0 = _context["catch"](0);
+              _this2.$toast2('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this2.errors.set(_this2.extractErrors(_context.t0.response));
+              }
+            case 18:
+              _context.prev = 18;
+              _this2.busy = false;
+              return _context.finish(18);
+            case 21:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 14, 18, 21]]);
+      }))();
+    },
+    fetchCuenta: function fetchCuenta() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$_this3$$fetchC, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this3.busy = true;
+              params = {
+                service: 'diabetesCaptacionByCuenta'
+              };
+              params.params = {
+                IdCuenta: _this3.idCuenta
+              };
+              _context2.next = 6;
+              return _this3.$fetchCommon('/epidemio/common', params);
+            case 6:
+              _yield$_this3$$fetchC = _context2.sent;
+              data = _yield$_this3$$fetchC.data;
+              _this3.data.fill(data);
+              _context2.next = 14;
+              break;
+            case 11:
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
+              _this3.$toast2('error', _context2.t0);
+            case 14:
+              _context2.prev = 14;
+              _this3.busy = false;
+              return _context2.finish(14);
+            case 17:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 11, 14, 17]]);
+      }))();
+    }
+  })
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    readonly: {
+      type: Boolean,
+      "default": false
+    }
+  },
+  data: function data() {
+    return {
+      busy: false
+    };
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    data: function data(state) {
+      return state.epidemio.diabetes.form.Comorbilidad || {};
+    },
+    idCuenta: function idCuenta(state) {
+      return state.epidemio.diabetes.form.IdCuentaAtencion;
+    },
+    errors: function errors(state) {
+      return state.epidemio.diabetes.form.errors || new vform__WEBPACK_IMPORTED_MODULE_1__["Errors"]();
+    }
+  })),
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
+    resetDataOriginal: "epidemio/diabetes/resetDataOriginal"
+  })), {}, {
+    onSave: function onSave() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.errors.clear();
+              _this.busy = true;
+              params = _this.data;
+              _context.next = 6;
+              return axios.put("/epidemio/diabetes/".concat(_this.idCuenta, "/comorbilidad"), params);
+            case 6:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this.data.fill(data);
+              _this.$toast('success', 'Datos de consulta guardados!');
+              _this.$emit('success', _this.data);
+              _this.resetDataOriginal();
+              _context.next = 18;
+              break;
+            case 14:
+              _context.prev = 14;
+              _context.t0 = _context["catch"](0);
+              _this.$toast2('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this.errors.set(_this.extractErrors(_context.t0.response));
+              }
+            case 18:
+              _context.prev = 18;
+              _this.busy = false;
+              return _context.finish(18);
+            case 21:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 14, 18, 21]]);
+      }))();
+    },
+    getColor: function getColor(value) {
+      return this.isNull(value) ? '' : value == 1 ? 'success' : 'error';
+    },
+    fetchCuenta: function fetchCuenta() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$_this2$$fetchC, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this2.busy = true;
+              params = {
+                service: 'diabetesComorbilidadByCuenta'
+              };
+              params.params = {
+                IdCuenta: _this2.idCuenta
+              };
+              _context2.next = 6;
+              return _this2.$fetchCommon('/epidemio/common', params);
+            case 6:
+              _yield$_this2$$fetchC = _context2.sent;
+              data = _yield$_this2$$fetchC.data;
+              _this2.data.fill(data);
+              _context2.next = 14;
+              break;
+            case 11:
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
+              _this2.$toast2('error', _context2.t0);
+            case 14:
+              _context2.prev = 14;
+              _this2.busy = false;
+              return _context2.finish(14);
+            case 17:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 11, 14, 17]]);
+      }))();
+    }
+  })
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    readonly: {
+      type: Boolean,
+      "default": false
+    }
+  },
+  data: function data() {
+    return {
+      busy: false
+    };
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    data: function data(state) {
+      return state.epidemio.diabetes.form.Complicacion || {};
+    },
+    idCuenta: function idCuenta(state) {
+      return state.epidemio.diabetes.form.IdCuentaAtencion;
+    },
+    errors: function errors(state) {
+      return state.epidemio.diabetes.form.errors || new vform__WEBPACK_IMPORTED_MODULE_1__["Errors"]();
+    }
+  })),
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
+    resetDataOriginal: "epidemio/diabetes/resetDataOriginal"
+  })), {}, {
+    onSave: function onSave() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.errors.clear();
+              _this.busy = true;
+              params = _this.data;
+              _context.next = 6;
+              return axios.put("/epidemio/diabetes/".concat(_this.idCuenta, "/complicacion"), params);
+            case 6:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this.data.fill(data);
+              _this.$toast('success', 'Datos de consulta guardados!');
+              _this.$emit('success', _this.data);
+              _this.resetDataOriginal();
+              _context.next = 18;
+              break;
+            case 14:
+              _context.prev = 14;
+              _context.t0 = _context["catch"](0);
+              _this.$toast2('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this.errors.set(_this.extractErrors(_context.t0.response));
+              }
+            case 18:
+              _context.prev = 18;
+              _this.busy = false;
+              return _context.finish(18);
+            case 21:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 14, 18, 21]]);
+      }))();
+    },
+    fetchCuenta: function fetchCuenta() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$_this2$$fetchC, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this2.busy = true;
+              params = {
+                service: 'diabetesComplicacionByCuenta'
+              };
+              params.params = {
+                IdCuenta: _this2.idCuenta
+              };
+              _context2.next = 6;
+              return _this2.$fetchCommon('/epidemio/common', params);
+            case 6:
+              _yield$_this2$$fetchC = _context2.sent;
+              data = _yield$_this2$$fetchC.data;
+              _this2.data.fill(data);
+              _context2.next = 14;
+              break;
+            case 11:
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
+              _this2.$toast2('error', _context2.t0);
+            case 14:
+              _context2.prev = 14;
+              _this2.busy = false;
+              return _context2.finish(14);
+            case 17:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 11, 14, 17]]);
+      }))();
+    }
+  })
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    data: {
+      type: Object
+    },
+    idCuenta: {
+      type: Number / String,
+      required: true
+    },
+    control: {
+      type: Boolean,
+      "default": false
+    },
+    readonly: {
+      type: Boolean,
+      "default": false
+    },
+    errors: {
+      type: vform__WEBPACK_IMPORTED_MODULE_1__["Errors"],
+      "default": function _default() {
+        return new vform__WEBPACK_IMPORTED_MODULE_1__["Errors"]();
+      }
+    }
+  },
+  data: function data() {
+    return {
+      busy: false,
+      PESO: 1,
+      //no
+      TALLA: 2,
+      //no
+      PS: 4,
+      PD: 5,
+      TEMP: 6,
+      FC: 7,
+      FR: 8,
+      PULSO: 9,
+      SAT: 10
+    };
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    tiposCasos: function tiposCasos(state) {
+      return state.epidemio.diabetes.meta.TiposCasos || [];
+    },
+    tiposDiabetes: function tiposDiabetes(state) {
+      return state.epidemio.diabetes.meta.TiposDiabetes || [];
+    },
+    valoresNormales: function valoresNormales(state) {
+      return state.repo.maestras.triajeValoresNormales;
+    }
+  })), {}, {
+    title: function title() {
+      return this.control ? 'II.- CONTROL' : 'II.- CAPTACIÓN';
+    },
+    edadDias: function edadDias() {
+      var tipoEdad = this.data.IdTipoEdad;
+      var edad = this.isNull(this.data.Edad) ? 0 : parseInt(this.data.Edad);
+      if (isNaN(edad)) edad = 0;
+      if (!this.isNull(tipoEdad)) {
+        if (tipoEdad == 1) {
+          //anios
+          return edad * 365;
+        }
+        if (tipoEdad == 2) {
+          //mes
+          return edad * 30;
+        }
+        if (tipoEdad == 3) {
+          //dias
+          return edad;
+        }
+      }
+      return 0;
+    },
+    _valoresNormales: function _valoresNormales() {
+      var _this = this;
+      var IdTipoSexo = parseInt(this.data.IdTipoSexo);
+      var EdadDias300Anios = 300 * 365;
+      return this.valoresNormales.filter(function (x) {
+        var EdadFinalEnDia = x.EdadFinalEnDia != null ? x.EdadFinalEnDia : EdadDias300Anios;
+        var matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente);
+        var matchEdad = x.EdadInicialEnDia <= _this.edadDias && _this.edadDias <= EdadFinalEnDia;
+        return matchSexo && matchEdad;
+      });
+    },
+    vnPS: function vnPS() {
+      return this.getValorNormal(this.PS);
+    },
+    vnPD: function vnPD() {
+      return this.getValorNormal(this.PD);
+    },
+    vnFR: function vnFR() {
+      return this.getValorNormal(this.FR);
+    },
+    vnFC: function vnFC() {
+      return this.getValorNormal(this.FC);
+    },
+    vnSAT: function vnSAT() {
+      return this.getValorNormal(this.SAT);
+    },
+    vnPulso: function vnPulso() {
+      return this.getValorNormal(this.PULSO);
+    },
+    vnTemp: function vnTemp() {
+      return this.getValorNormal(this.TEMP);
+    }
+  }),
+  methods: {
+    changeTipoDiabetes: function changeTipoDiabetes() {
+      this.data.OtroTipoDiabetes = null;
+    },
+    rangeStr: function rangeStr(vn) {
+      var dev = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+      var range = this.rangeArr(vn);
+      if (dev) {
+        console.log({
+          vn: vn,
+          range: range
+        });
+      }
+      if (range.length > 0) {
+        return '[' + range.join(' - ') + ' ]';
+      }
+      return '';
+    },
+    rangeArr: function rangeArr(vn) {
+      var range = [];
+      if (vn) {
+        range = [parseInt(vn.ValorNormalMinimo), parseInt(vn.ValorNormalMaximo)];
+      }
+      return range;
+    },
+    getValorNormal: function getValorNormal(key) {
+      var range = [];
+      var item = this._valoresNormales.find(function (x) {
+        return x.IdTriajeVariable == key;
+      }) || null;
+      return item;
+    },
+    onSave: function onSave() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this2.errors.clear();
+              _this2.busy = true;
+              params = _this2.data;
+              _context.next = 6;
+              return axios.put("/epidemio/diabetes/".concat(_this2.idCuenta, "/captacion"), params);
+            case 6:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this2.data.fill(data);
+              _this2.$toast('success', 'Datos de consulta guardados!');
+              _this2.$emit('success', _this2.data);
+              _context.next = 17;
+              break;
+            case 13:
+              _context.prev = 13;
+              _context.t0 = _context["catch"](0);
+              _this2.$toast('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this2.errors.set(_this2.extractErrors(_context.t0.response));
+              }
+            case 17:
+              _context.prev = 17;
+              _this2.busy = false;
+              return _context.finish(17);
+            case 20:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 13, 17, 20]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    data: {
+      type: Object
+    },
+    idCuenta: {
+      type: Number / String,
+      required: true
+    },
+    readonly: {
+      type: Boolean,
+      "default": false
+    },
+    errors: {
+      type: vform__WEBPACK_IMPORTED_MODULE_0__["Errors"],
+      "default": function _default() {
+        return new vform__WEBPACK_IMPORTED_MODULE_0__["Errors"]();
+      }
+    }
+  },
+  data: function data() {
+    return {
+      busy: false,
+      title: 'IV.- COMORBILIDAD'
+    };
+  },
+  methods: {
+    onSave: function onSave() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.errors.clear();
+              _this.busy = true;
+              params = _this.data;
+              _context.next = 6;
+              return axios.put("/epidemio/diabetes/".concat(_this.idCuenta, "/comorbilidad"), params);
+            case 6:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this.data.fill(data);
+              _this.$toast('success', 'Datos de consulta guardados!');
+              _this.$emit('success', _this.data);
+              _context.next = 17;
+              break;
+            case 13:
+              _context.prev = 13;
+              _context.t0 = _context["catch"](0);
+              _this.$toast('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this.errors.set(_this.extractErrors(_context.t0.response));
+              }
+            case 17:
+              _context.prev = 17;
+              _this.busy = false;
+              return _context.finish(17);
+            case 20:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 13, 17, 20]]);
+      }))();
+    },
+    getColor: function getColor(value) {
+      return this.isNull(value) ? '' : value == 1 ? 'success' : 'error';
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    data: {
+      type: Object
+    },
+    idCuenta: {
+      type: Number / String,
+      required: true
+    },
+    readonly: {
+      type: Boolean,
+      "default": false
+    },
+    errors: {
+      type: vform__WEBPACK_IMPORTED_MODULE_0__["Errors"],
+      "default": function _default() {
+        return new vform__WEBPACK_IMPORTED_MODULE_0__["Errors"]();
+      }
+    }
+  },
+  data: function data() {
+    return {
+      busy: false,
+      title: 'V.- COMPLICACIONES'
+    };
+  },
+  methods: {
+    onSave: function onSave() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.errors.clear();
+              _this.busy = true;
+              params = _this.data;
+              _context.next = 6;
+              return axios.put("/epidemio/diabetes/".concat(_this.idCuenta, "/complicacion"), params);
+            case 6:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this.data.fill(data);
+              _this.$toast('success', 'Datos de consulta guardados!');
+              _this.$emit('success', _this.data);
+              _context.next = 17;
+              break;
+            case 13:
+              _context.prev = 13;
+              _context.t0 = _context["catch"](0);
+              _this.$toast('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this.errors.set(_this.extractErrors(_context.t0.response));
+              }
+            case 17:
+              _context.prev = 17;
+              _this.busy = false;
+              return _context.finish(17);
+            case 20:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 13, 17, 20]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    data: {
+      type: Object
+    },
+    idCuenta: {
+      type: Number / String,
+      required: true
+    },
+    readonly: {
+      type: Boolean,
+      "default": false
+    },
+    errors: {
+      type: vform__WEBPACK_IMPORTED_MODULE_0__["Errors"],
+      "default": function _default() {
+        return new vform__WEBPACK_IMPORTED_MODULE_0__["Errors"]();
+      }
+    }
+  },
+  data: function data() {
+    return {
+      busy: false,
+      title: 'VII.-DATOS ADICIONALES'
+    };
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+    medicos: function medicos(state) {
+      return state.repo.maestras.medicos || [];
+    },
+    colegios: function colegios(state) {
+      return state.epidemio.diabetes.meta.HisColegios || [];
+    }
+  })),
+  methods: {
+    changeMedico: function changeMedico() {
+      var _this = this;
+      var medico = this.medicos.find(function (m) {
+        return m.value === _this.data.IdMedicoTratante;
+      });
+      this.data.CmpMedicoTratante = null;
+      if (!medico) return;
+      this.data.CmpMedicoTratante = medico.Colegiatura;
+    },
+    changeProfesionalCompleto: function changeProfesionalCompleto() {
+      var _this2 = this;
+      var medico = this.medicos.find(function (m) {
+        return m.value === _this2.data.IdProfesionalCompleto;
+      });
+      this.data.ColegiaturaProf = null;
+      this.data.IdColegioProfCompleto = null;
+      this.data.ColegiaturaProf = null;
+      if (!medico) return;
+      this.data.ColegiaturaProf = medico.Colegiatura;
+      this.data.IdColegioProfCompleto = medico.IdColegioHIS;
+      this.data.ColegiaturaProf = medico.Colegiatura;
+    },
+    onSave: function onSave() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this3.errors.clear();
+              _this3.busy = true;
+              params = _this3.data;
+              console.log(params);
+              _context.next = 7;
+              return axios.put("/epidemio/diabetes/".concat(_this3.idCuenta, "/adicionales"), params);
+            case 7:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this3.data.fill(data);
+              _this3.$toast('success', 'Datos de consulta guardados!');
+              _this3.$emit('success', _this3.data);
+              _context.next = 18;
+              break;
+            case 14:
+              _context.prev = 14;
+              _context.t0 = _context["catch"](0);
+              _this3.$toast('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this3.errors.set(_this3.extractErrors(_context.t0.response));
+              }
+            case 18:
+              _context.prev = 18;
+              _this3.busy = false;
+              return _context.finish(18);
+            case 21:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 14, 18, 21]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    atencion: {
+      type: Object
+    },
+    diagnosticos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    }
+  },
+  data: function data() {
+    return {
+      title: 'INFORMACION - INGRESO',
+      countdown: ''
+    };
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    condiciones: function condiciones(state) {
+      return state.repo.maestras.tiposCondicionPaciente;
+    }
+  })),
+  mounted: function mounted() {
+    this.updateCountdown();
+    this.timer = setInterval(this.updateCountdown, 1000);
+  },
+  beforeDestroy: function beforeDestroy() {
+    clearInterval(this.timer);
+  },
+  methods: {
+    updateCountdown: function updateCountdown() {
+      var fecha = this.atencion.FechaHoraIngreso;
+      // fecha = '2023-02-06 15:09:00'
+
+      var diff = this.$moment().diff(this.$moment(fecha));
+      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var hours = Math.floor(diff % (1000 * 60 * 60 * 24) / (1000 * 60 * 60));
+      var minutes = Math.floor(diff % (1000 * 60 * 60) / (1000 * 60));
+      var seconds = Math.floor(diff % (1000 * 60) / 1000);
+      if (days == 0) {
+        if (hours == 0) {
+          if (minutes == 0) {
+            this.countdown = "".concat(seconds, " segundos");
+          } else {
+            this.countdown = "".concat(minutes, " minutos");
+          }
+        } else {
+          this.countdown = "".concat(hours, " horas");
+        }
+      } else {
+        this.countdown = "".concat(days, " dias");
+      }
+      // this.countdown = `${days}d ${hours}h ${minutes}m ${seconds}s`
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    idCuenta: {
+      type: Number / String,
+      required: true
+    },
+    data: {
+      type: Object
+    },
+    readonly: {
+      type: Boolean,
+      "default": false
+    },
+    errors: {
+      type: vform__WEBPACK_IMPORTED_MODULE_1__["Errors"],
+      "default": function _default() {
+        return new vform__WEBPACK_IMPORTED_MODULE_1__["Errors"]();
+      }
+    }
+  },
+  data: function data() {
+    return {
+      title: 'I.- INFORMACION - PACIENTE',
+      busy: false,
+      meta: {
+        provincias: [],
+        distritos: []
+      }
+    };
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    gradosInstruccion: function gradosInstruccion(state) {
+      return state.epidemio.diabetes.meta.GradosInstruccion || [];
+    },
+    documentosIden: function documentosIden(state) {
+      return state.epidemio.diabetes.meta.DocumentosIdent || [];
+    },
+    tiposSeguros: function tiposSeguros(state) {
+      return state.epidemio.diabetes.meta.TiposSeguros || [];
+    },
+    paises: function paises(state) {
+      return state.epidemio.diabetes.meta.Paises || [];
+    },
+    departamentos: function departamentos(state) {
+      return state.epidemio.diabetes.meta.Departamentos || [];
+    },
+    sexos: function sexos(state) {
+      return state.epidemio.diabetes.meta.Sexos || [];
+    }
+  })), {}, {
+    fechaNacimiento: function fechaNacimiento() {
+      return this.data.FechaNacimiento ? this.$moment(this.data.FechaNacimiento).format('YYYY-MM-DD') : null;
+    }
+  }),
+  methods: {
+    changeSeguro: function changeSeguro() {
+      this.data.OtroSeguro = null;
+    },
+    changeDocumentoIden: function changeDocumentoIden() {
+      this.data.NroDocumento = null;
+    },
+    changePais: function changePais() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _this.data.Departamento = null;
+              _this.data.Provincia = null;
+              _this.data.Distrito = null;
+              _context.next = 5;
+              return _this.changeDepartamento();
+            case 5:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    },
+    changeDepartamento: function changeDepartamento() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _this2.data.Provincia = null;
+              _this2.data.Distrito = null;
+              if (_this2.data.IdDepartamento) {
+                _context2.next = 4;
+                break;
+              }
+              return _context2.abrupt("return");
+            case 4:
+              _this2.getProvincias();
+            case 5:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2);
+      }))();
+    },
+    changeProvincia: function changeProvincia() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              _this3.data.Distrito = null;
+              if (_this3.data.IdProvincia) {
+                _context3.next = 3;
+                break;
+              }
+              return _context3.abrupt("return");
+            case 3:
+              _this3.getDistritos();
+            case 4:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3);
+      }))();
+    },
+    getProvincias: function getProvincias() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var params, _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              _context4.prev = 0;
+              _this4.busy = true;
+              params = {
+                service: "getProvincias",
+                IdDepartamento: _this4.data.IdDepartamento
+              };
+              _context4.next = 5;
+              return axios.get("/common", {
+                params: params
+              });
+            case 5:
+              _yield$axios$get = _context4.sent;
+              data = _yield$axios$get.data;
+              _this4.meta.provincias = data;
+              _context4.next = 13;
+              break;
+            case 10:
+              _context4.prev = 10;
+              _context4.t0 = _context4["catch"](0);
+              _this4.$toast2("error", _context4.t0);
+            case 13:
+              _context4.prev = 13;
+              _this4.busy = false;
+              return _context4.finish(13);
+            case 16:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4, null, [[0, 10, 13, 16]]);
+      }))();
+    },
+    getDistritos: function getDistritos() {
+      var _this5 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        var params, _yield$axios$get2, data;
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
+            case 0:
+              _context5.prev = 0;
+              _this5.busy = true;
+              params = {
+                service: "getDistritos",
+                IdProvincia: _this5.data.IdProvincia
+              };
+              _context5.next = 5;
+              return axios.get("/common", {
+                params: params
+              });
+            case 5:
+              _yield$axios$get2 = _context5.sent;
+              data = _yield$axios$get2.data;
+              _this5.meta.distritos = data;
+              _context5.next = 13;
+              break;
+            case 10:
+              _context5.prev = 10;
+              _context5.t0 = _context5["catch"](0);
+              _this5.$toast2("error", _context5.t0);
+            case 13:
+              _context5.prev = 13;
+              _this5.busy = false;
+              return _context5.finish(13);
+            case 16:
+            case "end":
+              return _context5.stop();
+          }
+        }, _callee5, null, [[0, 10, 13, 16]]);
+      }))();
+    },
+    onSave: function onSave() {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.prev = 0;
+              _this6.errors.clear();
+              _this6.busy = true;
+              params = _this6.data;
+              params.IdCuentaAtencion = _this6.idCuenta;
+              _context6.next = 7;
+              return axios.put("/epidemio/diabetes/".concat(_this6.idCuenta, "/seguimiento"), params);
+            case 7:
+              _yield$axios$put = _context6.sent;
+              data = _yield$axios$put.data;
+              _this6.data.fill(data);
+              _this6.$toast('success', 'Datos de consulta guardados!');
+              _this6.$emit('success', _this6.data);
+              _context6.next = 18;
+              break;
+            case 14:
+              _context6.prev = 14;
+              _context6.t0 = _context6["catch"](0);
+              _this6.$toast('error', _context6.t0);
+              if (_context6.t0.response && _context6.t0.response.status === 422) {
+                _this6.errors.set(_this6.extractErrors(_context6.t0.response));
+              }
+            case 18:
+              _context6.prev = 18;
+              _this6.busy = false;
+              return _context6.finish(18);
+            case 21:
+            case "end":
+              return _context6.stop();
+          }
+        }, _callee6, null, [[0, 14, 18, 21]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    data: {
+      type: Object
+    },
+    idCuenta: {
+      type: Number / String,
+      required: true
+    },
+    readonly: {
+      type: Boolean,
+      "default": false
+    },
+    errors: {
+      type: vform__WEBPACK_IMPORTED_MODULE_0__["Errors"],
+      "default": function _default() {
+        return new vform__WEBPACK_IMPORTED_MODULE_0__["Errors"]();
+      }
+    }
+  },
+  data: function data() {
+    return {
+      busy: false,
+      title: 'III.- DATOS DE LABORATORIO'
+    };
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+    estadosCasos: function estadosCasos(state) {
+      return state.epidemio.diabetes.meta.EstadosCasos || [];
+    }
+  })),
+  methods: {
+    onSave: function onSave() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.errors.clear();
+              _this.busy = true;
+              params = _this.data;
+              _context.next = 6;
+              return axios.put("/epidemio/diabetes/".concat(_this.idCuenta, "/laboratorio"), params);
+            case 6:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this.data.fill(data);
+              _this.$toast('success', 'Datos de consulta guardados!');
+              _this.$emit('success', _this.data);
+              _context.next = 17;
+              break;
+            case 13:
+              _context.prev = 13;
+              _context.t0 = _context["catch"](0);
+              _this.$toast('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this.errors.set(_this.extractErrors(_context.t0.response));
+              }
+            case 17:
+              _context.prev = 17;
+              _this.busy = false;
+              return _context.finish(17);
+            case 20:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 13, 17, 20]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    data: {
+      type: Object
+    },
+    idCuenta: {
+      type: Number / String,
+      required: true
+    },
+    readonly: {
+      type: Boolean,
+      "default": false
+    },
+    errors: {
+      type: vform__WEBPACK_IMPORTED_MODULE_0__["Errors"],
+      "default": function _default() {
+        return new vform__WEBPACK_IMPORTED_MODULE_0__["Errors"]();
+      }
+    }
+  },
+  data: function data() {
+    return {
+      busy: false,
+      title: 'VI.- Tratamiento'
+    };
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+    indicadores: function indicadores(state) {
+      return state.epidemio.diabetes.meta.IndicadoresCumplimientos || [];
+    }
+  })),
+  methods: {
+    changeTratamiento: function changeTratamiento() {
+      if (this.data.TratamientoNoMed == 1) {
+        this.data.Metformina = 0;
+        this.data.Sulfolinurea = 0;
+        this.data.InhibidoresDPP4 = 0;
+        this.data.InsulinaHuman = 0;
+        this.data.InsulinaAnalogas = 0;
+        this.data.Glargina100 = 0;
+        this.data.Glargina300 = 0;
+        this.data.Lyspro = 0;
+        this.data.Glusilina = 0;
+        this.data.Aspart = 0;
+        this.data.Deglude = 0;
+        this.data.Glitazonas = 0;
+        this.data.Glifozinas = 0;
+        this.data.Agonistas = 0;
+        this.data.OtroTratamiento = '';
+      }
+    },
+    onSave: function onSave() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.errors.clear();
+              _this.busy = true;
+              params = _this.data;
+              console.log(params);
+              _context.next = 7;
+              return axios.put("/epidemio/diabetes/".concat(_this.idCuenta, "/tratamiento"), params);
+            case 7:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this.data.fill(data);
+              _this.$toast('success', 'Datos de consulta guardados!');
+              _this.$emit('success', _this.data);
+              _context.next = 18;
+              break;
+            case 14:
+              _context.prev = 14;
+              _context.t0 = _context["catch"](0);
+              _this.$toast('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this.errors.set(_this.extractErrors(_context.t0.response));
+              }
+            case 18:
+              _context.prev = 18;
+              _this.busy = false;
+              return _context.finish(18);
+            case 21:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 14, 18, 21]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      busy: false,
+      title: 'III.- DATOS DE LABORATORIO'
+    };
+  },
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+    estadosCasos: function estadosCasos(state) {
+      return state.epidemio.diabetes.meta.EstadosCasos || [];
+    },
+    data: function data(state) {
+      return state.epidemio.diabetes.form.Laboratorio || {};
+    },
+    idCuenta: function idCuenta(state) {
+      return state.epidemio.diabetes.form.IdCuentaAtencion;
+    },
+    errors: function errors(state) {
+      return state.epidemio.diabetes.form.errors || new vform__WEBPACK_IMPORTED_MODULE_0__["Errors"]();
+    }
+  })), Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapGetters"])({
+    altered: 'epidemio/diabetes/altered'
+  })), {}, {
+    canEdit: function canEdit() {
+      this.$can('Diabetes', 'M');
+    },
+    canCreate: function canCreate() {
+      this.$can('Diabetes', 'C');
+    },
+    readonly: function readonly() {
+      return false;
+      return this.busy || !this.canEdit || !this.canCreate;
+    }
+  }),
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])({
+    resetDataOriginal: "epidemio/diabetes/resetDataOriginal"
+  })), {}, {
+    onSave: function onSave() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.errors.clear();
+              _this.busy = true;
+              params = _this.data;
+              _context.next = 6;
+              return axios.put("/epidemio/diabetes/".concat(_this.idCuenta, "/laboratorio"), params);
+            case 6:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this.data.fill(data);
+              _this.$toast('success', 'Datos de consulta guardados!');
+              _this.$emit('success', _this.data);
+              _this.resetDataOriginal();
+              _context.next = 18;
+              break;
+            case 14:
+              _context.prev = 14;
+              _context.t0 = _context["catch"](0);
+              _this.$toast('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this.errors.set(_this.extractErrors(_context.t0.response));
+              }
+            case 18:
+              _context.prev = 18;
+              _this.busy = false;
+              return _context.finish(18);
+            case 21:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 14, 18, 21]]);
+      }))();
+    },
+    fetchCuenta: function fetchCuenta() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$_this2$$fetchC, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this2.busy = true;
+              params = {
+                service: 'diabetesLaboratorioByCuenta'
+              };
+              params.params = {
+                IdCuenta: _this2.idCuenta
+              };
+              _context2.next = 6;
+              return _this2.$fetchCommon('/epidemio/common', params);
+            case 6:
+              _yield$_this2$$fetchC = _context2.sent;
+              data = _yield$_this2$$fetchC.data;
+              _this2.data.fill(data);
+              _context2.next = 14;
+              break;
+            case 11:
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
+              _this2.$toast2('error', _context2.t0);
+            case 14:
+              _context2.prev = 14;
+              _this2.busy = false;
+              return _context2.finish(14);
+            case 17:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 11, 14, 17]]);
+      }))();
+    }
+  })
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      btnNav: null,
+      canNavEpidemio: true,
+      prevRoute: null,
+      menusRaw: [{
+        text: 'Resumen',
+        path: 'epi.diabetes.resumen',
+        icon: 'mdi-card-account-details-outline'
+      }, {
+        text: 'Control',
+        path: 'epi.diabetes.captacion',
+        icon: 'mdi-clipboard-text-outline'
+      }, {
+        text: 'Laboratorio',
+        path: 'epi.diabetes.laboratorio',
+        icon: 'mdi-flask-outline'
+      }, {
+        text: 'Comorbilidades',
+        path: 'epi.diabetes.comorbilidades',
+        icon: 'mdi-loupe'
+      }, {
+        text: 'Complicaciones',
+        path: 'epi.diabetes.complicaciones',
+        icon: 'mdi-alert-outline'
+      }, {
+        text: 'Tratamiento',
+        path: 'epi.diabetes.tratamiento',
+        icon: 'mdi-pill'
+      }, {
+        text: 'Aprobación',
+        path: 'epi.diabetes.aprobacion',
+        icon: 'mdi-check-circle-outline'
+      }]
+    };
+  },
+  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    registro: function registro(state) {
+      return state.epidemio.diabetes.form || [];
+    }
+  })), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
+    altered: 'epidemio/diabetes/altered'
+  })), {}, {
+    menus: function menus() {
+      var esControl = this.registro.Seguimiento.EsControl;
+      if (esControl) return this.menusRaw;
+      return this.menusRaw.map(function (menu) {
+        if (menu.path === 'epi.diabetes.captacion') {
+          return _objectSpread(_objectSpread({}, menu), {}, {
+            text: 'Captación'
+          });
+        }
+        return menu;
+      });
+    }
+  }),
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.prevRoute = from;
+    });
+  },
+  mounted: function mounted() {
+    var _this = this;
+    this.getMaestras();
+    var menuIndex = this.menus.findIndex(function (menu) {
+      return menu.path === _this.$router.currentRoute.name;
+    });
+    this.btnNav = menuIndex || 0;
+  },
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
+    getMaestras: "epidemio/diabetes/FETCH_MAESTRAS"
+  })), {}, {
+    back: function back() {
+      var _this$prevRoute;
+      this.isNull((_this$prevRoute = this.prevRoute) === null || _this$prevRoute === void 0 ? void 0 : _this$prevRoute.name) ? this.$router.push({
+        name: "epi.diabetes"
+      }) : this.$router.back();
+    },
+    navigateTo: function navigateTo(path) {
+      var currentRoute = this.$router.currentRoute;
+      if (currentRoute.name !== path) {
+        this.$router.replace({
+          name: path
+        });
+      }
+    }
+  })
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      title: 'INFORMACIÓN - INGRESO'
+    };
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    registro: function registro(state) {
+      return state.epidemio.diabetes.form || {};
+    },
+    condiciones: function condiciones(state) {
+      return state.repo.maestras.tiposCondicionPaciente;
+    }
+  })),
+  mounted: function mounted() {
+    console.log('Registro', this.registro);
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      title: 'RESUMEN'
+    };
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    registro: function registro(state) {
+      return state.epidemio.diabetes.form || {};
+    }
+  })), {}, {
+    seguimiento: function seguimiento() {
+      return this.registro.Seguimiento || {};
+    },
+    atencion: function atencion() {
+      return this.registro.Atencion || {};
+    }
+  }),
+  mounted: function mounted() {
+    console.log('Registro', this.registro);
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vform__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vform */ "./node_modules/vform/dist/vform.es.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    readonly: {
+      type: Boolean,
+      "default": false
+    }
+  },
+  data: function data() {
+    return {
+      busy: false
+    };
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+    indicadores: function indicadores(state) {
+      return state.epidemio.diabetes.meta.IndicadoresCumplimientos || [];
+    },
+    data: function data(state) {
+      return state.epidemio.diabetes.form.Comorbilidad || {};
+    },
+    idCuenta: function idCuenta(state) {
+      return state.epidemio.diabetes.form.IdCuentaAtencion;
+    },
+    errors: function errors(state) {
+      return state.epidemio.diabetes.form.errors || new vform__WEBPACK_IMPORTED_MODULE_0__["Errors"]();
+    }
+  })),
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])({
+    resetDataOriginal: "epidemio/diabetes/resetDataOriginal"
+  })), {}, {
+    changeTratamiento: function changeTratamiento() {
+      if (this.data.TratamientoNoMed == 1) {
+        this.data.Metformina = 0;
+        this.data.Sulfolinurea = 0;
+        this.data.InhibidoresDPP4 = 0;
+        this.data.InsulinaHuman = 0;
+        this.data.InsulinaAnalogas = 0;
+        this.data.Glargina100 = 0;
+        this.data.Glargina300 = 0;
+        this.data.Lyspro = 0;
+        this.data.Glusilina = 0;
+        this.data.Aspart = 0;
+        this.data.Deglude = 0;
+        this.data.Glitazonas = 0;
+        this.data.Glifozinas = 0;
+        this.data.Agonistas = 0;
+        this.data.OtroTratamiento = '';
+      }
+    },
+    onSave: function onSave() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$put, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.errors.clear();
+              _this.busy = true;
+              params = _this.data;
+              console.log(params);
+              _context.next = 7;
+              return axios.put("/epidemio/diabetes/".concat(_this.idCuenta, "/tratamiento"), params);
+            case 7:
+              _yield$axios$put = _context.sent;
+              data = _yield$axios$put.data;
+              _this.data.fill(data);
+              _this.$toast('success', 'Datos de consulta guardados!');
+              _this.$emit('success', _this.data);
+              _this.resetDataOriginal();
+              _context.next = 19;
+              break;
+            case 15:
+              _context.prev = 15;
+              _context.t0 = _context["catch"](0);
+              _this.$toast('error', _context.t0);
+              if (_context.t0.response && _context.t0.response.status === 422) {
+                _this.errors.set(_this.extractErrors(_context.t0.response));
+              }
+            case 19:
+              _context.prev = 19;
+              _this.busy = false;
+              return _context.finish(19);
+            case 22:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 15, 19, 22]]);
+      }))();
+    },
+    fetchCuenta: function fetchCuenta() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$_this2$$fetchC, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this2.busy = true;
+              params = {
+                service: 'diabetesTratamientoByCuenta'
+              };
+              params.params = {
+                IdCuenta: _this2.idCuenta
+              };
+              _context2.next = 6;
+              return _this2.$fetchCommon('/epidemio/common', params);
+            case 6:
+              _yield$_this2$$fetchC = _context2.sent;
+              data = _yield$_this2$$fetchC.data;
+              _this2.data.fill(data);
+              _context2.next = 14;
+              break;
+            case 11:
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
+              _this2.$toast2('error', _context2.t0);
+            case 14:
+              _context2.prev = 14;
+              _this2.busy = false;
+              return _context2.finish(14);
+            case 17:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 11, 14, 17]]);
+      }))();
+    }
+  })
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleEpi_components_diabetes_aprobacion_Aprobacion_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/components/diabetes/aprobacion/Aprobacion.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue");
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Aprobacion: _moduleEpi_components_diabetes_aprobacion_Aprobacion_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleEpi_components_diabetes_captacion_Captacion_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/components/diabetes/captacion/Captacion.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue");
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Captacion: _moduleEpi_components_diabetes_captacion_Captacion_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleEpi_components_diabetes_comorbilidad_Comorbilidad_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/components/diabetes/comorbilidad/Comorbilidad.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue");
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Comorbilidad: _moduleEpi_components_diabetes_comorbilidad_Comorbilidad_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleEpi_components_diabetes_complicacion_Complicacion_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/components/diabetes/complicacion/Complicacion.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue");
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Complicacion: _moduleEpi_components_diabetes_complicacion_Complicacion_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleEpi_components_diabetes_panel_Panel_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/components/diabetes/panel/Panel.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue");
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Panel: _moduleEpi_components_diabetes_panel_Panel_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleEpi_components_diabetes_DiabetesList_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/components/diabetes/DiabetesList.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue");
+/* harmony import */ var _moduleEpi_components_diabetes_DiabetesForm_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @moduleEpi/components/diabetes/DiabetesForm.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue");
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    List: _moduleEpi_components_diabetes_DiabetesList_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
+    Form: _moduleEpi_components_diabetes_DiabetesForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleEpi_components_diabetes_laboratorio_Laboratorio_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/components/diabetes/laboratorio/Laboratorio.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue");
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Laboratorio: _moduleEpi_components_diabetes_laboratorio_Laboratorio_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleEpi_components_diabetes_resumen_Ingreso_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/components/diabetes/resumen/Ingreso.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue");
+/* harmony import */ var _moduleEpi_components_diabetes_resumen_Resumen_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @moduleEpi/components/diabetes/resumen/Resumen.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue");
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Resumen: _moduleEpi_components_diabetes_resumen_Resumen_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    Ingreso: _moduleEpi_components_diabetes_resumen_Ingreso_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleEpi_components_diabetes_tratamiento_Tratamiento_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/components/diabetes/tratamiento/Tratamiento.vue */ "./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue");
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Tratamiento: _moduleEpi_components_diabetes_tratamiento_Tratamiento_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   }
 });
 
@@ -234247,7 +240133,7 @@ var render = function render() {
             "align-items": "center"
           },
           attrs: {
-            cols: "2"
+            cols: "1"
           }
         }, [_c("v-btn", {
           attrs: {
@@ -234280,7 +240166,7 @@ var render = function render() {
             "align-items": "center"
           },
           attrs: {
-            cols: "2"
+            cols: "1"
           }
         }, [_c("v-btn", {
           attrs: {
@@ -234307,7 +240193,22 @@ var render = function render() {
           on: {
             select: _vm.handleBuscarServicio
           }
-        })], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+        })], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
+          staticClass: "text-right",
+          attrs: {
+            cols: "2"
+          }
+        }, [_vm.isShow ? _c("v-btn", {
+          attrs: {
+            color: "error",
+            loading: _vm.form.busy
+          },
+          on: {
+            click: function click($event) {
+              return _vm.generatePDF();
+            }
+          }
+        }, [_c("v-icon", [_vm._v("mdi-file-download")]), _vm._v("PDF")], 1) : _vm._e()], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
           attrs: {
             cols: "12"
           }
@@ -234439,7 +240340,7 @@ var render = function render() {
   }, [_c("v-col", {
     attrs: {
       cols: "12",
-      sm: "4"
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -234491,7 +240392,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "4"
+      sm: "1"
     }
   }, [_c("v-btn", {
     staticClass: "primary right",
@@ -234500,7 +240401,23 @@ var render = function render() {
         return _vm.getData();
       }
     }
-  }, [_vm._v("Buscar")])], 1)], 1), _vm._v(" "), _c("v-data-table", {
+  }, [_c("v-icon", [_vm._v("mdi-magnify")]), _vm._v("Buscar")], 1)], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "text-right",
+    attrs: {
+      cols: "12",
+      sm: "4"
+    }
+  }, [_c("v-btn", {
+    staticClass: "success",
+    attrs: {
+      loading: _vm.form.busy
+    },
+    on: {
+      click: function click($event) {
+        return _vm.generateReport();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-microsoft-excel")])], 1)], 1)], 1), _vm._v(" "), _c("v-data-table", {
     attrs: {
       dense: "",
       headers: _vm._headers,
@@ -236768,6 +242685,124 @@ render._withStripped = true;
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=template&id=47e4a9c4&":
+/*!************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Female.vue?vue&type=template&id=47e4a9c4& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-dialog", {
+    attrs: {
+      scrollable: "",
+      width: "900",
+      persistent: "",
+      loading: _vm.form.busy,
+      fullscreen: _vm.$vuetify.breakpoint.smAndDown
+    },
+    model: {
+      value: _vm.isOpen,
+      callback: function callback($$v) {
+        _vm.isOpen = $$v;
+      },
+      expression: "isOpen"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-title", [_c("v-icon", {
+    attrs: {
+      left: "",
+      color: "#ff3e99"
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      icon: "",
+      color: "error"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("div", [_c("svg", {
+    attrs: {
+      width: _vm.width,
+      height: _vm.height,
+      viewBox: "0 0 500 300",
+      xmlns: "http://www.w3.org/2000/svg"
+    }
+  }, [_c("line", {
+    attrs: {
+      x1: "50",
+      y1: "250",
+      x2: "450",
+      y2: "250",
+      stroke: "black"
+    }
+  }), _vm._v(" "), _c("line", {
+    attrs: {
+      x1: "50",
+      y1: "250",
+      x2: "50",
+      y2: "50",
+      stroke: "black"
+    }
+  }), _vm._v(" "), _vm._l(_vm.labels, function (label, index) {
+    return _c("text", {
+      key: index,
+      attrs: {
+        x: _vm.xPos(index),
+        y: "270",
+        "text-anchor": "middle"
+      }
+    }, [_vm._v("\n                    " + _vm._s(label) + "\n                ")]);
+  }), _vm._v(" "), _c("polyline", {
+    attrs: {
+      points: _vm.points,
+      fill: "none",
+      stroke: "#42A5F5",
+      "stroke-width": "2"
+    }
+  }), _vm._v(" "), _vm._l(_vm.data, function (point, index) {
+    return _c("circle", {
+      key: index,
+      attrs: {
+        cx: _vm.xPos(index),
+        cy: _vm.yPos(point),
+        r: "5",
+        fill: "#42A5F5"
+      },
+      on: {
+        mouseover: function mouseover($event) {
+          return _vm.showValue(index, point, $event);
+        },
+        mouseout: _vm.hideValue
+      }
+    });
+  }), _vm._v(" "), _vm.hoveredValue !== null ? _c("text", {
+    attrs: {
+      x: _vm.hoveredX,
+      y: _vm.hoveredY,
+      fill: "black",
+      "font-size": "12"
+    }
+  }, [_vm._v("\n                    " + _vm._s(_vm.hoveredValue) + "\n                ")]) : _vm._e()], 2)])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Index.vue?vue&type=template&id=4f45848a&":
 /*!***********************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Common/Resources/assets/js/components/NuevoNuevo/Index.vue?vue&type=template&id=4f45848a& ***!
@@ -237174,17 +243209,22 @@ var render = function render() {
       color: "#ff3e99",
       size: 64,
       center: ""
+    },
+    on: {
+      click: _vm.openFemaleDialog
     }
-  }, [_vm._v("mdi-gender-female")]), _vm._v(" "), _c("v-progress-linear", {
+  }, [_vm._v("mdi-gender-female")]), _vm._v(" "), _c("Female", {
+    ref: "femaleDialog"
+  }), _vm._v(" "), _c("v-progress-linear", {
     staticClass: "rotate-bar mb-2",
     attrs: {
-      value: _vm.getPercentageHM("total_H"),
+      value: _vm.getPercentageHM("total_M"),
       color: "#ff3e99",
       height: "15",
       rounded: "",
       outlined: ""
     }
-  }), _vm._v(" "), _c("div", [_vm._v(_vm._s(_vm.pacientes.total_H))])], 1), _vm._v(" "), _c("v-col", {
+  }), _vm._v(" "), _c("div", [_vm._v(_vm._s(_vm.pacientes.total_M))])], 1), _vm._v(" "), _c("v-col", {
     staticClass: "d-flex flex-column justify-center align-center",
     attrs: {
       cols: "6"
@@ -237199,13 +243239,13 @@ var render = function render() {
   }, [_vm._v("mdi-gender-male")]), _vm._v(" "), _c("v-progress-linear", {
     staticClass: "rotate-bar mb-2",
     attrs: {
-      value: _vm.getPercentageHM("total_M"),
+      value: _vm.getPercentageHM("total_H"),
       color: "primary",
       height: "15",
       rounded: "",
       outlined: ""
     }
-  }), _vm._v(" "), _c("div", [_vm._v(_vm._s(_vm.pacientes.total_M))])], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", [_c("v-card", {
+  }), _vm._v(" "), _c("div", [_vm._v(_vm._s(_vm.pacientes.total_H))])], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", [_c("v-card", {
     attrs: {
       width: "400",
       height: "215",
@@ -278576,6 +284616,5564 @@ var render = function render() {
       submited: _vm.handleRecibirTransferencia
     }
   })], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=template&id=10071713&scoped=true&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=template&id=10071713&scoped=true& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-dialog", {
+    attrs: {
+      scrollable: "",
+      persistent: "",
+      "max-width": "90rem",
+      fullscreen: _vm.$vuetify.breakpoint.smAndDown
+    },
+    model: {
+      value: _vm.dialog,
+      callback: function callback($$v) {
+        _vm.dialog = $$v;
+      },
+      expression: "dialog"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      loading: _vm.form.busy
+    }
+  }, [_c("v-card-title", [_c("span", {
+    staticClass: "headline"
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(" " + _vm._s(_vm.icon) + " ")]), _vm._v(" " + _vm._s(_vm.title) + "\n            ")], 1), _vm._v(" "), _c("AtencionField", {
+    ref: "atencionFieldRef",
+    attrs: {
+      clearable: "",
+      disabledSearched: "",
+      readonly: _vm.readonly || !_vm.isCreate,
+      disableSelectFunction: function disableSelectFunction(x) {
+        return x.IdEstadoCuenta != 1;
+      },
+      loading: _vm.form.busy,
+      error: _vm.form.errors.has("IdCuentaAtencion"),
+      "error-messages": _vm.form.errors.get("IdCuentaAtencion")
+    },
+    on: {
+      handleItem: function handleItem(item) {
+        return _vm.loadByCuenta(item.IdAtencion);
+      },
+      "keydown:enter": function keydownEnter($event) {
+        return _vm.searchCuenta();
+      },
+      "click:clear": function clickClear($event) {
+        return _vm.clearCuenta();
+      }
+    },
+    model: {
+      value: _vm.form.IdCuentaAtencion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdCuentaAtencion", $$v);
+      },
+      expression: "form.IdCuentaAtencion"
+    }
+  }), _vm._v(" "), _c("v-switch", {
+    staticClass: "ml-4 fix-switch",
+    attrs: {
+      inset: "",
+      label: _vm.form.Seguimiento.EsControl ? "CONTROL" : "CAPTACIÓN"
+    },
+    model: {
+      value: _vm.form.Seguimiento.EsControl,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form.Seguimiento, "EsControl", $$v);
+      },
+      expression: "form.Seguimiento.EsControl"
+    }
+  }), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      elevation: "0",
+      "x-small": "",
+      disabled: _vm.form.busy,
+      color: "error",
+      title: "Cerrar",
+      fab: "",
+      absolute: "",
+      right: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.closeForm();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      color: "white"
+    }
+  }, [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("hr", {
+    staticClass: "my-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("FiliacionSeguimiento", {
+    ref: "seguimientoRef",
+    attrs: {
+      data: _vm.form.Seguimiento,
+      idCuenta: _vm.form.IdCuentaAtencion,
+      readonly: _vm.readonly
+    },
+    on: {
+      success: _vm.saved
+    }
+  })], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=template&id=44003ded&scoped=true&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=template&id=44003ded&scoped=true& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      elevation: "0"
+    }
+  }, [_c("v-card-subtitle", [_c("CDataFilter", {
+    attrs: {
+      iconTag: _vm.icon,
+      iconColor: "error",
+      textTag: _vm.title,
+      filter: "",
+      clearable: "",
+      crud: _vm.$can(_vm.permissions, "A")
+    },
+    on: {
+      "click:search": function clickSearch($event) {
+        return _vm.getData();
+      },
+      "click:clean": function clickClean($event) {
+        return _vm.clearForm();
+      },
+      "click:create": function clickCreate($event) {
+        return _vm.$emit("click:crud");
+      }
+    },
+    scopedSlots: _vm._u([{
+      key: "body.append",
+      fn: function fn() {
+        return [_c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Fecha Inicio",
+            type: "date",
+            "hide-details": "",
+            dense: "",
+            outlined: "",
+            clearable: ""
+          },
+          on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.fechaInicio,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "fechaInicio", $$v);
+            },
+            expression: "form.fechaInicio"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Fecha Fin",
+            type: "date",
+            "hide-details": "",
+            dense: "",
+            outlined: "",
+            clearable: ""
+          },
+          on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.fechaFin,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "fechaFin", $$v);
+            },
+            expression: "form.fechaFin"
+          }
+        })], 1), _vm._v(" "), _c("v-spacer")];
+      },
+      proxy: true
+    }])
+  })], 1), _vm._v(" "), _c("v-card-text", [_c("CDataTable", {
+    ref: "dataTable",
+    attrs: {
+      apiResource: _vm.apiUrl,
+      headers: _vm.headers,
+      autoSearch: "",
+      queryActions: "",
+      filters: _vm.form
+    },
+    scopedSlots: _vm._u([{
+      key: "EsControl",
+      fn: function fn(_ref) {
+        var item = _ref.item;
+        return [item.EsControl ? _c("v-chip", {
+          attrs: {
+            color: "primary",
+            small: "",
+            label: ""
+          }
+        }, [_vm._v("CONTROL")]) : _c("v-chip", {
+          attrs: {
+            color: "success",
+            small: "",
+            label: ""
+          }
+        }, [_vm._v("CAPTACIÓN")])];
+      }
+    }, {
+      key: "FechaCreacion",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n            ")];
+      }
+    }, {
+      key: "Progreso",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [!_vm.isNull(item.Progreso) ? _c("v-progress-linear", {
+          attrs: {
+            color: _vm.colorPorcentaje(item.Progreso),
+            height: "20"
+          },
+          scopedSlots: _vm._u([{
+            key: "default",
+            fn: function fn(_ref4) {
+              var value = _ref4.value;
+              return [_c("strong", [_vm._v(_vm._s(Math.ceil(value)) + "%")])];
+            }
+          }], null, true),
+          model: {
+            value: item.Progreso,
+            callback: function callback($$v) {
+              _vm.$set(item, "Progreso", $$v);
+            },
+            expression: "item.Progreso"
+          }
+        }) : _vm._e()];
+      }
+    }, {
+      key: "Envio",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
+        return [_c("v-btn-toggle", {
+          attrs: {
+            dense: ""
+          }
+        }, [_c("v-btn", {
+          attrs: {
+            small: "",
+            title: "Enviar",
+            loading: _vm.form.busy,
+            disabled: !(item.PuedeEnviar && _vm.$canPermissions("CDC-Enviar Diabetes"))
+          },
+          on: {
+            click: function click($event) {
+              return _vm.send(item);
+            }
+          }
+        }, [_c("v-icon", [_vm._v("mdi-send")])], 1), _vm._v(" "), _vm.isNull(item.HashResponse) && item.ApiResponse ? _c("v-btn", {
+          attrs: {
+            small: "",
+            color: "error",
+            title: "MENSAJES"
+          },
+          on: {
+            click: function click($event) {
+              return _vm.showMessage(item);
+            }
+          }
+        }, [_c("v-icon", [_vm._v("mdi-alert-decagram-outline ")])], 1) : _vm._e(), _vm._v(" "), item.Enviado ? _c("v-btn", {
+          attrs: {
+            small: "",
+            color: "success",
+            title: "ENVIADO"
+          }
+        }, [_c("v-icon", [_vm._v('mdi-check-decagram-outline" ')])], 1) : _vm._e()], 1)];
+      }
+    }, {
+      key: "actions",
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
+        return [_c("CDataActionsDial", {
+          attrs: {
+            hiddeDelete: item.EstadoId == 0,
+            permissions: _vm.permissions
+          },
+          on: {
+            click: function click($event) {
+              return _vm.dispatchEvent($event, item);
+            }
+          },
+          scopedSlots: _vm._u([{
+            key: "body.prepend",
+            fn: function fn() {
+              return [_vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+                attrs: {
+                  fab: "",
+                  "x-small": "",
+                  color: "success",
+                  title: "OFICIO"
+                },
+                on: {
+                  click: function click($event) {
+                    return _vm.formato(item, "oficio");
+                  }
+                }
+              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+            },
+            proxy: true
+          }], null, true)
+        }), _vm._v(" "), _c("v-btn", {
+          attrs: {
+            fab: "",
+            "x-small": "",
+            icon: "",
+            color: "purple",
+            disabled: !(_vm.$can(_vm.permissions, "C") || _vm.$can(_vm.permissions, "E"))
+          },
+          on: {
+            click: function click($event) {
+              return _vm.openRegistro(item);
+            }
+          }
+        }, [_c("v-icon", [_vm._v("mdi-play ")])], 1)];
+      }
+    }])
+  }), _vm._v(" "), _c("CPrintTicket", {
+    ref: "PrintTicket"
+  }), _vm._v(" "), _c("ShowMsg", {
+    ref: "ShowMsg"
+  })], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=template&id=25caa4c8&scoped=true&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=template&id=25caa4c8&scoped=true& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-dialog", {
+    attrs: {
+      "max-width": "50rem",
+      persistent: ""
+    },
+    model: {
+      value: _vm.dialog,
+      callback: function callback($$v) {
+        _vm.dialog = $$v;
+      },
+      expression: "dialog"
+    }
+  }, [_c("v-card", [_c("v-card-title", {
+    staticClass: "justify-center white--text error-background"
+  }, [_c("v-icon", {
+    attrs: {
+      color: "warning"
+    }
+  }, [_vm._v("mdi-alert-circle")]), _vm._v(" "), _c("v-spacer"), _vm._v("\n            MENSAJE DE API CDC\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      elevation: "0",
+      small: "",
+      title: "CERRAR",
+      icon: "",
+      absolute: "",
+      right: "",
+      black: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      color: "white"
+    }
+  }, [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "align-center justify-center"
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("pre", [_vm._v(_vm._s(_vm.error))])])], 1)], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=template&id=4a1952b3&scoped=true&":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=template&id=4a1952b3&scoped=true& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "MEDICO TRATANTE",
+      "hide-details": "auto",
+      items: _vm.medicos,
+      "error-messages": _vm.errors.get("IdMedicoTratante"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeMedico();
+      }
+    },
+    model: {
+      value: _vm.data.IdMedicoTratante,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdMedicoTratante", $$v);
+      },
+      expression: "data.IdMedicoTratante"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "###############",
+      expression: "'###############'"
+    }],
+    attrs: {
+      label: "CMP",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("CmpMedicoTratante"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.CmpMedicoTratante,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "CmpMedicoTratante", $$v);
+      },
+      expression: "data.CmpMedicoTratante"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-switch", {
+    staticClass: "ml-4 fix-switch",
+    attrs: {
+      inset: "",
+      color: "success",
+      label: _vm.data.PuedeEnviar ? "PUEDE ENVIAR A CDC" : "NO ENVIAR"
+    },
+    model: {
+      value: _vm.data.PuedeEnviar,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "PuedeEnviar", $$v);
+      },
+      expression: "data.PuedeEnviar"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "PROFESIONAL COMPLETO LA FICHA",
+      "hide-details": "auto",
+      items: _vm.medicos,
+      "error-messages": _vm.errors.get("IdProfesionalCompleto"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeProfesionalCompleto();
+      }
+    },
+    model: {
+      value: _vm.data.IdProfesionalCompleto,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdProfesionalCompleto", $$v);
+      },
+      expression: "data.IdProfesionalCompleto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "COLEGIO PROF.(HIS)",
+      "hide-details": "auto",
+      items: _vm.colegios,
+      "error-messages": _vm.errors.get("IdColegioProfCompleto"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdColegioProfCompleto,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdColegioProfCompleto", $$v);
+      },
+      expression: "data.IdColegioProfCompleto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "###############",
+      expression: "'###############'"
+    }],
+    attrs: {
+      label: "COLEGIATURA PROF",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("ColegiaturaProf"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.ColegiaturaProf,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ColegiaturaProf", $$v);
+      },
+      expression: "data.ColegiaturaProf"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      label: "Observaciones",
+      "hide-details": "auto",
+      rows: "4",
+      "error-messages": _vm.errors.get("Observaciones"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Observaciones,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Observaciones", $$v);
+      },
+      expression: "data.Observaciones"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
+    attrs: {
+      color: "error",
+      outlined: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly
+    },
+    on: {
+      click: _vm.fetchCuenta
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-cloud-arrow-down-outline")]), _vm._v("\n            CONSULTAR DATOS DE CUENTA\n        ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "purple",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.busy
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=template&id=58c276bd&scoped=true&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=template&id=58c276bd&scoped=true& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: _vm.control ? "Fecha Control" : "Fecha Captación",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("FechaCaptacion"),
+      type: "date",
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.FechaCaptacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "FechaCaptacion", $$v);
+      },
+      expression: "data.FechaCaptacion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      label: "Tipo caso",
+      "hide-details": "auto",
+      items: _vm.tiposCasos,
+      "error-messages": _vm.errors.get("IdTipoCaso"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdTipoCaso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdTipoCaso", $$v);
+      },
+      expression: "data.IdTipoCaso"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "##",
+      expression: "'##'"
+    }],
+    attrs: {
+      label: "Tiempo enfermedad años",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("TiempoEnfAnios"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TiempoEnfAnios,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TiempoEnfAnios", $$v);
+      },
+      expression: "data.TiempoEnfAnios"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "##",
+      expression: "'##'"
+    }],
+    attrs: {
+      label: "Tiempo enfermedad meses",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("TiempoEnfMeses"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TiempoEnfMeses,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TiempoEnfMeses", $$v);
+      },
+      expression: "data.TiempoEnfMeses"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      label: "Tipo diabetes",
+      "hide-details": "auto",
+      items: _vm.tiposDiabetes,
+      "error-messages": _vm.errors.get("IdTipoDiabetes"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeTipoDiabetes();
+      }
+    },
+    model: {
+      value: _vm.data.IdTipoDiabetes,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdTipoDiabetes", $$v);
+      },
+      expression: "data.IdTipoDiabetes"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Otro tipo diabetes",
+      "hide-details": "auto",
+      disabled: _vm.data.IdTipoDiabetes != 7,
+      "error-messages": _vm.errors.get("OtroTipoDiabetes"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.OtroTipoDiabetes,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "OtroTipoDiabetes", $$v);
+      },
+      expression: "data.OtroTipoDiabetes"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Peso corporal",
+      type: "number",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Peso"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: "",
+      suffix: "Kg."
+    },
+    model: {
+      value: _vm.data.Peso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Peso", $$v);
+      },
+      expression: "data.Peso"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Talla",
+      type: "number",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Talla"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: "",
+      suffix: "cm."
+    },
+    model: {
+      value: _vm.data.Talla,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Talla", $$v);
+      },
+      expression: "data.Talla"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Perímetro de cintura",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("PerimetroCintura"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: "",
+      suffix: "cm."
+    },
+    model: {
+      value: _vm.data.PerimetroCintura,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "PerimetroCintura", $$v);
+      },
+      expression: "data.PerimetroCintura"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "P.A ".concat(_vm.rangeStr(_vm.vnPS), "/").concat(_vm.rangeStr(_vm.vnPD)),
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Presion"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Presion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Presion", $$v);
+      },
+      expression: "data.Presion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "###",
+      expression: "'###'"
+    }],
+    attrs: {
+      label: "N°Consultas por diabetes (Últimos 12 meses)",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("NroConsultas"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.NroConsultas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "NroConsultas", $$v);
+      },
+      expression: "data.NroConsultas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "###",
+      expression: "'###'"
+    }],
+    attrs: {
+      label: "N°Hospitalizaciones por diabetes (Últimos 12 meses)",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("NroHospi"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.NroHospi,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "NroHospi", $$v);
+      },
+      expression: "data.NroHospi"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
+    attrs: {
+      color: "error",
+      outlined: "",
+      loading: _vm.busy
+    },
+    on: {
+      click: _vm.fetchCuenta
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-cloud-arrow-down-outline")]), _vm._v("\n            CONSULTAR DATOS DE CUENTA\n        ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "purple",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=template&id=19924553&scoped=true&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=template&id=19924553&scoped=true& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Hipertensión Arterial",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("HipertensionArt"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.HipertensionArt,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "HipertensionArt", $$v);
+      },
+      expression: "data.HipertensionArt"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Obesidad",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Obesidad"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Obesidad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Obesidad", $$v);
+      },
+      expression: "data.Obesidad"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Dislipidemia",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Dislipidemia"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Dislipidemia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Dislipidemia", $$v);
+      },
+      expression: "data.Dislipidemia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Anemia",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Anemia"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Anemia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Anemia", $$v);
+      },
+      expression: "data.Anemia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Higado Graso",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("HigadoGraso"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.HigadoGraso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "HigadoGraso", $$v);
+      },
+      expression: "data.HigadoGraso"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Enf. Tiroidea",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("EnfTiroidea"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.EnfTiroidea,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "EnfTiroidea", $$v);
+      },
+      expression: "data.EnfTiroidea"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Tuberculosis",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Tuberculosis"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Tuberculosis,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Tuberculosis", $$v);
+      },
+      expression: "data.Tuberculosis"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Fuma Actualmente",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Tabaquismo"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Tabaquismo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Tabaquismo", $$v);
+      },
+      expression: "data.Tabaquismo"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Cáncer",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Cancer"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Cancer,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Cancer", $$v);
+      },
+      expression: "data.Cancer"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tipo Cáncer",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("OtroCancer"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.OtroCancer,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "OtroCancer", $$v);
+      },
+      expression: "data.OtroCancer"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Otra",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("OtraComorbilidad"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.OtraComorbilidad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "OtraComorbilidad", $$v);
+      },
+      expression: "data.OtraComorbilidad"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
+    attrs: {
+      color: "error",
+      outlined: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly
+    },
+    on: {
+      click: _vm.fetchCuenta
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-cloud-arrow-down-outline")]), _vm._v("\n            CONSULTAR DATOS DE CUENTA\n        ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "purple",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.busy
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=template&id=16c5a15a&scoped=true&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=template&id=16c5a15a&scoped=true& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "El caso fue evaluado?",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Evaluado"),
+      color: "success",
+      "false-value": 2,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Evaluado,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Evaluado", $$v);
+      },
+      expression: "data.Evaluado"
+    }
+  }), _vm._v(" "), _c("hr", {
+    staticClass: "my-2"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Polineuropatía",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Neuropatia"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Neuropatia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Neuropatia", $$v);
+      },
+      expression: "data.Neuropatia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Retinopatía no proliferativa",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("NoProliferativa"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.NoProliferativa,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "NoProliferativa", $$v);
+      },
+      expression: "data.NoProliferativa"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Retinopatía proliferativa",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("Proliferativa"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Proliferativa,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Proliferativa", $$v);
+      },
+      expression: "data.Proliferativa"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Pie diabético (s/amputación)",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("SinAmputacion"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.SinAmputacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "SinAmputacion", $$v);
+      },
+      expression: "data.SinAmputacion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Pie diabético (c/amputación)",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("ConAmputacion"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.ConAmputacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ConAmputacion", $$v);
+      },
+      expression: "data.ConAmputacion"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Nefrópatia diabética",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Nefropatia"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Nefropatia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Nefropatia", $$v);
+      },
+      expression: "data.Nefropatia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Enf. isquemica corazón",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("EnfIsquemica"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.EnfIsquemica,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "EnfIsquemica", $$v);
+      },
+      expression: "data.EnfIsquemica"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Enf. Cerebrovascular",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("EnfCerebroVascular"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.EnfCerebroVascular,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "EnfCerebroVascular", $$v);
+      },
+      expression: "data.EnfCerebroVascular"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Enf. Arterial periférica",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("EnfArterial"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.EnfArterial,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "EnfArterial", $$v);
+      },
+      expression: "data.EnfArterial"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Episodios de hipoglicemia (ultimos 6 meses)",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("Hipoglicemia"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Hipoglicemia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Hipoglicemia", $$v);
+      },
+      expression: "data.Hipoglicemia"
+    }
+  })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
+    attrs: {
+      color: "error",
+      outlined: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly
+    },
+    on: {
+      click: _vm.fetchCuenta
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-cloud-arrow-down-outline")]), _vm._v("\n            CONSULTAR DATOS DE CUENTA\n        ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "purple",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.busy
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=template&id=3fe9cab7&scoped=true&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=template&id=3fe9cab7&scoped=true& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2",
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: _vm.control ? "Fecha Control" : "Fecha Captación",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("FechaCaptacion"),
+      type: "date",
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.FechaCaptacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "FechaCaptacion", $$v);
+      },
+      expression: "data.FechaCaptacion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      label: "Tipo caso",
+      "hide-details": "auto",
+      items: _vm.tiposCasos,
+      "error-messages": _vm.errors.get("IdTipoCaso"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdTipoCaso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdTipoCaso", $$v);
+      },
+      expression: "data.IdTipoCaso"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "##",
+      expression: "'##'"
+    }],
+    attrs: {
+      label: "Tiempo enfermedad años",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("TiempoEnfAnios"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TiempoEnfAnios,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TiempoEnfAnios", $$v);
+      },
+      expression: "data.TiempoEnfAnios"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "##",
+      expression: "'##'"
+    }],
+    attrs: {
+      label: "Tiempo enfermedad meses",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("TiempoEnfMeses"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TiempoEnfMeses,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TiempoEnfMeses", $$v);
+      },
+      expression: "data.TiempoEnfMeses"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      label: "Tipo diabetes",
+      "hide-details": "auto",
+      items: _vm.tiposDiabetes,
+      "error-messages": _vm.errors.get("IdTipoDiabetes"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeTipoDiabetes();
+      }
+    },
+    model: {
+      value: _vm.data.IdTipoDiabetes,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdTipoDiabetes", $$v);
+      },
+      expression: "data.IdTipoDiabetes"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Otro tipo diabetes",
+      "hide-details": "auto",
+      disabled: _vm.data.IdTipoDiabetes != 7,
+      "error-messages": _vm.errors.get("OtroTipoDiabetes"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.OtroTipoDiabetes,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "OtroTipoDiabetes", $$v);
+      },
+      expression: "data.OtroTipoDiabetes"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Peso corporal",
+      type: "number",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Peso"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: "",
+      suffix: "Kg."
+    },
+    model: {
+      value: _vm.data.Peso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Peso", $$v);
+      },
+      expression: "data.Peso"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Talla",
+      type: "number",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Talla"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: "",
+      suffix: "cm."
+    },
+    model: {
+      value: _vm.data.Talla,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Talla", $$v);
+      },
+      expression: "data.Talla"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Perímetro de cintura",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("PerimetroCintura"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: "",
+      suffix: "cm."
+    },
+    model: {
+      value: _vm.data.PerimetroCintura,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "PerimetroCintura", $$v);
+      },
+      expression: "data.PerimetroCintura"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "P.A ".concat(_vm.rangeStr(_vm.vnPS), "/").concat(_vm.rangeStr(_vm.vnPD)),
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Presion"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Presion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Presion", $$v);
+      },
+      expression: "data.Presion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "###",
+      expression: "'###'"
+    }],
+    attrs: {
+      label: "N°Consultas por diabetes (Últimos 12 meses)",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("NroConsultas"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.NroConsultas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "NroConsultas", $$v);
+      },
+      expression: "data.NroConsultas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "###",
+      expression: "'###'"
+    }],
+    attrs: {
+      label: "N°Hospitalizaciones por diabetes (Últimos 12 meses)",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("NroHospi"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.NroHospi,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "NroHospi", $$v);
+      },
+      expression: "data.NroHospi"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=template&id=70dc877c&scoped=true&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=template&id=70dc877c&scoped=true& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2",
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Hipertensión Arterial",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("HipertensionArt"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.HipertensionArt,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "HipertensionArt", $$v);
+      },
+      expression: "data.HipertensionArt"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Obesidad",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Obesidad"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Obesidad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Obesidad", $$v);
+      },
+      expression: "data.Obesidad"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Dislipidemia",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Dislipidemia"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Dislipidemia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Dislipidemia", $$v);
+      },
+      expression: "data.Dislipidemia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Anemia",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Anemia"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Anemia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Anemia", $$v);
+      },
+      expression: "data.Anemia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Higado Graso",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("HigadoGraso"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.HigadoGraso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "HigadoGraso", $$v);
+      },
+      expression: "data.HigadoGraso"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Enf. Tiroidea",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("EnfTiroidea"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.EnfTiroidea,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "EnfTiroidea", $$v);
+      },
+      expression: "data.EnfTiroidea"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Tuberculosis",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Tuberculosis"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Tuberculosis,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Tuberculosis", $$v);
+      },
+      expression: "data.Tuberculosis"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Fuma Actualmente",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Tabaquismo"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Tabaquismo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Tabaquismo", $$v);
+      },
+      expression: "data.Tabaquismo"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Cáncer",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Cancer"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Cancer,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Cancer", $$v);
+      },
+      expression: "data.Cancer"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tipo Cáncer",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("OtroCancer"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.OtroCancer,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "OtroCancer", $$v);
+      },
+      expression: "data.OtroCancer"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Otra",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("OtraComorbilidad"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.OtraComorbilidad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "OtraComorbilidad", $$v);
+      },
+      expression: "data.OtraComorbilidad"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.busy
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=template&id=4713f7e8&scoped=true&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=template&id=4713f7e8&scoped=true& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2",
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "El caso fue evaluado?",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Evaluado"),
+      color: "success",
+      "false-value": 2,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Evaluado,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Evaluado", $$v);
+      },
+      expression: "data.Evaluado"
+    }
+  }), _vm._v(" "), _c("hr", {
+    staticClass: "my-2"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Polineuropatía",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Neuropatia"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Neuropatia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Neuropatia", $$v);
+      },
+      expression: "data.Neuropatia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Retinopatía no proliferativa",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("NoProliferativa"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.NoProliferativa,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "NoProliferativa", $$v);
+      },
+      expression: "data.NoProliferativa"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Retinopatía proliferativa",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("Proliferativa"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Proliferativa,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Proliferativa", $$v);
+      },
+      expression: "data.Proliferativa"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Pie diabético (s/amputación)",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("SinAmputacion"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.SinAmputacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "SinAmputacion", $$v);
+      },
+      expression: "data.SinAmputacion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Pie diabético (c/amputación)",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("ConAmputacion"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.ConAmputacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ConAmputacion", $$v);
+      },
+      expression: "data.ConAmputacion"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Nefrópatia diabética",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Nefropatia"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Nefropatia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Nefropatia", $$v);
+      },
+      expression: "data.Nefropatia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Enf. isquemica corazón",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("EnfIsquemica"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.EnfIsquemica,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "EnfIsquemica", $$v);
+      },
+      expression: "data.EnfIsquemica"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Enf. Cerebrovascular",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("EnfCerebroVascular"),
+      color: "success",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.EnfCerebroVascular,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "EnfCerebroVascular", $$v);
+      },
+      expression: "data.EnfCerebroVascular"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Enf. Arterial periférica",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("EnfArterial"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.EnfArterial,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "EnfArterial", $$v);
+      },
+      expression: "data.EnfArterial"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Episodios de hipoglicemia (ultimos 6 meses)",
+      "hide-details": "auto",
+      color: "success",
+      "error-messages": _vm.errors.get("Hipoglicemia"),
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Hipoglicemia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Hipoglicemia", $$v);
+      },
+      expression: "data.Hipoglicemia"
+    }
+  })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.busy
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=template&id=c1911a34&scoped=true&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=template&id=c1911a34&scoped=true& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2",
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "MEDICO TRATANTE",
+      "hide-details": "auto",
+      items: _vm.medicos,
+      "error-messages": _vm.errors.get("IdMedicoTratante"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeMedico();
+      }
+    },
+    model: {
+      value: _vm.data.IdMedicoTratante,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdMedicoTratante", $$v);
+      },
+      expression: "data.IdMedicoTratante"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "###############",
+      expression: "'###############'"
+    }],
+    attrs: {
+      label: "CMP",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("CmpMedicoTratante"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.CmpMedicoTratante,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "CmpMedicoTratante", $$v);
+      },
+      expression: "data.CmpMedicoTratante"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-switch", {
+    staticClass: "ml-4 fix-switch",
+    attrs: {
+      inset: "",
+      color: "success",
+      label: _vm.data.PuedeEnviar ? "PUEDE ENVIAR A CDC" : "NO ENVIAR"
+    },
+    model: {
+      value: _vm.data.PuedeEnviar,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "PuedeEnviar", $$v);
+      },
+      expression: "data.PuedeEnviar"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "PROFESIONAL COMPLETO LA FICHA",
+      "hide-details": "auto",
+      items: _vm.medicos,
+      "error-messages": _vm.errors.get("IdProfesionalCompleto"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeProfesionalCompleto();
+      }
+    },
+    model: {
+      value: _vm.data.IdProfesionalCompleto,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdProfesionalCompleto", $$v);
+      },
+      expression: "data.IdProfesionalCompleto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "COLEGIO PROF.(HIS)",
+      "hide-details": "auto",
+      items: _vm.colegios,
+      "error-messages": _vm.errors.get("IdColegioProfCompleto"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdColegioProfCompleto,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdColegioProfCompleto", $$v);
+      },
+      expression: "data.IdColegioProfCompleto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "###############",
+      expression: "'###############'"
+    }],
+    attrs: {
+      label: "COLEGIATURA PROF",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("ColegiaturaProf"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.ColegiaturaProf,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ColegiaturaProf", $$v);
+      },
+      expression: "data.ColegiaturaProf"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      label: "Observaciones",
+      "hide-details": "auto",
+      rows: "4",
+      "error-messages": _vm.errors.get("Observaciones"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Observaciones,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Observaciones", $$v);
+      },
+      expression: "data.Observaciones"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.busy
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=template&id=27c4a248&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionIngreso.vue?vue&type=template&id=27c4a248& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm$condiciones$find, _vm$condiciones$find2;
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2",
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      "no-gutters": ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      "no-gutters": ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v(" Cuenta:")]), _vm._v("\n                        " + _vm._s(_vm.atencion.IdCuenta) + "\n                        "), _c("v-chip", {
+    staticClass: "ml-3",
+    attrs: {
+      "x-small": "",
+      dark: "",
+      color: _vm.atencion.EstadoCuentaColor
+    }
+  }, [_vm._v("\n                            " + _vm._s(_vm.atencion.EstadoCuenta) + "\n                        ")])], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Financiamiento:")]), _vm._v(" " + _vm._s(_vm.atencion.FuenteFinanciamiento) + "\n                        "), _vm.atencion.IdFuenteFinanciamiento == 3 ? _c("span", {
+    domProps: {
+      innerHTML: _vm._s(_vm.atencion.CodigoAsegurado)
+    }
+  }) : _vm._e()]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Servicio:")]), _vm._v(" " + _vm._s(_vm.atencion.ServicioIngreso) + "\n                    ")]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Fecha:")]), _vm._v(" " + _vm._s(_vm._f("moment")(_vm.atencion.FechaHoraIngreso, "DD/MM/YYYY HH:mm a")) + "\n                    ")]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Cond.Estab:")]), _vm._v("\n                        " + _vm._s((_vm$condiciones$find = _vm.condiciones.find(function (x) {
+    return x.value == _vm.atencion.IdTipoCondicionAlEstab;
+  })) === null || _vm$condiciones$find === void 0 ? void 0 : _vm$condiciones$find.text) + "\n                    ")]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Cond.Servicio:")]), _vm._v("\n                        " + _vm._s((_vm$condiciones$find2 = _vm.condiciones.find(function (x) {
+    return x.value == _vm.atencion.IdTipoCondicionAlServicio;
+  })) === null || _vm$condiciones$find2 === void 0 ? void 0 : _vm$condiciones$find2.text) + "\n                    ")])], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      "no-gutters": ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Médico:")]), _vm._v(" " + _vm._s(_vm.atencion.MedicoIngreso) + "\n                    ")]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Diagnósticos:")]), _vm._v(" "), _c("ul", {
+    staticStyle: {
+      "margin-bottom": "0",
+      "list-style-type": "none"
+    }
+  }, _vm._l(_vm.diagnosticos, function (diagnostico, key) {
+    return _c("li", {
+      key: key
+    }, [_c("b", [_vm._v(_vm._s(diagnostico.Codigo) + ":")]), _vm._v("\n                                " + _vm._s(diagnostico.Diagnostico) + " - "), _c("i", [_vm._v("(" + _vm._s(diagnostico.SubClasificacionDx) + ")")])]);
+  }), 0)])], 1)], 1)], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=template&id=06d25780&scoped=true&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=template&id=06d25780&scoped=true& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2",
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Establecimiento",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("EESS"),
+      readonly: "",
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.EESS,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "EESS", $$v);
+      },
+      expression: "data.EESS"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Historia Clinica",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("NroDocumento"),
+      readonly: "",
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.NroDocumento,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "NroDocumento", $$v);
+      },
+      expression: "data.NroDocumento"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "N°Archivo",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("NroHistoriaClinica"),
+      readonly: "",
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.NroHistoriaClinica,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "NroHistoriaClinica", $$v);
+      },
+      expression: "data.NroHistoriaClinica"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "8"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Nombres",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("ApellidosNombres") || _vm.errors.get("IdPaciente"),
+      readonly: "",
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.ApellidosNombres,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ApellidosNombres", $$v);
+      },
+      expression: "data.ApellidosNombres"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      label: "Sexo",
+      "hide-details": "auto",
+      items: _vm.sexos,
+      "error-messages": _vm.errors.get("IdSexo"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdSexo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdSexo", $$v);
+      },
+      expression: "data.IdSexo"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "FechaNacimiento",
+      "hide-details": "auto",
+      type: "date",
+      readonly: "",
+      "error-messages": _vm.errors.get("readonly"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.fechaNacimiento,
+      callback: function callback($$v) {
+        _vm.fechaNacimiento = $$v;
+      },
+      expression: "fechaNacimiento"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "###",
+      expression: "'###'"
+    }],
+    attrs: {
+      label: "Edad",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Edad"),
+      readonly: "",
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Edad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Edad", $$v);
+      },
+      expression: "data.Edad"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "#########",
+      expression: "'#########'"
+    }],
+    attrs: {
+      label: "Telefono",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Telefono"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Telefono,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Telefono", $$v);
+      },
+      expression: "data.Telefono"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "#########",
+      expression: "'#########'"
+    }],
+    attrs: {
+      label: "Telefono Acompañante",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("TelefonoAcompanante"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TelefonoAcompanante,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TelefonoAcompanante", $$v);
+      },
+      expression: "data.TelefonoAcompanante"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "GradoInstruccion",
+      "hide-details": "auto",
+      items: _vm.gradosInstruccion,
+      "error-messages": _vm.errors.get("IdGradoInstruccion"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdGradoInstruccion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdGradoInstruccion", $$v);
+      },
+      expression: "data.IdGradoInstruccion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "Tipo Documento",
+      "hide-details": "auto",
+      items: _vm.documentosIden,
+      "error-messages": _vm.errors.get("IdDocIdentidad"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeDocumentoIden();
+      }
+    },
+    model: {
+      value: _vm.data.IdDocIdentidad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdDocIdentidad", $$v);
+      },
+      expression: "data.IdDocIdentidad"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "N°Documento",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("NroDocumento"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.NroDocumento,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "NroDocumento", $$v);
+      },
+      expression: "data.NroDocumento"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "Pais",
+      "hide-details": "auto",
+      items: _vm.paises,
+      loading: _vm.busy,
+      "error-messages": _vm.errors.get("Pais"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changePais();
+      }
+    },
+    model: {
+      value: _vm.data.IdPais,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdPais", $$v);
+      },
+      expression: "data.IdPais"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "Departamento",
+      "hide-details": "auto",
+      loading: _vm.busy,
+      items: _vm.departamentos,
+      "error-messages": _vm.errors.get("Departamento"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeDepartamento();
+      }
+    },
+    model: {
+      value: _vm.data.IdDepartamento,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdDepartamento", $$v);
+      },
+      expression: "data.IdDepartamento"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "Provincia",
+      "hide-details": "auto",
+      loading: _vm.busy,
+      items: _vm.meta.provincias,
+      "error-messages": _vm.errors.get("Provincia"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeProvincia();
+      }
+    },
+    model: {
+      value: _vm.data.IdProvincia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdProvincia", $$v);
+      },
+      expression: "data.IdProvincia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "Distrito",
+      "hide-details": "auto",
+      loading: _vm.busy,
+      items: _vm.meta.distritos,
+      "error-messages": _vm.errors.get("Distrito"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdDistrito,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdDistrito", $$v);
+      },
+      expression: "data.IdDistrito"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Dirección",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Direccion"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Direccion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Direccion", $$v);
+      },
+      expression: "data.Direccion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      "error-messages": _vm.errors.get("Asegurado"),
+      label: "Tiene seguro?",
+      dense: "",
+      color: _vm.data.Asegurado ? "success" : "error",
+      "hide-details": "",
+      "false-value": 2,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Asegurado,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Asegurado", $$v);
+      },
+      expression: "data.Asegurado"
+    }
+  })], 1), _vm._v(" "), _vm.data.Asegurado == 1 ? _c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "Tipo seguro",
+      "hide-details": "auto",
+      items: _vm.tiposSeguros,
+      "error-messages": _vm.errors.get("IdTipoSeguro"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeSeguro();
+      }
+    },
+    model: {
+      value: _vm.data.IdTipoSeguro,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdTipoSeguro", $$v);
+      },
+      expression: "data.IdTipoSeguro"
+    }
+  })], 1) : _vm._e(), _vm._v(" "), _vm.data.Asegurado == 1 && _vm.data.IdTipoSeguro == 10 ? _c("v-col", {
+    attrs: {
+      cols: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Otro seguro",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("OtroSeguro"),
+      readonly: _vm.readonly,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.OtroSeguro,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "OtroSeguro", $$v);
+      },
+      expression: "data.OtroSeguro"
+    }
+  })], 1) : _vm._e()], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.isNull(_vm.idCuenta)
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=template&id=75081e1f&scoped=true&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=template&id=75081e1f&scoped=true& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2",
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Glicemia (ayunas)",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("Glicemia"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Glicemia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glicemia", $$v);
+      },
+      expression: "data.Glicemia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Glicemia post prandial",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("GlicemiaPostPrandial"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.GlicemiaPostPrandial,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "GlicemiaPostPrandial", $$v);
+      },
+      expression: "data.GlicemiaPostPrandial"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "TTG (2 horas)",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("TTG"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TTG,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TTG", $$v);
+      },
+      expression: "data.TTG"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Hemoglobina glicosilada",
+      "hide-details": "auto",
+      suffix: "%",
+      "error-messages": _vm.errors.get("HemoGlicolisada"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.HemoGlicolisada,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "HemoGlicolisada", $$v);
+      },
+      expression: "data.HemoGlicolisada"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Microalbuminuria",
+      "hide-details": "auto",
+      suffix: "mg/24 horas",
+      "error-messages": _vm.errors.get("Microalbuminuria"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Microalbuminuria,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Microalbuminuria", $$v);
+      },
+      expression: "data.Microalbuminuria"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Proteinuria (24 h)",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("Proteinuria"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Proteinuria,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Proteinuria", $$v);
+      },
+      expression: "data.Proteinuria"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Colesterol LDL",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("ColesterolLDL"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.ColesterolLDL,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ColesterolLDL", $$v);
+      },
+      expression: "data.ColesterolLDL"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Colesterol HGL",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("ColesterolHDL"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.ColesterolHDL,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ColesterolHDL", $$v);
+      },
+      expression: "data.ColesterolHDL"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Colesterol total",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("ColesterolTotal"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.ColesterolTotal,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ColesterolTotal", $$v);
+      },
+      expression: "data.ColesterolTotal"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Triglicéridos",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("Trigliceridos"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Trigliceridos,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Trigliceridos", $$v);
+      },
+      expression: "data.Trigliceridos"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Creatinina serica",
+      "hide-details": "auto",
+      suffix: "g/24 horas",
+      "error-messages": _vm.errors.get("CreatininaSerica"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.CreatininaSerica,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "CreatininaSerica", $$v);
+      },
+      expression: "data.CreatininaSerica"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      label: "Estado del caso al momento de la consulta",
+      "hide-details": "auto",
+      items: _vm.estadosCasos,
+      "error-messages": _vm.errors.get("IdEstadoCaso"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdEstadoCaso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdEstadoCaso", $$v);
+      },
+      expression: "data.IdEstadoCaso"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.busy
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=template&id=45775a7a&scoped=true&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=template&id=45775a7a&scoped=true& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2",
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Tratamiento no medicamentoso",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1,
+      "error-messages": _vm.errors.get("TratamientoNoMed")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeTratamiento();
+      }
+    },
+    model: {
+      value: _vm.data.TratamientoNoMed,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TratamientoNoMed", $$v);
+      },
+      expression: "data.TratamientoNoMed"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Tratamiento medicamentoso",
+      "hide-details": "auto",
+      "false-value": 1,
+      "true-value": 0,
+      "error-messages": _vm.errors.get("TratamientoNoMed")
+    },
+    model: {
+      value: _vm.data.TratamientoNoMed,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TratamientoNoMed", $$v);
+      },
+      expression: "data.TratamientoNoMed"
+    }
+  }), _vm._v(" "), _c("hr", {
+    staticClass: "my-2"
+  })], 1), _vm._v(" "), !_vm.data.TratamientoNoMed ? _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Metformina",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Metformina,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Metformina", $$v);
+      },
+      expression: "data.Metformina"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Sulfolinurea",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Sulfolinurea,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Sulfolinurea", $$v);
+      },
+      expression: "data.Sulfolinurea"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Inhibidores DPP-IV",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.InhibidoresDPP4,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "InhibidoresDPP4", $$v);
+      },
+      expression: "data.InhibidoresDPP4"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulinas humanas",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.InsulinaHuman,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "InsulinaHuman", $$v);
+      },
+      expression: "data.InsulinaHuman"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulinas análogas",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.InsulinaAnalogas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "InsulinaAnalogas", $$v);
+      },
+      expression: "data.InsulinaAnalogas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina glargina 100",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glargina100,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glargina100", $$v);
+      },
+      expression: "data.Glargina100"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina glargina 300",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glargina300,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glargina300", $$v);
+      },
+      expression: "data.Glargina300"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina lyspro",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Lyspro,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Lyspro", $$v);
+      },
+      expression: "data.Lyspro"
+    }
+  })], 1)], 1)], 1) : _vm._e(), _vm._v(" "), !_vm.data.TratamientoNoMed ? _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina glusilina",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glusilina,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glusilina", $$v);
+      },
+      expression: "data.Glusilina"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina aspart",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Aspart,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Aspart", $$v);
+      },
+      expression: "data.Aspart"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina deglude",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Deglude,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Deglude", $$v);
+      },
+      expression: "data.Deglude"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Glitazonas",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glitazonas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glitazonas", $$v);
+      },
+      expression: "data.Glitazonas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Glifozinas",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glifozinas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glifozinas", $$v);
+      },
+      expression: "data.Glifozinas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Agonistas de receptores GLP 1",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Agonistas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Agonistas", $$v);
+      },
+      expression: "data.Agonistas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Otros",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("OtroTratamiento"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.OtroTratamiento,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "OtroTratamiento", $$v);
+      },
+      expression: "data.OtroTratamiento"
+    }
+  })], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tiempo tratamiento años",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("TiempoAnios"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TiempoAnios,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TiempoAnios", $$v);
+      },
+      expression: "data.TiempoAnios"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tiempo tratamiento meses",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("TiempoMeses"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TiempoMeses,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TiempoMeses", $$v);
+      },
+      expression: "data.TiempoMeses"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Recibión educación en diabetes",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Educacion"),
+      "false-value": 2,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Educacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Educacion", $$v);
+      },
+      expression: "data.Educacion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      label: "Cumplimiento del tratamiento",
+      "hide-details": "auto",
+      items: _vm.indicadores,
+      "error-messages": _vm.errors.get("IdIndicador"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdIndicador,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdIndicador", $$v);
+      },
+      expression: "data.IdIndicador"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.busy
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=template&id=3e4dbfcd&scoped=true&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=template&id=3e4dbfcd&scoped=true& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Glicemia (ayunas)",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("Glicemia"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Glicemia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glicemia", $$v);
+      },
+      expression: "data.Glicemia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Glicemia post prandial",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("GlicemiaPostPrandial"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.GlicemiaPostPrandial,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "GlicemiaPostPrandial", $$v);
+      },
+      expression: "data.GlicemiaPostPrandial"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "TTG (2 horas)",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("TTG"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TTG,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TTG", $$v);
+      },
+      expression: "data.TTG"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Hemoglobina glicosilada",
+      "hide-details": "auto",
+      suffix: "%",
+      "error-messages": _vm.errors.get("HemoGlicolisada"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.HemoGlicolisada,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "HemoGlicolisada", $$v);
+      },
+      expression: "data.HemoGlicolisada"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Microalbuminuria",
+      "hide-details": "auto",
+      suffix: "mg/24 horas",
+      "error-messages": _vm.errors.get("Microalbuminuria"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Microalbuminuria,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Microalbuminuria", $$v);
+      },
+      expression: "data.Microalbuminuria"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Proteinuria (24 h)",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("Proteinuria"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Proteinuria,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Proteinuria", $$v);
+      },
+      expression: "data.Proteinuria"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Colesterol LDL",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("ColesterolLDL"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.ColesterolLDL,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ColesterolLDL", $$v);
+      },
+      expression: "data.ColesterolLDL"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Colesterol HGL",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("ColesterolHDL"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.ColesterolHDL,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ColesterolHDL", $$v);
+      },
+      expression: "data.ColesterolHDL"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Colesterol total",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("ColesterolTotal"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.ColesterolTotal,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "ColesterolTotal", $$v);
+      },
+      expression: "data.ColesterolTotal"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Triglicéridos",
+      "hide-details": "auto",
+      suffix: "mg/dL",
+      "error-messages": _vm.errors.get("Trigliceridos"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.Trigliceridos,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Trigliceridos", $$v);
+      },
+      expression: "data.Trigliceridos"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Creatinina serica",
+      "hide-details": "auto",
+      suffix: "g/24 horas",
+      "error-messages": _vm.errors.get("CreatininaSerica"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.CreatininaSerica,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "CreatininaSerica", $$v);
+      },
+      expression: "data.CreatininaSerica"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      label: "Estado del caso al momento de la consulta",
+      "hide-details": "auto",
+      items: _vm.estadosCasos,
+      "error-messages": _vm.errors.get("IdEstadoCaso"),
+      readonly: _vm.readonly || _vm.busy,
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdEstadoCaso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdEstadoCaso", $$v);
+      },
+      expression: "data.IdEstadoCaso"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
+    attrs: {
+      color: "error",
+      outlined: "",
+      loading: _vm.busy
+    },
+    on: {
+      click: _vm.fetchCuenta
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-cloud-arrow-down-outline")]), _vm._v("\n            CONSULTAR DATOS DE CUENTA\n        ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "purple",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=template&id=e6f73986&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/panel/Panel.vue?vue&type=template&id=e6f73986& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      flat: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "purple white--text",
+    attrs: {
+      dark: ""
+    }
+  }, [_c("v-row", {
+    attrs: {
+      "no-gutters": ""
+    }
+  }, [_c("v-col", {
+    staticClass: "d-flex",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-btn", {
+    staticClass: "mr-2",
+    attrs: {
+      icon: "",
+      small: "",
+      dark: "",
+      title: "Volver"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.back();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-arrow-left-bold")])], 1), _vm._v(" "), _c("v-chip", {
+    staticClass: "mr-3",
+    attrs: {
+      small: "",
+      color: "white",
+      label: "",
+      title: "cuenta"
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("\n                        mdi-cash\n                    ")]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.registro.Atencion.IdCuenta))])], 1), _vm._v(" "), _c("v-icon", {
+    attrs: {
+      dark: ""
+    }
+  }, [_vm._v(_vm._s(_vm.registro.Seguimiento.IdSexo == 1 ? "mdi-face-man" : "mdi-face-woman"))]), _vm._v(" "), _c("span", {
+    staticClass: "mr-3"
+  }, [_vm._v(_vm._s("".concat(_vm.registro.Seguimiento.ApellidosNombres, " - ").concat(_vm.registro.Atencion.EdadText)))]), _vm._v(" "), _c("span", {
+    staticClass: "mr-3"
+  }, [_vm._v("(" + _vm._s(_vm.registro.Atencion.TipoFinanciamiento) + ")")]), _vm._v(" "), _c("span", [_vm._v("(" + _vm._s(_vm.registro.Atencion.ServicioIngreso) + ")")]), _vm._v(" "), _c("v-spacer")], 1)], 1)], 1), _vm._v(" "), _c("v-bottom-navigation", {
+    attrs: {
+      dense: "",
+      color: "purple"
+    },
+    model: {
+      value: _vm.btnNav,
+      callback: function callback($$v) {
+        _vm.btnNav = $$v;
+      },
+      expression: "btnNav"
+    }
+  }, [_vm._l(_vm.menus, function (menu, key) {
+    return [!_vm.$vuetify.breakpoint.smAndDown ? _c("v-btn", {
+      key: "btn-".concat(key),
+      attrs: {
+        disabled: _vm.altered
+      },
+      on: {
+        click: function click($event) {
+          return _vm.navigateTo(menu.path);
+        }
+      }
+    }, [!_vm.$vuetify.breakpoint.smAndDown ? _c("span", [_vm._v(_vm._s(menu.text))]) : _vm._e(), _vm._v(" "), _c("v-icon", [_vm._v(_vm._s(menu.icon))])], 1) : _c("v-tooltip", {
+      key: "tooltop-".concat(key),
+      attrs: {
+        bottom: ""
+      },
+      scopedSlots: _vm._u([{
+        key: "activator",
+        fn: function fn(_ref) {
+          var on = _ref.on,
+            attrs = _ref.attrs;
+          return [_c("v-btn", _vm._g(_vm._b({
+            on: {
+              click: function click($event) {
+                return _vm.navigateTo(menu.path);
+              }
+            }
+          }, "v-btn", attrs, false), on), [_c("v-icon", [_vm._v(_vm._s(menu.icon))])], 1)];
+        }
+      }], null, true)
+    }, [_vm._v(" "), _c("span", [_vm._v(_vm._s(menu.text))])])];
+  })], 2), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3 px-3"
+  }, [_c("router-view")], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=template&id=2a3f4687&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Ingreso.vue?vue&type=template&id=2a3f4687& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-simple-table", {
+    staticClass: "theme--light.v-data-table",
+    attrs: {
+      dense: ""
+    },
+    scopedSlots: _vm._u([{
+      key: "default",
+      fn: function fn() {
+        var _vm$condiciones$find, _vm$condiciones$find2;
+        return [_c("thead", [_c("tr", [_c("th", {
+          staticClass: "text-center",
+          attrs: {
+            colspan: "2"
+          }
+        }, [_vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("th", {
+          attrs: {
+            width: "100"
+          }
+        }, [_vm._v("Cuenta")]), _vm._v(" "), _c("td", [_vm._v("\n                        " + _vm._s(_vm.registro.Atencion.IdCuentaAtencion) + "\n                        "), _c("v-chip", {
+          staticClass: "ml-3",
+          attrs: {
+            "x-small": "",
+            dark: "",
+            color: _vm.registro.Atencion.EstadoCuentaColor
+          }
+        }, [_vm._v(_vm._s(_vm.registro.Atencion.EstadoCuenta))])], 1)]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Financiamiento")]), _vm._v(" "), _c("td", [_vm._v("\n                        " + _vm._s(_vm.registro.Atencion.FuenteFinanciamiento) + "\n                        "), _vm.registro.Atencion.IdFuenteFinanciamiento == 3 ? _c("span", {
+          domProps: {
+            innerHTML: _vm._s(_vm.registro.Atencion.CodigoAsegurado)
+          }
+        }) : _vm._e()])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Servicio")]), _vm._v(" "), _c("td", [_vm._v("\n                        " + _vm._s(_vm.registro.Atencion.ServicioIngreso) + "\n                    ")])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Fecha")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm._f("moment")(_vm.registro.Atencion.FechaHoraIngreso, "DD/MM/YYYY HH:mm a")))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Médico")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.registro.Atencion.MedicoIngreso))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Cond.Estab")]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$condiciones$find = _vm.condiciones.find(function (x) {
+          return x.value == _vm.registro.Atencion.IdTipoCondicionAlEstab;
+        })) === null || _vm$condiciones$find === void 0 ? void 0 : _vm$condiciones$find.text))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Cond.Servicio")]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$condiciones$find2 = _vm.condiciones.find(function (x) {
+          return x.value == _vm.registro.Atencion.IdTipoCondicionAlServicio;
+        })) === null || _vm$condiciones$find2 === void 0 ? void 0 : _vm$condiciones$find2.text) + "\n                    ")])])])];
+      },
+      proxy: true
+    }])
+  })], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=template&id=ec658c92&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/resumen/Resumen.vue?vue&type=template&id=ec658c92& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-simple-table", {
+    staticClass: "theme--light.v-data-table",
+    attrs: {
+      dense: ""
+    },
+    scopedSlots: _vm._u([{
+      key: "default",
+      fn: function fn() {
+        return [_c("thead", [_c("tr", [_c("th", {
+          staticClass: "text-center",
+          attrs: {
+            colspan: "2"
+          }
+        }, [_vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("th", {
+          attrs: {
+            width: "150"
+          }
+        }, [_vm._v("Establecimiento")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.seguimiento.EESS))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Historia Clinica")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.seguimiento.NroDocumento))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("N°Archivo")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.seguimiento.NroHistoriaClinica))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Sexo")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.seguimiento.Sexo))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Fecha Nacimiento")]), _vm._v(" "), _c("td", [_vm._v("\n                        " + _vm._s(_vm._f("moment")(_vm.seguimiento.FechaNacimiento, "DD/MM/YYYY")) + "\n                        ("), _c("span", {
+          domProps: {
+            innerHTML: _vm._s(_vm.atencion.EdadText)
+          }
+        }), _vm._v(")\n                    ")])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Telefono")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.seguimiento.Telefono))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Telefono Acompañante")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.seguimiento.TelefonoAcompanante))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Grado Instrucción")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.seguimiento.GradoInstruccion))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v(_vm._s(_vm.seguimiento.DocIdentidad))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.seguimiento.NroDocumento))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Ubigeo")]), _vm._v(" "), _c("td", [_c("span", {
+          domProps: {
+            innerHTML: _vm._s(_vm.seguimiento.Pais)
+          }
+        }), _vm._v("/\n                        "), _c("span", {
+          domProps: {
+            innerHTML: _vm._s(_vm.seguimiento.Departamento)
+          }
+        }), _vm._v("/\n                        "), _c("span", {
+          domProps: {
+            innerHTML: _vm._s(_vm.seguimiento.Provincia)
+          }
+        }), _vm._v("/\n                        "), _c("span", {
+          domProps: {
+            innerHTML: _vm._s(_vm.seguimiento.Distrito)
+          }
+        }), _vm._v("/\n                        "), _c("span", {
+          domProps: {
+            innerHTML: _vm._s(_vm.seguimiento.Direccion)
+          }
+        })])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Seguro")]), _vm._v(" "), _c("td", [_vm.seguimiento.Asegurado == 1 ? _c("span", {
+          domProps: {
+            innerHTML: _vm._s(_vm.seguimiento.TipoSeguro)
+          }
+        }) : _vm._e()])])])];
+      },
+      proxy: true
+    }])
+  })], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=template&id=03ef59d6&scoped=true&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=template&id=03ef59d6&scoped=true& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Tratamiento no medicamentoso",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1,
+      "error-messages": _vm.errors.get("TratamientoNoMed")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.changeTratamiento();
+      }
+    },
+    model: {
+      value: _vm.data.TratamientoNoMed,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TratamientoNoMed", $$v);
+      },
+      expression: "data.TratamientoNoMed"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Tratamiento medicamentoso",
+      "hide-details": "auto",
+      "false-value": 1,
+      "true-value": 0,
+      "error-messages": _vm.errors.get("TratamientoNoMed")
+    },
+    model: {
+      value: _vm.data.TratamientoNoMed,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TratamientoNoMed", $$v);
+      },
+      expression: "data.TratamientoNoMed"
+    }
+  }), _vm._v(" "), _c("hr", {
+    staticClass: "my-2"
+  })], 1), _vm._v(" "), !_vm.data.TratamientoNoMed ? _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Metformina",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Metformina,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Metformina", $$v);
+      },
+      expression: "data.Metformina"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Sulfolinurea",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Sulfolinurea,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Sulfolinurea", $$v);
+      },
+      expression: "data.Sulfolinurea"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Inhibidores DPP-IV",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.InhibidoresDPP4,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "InhibidoresDPP4", $$v);
+      },
+      expression: "data.InhibidoresDPP4"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulinas humanas",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.InsulinaHuman,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "InsulinaHuman", $$v);
+      },
+      expression: "data.InsulinaHuman"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulinas análogas",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.InsulinaAnalogas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "InsulinaAnalogas", $$v);
+      },
+      expression: "data.InsulinaAnalogas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina glargina 100",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glargina100,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glargina100", $$v);
+      },
+      expression: "data.Glargina100"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina glargina 300",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glargina300,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glargina300", $$v);
+      },
+      expression: "data.Glargina300"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina lyspro",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Lyspro,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Lyspro", $$v);
+      },
+      expression: "data.Lyspro"
+    }
+  })], 1)], 1)], 1) : _vm._e(), _vm._v(" "), !_vm.data.TratamientoNoMed ? _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina glusilina",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glusilina,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glusilina", $$v);
+      },
+      expression: "data.Glusilina"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina aspart",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Aspart,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Aspart", $$v);
+      },
+      expression: "data.Aspart"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Insulina deglude",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Deglude,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Deglude", $$v);
+      },
+      expression: "data.Deglude"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Glitazonas",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glitazonas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glitazonas", $$v);
+      },
+      expression: "data.Glitazonas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Glifozinas",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Glifozinas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Glifozinas", $$v);
+      },
+      expression: "data.Glifozinas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Agonistas de receptores GLP 1",
+      "hide-details": "auto",
+      "false-value": 0,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Agonistas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Agonistas", $$v);
+      },
+      expression: "data.Agonistas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Otros",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("OtroTratamiento"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.OtroTratamiento,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "OtroTratamiento", $$v);
+      },
+      expression: "data.OtroTratamiento"
+    }
+  })], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tiempo tratamiento años",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("TiempoAnios"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TiempoAnios,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TiempoAnios", $$v);
+      },
+      expression: "data.TiempoAnios"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tiempo tratamiento meses",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("TiempoMeses"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.TiempoMeses,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "TiempoMeses", $$v);
+      },
+      expression: "data.TiempoMeses"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Recibión educación en diabetes",
+      "hide-details": "auto",
+      "error-messages": _vm.errors.get("Educacion"),
+      "false-value": 2,
+      "true-value": 1
+    },
+    model: {
+      value: _vm.data.Educacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "Educacion", $$v);
+      },
+      expression: "data.Educacion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      label: "Cumplimiento del tratamiento",
+      "hide-details": "auto",
+      items: _vm.indicadores,
+      "error-messages": _vm.errors.get("IdIndicador"),
+      dense: "",
+      outlined: ""
+    },
+    model: {
+      value: _vm.data.IdIndicador,
+      callback: function callback($$v) {
+        _vm.$set(_vm.data, "IdIndicador", $$v);
+      },
+      expression: "data.IdIndicador"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
+    attrs: {
+      color: "error",
+      outlined: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly
+    },
+    on: {
+      click: _vm.fetchCuenta
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-cloud-arrow-down-outline")]), _vm._v("\n            CONSULTAR DATOS DE CUENTA\n        ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "purple",
+      text: "",
+      loading: _vm.busy,
+      disabled: _vm.readonly || _vm.busy
+    },
+    on: {
+      click: _vm.onSave
+    }
+  }, [_vm._v("\n            Guardar\n        ")])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=template&id=2b635797&":
+/*!***************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/AprobacionView.vue?vue&type=template&id=2b635797& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("Aprobacion");
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=template&id=359259d2&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/CaptacionView.vue?vue&type=template&id=359259d2& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("Captacion");
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=template&id=dbcd3774&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComorbilidadView.vue?vue&type=template&id=dbcd3774& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("Comorbilidad");
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=template&id=648218d6&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/ComplicacionView.vue?vue&type=template&id=648218d6& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("Complicacion");
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=template&id=1cb709d4&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesPanelView.vue?vue&type=template&id=1cb709d4& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("Panel", {
+    staticClass: "mt-2"
+  });
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=template&id=7b49b9ea&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/DiabetesView.vue?vue&type=template&id=7b49b9ea& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", [_c("List", {
+    ref: "listRef",
+    on: {
+      "click:crud": function clickCrud(act, data) {
+        var _vm$$refs$formRef;
+        return (_vm$$refs$formRef = _vm.$refs.formRef) === null || _vm$$refs$formRef === void 0 ? void 0 : _vm$$refs$formRef.openForm(act, data);
+      }
+    }
+  }), _vm._v(" "), _c("Form", {
+    ref: "formRef",
+    on: {
+      "event:success": function eventSuccess($event) {
+        var _vm$$refs$listRef;
+        (_vm$$refs$listRef = _vm.$refs.listRef) === null || _vm$$refs$listRef === void 0 || _vm$$refs$listRef.getData(false);
+      }
+    }
+  })], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=template&id=bc7e9082&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/LaboratorioView.vue?vue&type=template&id=bc7e9082& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("Laboratorio");
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=template&id=c1599318&":
+/*!************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/ResumenView.vue?vue&type=template&id=c1599318& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("Ingreso")], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("Resumen")], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=template&id=71c9fa63&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/views/diabetes/TratamientoView.vue?vue&type=template&id=71c9fa63& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("Tratamiento");
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -389280,6 +400878,310 @@ exports.push([module.i, "\n/* .th-fixed {\n    position: sticky;\n    top: 0;\n 
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css&":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.rm-inputline[data-v-10071713] ::before,[data-v-10071713]::after {\r\n    content: none !important;\n}\n.rm-inputline[data-v-10071713] .v-input__slot::after {\r\n    content: none !important;\n}\n.pt-0-fix[data-v-10071713] .v-input__prepend-outer {\r\n    margin-top: 0px !important;\n}\n.fix-check-lbl[data-v-10071713] label {\r\n    margin-bottom: 20px !important;\n}\n.fix-switch[data-v-10071713] label {\r\n    margin-bottom: 0px !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css&":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.fix-check-lbl[data-v-44003ded] label {\r\n    margin-bottom: 0px !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.error-background[data-v-25caa4c8] {\r\n    background-color: #f8665b;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-4a1952b3] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-58c276bd] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-19924553] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-16c5a15a] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-3fe9cab7] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-70dc877c] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-4713f7e8] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-c1911a34] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-06d25780] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-75081e1f] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-45775a7a] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-3e4dbfcd] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-03ef59d6] label {\r\n    margin-bottom: 0 !important;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Facturacion/Resources/assets/js/components/Facturacion/Consolidado.vue?vue&type=style&index=0&id=6fc57378&scoped=true&lang=css&":
 /*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Facturacion/Resources/assets/js/components/Facturacion/Consolidado.vue?vue&type=style&index=0&id=6fc57378&scoped=true&lang=css& ***!
@@ -468701,6 +480603,486 @@ options.transform = transform
 options.insertInto = undefined;
 
 var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesForm.vue?vue&type=style&index=0&id=10071713&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/DiabetesList.vue?vue&type=style&index=0&id=44003ded&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/ShowMsg.vue?vue&type=style&index=0&id=25caa4c8&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/aprobacion/Aprobacion.vue?vue&type=style&index=0&id=4a1952b3&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/captacion/Captacion.vue?vue&type=style&index=0&id=58c276bd&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/comorbilidad/Comorbilidad.vue?vue&type=style&index=0&id=19924553&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/complicacion/Complicacion.vue?vue&type=style&index=0&id=16c5a15a&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css&":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Captacion.vue?vue&type=style&index=0&id=3fe9cab7&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Comorbilidad.vue?vue&type=style&index=0&id=70dc877c&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Complicacion.vue?vue&type=style&index=0&id=4713f7e8&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/DatosAdicionales.vue?vue&type=style&index=0&id=c1911a34&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/FiliacionSeguimiento.vue?vue&type=style&index=0&id=06d25780&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Laboratorio.vue?vue&type=style&index=0&id=75081e1f&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/components/Tratamiento.vue?vue&type=style&index=0&id=45775a7a&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/laboratorio/Laboratorio.vue?vue&type=style&index=0&id=3e4dbfcd&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Epidemio/Resources/assets/js/components/diabetes/tratamiento/Tratamiento.vue?vue&type=style&index=0&id=03ef59d6&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
 
 if(content.locals) module.exports = content.locals;
 
@@ -615410,7 +627792,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _moduleLab_store__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @moduleLab/store */ "./Modules/Laboratorio/Resources/assets/js/store/index.js");
 /* harmony import */ var _printer__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./printer */ "./resources/js/config/store/printer.js");
 /* harmony import */ var _system__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./system */ "./resources/js/config/store/system.js");
-!(function webpackMissingModule() { var e = new Error("Cannot find module '@moduleEpi/store'"); e.code = 'MODULE_NOT_FOUND'; throw e; }());
+/* harmony import */ var _moduleEpi_store__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @moduleEpi/store */ "./Modules/Epidemio/Resources/assets/js/store/index.js");
 /* harmony import */ var _moduleHL7_store__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @moduleHL7/store */ "./Modules/HL7/Resources/assets/js/store/index.js");
 
 
@@ -615481,7 +627863,7 @@ var dataState = new vuex_persistedstate__WEBPACK_IMPORTED_MODULE_2__["default"](
     farmacia: _moduleFarm_store__WEBPACK_IMPORTED_MODULE_20__["default"],
     system: _system__WEBPACK_IMPORTED_MODULE_23__["default"],
     labv1: _moduleLab_store__WEBPACK_IMPORTED_MODULE_21__["default"],
-    epidemio: !(function webpackMissingModule() { var e = new Error("Cannot find module '@moduleEpi/store'"); e.code = 'MODULE_NOT_FOUND'; throw e; }()),
+    epidemio: _moduleEpi_store__WEBPACK_IMPORTED_MODULE_24__["default"],
     hl7: _moduleHL7_store__WEBPACK_IMPORTED_MODULE_25__["default"]
   },
   plugins: [dataState]
@@ -619510,7 +631892,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-!(function webpackMissingModule() { var e = new Error("Cannot find module '@moduleEpi/routes'"); e.code = 'MODULE_NOT_FOUND'; throw e; }());
+/* harmony import */ var _moduleEpi_routes__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEpi/routes */ "./Modules/Epidemio/Resources/assets/js/routes.js");
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
@@ -619518,7 +631900,7 @@ function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symb
 function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
 function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
 
-/* harmony default export */ __webpack_exports__["default"] = (_toConsumableArray(!(function webpackMissingModule() { var e = new Error("Cannot find module '@moduleEpi/routes'"); e.code = 'MODULE_NOT_FOUND'; throw e; }())));
+/* harmony default export */ __webpack_exports__["default"] = (_toConsumableArray(_moduleEpi_routes__WEBPACK_IMPORTED_MODULE_0__["default"]));
 
 /***/ }),
 

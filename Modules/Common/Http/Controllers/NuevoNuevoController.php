@@ -9,6 +9,7 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\FactCatalogoPaqueteRequest;
@@ -36,9 +37,7 @@ class NuevoNuevoController extends Controller
             ->selectRaw('
                 COUNT(*) AS total_pacientes,
                 SUM(CASE WHEN IdTipoSexo = 1 THEN 1 ELSE 0 END) AS total_H,
-                SUM(CASE WHEN IdTipoSexo = 2 THEN 1 ELSE 0 END) AS total_M,
-                (SUM(CASE WHEN IdTipoSexo = 1 THEN 1 ELSE 0 END) +
-                 SUM(CASE WHEN IdTipoSexo = 2 THEN 1 ELSE 0 END)) AS suma_PACIENTES
+                SUM(CASE WHEN IdTipoSexo = 2 THEN 1 ELSE 0 END) AS total_M
             ')
             ->first();
 
@@ -47,10 +46,7 @@ class NuevoNuevoController extends Controller
                 COUNT(*) AS total_camas,
                 SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) AS total_disponible,
                 SUM(CASE WHEN IdEstadoCama = 2 THEN 1 ELSE 0 END) AS total_reservada,
-                SUM(CASE WHEN IdEstadoCama = 3 THEN 1 ELSE 0 END) AS total_ocupada,
-                (SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) +
-                 SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) +
-                 SUM(CASE WHEN IdEstadoCama = 2 THEN 1 ELSE 0 END)) AS suma_CAMAS
+                SUM(CASE WHEN IdEstadoCama = 3 THEN 1 ELSE 0 END) AS total_ocupada
             ')
             ->first();
 
@@ -64,6 +60,39 @@ class NuevoNuevoController extends Controller
         return response()->json($resultados);
 
     }
+
+    public function obtenerPacientesPorEdad()
+    {
+        $pacientesGenero = DB::table('Pacientes')
+            ->select(
+                'IdTipoSexo',
+                DB::raw('COUNT(*) as TotalPacientes'),
+                DB::raw("
+                    CASE
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 3 THEN 'Bebe'
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 13 THEN 'Niño'
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 18 THEN 'Adolescente'
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 26 THEN 'Joven'
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 50 THEN 'Adulto'
+                        ELSE 'Adulto Mayor'
+                    END as CategoriaEdad
+                ")
+            )
+            ->groupBy('IdTipoSexo', DB::raw("
+                CASE
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 3 THEN 'Bebe'
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 13 THEN 'Niño'
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 18 THEN 'Adolescente'
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 26 THEN 'Joven'
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 50 THEN 'Adulto'
+                    ELSE 'Adulto Mayor'
+                END
+            "))
+            ->get();
+
+        return response()->json($pacientesGenero);
+    }
+
     public function store(FactCatalogoPaqueteRequest $request)
     {
         // // dd($request->all());

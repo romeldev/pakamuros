@@ -88,29 +88,30 @@
                     <v-card-text>
                         <v-row>
                             <v-col cols="6" class="d-flex flex-column justify-center align-center">
-                                <v-icon color="#ff3e99" :size="64" class="mb-2" center>mdi-gender-female</v-icon>
+                                <v-icon color="#ff3e99" :size="64" class="mb-2" @click="openFemaleDialog" center>mdi-gender-female</v-icon>
+                                <Female ref="femaleDialog" />
                                 <v-progress-linear
-                                    :value="getPercentageHM('total_H')"
+                                    :value="getPercentageHM('total_M')"
                                     color="#ff3e99"
                                     height="15"
                                     rounded
                                     outlined
                                     class="rotate-bar mb-2"
                                 ></v-progress-linear>
-                                <div>{{ pacientes.total_H }}</div>
+                                <div>{{ pacientes.total_M }}</div>
                             </v-col>
 
                             <v-col cols="6" class="d-flex flex-column justify-center align-center">
                                 <v-icon color="blue" :size="64" class="mb-2" center>mdi-gender-male</v-icon>
                                 <v-progress-linear
-                                    :value="getPercentageHM('total_M')"
+                                    :value="getPercentageHM('total_H')"
                                     color="primary"
                                     height="15"
                                     rounded
                                     outlined
                                     class="rotate-bar mb-2"
                                 ></v-progress-linear>
-                                <div>{{ pacientes.total_M }}</div>
+                                <div>{{ pacientes.total_H }}</div>
                             </v-col>
                         </v-row>
                     </v-card-text>
@@ -178,8 +179,17 @@
 <script>
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
+import Female from './Female.vue';
 
 export default {
+    components: {
+        Female
+    },
+    methods: {
+        openFemaleDialog() {
+            this.$refs.femaleDialog.open(); // Llama al método open() del componente Female
+        }
+    },
   setup() {
     const atenciones = ref({});
     const pacientes = ref({}); // Nueva referencia para pacientes

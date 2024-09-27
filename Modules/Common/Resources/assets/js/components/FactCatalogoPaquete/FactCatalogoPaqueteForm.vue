@@ -65,7 +65,7 @@
                             </v-col>
 
                              <!-- Botón para abrir BienInsumo -->
-                            <v-col cols="2" class="text-left" v-if="showFarmBtnI && form.IdPuntoCarga === 5"
+                            <v-col cols="1" class="text-left" v-if="showFarmBtnI && form.IdPuntoCarga === 5"
                                 style="display: flex; align-items: center;">
                                 <v-btn color="info" dark rounded small @click="openBuscarInsumo"
                                 :disabled="!form.IdPuntoCarga">
@@ -78,7 +78,7 @@
                             </v-col>
 
 
-                            <v-col cols="2" class="text-left" v-if="showFarmBtn && [2, 3, 11, 20, 21, 22, 23, 2040].includes(form.IdPuntoCarga)"
+                            <v-col cols="1" class="text-left" v-if="showFarmBtn && [2, 3, 11, 20, 21, 22, 23, 2040].includes(form.IdPuntoCarga)"
                                 style="display: flex; align-items: center;">
                                 <v-btn color="info" dark rounded small @click="openBuscarServicio"
                                 :disabled="!form.IdPuntoCarga">
@@ -89,6 +89,9 @@
                                 <BuscarServicio ref="BuscarServicio" @select="handleBuscarServicio"
                                 :closeAfterSelect="false" :serviciospuntocarga="form.serviciospuntocarga"
                                 :IdPuntoCarga="form.IdPuntoCarga"/>  <!--  -->
+                            </v-col>
+                            <v-col cols="2" class="text-right">
+                                <v-btn color="error" :loading="form.busy" v-if="isShow" @click="generatePDF()"><v-icon>mdi-file-download</v-icon>PDF</v-btn>
                             </v-col>
                         </v-row>
                     </v-col>
@@ -192,7 +195,7 @@ export default {
 
         headers: [
 
-              //  { text: '', value: 'select', width: 40 },
+                // { text: '', value: 'select', width: 40 },
                 // { text: "Pto Carga", value: "idPuntoCarga", sortable: false, "width": "6rem", align: 'center' }, //PARA DETALLES
                 { text: "Código", value: "CodigoDet", sortable: false, "width": "6rem", align: 'center' },
                 { text: "Nombre Producto", value: "nombreProducto", sortable: false },
@@ -214,6 +217,9 @@ export default {
         isEdit() {
             return this.action === 'edit';
         },
+        isShow() {
+            return this.action === 'show';
+        },
         isDelete() {
             return this.action === 'delete';
         },
@@ -229,6 +235,12 @@ export default {
     },
 
     methods: {
+
+        generatePDF() {
+            window.open(`/common/factcatalogopaquete/${this.form.idFactPaquete}/paquete`, '_blank')
+        },
+
+
 
         openBuscarServicio() {
             this.$refs.BuscarServicio.open()
