@@ -34,7 +34,7 @@
                         </v-card>
                     </v-timeline-item>
                     <v-timeline-item v-if="form.updated" color="success" fill-dot
-                        icon="mdi-check-underline-circle-outline">
+                        icon="mdi-check-decagram-outline">
                         <v-card flat>
                             <h4 :class="`headline font-weight-light success--text`">
                                 Actualización completada
