@@ -8,7 +8,8 @@ services:
         environment:
             - COMPOSER_HOME=/var/www/html/pakamuros/.composer
         volumes:
-            - /root/.ssh:/root/.ssh
+            # - /root/.ssh:/root/.ssh
+            - ./ssh:/root/.ssh
             - ./ssh:/var/www/.ssh
             - ./ssh:/var/www/pakamuros/html/.ssh
             - ./:/var/www/html/pakamuros
