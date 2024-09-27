@@ -75,7 +75,11 @@ class UpdateController extends Controller
 
     public function composerInstall()
     {
-        $process = new Process(['composer', 'install', '--no-interaction', '--working-dir=' . base_path()]);
+        $process = new Process(
+            ['composer', 'install', '--no-interaction', '--working-dir=' . base_path()],
+            null,
+            ['COMPOSER_HOME' => '/var/www/html/pakamuros/.composer']
+        );
         $process->run();
 
         if (!$process->isSuccessful()) {
