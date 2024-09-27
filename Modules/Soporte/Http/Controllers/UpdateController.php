@@ -81,11 +81,9 @@ class UpdateController extends Controller
             ['COMPOSER_HOME' => '/var/www/html/pakamuros/.composer']
         );
         $process->run();
-
         if (!$process->isSuccessful()) {
             throw new ProcessFailedException($process);
         }
-
         $output = $process->getOutput();
 
         $chmod = new Process(['chmod', '-R', '777', base_path('vendor/mpdf/mpdf')]);
