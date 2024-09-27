@@ -54,6 +54,7 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Center\Models\AtencionSync;
+use Modules\Center\Models\ResumenAtencion;
 use Modules\Emergencia\Models\EvolucionActual;
 
 use Modules\His\Models\HisAtencion;
@@ -166,6 +167,7 @@ class Atencion extends ModelSIGH
         'OrdenExterna' => 'boolean',
     ];
 
+
     protected $appends = [
         'IdTipoFinanciamiento',
         'IdCuenta',
@@ -218,6 +220,11 @@ class Atencion extends ModelSIGH
             (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
             (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
         ]);
+    }
+
+    public function resumenAtencion()
+    {
+        return $this->hasOne(ResumenAtencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function programacionCqx()

@@ -27,6 +27,8 @@ class PacienteResource extends JsonResource
             'grado_instruccion_id' => $this->IdGradoInstruccion,
             'estado_civil_id' => $this->IdEstadoCivil,
             'ocupacion_id' => $this->IdTipoOcupacion,
+            'idioma_id' => $this->IdIdioma,
+            'etnia_codigo' => $this->IdEtnia,
             'religion' => $this->Religion,
             'telefono' => $this->Telefono,
             'correo' => $this->Email,
@@ -36,6 +38,17 @@ class PacienteResource extends JsonResource
             'grupo_sanguineo' => $this->GrupoSanguineo,
             'factor_rh' => $this->FactorRh=='+'? 'P': ($this->FactorRh=='-'? 'N': null),
             'contactos' => $this->calContactos(),
+
+            'direccion' => $this->DireccionDomicilio,
+            'cp_domicilio_id' => $this->IdCentroPobladoDomicilio, 
+            'cp_procedencia_id' => $this->IdCentroPobladoProcedencia, 
+            'cp_nacimiento_id' => $this->IdCentroPobladoNacimiento, 
+
+            // '_tipo_documento_text' => $this->DocIdentidad->Descripcion,
+            // '_tipo_sexo_text' => $this->Sexo->Descripcion,
+            // '_grado_instruccion_text' => $this->GradoInstruccion->Descripcion,
+            // '_estado_civil_text' => $this->EstadoCivil->Descripcion,
+            // '_ocupacion_text' => $this->Ocupacion->descripcion,
         ];
     }
 

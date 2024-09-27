@@ -12,7 +12,7 @@ class AtencionController extends Controller
 {
     public function buildTrama(Atencion $atencion)
     {
-        $trama = TramaBuilder::build($atencion->IdAtencion, 'json');
+        $trama = TramaBuilder::generate($atencion->IdAtencion, 'json');
         return response()->json($trama);
     }
 

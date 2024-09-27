@@ -24,6 +24,8 @@ class ResponsableResource extends JsonResource
             'tipo_sexo_id' => $this->IdTipoSexo,
             'colegiatura' => $this->Medico->Colegiatura,
             'rne' => $this->Medico->rne,
+            'telefono' => $this->telefono,
+            'correo' => $this->correo,
         ];
     }
 }

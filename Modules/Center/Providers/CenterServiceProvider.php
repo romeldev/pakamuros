@@ -4,8 +4,7 @@ namespace Modules\Center\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
-use Modules\Center\Console\RegAtencionesSync;
-use Modules\Center\Console\SendAtencionesSync;
+use Modules\Center\Console\RegResumenAtencion;
 
 class CenterServiceProvider extends ServiceProvider
 {
@@ -44,8 +43,7 @@ class CenterServiceProvider extends ServiceProvider
 
         // Registrar comandos
         $this->commands([
-            RegAtencionesSync::class,
-            SendAtencionesSync::class,
+            RegResumenAtencion::class,
         ]);
     }
 

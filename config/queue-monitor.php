@@ -56,6 +56,6 @@ return [
         /**
          * The interval before refreshing the dashboard (in seconds).
          */
-        'refresh_interval' => null,
+        'refresh_interval' => false,
     ],
 ];

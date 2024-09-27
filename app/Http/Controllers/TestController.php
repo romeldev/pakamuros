@@ -29,16 +29,35 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // obtener la ip publica
-        $this->getPublicIp();
+        
+    }
+
+    public function atencionFull()
+    {
+        $atencion = Atencion::where('IdTipoServicio', 1)
+            ->where('IdEstadoAtencion', '<>', 0)
+            ->whereNotNull('FechaEgreso')
+            ->whereHas('AtencionDiagnosticos')
+            ->whereHas('Procedimientos')
+            ->whereHas('RecetasFarm')
+            ->whereHas('RecetasServ')
+            ->whereHas('AtencionInterconsultas')
+            ->whereHas('MedicoIngreso.Empleado', function($q){
+                $q->where('NroDocumento', '44477551'); // oliva
+            })
+
+            ->with([
+                'AtencionDiagnosticos',
+                'Procedimientos',
+                'RecetasFarm',
+                'RecetasServ',
+                'AtencionInterconsultas',
+            ])
+            ->orderBy('FechaIngreso', 'desc')
+            ->first();
 
 
-
-        dd('test....');
-        // crear solicitar token pkc
-        $tokenHandler = new TokenHandler();
-        $accessToken = $tokenHandler->getAccessToken();
-        dd('accessToken', $accessToken);
+        return $atencion;
     }
 
     public function getPublicIp()

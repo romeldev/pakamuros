@@ -5,25 +5,24 @@ namespace Modules\Center\Console;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Console\Command;
+use Modules\Center\Events\AtencionFinalizada;
 use Modules\Center\Models\AtencionSync;
-use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Input\InputArgument;
 
-class RegAtencionesSync extends Command
+class RegResumenAtencion extends Command
 {
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'center:reg-atenciones-sync {--TipoServicio=1 : El ID del tipo de servicio} {--Servicio=0 : El ID del servicio especifico}';
+    protected $signature = 'center:reg-resumenes-atenciones {--TipoServicio=1 : El ID del tipo de servicio} {--Servicio= : El ID del servicio especifico} {--Cuenta= : El numero de la cuenta de atencion}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Registra por primera vez la sincronizacion de la atenciones.';
+    protected $description = 'Registra los resumenes de atenciones por primera vez';
 
     /**
      * Create a new command instance.
@@ -45,6 +44,9 @@ class RegAtencionesSync extends Command
         $IdTipoServicio = $this->option('TipoServicio');
 
         $IdServicio = $this->option('Servicio');
+        
+        $IdCuenta = $this->option('Cuenta');
+
 
         if($IdTipoServicio!=1){
             $this->error('La generacion de tramas para el tipo de servicio '.$IdTipoServicio.' no esta disponible');
@@ -53,27 +55,33 @@ class RegAtencionesSync extends Command
 
         $query = Atencion::where('IdTipoServicio', $IdTipoServicio)
             ->where('IdEstadoAtencion', '<>', EstadoAtencion::ANULADO)
-            ->when($IdServicio, function($q, $IdServicio){
-                return $q->where('IdServicioIngreso', $IdServicio);
+            ->when($IdServicio, function($q, $value){
+                return $q->where('IdServicioIngreso', $value);
+            })
+            ->when($IdCuenta, function($q, $value){
+                return $q->where('IdCuentaAtencion', $value);
             })
             ->whereNotNull('FechaEgreso')
             ->has('AtencionDiagnosticos')
-            ->has('AtencionSync', '<', 1)
-            ->whereYear('FechaIngreso', '2024')
+            ->doesntHave('ResumenAtencion')
+            // ->whereYear('FechaIngreso', '2024')
+            // ->whereMonth('FechaIngreso', '1')
             // ->where('IdAtencion', 684475)
             ;
 
-        // dd('cantidad: '.$query->count());
+        
 
-        // 65066
+        dd('cantidad: '.$query->count());
+        // 8462
 
         $counter = 0;
         $query->chunk(100, function($atenciones) use(&$counter){
             foreach($atenciones as $atencion)
             {
                 $counter++;
-                AtencionSync::register($atencion->IdAtencion);
-                $this->info($counter.'. ATE-'.$atencion->IdAtencion.' registrada');
+                event(new AtencionFinalizada($atencion));
+                $message = $counter.'. Resumen de atencion: '.$atencion->IdAtencion.' registrado!';
+                consoleWrite('success', $message);
             }
         });
     }

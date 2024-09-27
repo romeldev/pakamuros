@@ -11,7 +11,7 @@ use Modules\Facturacion\Models\CatalogoServicio;
 
 class AtencionProcedimiento extends ModelBase {
 
-    protected $table = 'atenciones_procedimientos';
+    protected $table = 'SISJAEN.dbo.atenciones_procedimientos';
 
     protected $primaryKey = 'IdAtencionProcedimiento';
 
