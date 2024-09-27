@@ -9,8 +9,8 @@ services:
             - COMPOSER_HOME=/var/www/html/pakamuros/.composer
         volumes:
             - /root/.ssh:/root/.ssh
-            # - ./ssh:/var/www/.ssh
-            # - ./ssh:/var/www/pakamuros/.ssh
+            - ./ssh:/var/www/.ssh
+            - ./ssh:/var/www/pakamuros/html/.ssh
             - ./:/var/www/html/pakamuros
             - ./docker/apache-conf/pakamuros.conf:/etc/apache2/sites-available/000-default.conf
             - ./docker/apache-conf/openssl.cnf:/etc/ssl/openssl.cnf
