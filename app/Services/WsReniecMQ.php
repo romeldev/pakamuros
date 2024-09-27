@@ -37,9 +37,10 @@ class WsReniecMQ
     	$refer=request()->headers->get('referer');		
 		$posPregunta=strpos($refer,'?');	
 		$UrlLocal=substr($refer,0,strpos($refer,'spa') + 4);
+
 		if ($posPregunta ==0)
 		{
-			$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strlen($refer)) - (strpos($refer,'spa') + 4));
+            $ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strlen($refer)) - (strpos($refer,'spa') + 4));
 		}else{
 			$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strpos($refer,'?')) - (strpos($refer,'spa') + 4));
 		}
