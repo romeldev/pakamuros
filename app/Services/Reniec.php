@@ -5,7 +5,7 @@ namespace App\Services;
 use App\SIGH\Models\Common\Auditoria;
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
-
+use Modules\Common\Models\AuditoriaReniec;
 use Modules\Common\Models\Parametro;
 
 class Reniec
@@ -41,17 +41,51 @@ class Reniec
 
         $request = new GuzzleRequest('POST', 'http://wsvmin.minsa.gob.pe/wsreniecmq/serviciomq.asmx', $headers, $body);
         $res = $client->sendAsync($request)->wait();
+	
 
         $code = $res->getStatusCode(); // Obtiene el código de estado HTTP
         $data = (string) $res->getBody(); // Obtiene el cuerpo de la respuesta
 
-		Auditoria::Agregar(auth()->id(), Auditoria::CONSULTAR, $NroDocumento, 'CONSULTA_RENIEC', deviceName());
+		$codigo_error='';
+		$resp_error='';
 
-        if($code==200){
+		if($code==200){
             $xml = str_replace('soap:', '', $data);
             $xml = simplexml_load_string($xml);
             $data = (array) $xml->Body->obtenerDatosCompletosResponse->obtenerDatosCompletosResult->string;
 			$data = self::fill($data);
+			
+			$codigo_error=$data['cod_error'];
+			$resp_error=$data['dato1'];
+
+			/**** REGISTRO DE AUDITORIA */
+			$refer=request()->headers->get('referer');		
+			$posPregunta=strpos($refer,'?');	
+			$UrlLocal=substr($refer,0,strpos($refer,'spa') + 4);
+			if ($posPregunta ==0)
+			{
+				$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strlen($refer)) - (strpos($refer,'spa') + 4));
+			}else{
+				$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strpos($refer,'?')) - (strpos($refer,'spa') + 4));
+			}	
+
+			$payload=[ 
+				"idApp"=>"Pakamuros",
+				"usuario"=> trim(auth()->user()->DNI), 
+				"ipUsuario"=> deviceName(), 
+				"urlAplicativo"=>$UrlLocal, 
+				"moduloAplicativo"=> $ModuloLocal, 
+				"tipoDocumentoConsulta"=> "DNI", 
+				"numeroDocumentoConsulta"=> $NroDocumento, 
+				"fechaHoraConsulta"=> now(), 
+				"respuestaConsulta"=> $codigo_error,
+				"observaciones"=> $resp_error
+			];
+		
+			Auditoria::Agregar(auth()->id(), Auditoria::CONSULTAR, $NroDocumento, 'CONSULTA_RENIEC', deviceName(),$payload);		
+			AuditoriaReniec::Agregar('PAKAMUROS SOFT',trim(auth()->user()->DNI),deviceName(),$UrlLocal,$ModuloLocal,'DNI',$NroDocumento,$codigo_error,$resp_error,$payload);
+
+			/*** END REGISTRO DE AUDITORIA */
 
 			$success = $data['cod_error']==='0000';
 
@@ -71,7 +105,8 @@ class Reniec
                 'success' => false,
                 'message' => "Error estatus: {$code}",
             ];
-        }
+        }	
+
     }
 
 	public static function fill($data)
