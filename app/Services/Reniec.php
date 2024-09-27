@@ -61,10 +61,15 @@ class Reniec
 			/**** REGISTRO DE AUDITORIA */
 			$refer=request()->headers->get('referer');		
 			$posPregunta=strpos($refer,'?');	
+			
 			$UrlLocal=substr($refer,0,strpos($refer,'spa') + 4);
-			if ($posPregunta ==0)
-			{
-				$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strlen($refer)) - (strpos($refer,'spa') + 4));
+
+			if ($posPregunta==0)
+			{				
+				if(strlen($refer)<=strpos($refer,'spa') + 4)
+					$ModuloLocal='Inicio';
+				else	
+					$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,strlen($refer) - (strpos($refer,'spa') + 4));
 			}else{
 				$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strpos($refer,'?')) - (strpos($refer,'spa') + 4));
 			}	
