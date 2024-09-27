@@ -15,9 +15,9 @@
         $logoRegion = logoRegion('base64');
     @endphp
     <header>
-        <table width="100%">            
+        <table width="100%">
             <tr>
-                
+
                 <td width="15%" rowspan="3" class="border-bottom">
                     <img src="{{ asset(isset($logoHospital) ? $logoHospital : 'img/logo/escudo.png') }}" alt=""
                         style="width: 65px; height: 60px;">

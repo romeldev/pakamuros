@@ -101,7 +101,9 @@ export default {
             headers: [
                 // { text: 'ID', value: 'IdNumDocumento' },
                 { text: 'ID Caja', value: 'IdCaja' },
-                { text: 'ID Tipo Comprobante', value: 'IdTipoComprobante' },
+                // { text: 'Caja', value: 'nombreCaja' },
+                // { text: 'ID Tipo Comprobante', value: 'IdTipoComprobante' },
+                { text: 'Tipo Comprobante', value: 'nombreComprobante' },
                 { text: 'N° de Serie', value: 'NroSerie' },
                 { text: 'N° de Documento', value: 'NroDocumento' },
                 { text: 'N° de Doc Inicial', value: 'NroDocumentoInicial' },

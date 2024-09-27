@@ -17,6 +17,7 @@ class FactCatalogoProductoResource extends JsonResource
         return [
             'idPuntoCarga' => $this->idPuntoCarga,
             'idProducto' => $this->idProducto,
+            'CodigoDet' => $this->productoServicios->Codigo,
             'ptoCarga' => $this->puntoCarga->Descripcion,
             'nombreProducto'=>$this->productoServicios->Nombre,
             'Precio' => number_format($this->serviciosHosp->PrecioUnitario, 3, '.', ''), // Formatea a 3 decimales

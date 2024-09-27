@@ -34,7 +34,7 @@ class Repo extends ModelBase {
         ->with([
             'Empleado',
             'Especialidades.Servicios',
-            'Servicios'
+            'Servicios',
         ])
         ->get();
 
