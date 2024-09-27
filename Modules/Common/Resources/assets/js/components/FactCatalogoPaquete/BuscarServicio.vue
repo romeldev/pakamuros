@@ -13,7 +13,7 @@
             <v-card-text>
                 <v-row>
                     <v-col cols="3">
-                        <v-text-field dense outlined placeholder="Código" v-model="form.idProducto" hide-details="auto"
+                        <v-text-field dense outlined placeholder="Código" v-model="form.CodigoDet" hide-details="auto"
                             @keyup.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="9">
@@ -78,14 +78,16 @@ export default {
 
             headers: [
                 { text: '', value: 'Select', width: 40 },
-                { text: 'Pto. C', value: 'idPuntoCarga', width: 120, align: 'center'},
-                { text: 'Codigo', value: 'idProducto', width: 120 },
+                // { text: 'Pto. C', value: 'idPuntoCarga', width: 120, align: 'center'},
+                { text: 'Codigo', value: 'CodigoDet', width: 120 },
+                // { text: 'Codigo', value: 'idProducto', width: 120 },
                 { text: 'Nombre', value: 'nombreProducto' },
                 { text: 'Precio', value: 'Precio', width: 40 },
             ],
 
             form: new Form({
                 idProducto: null,
+                CodigoDet: null,
                 nombreProducto: null,
             }),
 

@@ -24,6 +24,7 @@ class CajaCajaResource extends JsonResource
             'Impresora2' => $this->Impresora2,
 
             'idTipoComprobante' => $this->idTipoComprobante,
+            // 'nombreComprobante' => $this->tipoComprobante->Descripcion,
 
             'SerieImpresoraDefault' => $this->SerieImpresoraDefault,
             'SerieImpresora2' => $this->SerieImpresora2,

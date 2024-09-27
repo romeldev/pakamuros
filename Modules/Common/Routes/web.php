@@ -194,6 +194,9 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')
      ->parameters(['factcatalogopaquete' => 'factCatalogoPaquete']);
 
+    Route::get('factcatalogopaquete/{idpaquete}/{paquete}', 'PaqueteController@index');
+    Route::get('paquete/lista', 'PaqueteController@listaPaquete');
+
      Route::apiResource('/nuevonuevo','NuevoNuevoController')
      ->parameters(['nuevonuevo' => 'nuevonuevo']);
 
