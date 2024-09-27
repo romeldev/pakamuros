@@ -112,7 +112,7 @@ export default {
         }),
 
         _subClasificacionesDx() {
-            return this.subClasificacionesDx.filter(item => item.IdClasificacionDx === this.IdClasificacionDx);
+            return this.subClasificacionesDx.filter(item => item.IdSubclasificacionDx === 306 || item.IdSubclasificacionDx === 307);
         },
 
         items() {
@@ -137,19 +137,21 @@ export default {
                 IdDiagnostico: this.formCrud.Diagnostico.IdDiagnostico,
                 Codigo: this.formCrud.Diagnostico.Codigo,
                 Descripcion: this.formCrud.Diagnostico.Descripcion,
-                IdOrden: this.formCrud.Orden.value,
+                IdOrdenDx: this.formCrud.Orden.value,
                 Orden: this.formCrud.Orden.text,
-                IdTipo: this.formCrud.Tipo.value,
+                IdSubclasificacionDx: this.formCrud.Tipo.value,
                 Tipo: this.formCrud.Tipo.text,
             })
 
             this.$toast('info', 'Diagnostico agregado!')
+            
             this.formCrud.reset()
 
             if(this.items.length) {
                 this.formCrud.Orden = this.ordenesDx.find(item => item.value === 2)
                 this.$refs.SelectDx.initFocus()
             }
+
         },
 
         validateForm() {

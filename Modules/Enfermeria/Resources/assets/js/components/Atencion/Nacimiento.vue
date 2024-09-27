@@ -13,8 +13,14 @@
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-3">
-                <v-row>
+            <v-card-text>
+                <v-tabs v-model="tab">
+                  <v-tab>Registro</v-tab>
+                  <v-tab  v-if="condicionMuerto">Diagnósticos de muerte fetal</v-tab>
+              </v-tabs>
+              <v-tabs-items v-model="tab">
+                <v-tab-item>
+                <v-row class="px-2 py-4">
                     <v-col cols="12" md="3" class="pr-0">
                         <v-select
                             :items="meta.TipoCondicionRN"
@@ -144,10 +150,18 @@
                             :error-messages="form.errors.get('docIdentidad')"
                         ></v-text-field>
                     </v-col>
+                    
                     <v-col cols="12" md="2" class="pb-0 pr-0">
-                        <v-btn color="primary" @click="onSubmit()" :loading="saving">
-                            Agregar
-                        </v-btn>
+                        <div class="d-flex justify-space-between">
+                            <v-btn color="primary" @click="onSubmit()" :loading="saving" class="mr-1" :disabled="action =='show'">
+                                <v-icon v-if="action=='create'" >mdi-plus</v-icon>
+                                <v-icon v-if="action=='edit'" >mdi-pencil</v-icon>
+                            </v-btn>
+                            <v-btn tile color="success" >
+                                <v-icon left @click="clear()"> mdi-eraser</v-icon>
+                            </v-btn>
+                        </div>
+                        
                     </v-col>
                     <v-col>
                         <v-data-table dense
@@ -158,43 +172,46 @@
                             disable-filtering
                             disable-sort
                         >
-                            <template v-slot:[`item.actions`]="{ item }" >
-                                <v-btn icon small @click="onSubmit('delete', item.IdNacimiento)">
-                                    <v-icon>mdi-delete-outline</v-icon>
-                                </v-btn>
-                            </template>
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small v-bind="attrs" v-on="on">
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list dense>
+                                    <v-list-item @click="clickCrud('show', item)">
+                                        <v-list-item-title>Ver</v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item)">
+                                        <v-list-item-title>Editar</v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item)">
+                                        <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+                        </template>
                         </v-data-table>
                     </v-col>
                     
-                    <!--v-col cols="12" class="py-0"><v-divider>Diagnosticos de muerte fetal</v-divider></v-col-->
-                    <v-col cols="12">
-                        <DiagnosticosMuerteFetal
-                            ref="DiagnosticosMuerteFetal"
-                            :form="form"
-                            formKey="DiagnosticosMuerteFetal"
-                        />
-                        <error-message :message="form.errors.get('DiagnosticosMuerteFetal')" class="ml-2 mt-1"></error-message>
-                    </v-col>
                     
-                    <!-- IdMedico -->
-                    <!--v-col cols="12">
-                        <v-text-field dense outlined
-                            :label="`Medico ${this.form.IdMedico || ''}`"
-                            :value="form.Medico"
-                            hide-details="auto"
-                            :error="form.errors.has('IdMedico')"
-                            :error-messages="form.errors.get('IdMedico')"
-                            readonly
-                        >
-                            <template slot="append">
-                                <BuscadorMedico btnText=""
-                                    btnIcon @click:row="handleBuscadorMedico"
-                                    :IdServicio="form.IdServicio"
-                                />
-                            </template>
-                        </v-text-field>
-                    </v-col-->
                 </v-row>
+                </v-tab-item>
+                <v-tab-item v-if="condicionMuerto">
+                    <v-row class="px-2 py-4">
+                        <v-col cols="12">
+                        <DiagnosticosMuerteFetal
+                            ref="Diagnosticos"
+                            :form="form"
+                            formKey="Diagnosticos"
+                            :readonly="action == 'show'"
+                        />
+                        <error-message :message="form.errors.get('Diagnosticos')" class="ml-2 mt-1"></error-message>
+                    </v-col>
+                    </v-row>
+                </v-tab-item>
+                </v-tabs-items>
             </v-card-text>
 
             <!--v-card-actions>
@@ -239,8 +256,10 @@ export default {
                 NroOrdenHijo: null,
                 docIdentidad: null,
                 IdDocIdentidad: null,
-                EdadSemanas: null
+                EdadSemanas: null,
+                Diagnosticos: [],
             }),
+            
 
             meta:{
                 TipoCondicionRN: [],
@@ -272,6 +291,7 @@ export default {
 
             IdAtencion : null,
             action: null,
+            tab: 0,
         }
     },
 
@@ -281,26 +301,17 @@ export default {
 
     computed:{
 
-        _TiposDocIdentidad(){
-            return this.meta.TiposDocIdentidad.filter(doc => doc.IdDocIdentidad == 5 ||  doc.IdDocIdentidad == 7)
+        condicionMuerto(){
+            return this.form.IdCondicionRN == 2
         }
-
     },
 
     methods: {
-        handleBuscadorMedico(medico) {
-            this.form.IdMedico = medico.IdMedico
-            this.form.Medico = medico.ApellidosNombres
-        },
 
         async open(data){
-            this.form.clear()
-            this.form.reset()
-            //console.log('item::'+JSON.stringify(data))
-            //console.log('idatencion::'+data.IdAtencion)
-            
-            this.form.IdAtencion = data.IdAtencion
-            //console.log('atencion::'+this.form.IdAtencion)
+            this.action = 'create'
+            this.clear()
+            this.IdAtencion = data.IdAtencion
             
             if(!this.loadedMeta) await this.getMeta()
             await this.getNacimientos()
@@ -308,45 +319,55 @@ export default {
             this.dialog = true
         },
 
-        close(){
+        clear(){
             this.form.clear()
             this.form.reset()
+            this.action = 'create'
+        },
+
+        close(){
+            this.clear()
             this.dialog = false
         },
 
-        async onSubmit(action = "create", Id = null) {
+        async onSubmit() {
             try {
-
-                this.action = action
-                this.saving = action != 'delete'
+                this.form.IdAtencion = this.IdAtencion
+                this.saving = this.action != 'delete'
                 this.form.clear();
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${Id}`
+                const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdNacimiento}`
                 const {data} = await this.form.submit(method, url)
 
                 if (this.action == "create") {
                     this.items.push(data.data)
                     this.$toast("success", "Nacimiento registrado!")
-                } else if(this.action == "delete"){
-                    const index = this.items.findIndex(item => item.IdNacimiento == Id)
-                    if (index > 0) {
+                } else if(this.action == 'edit'){
+                    const index = this.items.findIndex(x => x.IdNacimiento==data.data.IdNacimiento)
+                    this.items.splice(index, 1, data.data)
+                    this.$toast("success", "Registro actualizado!")  
+                }
+                else if(this.action == "delete"){
+                    const index = this.items.findIndex(item => item.IdNacimiento == this.form.IdNacimiento)
+                    if (index >= 0) {
                         this.items.splice(index, 1)
-                    }
-                    this.$toast("success", "Nacimiento eliminado!")
+                        this.$toast("success", "Nacimiento eliminado!")
+                    } else this.$toast("error", "No se encontró registro")
+                    
                 }
 
-                this.form.reset()
+                this.clear()
 
             } catch (error) {
                 this.$toast('error', error.message)
+                if(error.response && error.response.data && error.response.data.errors){
+                    this.errorTab(error.response.data.errors)
+                }
             } finally {
                 this.saving = false
             }
         },
 
-        changeDiagnostico(){
-
-        },
 
         async getMeta() {
             try {
@@ -367,18 +388,40 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion : this.form.IdAtencion
+                    IdAtencion : this.IdAtencion
                 }
                 const {data} = await axios.get("/enfermeria/nacimiento", {params})
-                this.items = data.data
-                //console.log('data::'+JSON.stringify(this.items))
-                
+                this.items = data.data               
                 
             } catch (error) {
                 this.$toast("error", error.message)
             } finally {
                 this.loadingMeta = false
             }
+        },
+
+        errorTab(validationErrors){
+
+            for (const [field, messages] of Object.entries(validationErrors)) {
+                if(field == 'Diagnosticos'){
+                    this.tab = 1
+                    return
+                }else {
+                    this.tab = 0
+                    return
+                }
+            }
+        },
+
+        clickCrud(action = 'create', item = null, index = null) {
+            this.action = action
+            if(action == 'delete'){
+                this.form.IdNacimiento = item.IdNacimiento
+                this.onSubmit(item.IdNacimiento)
+                return
+            }
+            this.form.fill(item)
+            
         },
 
     }

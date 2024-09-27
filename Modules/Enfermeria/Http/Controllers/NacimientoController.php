@@ -30,7 +30,7 @@ class NacimientoController extends Controller
     }
 
     public function store(NacimientoRequest $request)
-    {
+    {   //dd($request->all());
         DB::connection()->beginTransaction();
         try {
             $nacimiento = (new AtencionNacimiento())->saveData($request);
@@ -48,14 +48,14 @@ class NacimientoController extends Controller
         return new EvolucionResource($evolucion);
     }
 
-    public function update(EvolucionRequest $request, Evolucion $evolucion)
+    public function update(NacimientoRequest $request, AtencionNacimiento $nacimiento)
     {
         DB::connection()->beginTransaction();
         try {
-            $evolucion->saveData($request);
+            $nacimiento->saveData($request);
             // return new EvolucionResource($evolucion);
             DB::connection()->commit();
-            return new EvolucionResource($evolucion);
+            return new AtencionNacimientoResource($nacimiento);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);

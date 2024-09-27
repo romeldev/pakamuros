@@ -6,8 +6,8 @@ use App\Models\ModelSIGH;
 use App\Models\TipoCondicionRecienNacido;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Sexo;
+use Modules\Enfermeria\Models\DiagnosticoMuerteFetal;
 
-use function App\SIGH\SIGHCommon\dd;
 
 class AtencionNacimiento extends ModelSIGH {
 
@@ -37,6 +37,8 @@ class AtencionNacimiento extends ModelSIGH {
     protected $casts = [
         'IdAtencion' => 'integer',
         'IdTipoSexo' => 'integer',
+        'Talla' => 'numeric',
+        'Peso' => 'numeric',
         'IdCondicionRN' => 'integer',
         'IdPacienteNacido' => 'integer',
         'IdDocIdentidad' => 'integer',
@@ -56,9 +58,13 @@ class AtencionNacimiento extends ModelSIGH {
         return $this->belongsTo(DocIdentidad::class, 'IdDocIdentidad');
     }
 
+    public function diagnosticosMuerteFetal(){
+        return $this->hasMany(DiagnosticoMuerteFetal::class, 'IdNacimiento');
+    }
+
 
     public function saveData($request){
-
+        //dd($request->all());
         $this->FechaNacimiento  = $request->FechaNacimiento;
         $this->EdadSemanas  = $request->EdadSemanas;
         $this->Talla  = $request->Talla;
@@ -76,11 +82,33 @@ class AtencionNacimiento extends ModelSIGH {
         $this->docIdentidad  = $request->docIdentidad;
         $this->IdDocIdentidad  = $request->IdDocIdentidad ?? 0;
         $this->save();
+        $this->saveDiagnosticos($request);
+        
+
+        
         return $this;
     }
 
+    public function saveDiagnosticos($request){
+        if ($request->IdNacimiento) $this->diagnosticosMuerteFetal()->delete();
+        $diagnosticos = collect($request->Diagnosticos);
+
+        $dx = $diagnosticos->map(function($dx){
+            return [
+                'IdNacimiento' => $this->IdNacimiento,
+                'IdDiagnostico' => $dx['IdDiagnostico'],
+                'IdSubclasificacionDx' => $dx['IdSubclasificacionDx'],
+                'IdOrdenDx' => $dx['IdOrdenDx']
+            ];
+        });
+
+        DiagnosticoMuerteFetal::insert($dx->toArray());
+    }
+
     public function deleteData(){
+        //dd($this->IdCondicionRN);
         $this->delete();
+        if($this->IdCondicionRN == 2) $this->diagnosticosMuerteFetal()->delete();
     }
 
     public static function ActualizarNacimientosAtencion()

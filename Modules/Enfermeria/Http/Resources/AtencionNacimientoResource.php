@@ -11,18 +11,18 @@ class AtencionNacimientoResource extends JsonResource
     {
         return [
             'IdNacimiento' => $this->IdNacimiento,
-            'FechaNacimiento' => $this->FechaNacimiento ? $this->FechaNacimiento->format('d/m/Y H:i') : '',
+            'FechaNacimiento' => $this->FechaNacimiento ? $this->FechaNacimiento->format('Y-m-d H:i') : '',
             'EdadSemanas'  => $this->EdadSemanas,
             'Talla'    => $this->Talla,
             'Peso' => $this->Peso,
             'IdTipoSexo' => $this->IdTipoSexo,
-            'IdCondicionRN' => $this->IdUsuarioCierre,
+            'IdCondicionRN' => $this->IdCondicionRN,
             'IdAtencion' => $this->IdAtencion,
             'IdPacienteNacido' => $this->IdPacienteNacido,
             'apgar_1' => $this->apgar_1,
             'apgar_5' => $this->apgar_5,
             'Clamplaje' => $this->Clamplaje,
-            'ClamplajeFecha' => $this->ClamplajeFecha ? $this->ClamplajeFecha->format('d/m/Y H:i'): '',
+            'ClamplajeFecha' => $this->ClamplajeFecha ? $this->ClamplajeFecha->format('Y-m-d H:i'): '',
             'NroOrdenHijoEnParto' => $this->NroOrdenHijoEnParto,
             'NroOrdenHijo' => $this->NroOrdenHijo,
             'docIdentidad' => $this->docIdentidad,
@@ -30,6 +30,17 @@ class AtencionNacimientoResource extends JsonResource
             'Sexo' => $this->Sexo,
             'Condicion' => $this->Condicion,
             'TipoDocumento' => $this->TipoDocumento,
+            'Diagnosticos' => $this->DiagnosticosMuerteFetal ? $this->DiagnosticosMuerteFetal->map(function($dx){
+                return [
+                    'IdDiagnostico'=> $dx->IdDiagnostico,
+                    'Codigo'=> $dx->Diagnostico->CodigoCIE10,
+                    'Descripcion'=> $dx->Diagnostico->Descripcion,
+                    'IdOrdenDx'=> $dx->IdOrdenDx,
+                    'Orden'=> $dx->OrdenDx->Descripcion,
+                    'IdSubclasificacionDx'=> $dx->IdSubclasificacionDx,
+                    'Tipo'=> $dx->SubClasificacionDx->Descripcion
+                ];
+            }) : [],
 
         ];
     }
