@@ -5,6 +5,8 @@ services:
         container_name: pk.web
         restart: on-failure
         working_dir: /var/www/html/pakamuros
+        environment:
+            - COMPOSER_HOME=/var/www/html/pakamuros/.composer
         volumes:
             - ./ssh:/root/.ssh
             - ./ssh:/var/www/.ssh
