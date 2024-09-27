@@ -69,6 +69,9 @@ class DiabetesController extends Controller
 
     public function destroy(Seguimiento $diabetes)
     {
+        if ($diabetes->Enviado) {
+            throw new \Exception('No se puede eliminar un registro enviado');
+        }
         $event = new SaveDiabetesEvent($diabetes, 'D');
         $diabetes->Captacion->delete();
         $diabetes->Laboratorio->delete();

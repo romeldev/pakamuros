@@ -82,7 +82,7 @@ export default {
         ...mapState({
             medicos: state => state.repo.maestras.medicos || [],
             colegios: state => state.epidemio.diabetes.meta.HisColegios || [],
-            data: state => state.epidemio.diabetes.form.Comorbilidad || {},
+            data: state => state.epidemio.diabetes.form.DatosAdicionales || {},
             idCuenta: state => state.epidemio.diabetes.form.IdCuentaAtencion,
             errors: state => state.epidemio.diabetes.form.errors || new Errors(),
         }),

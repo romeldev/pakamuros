@@ -124,6 +124,7 @@ class CommonController extends Controller
         $configs = ConfigComorbilidad::all();
         $codigos = $configs->pluck('Codigo')->toArray();
         $codigos = array_reduce($codigos, 'array_merge', array());
+        // dd($cuenta->IdPaciente, $codigos);
         $diagnosticos = AtencionDiagnostico::query()
             ->with(['diagnostico'])
             ->whereHas('atencion', function ($query) use ($cuenta) {
@@ -132,8 +133,8 @@ class CommonController extends Controller
             ->whereHas('diagnostico', function ($query) use ($codigos) {
                 $query->whereIn('CodigoCIE10', $codigos);
             })
-            ->whereHas('subClasificacionDx', function ($query) use ($codigos) {
-                $query->where('Codigo', 'D');
+            ->whereHas('subClasificacionDx', function ($query) {
+                $query->where('Codigo', '!=', 'P');
             })
             ->get();
         foreach ($configs as $config) {
@@ -162,8 +163,8 @@ class CommonController extends Controller
             ->whereHas('diagnostico', function ($query) use ($codigos) {
                 $query->whereIn('CodigoCIE10', $codigos);
             })
-            ->whereHas('subClasificacionDx', function ($query) use ($codigos) {
-                $query->where('Codigo', 'D');
+            ->whereHas('subClasificacionDx', function ($query) {
+                $query->where('Codigo', '!=', 'P');
             })
             ->get();
         foreach ($configs as $config) {
@@ -174,6 +175,7 @@ class CommonController extends Controller
             if ($temps->count() == 0) continue;
             $values[$config->Parametro] = 1;
         }
+        $values['Evaluado'] = 1;
         return response()->json($values);
     }
 
@@ -195,6 +197,7 @@ class CommonController extends Controller
                 });
             })
             ->get();
+        $values['TratamientoNoMed'] = 1;
         foreach ($configs as $config) {
             $values[$config->Parametro] = null;
             $temps = $recetas->filter(function ($item) use ($config) {
@@ -205,11 +208,13 @@ class CommonController extends Controller
             });
             if ($temps->count() == 0) continue;
             $values[$config->Parametro] = 1;
+            $values['TratamientoNoMed'] = 0;
         }
         return response()->json($values);
     }
 
-    public function diabetesAprobacionByCuenta(Request $request){
+    public function diabetesAprobacionByCuenta(Request $request)
+    {
         $cuenta = EpiCuentaAtencion::find($request->IdCuenta);
         $data = [
             'IdMedicoTratante' => $cuenta->Atencion->MedicoIngreso->IdMedico,
