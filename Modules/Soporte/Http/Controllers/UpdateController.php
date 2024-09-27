@@ -68,7 +68,7 @@ class UpdateController extends Controller
         $chmod = new Process(['chmod', '-R', '777', base_path('storage')]);
         $chmod->run();
         //dar permissos de ejecucion a la carpeta bin
-        $chmod = new Process(['chmod', '-R', '777', base_path('bin')]);
+        $chmod = new Process(['chmod', '+x', base_path('bin'), '-R']);
         $chmod->run();
         return json_encode($configcache);
     }
