@@ -35,7 +35,7 @@
                     </v-timeline-item>
                     <v-timeline-item v-if="form.updated" fill-dot icon="mdi-check-underline-circle-outline">
                         <v-card flat>
-                            <h4 :class="`headline font-weight-light primary--text`">
+                            <h4 :class="`headline font-weight-light success--text`">
                                 Actualización completada
                             </h4>
                             <span>La actualización se ha completado con éxito</span>
@@ -210,7 +210,7 @@ export default {
                 content: '',
                 error: null,
                 status: true,
-                color: 'primary',
+                color: 'success',
             }
             this.form.events.push(event)
             try {
