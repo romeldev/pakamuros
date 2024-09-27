@@ -65,10 +65,10 @@ class UpdateController extends Controller
         $configcache = Artisan::call('config:cache');
         $cacheclear = Artisan::call('cache:clear');
         //dar permisos de lectura y escritura a la carpeta storage
-        $chmod = new Process(['chmod', '-R', '777', '../storage']);
+        $chmod = new Process(['chmod', '-R', '777', base_path('storage')]);
         $chmod->run();
         //dar permissos de ejecucion a la carpeta bin
-        $chmod = new Process(['chmod', '-R', '777', '../bin']);
+        $chmod = new Process(['chmod', '-R', '777', base_path('bin')]);
         $chmod->run();
         return json_encode($configcache);
     }
