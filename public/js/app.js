@@ -143217,6 +143217,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // Filtra si coincide con el nombre o el código
       return item.Nombre.toLowerCase().includes(query) || item.Codigo.toLowerCase().includes(query);
     },
+    // formatDecimal(value) {
+    //     // Permite solo números, el punto decimal y hasta cuatro decimales
+    //     const formattedValue = value.replace(/[^0-9.]/g, '') // Elimina caracteres no numéricos
+    //                                .replace(/(\..*)\./g, '$1') // Elimina puntos adicionales
+    //                                .replace(/^(\d+)\.(\d{4}).*/, '$1.$2'); // Limita a 4 decimales
+    //     this.form.PrecioCompra = formattedValue;
+    // },
     querySearch: function querySearch(search) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -291275,6 +291282,7 @@ var render = function render() {
             maxlength: "11",
             readonly: _vm.readonly,
             loading: _vm.form.busy,
+            type: "number",
             "error-messages": _vm.form.errors.get("PrecioCompra")
           },
           on: {

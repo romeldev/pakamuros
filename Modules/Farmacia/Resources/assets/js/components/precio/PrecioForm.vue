@@ -35,6 +35,7 @@
                 <v-col cols="6">
                     <v-text-field label="Precio Compra" hide-details="auto" dense outlined clearable maxlength="11"
                         v-model="form.PrecioCompra" :readonly="readonly" :loading="form.busy" @change="calcular"
+                         type="number"   
                         :error-messages="form.errors.get('PrecioCompra')">
                     </v-text-field>
                 </v-col>
@@ -139,6 +140,13 @@ export default {
             // Filtra si coincide con el nombre o el código
             return item.Nombre.toLowerCase().includes(query) || item.Codigo.toLowerCase().includes(query);
         },
+        // formatDecimal(value) {
+        //     // Permite solo números, el punto decimal y hasta cuatro decimales
+        //     const formattedValue = value.replace(/[^0-9.]/g, '') // Elimina caracteres no numéricos
+        //                                .replace(/(\..*)\./g, '$1') // Elimina puntos adicionales
+        //                                .replace(/^(\d+)\.(\d{4}).*/, '$1.$2'); // Limita a 4 decimales
+        //     this.form.PrecioCompra = formattedValue;
+        // },
         async querySearch(search) {
             // console.log(search)
             console.log("Buscando:", search)
