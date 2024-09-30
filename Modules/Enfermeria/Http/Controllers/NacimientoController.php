@@ -30,7 +30,7 @@ class NacimientoController extends Controller
     }
 
     public function store(NacimientoRequest $request)
-    {   //dd($request->all());
+    {
         DB::connection()->beginTransaction();
         try {
             $nacimiento = (new AtencionNacimiento())->saveData($request);

@@ -64,7 +64,7 @@ class AtencionNacimiento extends ModelSIGH {
 
 
     public function saveData($request){
-        //dd($request->all());
+
         $this->FechaNacimiento  = $request->FechaNacimiento;
         $this->EdadSemanas  = $request->EdadSemanas;
         $this->Talla  = $request->Talla;
@@ -90,19 +90,23 @@ class AtencionNacimiento extends ModelSIGH {
     }
 
     public function saveDiagnosticos($request){
-        if ($request->IdNacimiento) $this->diagnosticosMuerteFetal()->delete();
-        $diagnosticos = collect($request->Diagnosticos);
 
-        $dx = $diagnosticos->map(function($dx){
-            return [
-                'IdNacimiento' => $this->IdNacimiento,
-                'IdDiagnostico' => $dx['IdDiagnostico'],
-                'IdSubclasificacionDx' => $dx['IdSubclasificacionDx'],
-                'IdOrdenDx' => $dx['IdOrdenDx']
-            ];
-        });
+        $this->diagnosticosMuerteFetal()->delete();
 
-        DiagnosticoMuerteFetal::insert($dx->toArray());
+        if($this->IdCondicionRN == 2){
+            $diagnosticos = collect($request->Diagnosticos);
+            $dx = $diagnosticos->map(function($dx){
+                return [
+                    'IdNacimiento' => $this->IdNacimiento,
+                    'IdDiagnostico' => $dx['IdDiagnostico'],
+                    'IdSubclasificacionDx' => $dx['IdSubclasificacionDx'],
+                    'IdOrdenDx' => $dx['IdOrdenDx']
+                ];
+            });
+    
+            DiagnosticoMuerteFetal::insert($dx->toArray());
+        }
+        
     }
 
     public function deleteData(){

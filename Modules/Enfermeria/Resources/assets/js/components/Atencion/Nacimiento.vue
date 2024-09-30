@@ -30,6 +30,7 @@
                             :error="form.errors.has('IdCondicionRN')"
                             :error-messages="form.errors.get('IdCondicionRN')"
                             hide-details="auto"
+                            :loading="loadingMeta"
                         ></v-select>
                     </v-col>
                     <v-col cols="12" md="3" class="pr-0">
@@ -167,6 +168,7 @@
                         <v-data-table dense
                             :headers="headers"
                             :items="items"
+                            :loading="loading"
                             hide-default-footer
                             disable-pagination
                             disable-filtering
@@ -288,6 +290,7 @@ export default {
             items: [],
             loadingMeta: false,
             loadedMeta: false,
+            loading: false,
 
             IdAtencion : null,
             action: null,
@@ -309,6 +312,7 @@ export default {
     methods: {
 
         async open(data){
+            this.dialog = true
             this.action = 'create'
             this.clear()
             this.IdAtencion = data.IdAtencion
@@ -316,7 +320,6 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
             await this.getNacimientos()
            
-            this.dialog = true
         },
 
         clear(){
@@ -396,7 +399,7 @@ export default {
             } catch (error) {
                 this.$toast("error", error.message)
             } finally {
-                this.loadingMeta = false
+                this.loading = false
             }
         },
 
