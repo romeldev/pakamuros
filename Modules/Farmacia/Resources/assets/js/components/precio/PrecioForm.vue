@@ -16,7 +16,7 @@
                 </v-col>
                 <v-col cols="12" v-if="action === 'create'">
                     <v-autocomplete style="width: 100%;" label="Catálogo Insumos" v-model="form.idProducto"
-                        :items="items" item-text="Nombre" item-value="Codigo" return-object
+                        :items="items" item-text="Nombre" item-value="Nombre" return-object :filter="customFilter"
                         @keyup.enter="querySearch($event.target.value)">
                     </v-autocomplete>
                 </v-col>
@@ -83,7 +83,12 @@ export default {
         srv_id: null,
         selectedItem: null,
         search: null,
-        items: [],
+        items: [
+            // { Codigo: '123', Nombre: 'Producto A' },
+            // { Codigo: '456', Nombre: 'Producto B' },
+
+
+        ],
         searchInput: '',
         // meta: [],
         form: new Form({
@@ -129,8 +134,14 @@ export default {
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
+        customFilter(item, queryText, itemText) {
+            const query = queryText.toLowerCase();
+            // Filtra si coincide con el nombre o el código
+            return item.Nombre.toLowerCase().includes(query) || item.Codigo.toLowerCase().includes(query);
+        },
         async querySearch(search) {
-            console.log(search)
+            // console.log(search)
+            console.log("Buscando:", search)
             let idTipoSalidaBienInsumo = this.form.idTipoSalidaBienInsumo
             if (!idTipoSalidaBienInsumo) {
                 this.$toast('error', "Por favor seleccione tipo de salida del bien insumo");
@@ -235,10 +246,10 @@ export default {
                 this.form.idProducto = data.idProducto;
                 this.form.idTipoSalidaBienInsumo = data.idTipoSalidaBienInsumo;
                 this.form.Nombre =data.Nombre;
+                this.form.Codigo = data.Codigo;
                 console.log('Formulario después de asignar idProducto e idTipoSalidaBienInsumo:', this.form);
 
             }
-         
         
         },
         closeForm() {

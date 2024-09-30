@@ -2950,7 +2950,8 @@ var render = function render() {
       display: "flex",
       "flex-direction": "column",
       "align-items": "center",
-      "text-align": "center"
+      "text-align": "center",
+      "margin-top": "5px"
     }
   }, [_c("v-list-item-avatar", {
     staticStyle: {
@@ -2980,12 +2981,11 @@ var render = function render() {
       position: "relative",
       top: "-21px"
     }
-  }), _vm._v(" "), _c("v-list", [_c("v-list-item", {
-    staticClass: "menu-item",
+  }), _vm._v(" "), _c("v-list", {
     staticStyle: {
-      "margin-top": "-90px"
+      "margin-top": "-40px"
     }
-  }), _vm._v(" "), _vm._l(_vm._grupos, function (grupo, i) {
+  }, _vm._l(_vm._grupos, function (grupo, i) {
     return grupo.items.length > 0 && _vm.barGroup(grupo.clave) ? _c("v-list-group", {
       key: i,
       "class": {
@@ -3083,7 +3083,7 @@ var render = function render() {
         }
       }, [_vm._v("\n            " + _vm._s(item.title) + "\n          ")])], 1)], 1);
     })], 2) : _vm._e();
-  })], 2)], 1);
+  }), 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
