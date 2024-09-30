@@ -143164,7 +143164,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       srv_id: null,
       selectedItem: null,
       search: null,
-      items: [],
+      items: [
+        // { Codigo: '123', Nombre: 'Producto A' },
+        // { Codigo: '456', Nombre: 'Producto B' },
+      ],
       searchInput: '',
       // meta: [],
       form: new Form({
@@ -143209,6 +143212,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
     fetchCommon: "farmacia/maestras/FETCH_TO_COMMON"
   })), {}, {
+    customFilter: function customFilter(item, queryText, itemText) {
+      var query = queryText.toLowerCase();
+      // Filtra si coincide con el nombre o el código
+      return item.Nombre.toLowerCase().includes(query) || item.Codigo.toLowerCase().includes(query);
+    },
     querySearch: function querySearch(search) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -143216,7 +143224,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              console.log(search);
+              // console.log(search)
+              console.log("Buscando:", search);
               idTipoSalidaBienInsumo = _this.form.idTipoSalidaBienInsumo;
               if (!idTipoSalidaBienInsumo) {
                 _this.$toast('error', "Por favor seleccione tipo de salida del bien insumo");
@@ -143339,6 +143348,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.form.idProducto = data.idProducto;
         this.form.idTipoSalidaBienInsumo = data.idTipoSalidaBienInsumo;
         this.form.Nombre = data.Nombre;
+        this.form.Codigo = data.Codigo;
         console.log('Formulario después de asignar idProducto e idTipoSalidaBienInsumo:', this.form);
       }
     },
@@ -291180,8 +291190,9 @@ var render = function render() {
             label: "Catálogo Insumos",
             items: _vm.items,
             "item-text": "Nombre",
-            "item-value": "Codigo",
-            "return-object": ""
+            "item-value": "Nombre",
+            "return-object": "",
+            filter: _vm.customFilter
           },
           on: {
             keyup: function keyup($event) {

@@ -58,7 +58,8 @@ class CommonController extends Controller
     
     public function getMetaSelectProgramacionForm($request)
     {
-        $data['turnoOptions'] = Turno::displaySelect();
+        // $data['turnoOptions'] = Turno::displaySelect();
+        $data['turnoOptions'] = Turno::where([['Estado', 1]])->DisplaySelect();
         $data['medicoOptions'] = Medico::displaySelect();
         $data['consultorioOptions'] = Consultorio::displaySelect();     
         return response()->json($data);

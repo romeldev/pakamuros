@@ -1,8 +1,8 @@
 <template>
   <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71; " v-model="drawerLeft"
     :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
-    <v-list-item class="drawer-header"
-      style="background-color: #124A71; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center;">
+    <v-list-item class="drawer-header" 
+      style="background-color: #124A71; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 5px;">
       <v-list-item-avatar style="margin-bottom: 4px;"> <!-- Reduce el margen inferior -->
         <v-img src="/img/logo-pakamuros-s.png" max-width="100px" max-height="100px"></v-img>
       </v-list-item-avatar>
@@ -13,10 +13,12 @@
       </v-list-item-content>
     </v-list-item>
     <hr style="border-color: #ffffff; position: relative; top: -21px;">
-    <v-list>
-      <v-list-item class="menu-item" style="margin-top: -90px;"> <!-- Ajusta el margen superior -->
+    <v-list style="margin-top: -40px;">
+      <!-- <v-list-item class="menu-item" style="margin-top: -90px;">
+      </v-list-item> -->
+       <!-- Ajusta el margen superior -->
         <!-- Contenido del menú -->
-      </v-list-item>
+     
       <v-list-group v-for="(grupo, i) in _grupos" :key="i" :value="false" :no-action="noAction"
         v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
         :class="{ 'active-item': isActiveGroup(item), 'inactive-item': !isActiveGroup(item) }"
