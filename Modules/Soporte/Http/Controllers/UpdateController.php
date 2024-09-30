@@ -45,6 +45,8 @@ class UpdateController extends Controller
         $fetch = new Process(['git', 'fetch']);
         $fetch->run();
 
+        auditStore('gitlab', 'ACTUALIZACION',0);
+
         return json_encode($output);
     }
 
