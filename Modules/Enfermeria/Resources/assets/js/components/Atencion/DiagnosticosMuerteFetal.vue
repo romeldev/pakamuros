@@ -78,7 +78,7 @@ export default {
     props: {
         form: { type: Object },
         formKey: { type: String },
-        IdClasificacionDx: { type: Number, default: 2 }, // 2 = Ingreso hosp emer
+        IdClasificacionDx: { type: Number },
         readonly: { type: Boolean, default: false },
     },
 
@@ -94,8 +94,6 @@ export default {
                 
                 { text: '', value: 'actions', align: 'center', width: '60' },
             ],
-
-            // items: [],
 
             formCrud: new Form({
                 Orden: null,
@@ -121,10 +119,6 @@ export default {
     },
 
     methods: {
-        resetInputs() {
-            this.formCrud.reset()
-            this.formCrud.clear()
-        },
 
         removeItem(item) {
             const index = this.items.findIndex(i => i.Codigo === item.Codigo)
