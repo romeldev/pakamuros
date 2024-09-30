@@ -9,19 +9,12 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class AdmisionRequest extends FormRequest
 {
-    /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
+
     public function authorize()
     {
         return true;
     }
 
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
     public function rules()
     {
         $refOrigenes = [21, 22, 35, 55];
@@ -65,13 +58,29 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                $servicioIngreso = Servicio::find($this->IdServicioIngreso);
+                /*$servicioIngreso = Servicio::find($this->IdServicioIngreso);
                 $paciente = Paciente::find($this->IdPaciente);
 
                 if( $errors = $servicioIngreso->validarSexoYEdad($paciente->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
                     foreach($errors as $key => $message) $validator->errors()->add('IdServicioIngreso', $message);
-                }
+                }*/
+
+                if(!$this->validarSexoEdadEnServicio($validator)) return;
             });
         }
+    }
+
+    public function validarSexoEdadEnServicio($validator){
+
+        $servicioIngreso = Servicio::find($this->IdServicioIngreso);
+        $paciente = Paciente::find($this->IdPaciente);
+
+        if( $errors = $servicioIngreso->validarSexoYEdad($paciente->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
+            foreach($errors as $key => $message){
+                $validator->errors()->add('IdServicioIngreso', $message);
+            }
+            return false; 
+        }
+        return true;
     }
 }

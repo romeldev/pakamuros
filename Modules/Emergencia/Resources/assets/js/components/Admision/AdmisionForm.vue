@@ -447,6 +447,7 @@ import DiagnosticosIngreso from './DiagnosticosIngreso.vue'
 import BtnFua from './BtnFua.vue'
 
 import { mapState } from 'vuex'
+import { resolve } from 'path'
 
 export default {
     components: {
@@ -594,6 +595,11 @@ export default {
 
             searchingCuentaOrigen: null,
             cuentaOrigenEncontrada: false, // bloquea buscar nueva cuenta origen
+
+            validarUnicoIngreso:{
+                exist: false,
+                data: {}
+            }
         }
     },
 
@@ -947,11 +953,25 @@ export default {
             }
         },
 
-        async onSubmit() {
+        async onSubmit(){
+
+            await this.validarUnicoIngresoEnElDiaAlServicio()
+                if(this.validarUnicoIngreso.exist){
+                    const message = `El Paciente ya tiene ingreso durante el día, cuenta: ${this.validarUnicoIngreso.data.cuenta.IdCuentaAtencion}`
+                    this.$store.dispatch("SHOW_CONFIRM", {
+                        title: "",
+                        message: message,
+                        callback: () => {
+                            this.submit()
+                        },
+                    });
+                }else  this.submit()
+        },
+
+        async submit() {
             try {
                 this.saving = true
                 this.form.clear()
-
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/admisiones`: `/emergencia/admisiones/${this.IdAtencion}`
@@ -1114,6 +1134,22 @@ export default {
             this.form.IdEstadoAtencion = 1 // REGISTRADO
             this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
             this.cuentaOrigenEncontrada = false
+        },
+
+        async validarUnicoIngresoEnElDiaAlServicio(){
+            try {
+                const params = {
+                IdPaciente: this.form.IdPaciente,
+                IdTipoServicio: this.form.IdTipoServicio
+            }
+            const { data } = await axios.get(`/emergencia/admisiones/buscar/unico-ingreso`,{params})
+            this.validarUnicoIngreso = data
+                
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally{
+            }
+            
         },
     }
 }

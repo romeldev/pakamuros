@@ -42,6 +42,7 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
     Route::get('/admisiones/buscar/triaje-ingreso', 'AdmisionController@buscarTriajeIngreso');
     Route::get('/admisiones/buscar/cuenta-origen', 'AdmisionController@buscarCuentaOrigen');
+    Route::get('/admisiones/buscar/unico-ingreso', 'AdmisionController@validarUnicoIngreso');
 
     Route::get('/atenciones', 'AtencionController@index');
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');

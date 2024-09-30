@@ -266,4 +266,18 @@ class AdmisionController extends Controller
         return new AtencionFormResource($admision);
 
     }
+
+    public function validarUnicoIngreso(Request $request){
+        //dd($request->all());
+
+        $atencion = Atencion::with(['Cuenta'])
+                                ->where('IdPaciente', $request->IdPaciente)
+                                ->where('IdTipoServicio', $request->IdTipoServicio)
+                                ->whereDate('FechaIngreso', now()->format('Y-m-d'))
+                                ->orderBy('FechaIngreso', 'desc')
+                                ->first();
+        if($atencion) return response()->json(['exist'=> true, 'data' => $atencion]);
+        else return response()->json(['exist'=> false, 'data' => null]);
+        
+    }
 }
