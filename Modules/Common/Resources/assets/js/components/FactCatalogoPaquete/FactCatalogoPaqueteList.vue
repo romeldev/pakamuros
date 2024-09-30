@@ -5,7 +5,7 @@
             <b class="mt-1">{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
-                v-if="$canItem('CatalogoEspecialidades', 'Agregar')"
+                v-if="$canItem('CatalogoBienes', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
@@ -20,7 +20,7 @@
                 <v-col cols="12" sm="3">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Codigo del Paquete"
+                        label="Código del Paquete"
                         v-model="form.Codigo"
                         hide-details
                         @keyup.enter="getData()"
@@ -30,7 +30,7 @@
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Nombre del Paquete"
+                        label="Nombre del Paquete"
                         v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
@@ -38,7 +38,7 @@
                 </v-col>
 
                 <v-col cols="12" sm="1">
-                    <v-btn class="primary right" @click="getData()"><v-icon>mdi-magnify</v-icon>Buscar</v-btn>
+                    <v-btn class="primary right" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" sm="4" class="text-right">
                     <v-btn class="success" :loading="form.busy" @click="generateReport()"><v-icon>mdi-microsoft-excel</v-icon></v-btn>
@@ -70,19 +70,19 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
-                                v-if="$canItem('FacturacionCatalogoServicios', 'Consultar') || $canItem('FacturacionCatalogoServicios', 'Modificar') || $canItem('FacturacionCatalogoServicios', 'Eliminar')"
+                                v-if="$canItem('CatalogoBienes', 'Consultar') || $canItem('CatalogoBienes', 'Modificar') || $canItem('CatalogoBienes', 'Eliminar')"
                             >
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list class="py-0 align-items-left" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Consultar')">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoBienes', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoBienes', 'Modificar')">
+                                <v-list-item-title class="success--text">Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Eliminar')">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoBienes', 'Eliminar')">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -95,7 +95,7 @@
                 <v-select dense outlined
                     v-model="itemsPerPage"
                     :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
+                    label="Ítem por página"
                     hide-details="auto"
                     @change="getData()"
                 ></v-select>
@@ -121,10 +121,10 @@ export default {
 
             headers: [
                 // { text: 'ID', value: 'idFactPaquete', align: 'center', width: 80},
-                { text: 'Codigo', value: 'Codigo', align: 'left' },
+                { text: 'Código', value: 'Codigo', align: 'left' },
                 { text: 'Nombre del Paquete', value: 'Descripcion', align: 'left' },
 
-                { text: 'Fecha de Creacion', value: 'FechaCreacion', align: 'center'  },
+                { text: 'Fecha de Creación', value: 'FechaCreacion', align: 'center'  },
                 // { text: 'Usuario', value: 'idUsuario', align: 'center' },
                 { text: 'Nombre Usuario', value: 'nombreUsuario', align: 'center' },
                 { text: 'Punto de Carga', value: 'nombrePuntoCarga', align: 'center' },

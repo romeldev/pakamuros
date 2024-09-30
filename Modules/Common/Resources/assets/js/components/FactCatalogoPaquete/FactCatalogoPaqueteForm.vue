@@ -1,5 +1,5 @@
 <template>
-    <CDataForm dialogWidth="90rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+    <CDataForm dialogWidth="80rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="onSubmit">
         <!-- @click:submit="submit" -->
         <template #title.prepend>
@@ -15,7 +15,7 @@
                             <!-- Codigo -->
                             <v-col cols="3">
                                 <v-text-field dense outlined
-                                    label="Codigo del Paquete"
+                                    label="Código del Paquete"
                                     v-model="form.Codigo"
                                     hide-details="auto"
                                     :error="form.errors.has('Codigo')"
@@ -45,7 +45,7 @@
                                 <v-autocomplete  dense outlined
                                     :clearable="isCreate"
                                     :items="meta.PuntoCarga"
-                                    label="Tipo de Tipo Punto Carga"
+                                    label="Tipo de Punto Carga"
                                     v-model="form.IdPuntoCarga"
                                     hide-details="auto"
                                     :error="form.errors.has('IdPuntoCarga')"
