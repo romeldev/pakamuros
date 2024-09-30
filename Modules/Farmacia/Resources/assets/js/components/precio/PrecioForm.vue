@@ -8,81 +8,54 @@
         </template>
         <template v-slot:body>
             <v-row dense>
-                <!-- <v-col cols="6">
-                    <v-text-field label="Código" hide-details="auto" dense outlined clearable v-model="form.Codigo"
-                        maxlength="50" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('Codigo')">
-                    </v-text-field>
-                </v-col> -->
-                <v-col cols="6">
-                    <CatalogoBienesInsumosField clearable returnObject ref="catalogoFieldRef"
-                        v-model="form.Codigo" :loading="form.busy" :readonly="readonly"
-                        :errorMessages="form.errors.get('Codigo') || form.errors.get('IdProducto')"
-                        @keydown:enter="searchCatalogo()" @change="searchCatalogo()"
-                        @handleItem="handleCatalogo" @click:clear="clearCatalogo()">
-                    </CatalogoBienesInsumosField>
+                <v-col cols="12"  v-if="action === 'create'">
+                    <v-select :loading="loadingMeta" :items="meta.tipos" v-model="form.idTipoSalidaBienInsumo" 
+                        hide-details="auto" :error="form.errors.has('idTipoSalidaBienInsumo')" 
+                        :error-messages="form.errors.get('idTipoSalidaBienInsumo')" label="Tipo Insumo" dense outlined>
+                    </v-select>
                 </v-col>
-          
-
-
+                <v-col cols="12" v-if="action === 'create'">
+                    <v-autocomplete style="width: 100%;" label="Catálogo Insumos" v-model="form.idProducto"
+                        :items="items" item-text="Nombre" item-value="Codigo" return-object
+                        @keyup.enter="querySearch($event.target.value)">
+                    </v-autocomplete>
+                </v-col>
+                <v-col cols="12" v-if="action === 'read'" >
+                    <v-text-field label="Tipo Insumo" hide-details="auto" dense outlined clearable maxlength="11"
+                        v-model="form.tipo" :readonly="readonly" :loading="form.busy" disabled @change="calcular"
+                        :error-messages="form.errors.get('tipo')">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="12" v-if="action === 'read'" >
+                    <v-text-field label="Nombre" hide-details="auto" dense outlined clearable maxlength="11"
+                        v-model="form.Nombre" :readonly="readonly" :loading="form.busy" disabled @change="calcular"
+                        :error-messages="form.errors.get('Nombre')">
+                    </v-text-field>
+                </v-col>
                 <v-col cols="6">
                     <v-text-field label="Precio Compra" hide-details="auto" dense outlined clearable maxlength="11"
-                        v-model="form.PrecioCompra" :readonly="readonly" :loading="form.busy"
+                        v-model="form.PrecioCompra" :readonly="readonly" :loading="form.busy" @change="calcular"
                         :error-messages="form.errors.get('PrecioCompra')">
                     </v-text-field>
                 </v-col>
-                <!-- <v-col cols="12">
-                    <v-text-field label="Nombre" hide-details="auto" dense outlined clearable maxlength="11"
-                        v-model="form.Nombre" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('Nombre')">
+                <v-col cols="6">
+                    <v-text-field label="Precio Distribución" hide-details="auto" dense outlined clearable
+                        maxlength="11" v-model="form.PrecioDistribucion" :readonly="readonly" :loading="form.busy"
+                        disabled :error-messages="form.errors.get('PrecioDistribucion')">
                     </v-text-field>
-                </v-col> -->
-                <!-- <v-col cols="6">
-                    <v-checkbox v-model="form.IdEstado" :label="form.IdEstado ? 'ACTIVO' : 'INACTIVO'" dense
-                        :color="form.IdEstado ? 'success' : 'error'" class="custom-checkbox" hide-details></v-checkbox>
-                </v-col> -->
-                <!-- <v-col cols="12">
-                    <v-card outlined>
-                        <v-card-subtitle class="py-2">
-                            REGENERAR SALDOS AUTOMÁTICAMENTE
-                            <v-spacer></v-spacer>
-                        </v-card-subtitle>
-                        <hr class="my-0">
-                        <v-card-text>
-                            <v-row dense>
-                                <v-col cols="6">
-                                    <v-autocomplete label="DÍAS" hide-details="auto" dense outlined multiple clearable
-                                        v-model="form.RegenerarDias" :items="meta['dias']" :loading="form.busy"
-                                        :error-messages="form.errors.get('RegenerarDias')">
-                                    </v-autocomplete>
-                                </v-col>
-                                <v-col cols="6">
-                                    <v-row dense>
-                                        <v-col cols="12">
-                                            <v-text-field label="Hora inicio del proceso" hide-details="auto" dense
-                                                outlined clearable type="time" v-model="form.RegenerarHora"
-                                                :readonly="readonly" :loading="form.busy" v-mask="'##:##'"
-                                                :error-messages="form.errors.get('RegenerarHora')">
-                                            </v-text-field>
-                                        </v-col>
-                                        <v-col cols="12">
-                                            <v-autocomplete label="Estado actual" hide-details="auto" dense outlined
-                                                disabled v-model="form.RegenerarEstado" :loading="form.busy"
-                                                :items="meta['estadosRegeneracion']"
-                                                :error-messages="form.errors.get('RegenerarEstado')">
-                                            </v-autocomplete>
-                                        </v-col>
-                                    </v-row>
-                                </v-col>
-                            </v-row>
-                        </v-card-text>
-                        <v-card-actions>
-                            <v-alert type="error" dense>El sistema no permitirá registrar <b>NI, NS, VENTAS,
-                                    INTERVENCIONES SANITARIAS, SALIDA DE DONACIONES</b> hasta que se termine el
-                                proceso <b>REGENERAR SALDOS</b></v-alert>
-                        </v-card-actions>
-                    </v-card>
-                </v-col> -->
+                </v-col>
+                <v-col cols="6">
+                    <v-text-field label="Precio Venta" hide-details="auto" dense outlined clearable maxlength="11"
+                        v-model="form.PrecioVenta" :readonly="readonly" :loading="form.busy" disabled
+                        :error-messages="form.errors.get('PrecioVenta')">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="6">
+                    <v-text-field label="Precio Donación" hide-details="auto" dense outlined clearable maxlength="11"
+                        v-model="form.PrecioDonacion" :readonly="readonly" :loading="form.busy" disabled
+                        :error-messages="form.errors.get('PrecioDonacion')">
+                    </v-text-field>
+                </v-col>
             </v-row>
         </template>
     </CDataForm>
@@ -91,37 +64,49 @@
 <script>
 import { mapActions } from "vuex";
 import CatalogoBienesInsumosField from './CatalogoBienesInsumosField.vue'
-
-
+import BuscarMedicamento from './BuscarMedicamento.vue'
 
 export default {
     components: {
         CatalogoBienesInsumosField,
+        BuscarMedicamento,
     },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO PRECIOS HISTÓRICOS",
+        icon: "mdi-cash",
         dialog: false,
         action: "create",
         apiUrl: "/farmacia/precio",
+        loading: false,
+        loadingForm: false,
         srv_id: null,
-        meta: [],
+        selectedItem: null,
+        search: null,
+        items: [],
+        searchInput: '',
+        // meta: [],
         form: new Form({
-            IdAlmacen: null,
-            Descripcion: null,
-            IdTipoLocales: null,
-            IdTipoSuministro: null,
-            IdEstado: true,
-            CodigoSISMED: null,
-            RegenerarDias: null,
-            RegenerarHora: null,
-            RegenerarEstado: null,
             Codigo: null,
             Nombre: null,
             PrecioCompra: null,
+            idTipoSalidaBienInsumo: null,
+            PrecioDonacion: null,
+            PrecioVenta: null,
+            PrecioDistribucion: null,
+            IdProducto: null,
+            idProducto: null,
+            tipo: null
             // CatalogoBienesInsumosField: []
-
         }),
+        meta: {
+            //TipoSubsector: [],
+            tipos: [],
+
+        },
+        loadingMeta: false,
+        loadedMeta: false,
+        action: null,
     }),
     computed: {
         icon() {
@@ -134,13 +119,105 @@ export default {
             return this.action === 'create';
         },
     },
+    created() {
+        this.getMeta()
+    },
     mounted() {
-        this.getResources();
+        this.getMeta();
     },
     methods: {
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
+        async querySearch(search) {
+            console.log(search)
+            let idTipoSalidaBienInsumo = this.form.idTipoSalidaBienInsumo
+            if (!idTipoSalidaBienInsumo) {
+                this.$toast('error', "Por favor seleccione tipo de salida del bien insumo");
+
+            }
+            if (!search) return; // Evita hacer la búsqueda si search está vacío
+            this.loading = true;
+            try {
+                const response = await axios.get(`/farmacia/buscar-catalago?query=${search}&idsalidainsumo=${idTipoSalidaBienInsumo}`);
+                // this.items = response.data;
+                this.items = response.data;  // Asegúrate de que items sea un array
+
+            } catch (error) {
+                console.error("Error al cargar los datos:", error);
+            } finally {
+                this.loading = false;
+            }
+        },
+        calcular() {
+            let bien_insumo = this.form.idTipoSalidaBienInsumo
+            let catalogo = this.form.idProducto
+            console.log(bien_insumo, 'bien_insumo');
+            console.log(catalogo, 'catalogo');
+            console.log(this.form.idProducto);  // Para verificar que los datos se cargan correctamente
+
+            if (!bien_insumo) {
+                this.form.PrecioCompra = "";
+                this.$toast('error', "Por favor seleccione el bien de insumo");
+                return;
+            }
+            if (!catalogo) {
+                this.form.PrecioCompra = ""; // Limpia el PrecioCompra
+                this.$toast('error', "Por favor seleccione un Producto del Catálogo");
+                return; // Detiene la ejecución si no se selecciona catalogo
+            }
+
+            switch (bien_insumo) {
+                case 2:
+                    let precioC = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+                    let precioD = precioC + (precioC * 0.125);  // Realiza el cálculo
+                    this.form.PrecioDistribucion = precioD.toFixed(2);  // Redondea a 2 decimales
+
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(2)
+                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+                    // let precioV = precioD + (precioD * 0.125);
+                    // this.form.PrecioVenta = precioV.toFixed(2);
+                    this.form.PrecioVenta = this.form.PrecioDistribucion;
+                    break;
+                case 3:
+                    let precioCo = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+                    let precioDi = precioCo + (precioCo * 0.125);  // Realiza el cálculo
+                    this.form.PrecioDistribucion = precioDi.toFixed(2);  // Redondea a 2 decimales
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(2)
+                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+                    let precioVe = precioDi + (precioDi * 0.125);
+                    this.form.PrecioVenta = precioVe.toFixed(2);
+                    break;
+                case 4:
+                    // let precioCom = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+                    // let precioDis = precioCom + (precioCom * 0.125);  // Realiza el cálculo
+                    // this.form.PrecioDistribucion = precioDis.toFixed(2);  // Redondea a 2 decimales
+                    this.form.PrecioDistribucion = this.form.PrecioCompra;
+
+                    // this.form.PrecioDonacion= parseFloat(0.0000).toFixed(2)
+                    this.form.PrecioDonacion = this.form.PrecioCompra;
+
+                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+                    // let precioVen = precioDis + (precioDis * 0.125);
+                    // this.form.PrecioVenta = precioVen.toFixed(2);
+                    this.form.PrecioVenta = this.form.PrecioCompra;
+                    break;
+
+                case 1:
+                    let precioCompra = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+                    let precioDistribucion = precioCompra + (precioCompra * 0.125);  // Realiza el cálculo
+                    this.form.PrecioDistribucion = precioDistribucion.toFixed(2);  // Redondea a 2 decimales
+
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(2)
+
+                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+                    let precioVent = precioDistribucion + (precioDistribucion * 0.125);
+                    this.form.PrecioVenta = precioVent.toFixed(2);
+                    break;
+                default:
+                    break;
+            }
+        },
         clearForm() {
             this.form.reset();
             this.form.clear();
@@ -150,10 +227,19 @@ export default {
         openForm(action = 'create', data) {
             this.action = action;
             this.dialog = true;
+
             if (data) {
+                console.log('Datos recibidos:', data);  // Verifica qué datos se están recibiendo
                 this.form.fillMatch(data);
-                // this.findVenta(data.MovNumero);
+                this.find(data.idProducto);
+                this.form.idProducto = data.idProducto;
+                this.form.idTipoSalidaBienInsumo = data.idTipoSalidaBienInsumo;
+                this.form.Nombre =data.Nombre;
+                console.log('Formulario después de asignar idProducto e idTipoSalidaBienInsumo:', this.form);
+
             }
+         
+        
         },
         closeForm() {
             this.clearForm();
@@ -174,6 +260,44 @@ export default {
             this.clearPaciente();
             await this.$refs.catalogoFieldRef.search()
         },
+        selectItem(itemIndex) {
+            console.log('itemIndex--->', itemIndex)
+            console.log('this.selectedItem--->', this.selectedItem)
+            if (itemIndex === this.selectedItem) {
+                // Deseleccionar el ítem
+                this.selectedItem = null;
+                this.form.idTipoSalidaBienInsumo = "";
+                this.form.Nombre = "";
+            } else {
+                // Seleccionar el ítem
+                this.selectedItem = itemIndex;
+                console.log("Datos del ítem seleccionado:", itemIndex);
+
+                this.form.idTipoSalidaBienInsumo = itemIndex.tipoSalida;
+                this.form.Nombre = itemIndex.Nombre;
+                // this.form.DetallesProductos = [];
+            }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = { service: "getMetaSelectFormInsumos" };
+                const { data } = await this.form.get("/farmacia/common", { params });
+
+                // Asignar los datos recibidos a meta.tipos
+                this.meta.tipos = data.tipos || [];  // Asegúrate de que 'data.tipos' existe y tiene datos
+                console.log(this.meta.tipos);  // Para verificar que los datos se cargan correctamente
+
+                this.loadedMeta = true;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
+
+
         async submit() {
             try {
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
