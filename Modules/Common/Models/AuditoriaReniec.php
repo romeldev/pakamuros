@@ -29,6 +29,11 @@ class AuditoriaReniec extends ModelSISJAEN
         'FechaHoraConsulta' => 'datetime',
         'Payload' => 'array',
     ];
+
+    public function getDateFormat()
+    {
+        return env('DEV_EXT_DATETIME_FORMAT', 'd-m-Y H:i:s.v');
+    }
     
     public static function Agregar($IdApp, $Usuario, $IpUsuario, $UrlAplicativo, $ModuloAplicativo, $TipoDocumentoConsulta,$NumeroDocumentoConsulta,$RespuestaConsulta,$Observaciones=null,$Payload=null): ?AuditoriaReniec
     {
