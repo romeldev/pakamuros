@@ -1,7 +1,10 @@
 <?php
 
 namespace App\Services;
+
+use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Support\Facades\Http;
+use Modules\Common\Models\AuditoriaReniec;
 use Modules\Common\Models\Parametro;
 
 class WsReniecMQ
@@ -25,6 +28,39 @@ class WsReniecMQ
             $resp['data']['ubigeo'][] = $data[8] . $data[9];
             $resp['data']['ubigeo'][] = $data[8] . $data[9] . $data[10];
         }
+
+        
+
+        $code = $data[0]; // Obtiene el código de estado HTTP
+        $respuesta = (string)$data[1]; // Obtiene el cuerpo de la respuesta
+
+    	$refer=request()->headers->get('referer');		
+		$posPregunta=strpos($refer,'?');	
+		$UrlLocal=substr($refer,0,strpos($refer,'spa') + 4);
+
+		if ($posPregunta ==0)
+		{
+            $ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strlen($refer)) - (strpos($refer,'spa') + 4));
+		}else{
+			$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strpos($refer,'?')) - (strpos($refer,'spa') + 4));
+		}
+
+        $payload=[ 
+			"idApp"=>"Pakamuros",
+			"usuario"=> trim(auth()->user()->DNI), 
+			"ipUsuario"=> deviceName(), 
+			"urlAplicativo"=>$UrlLocal, 
+			"moduloAplicativo"=> $ModuloLocal, 
+			"tipoDocumentoConsulta"=> "DNI", 
+			"numeroDocumentoConsulta"=> $dni, 
+			"fechaHoraConsulta"=> now(), 
+			"respuestaConsulta"=> $code ,
+			"observaciones"=> $respuesta 
+		];
+	
+		Auditoria::Agregar(auth()->id(), Auditoria::CONSULTAR, $dni, 'CONSULTA_RENIEC', deviceName(),$payload);
+        AuditoriaReniec::Agregar('PAKAMUROS SOFT',trim(auth()->user()->DNI),deviceName(),$UrlLocal,$ModuloLocal,'DNI',$dni,$code,$respuesta,$payload);
+
         return (object)$resp;
     }
 
@@ -34,6 +70,7 @@ class WsReniecMQ
             'SOAPAction' => "http://tempuri.org/obtenerDatosBasicos",
             'template' => 'templates.wsReniecMQ.basico',
         ];
+        
 
         return self::fetchWS($dni, $params);
     }
@@ -70,6 +107,7 @@ class WsReniecMQ
                 return $respuesta;
             }
         }
+       
         return null;
     }
 }
