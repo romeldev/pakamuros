@@ -9,8 +9,6 @@ use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
-use App\SIGH\Models\Maestra\EstadoAtencion;
-use App\SIGH\Models\Maestra\EstadoCuenta;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
@@ -57,51 +55,37 @@ class Admision extends Atencion
 
         if($generaPago){
             // 1. eliminar despachos
-            //$x = $ordenServicio->serviciosDespacho()->delete();
+            $x = $ordenServicio->serviciosDespacho()->delete();
 
             // 1.2. eliminar ordenes servicio pago
             foreach($ordenServicio->ordenesServicioPago as $ordenServicioPago)
             {
-                //$ordenServicioPago->serviciosPago()->delete();
-                //$ordenServicioPago->delete();
-                $ordenServicioPago->IdEstadoFacturacion = EstadoFacturacion::ANULADO;
-                $ordenServicioPago->save();
+                $ordenServicioPago->serviciosPago()->delete();
+                $ordenServicioPago->delete();
             }
         }else {
             // 1.  eliminar despachos
             foreach($ordenServicio->serviciosDespacho as $servicioDespacho)
             {
-                //$servicioDespacho->serviciosFinanciamiento()->delete();
-                //$servicioDespacho->delete();
-                $servicioDespacho->serviciosFinanciamiento->each(function ($financiamiento){
-                    $financiamiento->update(['idEstadoFacturacion' => EstadoFacturacion::ANULADO]);
-                });
-            
+                $servicioDespacho->serviciosFinanciamiento()->delete();
+                $servicioDespacho->delete();
             }
         }
 
         // 3. elimina la orden de servicio
-        //$x = $this->ordenesServicio()->delete();
-        $this->ordenesServicio->each(function($orden){
-            $orden->update(['IdEstadoFacturacion' => EstadoFacturacion::ANULADO]);
-        });
-        
+        $x = $this->ordenesServicio()->delete();
 
         // 4. elmina la cuenta
-        //$this->cuenta()->delete();
-        $this->Cuenta->IdEstado = EstadoCuenta::ANULADO;
-        $this->Cuenta->IdUsuarioModifica = userId();
-        $this->Cuenta->FechaModificacion = now();
-        $this->Cuenta->save();
+        $this->cuenta()->delete();
 
         // 5. elimina atencion datos adicionales
-        //$this->datosAdicionales()->delete(); 
+        $this->datosAdicionales()->delete();
 
         // 6. eliminar atencion ce
-        //$this->atencionCe()->delete(); 
+        $this->atencionCe()->delete();
 
         // 7. eliminar solicitud de historia
-        //$this->solicitudesHistoria()->delete(); 
+        $this->solicitudesHistoria()->delete();
 
         // 8.0. reducir horario de programacion si es adicional
         if($this->Cita->EsCitaAdicional){
@@ -116,7 +100,6 @@ class Admision extends Atencion
         }
 
         // 8. eliminar citas
-        $this->insertCitaDelete();
         $this->cita()->delete();
 
         // elimina procedimientos y diagnosticos si tiene receta vinculada
@@ -126,15 +109,12 @@ class Admision extends Atencion
         $this->deleteOrdenExterna();
 
         // 9. eliminar atencion
-        //$this->delete();
-        $this->idEstadoAtencion = EstadoAtencion::ANULADO;
+        $this->delete();
 
         // 10. eliminar fua si es que lo tiene
         if($this->Fua->IdFua){
             $this->Fua->deleteData();
         }
-
-        $this->save();
 
         return true;
     }
@@ -661,12 +641,13 @@ class Admision extends Atencion
         }
     }
 
-    public function insertCitaDelete(){
-        $cita = $this->cita->toArray();
-        $cita['IdUsuario'] = userId();
-        $cita['FechaDelete'] = now();
-        CitaEliminada::create($cita);
-    }
+
+
+
+
+
+
+
 
     public function deleteRecetaVinculada(){
         if($this->IdRecetaV){

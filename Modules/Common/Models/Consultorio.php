@@ -50,7 +50,6 @@ class Consultorio  extends ModelSIGH
         'UsaModuloOdontologico',
         'GeneraFuaEnBuzon',
         'HisProgramas',
-        'ConsultaSisTriaje',
     ];
 
     protected $casts = [
@@ -83,7 +82,6 @@ class Consultorio  extends ModelSIGH
         'SincronizaLab'=>'boolean',
         'GeneraFuaEnBuzon'=>'boolean',
         'HisProgramas' => 'boolean',
-        'ConsultaSisTriaje' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -151,7 +149,6 @@ class Consultorio  extends ModelSIGH
         $this->SincronizaLab=$request->SincronizaLab;
         $this->GeneraOrden = $request->GeneraOrden;
         $this->HisProgramas = $request->HisProgramas;
-        $this->ConsultaSisTriaje = $request->ConsultaSisTriaje;
 
         $this->save();
 

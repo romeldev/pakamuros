@@ -3,11 +3,13 @@
 namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Emergencia\Models\TriajeVariable;
+use Illuminate\Validation\Rule;
 use Modules\Common\Models\Consultorio;
 use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\FuenteFinanciamiento;
@@ -64,26 +66,15 @@ class TriajeRequest extends FormRequest
         $triaje = TriajeCe::find($this->IdAtencion);
         $esNuevo = !($triaje && $triaje->TriajeFecha);
 
-        if ($atencion->ServicioIngreso->ConsultaSisTriaje) {
-            if($esNuevo && $atencion && $atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
-                $rules['Filiacion.IdSiaSis'] = 'required';
-                $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:'.$now;
-            }
+        if($esNuevo && $atencion && $atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
+            $rules['Filiacion.IdSiaSis'] = 'required';
+            $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:'.$now;
         }
 
         if($atencion->Edad >= 12) {
             $rules['Pab'] = 'nullable|integer|gte:30';
         }else {
             $rules['Pab'] = 'nullable|integer|gte:30';
-        }
-
-        if($this->TieneSis && $atencion->idFuenteFinanciamiento == FuenteFinanciamiento::SOAT){
-            $rules['IdEmpleadoAutoriza'] = 'required|integer';
-        }
-  
-        if (isset($triaje->IdEmpleadoAutoriza)) {
-            $rules['IdEmpleadoAutoriza'] = 'required|integer';
-            
         }
 
         return $rules;

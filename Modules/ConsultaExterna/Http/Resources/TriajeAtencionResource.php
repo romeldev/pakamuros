@@ -44,8 +44,6 @@ class TriajeAtencionResource extends JsonResource
 
             'CostoCeroCe' => $this->ServicioIngreso->CostoCeroCE==='S',
            // 'CondicionMaterna'  => $this->CondicionMaterna,
-
-            'ConsultorioConsultaSis' => $this->ServicioIngreso->ConsultaSisTriaje,
         ];
     }
 

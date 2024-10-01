@@ -53,7 +53,6 @@ class ConsultorioResource extends JsonResource
             'GeneraFuaEnBuzon'=>$this->GeneraFuaEnBuzon,
             'GeneraOrden' => $this->GeneraOrden,
             'HisProgramas' => $this->HisProgramas,
-            'ConsultaSisTriaje' => $this->ConsultaSisTriaje,
          
             'ServiciosSis' => $this->ServiciosSis->map(function($row){
                 return [
