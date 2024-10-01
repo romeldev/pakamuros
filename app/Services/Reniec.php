@@ -82,7 +82,7 @@ class Reniec
 				"moduloAplicativo"=> $ModuloLocal, 
 				"tipoDocumentoConsulta"=> "DNI", 
 				"numeroDocumentoConsulta"=> $NroDocumento, 
-				"fechaHoraConsulta"=> now(), 
+				"fechaHoraConsulta"=> now()->format('d-m-Y H:i:s.v'), 
 				"respuestaConsulta"=> $codigo_error,
 				"observaciones"=> $resp_error
 			];

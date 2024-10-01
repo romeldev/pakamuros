@@ -53,7 +53,7 @@ class WsReniecMQ
 			"moduloAplicativo"=> $ModuloLocal, 
 			"tipoDocumentoConsulta"=> "DNI", 
 			"numeroDocumentoConsulta"=> $dni, 
-			"fechaHoraConsulta"=> now(), 
+			"fechaHoraConsulta"=> now()->format('d-m-Y H:i:s.v'), 
 			"respuestaConsulta"=> $code ,
 			"observaciones"=> $respuesta 
 		];
