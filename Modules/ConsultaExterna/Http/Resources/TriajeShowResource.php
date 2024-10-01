@@ -51,8 +51,6 @@ class TriajeShowResource extends JsonResource
 
             'IdFuenteFinanciamiento' => $this->Atencion->IdFuenteFinanciamiento,
             'FuenteFinanciamiento' => $this->Atencion->FuenteFinanciamiento->Descripcion,
-
-            'IdEmpleadoAutoriza' => $this->IdEmpleadoAutoriza,
         ];
     }
 }
