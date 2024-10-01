@@ -36,7 +36,7 @@ export default [
                 name: "enfermeria.atencion.gestioncamas",
                 component: require('@moduleEnfermeria/views/atencion/gestioncamas').default,
             },
-    
+
             {
                 path: "visitas",
                 name: "enfermeria.atencion.visitas",
@@ -66,6 +66,25 @@ export default [
                 path: "balance-hidrico",
                 name: "enfermeria.atencion.balance-hidrico",
                 component: require('@moduleEnfermeria/views/atencion/balance-hidrico').default,
+            },
+        ]
+    },
+
+    //KARDEX
+
+    {
+        path: "/spa/enfermeria/kardex/:id",
+        component: require('@moduleEnfermeria/views/atencion/KardexPanelView').default,
+        children: [
+            {
+                path: "",
+                redirect: "resumen",
+                name: "enfermeria.kardex.index",
+            },
+            {
+                path: "resumen",
+                name: "enfermeria.kardex.resumen",
+                component: require('@moduleEnfermeria/views/atencion/KardexResumenView').default,
             },
         ]
     },

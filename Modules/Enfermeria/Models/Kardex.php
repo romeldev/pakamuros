@@ -6,23 +6,21 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\Atencion;
 
 class Kardex extends ModelBase {
 
     use \Awobaz\Compoships\Compoships;
-
     protected $table = 'EnfKardex';
-
     protected $primaryKey = 'IdKardex';
-
     public $timestamps = false;
 
     protected $fillable = [
         'IdAtencion',
-        'IdEmpleadoRegistro',
-        'IdEmpleadoResponsable',
+        'IdEmpleado',
         'IdServicio',
         'Secuencia',
+        'FechaRegistro',
         'FechaApertura',
         'FechaCierre',
     ];
@@ -32,6 +30,7 @@ class Kardex extends ModelBase {
         'IdEmpleado' => 'integer',
         'IdServicio' => 'integer',
         'Secuencia' => 'integer',
+        'FechaRegistro' => 'datetime',
         'FechaApertura' => 'datetime',
         'FechaCierre' => 'datetime',
     ];
@@ -54,6 +53,10 @@ class Kardex extends ModelBase {
         );
     }
 
+    public function atencion(){
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function saveData($request)
     {
         $this->IdAtencion = $request->IdAtencion;
@@ -61,6 +64,7 @@ class Kardex extends ModelBase {
         $this->IdServicio = $request->IdServicio;
         $this->Secuencia = $request->Secuencia;
         $this->FechaApertura = $request->FechaApertura;
+
         $this->save();
         return $this;
     }

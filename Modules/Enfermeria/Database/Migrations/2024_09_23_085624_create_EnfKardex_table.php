@@ -19,6 +19,7 @@ class CreateEnfKardexTable extends Migration
             $table->unsignedBigInteger('IdEmpleado');
             $table->unsignedBigInteger('IdServicio');
             $table->integer('Secuencia');
+            $table->dateTime('FechaRegistro')->useCurrent();
             $table->dateTime('FechaApertura');
             $table->dateTime('FechaCierre')->nullable();
         });

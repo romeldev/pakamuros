@@ -18,8 +18,8 @@
 
                 <template v-slot:[`item.actions`]="{ item, index }">
 
-                    <v-btn @click="$emit('click:registrar', item)" icon small>
-                        <v-icon small>mdi-pencil</v-icon>
+                    <v-btn small icon color="enfermeria" @click="openRegistro(item)">
+                        <v-icon>mdi-play </v-icon>
                     </v-btn>
 
                     <v-menu offset-y>
@@ -65,28 +65,29 @@ export default {
         Secuencia: { type: Number },
     },
 
-    data() {
-        return {
-            icon: 'mdi-table',
-            title: 'KARDEX - REGISTROS',
-            loading: false,
-            apiResource: `/enfermeria/kardex`,
+    data: () => ({
+        icon: 'mdi-table',
+        title: 'KARDEX - REGISTROS',
+        loading: false,
+        apiResource: `/enfermeria/kardex`,
 
-            headers: [
-                { text: 'ID', value: 'IdKardex' },
-                { text: 'Fecha', value: 'FechaApertura' },
-                { text: 'Servicio', value: 'Servicio' },
-                { text: 'Usuario', value: 'Empleado' },
-                { text: '', value: 'actions' },
-            ],
+        headers: [
+            { text: 'ID', value: 'IdKardex' },
+            { text: 'Fecha', value: 'FechaApertura' },
+            { text: 'Servicio', value: 'Servicio' },
+            { text: 'Usuario', value: 'Empleado' },
+            { text: '', value: 'actions' },
+        ],
 
-            items: [],
-            itemsLoaded: false,
+        items: [],
+        itemsLoaded: false,
 
-            form: new Form({
+        form: new Form({
 
-            })
-        }
+        })
+    }),
+
+    computed: {
     },
 
     mounted() {
@@ -142,6 +143,10 @@ export default {
                 const foundIndex = this.items.findIndex(x => x.IdKardex == item.IdKardex)
                 this.items.splice(foundIndex, 1, item)
             }
+        },
+
+        openRegistro(item) {
+            this.$router.push({ name: 'enfermeria.kardex.resumen', params: { id: item.IdKardex } })
         },
     }
 }

@@ -10,7 +10,7 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
-                <v-row>
+                <v-row dense>
                     <!-- FechaApertura -->
                     <v-col cols="12">
                         <v-text-field dense outlined type="datetime-local" label="FechaApertura"

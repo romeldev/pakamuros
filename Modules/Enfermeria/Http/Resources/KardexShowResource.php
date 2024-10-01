@@ -15,29 +15,29 @@ class KardexShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdKardex' => $this->IdKardex,
-            'IdAtencion' => $this->IdAtencion,
-            'IdEmpleado' => $this->IdEmpleado,
-            'IdServicio' => $this->IdServicio,
-            'SecuenciaEstancia' => $this->SecuenciaEstancia,
-            'Fecha' => $this->Fecha,
+            'IdKardex'              => $this->IdKardex,
+            'IdAtencion'            => $this->IdAtencion,
+            'IdEmpleado'            => $this->IdEmpleado,
+            'IdServicio'            => $this->IdServicio,
+            'SecuenciaEstancia'     => $this->SecuenciaEstancia,
+            'Fecha'                 => $this->Fecha,
+            'IdServicio'            => $this->Estancia->IdServicio,
+            'Servicio'              => $this->Estancia->Servicio->Nombre,
+            'Empleado'              => $this->Empleado->ApellidosNombres,
+            'FechaRegistro'         => $this->FechaRegistro,
+            'FechaApertura'         => $this->FechaApertura,
+            'FechaCierre'           => $this->FechaCierre,
 
-            'IdServicio' => $this->Estancia->IdServicio,
-            'Servicio' => $this->Estancia->Servicio->Nombre,
-            'Empleado' => $this->Empleado->ApellidosNombres,
-
-            'Fechas' => $this->KardexFechas,
-            'Detalles' => $this->KardexDetalles->map(function($kardexRegistro) {
-                return [
-                    'IdKardexDetalle' => $kardexRegistro->IdKardexDetalle,
-                    'IdProducto' => $kardexRegistro->IdProducto,
-                    'NombreProducto' => $kardexRegistro->Producto->Nombre,
-                    'Via' => $kardexRegistro->Via->Descripcion,
-                    'Dosis' => (int) $kardexRegistro->Dosis->NumeroDosis,
-                    'Frecuencia' => $kardexRegistro->Frecuencia,
-                ];
-            }),
-            'Registros' => $this->KardexRegistros
+            // 'Detalles' => $this->KardexDetalles->map(function($kardexRegistro) {
+            //     return [
+            //         'IdKardexDetalle' => $kardexRegistro->IdKardexDetalle,
+            //         'IdProducto' => $kardexRegistro->IdProducto,
+            //         'NombreProducto' => $kardexRegistro->Producto->Nombre,
+            //         'Via' => $kardexRegistro->Via->Descripcion,
+            //         'Dosis' => (int) $kardexRegistro->Dosis->NumeroDosis,
+            //         'Frecuencia' => $kardexRegistro->Frecuencia,
+            //     ];
+            // }),
         ];
     }
 }

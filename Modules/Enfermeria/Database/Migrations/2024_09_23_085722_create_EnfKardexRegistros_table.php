@@ -16,13 +16,14 @@ class CreateEnfKardexRegistrosTable extends Migration
         Schema::create('EnfKardexRegistros', function (Blueprint $table) {
             $table->id('IdRegistro');
             $table->unsignedBigInteger('IdKardex');
-            $table->string('TipoRecurso');
-            $table->unsignedBigInteger('IdRecurso');
-            $table->unsignedBigInteger('IdItem');
-            $table->unsignedBigInteger('IdEmpleado');
-            $table->dateTime('Fecha');
-            $table->time('Hora');
-            $table->integer('Cantidad');
+            $table->integer('Edad');
+            $table->float('Peso')->nullable();
+            $table->unsignedInteger('IdFuenteFinanciamiento');
+            $table->unsignedInteger('IdTipoFinanciamiento');
+            $table->string('CodigoAsegurado')->nullable();
+            $table->longText('Diagnosticos')->nullable();
+            $table->string('GradoDependencia')->nullable();
+            $table->longText('Dieta')->nullable();
         });
     }
 
