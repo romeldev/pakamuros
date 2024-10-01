@@ -126,9 +126,10 @@ class RegenerarController extends Controller
                     $join->on('FMD.MovNumero', '=', 'FM.movNumero');
                     $join->on('FMD.MovTipo', '=', 'FM.movTipo');
                 })
+                ->join('FactCatalogoBienesInsumos as cat', 'FMD.idProducto', '=', 'cat.idProducto')
                 ->where('FM.idAlmacenDestino', $idAlmacen)
-                ->selectRaw('FMD.idProducto, FMD.IdTipoSalidaBienInsumo')
-                ->groupByRaw("FMD.idProducto, FMD.IdTipoSalidaBienInsumo");
+                ->selectRaw('FMD.idProducto, FMD.IdTipoSalidaBienInsumo, cat.Codigo, cat.Nombre')
+                ->groupByRaw("FMD.idProducto, FMD.IdTipoSalidaBienInsumo, cat.Codigo, cat.Nombre");
 
             isset($IdProducto) && $query->where('FMD.idProducto', $IdProducto);
             $productos = collect();
@@ -328,7 +329,7 @@ class RegenerarController extends Controller
                 $detail->Procesando = false;
                 $detail->IdEmpleado = $IdEmpleado;
                 $detail->save();
-                event(new RegenerarEvent($registro, 'A', $total, $nroItem));
+                event(new RegenerarEvent($registro, 'A', $total, $nroItem, $producto['Nombre']));
             }
         }
         event(new RegenerarEvent($registro, 'F', 100, 100));
