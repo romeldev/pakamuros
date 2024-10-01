@@ -190,9 +190,9 @@ export default {
                 case 2:
                     let precioC = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
                     let precioD = precioC + (precioC * 0.125);  // Realiza el cálculo
-                    this.form.PrecioDistribucion = precioD.toFixed(2);  // Redondea a 2 decimales
+                    this.form.PrecioDistribucion = precioD.toFixed(4);  // Redondea a 2 decimales
 
-                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(2)
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
                     // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
                     // let precioV = precioD + (precioD * 0.125);
                     // this.form.PrecioVenta = precioV.toFixed(2);
@@ -201,11 +201,11 @@ export default {
                 case 3:
                     let precioCo = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
                     let precioDi = precioCo + (precioCo * 0.125);  // Realiza el cálculo
-                    this.form.PrecioDistribucion = precioDi.toFixed(2);  // Redondea a 2 decimales
-                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(2)
+                    this.form.PrecioDistribucion = precioDi.toFixed(4);  // Redondea a 2 decimales
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
                     // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
                     let precioVe = precioDi + (precioDi * 0.125);
-                    this.form.PrecioVenta = precioVe.toFixed(2);
+                    this.form.PrecioVenta = precioVe.toFixed(4);
                     break;
                 case 4:
                     // let precioCom = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
@@ -225,13 +225,13 @@ export default {
                 case 1:
                     let precioCompra = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
                     let precioDistribucion = precioCompra + (precioCompra * 0.125);  // Realiza el cálculo
-                    this.form.PrecioDistribucion = precioDistribucion.toFixed(2);  // Redondea a 2 decimales
+                    this.form.PrecioDistribucion = precioDistribucion.toFixed(4);  // Redondea a 2 decimales
 
-                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(2)
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
 
                     // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
                     let precioVent = precioDistribucion + (precioDistribucion * 0.125);
-                    this.form.PrecioVenta = precioVent.toFixed(2);
+                    this.form.PrecioVenta = precioVent.toFixed(4);
                     break;
                 default:
                     break;
