@@ -129,8 +129,7 @@ export default {
 
             programacion: null,
             item: null,
-            estadoModal: false,
-            estadoCupo: false, // maneja estado cupo si fue liberado
+            action: false, // si es falso no se llego a registrar la accion y libera el cupo | si es true se llego a realizar la accion y el cupo se libera desde el mismo registro
 
         }
     },
@@ -142,7 +141,8 @@ export default {
     methods: {
 
         async handleBeforeUnload(event) {
-            if(!this.estadoCupo && this.item) await this.ocuparLiberarCupo(this.item,'cerrar')
+            
+            if(!this.action && this.item) await this.ocuparLiberarCupo(this.item,'cerrar')
             Echo.leave("cita");
             Echo.leave("cupo");
         },
@@ -186,7 +186,7 @@ export default {
         async open(programacion, item) {
             this.programacion = programacion
             this.item = item
-            this.estadoModal = false
+            this.action = false
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -194,21 +194,20 @@ export default {
 
         async close() {
    
-            if(!this.estadoModal)  await this.ocuparLiberarCupo(this.item,'cerrar')
+            if(!this.action)  await this.ocuparLiberarCupo(this.item,'cerrar')
             this.form.clear()
             this.form.reset()
             this.dialog = false
             this.items = []
             this.page = 1
             this.pageCount = 0
-            this.estadoCupo = true
         },
         async ocuparLiberarCupo(item,action){
             try {
                 await axios.post(`/externa/admisiones/evento/message`,{
                     ...item, 'action':action
                 })
-                this.estadoModal = true
+                this.action = true
             } catch (error) {
                 console.error(error)
                 this.$toast("error", error.message);
@@ -225,7 +224,7 @@ export default {
                     cupo: this.item
                 })
   
-                this.estadoModal = true // para que al momento del close() no llame a await this.ocuparLiberarCupo(this.item,'cerrar')
+                this.action = true // para que al momento del close() no llame a await this.ocuparLiberarCupo(this.item,'cerrar')
                 this.close()
                 
             } catch (error) {

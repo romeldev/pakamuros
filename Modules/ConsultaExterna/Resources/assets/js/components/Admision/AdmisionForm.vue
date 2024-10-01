@@ -917,8 +917,8 @@ export default {
 
     methods: {
 
-        async handleBeforeUnload(event) {
-            if(!this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
+        async handleBeforeUnload(event) {           
+            if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
             Echo.leave("cita");
             Echo.leave("cupo");
         },
@@ -1059,6 +1059,7 @@ export default {
             this.dialog = true
             this.action = action
             this.itemAux = item
+            this.estadoCupo = true
 
 
             if(action=='create') {
@@ -1109,7 +1110,7 @@ export default {
             this.form.reset()
             this.dialog = false
             this.historial = []
-            this.estadoCupo = true
+            this.estadoCupo = false
         },
 
         async getHistorial(IdPaciente) {

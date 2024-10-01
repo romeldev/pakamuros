@@ -496,7 +496,7 @@ export default {
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
-                    let esmasculino = paciente.Sexo === 'Masculino';
+                    let esmasculino = this.paciente.Sexo === 'Masculino';
                
 
                     this.filtrar_elementos_sexo(esmasculino)
