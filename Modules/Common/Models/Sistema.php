@@ -152,6 +152,15 @@ class Sistema extends ModelSIGH {
         $this->updateValue('ARFSIS.PKOC_URL', $request->PkocUrl);
     }
 
+    public function saveDiabetes($request)
+    {
+        $this->updateValue('CDC_DIABETES.ClientId', $request->ClientId);
+        $this->updateValue('CDC_DIABETES.ClientSecret', $request->ClientSecret);
+        $this->updateValue('CDC_DIABETES.GrantType', $request->GrantType);
+        $this->updateValue('CDC_DIABETES.UrlAuth', $request->UrlAuth);
+        $this->updateValue('CDC_DIABETES.UrlService', $request->UrlService);
+    }
+
     public function saveMigraciones($request)
     {
         $this->updateValue('MIGRACIONES.URL', $request->Url);
@@ -200,7 +209,7 @@ class Sistema extends ModelSIGH {
             'Clave' => $this->getValue('CONSULTA_SIS.CLAVE'),
         ];
     }
-    
+
     public function getFacturacionAttribute()
     {
         return (object)[
@@ -254,6 +263,17 @@ class Sistema extends ModelSIGH {
             'Activo' => $this->getValue('ARFSIS.ACTIVO'),
             'PkocActivo' => $this->getValue('ARFSIS.PKOC_ACTIVO'),
             'PkocUrl' => $this->getValue('ARFSIS.PKOC_URL'),
+        ];
+    }
+
+    public function getDiabetesAttribute()
+    {
+        return (object)[
+            'ClientId' => $this->getValue('CDC_DIABETES.ClientId'),
+            'ClientSecret' => $this->getValue('CDC_DIABETES.ClientSecret'),
+            'GrantType' => $this->getValue('CDC_DIABETES.GrantType'),
+            'UrlAuth' => $this->getValue('CDC_DIABETES.UrlAuth'),
+            'UrlService' => $this->getValue('CDC_DIABETES.UrlService'),
         ];
     }
 

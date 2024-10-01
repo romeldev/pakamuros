@@ -25,7 +25,7 @@
         <template #prependIcon>
           <!-- <VueIcon :icon="grupo.icon"></VueIcon> -->
           <!-- <VueIcon :icon="grupo.icon" class="embossed-icon"></VueIcon>-->
-          <VueIcon :icon="grupo.icon" style="margin: 5px; color: #fff;  "></VueIcon>
+          <VueIcon :icon="grupo.icon" style="margin: 5px; color: #fff;  "></VueIcon> <!-- iconos de cada modulo -->
         </template>
         <template v-slot:activator>
           <v-list-item-content>
@@ -44,7 +44,7 @@
           <v-list-item-action style="display: flex; align-items: center; padding: 0;">
             <VueIcon :icon="item.icon"
               style="color: #fff; width: 16px; margin-right: 2px; line-height: 1; font-size: 0.80rem; position: relative; top: 6px;">
-            </VueIcon>
+            </VueIcon> <!-- Icono de cada item del submodulos -->
             <span style="font-family: 'Roboto', sans-serif; font-size: 0.80rem; line-height: 1;">{{ item.text }}</span>
           </v-list-item-action>
 

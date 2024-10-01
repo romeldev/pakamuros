@@ -25,7 +25,8 @@ class CajaCajaRequest extends FormRequest
 
         $rules = [
             'Codigo' => 'required|string|unique:sigh.CajaCaja,Codigo,'.$id.',IdCaja',
-            'Descripcion' => 'required|string|unique:sigh.CajaCaja,Descripcion,'.$id.',IdCaja',
+            'Descripcion' => 'required|string',
+            // |unique:sigh.CajaCaja,Descripcion,'.$id.',IdCaja',
 
             'loginPC' => 'nullable|string',
             'ImpresoraDefault' => 'nullable|string',

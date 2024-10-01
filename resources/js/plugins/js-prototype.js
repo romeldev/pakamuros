@@ -119,6 +119,18 @@ Object.defineProperty(Object.prototype, 'inner_assign', {
     }
 });
 
+Object.defineProperty(Object.prototype, 'fill', {
+    value: function (needle) {
+        var that = this;
+        Object.keys(that).map(function (key, index) {
+            if (key in needle) {
+                that[key] = needle[key];
+            }
+        });
+        return that;
+    }
+});
+
 /**CONVERT ARRAY INTO NEW MAP */
 Object.defineProperty(Array.prototype, 'intoMap', {
     value: function () {
