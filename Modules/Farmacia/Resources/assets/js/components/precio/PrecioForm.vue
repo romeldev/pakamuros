@@ -15,8 +15,14 @@
                     </v-select>
                 </v-col>
                 <v-col cols="12" v-if="action === 'create'">
+                    
+                    <!-- <v-autocomplete style="width: 100%;" label="Catálogo Insumos" v-model="form.idProducto"
+                    :items="items" item-text="Nombre" item-value="Nombre" return-object :filter="customFilter"
+                    @keyup.enter="querySearch($event.target.value)">
+                    </v-autocomplete> -->
+
                     <v-autocomplete style="width: 100%;" label="Catálogo Insumos" v-model="form.idProducto"
-                        :items="items" item-text="Nombre" item-value="Nombre" return-object :filter="customFilter"
+                        :items="items" item-text="NombreCodigo" item-value="NombreCodigo" return-object :filter="customFilter"
                         @keyup.enter="querySearch($event.target.value)">
                     </v-autocomplete>
                 </v-col>
@@ -136,7 +142,11 @@ export default {
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
         customFilter(item, queryText, itemText) {
+            console.log("a",queryText);
             const query = queryText.toLowerCase();
+
+
+   
             // Filtra si coincide con el nombre o el código
             return item.Nombre.toLowerCase().includes(query) || item.Codigo.toLowerCase().includes(query);
         },

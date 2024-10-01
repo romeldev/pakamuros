@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 class farmHistPrecio extends ModelSIGH
 {
     protected $table = 'farmHistPrecio';
+    protected $primaryKey = 'idHistPrecio';
 
     protected $fillable = [
         'idHistPrecio',
