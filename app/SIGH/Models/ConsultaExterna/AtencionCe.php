@@ -5,6 +5,7 @@ namespace App\SIGH\Models\ConsultaExterna;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\ModelEXT;
 use App\SIGH\Models\Common\Paciente;
+use Modules\Common\Models\Empleado;
 
 class AtencionCe extends ModelEXT {
 
@@ -51,6 +52,8 @@ class AtencionCe extends ModelEXT {
         'CondicionMaterna',
         'TriajePab',
 
+        'IdEmpleadoAutoriza',
+
     ];
 
     protected $casts = [
@@ -60,6 +63,8 @@ class AtencionCe extends ModelEXT {
         'CitaFechaAtencion' => 'datetime',
         'TriajeFecha' => 'datetime',
         'TriajeFechaRegistro' => 'datetime',
+
+        'IdEmpleadoAutoriza'=> 'integer',
     ];
 
     public function getCitaMotivoJsonAttribute()
@@ -101,6 +106,11 @@ class AtencionCe extends ModelEXT {
         if( $this->TriajePeso && $this->TriajeTalla){
             return number_format($this->TriajePeso / (($this->TriajeTalla / 100) ** 2), 2);
         }
+    }
+
+    public function empleadoAutoriza()
+    {
+        return $this->belongsTo(Empleado::class, 'IdEmpleadoAutoriza', 'IdEmpleado')->withDefault();
     }
 
     public function saveTriaje($request)

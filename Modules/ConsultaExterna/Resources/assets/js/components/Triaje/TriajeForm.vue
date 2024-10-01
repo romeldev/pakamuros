@@ -34,7 +34,7 @@
 
                         <InfoFiliacion class="mt-3"
                             ref="InfoFiliacion"
-                            v-if="esAtencionSis"
+                            v-if="esAtencionSis || form.TieneSis"
                             :loading="loadingFiliacion"   
                         />
                         <span class="text-caption red--text pl-3"
@@ -191,19 +191,34 @@
                                     :error-messages="form.errors.get('Fecha')"
                                 ></v-text-field>
                             </v-col>
+                            <v-col cols="12" v-if="(form.TieneSis && esAtencionSoat) || tieneEmpleadoAutoriza">
+                                <CBuscadorEmpleado @selected="selected"
+                                    ref="BuscadorEmpleado" 
+                                    label="Autorizado Por" 
+                                    :empleado="empleadoAutoriza"
+                                    :error="form.errors.has('IdEmpleadoAutoriza')"
+                                    :error-messages="form.errors.get('IdEmpleadoAutoriza')"  />
+                            </v-col>
                         </v-row>
+                    </v-col>
+                </v-row>
+                <v-row>
+                    <v-col cols="12" class="py-0" v-if="!mismoFinanciamiento && !actionSoat">
+                        <v-alert dense outlined color="warning" icon="mdi-alert">
+                            {{ message }}
+                        </v-alert>
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-alert dense outlined type="error" v-if="_faltaPagarConsulta" icon="mdi-cash-clock">
+                <v-alert dense outlined type="error" v-if="_faltaPagarConsulta && !form.TieneSis && !loadingFiliacion" icon="mdi-cash-clock">
                     El paciente es particular, no pagó consulta médica
                 </v-alert>
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
-                    v-if="action=='create'"
+                    v-if="(action=='create' && mismoFinanciamiento && !actionSoat)"
                     :loading="saving"
                     :disabled="loadingForm && loadingFiliacion"
                 >Guardar</v-btn>
@@ -220,6 +235,7 @@
                     :disabled="loadingForm"
                 >Eliminar</v-btn>
             </v-card-actions>
+            <ConfirmSoat ref="ConfirmSoat" @value="valueConfirmSoat" />
         </v-card>
     </v-dialog>
 </template>
@@ -228,7 +244,7 @@
 import BuscarCuenta from './BuscarCuenta.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAtencion from './InfoAtencion.vue'
-
+import ConfirmSoat from './ConfirmSoat.vue'
 
 
 
@@ -239,6 +255,7 @@ export default {
         InfoPaciente,
         BuscarCuenta,
         InfoAtencion,
+        ConfirmSoat,
     },
 
     data() {
@@ -266,6 +283,9 @@ export default {
                 IdCondicionMaterna: null,
                 EsGestante: null,
                 Pab: null,
+
+                TieneSis: false, // validacion sis
+                IdEmpleadoAutoriza: null, // validacion sis
              
                 
 
@@ -299,6 +319,13 @@ export default {
             loadingAtencion: false,
 
             loadingFiliacion: false,
+
+             // validacion sis
+            mismoFinanciamiento: true,
+            message: null,
+            actionSoat: false,
+            empleadoAutoriza: [],
+            tieneEmpleadoAutoriza: false,
         }
     },
 
@@ -383,6 +410,10 @@ export default {
                 && this.atencion?.GeneraPago===true
                 && this.atencion?.OrdenPago?.EstadoFacturacion.IdEstadoFacturacion!==4
                 && this.atencion?.CostoCeroCe===false
+        },
+
+        esAtencionSoat() {
+            return this.atencion.IdFuenteFinanciamiento == 4
         }
     },
     mounted() {
@@ -399,6 +430,12 @@ export default {
             this.form.reset()
             this.paciente = {}
             this.atencion = {}
+
+            //validacion sis
+            this.message = null
+            this.mismoFinanciamiento = true
+            this.empleadoAutoriza = []
+            this.tieneEmpleadoAutoriza = false
         },
         handleChange(value) {
       //console.log("Nuevo valor:", value);
@@ -433,7 +470,7 @@ export default {
             return item
         },
 
-        handleBuscarCuenta({atencion, paciente, triaje})
+        async handleBuscarCuenta({atencion, paciente, triaje})
         {
             this.atencion = atencion
             this.paciente = paciente
@@ -446,9 +483,30 @@ export default {
             let esmasculino = paciente.Sexo === 'Masculino';
             this.filtrar_elementos_sexo(esmasculino)
            
-            if(this.esAtencionSis){
+            /*if(this.esAtencionSis){
                 this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
-            }
+            }*/
+            if(atencion.ConsultorioConsultaSis){
+                await this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
+                if(this.form.TieneSis){
+                    if (this.atencion.IdFuenteFinanciamiento == 1) {
+                        this.mismoFinanciamiento = false
+                        this.message = 'El Paciente tiene SIS, cambiar Financiamiento'
+                        return
+                    }
+                    if(this.atencion.IdFuenteFinanciamiento == 4){
+                        this.actionSoat = true
+                        this.mismoFinanciamiento = false
+                        this.$refs.ConfirmSoat.openForm()                    
+                    }
+                }else {
+                    if (this.atencion.IdFuenteFinanciamiento == 3) {
+                        this.mismoFinanciamiento = false
+                        this.message = 'El Paciente no cuenta con SIS, cambiar Financiamiento'
+                    }
+                }
+           }
+            
         },
 
         handleClearBuscarCuenta(){
@@ -497,7 +555,18 @@ export default {
                     this.paciente = item.Paciente
 
                     let esmasculino = this.paciente.Sexo === 'Masculino';
-               
+
+                    //validacion sis 
+                    this.form.IdEmpleadoAutoriza = item.IdEmpleadoAutoriza
+                    //this.empleadoAutoriza = [item.EmpleadoAutoriza]
+                    this.tieneEmpleadoAutoriza = item.IdEmpleadoAutoriza ? true : false
+                    if (this.form.IdEmpleadoAutoriza) {
+                        this.$nextTick(() => {
+                            this.$refs.BuscadorEmpleado.findById(this.form.IdEmpleadoAutoriza)
+                        });
+                        
+                    }
+                    // fin validacion
 
                     this.filtrar_elementos_sexo(esmasculino)
 
@@ -547,7 +616,7 @@ export default {
     },
 
         closeForm(){
-            if(this.esAtencionSis){
+            if(this.esAtencionSis || this.form.TieneSis){
                 this.$refs.InfoFiliacion.clearData()
             }
 
@@ -559,6 +628,12 @@ export default {
             this.dialog = false
             this.paciente = {}
             this.atencion = {}
+
+            // validacion sis
+            this.message = null
+            this.mismoFinanciamiento = true
+            this.empleadoAutoriza = []
+            this.tieneEmpleadoAutoriza = false
         },
 
         async onSubmit() {
@@ -626,6 +701,7 @@ export default {
                 const {data} = await axios.get(`/buscar/filiacion-sis`, {params})
 
                 if(data.status) {
+                    this.form.TieneSis = true
                     const filiacion = data.filiacion
                     const item = {
                         IdSiaSis: filiacion.idSiasis,
@@ -644,13 +720,30 @@ export default {
                     })
 
                 }else{
-                    this.$toast('warning', data.error)
+                    this.$toast('warning', data.message)
                 }
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener datos de filiacion')                
             } finally {
                 this.loadingFiliacion = false
+            }
+        },
+
+        selected(IdEmpleado){
+            if (IdEmpleado) this.form.IdEmpleadoAutoriza =IdEmpleado
+            else this.form.IdEmpleadoAutoriza = null     
+        },
+
+        valueConfirmSoat(action, empleado){
+            if (action == 'ACCEPT') {              
+                this.actionSoat = false
+                this.mismoFinanciamiento = true
+                this.empleadoAutoriza = [empleado]
+                this.form.IdEmpleadoAutoriza = empleado.value
+            }else{
+                this.actionSoat = true
+                this.mismoFinanciamiento = false
             }
         }
     }
