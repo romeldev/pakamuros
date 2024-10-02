@@ -55,13 +55,13 @@ export default [
             {
                 path: "kardex",
                 name: "enfermeria.atencion.kardex",
-                component: require('@moduleEnfermeria/views/atencion/kardex').default,
+                component: require('@moduleEnfermeria/views/atencion/kardex/kardex').default,
             },
-            {
-                path: "kardex-recetas",
-                name: "enfermeria.atencion.kardex-recetas",
-                component: require('@moduleEnfermeria/views/atencion/kardex-recetas').default,
-            },
+            // {
+            //     path: "kardex-recetas",
+            //     name: "enfermeria.atencion.kardex-recetas",
+            //     component: require('@moduleEnfermeria/views/atencion/kardex-recetas').default,
+            // },
             {
                 path: "balance-hidrico",
                 name: "enfermeria.atencion.balance-hidrico",
@@ -74,7 +74,7 @@ export default [
 
     {
         path: "/spa/enfermeria/kardex/:id",
-        component: require('@moduleEnfermeria/views/atencion/KardexPanelView').default,
+        component: require('@moduleEnfermeria/views/atencion/kardex/KardexPanelView').default,
         children: [
             {
                 path: "",
@@ -84,7 +84,7 @@ export default [
             {
                 path: "resumen",
                 name: "enfermeria.kardex.resumen",
-                component: require('@moduleEnfermeria/views/atencion/KardexResumenView').default,
+                component: require('@moduleEnfermeria/views/atencion/kardex/KardexResumenView').default,
             },
         ]
     },

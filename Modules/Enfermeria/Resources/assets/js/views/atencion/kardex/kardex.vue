@@ -10,7 +10,7 @@
 </template>
 
 <script>
-import Kardex from './../../components/Kardex/Index.vue'
+import Kardex from '@moduleEnfermeria/components/Kardex/Index.vue'
 import { mapState, mapGetters } from 'vuex'
 
 export default {

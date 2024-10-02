@@ -3,6 +3,7 @@
 namespace Modules\Enfermeria\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\SIGH\Models\Common\Paciente;
 
 class KardexShowResource extends JsonResource
 {
@@ -17,6 +18,7 @@ class KardexShowResource extends JsonResource
         return [
             'IdKardex'              => $this->IdKardex,
             'IdAtencion'            => $this->IdAtencion,
+            'Atencion'              => $this->atencion(),
             'IdEmpleado'            => $this->IdEmpleado,
             'IdServicio'            => $this->IdServicio,
             'SecuenciaEstancia'     => $this->SecuenciaEstancia,
@@ -38,6 +40,27 @@ class KardexShowResource extends JsonResource
             //         'Frecuencia' => $kardexRegistro->Frecuencia,
             //     ];
             // }),
+        ];
+    }
+
+    private function atencion(){
+        $atencion = $this->Atencion;
+        return [
+            'IdCuenta' => $atencion->IdCuentaAtencion,
+            'IdCuentaAtencion' => $atencion->IdCuentaAtencion,
+            //Atencion
+            'FechaHoraIngreso' => $atencion->FechaHoraIngreso,
+            'EstadoCuenta' => $atencion->Cuenta->Estado->Descripcion,
+            'EdadText' => $atencion->EdadText,
+            'EstadoCuentaColor' => $atencion->Cuenta->Estado->Color,
+            'IdFuenteFinanciamiento' =>  $atencion->idFuenteFinanciamiento,
+            'FuenteFinanciamiento' => $atencion->FuenteFinanciamiento->Descripcion,
+            'TipoFinanciamiento' => $atencion->TipoFinanciamiento->Descripcion,
+            'ServicioIngreso' => $atencion->ServicioIngreso->Nombre,
+            'CodigoAsegurado' => $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+            'MedicoIngreso' => needle($atencion->medicoIngreso->empleado)->ApellidosNombres,
+            'IdTipoCondicionAlEstab' => $atencion->IdTipoCondicionALEstab? : Paciente::calCondEstab($atencion->IdPaciente, $atencion->FechaHoraIngreso, $atencion->IdAtencion),
+            'IdTipoCondicionAlServicio' => $atencion->IdTipoCondicionAlServicio ? : Paciente::calCondServ($atencion->IdPaciente, $atencion->FechaHoraIngreso, $atencion->IdAtencion, $this->IdServicioIngreso),
         ];
     }
 }
