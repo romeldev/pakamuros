@@ -1,14 +1,9 @@
 <template>
-    <!--div class="pa-3"-->
-      <Index
-              ref="index"
-          />
-  
-    <!--/div-->
-  </template>
+  <Index ref="index" />
+</template>
   
   <script>
-  import Index from '../components/seguimiento/Index.vue'
+  import Index from '../components/seguimiento/SeguimientoForm.vue'
   
   export default {
       components:{
