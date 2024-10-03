@@ -2,36 +2,37 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
-use App\Models\Configuracion\SubclasificacionDiagnostico;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Empleado;
-use App\SIGH\Models\Common\Medico;
-use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
-use App\SIGH\Models\Maestra\Edad;
-use App\SIGH\Models\Maestra\Especialidad;
-use App\SIGH\Models\Maestra\FuenteFinanciamiento;
-use App\SIGH\Models\Maestra\OrigenAtencion;
-use App\SIGH\Models\Maestra\SubClasificacionDx;
-use App\SIGH\Models\Maestra\TipoReferencia;
-use App\SIGH\Models\Maestra\TipoServicio;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Common\Medico;
 use Illuminate\Routing\Controller;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Support\Facades\Validator;
-use Modules\ConsultaExterna\Http\Resources\CitaProgramacionMedicaResource;
 use Modules\ConsultaExterna\Models\HisLab;
+use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\TipoReferencia;
+use Modules\Programacion\Models\Consultorio;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
-use Modules\ConsultaExterna\Models\Odonto\NivelConsAzucar;
-use Modules\ConsultaExterna\Models\Odonto\NivelEstadoHigiene;
-use Modules\ConsultaExterna\Models\Odonto\NivelExpCaries;
-use Modules\ConsultaExterna\Models\Odonto\NivelRiesgoCaries;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
-use Modules\ConsultaExterna\Models\Odonto\PlantillaIndHigOralSimp;
+use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use App\Models\Configuracion\SubclasificacionDiagnostico;
+use Modules\ConsultaExterna\Models\Odonto\NivelExpCaries;
+use Modules\ConsultaExterna\Models\Odonto\NivelConsAzucar;
+use Modules\ConsultaExterna\Models\Odonto\NivelRiesgoCaries;
 use Modules\ConsultaExterna\Models\Odonto\TipoSeccionDental;
-use Modules\SISPRO\Models\Maestra\CondicionMaterna;
+use Modules\ConsultaExterna\Models\Odonto\NivelEstadoHigiene;
+use Modules\ConsultaExterna\Models\Odonto\PlantillaIndHigOralSimp;
+use Modules\ConsultaExterna\Http\Resources\CitaProgramacionMedicaResource;
 
 class CommonController extends Controller
 {
@@ -355,5 +356,11 @@ class CommonController extends Controller
     public function getMetaLabList(){
         $meta['hisLab']       = HisLab::where('Estado','1')->displaySelect();
         return response()->json($meta);
+    }
+    public function getMetaReporteCitas($request){
+        // $data['departamentos'] = DepartamentoHospital::displaySelect();
+        $data['especialidades']= Especialidad::displaySelect();
+        $data['servicios']= Consultorio::DisplaySelectPc();
+        return response()->json($data);
     }
 }
