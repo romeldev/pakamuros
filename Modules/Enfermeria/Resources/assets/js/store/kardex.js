@@ -4,7 +4,10 @@ export default {
         meta: new Object(),
         loaded: false,
         dataOriginal: null,
-        form: new Form({}),
+        form: new Form({
+            Atencion: new Object(),
+            Paciente: new Object(),
+        }),
     }),
     getters: {
         altered: state => {

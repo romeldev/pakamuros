@@ -12,57 +12,49 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="150">Establecimiento</th>
-                        <td>{{ seguimiento.EESS }}</td>
-                    </tr>
-                    <tr>
                         <th>Historia Clinica</th>
-                        <td>{{ seguimiento.NroDocumento }}</td>
+                        <td>{{ paciente.NroDocumento }}</td>
                     </tr>
                     <tr>
                         <th>N°Archivo</th>
-                        <td>{{ seguimiento.NroHistoriaClinica }}</td>
+                        <td>{{ paciente.NroHistoriaClinica }}</td>
                     </tr>
                     <tr>
                         <th>Sexo</th>
-                        <td>{{ seguimiento.Sexo }}</td>
+                        <td>{{ paciente.Sexo }}</td>
                     </tr>
                     <tr>
                         <th>Fecha Nacimiento</th>
                         <td>
-                            {{ seguimiento.FechaNacimiento | moment('DD/MM/YYYY') }}
+                            {{ paciente.FechaNacimiento | moment('DD/MM/YYYY') }}
                             (<span v-html="atencion.EdadText"></span>)
                         </td>
                     </tr>
                     <tr>
                         <th>Telefono</th>
-                        <td>{{ seguimiento.Telefono }}</td>
-                    </tr>
-                    <tr>
-                        <th>Telefono Acompañante</th>
-                        <td>{{ seguimiento.TelefonoAcompanante }}</td>
+                        <td>{{ paciente.Telefono }}</td>
                     </tr>
                     <tr>
                         <th>Grado Instrucción</th>
-                        <td>{{ seguimiento.GradoInstruccion }}</td>
+                        <td>{{ paciente.GradoInstruccion }}</td>
                     </tr>
                     <tr>
-                        <th>{{ seguimiento.DocIdentidad }}</th>
-                        <td>{{ seguimiento.NroDocumento }}</td>
+                        <th>{{ paciente.DocIdentidad }}</th>
+                        <td>{{ paciente.NroDocumento }}</td>
                     </tr>
                     <tr>
                         <th>Ubigeo</th>
                         <td>
-                            <span v-html="seguimiento.Pais"></span>/
-                            <span v-html="seguimiento.Departamento"></span>/
-                            <span v-html="seguimiento.Provincia"></span>/
-                            <span v-html="seguimiento.Distrito"></span>/
-                            <span v-html="seguimiento.Direccion"></span>
+                            <span v-html="paciente.Pais"></span>/
+                            <span v-html="paciente.Departamento"></span>/
+                            <span v-html="paciente.Provincia"></span>/
+                            <span v-html="paciente.Distrito"></span>/
+                            <span v-html="paciente.Direccion"></span>
                         </td>
                     </tr>
                     <tr>
                         <th>Seguro</th>
-                        <td><span v-if="seguimiento.Asegurado == 1" v-html="seguimiento.TipoSeguro"></span></td>
+                        <td><span v-html="atencion.CodigoAsegurado"></span></td>
                     </tr>
 
                 </tbody>
@@ -79,10 +71,10 @@ export default {
     }),
     computed: {
         ...mapState({
-            registro: state => state.epidemio.diabetes.form || {}
+            registro: state => state.enfermeria.kardex.form || {}
         }),
-        seguimiento() {
-            return this.registro.Seguimiento || {}
+        paciente() {
+            return this.registro.Paciente || {}
         },
         atencion() {
             return this.registro.Atencion || {}

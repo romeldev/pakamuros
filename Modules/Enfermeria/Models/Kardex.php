@@ -8,7 +8,8 @@ use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Atencion;
 
-class Kardex extends ModelBase {
+class Kardex extends ModelBase
+{
 
     use \Awobaz\Compoships\Compoships;
     protected $table = 'EnfKardex';
@@ -45,15 +46,24 @@ class Kardex extends ModelBase {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
     }
 
+    public function registro()
+    {
+        return $this->hasOne(KardexRegistro::class, 'IdKardex', 'IdKardex')->withDefault();
+    }
+
     public function estancia()
     {
-        return $this->belongsTo(Estancia::class, 'IdAtencion', 'IdAtencion',
-            [ 'IdAtencion', 'Secuencia' ],
-            [ 'IdAtencion', 'Secuencia' ],
+        return $this->belongsTo(
+            Estancia::class,
+            'IdAtencion',
+            'IdAtencion',
+            ['IdAtencion', 'Secuencia'],
+            ['IdAtencion', 'Secuencia'],
         );
     }
 
-    public function atencion(){
+    public function atencion()
+    {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
     }
 
@@ -74,4 +84,3 @@ class Kardex extends ModelBase {
         return $this->delete();
     }
 }
-

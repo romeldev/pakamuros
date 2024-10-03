@@ -48,7 +48,7 @@ class KardexController extends Controller
 
     public function show(Kardex $kardex)
     {
-        return new KardexShowResource($kardex);
+        return response()->json(KardexShowResource::make($kardex));
     }
 
     public function update(KardexRequest $request, Kardex $kardex)
