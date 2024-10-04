@@ -48,7 +48,6 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('report-citas', 'ReporteCitasController@reporteCitas');
     Route::post('buscar-servicio', 'ReporteCitasController@buscarServicios');
     Route::get('reporte-citas/pdf', 'ReporteCitasController@searchReport');
-    // Route::post('reporte-citas', 'ReporteCitasController@searchReport');
 
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
     Route::put('atenciones/{atencion}/odonto/evaluacion', 'AtencionController@saveEvaluacionOdonto');

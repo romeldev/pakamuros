@@ -58,36 +58,36 @@
                                 <strong>SERVICIO: </strong>{{ $service }}
                             </td>
                             <td width="40%" class="border-bottom">
-                                <strong>MEDICO: </strong>{{ $doctor }}
+                                <strong>MÉDICO: </strong>{{ $doctor }}
                             </td>
                         </tr>
                     </table>
                     <table class="full-width examen pb-2 border-box table-breaker">
                         <thead class="border-box">
                             <tr class="border-box">
-                                <th class="border-box" width="7%" style="text-transform: uppercase;">H.C.</th> <!-- N° H.C. -->
-                                <th class="border-box" width="9%" style="text-transform: uppercase;">N° Archivo</th> <!-- N° Archivo Cliente -->
-                                <th class="border-box" width="25%" style="text-transform: uppercase;">Paciente</th> <!-- Paciente -->
-                                <th class="border-box" width="10%" style="text-transform: uppercase;">Fecha Cita</th> <!-- Fecha Cita -->
-                                <th class="border-box" width="15%" style="text-transform: uppercase;">Prof. Médico</th> <!-- PROFESION_MEDICO -->
-                                <th class="border-box" width="15%" style="text-transform: uppercase;">Nombre Médico</th> <!-- NOMBRE_MEDICO -->
-                                <th class="border-box" width="10%" style="text-transform: uppercase;">Fecha Atención</th> <!-- Fecha Atención -->
-                                <th class="border-box" width="10%" style="text-transform: uppercase;">Especialidad</th> <!-- ESPECIALIDAD -->
-                                <th class="border-box" width="10%" style="text-transform: uppercase;">Consultorio</th> <!-- CONSULTORIO -->
+                                <th class="border-box" width="7%" style="text-transform: uppercase;">H.C.</th> 
+                                <th class="border-box" width="9%" style="text-transform: uppercase;">N° Archivo</th>
+                                <th class="border-box" width="25%" style="text-transform: uppercase;">Paciente</th> 
+                                <th class="border-box" width="10%" style="text-transform: uppercase;">Fecha Cita</th> 
+                                <th class="border-box" width="15%" style="text-transform: uppercase;">Prof. Médico</th> 
+                                <th class="border-box" width="15%" style="text-transform: uppercase;">Nombre Médico</th> 
+                                <th class="border-box" width="10%" style="text-transform: uppercase;">Fecha Atención</th> 
+                                <th class="border-box" width="10%" style="text-transform: uppercase;">Especialidad</th> 
+                                <th class="border-box" width="10%" style="text-transform: uppercase;">Consultorio</th> 
                             </tr>
                         </thead>
                         <tbody class="border-box" >
                             @foreach ($citations as $hc)
                                 <tr class="border-box">
-                                    <td class="border-box" style="text-transform: capitalize;" >{{ $hc->Nº_HC }}</td> <!-- N° H.C. -->
-                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->Nº_Archivo_Cli }}</td> <!-- N° Archivo Cliente -->
-                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->Paciente }}</td> <!-- Paciente -->
-                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->Fecha_Cita }}</td> <!-- Fecha Cita -->
-                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->PROFESION_MEDICO }}</td> <!-- PROFESION_MEDICO -->
-                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->NOMBRE_MEDICO }}</td> <!-- NOMBRE_MEDICO -->
-                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->Fecha_Atencion }}</td> <!-- Fecha Atención -->
-                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->ESPECIALIDAD }}</td> <!-- ESPECIALIDAD -->
-                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->CONSULTORIO }}</td> <!-- CONSULTORIO -->
+                                    <td class="border-box" style="text-transform: capitalize;" >{{ $hc->Nº_HC }}</td> 
+                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->Nº_Archivo_Cli }}</td>
+                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->Paciente }}</td> 
+                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->Fecha_Cita }}</td> 
+                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->PROFESION_MEDICO }}</td> 
+                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->NOMBRE_MEDICO }}</td> 
+                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->Fecha_Atencion }}</td> 
+                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->ESPECIALIDAD }}</td> 
+                                    <td class="border-box" style="text-transform: capitalize;">{{ $hc->CONSULTORIO }}</td> 
                                 </tr>
                             @endforeach
                         </tbody>

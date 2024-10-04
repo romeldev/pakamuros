@@ -20,10 +20,11 @@ use App\Exports\CitasSolicitadasCallCenterExport;
 
 class ReporteCitasController extends Controller
 {
-  
-    public function getCitas($request){
-        $parametros    = [];
-        $sql = "SELECT 
+
+   public function getCitas($request)
+   {
+      $parametros    = [];
+      $sql = "SELECT 
         p.NroHistoriaClinica AS Nº_HC,
         p.NroDocumento AS Nº_Archivo_Cli,
         CONCAT(p.ApellidoPaterno, ' ', p.ApellidoMaterno, ' ', p.PrimerNombre, ' ', p.SegundoNombre, ' ', p.TercerNombre) AS Paciente,
@@ -41,74 +42,76 @@ class ReporteCitasController extends Controller
         INNER JOIN dbo.TiposEmpleado TE ON e.IdTipoEmpleado = TE.IdTipoEmpleado
         INNER JOIN Especialidades es ON c.IdEspecialidad = es.IdEspecialidad
         INNER JOIN Servicios s ON c.IdServicio = s.IdServicio ";
-        if ($request->departamentoId) {
-           $sql.= "where es.IdDepartamento = :IdDepartamento ";
-           $parametros['IdDepartamento'] = $request->departamentoId;
-        }
-        if($request->pacienteId){
-           //if($request->departamentoId) $sql.= "and pm.IdMedico = :medicoId ";
-           $sql.="and  c.IdPaciente = :IdPaciente ";
-           $parametros['IdPaciente'] = $request->pacienteId;
-        }
-        if($request->medicoId){
+      if ($request->departamentoId) {
+         $sql .= "where es.IdDepartamento = :IdDepartamento ";
+         $parametros['IdDepartamento'] = $request->departamentoId;
+      }
+      if ($request->pacienteId) {
          //if($request->departamentoId) $sql.= "and pm.IdMedico = :medicoId ";
-         $sql.="and  c.IdMedico = :IdMedico ";
+         $sql .= "and  c.IdPaciente = :IdPaciente ";
+         $parametros['IdPaciente'] = $request->pacienteId;
+      }
+      if ($request->medicoId) {
+         //if($request->departamentoId) $sql.= "and pm.IdMedico = :medicoId ";
+         $sql .= "and  c.IdMedico = :IdMedico ";
          $parametros['IdMedico'] = $request->medicoId;
       }
-        if ($request->especialidadId) {
-           $sql.= "and es.IdEspecialidad = :IdEspecialidad ";
-           $parametros['IdEspecialidad'] = $request->especialidadId;
-        }
-        if ($request->serviciosId) {
-           $sql.= "and s.IdServicio = :IdServicio ";
-           $parametros['IdServicio']=$request->serviciosId;
-        }
-        if($request->fecha_desde || $request->fecha_hasta) {
-           if ($request->fecha_desde && $request->fecha_hasta) {
-              $sql.="and convert(date,A.FechaEgreso,23) >= :desde ";
-              $sql.="and convert(date,A.FechaEgreso,23) <= :hasta ";
-              $parametros['desde'] = $request->fecha_desde;
-              $parametros['hasta'] = $request->fecha_hasta;
-           }else if($request->fecha_desde){
-              $sql.="and convert(date,A.FechaEgreso,23) >= :desde ";
-              $parametros['desde'] = $request->fecha_desde;
-           }else {
-              $sql.="and convert(date,A.FechaEgreso,23) <= :hasta ";
-              $parametros['hasta'] = $request->fecha_hasta;
-           } 
-       }
-  
-     return DB::connection("sqlsrv_sigh")->select($sql,$parametros);
-     }
-     
-     public function reporteCitas(Request $request){
-        $data =  $this->getCitas($request);
-        $porPagina = $request->itemsPerPage;
-        $totalResultados = count($data);
-        $paginaActual = $request->page;//request()->query('page', 1);
-        $indiceInicio = ($paginaActual - 1) * $porPagina;
-        $resultadosPaginados = array_slice($data, $indiceInicio, $porPagina);
-        $paginacion = new \Illuminate\Pagination\LengthAwarePaginator(
-           $resultadosPaginados, // Elementos de la página actual
-           $totalResultados,     // Número total de elementos
-           $porPagina,           // Elementos por página
-           $paginaActual,        // Página actual
-           ['path' => request()->url(), 'query' => request()->query()] // Opciones de URL
-        );
-        return $paginacion;
-     }
-     public function buscarServicios(Request $request){
+      if ($request->especialidadId) {
+         $sql .= "and es.IdEspecialidad = :IdEspecialidad ";
+         $parametros['IdEspecialidad'] = $request->especialidadId;
+      }
+      if ($request->serviciosId) {
+         $sql .= "and s.IdServicio = :IdServicio ";
+         $parametros['IdServicio'] = $request->serviciosId;
+      }
+      if ($request->fecha_desde || $request->fecha_hasta) {
+         if ($request->fecha_desde && $request->fecha_hasta) {
+            $sql .= "and convert(date,A.FechaEgreso,23) >= :desde ";
+            $sql .= "and convert(date,A.FechaEgreso,23) <= :hasta ";
+            $parametros['desde'] = $request->fecha_desde;
+            $parametros['hasta'] = $request->fecha_hasta;
+         } else if ($request->fecha_desde) {
+            $sql .= "and convert(date,A.FechaEgreso,23) >= :desde ";
+            $parametros['desde'] = $request->fecha_desde;
+         } else {
+            $sql .= "and convert(date,A.FechaEgreso,23) <= :hasta ";
+            $parametros['hasta'] = $request->fecha_hasta;
+         }
+      }
+
+      return DB::connection("sqlsrv_sigh")->select($sql, $parametros);
+   }
+
+   public function reporteCitas(Request $request)
+   {
+      $data =  $this->getCitas($request);
+      $porPagina = $request->itemsPerPage;
+      $totalResultados = count($data);
+      $paginaActual = $request->page; //request()->query('page', 1);
+      $indiceInicio = ($paginaActual - 1) * $porPagina;
+      $resultadosPaginados = array_slice($data, $indiceInicio, $porPagina);
+      $paginacion = new \Illuminate\Pagination\LengthAwarePaginator(
+         $resultadosPaginados, // Elementos de la página actual
+         $totalResultados,     // Número total de elementos
+         $porPagina,           // Elementos por página
+         $paginaActual,        // Página actual
+         ['path' => request()->url(), 'query' => request()->query()] // Opciones de URL
+      );
+      return $paginacion;
+   }
+   public function buscarServicios(Request $request)
+   {
       // return  Especialidad::when($request->data, function($q,$value){
       //                      $q->whereHas('empleado', function($q) use($value){
       //                         $q->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]); 
       //                      });
       //                })
       //                ->displaySelect();
-      return Especialidad::when($request->data, function($q, $value) {
+      return Especialidad::when($request->data, function ($q, $value) {
          $q->where('Nombre', 'LIKE', "%$value%"); // Filtra por el nombre de la especialidad
-     })
-     ->select('Nombre') // Selecciona solo el campo de nombre de la especialidad
-     ->get(); // Obtiene los resultados
+      })
+         ->select('Nombre') // Selecciona solo el campo de nombre de la especialidad
+         ->get(); // Obtiene los resultados
    }
    public function searchReport(Request $request)
    {
