@@ -37,7 +37,10 @@
                             v-if="esAtencionSis"
                             :loading="loadingFiliacion"   
                         />
-
+                        <span class="text-caption red--text pl-3"
+                            v-if="form.errors.has('Filiacion.IdSiaSis')"
+                            v-html="form.errors.get('Filiacion.IdSiaSis')"
+                        ></span><br>
                         <span class="text-caption red--text pl-3"
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
@@ -493,7 +496,7 @@ export default {
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
-                    let esmasculino = paciente.Sexo === 'Masculino';
+                    let esmasculino = this.paciente.Sexo === 'Masculino';
                
 
                     this.filtrar_elementos_sexo(esmasculino)

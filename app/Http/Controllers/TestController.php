@@ -30,7 +30,19 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        AuditoriaReniec::Agregar('PAKAMUROS SOFT -',trim(auth()->user()->DNI),deviceName(),'$UrlLocal','$ModuloLocal','DNI','$NroDocumento','$codigo_error','$resp_error','$payload');
+        $payload=[ 
+            "idApp"=>"Pakamuros",
+            "usuario"=> trim(auth()->user()->DNI), 
+            "ipUsuario"=> deviceName(), 
+            "urlAplicativo"=>'$UrlLocal', 
+            "moduloAplicativo"=> '$ModuloLocal', 
+            "tipoDocumentoConsulta"=> "DNI", 
+            "numeroDocumentoConsulta"=> '$NroDocumento', 
+            "fechaHoraConsulta"=> now()->format('d-m-Y H:i:s.v'), 
+            "respuestaConsulta"=> '$codigo_error',
+            "observaciones"=> '$resp_error'
+        ];
+        //AuditoriaReniec::Agregar('PAKAMUROS SOFT -',trim(auth()->user()->DNI),deviceName(),'$UrlLocal','$ModuloLocal','DNI','$NroDocumento','$codigo_error','$resp_error',$payload);
     
     }
 
