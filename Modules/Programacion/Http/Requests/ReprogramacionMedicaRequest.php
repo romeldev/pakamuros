@@ -75,9 +75,9 @@ class ReprogramacionMedicaRequest extends FormRequest
                 $mensaje='';
                 $errors = [];
 
-                $fechaProg  = Carbon::parse($this->programacionMedica->Fecha)->format('Y-m-d');
-                $fechaRep   = Carbon::parse($this->Fechas[0])->format('Y-m-d');
-                $validaTriaje =  $fechaRep > $fechaProg; 
+                $progFechaHoraFin =   Carbon::parse($this->programacionMedica->Fecha.' '.$this->programacionMedica->HoraFin);
+                $reproFechaHoraInicio =  Carbon::parse($this->Fechas[0].' '.$this->HoraInicio);
+                $validaTriaje = $reproFechaHoraInicio->gte($progFechaHoraFin);  // >=
                 foreach ($citas as $cita ) {
 
                     if($consumos>0) break;
