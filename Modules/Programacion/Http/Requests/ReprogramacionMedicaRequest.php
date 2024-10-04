@@ -2,13 +2,9 @@
 
 namespace Modules\Programacion\Http\Requests;
 
-use App\Models\OrdenLaboratorio;
 use Modules\Programacion\Models\ProgramacionMedica;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\Caja\Models\FactOrdenBien;
-use Modules\Farmacia\Models\FarmMovimiento;
-use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Programacion\Models\Consultorio;
 use Modules\Programacion\Models\Medico;
@@ -74,10 +70,11 @@ class ReprogramacionMedicaRequest extends FormRequest
                 $consumos = 0;
                 $mensaje='';
                 $errors = [];
-
-                $progFechaHoraFin =   Carbon::parse($this->programacionMedica->Fecha.' '.$this->programacionMedica->HoraFin);
-                $reproFechaHoraInicio =  Carbon::parse($this->Fechas[0].' '.$this->HoraInicio);
-                $validaTriaje = $reproFechaHoraInicio->gte($progFechaHoraFin);  // >=
+                
+                //dd($this->Fechas[0]);
+                $progFecha =   Carbon::parse($this->programacionMedica->Fecha)->format('Y-m-d');
+                $reproFecha =  Carbon::parse($this->Fechas[0])->format('Y-m-d');
+                $validaTriaje =  $progFecha != $reproFecha;
                 foreach ($citas as $cita ) {
 
                     if($consumos>0) break;
@@ -163,7 +160,6 @@ class ReprogramacionMedicaRequest extends FormRequest
         $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
             ->where('IdServicio', $idServcio)
             ->where('IdProgramacion', '<>', $idProgramacion)
-            ->where('IdTurno', $idTurno) // agregado
             ->get(); //agregado
 
         $programacion = $programacionExistente->first(function($prog) use($horaInicio,$horaFin){
@@ -210,7 +206,6 @@ class ReprogramacionMedicaRequest extends FormRequest
         $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
             ->where('IdMedico', $idMedico)
             ->where('IdProgramacion', '<>', $idProgramacion)
-            ->where('IdTurno', $idTurno) // agregado
             ->get(); // agreagdo
 
             $programacion = $programacionExistente->first(function($prog) use($horaInicio,$horaFin){
