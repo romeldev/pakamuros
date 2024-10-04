@@ -154,7 +154,7 @@
                     
                     <v-col cols="12" md="2" class="pb-0 pr-0">
                         <div class="d-flex justify-space-between">
-                            <v-btn color="primary" @click="onSubmit()" :loading="saving" class="mr-1" :disabled="action =='show'">
+                            <v-btn color="primary" @click="onSubmit()" :loading="saving" class="mr-1" :disabled="action =='show' || tieneAlta">
                                 <v-icon v-if="action=='create'" >mdi-plus</v-icon>
                                 <v-icon v-if="action=='edit'" >mdi-pencil</v-icon>
                             </v-btn>
@@ -185,10 +185,10 @@
                                     <v-list-item @click="clickCrud('show', item)">
                                         <v-list-item-title>Ver</v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)">
+                                    <v-list-item @click="clickCrud('edit', item)" v-if="!tieneAlta">
                                         <v-list-item-title>Editar</v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)">
+                                    <v-list-item @click="clickCrud('delete', item)" v-if="!tieneAlta">
                                         <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                                     </v-list-item>
                                 </v-list>
@@ -207,7 +207,7 @@
                             ref="Diagnosticos"
                             :form="form"
                             formKey="Diagnosticos"
-                            :readonly="action == 'show'"
+                            :readonly="action == 'show' || tieneAlta"
                         />
                         <error-message :message="form.errors.get('Diagnosticos')" class="ml-2 mt-1"></error-message>
                     </v-col>
@@ -295,6 +295,8 @@ export default {
             IdAtencion : null,
             action: null,
             tab: 0,
+
+            tieneAlta: null,
         }
     },
 
@@ -316,6 +318,7 @@ export default {
             this.action = 'create'
             this.clear()
             this.IdAtencion = data.IdAtencion
+            this.tieneAlta = data.TieneAlta
             
             if(!this.loadedMeta) await this.getMeta()
             await this.getNacimientos()

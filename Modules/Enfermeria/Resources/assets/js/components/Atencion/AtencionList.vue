@@ -85,7 +85,7 @@
                             </v-btn>
                         </template>
                         <v-list dense class="py-0">
-                            <v-list-item @click="$refs.Nacimientos.open( item )"  :disabled="item.TieneAlta"> <!-- v-if="$canItem('EstadoCuenta', 'Modificar')" -->
+                            <v-list-item @click="$refs.Nacimientos.open( item )"> <!-- v-if="$canItem('EstadoCuenta', 'Modificar')" -->
                                 <v-list-item-title>
                                     <v-icon left>mdi-human-child</v-icon>
                                     Nacimientos
