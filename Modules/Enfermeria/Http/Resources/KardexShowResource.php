@@ -30,7 +30,7 @@ class KardexShowResource extends JsonResource
             'FechaRegistro'         => $this->FechaRegistro,
             'FechaApertura'         => $this->FechaApertura,
             'FechaCierre'           => $this->FechaCierre,
-            'Registro'        => KardexRegistroResource::make($this->Registro),
+            'Registro'              => KardexRegistroResource::make($this->Registro),
 
             // 'Detalles' => $this->KardexDetalles->map(function($kardexRegistro) {
             //     return [

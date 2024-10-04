@@ -52,10 +52,6 @@
                             <span v-html="paciente.Direccion"></span>
                         </td>
                     </tr>
-                    <tr>
-                        <th>Seguro</th>
-                        <td><span v-html="atencion.CodigoAsegurado"></span></td>
-                    </tr>
 
                 </tbody>
             </template>

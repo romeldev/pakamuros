@@ -22,7 +22,7 @@ class CreateEnfKardexRegistrosTable extends Migration
             $table->unsignedInteger('IdTipoFinanciamiento');
             $table->string('CodigoAsegurado')->nullable();
             $table->longText('Diagnosticos')->nullable();
-            $table->string('GradoDependencia')->nullable();
+            $table->foreignId('IdGradoDependencia')->nullable()->references('IdGradoDependencia')->on('EnfKardexGradosDependencia');
             $table->longText('Dieta')->nullable();
         });
     }

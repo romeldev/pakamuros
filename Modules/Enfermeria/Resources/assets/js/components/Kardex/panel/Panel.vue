@@ -14,9 +14,9 @@
                         <b>{{ registro.Atencion.IdCuenta }}</b>
                     </v-chip>
 
-                    <v-icon dark>{{ registro.Seguimiento.IdSexo == 1 ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
+                    <v-icon dark>{{ registro.Paciente.IdSexo == 1 ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
 
-                    <span class="mr-3">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
+                    <span class="mr-3">{{ `${registro.Paciente.ApellidosNombres} - ${registro.Atencion.EdadText}`
                         }}</span>
 
                     <span class="mr-3">({{ registro.Atencion.TipoFinanciamiento }})</span>
@@ -62,34 +62,26 @@ import { mapActions, mapState, mapGetters } from "vuex";
 export default {
     data: () => ({
         btnNav: null,
-        canNavEpidemio: true,
         prevRoute: null,
         menusRaw: [
-            { text: 'Resumen', path: 'epi.diabetes.resumen', icon: 'mdi-card-account-details-outline' },
-            { text: 'Control', path: 'epi.diabetes.captacion', icon: 'mdi-clipboard-text-outline' },
-            { text: 'Laboratorio', path: 'epi.diabetes.laboratorio', icon: 'mdi-flask-outline' },
-            { text: 'Comorbilidades', path: 'epi.diabetes.comorbilidades', icon: 'mdi-loupe' },
-            { text: 'Complicaciones', path: 'epi.diabetes.complicaciones', icon: 'mdi-alert-outline' },
-            { text: 'Tratamiento', path: 'epi.diabetes.tratamiento', icon: 'mdi-pill' },
-            { text: 'Aprobación', path: 'epi.diabetes.aprobacion', icon: 'mdi-check-circle-outline' },
+            { text: 'Resumen', path: 'enfermeria.kardex.resumen', icon: 'mdi-card-account-details-outline' },
+            { text: 'Control', path: 'enfermeria.kardex.captacion', icon: 'mdi-clipboard-text-outline' },
+            { text: 'Laboratorio', path: 'enfermeria.kardex.laboratorio', icon: 'mdi-flask-outline' },
+            { text: 'Comorbilidades', path: 'enfermeria.kardex.comorbilidades', icon: 'mdi-loupe' },
+            { text: 'Complicaciones', path: 'enfermeria.kardex.complicaciones', icon: 'mdi-alert-outline' },
+            { text: 'Tratamiento', path: 'enfermeria.kardex.tratamiento', icon: 'mdi-pill' },
+            { text: 'Aprobación', path: 'enfermeria.kardex.aprobacion', icon: 'mdi-check-circle-outline' },
         ],
     }),
     computed: {
         ...mapState({
-            registro: state => state.epidemio.diabetes.form || [],
+            registro: state => state.enfermeria.kardex.form || [],
         }),
         ...mapGetters({
-            altered: 'epidemio/diabetes/altered',
+            altered: 'enfermeria/kardex/altered',
         }),
         menus() {
-            let esControl = this.registro.Seguimiento.EsControl;
-            if (esControl) return this.menusRaw;
-            return this.menusRaw.map(menu => {
-                if (menu.path === 'epi.diabetes.captacion') {
-                    return { ...menu, text: 'Captación' }
-                }
-                return menu;
-            });
+            return this.menusRaw
         }
     },
     beforeRouteEnter(to, from, next) {
