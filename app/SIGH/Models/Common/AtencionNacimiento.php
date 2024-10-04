@@ -37,13 +37,14 @@ class AtencionNacimiento extends ModelSIGH {
     protected $casts = [
         'IdAtencion' => 'integer',
         'IdTipoSexo' => 'integer',
-        'Talla' => 'numeric',
-        'Peso' => 'numeric',
+        'Talla' => 'decimal:2',
+        'Peso' => 'decimal:2',
         'IdCondicionRN' => 'integer',
         'IdPacienteNacido' => 'integer',
         'IdDocIdentidad' => 'integer',
         'FechaNacimiento' => 'datetime',
         'ClamplajeFecha' => 'datetime',
+        'EdadSemanas' => 'integer'
     ];
 
     public function sexo(){
