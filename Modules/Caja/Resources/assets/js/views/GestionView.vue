@@ -33,7 +33,7 @@
                             dense clearable />
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field v-model="filters.numero" label="N° Comprobante" hide-details outlined dense
+                        <v-text-field v-model="filters.numero" label="N° Comprobante" hide-details outlined dense v-mask="'############'"
                             clearable @keydown.enter="getData()" />
                     </v-col>
                     <v-col cols="12" md="2">
