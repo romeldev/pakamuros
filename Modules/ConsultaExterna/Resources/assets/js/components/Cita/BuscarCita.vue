@@ -129,16 +129,23 @@ export default {
 
             programacion: null,
             item: null,
-            estadoModal: false
+            action: false, // si es falso no se llego a registrar la accion y libera el cupo | si es true se llego a realizar la accion y el cupo se libera desde el mismo registro
 
         }
     },
 
-    mounted(){
-        //console.log('programacion::'+this.programacion);
+    created(){
+        window.addEventListener('beforeunload', this.handleBeforeUnload);
     },
 
     methods: {
+
+        async handleBeforeUnload(event) {
+            
+            if(!this.action && this.item) await this.ocuparLiberarCupo(this.item,'cerrar')
+            Echo.leave("cita");
+            Echo.leave("cupo");
+        },
         
         mostrarMensaje(item){
             let mensaje = ''
@@ -179,7 +186,7 @@ export default {
         async open(programacion, item) {
             this.programacion = programacion
             this.item = item
-            this.estadoModal = false
+            this.action = false
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -187,7 +194,7 @@ export default {
 
         async close() {
    
-            if(!this.estadoModal)  await this.lanzarEvento(this.item,'cerrar')
+            if(!this.action)  await this.ocuparLiberarCupo(this.item,'cerrar')
             this.form.clear()
             this.form.reset()
             this.dialog = false
@@ -195,12 +202,12 @@ export default {
             this.page = 1
             this.pageCount = 0
         },
-        async lanzarEvento(item,action){
+        async ocuparLiberarCupo(item,action){
             try {
                 await axios.post(`/externa/admisiones/evento/message`,{
                     ...item, 'action':action
                 })
-                this.estadoModal = true
+                this.action = true
             } catch (error) {
                 console.error(error)
                 this.$toast("error", error.message);
@@ -216,16 +223,19 @@ export default {
                     cita: cita,
                     cupo: this.item
                 })
-                if (data.message != '') {
-                    this.$toast('info', data.message)
-                    
-                }else {
-                    this.estadoModal = true // para que al momento del close() no llame a await this.lanzarEvento(this.item,'cerrar')
-                    this.close()
-                }
+  
+                this.action = true // para que al momento del close() no llame a await this.ocuparLiberarCupo(this.item,'cerrar')
+                this.close()
                 
             } catch (error) {
-                console.log(error);
+                if (error.response && error.response.status == 422) {
+                    let errors = error.response.data.errors                 
+                    this.$toast("info", errors.reprogramacion[0]);
+                }else{
+                    this.$toast("error", error.message);
+                    console.log(error);
+                }
+                
             }
         },
 

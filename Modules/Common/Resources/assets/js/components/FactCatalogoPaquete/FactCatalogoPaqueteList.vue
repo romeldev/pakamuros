@@ -17,7 +17,7 @@
 
             <v-row class="pa-3">
 
-                <v-col cols="12" sm="4">
+                <v-col cols="12" sm="3">
                     <v-text-field dense outlined
                         type="search"
                         placeholder="Codigo del Paquete"
@@ -37,8 +37,11 @@
                     ></v-text-field>
                 </v-col>
 
-                <v-col cols="12" sm="4">
-                    <v-btn class="primary right" @click="getData()">Buscar</v-btn>
+                <v-col cols="12" sm="1">
+                    <v-btn class="primary right" @click="getData()"><v-icon>mdi-magnify</v-icon>Buscar</v-btn>
+                </v-col>
+                <v-col cols="12" sm="4" class="text-right">
+                    <v-btn class="success" :loading="form.busy" @click="generateReport()"><v-icon>mdi-microsoft-excel</v-icon></v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense
@@ -117,14 +120,14 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'idFactPaquete', align: 'center', width: 80},
+                // { text: 'ID', value: 'idFactPaquete', align: 'center', width: 80},
                 { text: 'Codigo', value: 'Codigo', align: 'left' },
-                { text: 'Descripcion', value: 'Descripcion', align: 'left' },
+                { text: 'Nombre del Paquete', value: 'Descripcion', align: 'left' },
 
-                { text: 'Fecha', value: 'FechaCreacion', align: 'center'  },
+                { text: 'Fecha de Creacion', value: 'FechaCreacion', align: 'center'  },
                 // { text: 'Usuario', value: 'idUsuario', align: 'center' },
-                { text: 'Nombre', value: 'nombreUsuario', align: 'center' },
-                { text: 'PuntoCarga', value: 'nombrePuntoCarga', align: 'center' },
+                { text: 'Nombre Usuario', value: 'nombreUsuario', align: 'center' },
+                { text: 'Punto de Carga', value: 'nombrePuntoCarga', align: 'center' },
 
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
@@ -161,7 +164,9 @@ export default {
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },
-
+        generateReport() {
+            window.open(`/common/paquete/lista`,'_blank');
+        },
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
             try {

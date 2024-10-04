@@ -3,26 +3,29 @@
 namespace Modules\ArchivoClinico\Http\Resources;
 
 use App\SIGH\Models\Maestra\TipoServicio;
-use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class SeguimientoAtencionResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
+
     public function toArray($request)
     {   
-        $diagnosticoIngreso = null;
+        $diagnosticoIngreso = [];
+        $diagnosticoEgreso = [];
+        $evoluciones = [];
         
-        if (in_array($this->IdTipoServicio, [TipoServicio::CONSULTA_EXTERNA/*, TipoServicio::EMERGENCIA*/])){
-            $diagnosticoIngreso = $this->AtencionDiagnosticos->first();
+        if (in_array($this->IdTipoServicio, [TipoServicio::CONSULTA_EXTERNA])){
+            $diagnosticoIngreso = SeguimientoDiagnosticosResource::collection($this->AtencionDiagnosticos);
         }
         if(in_array($this->IdTipoServicio, [TipoServicio::HOSPITALIZACION, TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS])){
-            $diagnosticoIngreso = $this->atencionDiagnosticosIngreso()->first();
+            $diagnosticoIngreso = SeguimientoDiagnosticosResource::collection($this->AtencionDiagnosticosIngreso);
+            $diagnosticoEgreso = SeguimientoDiagnosticosResource::collection($this->AtencionDiagnosticosEgreso);
+            $evoluciones = $this->Evoluciones->map(function($evo){
+                return [
+                    'IdEvolucion' => $evo->IdEvolucion,
+                    'Diagnosticos' => SeguimientoDiagnosticosResource::collection($evo->evolucionDiagnosticos)
+                ];
+            });
         }
         return [
 
@@ -38,9 +41,9 @@ class SeguimientoAtencionResource extends JsonResource
             'ServicioIngreso'   => $this->ServicioIngreso->Nombre,
             'MedicoIngreso'     => $this->MedicoIngreso->Empleado->ApellidosNombres,
             'CitaMotivo'        => $this->AtencionCe->CitaMotivo,
-            'DiagnosticoIngreso'  => !empty($diagnosticoIngreso) ? ($diagnosticoIngreso->Diagnostico->CodigoCIE10.' '.$diagnosticoIngreso->Diagnostico->Descripcion) : '',
-            'TieneEvolucion'    => count($this->Evoluciones) > 0 ? true : false,
-
+            'DiagnosticoIngreso'  =>  $diagnosticoIngreso,
+            'DiagnosticoEgreso' => $diagnosticoEgreso,
+            'Evoluciones'     => $evoluciones,
         ];
     }
 }

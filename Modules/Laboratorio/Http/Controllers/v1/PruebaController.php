@@ -3,6 +3,7 @@
 namespace Modules\Laboratorio\Http\Controllers\v1;
 
 use App\Models\Paciente;
+use Hamcrest\Type\IsNumeric;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -23,8 +24,14 @@ class PruebaController extends Controller
                 ->whereHas('Orden', function ($q) use ($examen) {
                     $orden = $examen->Orden;
                     if ($orden->IdPaciente > 0) return $q->where('IdPaciente', $orden->IdPaciente);
-                    if (trim($orden->NroHistoriaClinica) != '') return $q->where('NroHistoriaClinica', $orden->NroHistoriaClinica);
-                    if (trim($orden->NroDocumento) != '') return $q->where('NroDocumento', $orden->NroDocumento);
+                    if (trim($orden->NroHistoriaClinica) > 0) return $q->where('NroHistoriaClinica', $orden->NroHistoriaClinica);
+                    if (trim($orden->NroDocumento) != '') {
+                        if (esEntero($orden->NroDocumento)) {
+                            return $q->whereRaw("TRY_CAST(NroDocumento AS numeric) = " . $orden->NroDocumento);
+                        } else {
+                            return $q->where('NroDocumento', $orden->NroDocumento);
+                        }
+                    }
                     if (trim($orden->ApellidosNombres) != '') return $q->where('ApellidosNombres', $orden->ApellidosNombres);
                 })
                 ->whereHas('Plantilla', function ($q) use ($examen) {

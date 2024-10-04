@@ -56,27 +56,27 @@
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
-                <template v-slot:[`item.pacienteNombre`]="{ item }">
-                    {{ item.pacienteNombre | capitalize }}
+                <template v-slot:[`item.PacienteNombre`]="{ item }">
+                    {{ item.PacienteNombre | capitalize }}
                 </template>
 
                 <template v-slot:[`item.FechaMovimiento`]="{ item }">
                     {{ $moment(item.FechaMovimiento).format('DD/MM/YYYY HH:mm') }}
                 </template>
 
-                <template v-slot:[`item.origen.Nombre`]="{ item }">
-                    {{ item.origen.Nombre | capitalize }}
+                <template v-slot:[`item.Origen.Nombre`]="{ item }">
+                    {{ item.Origen.Nombre | capitalize }}
                 </template>
 
-                <template v-slot:[`item.destino.Nombre`]="{ item }">
+                <template v-slot:[`item.Destino.Nombre`]="{ item }">
                     <td style="background-color: #dfe0e3">
-                        {{ item.destino.Nombre | capitalize }}
+                        {{ item.Destino.Nombre | capitalize }}
                     </td>
                         
                 </template>
 
-                <template v-slot:[`item.atencion`]="{ item }">
-                    {{ item.atencion?.IdCuentaAtencion}}
+                <template v-slot:[`item.Atencion`]="{ item }">
+                    {{ item.Atencion?.IdCuentaAtencion}}
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item }">
@@ -132,15 +132,15 @@ export default {
             },
 
             headers: [
-                { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
-                { text: "Nro Historia", value: "paciente.NroDocumento" },
-                { text: "Paciente", value: "pacienteNombre" },
+                { text: "Nro Archivo", value: "Paciente.NroHistoriaClinica" },
+                { text: "Nro Historia", value: "Paciente.NroDocumento" },
+                { text: "Paciente", value: "PacienteNombre" },
                 { text: "Fecha Movimiento", value: "FechaMovimiento" },
-                { text: "Origen", value: "origen.Nombre" },
-                { text: "Destino", value: "destino.Nombre" },
-                { text: "Motivo", value: "motivo.Descripcion" },
+                { text: "Origen", value: "Origen.Nombre" },
+                { text: "Destino", value: "Destino.Nombre" },
+                { text: "Motivo", value: "Motivo.Descripcion" },
                 { text: "Observación", value: "Observacion" },
-                { text: "Archivador", value: "empleadoArchivoNombres" },
+                { text: "Archivador", value: "EmpleadoArchivoNombres" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
