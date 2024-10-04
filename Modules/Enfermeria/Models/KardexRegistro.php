@@ -7,25 +7,21 @@ use App\Models\ModelBase;
 class KardexRegistro extends ModelBase {
 
     use \Awobaz\Compoships\Compoships;
-
     protected $table = 'EnfKardexRegistros';
-
     protected $primaryKey = 'IdRegistro';
-
     public $timestamps = false;
-
-    const ESTADO_SUSPENDIDO = 0;
-    const ESTADO_ACTIVO = 1;
 
     protected $fillable = [
         'IdKardex',
         'TipoRecurso',
-        'IdRecurso',
-        'IdItem',
-        'IdEmpleado',
-        'Fecha',
-        'Hora',
-        'Cantidad',
+        'Edad',
+        'Peso',
+        'IdFuenteFinanciamiento',
+        'IdTipoFinanciamiento',
+        'CodigoAsegurado',
+        'Diagnosticos',
+        'GradoDependencia',
+        'Dieta',
     ];
 
     protected $casts = [
