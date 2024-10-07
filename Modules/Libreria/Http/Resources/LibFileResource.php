@@ -27,6 +27,7 @@ class LibFileResource extends JsonResource
             'FullPath'      => $this->BasePath . '/' . $this->uuid . '.' . $this->Extension,
             'Etiquetas'     => $this->etiquetas->pluck('Nombre'),
             'EtiquetasId'   => $this->etiquetas->pluck('IdEtiqueta'),
+            'Descripcion'   => $this->Descripcion,
             //relaciones
         ];
     }
