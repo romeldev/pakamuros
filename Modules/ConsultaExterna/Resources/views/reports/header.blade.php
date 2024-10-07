@@ -16,44 +16,44 @@
     <header>
         <table width="100%">
             <tr>
-                <td width="20%" rowspan="3">
+                <td width="25%" rowspan="3">
                     @if ($logoHospital)
-                        <img src="{{ $logoHospital }}" alt="" style="width: 160px; height: 60px;">
+                        <img src="{{ $logoHospital }}" alt="" style="width: 150px; height: 60px;">
                     @endif
-                    
                 </td>
-                <td   width="80%" class="title-general text-center">
+          
+                <td   width="50%" class="title-general text-center">
                     {{$nombre}}
                 </td>
-                <td width="20%" class="sub-title text-left">
+                   <!-- Logo derecho -->
+                <td width="25%" rowspan="3" class="text-right">
+                    @if ($logoHospital)
+                        <img src="{{ $logoHospital }}" alt="Logo Derecho" style="width: 150px; height: 60px;">
+                    @endif
                 </td>
-             
-                {{-- <td width="20%" class="sub-title text-left">
-                    EDICIONnn N° 01
-
-                </td> --}}
             </tr>
             <tr>
-                <td  width="80%" class="title text-center" style="font-size: 12px;">
+                <td  width="50%" class="title text-center" style="font-size: 12px;">
                     RUC: {{$ruc}}
                 </td>
-                <td width="20%" class="sub-title text-left">
-                </td>
+                {{-- <td width="20%" class="sub-title text-left">
+                </td> --}}
                 {{-- <td width="20%" class="sub-title text-left">
                     IMPRESION N° 01
                 </td> --}}
             </tr>
             <tr>
-                <td  width="80%" class="title text-center" style="font-size: 12px;">
+                <td  width="50%" class="title text-center" style="font-size: 12px;">
                     DIRECCIÓN: {{$direccion}}
                 </td>
-                <td width="20%" class="sub-title text-left">
+                {{-- <td width="20%" class="sub-title text-left">
                 </td>
-             
+              --}}
                 {{-- <td width="20%" class="sub-title text-left">
                     IMPRESION N° 01
                 </td> --}}
             </tr>
+            
             {{-- <tr>
                 <td width="80%" class="text-center" style="font-size: 12px;">
                     REPORTE DE CITAS SOLICITADAS

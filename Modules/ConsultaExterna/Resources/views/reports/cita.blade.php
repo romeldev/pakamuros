@@ -45,10 +45,12 @@
     @endif
 
     <div class="container">
-        @foreach ($records as $date => $services)
-        <div  class="sub-title text-center">
+           <div  class="sub-title text-center">
+            <br>
             Reporte de Citas Solicitadas
         </div>
+        @foreach ($records as $date => $services)
+     
             <div class="title-general">{{ $date }}</div>
             @foreach ($services as $service => $doctors)
                 @foreach ($doctors as $doctor => $citations)
