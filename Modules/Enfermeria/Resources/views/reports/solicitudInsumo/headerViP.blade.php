@@ -16,9 +16,10 @@
             <img src="http://sgh.hospitaljaen.gob.pe/img/logo/logo.png" alt="logo" height="100px">
         </td>
         <td style="width: 50%; text-align: center;">
-            <span>{{$direccion}}</span> <br>
-            <span>TEL: {{$telefono}}</span> <br>
+            <span>{{$nombre}}</span> <br>
+            {{-- <span>TEL: {{$telefono}}</span> <br> --}}
             <span>RUC: {{ $ruc }}</span> <br>
+            <span>{{$direccion}}</span> <br>
         </td>
         <td style="width: 25%; text-align: right;">
             <img src="http://sgh.hospitaljaen.gob.pe/img/logo/logo.png" alt="logo" height="100px">

@@ -281,13 +281,13 @@ class NotaEnfermeriaController extends Controller
             $fechahoraregistro = Carbon::createFromFormat('Y-m-d H:i', $fecha . ' ' . $hora);
 
             if (empty($idnotaintervencion)) { // Crear nuevo registro
-                NotaIntervencion::create([
+                $notaIntervencion= NotaIntervencion::create([
                     'IdNota' => $idnota,
                     'FechaRegistro' => $fechahoraregistro->format('d/m/Y H:i:s'),
                     'Descripcion' => $detalle,
                 ]);
 
-                return response()->json(['msms' => 'success', 'message' => 'registrado']);
+                return response()->json(['msms' => 'success', 'message' => 'registrado','id'=>$notaIntervencion->IdNotaIntervencion]);
             } else { // Actualizar registro existente
                 $notaIntervencion = NotaIntervencion::find($idnotaintervencion);
 
@@ -319,13 +319,13 @@ class NotaEnfermeriaController extends Controller
             $fechahoraregistro = Carbon::createFromFormat('Y-m-d H:i', $fecha . ' ' . $hora);
 
             if (empty($idnotaevaluacion)) { // Crear nuevo registro
-                NotaEvaluacion::create([
+                $notaEvaluacion =  NotaEvaluacion::create([
                     'IdNota' => $idnota,
                     'Descripcion' => $detalle,
                     'FechaRegistro' => $fechahoraregistro->format('d/m/Y H:i:s'),
                 ]);
 
-                return response()->json(['msms' => 'success', 'message' => 'registrado']);
+                return response()->json(['msms' => 'success', 'message' => 'registrado', 'id'=>$notaEvaluacion->IdNotaEvalucion]);
             } else { // Actualizar registro existente
                 $notaEvaluacion = NotaEvaluacion::find($idnotaevaluacion);
 
