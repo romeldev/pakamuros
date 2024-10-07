@@ -76,7 +76,7 @@ export default {
             { text: 'Fecha', value: 'FechaApertura' },
             { text: 'Servicio', value: 'Servicio' },
             { text: 'Usuario', value: 'Empleado' },
-            { text: '', value: 'actions' },
+            { text: '', value: 'actions', width: '6rem' },
         ],
 
         items: [],

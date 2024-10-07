@@ -13,38 +13,39 @@ class KardexRegistro extends ModelBase {
 
     protected $fillable = [
         'IdKardex',
-        'TipoRecurso',
         'Edad',
+        'IdTipoEdad',
         'Peso',
         'IdFuenteFinanciamiento',
         'IdTipoFinanciamiento',
         'CodigoAsegurado',
         'Diagnosticos',
-        'GradoDependencia',
+        'IdGradoDependencia',
         'Dieta',
     ];
 
     protected $casts = [
         'IdKardex' => 'integer',
-        'IdRecurso' => 'integer',
-        'IdItem' => 'integer',
-        'IdEmpleado' => 'integer',
-        'Fecha' => 'datetime',
-        'Cantidad' => 'integer',
+        'Edad' => 'integer',
+        'IdTipoEdad' => 'integer',
+        'IdFuenteFinanciamiento' => 'integer',
+        'IdTipoFinanciamiento' => 'integer',
+        'IdGradoDependencia' => 'integer',
     ];
 
-    public function saveData($request)
+    public function saveData($data)
     {
-        $this->IdKardex = $request->IdKardex;
-        $this->TipoRecurso = $request->TipoRecurso;
-        $this->IdRecurso = $request->IdRecurso;
-        $this->IdItem = $request->IdItem;
-        $this->IdEmpleado = $request->IdEmpleado;
-        $this->Fecha = $request->Fecha;
-        $this->Hora = $request->Hora;
-        $this->Cantidad = $request->Cantidad;
+        $this->IdKardex = $data['IdKardex'];
+        $this->Edad = $data['Edad'];
+        $this->IdTipoEdad = $data['IdTipoEdad'];
+        $this->Peso = $data['Peso'];
+        $this->IdFuenteFinanciamiento = $data['IdFuenteFinanciamiento'];
+        $this->IdTipoFinanciamiento = $data['IdTipoFinanciamiento'];
+        $this->CodigoAsegurado = $data['CodigoAsegurado'];
+        $this->Diagnosticos = $data['Diagnosticos'];
+        $this->IdGradoDependencia = $data['IdGradoDependencia'];
+        $this->Dieta = $data['Dieta'];
         $this->save();
-        // dd('KardexRegistro', $this->toArray());
         return $this;
     }
 

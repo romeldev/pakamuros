@@ -67,13 +67,16 @@ class Kardex extends ModelBase
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
     }
 
-    public function saveData($request)
+    public function saveData($data)
     {
-        $this->IdAtencion = $request->IdAtencion;
-        $this->IdEmpleado = $request->IdEmpleado;
-        $this->IdServicio = $request->IdServicio;
-        $this->Secuencia = $request->Secuencia;
-        $this->FechaApertura = $request->FechaApertura;
+        $this->IdAtencion = $data['IdAtencion'];
+        $this->IdEmpleado = $data['IdEmpleado'];
+        $this->IdServicio = $data['IdServicio'];
+        $this->Secuencia = $data['Secuencia'];
+        $this->FechaApertura = $data['FechaApertura'];
+        if (!isset($this->IdKardex)) {
+            // $newRegistro['']
+        }
 
         $this->save();
         return $this;
