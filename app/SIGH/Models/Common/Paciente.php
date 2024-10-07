@@ -760,7 +760,7 @@ class Paciente extends ModelSIGH
         return $dias % 7;
     }
 
-    public function ultimaPrueba($codigo)
+    public function ultimoResultadoLab($codigo)
     {
         $cond = function ($q)  use ($codigo) {
             $q->whereHas('Plantilla', function ($q) use ($codigo) {
@@ -780,12 +780,12 @@ class Paciente extends ModelSIGH
 
     public function getGrupoSanguineoCalcAttribute()
     {
-        return $this->ultimaPrueba('86900');
+        return $this->ultimoResultadoLab('86900');
     }
 
     public function getFactorRhCalcAttribute()
     {
-        return $this->ultimaPrueba('86901');
+        return $this->ultimoResultadoLab('86901');
     }
 
 }
