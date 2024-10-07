@@ -788,14 +788,4 @@ class Paciente extends ModelSIGH
     {
         return $this->ultimaPrueba('86901');
     }
-
-    public function getGrupoSanguineoCalcAttribute()
-    {
-        return $this->ultimaPrueba('86900');
-    }
-
-    public function getFactorRhCalcAttribute()
-    {
-        return $this->ultimaPrueba('86901');
-    }
 }
