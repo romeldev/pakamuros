@@ -573,18 +573,12 @@ export default {
     },
 
     watch: {
-
-        detalle: {
-
-            handler(newVal) {
-
-                this.clearForm();
-                if (newVal.length > 0) {
-                    this.poblarDatos(newVal);
-                }
-            },
-            //deep: true,
-        },
+        detalle(newVal){
+            this.clearForm()
+            if (newVal.length > 0) {
+                this.poblarDatos(newVal)
+            }
+        }
     },
 
     computed: {
@@ -699,7 +693,7 @@ export default {
         transform: rotate(180deg);
     }
     .form-celda {
-        width: 15%;
+        width: 12%;
     }
 
     .input-cell {

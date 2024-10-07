@@ -5,7 +5,7 @@
         persistent
     >
         <v-card>
-            <v-card-title>
+            <v-card-title class="pb-0">
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
@@ -174,6 +174,12 @@
                             disable-filtering
                             disable-sort
                         >
+                        <template v-slot:[`item.FechaNacimiento`]="{ item }">
+                            {{ $moment(item.FechaNacimiento).format("DD/MM/YYYY H:mm") }}
+                        </template>
+                        <template v-slot:[`item.ClamplajeFecha`]="{ item }">
+                            {{ $moment(item.ClamplajeFecha).format("DD/MM/YYYY H:mm") }}
+                        </template>
                         <template v-slot:[`item.actions`]="{ item }" >
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
