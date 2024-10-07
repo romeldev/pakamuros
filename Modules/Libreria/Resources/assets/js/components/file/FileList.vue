@@ -39,7 +39,7 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
-                :filters="form" @dblclick="verReporte($event)">
+                :filters="form" @dblclick:row="verReporte($event)">
                 <template #Etiquetas="{ item }">
                     <div v-if="item.Etiquetas.length > 0">
                         <v-chip v-for="(etiqueta, index) in item.Etiquetas" :key="index" color="primary"
