@@ -23,15 +23,15 @@
                     <tr>
                         <th>Financiamiento</th>
                         <td>
-                            {{ registro.Atencion.FuenteFinanciamiento }}
-                            <span v-if="registro.Atencion.IdFuenteFinanciamiento == 3"
-                                v-html="registro.Atencion.CodigoAsegurado"></span>
+                            {{ registro.Registro.FuenteFinanciamiento }}
+                            <span v-if="registro.Registro.IdFuenteFinanciamiento == 3"
+                                v-html="registro.Registro.CodigoAsegurado"></span>
                         </td>
                     </tr>
                     <tr>
                         <th>Servicio</th>
                         <td>
-                            {{ registro.Atencion.ServicioIngreso }}
+                            {{ registro.Servicio }}
                         </td>
                     </tr>
                     <tr>

@@ -20,6 +20,8 @@ use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Carbon\Carbon;
 use Modules\Emergencia\Http\Resources\BuscarPacienteResource;
+use Modules\Laboratorio\Models\v1\Examen;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class Paciente extends ModelSIGH
 {
@@ -284,7 +286,7 @@ class Paciente extends ModelSIGH
 
         $model->FechaNacimiento = $data['fecha_naci'] ? Carbon::createFromFormat('d/m/Y', $data['fecha_naci']) : null;
         $model->IdTipoSexo = $data['sexo'];
-        $model->DireccionDomicilio = $data['direccion'].' '.$data['numero_direccion'];
+        $model->DireccionDomicilio = $data['direccion'] . ' ' . $data['numero_direccion'];
         $model->IdDistritoNacimiento = $distritoNacimiento ? $distritoNacimiento->IdDistrito : null;
         $model->IdDistritoDomicilio = $distritoDomicilio ? $distritoDomicilio->IdDistrito : null;
         $model->IdPaisDomicilio = Pais::PERU;
@@ -298,10 +300,11 @@ class Paciente extends ModelSIGH
         return $model;
     }
 
-    public static function fillFromMigrations($values){
+    public static function fillFromMigrations($values)
+    {
         //dd($values);
-        $datosPersonales = $values;//$values['datosPersonales'];
-    
+        $datosPersonales = $values; //$values['datosPersonales'];
+
         $model = new self();
 
         $model->IdDocIdentidad = DocIdentidad::CARNET_EXT;
@@ -319,8 +322,9 @@ class Paciente extends ModelSIGH
 
     }
 
-    public static function fillAllFromReniec($values){
-        
+    public static function fillAllFromReniec($values)
+    {
+
         $data = Paciente::fillFromReniec($values);
         $data['Nombres'] = $data->Nombres;
         $data['DepartamentoDom'] = $values['depa_domi'];
@@ -645,6 +649,11 @@ class Paciente extends ModelSIGH
         return $this->belongsTo(GradoInstruccion::class, 'IdGradoInstruccion', 'IdGradoInstruccion')->withDefault();
     }
 
+    public function examenesLab()
+    {
+        return $this->hasManyThrough(Examen::class, Orden::class, 'IdPaciente', 'IdOrdenLaboratorio', 'IdPaciente', 'IdOrdenLaboratorio');
+    }
+
     public function lastAtencionGestante()
     {
         return $this->hasOne(Atencion::class, 'IdPaciente', 'IdPaciente')
@@ -753,6 +762,31 @@ class Paciente extends ModelSIGH
         return $dias % 7;
     }
 
-    
+    public function ultimaPrueba($codigo)
+    {
+        $cond = function ($q)  use ($codigo) {
+            $q->whereHas('Plantilla', function ($q) use ($codigo) {
+                $q->where('CodigoInterno', $codigo);
+            })
+                ->whereNotNull('Resultado');
+        };
+        $examen = $this->examenesLab()
+            ->whereHas('Pruebas', $cond)
+            ->with(['Plantilla', 'Pruebas' => $cond])
+            ->orderBy('FechaCreacion', 'DESC')->first();
+        if (is_null($examen)) return null;
+        $prueba = $examen->Pruebas->first();
+        if (is_null($prueba)) return null;
+        return $prueba->Resultado ?? null;
+    }
 
+    public function getGrupoSanguineoCalcAttribute()
+    {
+        return $this->ultimaPrueba('86900');
+    }
+
+    public function getFactorRhCalcAttribute()
+    {
+        return $this->ultimaPrueba('86901');
+    }
 }

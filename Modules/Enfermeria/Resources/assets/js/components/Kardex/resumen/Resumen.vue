@@ -43,6 +43,14 @@
                         <td>{{ paciente.NroDocumento }}</td>
                     </tr>
                     <tr>
+                        <th>Grupoe Sanguineo</th>
+                        <td>{{ paciente.GrupoSanguineo }}</td>
+                    </tr>
+                    <tr>
+                        <th>Factor RH</th>
+                        <td>{{ paciente.FactorRh }}</td>
+                    </tr>
+                    <tr>
                         <th>Ubigeo</th>
                         <td>
                             <span v-html="paciente.Pais"></span>/

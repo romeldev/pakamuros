@@ -36,6 +36,10 @@ class Kardex extends ModelBase
         'FechaCierre' => 'datetime',
     ];
 
+    public function atencion(){
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function empleado()
     {
         return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado');
@@ -62,23 +66,29 @@ class Kardex extends ModelBase
         );
     }
 
-    public function atencion()
-    {
-        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
-    }
-
     public function saveData($data)
     {
+        $exits = isset($this->IdKardex);
         $this->IdAtencion = $data['IdAtencion'];
         $this->IdEmpleado = $data['IdEmpleado'];
         $this->IdServicio = $data['IdServicio'];
         $this->Secuencia = $data['Secuencia'];
         $this->FechaApertura = $data['FechaApertura'];
-        if (!isset($this->IdKardex)) {
-            // $newRegistro['']
-        }
 
         $this->save();
+        if (!$exits) {
+            $newRegistro['IdKardex'] = $this->IdKardex;
+            $newRegistro['Edad'] = $this->atencion->Edad;
+            $newRegistro['IdTipoEdad'] = $this->atencion->IdTipoEdad;
+            $newRegistro['Peso'] = $this->atencion->atencionCe->TriajePeso;
+            $newRegistro['IdFuenteFinanciamiento'] = $this->atencion->idFuenteFinanciamiento;
+            $newRegistro['IdTipoFinanciamiento'] = $this->atencion->IdFormaPago;
+            $newRegistro['CodigoAsegurado'] = $this->atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
+            $this->registro->saveData($newRegistro);
+        }
+
+        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
+
         return $this;
     }
 

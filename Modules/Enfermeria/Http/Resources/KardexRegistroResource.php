@@ -17,13 +17,19 @@ class KardexRegistroResource extends JsonResource
         return [
             'IdRegistro' => $this->IdRegistro,
             'IdKardex' => $this->IdKardex,
-            'TipoRecurso' => $this->TipoRecurso,
-            'IdRecurso' => $this->IdRecurso,
-            'IdItem' => $this->IdItem,
-            'IdEmpleado' => $this->IdEmpleado,
-            'Fecha' => $this->Fecha,
-            'Hora' => $this->Hora,
-            'Cantidad' => $this->Cantidad,
+            'Edad' => $this->Edad,
+            'IdTipoEdad' => $this->IdTipoEdad,
+            'TipoEdad' => $this->tipoEdad->Descripcion,
+            'Peso' => $this->Peso,
+            'IdFuenteFinanciamiento' => $this->IdFuenteFinanciamiento,
+            'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
+            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+            'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
+            'CodigoAsegurado' => $this->CodigoAsegurado,
+            'Diagnosticos' => $this->Diagnosticos,
+            'IdGradoDependencia' => $this->IdGradoDependencia,
+            'GradoDependencia' => $this->gradoDependencia->Descripcion,
+            'Dieta' => $this->Dieta,
         ];
     }
 }

@@ -93,6 +93,8 @@ class KardexShowResource extends JsonResource
             'Direccion' => $paciente->DireccionDomicilio,
             'Telefono' => $paciente->Telefono,
             'GradoInstruccion' => $paciente->GradoInstruccion->Descripcion,
+            'GrupoSanguineo' => $paciente->GrupoSanguineo ?? $paciente->GrupoSanguineoCalc,
+            'FactorRh' => $paciente->FactorRh ?? $paciente->FactorRhCalc,
         ];
     }
 }

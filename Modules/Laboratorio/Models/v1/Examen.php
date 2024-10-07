@@ -10,7 +10,7 @@ use DateTimeInterface;
 
 class Examen extends ModelBase
 {
-    protected $table = 'Examenes';
+    protected $table = 'SISJAEN.dbo.Examenes';
     protected $primaryKey = 'IdExamen';
     public $timestamps = false;
 
