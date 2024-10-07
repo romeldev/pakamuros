@@ -16,7 +16,8 @@ class LibFile extends ModelBase
         'Uuid',
         'BasePath',
         'Nombre',
-        'Extension'
+        'Extension',
+        'Descripcion',
     ];
 
     const BASE_PATH = "/LIBRERIA";
@@ -36,6 +37,7 @@ class LibFile extends ModelBase
             $this->BasePath = self::createFile($file, $this->Uuid);
             $this->IdUsuario = auth()->user()->IdUsuario;
         }
+        $this->Descripcion = $attributes['Descripcion'];
         $this->save();
         //check if is array
         if (isset($attributes['EtiquetasId']) && is_array($attributes['EtiquetasId'])) {

@@ -39,7 +39,7 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
-                :filters="form">
+                :filters="form" @dblclick:row="verReporte($event)">
                 <template #Etiquetas="{ item }">
                     <div v-if="item.Etiquetas.length > 0">
                         <v-chip v-for="(etiqueta, index) in item.Etiquetas" :key="index" color="primary"
@@ -108,7 +108,8 @@ export default {
         },
         verReporte(item) {
             let url = `${this.apiUrl}/${item.IdFile}?onlyview=1`;
-            this.$refs.pdfDialog.openForm(url);
+            window.open(url, '_blank');
+            // this.$refs.pdfDialog.openForm(url);
         },
         formato(item, formato = 'ticket') {
             let url = `${this.apiUrl}/${item.MovNumero}/${formato}`
