@@ -33,7 +33,7 @@
                 </td>
             </tr>
             <tr>
-                <td  width="50%" class="title text-center" style="font-size: 12px;">
+                <td  width="50%" class="title text-center" style="font-size: 10px;">
                     RUC: {{$ruc}}
                 </td>
                 {{-- <td width="20%" class="sub-title text-left">
@@ -43,7 +43,7 @@
                 </td> --}}
             </tr>
             <tr>
-                <td  width="50%" class="title text-center" style="font-size: 12px;">
+                <td  width="50%" class="title text-center" style="font-size: 10px;">
                     DIRECCIÓN: {{$direccion}}
                 </td>
                 {{-- <td width="20%" class="sub-title text-left">
