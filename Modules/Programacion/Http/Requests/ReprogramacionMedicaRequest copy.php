@@ -2,9 +2,13 @@
 
 namespace Modules\Programacion\Http\Requests;
 
+use App\Models\OrdenLaboratorio;
 use Modules\Programacion\Models\ProgramacionMedica;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Caja\Models\FactOrdenBien;
+use Modules\Farmacia\Models\FarmMovimiento;
+use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Programacion\Models\Consultorio;
 use Modules\Programacion\Models\Medico;
@@ -70,11 +74,7 @@ class ReprogramacionMedicaRequest extends FormRequest
                 $consumos = 0;
                 $mensaje='';
                 $errors = [];
-                
-                //dd($this->Fechas[0]);
-                $progFecha =   Carbon::parse($this->programacionMedica->Fecha)->format('Y-m-d');
-                $reproFecha =  Carbon::parse($this->Fechas[0])->format('Y-m-d');
-                $validaTriaje =  $progFecha != $reproFecha;
+
                 foreach ($citas as $cita ) {
 
                     if($consumos>0) break;
@@ -84,7 +84,7 @@ class ReprogramacionMedicaRequest extends FormRequest
                    // $ordenBien = FactOrdenBien::where('idCuentaAtencion', $atencion->IdCuentaAtencion)->first();
                    // $movVentas = FarmMovimientoVenta::where('idCuentaAtencion', $atencion->IdCuentaAtencion)->first();                    
                     //dd($movVentas->toArray());                    
-                    if ($validaTriaje && $atencionCe && $atencionCe->TriajeFecha) {  
+                    if ($atencionCe && $atencionCe->TriajeFecha) {  
                         $consumos = 1;                       
                         $mensaje='La cuenta '.$atencion->IdCuentaAtencion.' tiene registrado triaje';                                                
                         
@@ -123,8 +123,7 @@ class ReprogramacionMedicaRequest extends FormRequest
                          if ($this->TiempoPromedioAtencion == $this->programacionMedica->TiempoPromedioAtencion) {
                             $fechaProg=Carbon::parse($this->programacionMedica->Fecha)->format('Y-m-d');
                             $fechaHoraProg=$fechaProg.' '.$this->programacionMedica->HoraInicio. ':00';
-                            $fechaHoraFinProg = $fechaProg.' '.$this->programacionMedica->HoraFin. ':00';
-                             if (Carbon::parse($fechaHoraFinProg)->gte(Carbon::now())) { //valida mayor o igual a la fecha actual
+                             if (Carbon::parse($fechaHoraProg)->gte(Carbon::now())) { //valida mayor o igual a la fecha actual
                                  foreach ($this->Fechas as $key => $fecha) {
                                      $consultorioProgramado = $this->consultorioProgramado($fecha, $this->HoraInicio, $this->HoraFin, $this->IdServicio, $this->IdProgramacion, $this->IdTurno);
                                      $medicoProgramado = $this->medicoProgramado($fecha, $this->HoraInicio, $this->HoraFin, $this->IdMedico, $this->IdProgramacion, $this->IdTurno);
@@ -160,17 +159,7 @@ class ReprogramacionMedicaRequest extends FormRequest
         $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
             ->where('IdServicio', $idServcio)
             ->where('IdProgramacion', '<>', $idProgramacion)
-            ->get(); //agregado
-
-        $programacion = $programacionExistente->first(function($prog) use($horaInicio,$horaFin){
-            $progInicio    = Carbon::parse($prog->HoraInicio);
-            $progFin       = Carbon::parse($prog->HoraFin);
-            return $horaInicio->between($progInicio, $progFin->addMinutes(-1)) || $horaFin->between($progInicio->addMinutes(1), $progFin)
-            || $progInicio->between($horaInicio, $horaFin->addMinutes(-1)) || $progFin->between($horaInicio->addMinutes(1), $horaFin);
-        });
-
-        return $programacion; 
-            /*->where(
+            ->where(
                 function ($query) use ($horaInicio, $horaFin) {
                     $query->whereBetween('HoraInicio', [
                         $horaInicio->copy()->addMinute(1)->format('H:i'),
@@ -192,9 +181,9 @@ class ReprogramacionMedicaRequest extends FormRequest
                     $query->where('horaFin', $horaFin->copy()->addMinute(0)->format('H:i'));
                 }
             )
-            ->first();*/
+            ->first();
         //->toSql();
-        //return $programacionExistente;
+        return $programacionExistente;
     }
 
     private function medicoProgramado($fecha, $horaInicio, $horaFin, $idMedico, $idProgramacion, $idTurno)
@@ -206,16 +195,7 @@ class ReprogramacionMedicaRequest extends FormRequest
         $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
             ->where('IdMedico', $idMedico)
             ->where('IdProgramacion', '<>', $idProgramacion)
-            ->get(); // agreagdo
-
-            $programacion = $programacionExistente->first(function($prog) use($horaInicio,$horaFin){
-                $progInicio    = Carbon::parse($prog->HoraInicio);
-                $progFin       = Carbon::parse($prog->HoraFin);
-                return $horaInicio->between($progInicio, $progFin->addMinutes(-1)) || $horaFin->between($progInicio->addMinutes(1), $progFin)
-                        || $progInicio->between($horaInicio, $horaFin->addMinutes(-1)) || $progFin->between($horaInicio->addMinutes(1), $horaFin);
-            });
-            return $programacion;
-            /*->where(
+            ->where(
                 function ($query) use ($horaInicio, $horaFin) {
                     $query->whereBetween('HoraInicio', [
                         $horaInicio->copy()->addMinute(1)->format('H:i'),
@@ -240,7 +220,7 @@ class ReprogramacionMedicaRequest extends FormRequest
             ->first();
         //->toSql();
         //dd($programacionExistente);
-        return $programacionExistente;*/
+        return $programacionExistente;
     }
 
 

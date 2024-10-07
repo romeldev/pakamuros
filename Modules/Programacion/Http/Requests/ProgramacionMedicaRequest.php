@@ -64,35 +64,47 @@ class ProgramacionMedicaRequest extends FormRequest
         return true;
     }
 
-     public function withValidator($validator)
-      {
-          if( !$validator->fails() ) {
-              $validator->after(function ($validator) {
-                  foreach($this->Fechas as $key => $fecha){
-                     $consultorioProgramado=$this->consultorioProgramado($fecha,$this->HoraInicio,$this->HoraFin,$this->IdServicio);                     
-                     $medicoProgramado=$this->medicoProgramado($fecha,$this->HoraInicio,$this->HoraFin,$this->IdMedico);                     
-                     if($consultorioProgramado){ 
-                        //dd($programacionExistente);                        
-                        $consultorio=Consultorio::find($consultorioProgramado->IdServicio);                        
-                        $validator->errors()->add("Fechas.{$key}", "El consultorio ".$consultorio->Nombre." ya tiene programación en el dia ".Carbon::parse($fecha)->format('d'));
-                     }                      
-                     if($medicoProgramado){
-                        $medico=Medico::find($medicoProgramado->IdMedico);
-                        $validator->errors()->add("Fechas.{$key}", "El médico ".$medico->DatoMedico." ya tiene programación en el dia ".Carbon::parse($fecha)->format('d'));
-                     }
-                   }
-              });
-          }
-      }
+    public function withValidator($validator){
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
 
-    private function consultorioProgramado($fecha, $horaInicio, $horaFin, $idServcio)
-      {  
+                if(!$this->validaCruceConsultorioYMedico($validator)) return;
+
+            });
+        }
+    }
+
+    public function validaCruceConsultorioYMedico($validator){
+
+        $success = true;
+
+        foreach($this->Fechas as $key => $fecha){
+            $consultorioProgramado=$this->consultorioProgramado($fecha,$this->HoraInicio,$this->HoraFin,$this->IdServicio);                     
+            $medicoProgramado=$this->medicoProgramado($fecha,$this->HoraInicio,$this->HoraFin,$this->IdMedico);                     
+            if($consultorioProgramado){                        
+                $consultorio=Consultorio::find($consultorioProgramado->IdServicio);                        
+                $validator->errors()->add("Fechas.{$key}", "El consultorio ".$consultorio->Nombre." ya tiene programación en el dia ".Carbon::parse($fecha)->format('d'));
+                $success = false;
+                break;
+            }                      
+            if($medicoProgramado){
+                $medico=Medico::find($medicoProgramado->IdMedico);
+                $validator->errors()->add("Fechas.{$key}", "El médico ".$medico->DatoMedico." ya tiene programación en el dia ".Carbon::parse($fecha)->format('d'));
+                $success = false;
+                break;
+            }
+        }
+        return $success;
+    }
+
+    private function consultorioProgramado($fecha, $horaInicio, $horaFin, $idServcio) {  
         $fechaFormateada = date('Y-m-d', strtotime($fecha)); 
         $horaInicio= Carbon::parse($horaInicio);
         $horaFin= Carbon::parse($horaFin);
         
         $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
               ->where('IdServicio', $idServcio)
+              ->where('IdProgramacion', '<>', $this->IdProgramacion)
               ->get();
 
         $programacion = $programacionExistente->first(function($prog) use($horaInicio,$horaFin){
@@ -103,40 +115,17 @@ class ProgramacionMedicaRequest extends FormRequest
         });
 
         return $programacion;             
-               /*->where(
-                    function ($query) use ($horaInicio, $horaFin) {                       
-                        $query->whereBetween('HoraInicio', [
-                            $horaInicio->copy()->addMinute(1)->format('H:i'),
-                            $horaFin->copy()->addMinute(-1)->format('H:i')
-                        ])
-                         ->orWhereBetween('HoraFin', [                        
-                            $horaInicio->copy()->addMinute(1)->format('H:i'),
-                            $horaFin->copy()->addMinute(-1)->format('H:i')
-                         ])
-                        ;
-                    }
-                )
-                ->orWhereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
-                ->where('IdServicio', $idServcio)               
-                ->where(     
-                     function ($query) use ($horaInicio, $horaFin) {  
-                         $query->where('HoraInicio', $horaInicio->copy()->addMinute(0)->format('H:i'));
-                         $query->where('horaFin', $horaFin->copy()->addMinute(0)->format('H:i'));
-                     }
-                 )*/
-              //->first();         
-             // ->toSql();
-         //return $programacionExistente;
-      }
 
-      private function medicoProgramado($fecha, $horaInicio, $horaFin, $idMedico)
-      {  
+    }
+
+    private function medicoProgramado($fecha, $horaInicio, $horaFin, $idMedico) {  
         $fechaFormateada = date('Y-m-d', strtotime($fecha)); 
         $horaInicio= Carbon::parse($horaInicio);
         $horaFin= Carbon::parse($horaFin);
         
         $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
               ->where('IdMedico', $idMedico)
+              ->where('IdProgramacion', '<>', $this->IdProgramacion)
               ->get();
         $programacion = $programacionExistente->first(function($prog) use($horaInicio,$horaFin){
             $progInicio    = Carbon::parse($prog->HoraInicio);
@@ -145,32 +134,8 @@ class ProgramacionMedicaRequest extends FormRequest
                     || $progInicio->between($horaInicio, $horaFin->addMinutes(-1)) || $progFin->between($horaInicio->addMinutes(1), $horaFin);
         });
         return $programacion;           
-               /*->where(
-                    function ($query) use ($horaInicio, $horaFin) {                       
-                        $query->whereBetween('HoraInicio', [
-                            $horaInicio->copy()->addMinute(1)->format('H:i'),
-                            $horaFin->copy()->addMinute(-1)->format('H:i')
-                        ])
-                         ->orWhereBetween('HoraFin', [                        
-                            $horaInicio->copy()->addMinute(1)->format('H:i'),
-                            $horaFin->copy()->addMinute(-1)->format('H:i')
-                         ])
-                        ;
-                    }
-                ) 
-                /*->orWhereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
-                ->where('IdMedico', $idMedico)               
-                ->where(     
-                     function ($query) use ($horaInicio, $horaFin) {  
-                         $query->where('HoraInicio', $horaInicio->copy()->addMinute(0)->format('H:i'));
-                         $query->where('horaFin', $horaFin->copy()->addMinute(0)->format('H:i'));
-                     }
-                 )               
-              ->first();         
-             // ->toSql();
-        //dd($programacionExistente);
-         return $programacionExistente;*/
-      }     
+
+    }     
 
 //     public function validarHoraInicioFin($validator)
 //     {

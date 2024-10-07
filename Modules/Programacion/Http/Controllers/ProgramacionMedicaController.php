@@ -114,7 +114,7 @@ class ProgramacionMedicaController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(ProgramacionMedicaUpdateRequest $request, ProgramacionMedica $programacionMedica)
+    public function update(/*ProgramacionMedicaUpdateRequest*/ ProgramacionMedicaRequest  $request, ProgramacionMedica $programacionMedica)
     {
         DB::connection('sigh')->beginTransaction();
         try {  
