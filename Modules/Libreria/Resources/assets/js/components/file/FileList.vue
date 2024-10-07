@@ -1,0 +1,135 @@
+<template>
+    <v-card elevation="0">
+        <v-card-subtitle>
+            <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
+                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
+                @click:create="$emit('click:crud')">
+                <template #body.append>
+                    <v-col cols="12" md="4">
+                        <v-text-field label="Nombre" v-model="form.Nombre" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="8">
+                        <v-autocomplete v-model="form.EtiquetasIds" :items="meta.etiquetas" dense hide-details="auto"
+                            label="ETIQUETAS" outlined :error-messages="form.errors.get('EtiquetasIds')" multiple
+                            @change="getData()" @keydown.enter="getData()">
+                            <template v-slot:selection="{ item, index }">
+                                <v-chip label outlined color="primary" class="mt-1">
+                                    <v-icon left>mdi-label</v-icon>
+                                    <span>{{ item.text }}</span>
+                                    <v-icon right color="error" @click="rmTag(index)">mdi-close-circle</v-icon>
+                                </v-chip>
+                            </template>
+                        </v-autocomplete>
+                    </v-col>
+                    <!-- <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col> -->
+                    <v-spacer></v-spacer>
+                </template>
+            </CDataFilter>
+        </v-card-subtitle>
+        <v-card-text>
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
+                :filters="form" @dblclick:row="verReporte($event)">
+                <template #Etiquetas="{ item }">
+                    <div v-if="item.Etiquetas.length > 0">
+                        <v-chip v-for="(etiqueta, index) in item.Etiquetas" :key="index" color="primary"
+                            class="mr-2 mt-1" small label outlined>
+                            <v-icon left>mdi-label</v-icon>
+                            {{ etiqueta }}
+                        </v-chip>
+                    </div>
+                    <span v-else></span>
+                </template>
+                <template #actions="{ item }">
+                    <CDataActionsDial :hiddeDelete="item.Enviado" @click="$emit('click:crud', $event, item)"
+                        :permissions="permissions">
+                        <template #body.prepend>
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="OFICIO"
+                                @click="verReporte(item)">
+                                <v-icon>mdi-file-document </v-icon>
+                            </v-btn>
+                        </template>
+                    </CDataActionsDial>
+                </template>
+            </CDataTable>
+            <CPrintTicket ref="PrintTicket" />
+            <PDFDialog ref="pdfDialog"></PDFDialog>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+import moment from 'moment';
+import { mapState, mapActions } from "vuex";
+export default {
+    components: {
+    },
+    data: () => ({
+        apiUrl: "/libreria/file",
+        title: "LIBRERIA",
+        icon: "mdi-library",
+        permissions: "Libreria",
+        form: new Form({
+            Nombre: null,
+            EtiquetasIds: [],
+            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaFin: moment().format('YYYY-MM-DD'),
+        }),
+        meta: [],
+        headers: [
+            { text: 'Nombre', value: 'Nombre', "width": "50%" },
+            { text: 'Etiquetas', value: 'Etiquetas', "width": "40%" },
+            { text: 'F.Registro', value: 'FechaCreacion', "width": "9%" },
+            { text: '', value: 'actions', sortable: false, "width": "1%" },
+        ],
+    }),
+    created() {
+        this.getMeta();
+    },
+    methods: {
+        clearForm() {
+            this.form.reset();
+            this.getData();
+        },
+        getData(reset = true) {
+            this.$nextTick(() => {
+                this.$refs.dataTable.getRecords(reset)
+            });
+        },
+        verReporte(item) {
+            let url = `${this.apiUrl}/${item.IdFile}?onlyview=1`;
+            this.$refs.pdfDialog.openForm(url);
+        },
+        formato(item, formato = 'ticket') {
+            let url = `${this.apiUrl}/${item.MovNumero}/${formato}`
+            this.$refs.PrintTicket.open(url)
+        },
+        async getMeta() {
+            try {
+                let { data } = await this.$fetchCommon("/libreria/common", "metaFile");
+                this.meta = data;
+            } catch (error) {
+                this.$toast2('error', error)
+            }
+        },
+        rmTag(index) {
+            this.form.EtiquetasIds.splice(index, 1);
+        }
+    },
+};
+</script>
+<style scoped>
+.fix-check-lbl>>>label {
+    margin-bottom: 0px !important;
+}
+</style>
