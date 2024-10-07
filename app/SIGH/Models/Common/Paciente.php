@@ -303,7 +303,7 @@ class Paciente extends ModelSIGH
     public static function fillFromMigrations($values)
     {
         //dd($values);
-        $datosPersonales = $values; //$values['datosPersonales'];
+        $datosPersonales = $values;//$values['datosPersonales'];
 
         $model = new self();
 
@@ -322,8 +322,7 @@ class Paciente extends ModelSIGH
 
     }
 
-    public static function fillAllFromReniec($values)
-    {
+    public static function fillAllFromReniec($values){
 
         $data = Paciente::fillFromReniec($values);
         $data['Nombres'] = $data->Nombres;
@@ -778,6 +777,16 @@ class Paciente extends ModelSIGH
         $prueba = $examen->Pruebas->first();
         if (is_null($prueba)) return null;
         return $prueba->Resultado ?? null;
+    }
+
+    public function getGrupoSanguineoCalcAttribute()
+    {
+        return $this->ultimaPrueba('86900');
+    }
+
+    public function getFactorRhCalcAttribute()
+    {
+        return $this->ultimaPrueba('86901');
     }
 
     public function getGrupoSanguineoCalcAttribute()
