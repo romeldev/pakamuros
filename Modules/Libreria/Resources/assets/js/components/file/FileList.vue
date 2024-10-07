@@ -108,7 +108,8 @@ export default {
         },
         verReporte(item) {
             let url = `${this.apiUrl}/${item.IdFile}?onlyview=1`;
-            this.$refs.pdfDialog.openForm(url);
+            window.open(url, '_blank');
+            // this.$refs.pdfDialog.openForm(url);
         },
         formato(item, formato = 'ticket') {
             let url = `${this.apiUrl}/${item.MovNumero}/${formato}`
