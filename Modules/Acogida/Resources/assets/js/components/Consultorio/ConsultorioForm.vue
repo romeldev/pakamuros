@@ -11,7 +11,7 @@
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                    <v-icon color="red">mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <!-- <v-divider class="ma-0"></v-divider> -->
@@ -332,7 +332,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
                 <v-btn text color="error"
                     v-if="action=='delete'"
