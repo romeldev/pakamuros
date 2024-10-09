@@ -100,7 +100,8 @@ class CommonController extends Controller
             })
             ->whereHas('Plantilla', $closure)
             ->with(['Pruebas', 'Plantilla'])
-            ->orderBy('FechaCreacion', 'desc');
+            ->orderBy('FechaCreacion', 'desc')
+            ->get();
 
         foreach ($examenes as $examen) {
             $config = $configsLab->where('Codigo', $examen->Plantilla->codigo)->first();
