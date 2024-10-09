@@ -286565,7 +286565,7 @@ var render = function render() {
   }, [_c("v-text-field", {
     staticStyle: {
       "background-color": "white",
-      "margin-right": "10px"
+      "margin-right": "25px"
     },
     attrs: {
       label: "Ingresar",
@@ -286602,7 +286602,8 @@ var render = function render() {
       staticStyle: {
         "background-color": "white",
         "max-height": "48px",
-        "overflow-y": "auto"
+        "overflow-y": "auto",
+        "margin-right": "25px"
       },
       attrs: {
         label: "Ingresar",
@@ -286650,7 +286651,7 @@ var render = function render() {
   }, [_c("v-text-field", {
     staticStyle: {
       "background-color": "white",
-      "margin-right": "10px"
+      "margin-right": "25px"
     },
     attrs: {
       label: "Ingresar",
@@ -286682,16 +286683,21 @@ var render = function render() {
     return _c("div", {
       key: index,
       staticClass: "reg-sanitario-item"
-    }, [_c("v-text-field", {
+    }, [_c("v-textarea", {
+      staticClass: "fecha-field",
       staticStyle: {
         "background-color": "white",
-        "margin-right": "10px"
+        "max-height": "48px",
+        "overflow-y": "auto",
+        "margin-right": "25px"
       },
       attrs: {
         label: "Ingresar",
         "hide-details": "auto",
         error: _vm.form.errors.has("DescripcionPlan"),
         "error-messages": _vm.form.errors.get("DescripcionPlan"),
+        rows: "9",
+        "auto-grow": "false",
         disabled: ""
       },
       model: {

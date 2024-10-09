@@ -83,7 +83,7 @@
                                     <v-text-field v-model="form.DescricionDiag" label="Ingresar" hide-details="auto"
                                         :error="form.errors.has('DescricionDiag')"
                                         :error-messages="form.errors.get('DescricionDiag')"
-                                        style="background-color: white; margin-right: 10px;"></v-text-field>
+                                        style="background-color: white; margin-right: 25px;"></v-text-field>
                                     <v-btn color="primary" v-if="validarbtnvereditar"
                                         @click="addRegSanitario('analisis')">
                                         <v-icon left>mdi-plus</v-icon>
@@ -105,7 +105,7 @@
                                           :error-messages="form.errors.get('DescripcionEvol')"
                                           v-model="item.descripcion"
                                           class="fecha-field"
-                                          style="background-color: white; max-height: 48px; overflow-y: auto;" 
+                                          style="background-color: white; max-height: 48px; overflow-y: auto; margin-right: 25px;" 
                                           rows="9" 
                                           auto-grow="false" 
                                           disabled
@@ -127,7 +127,7 @@
                                     <v-text-field v-model="form.DescripcionPlan" label="Ingresar" hide-details="auto"
                                         :error="form.errors.has('DescripcionPlan')"
                                         :error-messages="form.errors.get('DescripcionPlan')"
-                                        style="background-color: white; margin-right: 10px;"></v-text-field>
+                                        style="background-color: white; margin-right: 25px;"></v-text-field>
                                     <v-btn color="primary" v-if="validarbtnvereditar" @click="addRegSanitario('plan')">
                                         <v-icon left>mdi-plus</v-icon>
                                         Agregar</v-btn>
@@ -135,11 +135,28 @@
                                 <br>
                                 <div v-for="(item, index) in DescripcionPlanList" :key="index"
                                     class="reg-sanitario-item">
-                                    <v-text-field v-model="item.descripcion" label="Ingresar" hide-details="auto"
+                                
+                              
+                                    <!-- <v-text-field v-model="item.descripcion" label="Ingresar" hide-details="auto"
                                         :error="form.errors.has('DescripcionPlan')"
                                         :error-messages="form.errors.get('DescripcionPlan')"
-                                        style="background-color: white; margin-right: 10px;" disabled>
-                                    </v-text-field>
+                                        style="background-color: white; margin-right: 10px;" 
+                                        disabled>
+                                    </v-text-field> -->
+                                          <v-textarea
+                                          label="Ingresar"
+                                          hide-details="auto"
+                                          :error="form.errors.has('DescripcionPlan')"
+                                          :error-messages="form.errors.get('DescripcionPlan')"
+                                          v-model="item.descripcion"
+                                          class="fecha-field"
+                                          style="background-color: white; max-height: 48px; overflow-y: auto;  margin-right: 25px;" 
+                                          rows="9" 
+                                          auto-grow="false" 
+                                          disabled
+                                        ></v-textarea>
+                            
+                               
                                     <v-btn color="red" @click="removeDescripcion('plan', item)">
                                         <v-icon class="white--text">mdi-delete</v-icon>
                                         <span class="white--text">Eliminar</span></v-btn>
