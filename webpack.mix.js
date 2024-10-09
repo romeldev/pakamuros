@@ -44,6 +44,7 @@ mix.webpackConfig({
             '@moduleEpi':path.resolve(__dirname, 'Modules/Epidemio/Resources/assets/js'),
             '@moduleHL7':path.resolve(__dirname, 'Modules/HL7/Resources/assets/js'),
             '@moduleReporte':path.resolve(__dirname, 'Modules/Reporte/Resources/assets/js'),
+            '@moduleLib':path.resolve(__dirname, 'Modules/Libreria/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }
