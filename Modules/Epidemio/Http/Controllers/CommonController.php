@@ -22,6 +22,7 @@ use Modules\Epidemio\Models\Diabetes\ConfigComplicacion;
 use Modules\Epidemio\Models\Diabetes\ConfigLab;
 use Modules\Epidemio\Models\Diabetes\ConfigTratamiento;
 use Modules\Epidemio\Models\EpiCuentaAtencion;
+use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Maestro\Models\TipoSexo;
 
@@ -90,28 +91,23 @@ class CommonController extends Controller
         $values = [];
         $configsLab = ConfigLab::all();
         $codigos = $configsLab->pluck('Codigo');
-        $ordenesLab = Orden::query()
-            ->where('IdPaciente', $cuenta->IdPaciente)
-            ->whereHas('Examenes', function ($query) use ($codigos) {
-                $query->whereHas('Plantilla', function ($query) use ($codigos) {
-                    $query->whereIn('codigo', $codigos->toArray());
-                });
+        $closure = function ($query) use ($codigos) {
+            $query->whereIn('codigo', $codigos->toArray());
+        };
+        $examenes = Examen::query()
+            ->whereHas('Orden', function ($query) use ($cuenta) {
+                $query->where('IdPaciente', $cuenta->IdPaciente);
             })
-            ->with(['Examenes' => function ($query) use ($codigos) {
-                $query->whereHas('Plantilla', function ($query) use ($codigos) {
-                    $query->whereIn('codigo', $codigos->toArray());
-                })->with(['Pruebas', 'Plantilla']);
-            }])
-            ->get();
+            ->whereHas('Plantilla', $closure)
+            ->with(['Pruebas', 'Plantilla'])
+            ->orderBy('FechaCreacion', 'desc');
 
-        foreach ($ordenesLab as $value) {
-            foreach ($value->Examenes as $examen) {
-                $config = $configsLab->where('Codigo', $examen->Plantilla->codigo)->first();
-                if (!$config)  continue;
-                foreach ($examen->Pruebas as $prueba) {
-                    $values[$config->Parametro] = $prueba->Resultado;
-                    continue;
-                }
+        foreach ($examenes as $examen) {
+            $config = $configsLab->where('Codigo', $examen->Plantilla->codigo)->first();
+            if (!$config)  continue;
+            foreach ($examen->Pruebas as $prueba) {
+                $values[$config->Parametro] = $prueba->Resultado;
+                continue;
             }
         }
         return response()->json($values);
