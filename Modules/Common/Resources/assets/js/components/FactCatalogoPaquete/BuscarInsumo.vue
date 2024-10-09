@@ -63,7 +63,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-magnify',
+            icon: 'mdi-pill',
             title: 'Bienes e Insumos',
             apiResource: '/common/search/medicamentosPaquetes',
             loading: false,

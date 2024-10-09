@@ -1,19 +1,18 @@
 <template>
-    <CDataForm dialogWidth="80rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+    <CDataForm dialogWidth="70rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="onSubmit">
         <!-- @click:submit="submit" -->
         <template #title.prepend>
-            <span class="headline">
+            <span >
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
             </span>
         </template>
         <template v-slot:body>
             <v-card-text class="pt-3">
-                <v-row>
-                    <v-col>
+
                         <v-row>
                             <!-- Codigo -->
-                            <v-col cols="3">
+                            <v-col cols="12" md="4" sm="4">
                                 <v-text-field dense outlined
                                     label="Código del Paquete"
                                     v-model="form.Codigo"
@@ -26,7 +25,7 @@
                             </v-col>
 
                             <!-- Nombre -->
-                            <v-col >
+                            <v-col cols="12" md="8" sm="8">
                                 <v-text-field dense outlined
                                     label="Nombre del Paquete"
                                     v-model="form.Descripcion"
@@ -41,7 +40,7 @@
 
                         <v-row>
 
-                            <v-col cols="10"><!--v-if="isCreate" -->
+                            <v-col cols="10" md="10" sm="10"><!--v-if="isCreate" -->
                                 <v-autocomplete  dense outlined
                                     :clearable="isCreate"
                                     :items="meta.PuntoCarga"
@@ -65,12 +64,11 @@
                             </v-col>
 
                              <!-- Botón para abrir BienInsumo -->
-                            <v-col cols="1" class="text-left" v-if="showFarmBtnI && form.IdPuntoCarga === 5"
+                            <v-col cols="2" md="2" sm="2" class="text-left" v-if="showFarmBtnI && form.IdPuntoCarga === 5"
                                 style="display: flex; align-items: center;">
-                                <v-btn color="info" dark rounded small @click="openBuscarInsumo"
+                                <v-btn color="primary" @click="openBuscarInsumo"
                                 :disabled="!form.IdPuntoCarga">
-                                    <v-icon left>mdi-magnify</v-icon>
-                                    Buscar
+                                    <v-icon>mdi-magnify</v-icon>
                                 </v-btn>
 
                                 <BuscarInsumo ref="BuscarInsumo" @select="handleBuscarInsumo"
@@ -78,27 +76,24 @@
                             </v-col>
 
 
-                            <v-col cols="1" class="text-left" v-if="showFarmBtn && [2, 3, 11, 20, 21, 22, 23, 2040].includes(form.IdPuntoCarga)"
+                            <v-col cols="2" md="2" sm="2" class="text-left" v-if="showFarmBtn && [2, 3, 11, 20, 21, 22, 23, 2040].includes(form.IdPuntoCarga)"
                                 style="display: flex; align-items: center;">
-                                <v-btn color="info" dark rounded small @click="openBuscarServicio"
+                                <v-btn color="primary" @click="openBuscarServicio"
                                 :disabled="!form.IdPuntoCarga">
-                                    <v-icon left>mdi-magnify</v-icon>
-                                    Buscar
+                                    <v-icon>mdi-magnify</v-icon>
                                 </v-btn>
 
                                 <BuscarServicio ref="BuscarServicio" @select="handleBuscarServicio"
                                 :closeAfterSelect="false" :serviciospuntocarga="form.serviciospuntocarga"
                                 :IdPuntoCarga="form.IdPuntoCarga"/>  <!--  -->
                             </v-col>
-                            <v-col cols="2" class="text-right">
-                                <v-btn color="error" :loading="form.busy" v-if="isShow" @click="generatePDF()"><v-icon>mdi-file-download</v-icon>PDF</v-btn>
+                            <v-col cols="2" md="2" sm="2" class="text-right">
+                                <v-btn text :loading="form.busy" v-if="isShow" @click="generatePDF()"><v-icon color="error" large>mdi-file-pdf-box</v-icon></v-btn>
                             </v-col>
                         </v-row>
-                    </v-col>
-                </v-row>
                 <v-row>
                         <!-- Detalles -->
-                    <v-col cols="12">
+                    <v-col cols="14">
                         <v-data-table dense
                             :items="form.Detalles"
                             :headers="headers"
@@ -124,7 +119,7 @@
                             </template>
 
                             <template v-slot:[`item.Acciones`]="{ item }" >
-                                <v-btn class="error" small @click="removeDetalle(item)"><v-icon small>mdi-delete</v-icon></v-btn>
+                                <v-btn text small @click="removeDetalle(item)"><v-icon small color="error">mdi-delete</v-icon></v-btn>
                             </template>
                         </v-data-table>
                     </v-col>
@@ -224,7 +219,7 @@ export default {
             return this.action === 'delete';
         },
         icon() {
-            return this.action === 'create' ? 'mdi-poll' : 'mdi-poll';
+            return this.action === 'create' ? 'mdi-package' : 'mdi-package';
         },
         showFarmBtn() {
             return this.isCreate || this.isEdit
