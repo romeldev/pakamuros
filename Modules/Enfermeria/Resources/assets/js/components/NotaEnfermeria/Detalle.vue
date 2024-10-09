@@ -687,11 +687,17 @@ export default {
                 this.form.horaintervencion = '';
                 return;
             }
-            if (!fechaIngreso.isAfter(fechaApertura)) {
+            // if (!fechaIngreso.isAfter(fechaApertura)) {
+            //     this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
+            //     this.form.horaintervencion = '';
+            //     return;
+            // }
+                 if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
                 this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
                 this.form.horaintervencion = '';
                 return;
             }
+            
             if (fechaIngreso.isAfter(fechaActual)) {
                 this.$toast('error', 'La fecha y hora de ingreso no deben ser mayores a la fecha y hora actual.');
                 this.form.horaintervencion = '';
@@ -710,7 +716,12 @@ export default {
                 this.form.horaevaluacion = '';
                 return;
             }
-            if (!fechaIngreso.isAfter(fechaApertura)) {
+            // if (!fechaIngreso.isAfter(fechaApertura)) {
+            //     this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
+            //     this.form.horaevaluacion = '';
+            //     return;
+            // }
+               if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
                 this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
                 this.form.horaevaluacion = '';
                 return;
