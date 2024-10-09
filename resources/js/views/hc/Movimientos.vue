@@ -122,7 +122,7 @@
               label="Observaciones"
             ></v-text-field>
           </div>
-          <div class="col-md-2 col-lg-2">
+          <!-- <div class="col-md-2 col-lg-2">
             <v-text-field
               dense
               hide-details
@@ -131,7 +131,10 @@
               v-model="filters.IdAtencion"
               label="Nro Cuenta"
             ></v-text-field>
-          </div>
+          </div> -->
+
+          
+          
         </template>
       </c-basic-filters>
     </v-card-title>
