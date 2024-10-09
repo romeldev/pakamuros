@@ -223,7 +223,7 @@ export default {
     },
     beforeDestroy() {
         Echo.leave("cita");
-        Echo.leave("cupo");
+        Echo.leave("cupo");        
     },
 
     methods: {
@@ -288,7 +288,7 @@ export default {
             // registro cupo y lanzo websocket  
             if ((action=='create' || action=='transfer') && ocupado != 1 && !item.EsCitaAdicional) {
                 
-                if(!await this.lanzarEvento(item,'abrir'))return
+                if(!await this.ocuparLiberarCupo(item,'abrir'))return
                 if (action=='transfer'){
                     await this.$refs.BuscarCita.open(this.programacion, item);
                     return
@@ -327,7 +327,7 @@ export default {
                 this.$refs.CitaForm.open({ action: 'update', item: cupo.Cita })
             }
         },
-        async lanzarEvento(item,action){
+        async ocuparLiberarCupo(item,action){
             try {
                 const data = await axios.post(`/externa/admisiones/evento/message`,{
                     ...item, 'action':action 

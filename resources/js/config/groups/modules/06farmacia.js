@@ -89,15 +89,12 @@ export default {
             to: { name: "farmacia" },
             clave: "FarmAlmacen",
         },
-        {
-            // icon: "img-farmacia",
-            icon: "mdi-cash",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Precio Históricos",
-            to: { name: "farmacia" },
-            clave: "FarmAlmacen",
-        },
+        // {
+        //     icon: "mdi-cash",
+        //     title: "Precio Históricos",
+        //     to: { name: "farmacia.precio" },
+        //     clave: "FarmAlmacen",
+        // },
 
     ],
 };

@@ -9,6 +9,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmMovimientoVenta;
+use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Programacion\Models\Consultorio;
 use Modules\Programacion\Models\Medico;
 
@@ -79,7 +80,7 @@ class ReprogramacionMedicaRequest extends FormRequest
                     if($consumos>0) break;
                     $atencion = $cita->atencion;
                     $atencionCe = $atencion->atencionCe;
-                    $ordenLab = OrdenLaboratorio::where('id_atencion', $atencion->IdCuentaAtencion)->first();
+                    $ordenLab = Orden::where('id_atencion', $atencion->IdCuentaAtencion)->first();
                    // $ordenBien = FactOrdenBien::where('idCuentaAtencion', $atencion->IdCuentaAtencion)->first();
                    // $movVentas = FarmMovimientoVenta::where('idCuentaAtencion', $atencion->IdCuentaAtencion)->first();                    
                     //dd($movVentas->toArray());                    
@@ -120,7 +121,9 @@ class ReprogramacionMedicaRequest extends FormRequest
 
                      if ($NhorasAnt->h == $NHorasAct->h && $NhorasAnt->i == $NHorasAct->i) { //compara propiedades ->h Horas yu ->i minutos 
                          if ($this->TiempoPromedioAtencion == $this->programacionMedica->TiempoPromedioAtencion) {
-                             if (Carbon::parse($this->programacionMedica->Fecha)->gte(Carbon::now())) { //valida mayor o igual a la fecha actual
+                            $fechaProg=Carbon::parse($this->programacionMedica->Fecha)->format('Y-m-d');
+                            $fechaHoraProg=$fechaProg.' '.$this->programacionMedica->HoraInicio. ':00';
+                             if (Carbon::parse($fechaHoraProg)->gte(Carbon::now())) { //valida mayor o igual a la fecha actual
                                  foreach ($this->Fechas as $key => $fecha) {
                                      $consultorioProgramado = $this->consultorioProgramado($fecha, $this->HoraInicio, $this->HoraFin, $this->IdServicio, $this->IdProgramacion, $this->IdTurno);
                                      $medicoProgramado = $this->medicoProgramado($fecha, $this->HoraInicio, $this->HoraFin, $this->IdMedico, $this->IdProgramacion, $this->IdTurno);

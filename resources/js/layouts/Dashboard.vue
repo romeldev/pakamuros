@@ -161,7 +161,7 @@
             <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img> -->
 
             <!-- <v-footer fixed app class="footer"> -->
-                
+
                 <!-- <v-container> -->
                   <!-- <v-row align="center" justify="space-between"> -->
                     <!-- <v-row align="center" justify="center">
@@ -174,9 +174,9 @@
                       <v-img class="footer-image" src="/img/PcmLogo.png" max-width="9rem" max-height="2rem"></v-img>
                     </v-col> -->
                     <!-- <v-col class="d-flex justify-end" cols="auto"> -->
-                        <!-- <v-img class="footer-image" src="/img/BuenasPracticasServir.png" 
+                        <!-- <v-img class="footer-image" src="/img/BuenasPracticasServir.png"
                                style="width: 9rem; height: auto; object-fit: contain;"></v-img>
-                        <v-img class="footer-image" src="/img/PcmLogo.png" 
+                        <v-img class="footer-image" src="/img/PcmLogo.png"
                                style="width: 9rem; height: auto; object-fit: contain;"></v-img> -->
                       <!-- </v-col> -->
                   <!-- </v-row> -->
@@ -367,8 +367,8 @@ export default {
   }
 
  /*  .v-navigation-drawer {
-    z-index: 20; 
-    position: absolute; 
-  
+    z-index: 20;
+    position: absolute;
+
 }*/
 </style>

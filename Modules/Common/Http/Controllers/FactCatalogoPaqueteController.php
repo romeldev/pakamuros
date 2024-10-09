@@ -23,15 +23,6 @@ class FactCatalogoPaqueteController extends Controller
     public function index(Request $request)
     {
         $data = FactCatalogoPaquete::query()
-            // ->select([
-            //     'idFactPaquete',
-            //     'Codigo',
-            //     'Descripcion',
-            //     'FechaCreacion',
-            //     'idUsuario',
-            //     'IdPuntoCarga',
-
-            // ])
             ->when($request->Descripcion, function($q, $value){
                 $q->where("Descripcion", "like", "%{$value}%");
             })

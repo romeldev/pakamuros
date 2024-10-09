@@ -45,7 +45,7 @@ class CommonController extends Controller
         $data = [];
         $data['exam_plantillas'] = ExamenPlantilla::whereDoesntHave('parents')
             ->IsActive()
-            ->select('IdExamenPlantilla', DB::raw("Descripcion COLLATE SQL_Latin1_General_CP1251_CS_AS as Descripcion"), 'IdAreaLaboratorio', 'child', 'prioridad', 'custom_view', 'codigo')
+            ->select('IdExamenPlantilla', DB::raw("Descripcion COLLATE SQL_Latin1_General_CP1_CI_AI as Descripcion"), 'IdAreaLaboratorio', 'child', 'prioridad', 'custom_view', 'codigo')
             ->orderBy('Descripcion')
             ->get();
 
@@ -135,7 +135,7 @@ class CommonController extends Controller
 
     private function getMetaEditarExamenes($request)
     {
-        $select = "IdExamenPlantilla, ExamenPlantillas.Descripcion COLLATE SQL_Latin1_General_CP1251_CS_AS as Descripcion, codigo, ExamenPlantillas.child";
+        $select = "IdExamenPlantilla, ExamenPlantillas.Descripcion COLLATE SQL_Latin1_General_CP1_CI_AI as Descripcion, codigo, ExamenPlantillas.child";
         $query = ExamenPlantilla::whereDoesntHave('parents')
             ->IsActive()
             ->orderBy('ExamenPlantillas.Descripcion');
@@ -183,5 +183,19 @@ class CommonController extends Controller
             ->IsActive()
             ->displaySelect();
         return response()->json($meta);
+    }
+
+    public function fixCitaLaboratorio(Request $request){
+        try {
+            $IdAtencion = $request->IdAtencion;
+            $admision = \Modules\ConsultaExterna\Models\Admision::where('IdCuentaAtencion',$IdAtencion)->first();
+            $cita = $admision->Cita;
+            if ($admision->servicioIngreso->SincronizaLab) {
+                Orden::storeInCita($admision->IdCuentaAtencion, $admision->IdRecetaV, $cita->IdEmpleadoPrueba, $cita->EsPrograma);
+            }
+        } catch (\Throwable $th) {
+            return response()->json($th->getMessage(), 500);
+        }
+        return response()->json(['message' => 'Cita sincronizada correctamente']);
     }
 }

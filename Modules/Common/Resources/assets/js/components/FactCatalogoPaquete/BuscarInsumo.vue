@@ -13,11 +13,11 @@
             <v-card-text>
                 <v-row>
                     <v-col cols="3">
-                        <v-text-field dense outlined placeholder="Código" v-model="form.idProducto" hide-details="auto"
+                        <v-text-field dense outlined label="Código" v-model="form.CodigoDet" hide-details="auto"
                             @keyup.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="9">
-                        <v-text-field dense outlined placeholder="Descripción" v-model="form.nombreProducto"
+                        <v-text-field dense outlined label="Descripción" v-model="form.nombreProducto"
                             hide-details="auto" @keyup.enter="getData()"></v-text-field>
                     </v-col>
                 </v-row>
@@ -38,7 +38,7 @@
                 <v-select dense outlined
                     v-model="itemsPerPage"
                     :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
+                    label="Ítem por página"
                     hide-details="auto"
                     @change="getData()"
                 ></v-select>
@@ -63,7 +63,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-magnify',
+            icon: 'mdi-pill',
             title: 'Bienes e Insumos',
             apiResource: '/common/search/medicamentosPaquetes',
             loading: false,
@@ -71,14 +71,16 @@ export default {
 
             headers: [
                 { text: '', value: 'Select', width: 40 },
-                { text: 'Pto. C', value: 'idPuntoCarga', width: 120 },
-                { text: 'Codigo', value: 'idProducto', width: 120 },
+                // { text: 'Pto. C', value: 'idPuntoCarga', width: 120 },
+                { text: 'Codigo', value: 'CodigoDet', width: 120 },
+                // { text: 'Codigo', value: 'idProducto', width: 120 },
                 { text: 'Nombre', value: 'nombreProducto' },
                 { text: 'Precio', value: 'Precio', width: 100},
             ],
 
             form: new Form({
                 idPuntoCarga: 5,
+                CodigoDet: null,
                 idProducto: null,
                 nombreProducto: null,
             }),

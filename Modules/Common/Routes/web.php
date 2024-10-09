@@ -126,6 +126,7 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/refcon','SistemaController@updateRefcon');
     Route::put('/sistema/pkcenter','SistemaController@updatePkCenter');
     Route::put('/sistema/arfsis','SistemaController@updateArfsis');
+    Route::put('/sistema/diabetes','SistemaController@updateDiabetes');
     Route::put('/sistema/migraciones','SistemaController@updateMigraciones');
 
     Route::get('/sistema/check-updates','SistemaController@checkUpdates');
@@ -192,6 +193,9 @@ Route::prefix('common')->group(function() {
     // Nuevos modulos 9deagosto
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')
      ->parameters(['factcatalogopaquete' => 'factCatalogoPaquete']);
+
+    Route::get('factcatalogopaquete/{idpaquete}/{paquete}', 'PaqueteController@index');
+    Route::get('paquete/lista', 'PaqueteController@listaPaquete');
 
      Route::apiResource('/nuevonuevo','NuevoNuevoController')
      ->parameters(['nuevonuevo' => 'nuevonuevo']);

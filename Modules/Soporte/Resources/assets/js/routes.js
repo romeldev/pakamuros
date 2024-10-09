@@ -33,4 +33,10 @@ export default [
         name: "soporte.discriminar_med_ins",
         component: require('./views/discriminar_med_ins.vue').default,
     },
+
+    {
+        path: "/spa/soporte/update",
+        name: "soporte.update",
+        component: require('./views/UpdateView.vue').default,
+    },
 ];

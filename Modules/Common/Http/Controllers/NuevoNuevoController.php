@@ -9,6 +9,7 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\FactCatalogoPaqueteRequest;
@@ -20,18 +21,78 @@ use Modules\Common\Models\FacturacionCatalogoPaquetes;
 
 class NuevoNuevoController extends Controller
 {
-    public function index(Request $request)
+    public function index() // Para manejar las solicitudes GET a /nuevonuevo
     {
-        $data = FactCatalogoPaquete::query()
+        $estadisticasAtenciones = DB::table('SIGH.dbo.Atenciones')
+            ->selectRaw('
+                COUNT(*) AS total_atenciones,
+                SUM(CASE WHEN idEstadoAtencion = 0 THEN 1 ELSE 0 END) AS total_anulado,
+                SUM(CASE WHEN idEstadoAtencion = 1 THEN 1 ELSE 0 END) AS total_registrado,
+                SUM(CASE WHEN idEstadoAtencion = 2 THEN 1 ELSE 0 END) AS total_cerrado,
+                SUM(CASE WHEN idEstadoAtencion = 3 THEN 1 ELSE 0 END) AS total_ausente
+            ')
+            ->first();
 
-            ->when($request->Descripcion, function($q, $value){
-                $q->where("Descripcion", "like", "%{$value}%");
-            })
-            ->orderBy('idFactPaquete', 'desc')
-            ->paginate($request->itemsPerPage ?? 10);
+        $estadisticasPacientes = DB::table('SIGH.dbo.Pacientes')
+            ->selectRaw('
+                COUNT(*) AS total_pacientes,
+                SUM(CASE WHEN IdTipoSexo = 1 THEN 1 ELSE 0 END) AS total_H,
+                SUM(CASE WHEN IdTipoSexo = 2 THEN 1 ELSE 0 END) AS total_M
+            ')
+            ->first();
 
-        return FactCatalogoPaqueteResource::collection($data);
+            $estadisticasCamas = DB::table('SIGH.dbo.Camas')
+            ->selectRaw('
+                COUNT(*) AS total_camas,
+                SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) AS total_disponible,
+                SUM(CASE WHEN IdEstadoCama = 2 THEN 1 ELSE 0 END) AS total_reservada,
+                SUM(CASE WHEN IdEstadoCama = 3 THEN 1 ELSE 0 END) AS total_ocupada
+            ')
+            ->first();
+
+        // Combina ambos resultados en un solo objeto
+        $resultados = [
+            'atenciones' => $estadisticasAtenciones,
+            'pacientes' => $estadisticasPacientes,
+            'camas' => $estadisticasCamas,
+        ];
+
+        return response()->json($resultados);
+
     }
+
+    public function obtenerPacientesPorEdad()
+    {
+        $pacientesGenero = DB::table('Pacientes')
+            ->select(
+                'IdTipoSexo',
+                DB::raw('COUNT(*) as TotalPacientes'),
+                DB::raw("
+                    CASE
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 3 THEN 'Bebe'
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 13 THEN 'Niño'
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 18 THEN 'Adolescente'
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 26 THEN 'Joven'
+                        WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 50 THEN 'Adulto'
+                        ELSE 'Adulto Mayor'
+                    END as CategoriaEdad
+                ")
+            )
+            ->groupBy('IdTipoSexo', DB::raw("
+                CASE
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 3 THEN 'Bebe'
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 13 THEN 'Niño'
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 18 THEN 'Adolescente'
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 26 THEN 'Joven'
+                    WHEN DATEDIFF(YEAR, FechaNacimiento, GETDATE()) < 50 THEN 'Adulto'
+                    ELSE 'Adulto Mayor'
+                END
+            "))
+            ->get();
+
+        return response()->json($pacientesGenero);
+    }
+
     public function store(FactCatalogoPaqueteRequest $request)
     {
         // // dd($request->all());
