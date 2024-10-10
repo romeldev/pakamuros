@@ -20,9 +20,9 @@
             </v-btn-toggle>
            
             <v-btn v-if="_estancias.length < 2"
-                :disabled="_estancias.length == 0"
+                
                 large depressed class="ml-5" 
-                @click="goGraficaSV(_estancias[0].IdEstancia)">
+                @click="goGraficaSV(_estancias[0]?.IdEstancia)">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
                 <span class="hidden-sm-and-down">Gráfica</span>
             </v-btn>
@@ -103,7 +103,7 @@ export default {
 
     methods: {
         goGraficaSV(IdEstancia) {
-            const path = `/enfermeria/grafica-sv?IdAtencion=${this.atencion.IdAtencion}&IdEstancia=${IdEstancia}`
+            const path = `/enfermeria/grafica-sv?IdAtencion=${this.atencion.IdAtencion}&IdEstancia=${IdEstancia ?? 0}`
             window.open(path, '_blank')
         },
 
