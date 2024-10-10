@@ -329,14 +329,22 @@ class CommonController extends Controller
     // $results = Precio::where('Codigo', 'LIKE', "%$search%")
     // ->where('idTipoSalidaBienInsumo',$idsalidainsumo)
     // ->get();
-    $results = Precio::where(function ($query) use ($search) {
-        $query->where('Codigo', 'LIKE', "%$search%")
-              ->orWhere('Nombre', 'LIKE', "%$search%");
+    $results = Precio::from('FactCatalogoBienesInsumos as p') 
+    ->select(DB::raw("CONCAT(p.Codigo, ' - ',p.Nombre) as NombreCodigo,p.*"))
+    ->where(function ($query) use ($search) {
+        $query->where('p.Codigo', 'LIKE', "%$search%")
+              ->orWhere('p.Nombre', 'LIKE', "%$search%");
     })
     ->where('idTipoSalidaBienInsumo', $idsalidainsumo)
     ->get();
     return response()->json($results);
 }
+
+
+
+
+
+
 
 
 

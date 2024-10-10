@@ -5,13 +5,23 @@
                 clearable @click:create="$emit('click:crud')" :crud="$can(permissions, 'A')">
                 <template #body.append>
                     <v-col cols="12" md="2">
+                        <v-text-field label="Código" v-model="form.Codigo" hide-details dense outlined
+                            clearable @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field label="Nombre" v-model="form.Nombre" hide-details dense outlined clearable
                             @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Código" v-model="form.Codigo" hide-details dense outlined
-                            clearable @keydown.enter="getData()">
+                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -40,8 +50,12 @@
                 <template slot="PrecioDonacion" slot-scope="{ item }">
                     {{ formatPrice(item.PrecioDonacion) }}
                 </template>
-                <template slot="fecha" slot-scope="{ item }">
+                <!-- <template slot="fecha" slot-scope="{ item }">
                     {{ formatDate(item.fecha) }}
+                </template> -->
+                
+                <template #fecha="{ item }">
+                    {{ $moment(item.fecha, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
    
                 <template #actions="{ item }">
@@ -57,6 +71,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
@@ -70,7 +85,9 @@ export default {
         form: new Form({
             idEstado: null,
             Codigo: null,
-            Nombre: null
+            Nombre: null,
+            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaFin: moment().format('YYYY-MM-DD'),
         }),
         meta: [],
         headers: [
@@ -81,7 +98,7 @@ export default {
             { text: 'PrecioDistribución', value: 'PrecioDistribucion' },
             { text: 'PrecioVenta', value: 'PrecioVenta' },
             { text: 'PrecioDonación', value: 'PrecioDonacion' },
-            { text: 'idHistPrecio', value: 'idHistPrecio' },
+            // { text: 'idHistPrecio', value: 'idHistPrecio' },
             { text: '', value: 'actions', width: '2rem' },
         ],
     }),
@@ -99,7 +116,7 @@ export default {
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
         formatPrice(value) {
-            return parseFloat(value).toFixed(2);
+            return parseFloat(value).toFixed(4);
         },
         formatDate(value) {
             if (!value) return ''; // Retornar vacío si no hay valor

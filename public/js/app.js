@@ -143213,7 +143213,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     fetchCommon: "farmacia/maestras/FETCH_TO_COMMON"
   })), {}, {
     customFilter: function customFilter(item, queryText, itemText) {
+      console.log("a", queryText);
       var query = queryText.toLowerCase();
+
       // Filtra si coincide con el nombre o el código
       return item.Nombre.toLowerCase().includes(query) || item.Codigo.toLowerCase().includes(query);
     },
@@ -143549,13 +143551,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -143570,7 +143575,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       form: new Form({
         idEstado: null,
         Codigo: null,
-        Nombre: null
+        Nombre: null,
+        fechaInicio: moment__WEBPACK_IMPORTED_MODULE_0___default()().startOf('month').format('YYYY-MM-DD'),
+        fechaFin: moment__WEBPACK_IMPORTED_MODULE_0___default()().format('YYYY-MM-DD')
       }),
       meta: [],
       headers: [{
@@ -143594,10 +143601,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: 'PrecioDonación',
         value: 'PrecioDonacion'
-      }, {
-        text: 'idHistPrecio',
-        value: 'idHistPrecio'
-      }, {
+      },
+      // { text: 'idHistPrecio', value: 'idHistPrecio' },
+      {
         text: '',
         value: 'actions',
         width: '2rem'
@@ -143613,11 +143619,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   created: function created() {
     // this.getResources();
   },
-  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])({
     fetchCommon: "farmacia/maestras/FETCH_TO_COMMON"
   })), {}, {
     formatPrice: function formatPrice(value) {
-      return parseFloat(value).toFixed(2);
+      return parseFloat(value).toFixed(4);
     },
     formatDate: function formatDate(value) {
       if (!value) return ''; // Retornar vacío si no hay valor
@@ -291196,8 +291202,8 @@ var render = function render() {
           attrs: {
             label: "Catálogo Insumos",
             items: _vm.items,
-            "item-text": "Nombre",
-            "item-value": "Nombre",
+            "item-text": "NombreCodigo",
+            "item-value": "NombreCodigo",
             "return-object": "",
             filter: _vm.customFilter
           },
@@ -291426,6 +291432,32 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
+            label: "Código",
+            "hide-details": "",
+            dense: "",
+            outlined: "",
+            clearable: ""
+          },
+          on: {
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.Codigo,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "Codigo", $$v);
+            },
+            expression: "form.Codigo"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
             label: "Nombre",
             "hide-details": "",
             dense: "",
@@ -291452,24 +291484,58 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "Código",
+            label: "Fecha Inicio",
+            type: "date",
             "hide-details": "",
             dense: "",
             outlined: "",
             clearable: ""
           },
           on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
             keydown: function keydown($event) {
               if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
               return _vm.getData();
             }
           },
           model: {
-            value: _vm.form.Codigo,
+            value: _vm.form.fechaInicio,
             callback: function callback($$v) {
-              _vm.$set(_vm.form, "Codigo", $$v);
+              _vm.$set(_vm.form, "fechaInicio", $$v);
             },
-            expression: "form.Codigo"
+            expression: "form.fechaInicio"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Fecha Fin",
+            type: "date",
+            "hide-details": "",
+            dense: "",
+            outlined: "",
+            clearable: ""
+          },
+          on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.fechaFin,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "fechaFin", $$v);
+            },
+            expression: "form.fechaFin"
           }
         })], 1), _vm._v(" "), _c("v-spacer")];
       },
@@ -291524,7 +291590,7 @@ var render = function render() {
       key: "fecha",
       fn: function fn(_ref7) {
         var item = _ref7.item;
-        return [_vm._v("\n                " + _vm._s(_vm.formatDate(item.fecha)) + "\n            ")];
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.fecha, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n            ")];
       }
     }, {
       key: "actions",

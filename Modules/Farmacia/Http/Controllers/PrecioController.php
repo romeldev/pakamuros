@@ -16,55 +16,64 @@ use Modules\Farmacia\Models\farmHistPrecio;
 
 class PrecioController extends Controller
 {
+   
+
     // public function index(Request $request)
     // {
-    //     // Consultar los registros usando el modelo Precio y seleccionando solo 'Codigo' y 'Nombre'
-    //     $records = Precio::select('Codigo', 'Nombre')->paginate();
-
-
-    //     // Retornar los registros usando el recurso CatBienesInsumosResource
-    //     return CatBienesInsumosResource::collection($records);
-    // }
-    // public function index(Request $request)
-    // {
-    //     $data = Precio::query()
-    //         // No necesitas usar with para atributos que son parte del modelo
-    //         ->when($request->Codigo, function ($q, $value) {
-    //             $q->where("Codigo", "like", "%{$value}%");
+    //     $data = farmHistPrecio::query()
+    //         ->with(['catalogo'])
+    //         ->when($request->Codigo, function($q, $value){
+    //             $q->whereHas('catalogo', function($query) use ($value) {
+    //                 $query->where("Codigo", "like", "%{$value}%");
+    //             });
     //         })
-    //         ->when($request->Nombre, function ($q, $value) {
-    //             $q->where("Nombre", "like", "%{$value}%");
+    //         ->when($request->Nombre, function($q, $value){
+    //             $q->whereHas('catalogo', function($query) use ($value) {
+    //                 $query->where("Nombre", "like", "%{$value}%");
+    //             });
     //         })
-
-    //         ->orderBy('Nombre')
-    //         ->paginate($request->itemsPerPage ?? 15);
-
-    //     return CatBienesInsumosResource::collection($data);
+    //         ->paginate($request->itemsPerPage ?? 10);
+    
+    //     return HisPrecioResource::collection($data);
     // }
-
     public function index(Request $request)
     {
         $data = farmHistPrecio::query()
             ->with(['catalogo'])
-            ->when($request->Codigo, function($q, $value){
+            
+            ->when($request->Codigo, function($q, $value) {
                 $q->whereHas('catalogo', function($query) use ($value) {
                     $query->where("Codigo", "like", "%{$value}%");
                 });
             })
-            ->when($request->Nombre, function($q, $value){
+    
+            ->when($request->Nombre, function($q, $value) {
                 $q->whereHas('catalogo', function($query) use ($value) {
                     $query->where("Nombre", "like", "%{$value}%");
                 });
             })
+            
+            ->when($request->fechaInicio && $request->fechaFin, function($q) use ($request) {
+                // Convertir las fechas al formato correcto 'Y-m-d'
+                $fechaInicio = \Carbon\Carbon::parse($request->fechaInicio)->format('d/m/Y H:i:s');
+                $fechaFin = \Carbon\Carbon::parse($request->fechaFin)->format('d/m/Y H:i:s');
+    
+                if ($fechaInicio === $fechaFin) {
+                    $q->whereDate('fecha', $fechaInicio);
+                } else {
+                    $q->whereBetween('fecha', [$fechaInicio, $fechaFin]);
+                }
+            })
+            ->orderBy('fecha', 'desc')
+    
             ->paginate($request->itemsPerPage ?? 10);
     
         return HisPrecioResource::collection($data);
     }
-   
+    
     public function store(Request $request)
     {
-        DB::beginTransaction();
-
+       
         // dd($request->idProducto['IdProducto']);
         try {
             // $precio = (new farmHistPrecio())->saveData($request);
@@ -80,12 +89,30 @@ class PrecioController extends Controller
             $precio->fecha =  Carbon::now()->format('d/m/Y H:i:s');
             $precio->IdUsuario = auth()->id();
             $precio->save();
-            // dd($programacion->toArray());
-            // return new ProgramacionResource($programacion);
-            DB::commit();
-            // return new HisPrecioResource($precio);
+ 
+ 
+             // Obtener los productos del año actual
+             $otenerproductos = farmHistPrecio::where('idProducto', $precio->idProducto)
+             ->whereYear('fecha', Carbon::now()->year)
+             ->get();
+ 
+            // Calcular la suma de PrecioVenta y el número de registros obtenidos
+            $sumaPrecioVenta = $otenerproductos->sum('PrecioVenta');
+            $numeroDeRegistros = $otenerproductos->count();
+
+            if ($numeroDeRegistros) {
+                $promedioPrecioVenta = $sumaPrecioVenta / $numeroDeRegistros;
+                // $ultimoRegistro = $otenerproductos->last();
+                // $ultimoRegistro->PrecioVenta = $promedioPrecioVenta;
+                // $ultimoRegistro->save();
+                $precio->PrecioVenta = $promedioPrecioVenta;
+                $precio->save();  // Guardar los cambios
+                       
+            }
+
+        
+          
         } catch (\Exception $e) {
-            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
