@@ -79,13 +79,15 @@ class BalanceHidrico extends ModelBase {
     }
 
     public function saveData($request)
-    {
+    {   
+        if(!$this->IdBalanceHidrico){
+            $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
+            $this->IdUsuarioApertura = userId();
+            $this->FechaApertura = now();
+        }
         $this->IdAtencion = $request->IdAtencion;
         $this->Peso = $request->Peso;
         $this->Sc = $request->Sc;
-        $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
-        $this->IdUsuarioApertura = userId();
-        $this->FechaApertura = now();
         $this->save();
         return $this;
     }

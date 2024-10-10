@@ -32,6 +32,8 @@ class SignoVitalResource extends JsonResource
 
             // Relations
             'Usuario' => $this->Responsable->UserAbrev,
+            'Servicio' => $this->Estancia->Servicio->Nombre ?? '',
+            'IdEstancia' => $this->IdEstanciaHospitalaria,
         ];
     }
 }

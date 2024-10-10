@@ -182,6 +182,7 @@ export default {
                 PresionSistolica: null,
                 PresionDiastolica: null,
                 Fecha: null,
+                IdEstancia:null,
             }),
 
             index: null,

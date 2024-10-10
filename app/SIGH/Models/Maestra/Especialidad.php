@@ -22,6 +22,7 @@ class Especialidad extends ModelSIGH {
         'IdDepartamento',
         'TiempoPromedioAtencion',
         'IdServicioCatalogo',
+        'Piso'
     ];
 
     protected $casts = [

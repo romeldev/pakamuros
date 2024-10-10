@@ -53,9 +53,11 @@ class HojaGrafica extends Atencion {
 
 
     // calcular datos segun los datos de la toma de signos vitales y los registro de gresos en 24 horas
-    public function calDatosPorHoja()
-    {
-        $this->load(['RegistrosSv', 'RegistrosE24.Detalles']);
+    public function calDatosPorHoja($IdEstancia)
+    {   
+        $signosVitales = $this->registrosSv->where('IdEstanciaHospitalaria',$IdEstancia);
+        $this->setRelation('RegistrosSv',$signosVitales);
+        $this->load([/*'RegistrosSv',*/'RegistrosE24.Detalles']);
         // ultima fecha de toma de signos vitales
 
         

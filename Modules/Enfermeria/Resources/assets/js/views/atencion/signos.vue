@@ -18,16 +18,43 @@
                 </v-btn>
 
             </v-btn-toggle>
-            
-            <v-btn large depressed class="ml-5" @click="goGraficaSV()">
+           
+            <v-btn v-if="_estancias.length < 2"
+                :disabled="_estancias.length == 0"
+                large depressed class="ml-5" 
+                @click="goGraficaSV(_estancias[0].IdEstancia)">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
-                <span class="hidden-sm-and-down">Grafica</span>
+                <span class="hidden-sm-and-down">Gráfica</span>
             </v-btn>
+
+            <v-menu bottom offset-y v-else>
+                <template v-slot:activator="{ on, attrs }">
+                    <v-btn large depressed class="ml-5" v-bind="attrs"
+                    v-on="on">
+                        <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
+                        <span class="hidden-sm-and-down">Grafica</span>
+                    </v-btn>
+
+                </template>
+                <v-list dense>
+                <v-list-item
+                    v-for="(estancia, index) in _estancias"
+                    :key="index"
+                    @click="goGraficaSV(estancia.IdEstancia)"
+                >
+                    <v-list-item-title>
+                        {{ estancia.Servicio }}
+                    </v-list-item-title>
+                </v-list-item>
+                </v-list>
+            </v-menu>
+
         </v-card-title>
         <v-card-text>
             <SingosVitales v-show="tab === 'sv'"
                 :IdAtencion="atencion.IdAtencion"
                 :Atencion="atencion"
+                @submited="submited"
             />
 
             <Egresos24 v-show="tab === 'egresos24'"
@@ -54,21 +81,42 @@ export default {
     data() {
         return {
             tab: 'sv',
+            estanciasX : [],
         }
+    },
+
+    mounted(){
+        this.estanciasX = this.estancias
     },
 
     computed: {
         ...mapState({
             atencion: (state) => state.enfermeria.atencion.atencion,
             estancia: (state) => state.enfermeria.atencion.atencion?.EstanciaActual || {},
+            estancias: (state) => state.enfermeria.atencion.atencion.Estancias,
         }),
+
+        _estancias(){
+            return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)
+        }
     },
 
     methods: {
-        goGraficaSV() {
-            const path = '/enfermeria/grafica-sv?IdAtencion='+this.atencion.IdAtencion
+        goGraficaSV(IdEstancia) {
+            const path = `/enfermeria/grafica-sv?IdAtencion=${this.atencion.IdAtencion}&IdEstancia=${IdEstancia}`
             window.open(path, '_blank')
         },
+
+        submited(event){
+            const estancia = this.estanciasX.find(estancia => estancia.IdEstancia == event.item.IdEstancia)
+            if(event.action == 'create'){
+                estancia.TieneSignos = estancia.TieneSignos + 1
+            }else  estancia.TieneSignos = estancia.TieneSignos - 1
+            
+            const index = this.estanciasX.findIndex(x => x.IdEstancia == estancia.IdEstancia)
+            if(index >= 0) this.estanciasX.splice(index, 1, estancia)
+            
+        }
     }
 }
 </script>

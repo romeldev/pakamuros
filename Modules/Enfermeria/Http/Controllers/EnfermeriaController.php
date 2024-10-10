@@ -3,6 +3,7 @@
 namespace Modules\Enfermeria\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
@@ -22,9 +23,10 @@ class EnfermeriaController extends Controller
         $hojaGrafica = HojaGrafica::find($request->IdAtencion);
 
         $atencion = Atencion::find($request->IdAtencion);
+        $estancia = Estancia::find($request->IdEstancia);
 
         // $hojas = $hojaGrafica->calDatos();
-        $hojas = $hojaGrafica->calDatosPorHoja();
+        $hojas = $hojaGrafica->calDatosPorHoja($request->IdEstancia);
 
         $views = [];
         // Renderizar cada hoja en una vista separada
@@ -36,6 +38,7 @@ class EnfermeriaController extends Controller
                 'datos' => $datosPorHoja,
                 'datasets' => $datasets,
                 'atencion' => $atencion,
+                'estancia' => $estancia,
                 'ups' => $ups,
             ])->render();
         }

@@ -70,6 +70,7 @@
 
 <script>
 import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
+import {mapState} from 'vuex'
 export default {
     props: {
         IdAtencion: { type: Number },
@@ -100,6 +101,7 @@ export default {
                 { text: 'Peso', value: 'Peso' },
                 { text: 'Talla', value: 'Talla' },
                 { text: 'Usuario', value: 'Usuario' },
+                { text: 'Servicio', value: 'Servicio' },
                 // { text: 'Evolucion', value: 'IdEvolucion' },
                 { text: '', value: 'actions' },
             ],
@@ -156,7 +158,7 @@ export default {
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
-                this.itemsLoaded = true
+                this.itemsLoaded = true     
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -177,9 +179,11 @@ export default {
         updateItem({action, item, index}){
             if(action=='create'){
                 this.items.unshift(item)
+                this.$emit('submited', { item: item, action : action })
             } else if(action=='delete'){
                 const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
                 this.items.splice(foundIndex, 1)
+                this.$emit('submited', { item: item, action : action })
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
                 this.items.splice(foundIndex, 1, item)
