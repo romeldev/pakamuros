@@ -42,7 +42,7 @@
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0">
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
-                    <!--v-icon v-if="!item.Estado" color="red" small>mdi-close-thick</v-icon-->
+                    <v-icon v-if="!item.Estado" color="red" small>mdi-cancel</v-icon>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-menu offset-y>

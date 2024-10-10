@@ -410,6 +410,50 @@
                                 </v-card>
                             </v-col>
 
+                            <!-- Tipo atencion -->
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        <b>TIPO ATENCIÓN</b>
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text class="pt-0">
+                                        <v-row class="align-center">
+                                            <v-col md="6">
+                                                <v-radio-group class="mt-2 custom-label"
+                                                    outlined 
+                                                    hide-details="auto"
+                                                    v-model="form.IntraExtraMural"
+                                                    column
+                                                    :error="form.errors.has('IntraExtraMural')"
+                                                    :error-messages="form.errors.get('IntraExtraMural')"
+                                                    >
+                                                    <v-radio
+                                                        label="Intra mural"
+                                                        value="I"
+                                                    ></v-radio>
+                                                    <v-radio
+                                                        label="Extra mural"
+                                                        value="E"
+                                                    ></v-radio>
+                                                </v-radio-group>
+                                            
+                                            </v-col>
+                                            <v-col md="4">
+                                                <v-checkbox dense
+                                                    class="custom-label"
+                                                    outlined 
+                                                    hide-details="auto"
+                                                    v-model="form.Interconsulta"
+                                                    label="Interconsulta"
+                                                    color="indigo"
+                                                ></v-checkbox>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+
                         </v-row>
                     </v-col>
                 </v-row>
@@ -816,6 +860,9 @@ export default {
 
                 Procedimientos: [],
                 Diagnosticos: [],
+
+                IntraExtraMural: null,
+                Interconsulta: null,
 
 
             }),
@@ -1408,6 +1455,10 @@ export default {
     border: solid;
     border-width: 1px !important;
     border-color: red !important
+}
+
+.custom-label >>> .v-label {
+    margin-bottom: 0 !important;
 }
 
 </style>
