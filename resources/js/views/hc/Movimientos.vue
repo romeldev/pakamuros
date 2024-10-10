@@ -1,6 +1,7 @@
 <template>
   <v-card elevation="0">
     <v-card-title>
+      
       <c-basic-filters
         :form.sync="filters"
         :resource="apiResource"
@@ -10,7 +11,9 @@
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title> MOVIMIENTOS DE HC </template>
+        
         <template slot="filters" slot-scope="{ meta }">
+          
           <div class="col-md-1 col-lg-1">
             <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
@@ -132,13 +135,42 @@
               label="Nro Cuenta"
             ></v-text-field>
           </div> -->
+             <!-- Buscar -->
 
-          
-          
+              
+             <v-col cols="12" sm="6" md="4">
+              <v-text-field 
+              dense outlined
+                  type="search"
+                  placeholder="Buscar filtro"
+                  v-model="filters.BuscarTexto"
+                  hide-details="auto"
+                  :error="form.errors.has('BuscarTexto')"
+                  :error-messages="form.errors.get('BuscarTexto')"
+                 
+              >
+                  <template #prepend>
+                      <div style="width: 150px;">
+                          <v-select dense outlined
+                          style="min-width: 150px; height: 40px; margin: 0; transform: translateY(-8px);" 
+                              :items="filtros"
+                              placeholder="Filtro"
+                              v-model="filters.BuscarPor"
+                              hide-details="auto"
+                              :error="form.errors.has('BuscarPor')"
+                              :error-messages="form.errors.get('BuscarPor')"
+                          ></v-select>
+                      </div>
+                  </template>
+              </v-text-field>
+          </v-col>
+
         </template>
+
       </c-basic-filters>
     </v-card-title>
     <v-card-text class="py-1">
+      
       <c-simple-data-table
         :apiResource="apiResource"
         :headers="headers"
@@ -149,6 +181,7 @@
         <template slot="fechaSolicitud" slot-scope="{ item }">
           <div>{{ item.fechaSolicitud }} {{ item.horaSolicitud }}</div>
         </template>
+        
         <template slot="devuelto" slot-scope="{ item }">
           <v-chip small label>
             <v-icon v-if="item.vencido" color="error"
@@ -243,8 +276,25 @@ export default {
       sinRetorno: null,
       todos: false,
       vencidos: false,
+      BuscarPor: 'NroCuenta',
+      BuscarTexto: null,
+      
     },
+    filtros: [
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+            ],
+    form: new Form({
+                IdCuenta: null,
+                BuscarPor: 'NroCuenta',
+                BuscarTexto: null,
+                Fecha: null,
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+            }),
   }),
+
   computed: {
     empleadosSelected: {
       get() {
@@ -275,10 +325,16 @@ export default {
     this.loadImcompleteItems();
     this.headers = [
       {
-        text: "Id",
+        text: "Nº Cuenta",
         align: "start",
         sortable: false,
         value: "id",
+      },
+      {
+        text: "Fecha Mov.",
+        align: "start",
+        sortable: false,
+        value: "fechaMovimiento",
       },
       {
         text: "Paciente",
@@ -287,17 +343,18 @@ export default {
         value: "paciente",
       },
       {
-        text: "HC",
+        text: "Nº Historia Clínica",
         align: "start",
         sortable: false,
         value: "nroHC",
       },
       {
-        text: "Fecha Mov.",
+        text: "Nº Archivo",
         align: "start",
         sortable: false,
-        value: "fechaMovimiento",
+        value: "nroArchivo",
       },
+   
       {
         text: "Horas Fuera",
         align: "start",
@@ -341,7 +398,7 @@ export default {
       //   value: "fechaSolicitud",
       // },
       {
-        text: "Observacion",
+        text: "Observación",
         align: "start",
         sortable: false,
         value: "observacion",
@@ -352,6 +409,24 @@ export default {
     callAction(action) {
       //console.log(action);
     },
+
+    loadFiltro(){
+            this.itemsPerPage = this.$route.query.ItemsPerPage? parseInt(this.$route.query.ItemsPerPage): 25
+            this.page = this.$route.query.Page? parseInt(this.$route.query.Page): 1
+            this.form.BuscarPor = this.$route.query.BuscarPor || 'NroCuenta'
+            this.form.BuscarTexto = this.$route.query.BuscarTexto || null
+            this.form.IdServicio = this.$route.query.IdServicio? parseInt(this.$route.query.IdServicio): null
+
+            this.form.Orden = this.$route.query.Orden?? 'DESC'
+            if(this.$route.query.Fecha===undefined){
+                this.form.Fecha = this.$moment().format('YYYY-MM-DD')
+            }else{
+                this.form.Fecha = this.$route.query.Fecha || null
+            }
+
+        },
+
+  
     generateDoc(id) {
       window.open(`/${this.apiResource}/print/${id}`, "_blank");
     },
@@ -372,3 +447,9 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
+</style>
