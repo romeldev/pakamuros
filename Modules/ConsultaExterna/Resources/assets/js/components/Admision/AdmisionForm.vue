@@ -441,6 +441,7 @@
                                             </v-col>
                                             <v-col md="4">
                                                 <v-checkbox dense
+                                                    v-if="form.IntraExtraMural == 'I'"
                                                     class="custom-label"
                                                     outlined 
                                                     hide-details="auto"
@@ -861,7 +862,7 @@ export default {
                 Procedimientos: [],
                 Diagnosticos: [],
 
-                IntraExtraMural: null,
+                IntraExtraMural: 'I',
                 Interconsulta: null,
 
 
