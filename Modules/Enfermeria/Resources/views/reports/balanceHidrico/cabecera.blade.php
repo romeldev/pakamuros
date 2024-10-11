@@ -30,7 +30,7 @@
 
 <tr>
     <td class="border-bottom">&nbsp;</td>
-    <td class="border-bottom" colspan="2">&nbsp;</td>
+    <td class="border-bottom" colspan="2">{{ $balanceHidrico->Estancia->Servicio->Especialidad->Piso}}</td>
     <td class="border-bottom">{{ $balanceHidrico->Estancia->Servicio->Nombre}}</td>
     <td class="border-bottom" colspan="2">{{ $balanceHidrico->Estancia->Cama->Codigo}}</td>
     <td class="border-bottom" colspan="4">{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
@@ -45,6 +45,6 @@
 
 <tr>
     <td class="text-left border-bottom" colspan="2">Fecha: {{ $balanceHidrico->FechaApertura->format('d/m/Y') }}</td>
-    <td class="text-left border-bottom" colspan="4">Peso: {{ $balanceHidrico->Peso }}</td>
-    <td class="text-left border-bottom" colspan="5">SUPERFICIE CORPORAL(PACIENTE PEDIÁTRICO): {{ $balanceHidrico->Sc }}</td>
+    <td class="text-left border-bottom" colspan="2">Peso: {{ $balanceHidrico->Peso }}</td>
+    <td class="text-left border-bottom" colspan="7">SUPERFICIE CORPORAL(PACIENTE PEDIÁTRICO): {{ $balanceHidrico->Sc }}</td>
 </tr>
