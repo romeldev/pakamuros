@@ -14,20 +14,21 @@
         
         <template slot="filters" slot-scope="{ meta }">
           
-          <div class="col-md-1 col-lg-1">
+          <div class="col-md-1 col-lg-1" style="font-size: 13px" >
             <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
-          <div class="col-md-2 col-lg-2">
-            <input type="checkbox" v-model="filters.sinRetorno" />
+          <div class="col-md-2 col-lg-2" style="font-size: 13px" >
+            <input   type="checkbox" v-model="filters.sinRetorno" />
             SIN/DEVOLUCION
           </div>
-          <div class="col-md-2 col-lg-2">
-            <input type="checkbox" v-model="filters.vencidos" />
+          <div class="col-md-1 col-lg-2" style="font-size: 13px">
+            <input   type="checkbox" v-model="filters.vencidos" />
             VENCIDOS
           </div>
           <div class="col-md-7 col-lg-7">
             
           </div>
+          
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
               :items="meta.departamentos"
@@ -203,8 +204,10 @@
                   </template>
               </v-text-field>
           </v-col>
-
+       
+    
         </template>
+     
 
       </c-basic-filters>
     </v-card-title>
@@ -562,5 +565,9 @@ export default {
 <style scoped>
     .input-prepend >>> .v-input__prepend-outer {
         margin-top: 0px !important;
+    }
+    .small-checkbox-label {
+      font-size: 2rem; /* Cambia el tamaño según sea necesario */
+      margin-left: 5px; /* Espacio entre checkbox y texto */
     }
 </style>

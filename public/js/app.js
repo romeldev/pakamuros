@@ -359153,9 +359153,9 @@ var render = function render() {
   return _c("fieldset", {
     staticClass: "border-none"
   }, [_c("div", {
-    staticClass: "row"
+    staticClass: "row;"
   }, [_c("div", {
-    staticClass: "col-md-12 col-lg-12 col-xl-12"
+    staticClass: "col-md-12 col-lg-12 col-xl-12;"
   }, [_c("div", {
     staticClass: "row d-flex justify-content-between align-items-center"
   }, [_c("div", {
@@ -359177,7 +359177,7 @@ var render = function render() {
       icon: _vm.iconTag,
       color: _vm.iconColor
     }
-  }), _vm._v("\n                " + _vm._s(_vm.textTag) + "\n              ")], 1), _vm._v(" "), _c("label", {
+  }), _vm._v("\n                                  " + _vm._s(_vm.textTag) + "\n                                ")], 1), _vm._v(" "), _c("label", {
     staticClass: "control-label font-custom"
   }, [_c("v-btn", {
     staticClass: "font-weight-bold font-custom control-label",
@@ -359189,7 +359189,7 @@ var render = function render() {
     on: {
       click: _vm.clickSeeMore
     }
-  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.see_more ? "+ Ver filtros" : "- Ocultar") + "\n                  ")])])], 1)], 1)], 1)]), _vm._v(" "), _c("div", {
+  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.see_more ? "+ Ver filtros" : "- Ocultar") + "\n                                    ")])])], 1)], 1)], 1)]), _vm._v(" "), _c("div", {
     staticClass: "col-md-4 py-1 text-right"
   }, [(_vm.pdf || _vm.excel ? _vm.donwload : false) ? [_vm._t("downloads", function () {
     return [[_vm.pdf ? _c("v-btn", {
@@ -359207,7 +359207,7 @@ var render = function render() {
       attrs: {
         left: ""
       }
-    }, [_vm._v(" mdi-file-document ")]), _vm._v("Exportar PDF\n                ")], 1) : _vm._e(), _vm._v(" "), _vm.excel ? _c("v-btn", {
+    }, [_vm._v(" mdi-file-document ")]), _vm._v("Exportar PDF\n                  ")], 1) : _vm._e(), _vm._v(" "), _vm.excel ? _c("v-btn", {
       attrs: {
         color: "#107D42",
         dark: "",
@@ -359224,27 +359224,43 @@ var render = function render() {
       attrs: {
         left: ""
       }
-    }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n                ")], 1) : _vm._e()]];
+    }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n                  ")], 1) : _vm._e()]];
   })] : _vm._e()], 2)]), _vm._v(" "), !_vm.see_more ? _c("div", {
     staticClass: "row mt-2"
   }, [_vm._t("filters", null, {
     meta: _vm.meta
   }), _vm._v(" "), _vm.dateFilters ? [_vm._t("datefilters", function () {
-    return [_vm.form.period === "month" || _vm.form.period === "between_months" ? [_c("v-col", {
+    return [_c("div", {
+      staticClass: "col-md-3 col-lg-2"
+    }, [_c("v-select", {
       attrs: {
-        cols: "12",
-        md: "2"
+        items: _vm.periods,
+        label: "Periodo",
+        "hide-details": "",
+        dense: "",
+        outlined: ""
+      },
+      on: {
+        change: _vm.changePeriod
+      },
+      model: {
+        value: _vm.form.period,
+        callback: function callback($$v) {
+          _vm.$set(_vm.form, "period", $$v);
+        },
+        expression: "form.period"
       }
+    })], 1), _vm._v(" "), _vm.form.period === "month" || _vm.form.period === "between_months" ? [_c("div", {
+      staticClass: "col-md-4 col-lg-2"
     }, [_c("v-text-field", {
       attrs: {
-        type: "date",
-        "value-format": "yyyy-MM-dd",
-        format: "dd/MM/yyyy",
+        type: "month",
+        "value-format": "yyyy-MM",
+        format: "MM/yyyy",
         label: "Mes de",
         "hide-details": "",
         dense: "",
-        outlined: "",
-        clearable: ""
+        outlined: ""
       },
       on: {
         change: _vm.changeDisabledMonths,
@@ -359260,28 +359276,17 @@ var render = function render() {
         },
         expression: "form.month_start"
       }
-    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_months" ? [_c("v-col", {
-      attrs: {
-        cols: "12",
-        md: "2"
-      }
+    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_months" ? [_c("div", {
+      staticClass: "col-md-4 col-lg-2"
     }, [_c("v-text-field", {
       attrs: {
-        type: "date",
-        "value-format": "yyyy-MM-dd",
+        type: "month",
+        "value-format": "yyyy-MM",
         format: "MM/yyyy",
         label: "Mes al",
         "hide-details": "",
         dense: "",
-        outlined: "",
-        clearable: ""
-      },
-      on: {
-        change: _vm.changeDisabledMonths,
-        keydown: function keydown($event) {
-          if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-          return _vm.$emit("clicked");
-        }
+        outlined: ""
       },
       model: {
         value: _vm.form.month_end,
@@ -359290,11 +359295,8 @@ var render = function render() {
         },
         expression: "form.month_end"
       }
-    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "date" || _vm.form.period === "between_dates" ? [_c("v-col", {
-      attrs: {
-        cols: "12",
-        md: "2"
-      }
+    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "date" || _vm.form.period === "between_dates" ? [_c("div", {
+      staticClass: "col-md-4 col-lg-2"
     }, [_c("v-text-field", {
       attrs: {
         type: "date",
@@ -359303,8 +359305,7 @@ var render = function render() {
         label: "Fecha Inicio",
         "hide-details": "",
         dense: "",
-        outlined: "",
-        clearable: ""
+        outlined: ""
       },
       on: {
         change: _vm.changeDisabledDates,
@@ -359320,28 +359321,18 @@ var render = function render() {
         },
         expression: "form.date_start"
       }
-    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_dates" ? [_c("v-col", {
-      attrs: {
-        cols: "12",
-        md: "2"
-      }
+    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_dates" ? [_c("div", {
+      staticClass: "col-md-4 col-lg-2"
     }, [_c("v-text-field", {
       attrs: {
         type: "date",
+        "picker-options": _vm.pickerOptionsDates,
         "value-format": "yyyy-MM-dd",
         format: "dd/MM/yyyy",
         label: "Fecha Fin",
         "hide-details": "",
         dense: "",
-        outlined: "",
-        clearable: ""
-      },
-      on: {
-        change: _vm.changeDisabledDates,
-        keydown: function keydown($event) {
-          if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-          return _vm.$emit("clicked");
-        }
+        outlined: ""
       },
       model: {
         value: _vm.form.date_end,
@@ -369373,7 +369364,10 @@ var render = function render() {
       fn: function fn(_ref) {
         var meta = _ref.meta;
         return [_c("div", {
-          staticClass: "col-md-1 col-lg-1"
+          staticClass: "col-md-1 col-lg-1",
+          staticStyle: {
+            "font-size": "13px"
+          }
         }, [_c("input", {
           directives: [{
             name: "model",
@@ -369406,7 +369400,10 @@ var render = function render() {
             }
           }
         }), _vm._v(" TODOS\n        ")]), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+          staticClass: "col-md-2 col-lg-2",
+          staticStyle: {
+            "font-size": "13px"
+          }
         }, [_c("input", {
           directives: [{
             name: "model",
@@ -369439,7 +369436,10 @@ var render = function render() {
             }
           }
         }), _vm._v("\n          SIN/DEVOLUCION\n        ")]), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+          staticClass: "col-md-1 col-lg-2",
+          staticStyle: {
+            "font-size": "13px"
+          }
         }, [_c("input", {
           directives: [{
             name: "model",
@@ -406318,7 +406318,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.input-prepend[data-v-59434dee] .v-input__prepend-outer {\n    margin-top: 0px !important;\n}\n", ""]);
+exports.push([module.i, "\n.input-prepend[data-v-59434dee] .v-input__prepend-outer {\n    margin-top: 0px !important;\n}\n.small-checkbox-label[data-v-59434dee] {\n  font-size: 2rem; /* Cambia el tamaño según sea necesario */\n  margin-left: 5px; /* Espacio entre checkbox y texto */\n}\n", ""]);
 
 // exports
 

@@ -1,83 +1,89 @@
 <template>
   <fieldset class="border-none">
-  <div class="row">
-    <div class="col-md-12 col-lg-12 col-xl-12">
-      <div class="row d-flex justify-content-between align-items-center">
-        <div class="col-md-8 py-1">
-          <div class="form-group my-0">
-            <v-col md="8">
-              <!-- <v-chip label outlined>
-                  <v-icon v-if="$isIcon(icon)">{{ icon }}</v-icon>
-                  <img v-else :src="$imgIcon(icon)" width="24" height="24" />
-                  <slot name="title"></slot>
-                </v-chip> -->
-              <v-chip small label outlined>
-                <VueIcon :icon="iconTag" :color="iconColor" />
-                {{ textTag }}
-              </v-chip>
-              <label class="control-label font-custom">
-                <!-- <strong>Filtros de búsqueda</strong> -->
-                <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'primary' : 'error'" small
-                  text @click="clickSeeMore">
-                  <strong> {{ see_more ? "+ Ver filtros" : "- Ocultar" }}
-                  </strong>
-                </v-btn>
-              </label>
-              <!-- <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR" :loading="loading">
-                <v-icon>mdi-magnify</v-icon>
-              </v-btn> -->
+  
+      <div class="row;" >
 
-              <!-- <template v-if="see_more">
-                  <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
-                      [+ Ver más]</strong></a>
+        <div class="col-md-12 col-lg-12 col-xl-12; " >
+
+            <div class="row d-flex justify-content-between align-items-center">
+       
+                  <div class="col-md-8 py-1">
+                    <div class="form-group my-0">
+                          <v-col md="8">
+                                <!-- <v-chip label outlined>
+                                  <v-icon v-if="$isIcon(icon)">{{ icon }}</v-icon>
+                                  <img v-else :src="$imgIcon(icon)" width="24" height="24" />
+                                  <slot name="title"></slot>
+                                </v-chip> -->
+                                <v-chip small label outlined>
+                                  <VueIcon :icon="iconTag" :color="iconColor" />
+                                  {{ textTag }}
+                                </v-chip>
+                                <label class="control-label font-custom">
+                                  <!-- <strong>Filtros de búsqueda</strong> -->
+                                  <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'primary' : 'error'"
+                                    small text @click="clickSeeMore">
+                                    <strong> {{ see_more ? "+ Ver filtros" : "- Ocultar" }}
+                                    </strong>
+                                  </v-btn>
+                                </label>
+                                                <!-- <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR" :loading="loading">
+                                                <v-icon>mdi-magnify</v-icon>
+                                              </v-btn> -->
+
+                                                <!-- <template v-if="see_more">
+                                                  <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
+                                                      [+ Ver más]</strong></a>
+                                                </template>
+                                              <template v-else>
+                                          <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
+                                              [- Ver menos]</strong></a>
+                                        </template> -->
+                          </v-col>
+                      </div>
+                    </div>
+  
+                        <!-- <v-col cols="auto">
+                        <v-chip small label outlined>
+                          <VueIcon :icon="iconTag" :color="iconColor" />
+                          {{ textTag }}
+                        </v-chip>
+                        <template v-if="filter">
+                          <v-btn class="font-weight-bold font-custom control-label" :color="seeMoreCmp ? 'error' : 'primary'" small
+                            text @click="clickSeeMore">
+                            <strong> {{ seeMoreCmp ? "- Ocultar" : "+ Ver filtros" }}
+                            </strong>
+                          </v-btn>
+                        </template>
+                        <template>
+                          <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR" :loading="loading">
+                            <v-icon>mdi-magnify</v-icon>
+                          </v-btn>
+                          <v-btn v-if="clearable" color="error" @click="clickClean()" fab x-small title="LIMPIAR FILTROS"
+                            :loading="loading" outlined>
+                            <v-icon>mdi-broom</v-icon>
+                          </v-btn>
+                        </template>
+                      </v-col> -->
+
+          <!-- Botones de Exportar PDF y Excel alineados a la derecha -->
+          <div class="col-md-4 py-1 text-right">
+            <template v-if="pdf || excel ? donwload : false">
+              <slot name="downloads">
+                <template>
+                  <v-btn color="error" v-if="pdf" @click.prevent="clickDownload('pdf')" :loading="loading_submit">
+                    <v-icon left> mdi-file-document </v-icon>Exportar PDF
+                  </v-btn>
+                  <v-btn color="#107D42" dark small v-if="excel" @click.prevent="clickDownload('excel')"
+                    :loading="loading_submit">
+                    <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
+                  </v-btn>
                 </template>
-              <template v-else>
-                  <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
-                      [- Ver menos]</strong></a>
-                </template> -->
-            </v-col>
+              </slot>
+            </template>
           </div>
-        </div>
-        <!-- <v-col cols="auto">
-          <v-chip small label outlined>
-            <VueIcon :icon="iconTag" :color="iconColor" />
-            {{ textTag }}
-          </v-chip>
-          <template v-if="filter">
-            <v-btn class="font-weight-bold font-custom control-label" :color="seeMoreCmp ? 'error' : 'primary'" small
-              text @click="clickSeeMore">
-              <strong> {{ seeMoreCmp ? "- Ocultar" : "+ Ver filtros" }}
-              </strong>
-            </v-btn>
-          </template>
-          <template>
-            <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR" :loading="loading">
-              <v-icon>mdi-magnify</v-icon>
-            </v-btn>
-            <v-btn v-if="clearable" color="error" @click="clickClean()" fab x-small title="LIMPIAR FILTROS"
-              :loading="loading" outlined>
-              <v-icon>mdi-broom</v-icon>
-            </v-btn>
-          </template>
-        </v-col> -->
-
-        <!-- Botones de Exportar PDF y Excel alineados a la derecha -->
-        <div class="col-md-4 py-1 text-right">
-          <template v-if="pdf || excel ? donwload : false">
-            <slot name="downloads">
-              <template>
-                <v-btn color="error" v-if="pdf" @click.prevent="clickDownload('pdf')" :loading="loading_submit">
-                  <v-icon left> mdi-file-document </v-icon>Exportar PDF
-                </v-btn>
-                <v-btn color="#107D42" dark small v-if="excel" @click.prevent="clickDownload('excel')"
-                  :loading="loading_submit">
-                  <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
-                </v-btn>
-              </template>
-            </slot>
-          </template>
-        </div>
       </div>
+    
 
       <div class="row mt-2" v-if="!see_more">
         <slot name="filters" :meta="meta"></slot>
@@ -93,7 +99,7 @@
                 label="Fecha Fin" @change="changeDisabledDates()" @keydown.enter="changeDisabledDates()" clearable></v-text-field>
         </v-col> -->
 
-        <!-- <v-col cols="12" md="2">
+            <!-- <v-col cols="12" md="2">
           <v-select 
             v-model="form.period" 
             :items="periods" 
@@ -104,9 +110,9 @@
             outlined
           ></v-select>
         </v-col> -->
-        
-        <!-- Si el periodo es 'month' o 'between_months' -->
-        <template v-if="form.period === 'month' || form.period === 'between_months'">
+
+
+            <!-- <template v-if="form.period === 'month' || form.period === 'between_months'">
           <v-col cols="12" md="2">
             <v-text-field 
               v-model="form.month_start" 
@@ -123,9 +129,8 @@
             ></v-text-field>
           </v-col>
         </template>
-        
-        <!-- Si el periodo es 'between_months' -->
-        <template v-if="form.period === 'between_months'">
+
+  <template v-if="form.period === 'between_months'">
           <v-col cols="12" md="2">
             <v-text-field 
               v-model="form.month_end" 
@@ -142,9 +147,9 @@
             ></v-text-field>
           </v-col>
         </template>
-        
-        <!-- Si el periodo es 'date' o 'between_dates' -->
-        <template v-if="form.period === 'date' || form.period === 'between_dates'">
+
+
+  <template v-if="form.period === 'date' || form.period === 'between_dates'">
           <v-col cols="12" md="2">
             <v-text-field 
               v-model="form.date_start" 
@@ -161,9 +166,9 @@
             ></v-text-field>
           </v-col>
         </template>
-        
-        <!-- Si el periodo es 'between_dates' -->
-        <template v-if="form.period === 'between_dates'">
+
+
+  <template v-if="form.period === 'between_dates'">
           <v-col cols="12" md="2">
             <v-text-field 
               v-model="form.date_end" 
@@ -180,17 +185,18 @@
             ></v-text-field>
           </v-col>
         </template>
-        
-      
+  -->
 
-            <!-- <div class="col-md-3 col-lg-2">
+
+            <div class="col-md-3 col-lg-2">
               <v-select v-model="form.period" :items="periods" @change="changePeriod" label="Periodo" hide-details dense
                 outlined></v-select>
             </div>
             <template v-if="form.period === 'month' || form.period === 'between_months'">
               <div class="col-md-4 col-lg-2">
-                <v-text-field v-model="form.month_start" type="month" @change="changeDisabledMonths" 
-                  value-format="yyyy-MM" format="MM/yyyy" label="Mes de" hide-details dense outlined></v-text-field>
+                <v-text-field v-model="form.month_start" type="month" @change="changeDisabledMonths"
+                  @keydown.enter="$emit('clicked')" value-format="yyyy-MM" format="MM/yyyy" label="Mes de" hide-details
+                  dense outlined></v-text-field>
               </div>
             </template>
             <template v-if="form.period === 'between_months'">
@@ -201,9 +207,9 @@
             </template>
             <template v-if="form.period === 'date' || form.period === 'between_dates'">
               <div class="col-md-4 col-lg-2">
-                <v-text-field v-model="form.date_start" type="date" @change="changeDisabledDates" 
-                  value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
-                  outlined></v-text-field>
+                <v-text-field v-model="form.date_start" type="date" @change="changeDisabledDates"
+                  @keydown.enter="$emit('clicked')" value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio"
+                  hide-details dense outlined></v-text-field>
               </div>
             </template>
             <template v-if="form.period === 'between_dates'">
@@ -212,7 +218,7 @@
                   value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
                   outlined></v-text-field>
               </div>
-            </template> -->
+            </template>
           </slot>
         </template>
 
@@ -221,16 +227,22 @@
             <v-icon left> mdi-magnify </v-icon>
             Buscar
           </v-btn> -->
-          <v-btn color="primary"  @click.prevent="$emit('clicked')"  fab x-small title="BUSCAR" :loading="loading_submit" >
+          <v-btn color="primary" @click.prevent="$emit('clicked')" fab x-small title="BUSCAR" :loading="loading_submit">
             <v-icon>mdi-magnify</v-icon>
           </v-btn>
         </div>
+      
 
 
       </div>
+
     </div>
+    
+    
 
   </div>
+
+
 </fieldset>
 </template>
 
@@ -286,7 +298,7 @@ export default {
   },
   methods: {
 
-    
+
     clickSeeMore() {
       this.seeMoreCmp = !this.seeMoreCmp;
     },
