@@ -24,6 +24,11 @@
                         label="Responsable" api="/enfermeria/common" service="resposableKardex"
                         :search="isNull(form.IdEmpleado)" :errors="form.errors.get('IdEmpleado')" />
                     </v-col>
+                    <v-col cols="12">
+                        <v-text-field dense outlined label="Piso"
+                            v-model="form.Piso" hide-details="auto" :error="form.errors.has('Piso')"
+                            :error-messages="form.errors.get('Piso')"></v-text-field>
+                    </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -55,6 +60,7 @@ export default {
                 IdServicio: null,
                 Secuencia: null,
                 FechaApertura: null,
+                Piso: null,
             }),
 
             index: null,

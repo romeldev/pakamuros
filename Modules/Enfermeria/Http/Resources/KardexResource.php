@@ -25,6 +25,8 @@ class KardexResource extends JsonResource
             'IdServicio' => $this->Estancia->IdServicio,
             'Servicio' => $this->Estancia->Servicio->Nombre,
             'Empleado' => $this->Empleado->ApellidosNombres,
+            'Cama' => $this->Estancia->Cama->Codigo,
+            'Piso'  => $this->Piso
         ];
     }
 }

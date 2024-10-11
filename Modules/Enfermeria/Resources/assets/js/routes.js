@@ -86,6 +86,11 @@ export default [
                 name: "enfermeria.kardex.resumen",
                 component: require('@moduleEnfermeria/views/atencion/kardex/KardexResumenView').default,
             },
+            {
+                path: "control",
+                name: "enfermeria.kardex.control",
+                component: require('@moduleEnfermeria/views/atencion/kardex/KardexControlView').default,
+            },
         ]
     },
 ];

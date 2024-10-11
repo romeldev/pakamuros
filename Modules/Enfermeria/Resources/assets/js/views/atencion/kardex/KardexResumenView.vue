@@ -1,7 +1,7 @@
 <template>
     <v-row>
         <v-col cols="12" sm="6">
-            <Ingreso />
+            <Registro />
         </v-col>
         <v-col cols="12" sm="6">
             <Resumen />
@@ -11,11 +11,11 @@
 
 <script>
 import Resumen from '@moduleEnfermeria/components/Kardex/resumen/Resumen.vue'
-import Ingreso from '@moduleEnfermeria/components/Kardex/resumen/Ingreso.vue'
+import Registro from '@moduleEnfermeria/components/Kardex/resumen/Registro.vue'
 export default {
     components: {
         Resumen,
-        Ingreso
+        Registro
     },
 }
 </script>

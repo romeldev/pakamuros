@@ -4,6 +4,7 @@ namespace Modules\Enfermeria\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\SIGH\Models\Common\Paciente;
+use Modules\His\Http\Resources\OtraActividadResource;
 
 class KardexShowResource extends JsonResource
 {
@@ -16,54 +17,61 @@ class KardexShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdKardex'              => $this->IdKardex,
-            'IdAtencion'            => $this->IdAtencion,
-            'Atencion'              => $this->atencion(),
-            'Paciente'              => $this->paciente(),
-            'IdEmpleado'            => $this->IdEmpleado,
-            'IdServicio'            => $this->IdServicio,
-            'SecuenciaEstancia'     => $this->SecuenciaEstancia,
-            'Fecha'                 => $this->Fecha,
-            'IdServicio'            => $this->Estancia->IdServicio,
-            'Servicio'              => $this->Estancia->Servicio->Nombre,
-            'Empleado'              => $this->Empleado->ApellidosNombres,
-            'FechaRegistro'         => $this->FechaRegistro,
-            'FechaApertura'         => $this->FechaApertura,
-            'FechaCierre'           => $this->FechaCierre,
-            'Registro'              => KardexRegistroResource::make($this->Registro),
-
-            // 'Detalles' => $this->KardexDetalles->map(function($kardexRegistro) {
-            //     return [
-            //         'IdKardexDetalle' => $kardexRegistro->IdKardexDetalle,
-            //         'IdProducto' => $kardexRegistro->IdProducto,
-            //         'NombreProducto' => $kardexRegistro->Producto->Nombre,
-            //         'Via' => $kardexRegistro->Via->Descripcion,
-            //         'Dosis' => (int) $kardexRegistro->Dosis->NumeroDosis,
-            //         'Frecuencia' => $kardexRegistro->Frecuencia,
-            //     ];
-            // }),
+            'IdKardex'                  => $this->IdKardex,
+            'IdAtencion'                => $this->IdAtencion,
+            'IdEmpleado'                => $this->IdEmpleado,
+            'IdServicio'                => $this->IdServicio,
+            'Secuencia'                 => $this->Secuencia,
+            'Fecha'                     => $this->Fecha,
+            'Servicio'                  => $this->Servicio->Nombre,
+            'Empleado'                  => $this->Empleado->ApellidosNombres,
+            'Piso'                      => $this->Piso,
+            'Edad'                      => $this->Edad,
+            'IdTipoEdad'                => $this->IdTipoEdad,
+            'TipoEdad'                  => $this->tipoEdad->Descripcion,
+            'Peso'                      => $this->Peso,
+            'IdFuenteFinanciamiento'    => $this->IdFuenteFinanciamiento,
+            'FuenteFinanciamiento'      => $this->FuenteFinanciamiento->Descripcion,
+            'IdTipoFinanciamiento'      => $this->IdTipoFinanciamiento,
+            'TipoFinanciamiento'        => $this->TipoFinanciamiento->Descripcion,
+            'CodigoAsegurado'           => $this->CodigoAsegurado,
+            'DiagnosticosEnf'           => $this->DiagnosticosEnf,
+            'IdGradoDependencia'        => $this->IdGradoDependencia,
+            'GradoDependencia'          => $this->GradoDependencia->Descripcion,
+            'FechaRegistro'             => $this->FechaRegistro,
+            'FechaApertura'             => $this->FechaApertura,
+            'FechaCierre'               => $this->FechaCierre,
+            'Registros'                 => KardexRegistroResource::collection($this->Registros),
+            'Estancia'                  => $this->estancia(),
+            'Atencion'                  => $this->atencion(),
+            'Paciente'                  => $this->paciente(),
         ];
     }
 
     private function atencion(){
         $atencion = $this->Atencion;
         return [
-            'IdCuenta' => $atencion->IdCuentaAtencion,
-            'IdCuentaAtencion' => $atencion->IdCuentaAtencion,
+            'IdAtencion'                => $atencion->IdAtencion,
+            'IdCuenta'                  => $atencion->IdCuentaAtencion,
+            'IdCuentaAtencion'          => $atencion->IdCuentaAtencion,
             //Atencion
-            'CodigoAsegurado' => $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado,
-            'FechaHoraIngreso' => $atencion->FechaHoraIngreso,
-            'EstadoCuenta' => $atencion->Cuenta->Estado->Descripcion,
-            'EdadText' => $atencion->EdadText,
-            'EstadoCuentaColor' => $atencion->Cuenta->Estado->Color,
-            'IdFuenteFinanciamiento' =>  $atencion->idFuenteFinanciamiento,
-            'FuenteFinanciamiento' => $atencion->FuenteFinanciamiento->Descripcion,
-            'TipoFinanciamiento' => $atencion->TipoFinanciamiento->Descripcion,
-            'ServicioIngreso' => $atencion->ServicioIngreso->Nombre,
-            'CodigoAsegurado' => $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado,
-            'MedicoIngreso' => needle($atencion->medicoIngreso->empleado)->ApellidosNombres,
-            'IdTipoCondicionAlEstab' => $atencion->IdTipoCondicionALEstab? : Paciente::calCondEstab($atencion->IdPaciente, $atencion->FechaHoraIngreso, $atencion->IdAtencion),
+            'CodigoAsegurado'           => $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+            'FechaHoraIngreso'          => $atencion->FechaHoraIngreso,
+            'EstadoCuenta'              => $atencion->Cuenta->Estado->Descripcion,
+            'EdadText'                  => $atencion->EdadText,
+            'EstadoCuentaColor'         => $atencion->Cuenta->Estado->Color,
+            'IdFuenteFinanciamiento'    =>  $atencion->idFuenteFinanciamiento,
+            'FuenteFinanciamiento'      => $atencion->FuenteFinanciamiento->Descripcion,
+            'TipoFinanciamiento'        => $atencion->TipoFinanciamiento->Descripcion,
+            'ServicioIngreso'           => $atencion->ServicioIngreso->Nombre,
+            'CodigoAsegurado'           => $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+            'MedicoIngreso'             => needle($atencion->medicoIngreso->empleado)->ApellidosNombres,
+            'IdTipoCondicionAlEstab'    => $atencion->IdTipoCondicionALEstab? : Paciente::calCondEstab($atencion->IdPaciente, $atencion->FechaHoraIngreso, $atencion->IdAtencion),
             'IdTipoCondicionAlServicio' => $atencion->IdTipoCondicionAlServicio ? : Paciente::calCondServ($atencion->IdPaciente, $atencion->FechaHoraIngreso, $atencion->IdAtencion, $this->IdServicioIngreso),
+
+            //OTRAS ACTIVIDADES HIS
+            'HisProgramas'              => $atencion->ServicioIngreso->HisProgramas,
+            'OtrasActividades'          => OtraActividadResource::collection($atencion->OtrasActividades),
         ];
     }
 
@@ -95,6 +103,17 @@ class KardexShowResource extends JsonResource
             'GradoInstruccion' => $paciente->GradoInstruccion->Descripcion,
             'GrupoSanguineo' => $paciente->GrupoSanguineo ?? $paciente->GrupoSanguineoCalc,
             'FactorRh' => $paciente->FactorRh ?? $paciente->FactorRhCalc,
+        ];
+    }
+
+    private function estancia(){
+        $atencion = $this->Atencion;
+        return [
+            'IdServicio'=> $this->Estancia->IdServicio,
+            'Secuencia' => $this->Estancia->Secuencia,
+            'IdCama'    => $this->Estancia->IdCama,
+            'Cama'      => $this->Estancia->Cama->Codigo,
+            'Diagnosticos'          => EvolucionDiagnosticoResource::collection($atencion->AtencionDiagnosticos),
         ];
     }
 }

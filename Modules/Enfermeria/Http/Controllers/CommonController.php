@@ -5,6 +5,7 @@ namespace Modules\Enfermeria\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoCama;
 use App\SIGH\Models\Maestra\EstadoCama;
@@ -18,6 +19,8 @@ use Modules\Enfermeria\Models\NocResultado;
 use Modules\Enfermeria\Models\NicIntervencion;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
 use App\User;
+use Illuminate\Support\Facades\Validator;
+use Modules\Enfermeria\Http\Resources\EstanciaResource;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 
@@ -206,5 +209,25 @@ class CommonController extends Controller
 
         $data = $query->paginate($itemsPerPage);
         return \Modules\Enfermeria\Http\Resources\ResponsableKardexResource::collection($data);
+    }
+
+    private function getDiagnosticosMedBySecuencia($request)
+    {
+        $validator = Validator::make($request->all(), [
+            'Secuencia' => 'required|integer',
+            'IdAtencion' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $rows = \App\SIGH\Models\Common\Estancia::where('IdAtencion', $request->IdAtencion)
+            ->where('Secuencia', '<=', $request->Secuencia)
+            ->with([
+                'MedicoRecibe',
+                'MedicoEnvia',
+                'Servicio',
+                'Diagnostico',
+                'Cama',
+            ])
+            ->get();
+        return response()->json(EstanciaResource::collection($rows));
     }
 }

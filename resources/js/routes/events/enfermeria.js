@@ -16,7 +16,7 @@ export default [
     {
         condition: 'enfermeria.kardex.%',
         callback: async (to, from, next) => {
-            await store.dispatch('enfermeria/kardex/find', parseInt(to.params.id))
+            await store.dispatch('enfermeria/kardex/getRegistro', parseInt(to.params.id))
             next();
         },
         fallback: async (to, from, next) => {

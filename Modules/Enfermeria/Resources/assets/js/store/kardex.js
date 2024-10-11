@@ -6,17 +6,35 @@ export default {
         dataOriginal: null,
         form: new Form({
             IdKardex: null,
-            IdEmpleado: null,
             IdAtencion: null,
+            IdEmpleado: null,
+            IdServicio: null,
+            Secuencia: null,
+
+            Servicio: null,
+            Empleado: null,
+            Piso: null,
+            Edad: null,
+            IdTipoEdad: null,
+            TipoEdad: null,
+            Peso: null,
+            IdFuenteFinanciamiento: null,
+            FuenteFinanciamiento: null,
+            IdTipoFinanciamiento: null,
+            TipoFinanciamiento: null,
+            CodigoAsegurado: null,
+            DiagnosticosEnf: null,
+            IdGradoDependencia: null,
+            GradoDependencia: null,
+
             FechaRegistro: null,
             FechaCierre: null,
             FechaApertura: null,
-            SecuenciaEstancia: null,
-            IdServicio: null,
-            Servicio: null,
+
+            Registros: new Array(),
             Atencion: new Object(),
             Paciente: new Object(),
-            Registro: new Object(),
+            Estancia: new Object(),
         }),
     }),
     getters: {
@@ -41,6 +59,13 @@ export default {
             } catch (error) {
                 let { COMMON } = providers;
                 console.error(COMMON.http_msg(error));
+            }
+        },
+        getRegistro({ dispatch, state }, IdRegistro) {
+            if (state.loaded) {
+                return state.form;
+            } else {
+                return dispatch('find', IdRegistro)
             }
         },
         resetState({ state }) {

@@ -23,9 +23,9 @@
                     <tr>
                         <th>Financiamiento</th>
                         <td>
-                            {{ registro.Registro.FuenteFinanciamiento }}
-                            <span v-if="registro.Registro.IdFuenteFinanciamiento == 3"
-                                v-html="registro.Registro.CodigoAsegurado"></span>
+                            {{ registro.FuenteFinanciamiento }}
+                            <span v-if="registro.IdFuenteFinanciamiento == 3"
+                                v-html="registro.CodigoAsegurado"></span>
                         </td>
                     </tr>
                     <tr>
@@ -51,6 +51,14 @@
                         <td>{{ condiciones.find(x => x.value == registro.Atencion.IdTipoCondicionAlServicio)?.text }}
                         </td>
                     </tr>
+                    <tr>
+                        <th>Cama</th>
+                        <td>{{ registro.Estancia.Cama }}</td>
+                    </tr>
+                    <tr>
+                        <th>Piso</th>
+                        <td>{{ registro.Piso }}</td>
+                    </tr>
 
                 </tbody>
             </template>
@@ -62,7 +70,7 @@
 import { mapState } from "vuex";
 export default {
     data: () => ({
-        title: 'INFORMACIÓN - INGRESO',
+        title: 'INFORMACIÓN - REGISTRO',
     }),
     computed: {
         ...mapState({
@@ -71,7 +79,7 @@ export default {
         })
     },
     mounted() {
-        console.log('Registro', this.registro);
+        // console.log('Registro', this.registro);
     },
 
 }

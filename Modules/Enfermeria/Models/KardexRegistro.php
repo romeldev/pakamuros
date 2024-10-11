@@ -3,9 +3,7 @@
 namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Common\TipoFinanciamiento;
-use App\SIGH\Models\Maestra\Edad;
-use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use App\SIGH\Models\Common\Cama;
 
 class KardexRegistro extends ModelBase {
 
@@ -16,6 +14,7 @@ class KardexRegistro extends ModelBase {
 
     protected $fillable = [
         'IdKardex',
+        'Piso',
         'Edad',
         'IdTipoEdad',
         'Peso',
@@ -36,25 +35,14 @@ class KardexRegistro extends ModelBase {
         'IdGradoDependencia' => 'integer',
     ];
 
-
-    public function tipoFinanciamiento()
+    public function kardex()
     {
-        return $this->belongsTo(TipoFinanciamiento::class, 'IdTipoFinanciamiento')->withDefault();
+        return $this->belongsTo(Kardex::class, 'IdKardex')->withDefault();
     }
 
-    public function fuenteFinanciamiento()
+    public function cama()
     {
-        return $this->belongsTo(FuenteFinanciamiento::class, 'IdFuenteFinanciamiento')->withDefault();
-    }
-
-    public function tipoEdad()
-    {
-        return $this->belongsTo(Edad::class, 'IdTipoEdad')->withDefault();
-    }
-
-    public function gradoDependencia()
-    {
-        return $this->belongsTo(GradoDependencia::class, 'IdGradoDependencia')->withDefault();
+        return $this->belongsTo(Cama::class, 'IdCama')->withDefault();
     }
 
     public function saveData($data)
@@ -69,6 +57,7 @@ class KardexRegistro extends ModelBase {
         $this->Diagnosticos = $data['Diagnosticos'] ?? null;
         $this->IdGradoDependencia = $data['IdGradoDependencia'] ?? null;
         $this->Dieta = $data['Dieta'] ?? null;
+        $this->Piso = $data['Piso'] ?? null;
         $this->save();
         return $this;
     }

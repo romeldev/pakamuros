@@ -75,6 +75,8 @@ export default {
             { text: 'ID', value: 'IdKardex' },
             { text: 'Fecha', value: 'FechaApertura' },
             { text: 'Servicio', value: 'Servicio' },
+            { text: 'Cama', value: 'Cama' },
+            { text: 'Piso', value: 'Piso' },
             { text: 'Usuario', value: 'Empleado' },
             { text: '', value: 'actions', width: '6rem' },
         ],

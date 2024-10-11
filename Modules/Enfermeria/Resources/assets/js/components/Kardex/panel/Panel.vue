@@ -65,7 +65,7 @@ export default {
         prevRoute: null,
         menusRaw: [
             { text: 'Resumen', path: 'enfermeria.kardex.resumen', icon: 'mdi-card-account-details-outline' },
-            { text: 'Control', path: 'enfermeria.kardex.captacion', icon: 'mdi-clipboard-text-outline' },
+            { text: 'Control', path: 'enfermeria.kardex.control', icon: 'mdi-clipboard-text-outline' },
             { text: 'Laboratorio', path: 'enfermeria.kardex.laboratorio', icon: 'mdi-flask-outline' },
             { text: 'Comorbilidades', path: 'enfermeria.kardex.comorbilidades', icon: 'mdi-loupe' },
             { text: 'Complicaciones', path: 'enfermeria.kardex.complicaciones', icon: 'mdi-alert-outline' },
@@ -90,17 +90,17 @@ export default {
         });
     },
     mounted() {
-        this.getMaestras()
+        // this.getMaestras()
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
     },
     methods: {
         ...mapActions({
-            getMaestras: "epidemio/diabetes/FETCH_MAESTRAS",
+            // getMaestras: "epidemio/diabetes/FETCH_MAESTRAS",
         }),
         back() {
             this.isNull(this.prevRoute?.name)
-                ? this.$router.push({ name: "epi.diabetes" })
+                ? this.$router.push({ name: "enfermeria.atencion.kardex", params: { id: this.registro.IdAtencion } })
                 : this.$router.back();
         },
         navigateTo(path) {

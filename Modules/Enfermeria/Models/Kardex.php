@@ -7,6 +7,9 @@ use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 
 class Kardex extends ModelBase
 {
@@ -21,6 +24,16 @@ class Kardex extends ModelBase
         'IdEmpleado',
         'IdServicio',
         'Secuencia',
+        'Piso',
+        'Edad',
+        'IdTipoEdad',
+        'Peso',
+        'IdFuenteFinanciamiento',
+        'IdTipoFinanciamiento',
+        'CodigoAsegurado',
+        'DiagnosticosEnf',
+        'IdGradoDependencia',
+        'Alergias',
         'FechaRegistro',
         'FechaApertura',
         'FechaCierre',
@@ -31,12 +44,19 @@ class Kardex extends ModelBase
         'IdEmpleado' => 'integer',
         'IdServicio' => 'integer',
         'Secuencia' => 'integer',
+        'Edad' => 'integer',
+        'IdTipoEdad' => 'integer',
+        'Peso' => 'float',
+        'IdFuenteFinanciamiento' => 'integer',
+        'IdTipoFinanciamiento' => 'integer',
+        'IdGradoDependencia' => 'integer',
         'FechaRegistro' => 'datetime',
         'FechaApertura' => 'datetime',
         'FechaCierre' => 'datetime',
     ];
 
-    public function atencion(){
+    public function atencion()
+    {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
     }
 
@@ -50,20 +70,50 @@ class Kardex extends ModelBase
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
     }
 
-    public function registro()
+    public function tipoFinanciamiento()
     {
-        return $this->hasOne(KardexRegistro::class, 'IdKardex', 'IdKardex')->withDefault();
+        return $this->belongsTo(TipoFinanciamiento::class, 'IdTipoFinanciamiento')->withDefault();
+    }
+
+    public function fuenteFinanciamiento()
+    {
+        return $this->belongsTo(FuenteFinanciamiento::class, 'IdFuenteFinanciamiento')->withDefault();
+    }
+
+    public function tipoEdad()
+    {
+        return $this->belongsTo(Edad::class, 'IdTipoEdad')->withDefault();
+    }
+
+    public function gradoDependencia()
+    {
+        return $this->belongsTo(GradoDependencia::class, 'IdGradoDependencia')->withDefault();
+    }
+
+    public function registros()
+    {
+        return $this->hasMany(KardexRegistro::class, 'IdKardex', 'IdKardex');
     }
 
     public function estancia()
     {
-        return $this->belongsTo(
-            Estancia::class,
-            'IdAtencion',
-            'IdAtencion',
-            ['IdAtencion', 'Secuencia'],
-            ['IdAtencion', 'Secuencia'],
-        );
+        return $this->belongsTo(Estancia::class, ['IdAtencion', 'Secuencia'], ['IdAtencion', 'Secuencia']);
+    }
+
+    public function getDiagnosticosEnfAttribute($value)
+    {
+        if (is_null($value)) return [''];
+        return json_decode($value);
+    }
+
+    public function setDiagnosticosEnfAttribute($value)
+    {
+        if (is_null($value)) {
+            $this->attributes['DiagnosticosEnf'] = [''];
+            return;
+        } else {
+            $this->attributes['DiagnosticosEnf'] = json_encode($value);
+        }
     }
 
     public function saveData($data)
@@ -73,19 +123,20 @@ class Kardex extends ModelBase
         $this->IdEmpleado = $data['IdEmpleado'];
         $this->IdServicio = $data['IdServicio'];
         $this->Secuencia = $data['Secuencia'];
-        $this->FechaApertura = $data['FechaApertura'];
-
-        $this->save();
+        $this->Piso = $data['Piso'];
         if (!$exits) {
-            $newRegistro['IdKardex'] = $this->IdKardex;
-            $newRegistro['Edad'] = $this->atencion->Edad;
-            $newRegistro['IdTipoEdad'] = $this->atencion->IdTipoEdad;
-            $newRegistro['Peso'] = $this->atencion->atencionCe->TriajePeso;
-            $newRegistro['IdFuenteFinanciamiento'] = $this->atencion->idFuenteFinanciamiento;
-            $newRegistro['IdTipoFinanciamiento'] = $this->atencion->IdFormaPago;
-            $newRegistro['CodigoAsegurado'] = $this->atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
-            $this->registro->saveData($newRegistro);
+            $this->Edad = $this->atencion->Edad;
+            $this->IdTipoEdad = $this->atencion->IdTipoEdad;
+            $this->Peso = $this->atencion->atencionCe->TriajePeso;
+            $this->IdFuenteFinanciamiento = $this->atencion->idFuenteFinanciamiento;
+            $this->IdTipoFinanciamiento = $this->atencion->IdFormaPago;
+            $this->CodigoAsegurado = $this->atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
         }
+        $this->Diagnosticos = $data['Diagnosticos'] ?? null;
+        $this->IdGradoDependencia = $data['IdGradoDependencia'] ?? null;
+        $this->Alergias = $data['Alergias'] ?? null;
+        $this->FechaApertura = $data['FechaApertura'];
+        $this->save();
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
 
