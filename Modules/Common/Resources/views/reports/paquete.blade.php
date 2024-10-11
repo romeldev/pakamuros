@@ -6,7 +6,7 @@
     </h2>
     <table width="100%" class="text-center">
         <tr>
-            <td width="30%" height="25px" class="border-box"><h5><strong>CODIGO</strong></h5></td>
+            <td width="30%" height="25px" class="border-box"><h5><strong>CÓDIGO</strong></h5></td>
             <td width="70%" height="25px" class="border-box">{{$paquete->Codigo}}</td>
         </tr>
         <tr>
@@ -32,7 +32,7 @@
         <thead>
             <tr>
                 <th width="5%">#</th>
-                <th width="10%">CODIGO</th>
+                <th width="10%">CÓDIGO</th>
                 <th width="50%">NOMBRE</th>
                 <th width="10%">CANTIDAD</th>
                 <th width="15%">PRECIO</th>

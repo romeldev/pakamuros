@@ -165,16 +165,18 @@
             </v-row>
             <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" :items="atenciones"  class="mb-2"
                 mobile-breakpoint="0" :items-per-page="10" density="compact" >
-                <template v-slot:[`item.CitaMotivo`]="{ item }">
-                    <v-tooltip top>
-                        <template v-slot:activator="{ on, attrs }">
-                            <span v-bind="attrs" v-on="on">
-                                {{ truncateByWords(item.CitaMotivo, 3) | capitalize }}
-                            </span>
-                        </template>
-                        <span class="tooltip-content">{{item.CitaMotivo | capitalize}}</span>
-                    </v-tooltip>
+
+                <template v-slot:[`item.DiagnosticoIngreso`]="{ item }" >
+                    <template v-if="item.DiagnosticoIngreso.length > 0" >
+                        {{ item.DiagnosticoIngreso[0].CIE10 }} {{ item.DiagnosticoIngreso[0].Diagnostico }}
+                        <v-btn icon small @click="$refs.Diagnosticos.open(item)">
+                            <v-icon small>mdi-launch</v-icon>
+                        </v-btn>
+                        
+                    </template>
+                    
                 </template>
+
                 <template v-slot:[`item.actions`]="{ item }">
                     <template>
                         <v-btn icon small @click="viewHistoria(item)" v-if="viewIcon(item)/*item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)*/" >
@@ -188,15 +190,18 @@
             </v-data-table>
         </v-card-text>
         <EstadoCuenta ref="estadoCuenta"/>
+        <Diagnosticos ref="Diagnosticos" />
     </v-card>
 </template>
 <script>
 import CBuscadorPaciente from '../../../../../../../resources/js/components/common/CBuscadorPaciente.vue';
-import EstadoCuenta from '@moduleFact/components/Facturacion/EstadoCuentaForm.vue'
+import EstadoCuenta from '@moduleFact/components/Facturacion/EstadoCuentaForm.vue';
+import Diagnosticos from './Diagnosticos.vue';
 
 export default {
     components:{
         EstadoCuenta,
+        Diagnosticos
     },
     data() {
         return {
@@ -248,8 +253,7 @@ export default {
                 { text: "Tipo Servicio", value: "TipoServicio" },
                 { text: "Especialidad", value: "Especialidad" },
                 { text: "Servicio Ingreso", value: "ServicioIngreso" },
-                //{ text: "Motivo", value: "CitaMotivo" },
-                { text: "Dx Ingreso", value: "DiagnosticoIngreso" },
+                { text: "Dx Ingreso | Egreso", value: "DiagnosticoIngreso" },
                 { text: "Médico", value: "MedicoIngreso" },
                 { text: "", value: "actions", width: 100, align: "center" },
             ],
@@ -259,7 +263,7 @@ export default {
         };
     },
     mounted() {
-    //this.getData();
+
   },
 
   methods: {
@@ -286,16 +290,6 @@ export default {
             this.Paciente[attr] = ""; 
         });
     },
-
-    truncateByWords(text, limit){
-        if( text == null || text.length== 0) return '';
-        let words = text.split(' ');
-        let truncatedText = words.slice(0, limit).join(' ');
-        if (words.length > limit) {
-            truncatedText += '...';
-        }
-        return truncatedText;
-    },
     
     selected(pacienteId){
         this.form.NroHistoria = null
@@ -319,9 +313,8 @@ export default {
     },
 
     viewIcon(item){
-        if(!item.DiagnosticoIngreso) return false;
-        if(![1,2,4].includes(item.IdTipoServicio)) return false;
-        if([2,4].includes(item.IdTipoServicio) && item.TieneEvolucion == false) return false;
+        if(item.DiagnosticoIngreso.length == 0) return false; 
+        if([2,3,4].includes(item.IdTipoServicio) && item.Evoluciones.length == 0) return false;
         return true;
     },
 
@@ -356,12 +349,10 @@ export default {
 </script>
 <style scoped>
     .custom-card {
-    border: none;
+        border: none;
     }
 
-    .tooltip-content {
-        max-width: 80px;
-        white-space: normal;
-        word-wrap: break-word;
+    .v-expansion-panels {
+        z-index: auto !important;
     }
 </style>

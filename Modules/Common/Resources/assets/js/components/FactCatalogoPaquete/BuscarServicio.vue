@@ -13,11 +13,11 @@
             <v-card-text>
                 <v-row>
                     <v-col cols="3">
-                        <v-text-field dense outlined placeholder="Código" v-model="form.CodigoDet" hide-details="auto"
+                        <v-text-field dense outlined label="Código" v-model="form.CodigoDet" hide-details="auto"
                             @keyup.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="9">
-                        <v-text-field dense outlined placeholder="Descripción" v-model="form.nombreProducto"
+                        <v-text-field dense outlined label="Descripción" v-model="form.nombreProducto"
                             hide-details="auto" @keyup.enter="getData()"></v-text-field>
                     </v-col>
                 </v-row>
@@ -38,7 +38,7 @@
                     <v-select dense outlined
                         v-model="itemsPerPage"
                         :items="[10, 25, 50, 100]"
-                        label="Item por pagina"
+                        label="Ítem por página"
                         hide-details="auto"
                         @change="getData()"
                     ></v-select>
