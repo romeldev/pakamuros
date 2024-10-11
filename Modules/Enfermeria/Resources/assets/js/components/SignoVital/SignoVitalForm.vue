@@ -128,6 +128,17 @@
                             :error-messages="form.errors.get('Fecha')"
                         ></v-text-field>
                     </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="tel"
+                            label="PAB"
+                            v-model="form.Pab"
+                            hide-details="auto"
+                            :error="form.errors.has('Pab')"
+                            :error-messages="form.errors.get('Pab')"
+                            suffix="cm"
+                        ></v-text-field>
+                    </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -183,6 +194,7 @@ export default {
                 PresionDiastolica: null,
                 Fecha: null,
                 IdEstancia:null,
+                Pab:null,
             }),
 
             index: null,

@@ -100,6 +100,7 @@ export default {
                 { text: 'Sato2', value: 'Sato2' },
                 { text: 'Peso', value: 'Peso' },
                 { text: 'Talla', value: 'Talla' },
+                { text: 'Pab', value: 'Pab' },
                 { text: 'Usuario', value: 'Usuario' },
                 { text: 'Servicio', value: 'Servicio' },
                 // { text: 'Evolucion', value: 'IdEvolucion' },

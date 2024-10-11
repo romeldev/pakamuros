@@ -29,7 +29,8 @@ class SignoVital extends ModelBase {
         'Fecha',
         'IdUsuario',
         'FechaCreacion',
-        'IdEstanciaHospitalaria'
+        'IdEstanciaHospitalaria',
+        'Pab'
     ];
 
     protected $casts = [
@@ -103,6 +104,7 @@ class SignoVital extends ModelBase {
         $this->Sato2 = $request->Sato2;
         $this->Fc = $request->Fc;
         $this->Fr = $request->Fr;
+        $this->Pab = $request->Pab;
 
         $this->save();
         return $this;
