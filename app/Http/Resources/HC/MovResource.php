@@ -15,8 +15,8 @@ class MovResource extends JsonResource
     public function toArray($request)
     {
         return [
-            // 'id' => $this->IdMovimiento,
-            'id' => $this->IdAtencion,
+            'id' => $this->IdMovimiento,
+            'idAtencion' => $this->IdAtencion,
             'paciente' => needle($this->paciente)->FullName,
             // 'nroHC' => needle($this->paciente)->NroHistoriaClinica,
             'nroHC' => needle($this->paciente)->NroDocumento,
