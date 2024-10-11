@@ -30,7 +30,7 @@ class RepoServicioResource extends JsonResource
             'UsaModuloMaterno' => $this->UsaModuloMaterno,
             'GeneraFuaEnBuzon' => $this->GeneraFuaEnBuzon,
             'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
-            // 'IdDepartamento' => $this->Especialidad->IdDepartamento,
+            'IdDepartamento' => $this->Especialidad->IdDepartamento,
         ];
     }
 }

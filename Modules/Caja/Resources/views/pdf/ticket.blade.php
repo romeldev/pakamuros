@@ -56,7 +56,7 @@
                     @php($detalle = needle($detalle))
                     <td class="style-detalles align-top text-left">{{ $detalle->Cantidad }}
                     </td>
-                    <td class="style-detalles text-left">{{ $detalle->Nombre }}</td>
+                    <td class="style-detalles text-left">{{ $detalle->NombreFmt }}</td>
                     <td class="style-detalles align-top text-left">{{ formatMoney($detalle->PrecioUnitario) }}</td>
                     <td class="text-left style-detalles align-top">{{ formatMoney($detalle->Total) }}</td>
                 </tr>

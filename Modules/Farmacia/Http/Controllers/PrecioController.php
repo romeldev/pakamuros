@@ -53,17 +53,24 @@ class PrecioController extends Controller
                 });
             })
             
-            ->when($request->fechaInicio && $request->fechaFin, function($q) use ($request) {
-                // Convertir las fechas al formato correcto 'Y-m-d'
-                $fechaInicio = \Carbon\Carbon::parse($request->fechaInicio)->format('d/m/Y H:i:s');
-                $fechaFin = \Carbon\Carbon::parse($request->fechaFin)->format('d/m/Y H:i:s');
-    
-                if ($fechaInicio === $fechaFin) {
-                    $q->whereDate('fecha', $fechaInicio);
-                } else {
-                    $q->whereBetween('fecha', [$fechaInicio, $fechaFin]);
-                }
+            ->when($request->fechaInicio, function($q, $value) {
+                $q->whereDate('fecha', '>=', $value);
             })
+            ->when($request->fechaFin, function($q, $value) {
+                $q->whereDate('fecha', '<=', $value);
+            })
+            
+            // ->when($request->fechaInicio && $request->fechaFin, function($q) use ($request) {
+            //     // Convertir las fechas al formato correcto 'Y-m-d'
+            //     $fechaInicio = \Carbon\Carbon::parse($request->fechaInicio)->format('d/m/Y ');
+            //     $fechaFin = \Carbon\Carbon::parse($request->fechaFin)->format('d/m/Y ');
+    
+            //     if ($fechaInicio === $fechaFin) {
+            //         $q->whereDate('fecha', $fechaInicio);
+            //     } else {
+            //         $q->whereBetween('fecha', [$fechaInicio, $fechaFin]);
+            //     }
+            // })
             ->orderBy('fecha', 'desc')
     
             ->paginate($request->itemsPerPage ?? 10);

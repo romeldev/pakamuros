@@ -4,7 +4,7 @@
     <table width="100%" class="mt-10">
         <tr width='100%'>
             <th width="100%" class="text-center title-2">
-                <div class="title-2">{{$akey}}</div>
+                <div class="title-2">{{ $akey }}</div>
             </th>
         </tr>
         <tr width='100%'>
@@ -27,13 +27,16 @@
                         </th>
                     </tr>
                     <tr>
-                        @if ($examen->HoraTomaPrueba != null && $examen->FechaTomaPrueba != null && $examen->child)
-                            <th class="text-left border-top-bottom">
-                                <div>Fecha y hora de toma de prueba:
-                                    {{ $examen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
-                                </div>
-                            </th>
-                        @endif
+                        <th class="text-left border-top-bottom">
+                            <div>Fecha y hora de toma de prueba:
+                                @if ($examen->FechaTomaPrueba && $examen->child)
+                                    {{ $examen->FechaTomaPrueba }}
+                                @endif
+                                @if ($examen->HoraTomaPrueba && $examen->child)
+                                    {{ date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
+                                @endif
+                            </div>
+                        </th>
                         @if ($examen->TipoMuestra && $examen->child)
                             <th class="text-left border-top-bottom">
                                 <div>Tipo de muestra:
@@ -80,7 +83,7 @@
                             <td class="text-left border-top-bottom">
                                 @if ($examen->FechaVerificacion != null)
                                     <div>
-                                        {{ 'Fecha y hora de verificación: ' . $examen->FechaVerificacion}}
+                                        {{ 'Fecha y hora de verificación: ' . $examen->FechaVerificacion }}
                                     </div>
                                 @endif
                             </td>
@@ -104,13 +107,16 @@
                     </td>
                 </tr>
                 <tr class="border-top-bottom">
-                    @if ($examen->HoraTomaPrueba != null && $examen->FechaTomaPrueba != null && $examen->child)
-                        <td class="text-left border-top-bottom" style="font-weight: bold;">
-                            <div>Fecha y hora de toma de prueba:
-                                {{ $examen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
-                            </div>
-                        </td>
-                    @endif
+                    <td class="text-left border-top-bottom" style="font-weight: bold;">
+                        <div>Fecha y hora de toma de prueba:
+                            @if ($examen->FechaTomaPrueba && $examen->child)
+                                {{ $examen->FechaTomaPrueba }}
+                            @endif
+                            @if ($examen->HoraTomaPrueba && $examen->child)
+                                {{ date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
+                            @endif
+                        </div>
+                    </td>
                     @if ($examen->TipoMuestra && $examen->child)
                         <td class="text-left border-top-bottom" style="font-weight: bold;">
                             <div>Tipo de muestra:
@@ -241,7 +247,7 @@
                         <th class="text-left border-top-bottom">
                             @if ($examen->FechaVerificacion != null)
                                 <div>
-                                    {{ 'Fecha y hora de verificación: ' . $examen->FechaVerificacion}}
+                                    {{ 'Fecha y hora de verificación: ' . $examen->FechaVerificacion }}
                                 </div>
                             @endif
                         </th>
