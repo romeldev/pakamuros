@@ -368,12 +368,12 @@ export default {
     this.loadImcompleteItems();
     this.getData(); 
     this.headers = [
-      {
-        text: "Id Movimiento",
-        align: "start",
-        sortable: false,
-        value: "id",
-      },
+      // {
+      //   text: "Id Movimiento",
+      //   align: "start",
+      //   sortable: false,
+      //   value: "id",
+      // },
       {
         text: "Fecha Mov.",
         align: "start",
