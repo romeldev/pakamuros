@@ -31,8 +31,8 @@ class BalanceHidrico extends ModelBase {
 
     protected $casts = [
         'IdAtencion' => 'integer',
-        'Peso' => 'integer',
-        'Sc' => 'integer',
+        'Peso' => 'numeric',
+        'Sc' => 'numeric',
         'IdEstanciaHospitalaria' => 'integer',
         'IdUsuarioApertura' => 'integer',
         'IdUsuarioCierre' => 'integer',

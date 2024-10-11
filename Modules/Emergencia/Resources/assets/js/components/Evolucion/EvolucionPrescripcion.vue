@@ -21,7 +21,7 @@
                         @click="onSubmit()"
                         v-if="readMode==false"
                         :loading="saving"
-                    >Guardard</v-btn>
+                    >Guardar</v-btn>
                 </v-card-subtitle>
                 <v-card-text>
                     <v-row>

@@ -300,7 +300,7 @@ export default {
         },
 
         confirmar(){
-            const message = `¿Desea continuar?`
+            const message = `Una vez cerrado el balance, ya no podrá registrar datos ¿Desea continuar?`
                 this.$store.dispatch("SHOW_CONFIRM", {
                     title: "",
                     message: message,

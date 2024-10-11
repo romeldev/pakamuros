@@ -31,7 +31,7 @@
 <tr>
     <td class="border-bottom">&nbsp;</td>
     <td class="border-bottom" colspan="2">&nbsp;</td>
-    <td class="border-bottom">&nbsp;</td>
+    <td class="border-bottom">{{ $balanceHidrico->Estancia->Servicio->Nombre}}</td>
     <td class="border-bottom" colspan="2">{{ $balanceHidrico->Estancia->Cama->Codigo}}</td>
     <td class="border-bottom" colspan="4">{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
     <td class="border-bottom" >{{ $filiacion->CodigoAsegurado }}</td>

@@ -74,9 +74,9 @@
                             solo
                             rows="10"
                             hide-details="auto"
-                            @blur="handleBlur"
+                            @blur="handleBlur" 
                             :readonly="readonly"
-                        ></v-textarea>
+                        ></v-textarea><!-- mouseleave -->
 
                         <div v-else @focusin="handleFocus">
                             <v-textarea-list
