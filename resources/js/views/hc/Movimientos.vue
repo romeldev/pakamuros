@@ -36,6 +36,7 @@
               hide-details
               clearable
               label="Departamento"
+               @keypress="onlyLetters"
               v-model="filters.departamentoId"
                @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
             >
@@ -71,7 +72,7 @@
               hide-details
               clearable
               label="Servicios Destino"
-              
+              multiple
               v-model="servDestSelected"
                @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
             >
@@ -130,7 +131,9 @@
               dense
               hide-details
               clearable
+              multiple
               label="Archivador"
+               @keypress="onlyLetters"
                @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
               v-model="empleadosSelected"
             >
@@ -152,6 +155,7 @@
               clearable
               v-model="filters.observaciones"
               label="Observaciones"
+               @keypress="onlyLetters"
                @keyup.enter="$refs.seleccionfiltersref.getRecordsByFilter(true)"
             ></v-text-field>
           </div>
@@ -449,7 +453,13 @@ export default {
     callAction(action) {
       //console.log(action);
     },
-
+    onlyLetters(event) {
+    const char = String.fromCharCode(event.keyCode);
+    const pattern = /^[A-Za-z\s]+$/; // Permite solo letras y espacios
+    if (!pattern.test(char)) {
+      event.preventDefault(); // Evita que se ingrese cualquier otro carácter
+    }
+  },
  
   
                 
