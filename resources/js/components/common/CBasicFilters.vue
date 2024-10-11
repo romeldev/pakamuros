@@ -1,4 +1,5 @@
 <template>
+  <fieldset class="border-none">
   <div class="row">
     <div class="col-md-12 col-lg-12 col-xl-12">
       <div class="row d-flex justify-content-between align-items-center">
@@ -16,15 +17,15 @@
               </v-chip>
               <label class="control-label font-custom">
                 <!-- <strong>Filtros de búsqueda</strong> -->
-                <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'error' : 'primary'" small
+                <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'primary' : 'error'" small
                   text @click="clickSeeMore">
-                  <strong> {{ see_more ? "- Ocultar" : "+ Ver filtros" }}
+                  <strong> {{ see_more ? "+ Ver filtros" : "- Ocultar" }}
                   </strong>
                 </v-btn>
               </label>
-              <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR" :loading="loading">
+              <!-- <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR" :loading="loading">
                 <v-icon>mdi-magnify</v-icon>
-              </v-btn>
+              </v-btn> -->
 
               <!-- <template v-if="see_more">
                   <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
@@ -92,14 +93,95 @@
                 label="Fecha Fin" @change="changeDisabledDates()" @keydown.enter="changeDisabledDates()" clearable></v-text-field>
         </v-col> -->
 
+        <!-- <v-col cols="12" md="2">
+          <v-select 
+            v-model="form.period" 
+            :items="periods" 
+            @change="changePeriod" 
+            label="Periodo" 
+            hide-details 
+            dense 
+            outlined
+          ></v-select>
+        </v-col> -->
         
-
-
-
-
-
-
-
+        <!-- Si el periodo es 'month' o 'between_months' -->
+        <template v-if="form.period === 'month' || form.period === 'between_months'">
+          <v-col cols="12" md="2">
+            <v-text-field 
+              v-model="form.month_start" 
+              type="date" 
+              @change="changeDisabledMonths" 
+               @keydown.enter="$emit('clicked')"
+              value-format="yyyy-MM-dd" 
+              format="dd/MM/yyyy" 
+              label="Mes de" 
+              hide-details 
+              dense 
+              outlined 
+              clearable
+            ></v-text-field>
+          </v-col>
+        </template>
+        
+        <!-- Si el periodo es 'between_months' -->
+        <template v-if="form.period === 'between_months'">
+          <v-col cols="12" md="2">
+            <v-text-field 
+              v-model="form.month_end" 
+              type="date" 
+              value-format="yyyy-MM-dd" 
+                   @change="changeDisabledMonths" 
+               @keydown.enter="$emit('clicked')"
+              format="MM/yyyy" 
+              label="Mes al" 
+              hide-details 
+              dense 
+              outlined 
+              clearable
+            ></v-text-field>
+          </v-col>
+        </template>
+        
+        <!-- Si el periodo es 'date' o 'between_dates' -->
+        <template v-if="form.period === 'date' || form.period === 'between_dates'">
+          <v-col cols="12" md="2">
+            <v-text-field 
+              v-model="form.date_start" 
+              type="date" 
+              @change="changeDisabledDates" 
+           @keydown.enter="$emit('clicked')"
+              value-format="yyyy-MM-dd" 
+              format="dd/MM/yyyy" 
+              label="Fecha Inicio" 
+              hide-details 
+              dense 
+              outlined 
+              clearable
+            ></v-text-field>
+          </v-col>
+        </template>
+        
+        <!-- Si el periodo es 'between_dates' -->
+        <template v-if="form.period === 'between_dates'">
+          <v-col cols="12" md="2">
+            <v-text-field 
+              v-model="form.date_end" 
+              type="date" 
+              @change="changeDisabledDates" 
+         @keydown.enter="$emit('clicked')"
+              value-format="yyyy-MM-dd" 
+              format="dd/MM/yyyy" 
+              label="Fecha Fin" 
+              hide-details 
+              dense 
+              outlined 
+              clearable
+            ></v-text-field>
+          </v-col>
+        </template>
+        
+      
 
             <!-- <div class="col-md-3 col-lg-2">
               <v-select v-model="form.period" :items="periods" @change="changePeriod" label="Periodo" hide-details dense
@@ -135,9 +217,12 @@
         </template>
 
         <div class="col-md-4 col-lg-2">
-          <v-btn color="primary" @click.prevent="$emit('clicked')" :loading="loading_submit" outlined>
+          <!-- <v-btn color="primary" @click.prevent="$emit('clicked')" :loading="loading_submit" outlined>
             <v-icon left> mdi-magnify </v-icon>
             Buscar
+          </v-btn> -->
+          <v-btn color="primary"  @click.prevent="$emit('clicked')"  fab x-small title="BUSCAR" :loading="loading_submit" >
+            <v-icon>mdi-magnify</v-icon>
           </v-btn>
         </div>
 
@@ -146,7 +231,7 @@
     </div>
 
   </div>
-
+</fieldset>
 </template>
 
 <script>

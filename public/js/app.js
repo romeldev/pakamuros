@@ -202334,12 +202334,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   mounted: function mounted() {
     this.loadImcompleteItems();
     this.getData();
-    this.headers = [{
-      text: "Id Movimiento",
-      align: "start",
-      sortable: false,
-      value: "id"
-    }, {
+    this.headers = [
+    // {
+    //   text: "Id Movimiento",
+    //   align: "start",
+    //   sortable: false,
+    //   value: "id",
+    // },
+    {
       text: "Fecha Mov.",
       align: "start",
       sortable: false,
@@ -359148,7 +359150,9 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
+  return _c("fieldset", {
+    staticClass: "border-none"
+  }, [_c("div", {
     staticClass: "row"
   }, [_c("div", {
     staticClass: "col-md-12 col-lg-12 col-xl-12"
@@ -359173,32 +359177,19 @@ var render = function render() {
       icon: _vm.iconTag,
       color: _vm.iconColor
     }
-  }), _vm._v("\n              " + _vm._s(_vm.textTag) + "\n            ")], 1), _vm._v(" "), _c("label", {
+  }), _vm._v("\n                " + _vm._s(_vm.textTag) + "\n              ")], 1), _vm._v(" "), _c("label", {
     staticClass: "control-label font-custom"
   }, [_c("v-btn", {
     staticClass: "font-weight-bold font-custom control-label",
     attrs: {
-      color: _vm.see_more ? "error" : "primary",
+      color: _vm.see_more ? "primary" : "error",
       small: "",
       text: ""
     },
     on: {
       click: _vm.clickSeeMore
     }
-  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.see_more ? "- Ocultar" : "+ Ver filtros") + "\n                ")])])], 1), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "primary",
-      fab: "",
-      "x-small": "",
-      title: "BUSCAR",
-      loading: _vm.loading
-    },
-    on: {
-      click: function click($event) {
-        return _vm.$emit("click:search");
-      }
-    }
-  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1)]), _vm._v(" "), _c("div", {
+  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.see_more ? "+ Ver filtros" : "- Ocultar") + "\n                  ")])])], 1)], 1)], 1)]), _vm._v(" "), _c("div", {
     staticClass: "col-md-4 py-1 text-right"
   }, [(_vm.pdf || _vm.excel ? _vm.donwload : false) ? [_vm._t("downloads", function () {
     return [[_vm.pdf ? _c("v-btn", {
@@ -359216,7 +359207,7 @@ var render = function render() {
       attrs: {
         left: ""
       }
-    }, [_vm._v(" mdi-file-document ")]), _vm._v("Exportar PDF\n              ")], 1) : _vm._e(), _vm._v(" "), _vm.excel ? _c("v-btn", {
+    }, [_vm._v(" mdi-file-document ")]), _vm._v("Exportar PDF\n                ")], 1) : _vm._e(), _vm._v(" "), _vm.excel ? _c("v-btn", {
       attrs: {
         color: "#107D42",
         dark: "",
@@ -359233,18 +359224,142 @@ var render = function render() {
       attrs: {
         left: ""
       }
-    }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n              ")], 1) : _vm._e()]];
+    }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n                ")], 1) : _vm._e()]];
   })] : _vm._e()], 2)]), _vm._v(" "), !_vm.see_more ? _c("div", {
     staticClass: "row mt-2"
   }, [_vm._t("filters", null, {
     meta: _vm.meta
-  }), _vm._v(" "), _vm.dateFilters ? [_vm._t("datefilters")] : _vm._e(), _vm._v(" "), _c("div", {
+  }), _vm._v(" "), _vm.dateFilters ? [_vm._t("datefilters", function () {
+    return [_vm.form.period === "month" || _vm.form.period === "between_months" ? [_c("v-col", {
+      attrs: {
+        cols: "12",
+        md: "2"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        type: "date",
+        "value-format": "yyyy-MM-dd",
+        format: "dd/MM/yyyy",
+        label: "Mes de",
+        "hide-details": "",
+        dense: "",
+        outlined: "",
+        clearable: ""
+      },
+      on: {
+        change: _vm.changeDisabledMonths,
+        keydown: function keydown($event) {
+          if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+          return _vm.$emit("clicked");
+        }
+      },
+      model: {
+        value: _vm.form.month_start,
+        callback: function callback($$v) {
+          _vm.$set(_vm.form, "month_start", $$v);
+        },
+        expression: "form.month_start"
+      }
+    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_months" ? [_c("v-col", {
+      attrs: {
+        cols: "12",
+        md: "2"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        type: "date",
+        "value-format": "yyyy-MM-dd",
+        format: "MM/yyyy",
+        label: "Mes al",
+        "hide-details": "",
+        dense: "",
+        outlined: "",
+        clearable: ""
+      },
+      on: {
+        change: _vm.changeDisabledMonths,
+        keydown: function keydown($event) {
+          if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+          return _vm.$emit("clicked");
+        }
+      },
+      model: {
+        value: _vm.form.month_end,
+        callback: function callback($$v) {
+          _vm.$set(_vm.form, "month_end", $$v);
+        },
+        expression: "form.month_end"
+      }
+    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "date" || _vm.form.period === "between_dates" ? [_c("v-col", {
+      attrs: {
+        cols: "12",
+        md: "2"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        type: "date",
+        "value-format": "yyyy-MM-dd",
+        format: "dd/MM/yyyy",
+        label: "Fecha Inicio",
+        "hide-details": "",
+        dense: "",
+        outlined: "",
+        clearable: ""
+      },
+      on: {
+        change: _vm.changeDisabledDates,
+        keydown: function keydown($event) {
+          if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+          return _vm.$emit("clicked");
+        }
+      },
+      model: {
+        value: _vm.form.date_start,
+        callback: function callback($$v) {
+          _vm.$set(_vm.form, "date_start", $$v);
+        },
+        expression: "form.date_start"
+      }
+    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_dates" ? [_c("v-col", {
+      attrs: {
+        cols: "12",
+        md: "2"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        type: "date",
+        "value-format": "yyyy-MM-dd",
+        format: "dd/MM/yyyy",
+        label: "Fecha Fin",
+        "hide-details": "",
+        dense: "",
+        outlined: "",
+        clearable: ""
+      },
+      on: {
+        change: _vm.changeDisabledDates,
+        keydown: function keydown($event) {
+          if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+          return _vm.$emit("clicked");
+        }
+      },
+      model: {
+        value: _vm.form.date_end,
+        callback: function callback($$v) {
+          _vm.$set(_vm.form, "date_end", $$v);
+        },
+        expression: "form.date_end"
+      }
+    })], 1)] : _vm._e()];
+  })] : _vm._e(), _vm._v(" "), _c("div", {
     staticClass: "col-md-4 col-lg-2"
   }, [_c("v-btn", {
     attrs: {
       color: "primary",
-      loading: _vm.loading_submit,
-      outlined: ""
+      fab: "",
+      "x-small": "",
+      title: "BUSCAR",
+      loading: _vm.loading_submit
     },
     on: {
       click: function click($event) {
@@ -359252,11 +359367,7 @@ var render = function render() {
         return _vm.$emit("clicked");
       }
     }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v(" mdi-magnify ")]), _vm._v("\n          Buscar\n        ")], 1)], 1)], 2) : _vm._e()])]);
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 2) : _vm._e()])])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
