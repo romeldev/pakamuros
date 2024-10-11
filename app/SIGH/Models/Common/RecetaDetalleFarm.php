@@ -113,7 +113,7 @@ class RecetaDetalleFarm extends RecetaDetalle {
             $item = $this->Item;
             if (!$receta->RecetaInterna) {
                 $frecuencia = $this->observaciones;
-                $indicacion = $item->Denominacion;
+                $indicacion = $item->Nombre;
                 $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}";
                 $indicacion .= " {$frecuencia}";
 
@@ -125,7 +125,7 @@ class RecetaDetalleFarm extends RecetaDetalle {
                     $indicacion .= " por {$this->DuracionTratamiento}";
                 }
             }else {
-                $indicacion = $item->Denominacion.': ';
+                $indicacion = $item->Nombre.': ';
             }
         }
 
