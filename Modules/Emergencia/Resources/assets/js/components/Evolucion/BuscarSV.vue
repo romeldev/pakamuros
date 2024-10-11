@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable width="980"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -84,6 +84,7 @@ export default {
                 { text: 'Sato2', value: 'Sato2' },
                 { text: 'Peso', value: 'Peso' },
                 { text: 'Talla', value: 'Talla' },
+                { text: 'Servicio', value: 'Servicio' },
                 { text: 'Usuario', value: 'Usuario' },
             ],
 

@@ -271,7 +271,7 @@ class HojaGrafica extends Atencion {
                 'minValue' => 35,
                 'maxValue' => 41,
                 'center' => [105, 286],
-                'color' => 'green',
+                'color' => 'blue',
                 'circle' => true,
                 'data' => $dataTemp,
                 // 'data' => [

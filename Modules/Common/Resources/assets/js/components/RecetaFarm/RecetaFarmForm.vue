@@ -146,7 +146,7 @@
                                         ></option>
                                     </select>
 
-                                    <input v-if="item.IdFrecuencia==1"
+                                    <input v-if="item.IdFrecuencia==1 && !form.RecetaInterna"
                                         v-model="item.Observaciones"
                                         :class="{
                                             'input-cell': true,

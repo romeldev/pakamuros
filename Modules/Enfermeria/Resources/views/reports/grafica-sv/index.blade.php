@@ -29,6 +29,22 @@
 
         $pesosTallas = array_values($datos['PesosTallas']);
         $egresos24 = array_values($datos['Egresos24']);
+
+        $data = collect($datos['SignosVitales']);
+        $fechaInicio = $datos['FechaInicio'];
+        foreach (range(0,6) as $value) { // para los 7 dias por hoja
+            $fechaActual = $fechaInicio->copy()->addDays($value)->format('Y-m-d');
+            $dataByFecha = $data[$fechaActual] ?? [];
+            foreach (range(0,2) as $turno) {
+                $registro = collect($dataByFecha)->filter(function ($item) use ( $turno) { // mostrar la primera toma por turno
+                            return  $item["NumeroTurno"] == $turno;
+                        })->sortBy("NumeroTurno")->first();
+                if($registro)
+                    $sato[]= ['Sato2' => $registro['Sato2']];
+                else $sato[] = ['Sato2' => ''];
+            }
+        }
+
     @endphp
 
 
@@ -2514,13 +2530,18 @@
             <!-- SATURACION -->
             <tr>
                 <td class="cell" colspan="9">Sat O2 (%)</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[0]['Sato2']?? null }}</td>
+                {{--<td class="cell" colspan="3">{{ $pesosTallas[0]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[1]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[2]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[3]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[4]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[5]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[6]['Sato2']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[6]['Sato2']?? null }}</td>--}}
+                @foreach(range(0, 20) as $index)
+                    <td class="cell">{{ $sato[$index]['Sato2']}}</td>
+                @endforeach
+
+                
             </tr>
             <!-- break -->
             <tr><td colspan="30" class="cell-break bg-grey"></td></tr>
