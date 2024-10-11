@@ -14,7 +14,7 @@
 
         $ps = is_numeric($parts[0]) ? $parts[0] :  0;
         $pd = is_numeric($parts[1]) ? $parts[1] : 0;
-        $height = ($ps - $pd)/10 * 11; // alto de la barra
+        $height = ($ps - $pd)/10 * $hc; // 10=> intervalo eje y [alto de la barra]
         $data[] = [$x, $y, $height];
         $data1[] = [$x, $y1];
     }
