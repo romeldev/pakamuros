@@ -82,13 +82,32 @@
         <slot name="filters" :meta="meta"></slot>
         <template v-if="dateFilters">
           <slot name="datefilters">
-            <div class="col-md-3 col-lg-2">
+            <!-- <v-col cols="12" md="2">
+              <v-text-field hide-details dense outlined type="date" v-model="form.date_start"    value-format="yyyy-MM-dd" format="dd/MM/yyyy" 
+                  label="Fecha Inicio" @change="changeDisabledDates()" @keydown.enter="changeDisabledDates()" clearable></v-text-field>
+          </v-col>
+          <v-col cols="12" md="2">
+            <v-text-field hide-details dense outlined type="date" v-model="form.date_end" :picker-options="pickerOptionsDates"
+                  value-format="yyyy-MM-dd" format="dd/MM/yyyy"
+                label="Fecha Fin" @change="changeDisabledDates()" @keydown.enter="changeDisabledDates()" clearable></v-text-field>
+        </v-col> -->
+
+        
+
+
+
+
+
+
+
+
+            <!-- <div class="col-md-3 col-lg-2">
               <v-select v-model="form.period" :items="periods" @change="changePeriod" label="Periodo" hide-details dense
                 outlined></v-select>
             </div>
             <template v-if="form.period === 'month' || form.period === 'between_months'">
               <div class="col-md-4 col-lg-2">
-                <v-text-field v-model="form.month_start" type="month" @change="changeDisabledMonths"
+                <v-text-field v-model="form.month_start" type="month" @change="changeDisabledMonths" 
                   value-format="yyyy-MM" format="MM/yyyy" label="Mes de" hide-details dense outlined></v-text-field>
               </div>
             </template>
@@ -100,7 +119,7 @@
             </template>
             <template v-if="form.period === 'date' || form.period === 'between_dates'">
               <div class="col-md-4 col-lg-2">
-                <v-text-field v-model="form.date_start" type="date" @change="changeDisabledDates"
+                <v-text-field v-model="form.date_start" type="date" @change="changeDisabledDates" 
                   value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
                   outlined></v-text-field>
               </div>
@@ -111,7 +130,7 @@
                   value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
                   outlined></v-text-field>
               </div>
-            </template>
+            </template> -->
           </slot>
         </template>
 
@@ -181,6 +200,8 @@ export default {
     }
   },
   methods: {
+
+    
     clickSeeMore() {
       this.seeMoreCmp = !this.seeMoreCmp;
     },
