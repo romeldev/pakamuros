@@ -288,7 +288,7 @@
                                             :error="form.errors.has('DescripcionInterv')"
                                             :error-messages="form.errors.get('DescripcionInterv')"
                                             class="fecha-field"
-                                            style="width: 400px; right:25px; position: relative;  "
+                                            style="width: 400px; right:25px; position: relative; margin-bottom: 15px; "
                                             
                                             disabled
                                         ></v-textarea>
@@ -382,7 +382,7 @@
                                             :error="form.errors.has('DescripcionEvol')"
                                             :error-messages="form.errors.get('DescripcionEvol')"
                                             class="fecha-field"
-                                            style="width: 400px; right:25px; position: relative;  "
+                                            style="width: 400px; right:25px; position: relative;  margin-bottom: 15px;"
                                             
                                             disabled
                                         ></v-textarea>

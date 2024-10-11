@@ -238,6 +238,7 @@
             <div><strong>SEXO:</strong> {{ strtoupper($sexopaciente->sexo->Descripcion) }}</div>
             <div><strong>N° H.C:</strong> {{ strtoupper($atencion->paciente->NroDocumento) }}</div>
             <div><strong>N° ARCHIVO:</strong> {{ strtoupper($atencion->paciente->NroHistoriaClinica) }}</div>
+            <div><strong>N° Atención:</strong> {{ strtoupper($atencion->IdAtencion) }}</div>
         </div>
     </div>
 </body>

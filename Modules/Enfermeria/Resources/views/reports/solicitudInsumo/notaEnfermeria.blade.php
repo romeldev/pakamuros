@@ -137,7 +137,7 @@
                         <td class="items-desc"  >{{ $servicios !== null ? ucwords(strtolower($servicios->descripcion)) : '' }}</td>
                         {{-- <td class="items-desc" >{{ $ups !== null ? ucwords(strtolower($ups->descripcion)) : '' }}</td> --}}
                         <td class="items-desc" >{{ $ups !== null ? ucwords(strtolower($ups->Nombre)) : '' }}</td>
-                        <td class="items-desc" ></td>
+                        <td class="items-desc" > {{ $tiposeguro !== null ? ucwords(strtolower($tiposeguro->IdCama)) : '' }}</td>
                         <td class="items-desc" >{{ $tiposeguro !== null ? ucwords(strtolower($tiposeguro->descripcion)) : '' }}</td>
                         <td class="items-desc" >{{ $numeroseguro !== null ? ucwords(strtolower($numeroseguro->DocumentoNumero)) : '' }}</td>
                         <td class="items-desc"  >
