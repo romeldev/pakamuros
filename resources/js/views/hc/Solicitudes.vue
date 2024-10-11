@@ -12,7 +12,7 @@
                         <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <!-- <v-col cols="12" md="2">
                         <v-autocomplete dense hide-details v-model="form.medicoId" label="MEDICO" outlined :items="medicos"
                             item-value="IdMedico" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
@@ -21,8 +21,8 @@
                         <v-autocomplete dense hide-details v-model="form.especialidadId" label="ESPECIALIDAD" outlined
                             :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" md="2">
+                    </v-col> -->
+                    <!-- <v-col cols="12" md="2">
                         <v-autocomplete :items="_servicios" outlined multiple chips dense hide-details clearable
                             label="SERVICIOS" v-model="serviciosSelected" @change="getData()" @keydown.enter="getData()">
                             <template v-slot:selection="{ item, index }">
@@ -34,6 +34,25 @@
                                 </span>
                             </template>
                         </v-autocomplete>
+                    </v-col> -->
+                    <v-col cols="12"  md="2">
+                        <v-autocomplete outlined dense :items="especialidades" label="Servicio"
+                            v-model="form.IdEspecialidad" hide-details="auto" clearable
+                            :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"
+                            :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12"  md="2">
+                        <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
+                            item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.IdMedico" hide-details="auto"
+                            clearable :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')"
+                            @change="changeMedico()">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12"  md="2">
+                        <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio" item-text="Nombre"
+                            label="Consultorios" v-model="form.IdServicio" hide-details="auto"
+                            :error="form.errors.has('IdServicio')" clearable
+                            :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
@@ -145,8 +164,19 @@ export default {
             medicoId: null,
             especialidadId: null,
             servicioId: null,
+            IdMedico: null,
+            IdEspecialidad: null,
+            IdServicio: null,
         }),
         records: [],
+        
+        especialidades: [],
+            programaciones: [],
+            programacionesByServicio: [],
+            servicios: [],
+            medicos: [],
+
+            loadingMedicos: false,
         page: 1,
             pageCount: 0,
             itemsPerPage: 10,
@@ -305,7 +335,138 @@ export default {
             // {"IdServicio": 1361, "Nombre":	"INFECTOLOGIA - VIH"},
         ];
     },
+    mounted() {
+        this.getMetaCita()
+    },
+    computed: {
+        programacionesComp() {
+            if (!this.form.Fecha) return this.programaciones;
+            return this.programaciones.filter(x => x.Fecha == this.form.Fecha)
+        },
+        consultorioComp() {
+            let consultorios = this.servicios;
+            if (this.form.IdMedico) {
+                consultorios = this.servicios.filter(srv => Object.values(srv.IdMedicos).includes(this.form.IdMedico));
+            }
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                consultorios = consultorios.filter(srv => especialidad.value == srv.IdEspecialidad)
+            }
+            if (this.form.Fecha) {
+                let idsFecha = this.programacionesComp.map(x => x.IdServicio);
+                idsFecha = [...new Set(idsFecha)];
+                consultorios = consultorios.filter(srv => idsFecha.includes(srv.IdServicio))
+            }
+            return consultorios;
+        },
+        medicosComp() {
+            let medicos = this.medicos;
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
+            }
+            if ((this.form.IdServicio || this.form.Fecha ) && this.programacionesByServicio.length > 0) {
+                if(this.form.IdServicio){
+                    let programaciones = this.programacionesByServicio.filter(x => x.IdServicio == this.form.IdServicio)
+                    const idMedicos = [...new Set(programaciones.map(item => item.IdMedico))];
+                    medicos = medicos.filter(medico => idMedicos.includes(medico.IdMedico))
+                }
+                // if(this.form.Fecha) {
+                //     let idsFecha = this.programacionesByServicio.filter(x => x.Fecha == this.form.Fecha).map(x => x.IdMedico)
+                //     idsFecha = [...new Set(idsFecha)];
+                //     medicos =  medicos.filter(medico => idsFecha.includes(medico.IdMedico));
+                // }
+                
+            }
+
+            return medicos
+        },
+
+        programacionesFiltradas() {
+            let temp = this.programaciones.filter((x) => (
+                (this.form.IdMedico ? x.IdMedico == this.form.IdMedico : this.medicosComp.map(x => x.IdMedico).includes(x.IdMedico))
+                && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)
+            ));
+            if (this.form.Fecha) {
+                return temp.filter(x => x.Fecha == this.form.Fecha)
+            }
+            return temp;
+        },
+
+        programacionesFiltradasWithoutFecha() {
+            let medicos = this.medicos;
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
+            }
+            let temp = this.programaciones.filter((x) => (
+                (this.form.IdMedico ? x.IdMedico == this.form.IdMedico : medicos.map(x => x.IdMedico).includes(x.IdMedico))
+                && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)
+            ));
+            return temp;
+        },
+
+        fechasProgramadas() {
+            return this.programacionesFiltradasWithoutFecha.map(x => this.$moment(x.Fecha).format('YYYY-MM-DD'))
+        },
+
+        programacion() {
+            if (!this.form.IdProgramacion) return null;
+            return this.programacionesFiltradas.find(x => x.IdProgramacion == this.form.IdProgramacion)
+        },
+
+    },
+
     methods: {
+        changePeriodo() {
+            this.programaciones = []
+            this.servicios = []
+            this.medicos = []
+            this.form.IdEspecialidad = null
+            this.programacionesByServicio = []
+            //this.changeEspecialidad()
+            this.changeMedico()
+            this.getMetaCita()
+        },
+        async changeEspecialidad() {
+            this.form.IdMedico = null
+            this.programaciones = []
+            this.programacionesByServicio = []
+            await this.changeMedico()
+            if (!this.form.IdEspecialidad) return;
+            await this.getProgramaciones()
+            this.programacionesByServicio = this.programaciones
+        },
+        async changeMedico() {
+            //this.form.IdServicio = null
+            if (!this.form.IdMedico){
+                this.form.IdServicio = null
+                // this.form.IdProgramacion = null
+            }
+            await this.changeConsultorio()
+            if (!this.form.IdMedico && this.programacionesByServicio.length != 0) {
+                this.programaciones = this.programacionesByServicio;
+            }
+            if (!this.form.IdMedico) return;
+            if (this.programacionesByServicio.length === 0) {
+                await this.getProgramaciones()
+            } else {
+                this.programaciones = this.programacionesByServicio.filter(x => x.IdMedico == this.form.IdMedico)
+            }
+        },
+        async changeConsultorio() {
+            this.form.IdProgramacion = null
+            await this.changeProgramacion();
+            if (!this.form.IdServicio) return;
+        },
+        async changeProgramacion() {
+            this.$refs.CitaCupos.clear()
+            if (!this.form.IdProgramacion) return;
+            // this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
+            await this.handleCita()
+        },
+
+
         clickDownload(type) {
             let query = QueryString.stringify({
                 ...this.form.data(),
@@ -320,6 +481,22 @@ export default {
             this.form.nro_documento = null;
             this.form.hc = null;
         },
+        async getMetaCita() {
+            try {
+                const params = {
+                    service: 'getMetaCita',
+                    periodo: this.form.Periodo,
+                }
+                const { data } = await this.form.get('/externa/common', { params })
+                this.medicos = data.data.medicos.sort((a, b) => a.ApellidosNombres.localeCompare(b.ApellidosNombres))
+                this.servicios = data.data.servicios
+                this.especialidades = data.data.especialidades
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'No se pudo cargar meta de citas')
+            }
+        },
+
         getData(resetPage=true) {
             if(resetPage) this.page = 1
             this.loading = true;

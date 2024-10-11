@@ -2,7 +2,7 @@
   <v-card elevation="0">
     <v-card-title>
       
-      <c-basic-filters
+      <c-basic-filters iconTag="gif-cita" textTag="MOVIMIENTOS DE HC"
         :form.sync="filters"
         :resource="apiResource"
         :donwload="donwload"
@@ -37,10 +37,11 @@
               clearable
               label="Departamento"
               v-model="filters.departamentoId"
+               @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
             >
             </v-autocomplete>
           </div>
-          <div class="col-md-3 col-lg-3">
+          <!-- <div class="col-md-3 col-lg-3">
             <v-autocomplete
               :items="meta.serviciosDestino"
               outlined
@@ -61,7 +62,36 @@
                 </span>
               </template>
             </v-autocomplete>
-          </div>
+          </div> -->
+          <v-col cols="12" md="2">
+            <v-autocomplete
+              :items="meta.serviciosDestino"
+              dense
+              outlined
+              hide-details
+              clearable
+              label="Servicios Destino"
+              
+              v-model="servDestSelected"
+               @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+            >
+              <!-- <template v-slot:selection="{ item, index }">
+                <v-chip v-if="index === 0">
+                  <span>{{ item.text }}</span>
+                </v-chip>
+                <span v-if="index === 1">
+                  (+{{ servDestSelected.length - 1 }} otros)
+                </span>
+              </template> -->
+            </v-autocomplete>
+       
+        </v-col>
+
+
+     
+          
+     
+       
 
           <!-- <div class="col-md-3 col-lg-3">
             <v-text-field
@@ -97,22 +127,21 @@
             <v-autocomplete
               :items="meta.empleados"
               outlined
-              multiple
-              chips
               dense
               hide-details
               clearable
               label="Archivador"
+               @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
               v-model="empleadosSelected"
             >
-              <template v-slot:selection="{ item, index }">
+              <!-- <template v-slot:selection="{ item, index }">
                 <v-chip v-if="index === 0">
                   <span>{{ item.text }}</span>
                 </v-chip>
                 <span v-if="index === 1" class="grey--text text-caption">
                   (+{{ empleadosSelected.length - 1 }} otros)
                 </span>
-              </template>
+              </template> -->
             </v-autocomplete>
           </div>
           <div class="col-md-3 col-lg-3">
@@ -123,6 +152,7 @@
               clearable
               v-model="filters.observaciones"
               label="Observaciones"
+               @keyup.enter="$refs.seleccionfiltersref.getRecordsByFilter(true)"
             ></v-text-field>
           </div>
           <!-- <div class="col-md-2 col-lg-2">
@@ -141,14 +171,19 @@
              <v-col cols="12" sm="6" md="4">
               <v-text-field 
               dense outlined
+              clearable
                   type="search"
                   placeholder="Buscar filtro"
                   v-model="filters.BuscarTexto"
                   hide-details="auto"
                   :error="form.errors.has('BuscarTexto')"
                   :error-messages="form.errors.get('BuscarTexto')"
-                 
+                  
+                    @search="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+             
+
               >
+              <!--  @search="getData()" -->
                   <template #prepend>
                       <div style="width: 150px;">
                           <v-select dense outlined
@@ -175,6 +210,7 @@
         :apiResource="apiResource"
         :headers="headers"
         :filters="filters"
+         :loading="loading"
         :donwload.sync="donwload"
         ref="seleccionfiltersref"
       >
@@ -259,6 +295,7 @@ export default {
     donwload: false,
     apiResource: "hc/movimientos",
     headers: [],
+    loading: false,
     filters: {
       period: "between_months",
       date_start: Moment().startOf("month").format("YYYY-MM-DD"),
@@ -285,7 +322,9 @@ export default {
                 { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+       
             ],
+            
     form: new Form({
                 IdCuenta: null,
                 BuscarPor: 'NroCuenta',
@@ -323,9 +362,10 @@ export default {
   },
   mounted() {
     this.loadImcompleteItems();
+    this.getData(); 
     this.headers = [
       {
-        text: "Nº Cuenta",
+        text: "Id Movimiento",
         align: "start",
         sortable: false,
         value: "id",
@@ -410,6 +450,9 @@ export default {
       //console.log(action);
     },
 
+ 
+  
+                
     loadFiltro(){
             this.itemsPerPage = this.$route.query.ItemsPerPage? parseInt(this.$route.query.ItemsPerPage): 25
             this.page = this.$route.query.Page? parseInt(this.$route.query.Page): 1
@@ -430,6 +473,64 @@ export default {
     generateDoc(id) {
       window.open(`/${this.apiResource}/print/${id}`, "_blank");
     },
+    // async getData(resetPage=true) {
+    //         if(resetPage) this.page = 1
+    //         try {
+    //             this.loading = true
+    //             const params = {
+    //                 ...this.filters,
+    //                 page: this.page,
+    //                 itemsPerPage: this.itemsPerPage,
+    //             }
+
+    //             Object.keys(params).forEach(key => {
+    //                 if (params[key] === null) {
+    //                     params[key] = ''; // Cambia 'null' para que sea explícito en la solicitud
+    //                 }
+    //             });
+    //             const {data} = await this.form.get('/hc/movimientos/records', {params})
+    //             this.items = data.data
+    //             this.totalItems = data.meta.total
+
+    //             this.items = data.data
+    //             this.pageCount = data.meta.last_page
+    //         } catch (error) {
+    //             this.$toast('error', error.message)
+    //         } finally {
+    //             this.loading = false
+    //         }
+    //     },
+    async getData(resetPage = true) {
+    if (resetPage) this.page = 1;
+    try {
+        this.loading = true;
+
+        const params = {
+            ...this.filters,
+            page: this.page,
+            itemsPerPage: this.itemsPerPage,
+        };
+
+        // Convertimos null a cadenas vacías para que se incluyan en la URL
+        Object.keys(params).forEach(key => {
+            if (params[key] === null || params[key] === '') {
+                params[key] = ''; // Asegura que el parámetro se envía aunque esté vacío
+            }
+        });
+
+        // Ahora realizamos la llamada con todos los parámetros presentes
+        const { data } = await this.form.get('/hc/movimientos/records', { params });
+
+        this.items = data.data;
+        this.totalItems = data.meta.total;
+        this.pageCount = data.meta.last_page;
+    } catch (error) {
+        this.$toast('error', error.message);
+    } finally {
+        this.loading = false;
+    }
+},
+  
     loadImcompleteItems() {
       axios
         .post(`/hc/movimientos/notificacionVencidos`, this.filters)

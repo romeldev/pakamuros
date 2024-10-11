@@ -13,7 +13,7 @@
 <table>
     <thead>
         <tr>
-            <th style="font-weight: bold;">Nº Cuenta</th>
+            <th style="font-weight: bold;">Id Movimiento</th>
             <th style="font-weight: bold;">Fecha Mov.</th>
             <th style="font-weight: bold;">Paciente</th>
             <th style="font-weight: bold;">Nº Historia Clínica</th>
