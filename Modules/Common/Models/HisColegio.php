@@ -6,7 +6,7 @@ use App\Models\ModelBase;
 
 class HisColegio  extends ModelBase
 {
-    protected $table = 'HisColegios'; 
+    protected $table = 'SISJAEN.dbo.HisColegios';
 
     protected $primaryKey = 'IdColegio';
 

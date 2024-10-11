@@ -850,6 +850,7 @@ export default {
 
             itemAux: null, // pra websocket
             ocupado: null,
+            estadoCupo: false, // maneja estado cupo si fue liberado
 
             tab: 0,
 
@@ -868,12 +869,8 @@ export default {
         }
     },
 
-    mounted() {
-        if (this.someConditionToDetermineViewMode) {
-    }
-    },
     created(){
-        //this.websocket();
+        window.addEventListener('beforeunload', this.handleBeforeUnload);
     },
 
     computed: {
@@ -900,7 +897,7 @@ export default {
         _deleteErrors() {
             let errors = []
 
-            const keys = ['Atencion', 'Consumos', 'Triaje', 'MovimientoHistoria']
+            const keys = ['Atencion', 'Consumos', 'Triaje', 'MovimientoHistoria', 'Cita']
 
             keys.forEach(key => {
                 if(this.form.errors.has(key)) {
@@ -920,11 +917,18 @@ export default {
     },
 
     methods: {
+
+        async handleBeforeUnload(event) {           
+            if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
+            Echo.leave("cita");
+            Echo.leave("cupo");
+        },
+
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
-
-        async lanzarEvento(item,action){
+        
+        async ocuparLiberarCupo(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{
                     ...item, 'action':action
@@ -932,10 +936,9 @@ export default {
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al eliminar cupo')
-            } finally {
-                this.loadingHistorial = false
             }
         },
+        
         openBuscarReferencia() {
             const payload = {
                 IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
@@ -1064,6 +1067,7 @@ export default {
             this.dialog = true
             this.action = action
             this.itemAux = item
+            this.estadoCupo = true
 
 
             if(action=='create') {
@@ -1107,13 +1111,14 @@ export default {
         },
         async close() {
             //elimino el cupo creado y lanzo websocket
-            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {
-                await this.lanzarEvento(this.itemAux,'cerrar')
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
+                await this.ocuparLiberarCupo(this.itemAux,'cerrar')
             }
             this.form.clear()
             this.form.reset()
             this.dialog = false
             this.historial = []
+            this.estadoCupo = false
         },
 
         async getHistorial(IdPaciente) {

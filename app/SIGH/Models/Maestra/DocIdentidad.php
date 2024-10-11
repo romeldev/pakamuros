@@ -20,6 +20,7 @@ class DocIdentidad extends ModelSIGH {
         'CodigoHIS',
         'CodigoSIS',
         'CodigoRefcon',
+        'CodigoDiabetes',
     ];
 
     protected $casts = [

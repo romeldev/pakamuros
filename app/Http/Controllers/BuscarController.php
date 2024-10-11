@@ -1093,11 +1093,15 @@ class BuscarController extends Controller
 
     public function buscarEmpleado(Request $request){
         $data = [];
-        if($request->data){
-            $data = Empleado::when($request->data, function($q,$value){
-                $q->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]); 
-                })
-                ->displaySelect();
+        $value = $request->data;
+        if($value){
+            $query = Empleado::query();
+            if($request->type == 'ID'){
+                $query = $query->where('IdEmpleado',$value);
+            }else{
+                $query = $query->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]); 
+            }
+            $data = $query->displaySelect();
         }
         return $data;
   

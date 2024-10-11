@@ -511,9 +511,10 @@ if (!function_exists('make_watermark')) {
      */
     function make_watermark($text, $regenerate = false, int $repeat = 1)
     {
+        $dir = storage_path('app/public/watermark');
+        if (!file_exists($dir)) mkdir($dir, 0777, true);
         $uuid = str_replace(' ', '', $text) . '.png';
-        $path = storage_path("app/public/watermark/$uuid");
-        //verifica si ya existe el archivo
+        $path = $dir . '/' . $uuid;
         if (file_exists($path) && !$regenerate) {
             return asset("storage/watermark/" . $uuid);
         }

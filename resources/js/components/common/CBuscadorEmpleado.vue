@@ -64,6 +64,7 @@ export default {
             if (dato.length >= 3) {
                 this.loading = true
                 try {
+                    this.loading = true
                     const {data} = await axios.get('/buscar/empleado?data='+dato);
                     this.empleados = data
                 } catch (error) {
@@ -76,12 +77,34 @@ export default {
         },
 
         empleadoChange(){
+            let empleado = null
             if (!this.empleadoId) {
                 this.empleados = []
+            } else{
+                empleado = this.empleados.find(e => e.value == this.empleadoId)
             }
-            this.$emit('selected',this.empleadoId, this.opcional)
+            this.$emit('selected', this.empleadoId, this.opcional)
+            this.$emit('selectedByEmpleado', empleado, this.opcional)
             
         },
+
+        async findById(IdEmpleado){
+            try {   
+                    this.loading = true
+                    const params = {
+                        data: IdEmpleado,
+                        type: 'ID'
+                    };
+                    const {data} = await axios.get('/buscar/empleado',{params})
+                    this.empleados = data
+                    this.empleadoId = data[0].value
+                    
+                } catch (error) {
+                    this.$toast("error", error.message);
+                } finally {
+                    this.loading = false
+                }
+        }
 
     }
 }
