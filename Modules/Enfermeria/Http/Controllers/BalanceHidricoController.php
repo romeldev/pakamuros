@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Enfermeria\Http\Requests\BalanceHidricoDestroyRequest;
 use Modules\Enfermeria\Http\Requests\BalanceHidricoRequest;
 use Modules\Enfermeria\Http\Resources\BalanceHidricoResource;
 use Modules\Enfermeria\Http\Resources\BhDetalleParametroResource;
@@ -98,7 +99,7 @@ class BalanceHidricoController extends Controller
         }
     }
 
-    public function destroy(BalanceHidrico $balanceHidrico)
+    public function destroy(BalanceHidricoDestroyRequest $request, BalanceHidrico $balanceHidrico)
     {   
         DB::beginTransaction();
         try {
@@ -108,7 +109,7 @@ class BalanceHidricoController extends Controller
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json($e, 500);
         }
     }
 

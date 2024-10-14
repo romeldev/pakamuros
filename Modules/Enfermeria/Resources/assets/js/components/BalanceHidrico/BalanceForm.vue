@@ -51,6 +51,7 @@
                             :error-messages="form.errors.get('Sc')"
                         ></v-text-field>
                     </v-col>
+                    
                     <v-col cols="2" class="pt-0">
                         <v-btn
                             small
@@ -95,6 +96,11 @@
                         <strong>Balance: </strong> {{ (totalI - totalE).toFixed(2) }}
                     </v-col>
                 </template>
+                <!--v-col cols="12" class="py-0" v-if="this.form.errors.has('message')">
+                    <v-alert text color="warning" class="mb-0 p-1">
+                        {{ this.form.errors.get('message') }}
+                    </v-alert>
+                </v-col-->
                 
             </v-card-text>
             <v-card-actions>
@@ -257,7 +263,7 @@ export default {
                 this.form.clear()
 
                 if (this.action == 'delete') {
-                    const {data} = await axios.delete(`/enfermeria/balance-hidrico/${this.balance.IdBalanceHidrico}`)
+                    const {data} = await this.form.delete(`/enfermeria/balance-hidrico/${this.balance.IdBalanceHidrico}`)
                     this.$toast("info", "Balance eliminado");
                     this.$emit("submited", {
                         action: this.action,
