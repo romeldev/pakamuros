@@ -4,6 +4,7 @@ namespace Modules\Enfermeria\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Emergencia\Http\Resources\EstanciaCamaResource;
+use Modules\Common\Http\Resources\EvolucionResource;
 
 class EstanciaResource extends JsonResource
 {
@@ -15,7 +16,7 @@ class EstanciaResource extends JsonResource
      */
     public function toArray($request)
     {
-        // dd($this->Evoluciones);
+        $evoluciones = $this->Evoluciones->sortByDesc('Fecha');
         return [
             'IdEstancia' => $this->IdEstancia,
             'Secuencia' => $this->Secuencia,
@@ -40,7 +41,7 @@ class EstanciaResource extends JsonResource
             'CodigoDiagnostico' => optional($this->Diagnostico)->CodigoCIE10,
             'IdTipoServicio' => $this->Servicio->IdTipoServicio,
             'Cama' => new EstanciaCamaResource($this->Cama),
-            'Evoluciones' => EvolucionResource::collection($this->Evoluciones),
+            'Evoluciones' => EvolucionResource::collection($evoluciones),
         ];
     }
 }

@@ -10,6 +10,9 @@
                 <v-col cols="12" sm="6">
                     <DiagnosticosEnfer :form="data" :readonly="readonly" />
                 </v-col>
+                <v-col cols="12" sm="6">
+                    <!-- <v-autocomplete  -->
+                </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
@@ -34,6 +37,7 @@ export default {
     },
     data: () => ({
         busy: false,
+        meta: {},
     }),
     computed: {
         ...mapState({
@@ -43,11 +47,14 @@ export default {
             return this.data.Atencion || {};
         },
         diagnosticos() {
-            return this.atencion.Diagnosticos || [];
+            return this.data.Diagnosticos || [];
         },
         OtrasActividades() {
             return this.atencion.OtrasActividades || [];
         },
+    },
+    created() {
+        this.fetchMeta()
     },
     methods: {
         ...mapActions({
@@ -55,23 +62,31 @@ export default {
         }),
         async onSave() {
             try {
-                this.errors.clear();
+                this.data.errors.clear();
                 this.busy = true
                 let params = this.data;
-                const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/comorbilidad`, params)
-                this.data.fill(data);
+                const { data } = await axios.put(`/enfermeria/kardex/${this.data.IdKardex}`, params)
+                this.data.fill(data.data);
                 this.$toast('success', 'Datos de consulta guardados!')
-                this.$emit('success', this.data)
+                this.$emit('success', this.data.data)
                 this.resetDataOriginal()
             } catch (error) {
                 this.$toast2('error', error)
                 if (error.response && error.response.status === 422) {
-                    this.errors.set(this.extractErrors(error.response));
+                    this.data.set(this.extractErrors(error.response));
                 }
             } finally {
                 this.busy = false
             }
         },
+        async fetchMeta(){
+            try {
+                const { data } = await this.$fetchCommon('enfermeria/common', 'crudKardexControl')
+                this.meta = data
+            } catch (error) {
+                this.$toast2('error', error)
+            }
+        }
     },
 
 

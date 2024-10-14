@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
@@ -100,6 +101,10 @@ class Kardex extends ModelBase
         return $this->belongsTo(Estancia::class, ['IdAtencion', 'Secuencia'], ['IdAtencion', 'Secuencia']);
     }
 
+    public function diagnosticos(){
+        return $this->belongsToMany(Diagnostico::class, 'SISJAEN.dbo.EnfKardexDiagnosticos', 'IdKardex', 'IdDiagnostico');
+    }
+
     public function getDiagnosticosEnfAttribute($value)
     {
         if (is_null($value)) return [''];
@@ -132,11 +137,18 @@ class Kardex extends ModelBase
             $this->IdTipoFinanciamiento = $this->atencion->IdFormaPago;
             $this->CodigoAsegurado = $this->atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
         }
-        $this->Diagnosticos = $data['Diagnosticos'] ?? null;
+        $this->DiagnosticosEnf = $data['DiagnosticosEnf'] ?? [''];
         $this->IdGradoDependencia = $data['IdGradoDependencia'] ?? null;
         $this->Alergias = $data['Alergias'] ?? null;
         $this->FechaApertura = $data['FechaApertura'];
         $this->save();
+
+        $diagnosticos = $data['Diagnosticos'] ?? [];
+        $diagnosticos = collect($diagnosticos)->map(function ($item) {
+            return $item['IdDiagnostico'];
+        });
+        $this->diagnosticos()->sync($diagnosticos);
+        // dd($diagnosticos);
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
 

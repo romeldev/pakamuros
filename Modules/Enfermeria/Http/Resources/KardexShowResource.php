@@ -35,6 +35,14 @@ class KardexShowResource extends JsonResource
             'IdTipoFinanciamiento'      => $this->IdTipoFinanciamiento,
             'TipoFinanciamiento'        => $this->TipoFinanciamiento->Descripcion,
             'CodigoAsegurado'           => $this->CodigoAsegurado,
+            'Diagnosticos'           => $this->Diagnosticos->map(function($diagnostico){
+                return [
+                    'IdDiagnostico' => $diagnostico->IdDiagnostico,
+                    'Diagnostico' => $diagnostico->Diagnostico,
+                    'Codigo' => $diagnostico->Codigo,
+                    'CodigoSis' => $diagnostico->CodigoSis,
+                ];
+            }),
             'DiagnosticosEnf'           => $this->DiagnosticosEnf,
             'IdGradoDependencia'        => $this->IdGradoDependencia,
             'GradoDependencia'          => $this->GradoDependencia->Descripcion,
