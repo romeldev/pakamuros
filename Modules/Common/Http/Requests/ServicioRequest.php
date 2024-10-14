@@ -30,6 +30,7 @@ class ServicioRequest extends FormRequest
             'MedicoNoMedico' => 'required',
 
             'TiempoPromedioAtencion' => 'nullable',
+            'Piso' => 'nullable|integer',
         ];
         
         if(TipoServicio::CONSULTA_EXTERNA == $this->IdTipoServicio){

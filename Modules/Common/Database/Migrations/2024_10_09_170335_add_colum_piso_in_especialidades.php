@@ -15,7 +15,7 @@ class AddColumPisoInEspecialidades extends Migration
     {
         Schema::connection('sigh')->table('especialidades', function (Blueprint $table) {
 
-            $table->string('Piso',10)->nullable();
+            $table->integer('Piso')->nullable();
         });
     }
 
