@@ -48,6 +48,11 @@ class Precio extends ModelSIGH
     {
         return $this->belongsTo(farmHistPrecio::class, 'IdProducto', 'idProducto');
     }
+    public function tipoInsumo()
+    {
+        return $this->belongsTo(TipoSalidaBienInsumo::class, 'idTipoSalidaBienInsumo', 'idTipoSalidaBienInsumo');
+    }
+    
 
     public function saveData($request)
     {
