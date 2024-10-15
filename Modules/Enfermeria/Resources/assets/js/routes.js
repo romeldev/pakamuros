@@ -98,4 +98,20 @@ export default [
             },
         ]
     },
+    {
+        path: "/spa/enfermeria/kardex-seguimiento/:id",
+        component: require('@moduleEnfermeria/views/atencion/kardexSeguimiento/SeguimientoPanelView').default,
+        children: [
+            {
+                path: "",
+                redirect: "soluciones",
+                name: "enfermeria.kdxSeguimiento.index",
+            },
+            {
+                path: "soluciones",
+                name: "enfermeria.kdxSeguimiento.soluciones",
+                component: require('@moduleEnfermeria/views/atencion/kardex/KardexResumenView').default,
+            },
+        ]
+    }
 ];

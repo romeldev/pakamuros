@@ -133,7 +133,7 @@ export default {
         },
 
         openRegistro(item) {
-            this.$router.push({ name: 'enfermeria.kardex.resumen', params: { id: item.IdKardex } })
+            this.$router.push({ name: 'enfermeria.kardex.seguimiento.soluciones', params: { id: this.data.IdKardex, idSeguimiento: item.IdSeguimiento } })
         },
     }
 }
