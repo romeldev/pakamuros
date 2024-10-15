@@ -16,41 +16,18 @@
             <v-row class="pa-3">
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
-                        type="number"
-                        label="ID"
-                        placeholder="ID"
-                        v-model="form.IdPuntoCarga"
+                        label="Código"
+                        placeholder="Código"
+                        v-model="form.Codigo"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="3">
-                    <v-autocomplete  dense outlined
-                        clearable
-                        :items="meta.upsOptions"
-                        type="search"
-                        label="Ups"
-                        placeholder="Ups"
-                        v-model="form.IdUPS"
-                        hide-details
-                        @change="getData()"
-                    ></v-autocomplete >
-                </v-col>
-                <v-col cols="12" sm="3">
-                    <v-autocomplete dense outlined
-                        label="Servicio"
-                        clearable
-                        :items="meta.servicioOptions"
-                        placeholder="Servicio"
-                        v-model="form.idServicio"
-                        @change="getData()"
-                    ></v-autocomplete>
-                </v-col>
-                <v-col cols="12" sm="3">
                     <v-text-field dense outlined
                         type="search"
-                        label="Descripcion"
-                        placeholder="Descripcion"
+                        label="Descripción"
+                        placeholder="Descripción"
                         v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
@@ -60,8 +37,10 @@
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
-                <template v-slot:[`item.GeneraOrdenMedica`]="{ item }">
-                    <v-icon small color="green" v-if="item.GeneraOrdenMedica">mdi-check-bold</v-icon>
+                <template v-slot:[`item.Color`]="{ item }">
+                    <!--v-avatar :color="item.Color" size="25"></v-avatar-->
+                    <div :style="{ backgroundColor: item.Color, width: '60px', height: '15px' }" >
+                    </div>
                 </template>
 
 
@@ -103,26 +82,23 @@
 export default {
     data() {
         return {
-            icon: "mdi-package-up",
-            title: "Turno Enfermería",
+            icon: "mdi-timer",
+            title: "Turnos Enfermería",
             loading: false,
             form: new Form({
-                IdPuntoCarga: null,
+                Codigo: null,
                 Descripcion: null,
                 IdUPS: null,
                 idServicio: null,    
             }),
-            meta: {
-                servicioOptions: [],       
-                upsOptions:[],
-            },
+
 
             headers: [
                 { text: "Código", value: "Codigo" },
                 { text: "Descripción", value: "Descripcion" },
                 { text: "Hora Inicio", value: "Inicio" },
                 { text: "Hora Fin", value: "Fin" },
-                { text: "Color", value: "color" },
+                { text: "Color", value: "Color" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
@@ -131,15 +107,10 @@ export default {
             pageCount: 0,
             itemsPerPage: 10,
             pageOptions: [10, 25, 50, 100],
-            filtros: [
-                { text: "Departamento", value: "NombreDepartamento" },
-                { text: "Ups", value: "NombreUps" },
-            ],
         };
     },
     mounted() {
         this.getData();
-        this.getMeta();
     },
     methods: {
         clickCrud(action='create', item=null) {
@@ -172,29 +143,16 @@ export default {
 
         updateItem({action, item}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdPuntoCarga==item.IdPuntoCarga)
+                const index = this.items.findIndex(x => x.Id==item.Id)
                 this.items.splice(index, 1, item)                                
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdPuntoCarga==item.IdPuntoCarga)
+                const index = this.items.findIndex(x => x.Id==item.Id)
                 this.items.splice(index, 1)
             }else{
                 this.getData()
             }
         },
     
-        async getMeta() {
-            try {
-                this.loadingMeta = true;
-                const params = {service: "getMetaPuntoCargaList"};
-                const { data } = await this.form.get("/common", { params });
-                this.meta = data;
-                this.loadedMeta = true;
-            } catch (error) {
-                this.$toast("error", error.message);
-            } finally {
-                this.loadingMeta = false;
-            }
-        },
     },
 }
 

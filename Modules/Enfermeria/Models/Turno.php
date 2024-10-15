@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Cache;
 class Turno extends ModelBase {
 
     protected $table = 'EnfTurnos';
+    protected $primaryKey = 'Id';
+    public $timestamps = false;
 
     protected $fillable = [
         'Codigo',
@@ -75,7 +77,7 @@ class Turno extends ModelBase {
     }
 
 
-    public static function rangoPorTurno($codigo, $fecha)
+    public static function rangoPorTurno($codigo, $fecha ,$anterior = false)
     {
         $turno = Turno::data()->where('Codigo', $codigo)->first();
 
@@ -93,11 +95,13 @@ class Turno extends ModelBase {
             'Fin' => $end,
             'Minutos' => $start->diffInMinutes($end),
             'Numero' => $turno->Numero,
+            'DiaAnterior' => $anterior,
         ];
     }
 
     public static function calculaTurnoPorFecha($fecha)
-    {
+    {   //dd($fecha);
+        //$fecha = Carbon::parse('2024-10-10 11:12');
         $turnoM = Turno::rangoPorTurno('M', $fecha);
         $turnoT = Turno::rangoPorTurno('T', $fecha);
         $turnoN = Turno::rangoPorTurno('N', $fecha);
@@ -113,10 +117,15 @@ class Turno extends ModelBase {
         }
 
         if($fecha->gte($turnoT->Inicio) && $fecha->lte($turnoT->Fin)) {
-            return $turnoT;
+            return $turnoT;          
         }
 
         if($fecha->gte($turnoN->Inicio) && $fecha->lte($turnoN->Fin)) {
+            return $turnoN;   
+        }
+        if($fecha->lt($turnoM->Inicio)){ // si es menor es un dia anterior
+            //dd('fecha::'.$fecha.'----'.$turnoM->Inicio);
+            $turnoN->DiaAnterior = true;
             return $turnoN;
         }
     }
@@ -130,6 +139,10 @@ class Turno extends ModelBase {
         $this->Color = $request->Color;
         $this->save();
         return $this;
+    }
+
+    public function deleteData(){
+        return $this->delete();
     }
 
 }

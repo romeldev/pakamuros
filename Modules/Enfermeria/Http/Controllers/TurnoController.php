@@ -13,21 +13,27 @@ class TurnoController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Turno::all();
+        $data = Turno::when($request->Codigo, function($q, $value){
+                            $q->where("Codigo", $value);
+                        })
+                        ->when($request->Descripcion, function($q, $value){
+                            $q->where("Descripcion", "like", "%{$value}%");
+                        })
+                        ->paginate($request->itemsPerPage);
 
         return TurnoResource::collection($data);
     }
 
     public function store(TurnoRequest $request)
     {
-        DB::connection()->beginTransaction();
+        DB::beginTransaction();
         try {
             $turno = (new Turno())->saveData($request);
             // return new EvolucionResource($evolucion);
-            DB::connection()->commit();
+            DB::commit();
             return new TurnoResource($turno);
         } catch (\Exception $e) {
-            DB::connection()->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
@@ -39,28 +45,28 @@ class TurnoController extends Controller
 
     public function update(TurnoRequest $request, Turno $turno)
     {
-        DB::connection()->beginTransaction();
+        DB::beginTransaction();
         try {
             $turno->saveData($request);
             // return new EvolucionResource($evolucion);
-            DB::connection()->commit();
+            DB::commit();
             return new TurnoResource($turno);
         } catch (\Exception $e) {
-            DB::connection()->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
     public function destroy(Turno $turno)
     {
-        DB::connection()->beginTransaction();
+        DB::beginTransaction();
         try {
             $deleted = $turno->deleteData();
             // return response()->json([ 'deleted' => $deleted ]);
-            DB::connection()->commit();
+            DB::commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {
-            DB::connection()->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }

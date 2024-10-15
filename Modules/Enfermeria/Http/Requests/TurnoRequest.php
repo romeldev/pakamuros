@@ -20,10 +20,11 @@ class TurnoRequest extends FormRequest
      * @return array
      */
     public function rules()
-    {
+    {   
+        $id = $this->Id;
         $rules = [
-            'Codigo' => 'required|in:M,T,N',
-            'Descripcion' => 'required|integer',
+            'Codigo' => 'required|unique:enfTurnos,codigo,'.$id,
+            'Descripcion' => 'required',
             'Inicio' => 'required|date_format:H:i',
             'Fin' => 'required|date_format:H:i'
         ];

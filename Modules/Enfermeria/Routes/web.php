@@ -100,7 +100,7 @@ Route::prefix('enfermeria')->group(function() {
     ]);
 
     Route::apiResource('turno', 'TurnoController')->parameters([
-        'turno' => 'nacimiento'
+        'turno' => 'turno'
     ]);
 
 });

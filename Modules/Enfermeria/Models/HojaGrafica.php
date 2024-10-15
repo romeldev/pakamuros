@@ -174,7 +174,8 @@ class HojaGrafica extends Atencion {
             $turno = Turno::calculaTurnoPorFecha($sv->Fecha);
 
             $minutosTurno = $turno->Inicio->diffInMinutes($turno->Fin);
-            $minutosToma = $sv->Fecha->diffInMinutes($turno->Inicio);
+            $minutosToma = $sv->Fecha->diffInMinutes($turno->DiaAnterior ? $turno->Inicio->subDay()->addMinute() : $turno->Inicio); //para turnos noche que coge dia siguiente 
+            //$minutosToma = $sv->Fecha->diffInMinutes($turno->Inicio);
 
             $celda = $turno->Numero + $minutosToma/$minutosTurno;
 

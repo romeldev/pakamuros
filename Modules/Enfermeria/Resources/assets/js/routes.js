@@ -11,6 +11,12 @@ export default [
         component: require('@moduleEnfermeria/views/atenciones').default,
     },
 
+    {
+        path: "/spa/enfermeria/turnos",
+        name: "enfermeria.turnos",
+        component: require('@moduleEnfermeria/views/turnos').default,
+    },
+
     // ANTENCION
     {
         path: "/spa/enfermeria/atencion/:id",

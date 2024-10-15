@@ -21,9 +21,9 @@ export default {
         },
 
         {
-            icon: "mdi-clipboard-account-outline",
+            icon: "mdi-timer",
             title: "Turnos",
-            to: { name: "enfermeria.atenciones" },
+            to: { name: "enfermeria.turnos" },
             clave: "GestionCama",
         },
     ],
