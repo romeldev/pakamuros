@@ -185,13 +185,21 @@
                     <div class="row d-flex align-items-center">
                         <div class="col-xs-4" >
                             @if ($logoHospital)                                
+<<<<<<< HEAD
                                 <img src="{{ $logoHospital }}" alt="Logo" height="40px" style="margin-top: -10px;">
+=======
+                                <img src="{{ $logoHospital }}" alt="Logo" height="50px" style="margin-top: -10px;">
+>>>>>>> ba574bf0269c26ee72a95178cea6a4afacfe8314
                             @endif                             
                         </div>
                         <div class="col-xs-8 d-flex flex-column justify-content-center" style="font-size: 9px; text-align: right;">
                             <strong class="title " >{{ $headerPage->nombre_establecimiento }}</strong> <br>
                             <span >RUC: {{ $headerPage->ruc }}</span> <br>
+<<<<<<< HEAD
                             <span class="single-line" style="white-space: nowrap;  font-size: 8px">{{ $headerPage->direccion }}</span> <br>
+=======
+                            <span class="single-line" style="white-space: nowrap;  margin-left: -45px;">{{ $headerPage->direccion }}</span> <br>
+>>>>>>> ba574bf0269c26ee72a95178cea6a4afacfe8314
                         </div>
                     </div>
 

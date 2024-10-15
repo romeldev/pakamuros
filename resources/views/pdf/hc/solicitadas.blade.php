@@ -286,7 +286,7 @@
                     <th class="with-border" width="7%">N° H.C.</th>
                     <th class="with-border">Apell. y Nomb.</th>
                     <th class="with-border" width="10%">Teléfono</th>
-                    <th class="with-border">Servicio</th>
+                    <th class="with-border">Consultorio</th>
                     <th class="with-border">Médico</th>
                 </tr>
             </thead>
