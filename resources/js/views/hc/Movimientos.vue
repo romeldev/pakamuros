@@ -16,16 +16,16 @@
 
         
         <!-- <div class="col-md-3 col-lg-3" style="display: flex; justify-content: space-between; align-items: center; "> -->
-          <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 10px;" >
+          <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 7px;" >
            <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
-          <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 10px;">
+          <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 7px;">
            <input   type="checkbox" v-model="filters.vencidos" />
            VENCIDOS
          </div>
-         <div class="col-md-1 col-lg-1" style="font-size: 13px; white-space: nowrap; margin-left: 10px;" >
+         <div class="col-md-1 col-lg-1" style="font-size: 13px; white-space: nowrap; margin-left: 7px;" >
            <input   type="checkbox" v-model="filters.sinRetorno" />
-           SIN/DEVOLUCION
+           SIN/DEVOLUCIÓN
          </div>
         
        
@@ -91,7 +91,6 @@
               clearable
               v-model="filters.observaciones"
               label="Observaciones"
-               @keypress="onlyLetters"
                @keyup.enter="$refs.seleccionfiltersref.getRecordsByFilter(true)"
                 class="search-field-spacing"
             ></v-text-field>
@@ -128,6 +127,7 @@
             <div class="col-md-3 col-lg-3">
             <v-text-field dense outlined  
                 type="search"
+                clearable
                 placeholder="Buscar filtro"
                 v-model="filters.BuscarTexto"
                 hide-details="auto"
@@ -323,75 +323,75 @@ export default {
       //   value: "id",
       // },
       {
-        text: "Fecha Mov.",
-        align: "start",
+        text: "Fecha Movimiento",
+        align: "center",
         sortable: false,
         value: "fechaMovimiento",
       },
       {
         text: "Paciente",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "paciente",
       },
       {
         text: "Nº Historia Clínica",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "nroHC",
       },
       {
         text: "Nº Archivo",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "nroArchivo",
       },
    
       {
         text: "Horas Fuera",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "tiempoFuera",
       },
       {
         text: "Devuelto",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "devuelto",
       },
       {
         text: "Origen",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "origen",
       },
       {
         text: "Destino",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "destino",
       },
       {
         text: "Motivo",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "motivo",
       },
       {
         text: "Archivador",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "empleadoArchivo",
       },
       // {
       //   text: "Fecha Sol.",
-      //   align: "start",
+      //   align: "center",
       //   sortable: false,
       //   value: "fechaSolicitud",
       // },
       {
         text: "Observación",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "observacion",
       },

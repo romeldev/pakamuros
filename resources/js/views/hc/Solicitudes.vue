@@ -53,20 +53,20 @@
                         </v-text-field>
                     </v-col>
                     <!-- </div> -->
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" md="2" >
                         <v-autocomplete outlined dense :items="especialidades" label="Servicios"
                             v-model="form.IdEspecialidad" hide-details="auto" clearable
                             :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"
-                            :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
+                            :error-message="form.errors.get('IdEspecialidad')"  @keypress="onlyLetters"></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
                             item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.IdMedico"
                             hide-details="auto" clearable :error="form.errors.has('IdMedico')"
-                            :error-message="form.errors.get('IdMedico')" @change="changeMedico()">
+                            :error-message="form.errors.get('IdMedico')" @change="changeMedico()" @keypress="onlyLetters">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" md="4">
                         <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
                             item-text="Nombre" label="Consultorios" v-model="form.IdServicio" hide-details="auto"
                             :error="form.errors.has('IdServicio')" clearable
@@ -120,21 +120,28 @@
                 </template> -->
                 <template #footer.append>
                     <div class="d-flex">
-                        <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit"
+                        <v-btn color="error" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit"
                             class="mr-2">
                             <v-icon left>
                                 mdi-file-document </v-icon>Exportar PDF</v-btn>
-                        <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" :loading="loading_submit"
+                         <!-- <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" dark small  :loading="loading_submit"
                             class="mr-2">
                             <v-icon left>
                                 mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
-                        <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"
+                    <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"
                             class="mr-2">
                             <v-icon left>
-                                mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
+                                mdi-microsoft-excel </v-icon>Exportar Excel</v-btn> -->
+
+
+                                <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
+                    :loading="loading_submit"   class="mr-2">
+                    <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
+                  </v-btn>
+
                         <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"
-                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel
-                            </v-icon>Exportar Excel (TEC.
+                            :loading="loading_submit" dark small ><v-icon left> mdi-microsoft-excel
+                            </v-icon left>Exportar Excel (TEC.
                             ENFERMERIA)
                         </v-btn>
                     </div>
@@ -222,7 +229,8 @@ export default {
             IdEspecialidad: null,
             IdServicio: null,
             BuscarTexto: null,
-            BuscarPor: null,
+            BuscarPor: 'NroCuenta',
+           // BuscarPor: null,
         }),
         records: [],
 
@@ -271,73 +279,73 @@ export default {
         this.headers = [
             {
                 text: "Fecha",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "Fecha",
             },
             {
                 text: "Hora Inicio.",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "HoraInicio",
             },
             {
                 text: "Fuente Financiamiento",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "FuenteFinanciamiento",
             },
             {
                 text: "Profesional de la Salud",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "Doctor",
             },
             {
                 text: "Servicio",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "Servicio",
             },
             {
                 text: "Paciente",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "ApellidoPaterno",
             },
             {
                 text: "N° Historia Clínica",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "NroDocumento",
             },
             {
                 text: "N° Cuenta",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "IdCuentaAtencion",
             },
             {
                 text: "N° Archivo",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "NroHistoriaClinica",
             },
             {
                 text: "Teléfono",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "Telefono",
             },
             {
                 text: "N° Referencia",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "NroReferencia",
             },
             {
                 text: "Referencia",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "Referencia",
             },
@@ -475,6 +483,13 @@ export default {
     },
 
     methods: {
+        onlyLetters(event) {
+            const char = String.fromCharCode(event.keyCode);
+            const pattern = /^[A-Za-z\s]+$/; // Permite solo letras y espacios
+            if (!pattern.test(char)) {
+            event.preventDefault(); // Evita que se ingrese cualquier otro carácter
+            }
+        },
 
         loadFiltro() {
             this.itemsPerPage = this.$route.query.ItemsPerPage ? parseInt(this.$route.query.ItemsPerPage) : 25

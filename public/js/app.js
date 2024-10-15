@@ -202338,65 +202338,65 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     //   value: "id",
     // },
     {
-      text: "Fecha Mov.",
-      align: "start",
+      text: "Fecha Movimiento",
+      align: "center",
       sortable: false,
       value: "fechaMovimiento"
     }, {
       text: "Paciente",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "paciente"
     }, {
       text: "Nº Historia Clínica",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "nroHC"
     }, {
       text: "Nº Archivo",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "nroArchivo"
     }, {
       text: "Horas Fuera",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "tiempoFuera"
     }, {
       text: "Devuelto",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "devuelto"
     }, {
       text: "Origen",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "origen"
     }, {
       text: "Destino",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "destino"
     }, {
       text: "Motivo",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "motivo"
     }, {
       text: "Archivador",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "empleadoArchivo"
     },
     // {
     //   text: "Fecha Sol.",
-    //   align: "start",
+    //   align: "center",
     //   sortable: false,
     //   value: "fechaSolicitud",
     // },
     {
       text: "Observación",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "observacion"
     }];
@@ -202584,7 +202584,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         nro_documento: null,
         hc: null,
         idCuenta: null
-      }, _defineProperty(_Form, "medicoId", null), _defineProperty(_Form, "especialidadId", null), _defineProperty(_Form, "servicioId", null), _defineProperty(_Form, "IdMedico", null), _defineProperty(_Form, "IdEspecialidad", null), _defineProperty(_Form, "IdServicio", null), _defineProperty(_Form, "BuscarTexto", null), _defineProperty(_Form, "BuscarPor", null), _Form)),
+      }, _defineProperty(_Form, "medicoId", null), _defineProperty(_Form, "especialidadId", null), _defineProperty(_Form, "servicioId", null), _defineProperty(_Form, "IdMedico", null), _defineProperty(_Form, "IdEspecialidad", null), _defineProperty(_Form, "IdServicio", null), _defineProperty(_Form, "BuscarTexto", null), _defineProperty(_Form, "BuscarPor", 'NroCuenta'), _Form)),
       records: [],
       especialidades: [],
       programaciones: [],
@@ -202636,62 +202636,62 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.getMetaCita();
     this.headers = [{
       text: "Fecha",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "Fecha"
     }, {
       text: "Hora Inicio.",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "HoraInicio"
     }, {
       text: "Fuente Financiamiento",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "FuenteFinanciamiento"
     }, {
       text: "Profesional de la Salud",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "Doctor"
     }, {
       text: "Servicio",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "Servicio"
     }, {
       text: "Paciente",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "ApellidoPaterno"
     }, {
       text: "N° Historia Clínica",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "NroDocumento"
     }, {
       text: "N° Cuenta",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "IdCuentaAtencion"
     }, {
       text: "N° Archivo",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "NroHistoriaClinica"
     }, {
       text: "Teléfono",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "Telefono"
     }, {
       text: "N° Referencia",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "NroReferencia"
     }, {
       text: "Referencia",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "Referencia"
     }];
@@ -202936,6 +202936,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     });
   }
 }), _defineProperty(_name$data$created$co, "methods", {
+  onlyLetters: function onlyLetters(event) {
+    var _char = String.fromCharCode(event.keyCode);
+    var pattern = /^[A-Za-z\s]+$/; // Permite solo letras y espacios
+    if (!pattern.test(_char)) {
+      event.preventDefault(); // Evita que se ingrese cualquier otro carácter
+    }
+  },
   loadFiltro: function loadFiltro() {
     var _this$$route$query$Or;
     this.itemsPerPage = this.$route.query.ItemsPerPage ? parseInt(this.$route.query.ItemsPerPage) : 25;
@@ -213311,10 +213318,13 @@ var render = function render() {
     }
   }, [_c("v-card-title", [_c("c-basic-filters", {
     attrs: {
+      iconTag: "gif-cita",
+      textTag: "INGRESOS",
       form: _vm.filters,
       resource: _vm.apiResource,
       dateFilters: false,
-      create: ""
+      create: "",
+      excel: false
     },
     on: {
       "update:form": function updateForm($event) {
@@ -213491,9 +213501,12 @@ var render = function render() {
     }
   }, [_c("v-card-title", [_c("c-basic-filters", {
     attrs: {
+      iconTag: "gif-cita",
+      textTag: "PRODUCTOS INGRESADOS A INVENTARIO DESDE ALMACÉN PRINCIPAL",
       form: _vm.filters,
       resource: _vm.apiResource,
-      dateFilters: false
+      dateFilters: false,
+      excel: false
     },
     on: {
       "update:form": function updateForm($event) {
@@ -213629,9 +213642,12 @@ var render = function render() {
     }
   }, [_c("v-card-title", [_c("c-basic-filters", {
     attrs: {
+      iconTag: "gif-cita",
+      textTag: "INGRESO DETALLADO A INVENTARIO DESDE ALMACÉN PRINCIPAL",
       form: _vm.filters,
       resource: _vm.apiResource,
-      dateFilters: false
+      dateFilters: false,
+      excel: false
     },
     on: {
       "update:form": function updateForm($event) {
@@ -214793,9 +214809,12 @@ var render = function render() {
     }
   }, [_c("v-card-title", [_c("c-basic-filters", {
     attrs: {
+      iconTag: "gif-cita",
+      textTag: "SALDOS DISPONIBLES",
       form: _vm.filters,
       resource: _vm.apiResource,
-      dateFilters: false
+      dateFilters: false,
+      excel: false
     },
     on: {
       "update:form": function updateForm($event) {
@@ -236393,6 +236412,8 @@ var render = function render() {
     }
   }, [_c("v-card-title", [_c("c-basic-filters", {
     attrs: {
+      iconTag: "gif-cita",
+      textTag: "SOLICITUD SALA DE OPERACIÓN",
       form: _vm.filters,
       resource: _vm.apiResource,
       pdf: false,
@@ -252132,6 +252153,8 @@ var render = function render() {
     }
   }, [_c("v-card-title", [_c("c-basic-filters", {
     attrs: {
+      iconTag: "gif-cita",
+      textTag: "SOLICITUD DE HOSPITALIZACIÓN",
       form: _vm.filters,
       resource: _vm.apiResource,
       donwload: _vm.donwload,
@@ -324576,6 +324599,8 @@ var render = function render() {
     }
   }, [_c("v-card-title", [_c("c-basic-filters", {
     attrs: {
+      iconTag: "gif-cita",
+      textTag: "ADMISIÓN",
       form: _vm.filters,
       resource: _vm.apiResource,
       donwload: _vm.donwload,
@@ -325078,6 +325103,8 @@ var render = function render() {
     }
   }, [_c("v-card-title", [_c("c-basic-filters", {
     attrs: {
+      iconTag: "gif-cita",
+      textTag: "INGRESOS",
       form: _vm.filters,
       resource: _vm.apiResource,
       donwload: _vm.donwload,
@@ -369446,7 +369473,7 @@ var render = function render() {
           staticStyle: {
             "font-size": "13px",
             "white-space": "nowrap",
-            "margin-left": "10px"
+            "margin-left": "7px"
           }
         }, [_c("input", {
           directives: [{
@@ -369484,7 +369511,7 @@ var render = function render() {
           staticStyle: {
             "font-size": "13px",
             "white-space": "nowrap",
-            "margin-left": "10px"
+            "margin-left": "7px"
           }
         }, [_c("input", {
           directives: [{
@@ -369522,7 +369549,7 @@ var render = function render() {
           staticStyle: {
             "font-size": "13px",
             "white-space": "nowrap",
-            "margin-left": "10px"
+            "margin-left": "7px"
           }
         }, [_c("input", {
           directives: [{
@@ -369555,7 +369582,7 @@ var render = function render() {
               }
             }
           }
-        }), _vm._v("\n         SIN/DEVOLUCION\n       ")]), _vm._v(" "), _c("div", {
+        }), _vm._v("\n         SIN/DEVOLUCIÓN\n       ")]), _vm._v(" "), _c("div", {
           staticClass: "col-md-7 col-lg-7"
         }), _vm._v(" "), _c("div", {
           staticClass: "col-md-3 col-lg-3"
@@ -369645,7 +369672,6 @@ var render = function render() {
             label: "Observaciones"
           },
           on: {
-            keypress: _vm.onlyLetters,
             keyup: function keyup($event) {
               if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
               return _vm.$refs.seleccionfiltersref.getRecordsByFilter(true);
@@ -369666,6 +369692,7 @@ var render = function render() {
             dense: "",
             outlined: "",
             type: "search",
+            clearable: "",
             placeholder: "Buscar filtro",
             "hide-details": "auto",
             error: _vm.form.errors.has("BuscarTexto"),
@@ -369969,7 +369996,8 @@ var render = function render() {
           on: {
             change: function change($event) {
               return _vm.changeEspecialidad();
-            }
+            },
+            keypress: _vm.onlyLetters
           },
           model: {
             value: _vm.form.IdEspecialidad,
@@ -369999,7 +370027,8 @@ var render = function render() {
           on: {
             change: function change($event) {
               return _vm.changeMedico();
-            }
+            },
+            keypress: _vm.onlyLetters
           },
           model: {
             value: _vm.form.IdMedico,
@@ -370011,7 +370040,7 @@ var render = function render() {
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
             cols: "12",
-            md: "2"
+            md: "4"
           }
         }, [_c("v-autocomplete", {
           attrs: {
@@ -370165,6 +370194,8 @@ var render = function render() {
           staticClass: "mr-2",
           attrs: {
             color: "error",
+            dark: "",
+            small: "",
             loading: _vm.loading_submit
           },
           on: {
@@ -370180,23 +370211,9 @@ var render = function render() {
         }, [_vm._v("\n                                mdi-file-document ")]), _vm._v("Exportar PDF")], 1), _vm._v(" "), _c("v-btn", {
           staticClass: "mr-2",
           attrs: {
-            color: "info",
-            loading: _vm.loading_submit
-          },
-          on: {
-            click: function click($event) {
-              $event.preventDefault();
-              return _vm.clickDownload("pdf-admision");
-            }
-          }
-        }, [_c("v-icon", {
-          attrs: {
-            left: ""
-          }
-        }, [_vm._v("\n                                mdi-file-document ")]), _vm._v("Exportar PDF(ADMISIÓN)")], 1), _vm._v(" "), _c("v-btn", {
-          staticClass: "mr-2",
-          attrs: {
-            color: "success",
+            color: "#107D42",
+            dark: "",
+            small: "",
             loading: _vm.loading_submit
           },
           on: {
@@ -370209,10 +370226,12 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v("\n                                mdi-microsoft-excel ")]), _vm._v("Exportar Excel")], 1), _vm._v(" "), _c("v-btn", {
+        }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n                  ")], 1), _vm._v(" "), _c("v-btn", {
           attrs: {
             color: "warning",
-            loading: _vm.loading_submit
+            loading: _vm.loading_submit,
+            dark: "",
+            small: ""
           },
           on: {
             click: function click($event) {
