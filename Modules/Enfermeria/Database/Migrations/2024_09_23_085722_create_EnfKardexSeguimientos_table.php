@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEnfKardexRegistrosTable extends Migration
+class CreateEnfKardexSeguimientosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,15 +13,15 @@ class CreateEnfKardexRegistrosTable extends Migration
      */
     public function up()
     {
-        Schema::create('EnfKardexRegistros', function (Blueprint $table) {
-            $table->id('IdRegistro');
+        Schema::create('EnfKardexSeguimientos', function (Blueprint $table) {
+            $table->id('IdSeguimiento');
             $table->unsignedBigInteger('IdKardex');
-            $table->foreignId('IdTurno')->references('id')->on('EnfTurnos');
+            $table->unsignedBigInteger('IdEmpleado');
+            // $table->foreignId('IdTurno')->references('id')->on('EnfTurnos');
             $table->longText('Dieta')->nullable();
-            //
-            $table->dateTime('FechaRegistro')->useCurrent();
             $table->dateTime('FechaApertura');
             $table->dateTime('FechaCierre')->nullable();
+            $table->dateTime('FechaRegistro')->useCurrent();
         });
     }
 
@@ -32,6 +32,6 @@ class CreateEnfKardexRegistrosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfKardexRegistros');
+        Schema::dropIfExists('EnfKardexSeguimientos');
     }
 }

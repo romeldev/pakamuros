@@ -91,6 +91,11 @@ export default [
                 name: "enfermeria.kardex.control",
                 component: require('@moduleEnfermeria/views/atencion/kardex/KardexControlView').default,
             },
+            {
+                path: "seguimiento",
+                name: "enfermeria.kardex.seguimiento",
+                component: require('@moduleEnfermeria/views/atencion/kardex/KardexSeguimientoView').default,
+            },
         ]
     },
 ];

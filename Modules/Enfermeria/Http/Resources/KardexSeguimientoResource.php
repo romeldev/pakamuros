@@ -1,0 +1,28 @@
+<?php
+
+namespace Modules\Enfermeria\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class KardexSeguimientoResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdSeguimiento' => $this->IdSeguimiento,
+            'IdKardex'      => $this->IdKardex,
+            'IdEmpleado'    => $this->IdEmpleado,
+            'Empleado'      => $this->Empleado->ApellidosNombres,
+            'Dieta'         => $this->Dieta,
+            'FechaApertura' => $this->FechaApertura,
+            'FechaCierre'   => $this->FechaCierre,
+            'FechaRegistro' => $this->FechaRegistro,
+        ];
+    }
+}

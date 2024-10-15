@@ -66,11 +66,7 @@ export default {
         menusRaw: [
             { text: 'Resumen', path: 'enfermeria.kardex.resumen', icon: 'mdi-card-account-details-outline' },
             { text: 'Control', path: 'enfermeria.kardex.control', icon: 'mdi-clipboard-text-outline' },
-            { text: 'Laboratorio', path: 'enfermeria.kardex.laboratorio', icon: 'mdi-flask-outline' },
-            { text: 'Comorbilidades', path: 'enfermeria.kardex.comorbilidades', icon: 'mdi-loupe' },
-            { text: 'Complicaciones', path: 'enfermeria.kardex.complicaciones', icon: 'mdi-alert-outline' },
-            { text: 'Tratamiento', path: 'enfermeria.kardex.tratamiento', icon: 'mdi-pill' },
-            { text: 'Aprobación', path: 'enfermeria.kardex.aprobacion', icon: 'mdi-check-circle-outline' },
+            { text: 'Seguimiento', path: 'enfermeria.kardex.seguimiento', icon: 'mdi-list-status' },
         ],
     }),
     computed: {

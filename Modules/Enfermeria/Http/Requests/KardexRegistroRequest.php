@@ -23,13 +23,8 @@ class KardexRegistroRequest extends FormRequest
     {
         $rules = [
             'IdKardex' => 'required|integer',
-            'TipoRecurso' => 'required',
-            'IdRecurso' => 'required|integer',
-            'IdItem' => 'required|integer',
-            'IdEmpleado' => 'required|integer',
-            'Fecha' => 'required|date',
-            'Hora' => 'required|date_format:H:i',
-            'Cantidad' => 'required|numeric|gt:0',
+            'Dieta' => 'required|string',
+            'FechaApertura' => 'required|date',
         ];
 
         return $rules;

@@ -36,8 +36,6 @@ class KardexController extends Controller
         DB::connection()->beginTransaction();
         try {
             $kardex = (new Kardex())->saveData($request);
-            $kardex->load('Estancia');
-            // return new KardexResource($kardex);
             DB::connection()->commit();
             return new KardexResource($kardex);
         } catch (\Exception $e) {
@@ -56,10 +54,8 @@ class KardexController extends Controller
         DB::connection()->beginTransaction();
         try {
             $kardex->saveData($request);
-            $kardex->load('Estancia');
-            // return new KardexResource($kardex);
             DB::connection()->commit();
-            return new KardexResource($kardex);
+            return new KardexShowResource($kardex);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);

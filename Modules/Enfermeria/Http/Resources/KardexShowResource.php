@@ -49,7 +49,7 @@ class KardexShowResource extends JsonResource
             'FechaRegistro'             => $this->FechaRegistro,
             'FechaApertura'             => $this->FechaApertura,
             'FechaCierre'               => $this->FechaCierre,
-            'Registros'                 => KardexRegistroResource::collection($this->Registros),
+            'Seguimientos'                 => KardexSeguimientoResource::collection($this->Seguimientos),
             'Estancia'                  => $this->estancia(),
             'Atencion'                  => $this->atencion(),
             'Paciente'                  => $this->paciente(),

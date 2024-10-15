@@ -67,7 +67,7 @@ export default {
 
     data: () => ({
         icon: 'mdi-table',
-        title: 'KARDEX - REGISTROS',
+        title: 'KARDEX',
         loading: false,
         apiResource: `/enfermeria/kardex`,
 

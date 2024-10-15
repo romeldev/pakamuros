@@ -91,9 +91,9 @@ class Kardex extends ModelBase
         return $this->belongsTo(GradoDependencia::class, 'IdGradoDependencia')->withDefault();
     }
 
-    public function registros()
+    public function seguimientos()
     {
-        return $this->hasMany(KardexRegistro::class, 'IdKardex', 'IdKardex');
+        return $this->hasMany(KardexSeguimiento::class, 'IdKardex', 'IdKardex');
     }
 
     public function estancia()

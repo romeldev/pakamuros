@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Validator;
 use Modules\Enfermeria\Http\Resources\EstanciaResource;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Modules\Enfermeria\Models\GradoDependencia;
 
 class CommonController extends Controller
 {
@@ -229,5 +230,10 @@ class CommonController extends Controller
             ])
             ->get();
         return response()->json(EstanciaResource::collection($rows));
+    }
+
+    private function crudKardexControl(){
+        $meta['dependencias'] = GradoDependencia::DisplaySelect();
+        return response()->json($meta);
     }
 }

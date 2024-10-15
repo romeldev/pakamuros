@@ -32,7 +32,7 @@ export default {
             FechaApertura: null,
 
             Diagnosticos: new Array(),
-            Registros: new Array(),
+            Seguimientos: new Array(),
             Atencion: new Object(),
             Paciente: new Object(),
             Estancia: new Object(),

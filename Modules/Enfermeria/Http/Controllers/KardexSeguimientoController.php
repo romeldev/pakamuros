@@ -5,51 +5,46 @@ namespace Modules\Enfermeria\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Enfermeria\Http\Resources\KardexRegistroResource;
+use Modules\Enfermeria\Http\Resources\KardexSeguimientoResource;
 use Modules\Enfermeria\Http\Requests\KardexRegistroRequest;
-use Modules\Enfermeria\Models\KardexRegistro;
+use Modules\Enfermeria\Models\KardexSeguimiento;
 
-class KardexRegistroController extends Controller
+class KardexSeguimientoController extends Controller
 {
-    public function index(Request $request)
-    {
-
-    }
-
     public function store(KardexRegistroRequest $request)
     {
         DB::connection()->beginTransaction();
         try {
-            $kardexRegistro = (new KardexRegistro())->saveData($request);
+            $kardexRegistro = (new KardexSeguimiento())->saveData($request);
             // return new KardexRegistroResource($kardexRegistro);
             DB::connection()->commit();
-            return new KardexRegistroResource($kardexRegistro);
+            return new KardexSeguimientoResource($kardexRegistro);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function show(KardexRegistro $kardexRegistro)
+    public function show(KardexSeguimiento $kardexRegistro)
     {
 
     }
 
-    public function update(KardexRegistroRequest $request, KardexRegistro $kardexRegistro)
+    public function update(KardexRegistroRequest $request, KardexSeguimiento $kardexRegistro)
     {
         DB::connection()->beginTransaction();
         try {
             $kardexRegistro->saveData($request);
             // return new KardexRegistroResource($kardexRegistro);
             DB::connection()->commit();
-            return new KardexRegistroResource($kardexRegistro);
+            return new KardexSeguimientoResource($kardexRegistro);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function destroy(KardexRegistro $kardexRegistro)
+    public function destroy(KardexSeguimiento $kardexRegistro)
     {
         DB::connection()->beginTransaction();
         try {

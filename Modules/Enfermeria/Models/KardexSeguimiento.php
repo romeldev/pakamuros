@@ -1,0 +1,65 @@
+<?php
+
+namespace Modules\Enfermeria\Models;
+
+use App\Models\ModelBase;
+use App\SIGH\Models\Common\Cama;
+use App\User;
+
+class KardexSeguimiento extends ModelBase {
+
+    use \Awobaz\Compoships\Compoships;
+    protected $table = 'EnfKardexSeguimientos';
+    protected $primaryKey = 'IdSeguimiento';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'IdKardex',
+        'IdEmpleado',
+        'Dieta',
+        'FechaApertura',
+        'FechaCierre',
+    ];
+
+    protected $casts = [
+        'IdKardex' => 'integer',
+        'IdEmpleado' => 'integer',
+        'Dieta' => 'string',
+        'FechaApertura' => 'datetime',
+        'FechaCierre' => 'datetime',
+        'FechaRegistro' => 'datetime',
+    ];
+
+    public function kardex()
+    {
+        return $this->belongsTo(Kardex::class, 'IdKardex')->withDefault();
+    }
+
+    public function empleado()
+    {
+        return $this->belongsTo(User::class, 'IdEmpleado')->withDefault();
+    }
+
+    public function saveData($data)
+    {
+        $exits = isset($this->IdKardex);
+        $this->IdKardex = $data['IdKardex'];
+        $this->Dieta = $data['Dieta'];
+        $this->FechaApertura = $data['FechaApertura'];
+        $this->FechaCierre = $data['FechaCierre'];
+
+        if (!$exits) {
+            $this->IdEmpleado = $data['IdEmpleado'] ?? auth()->user()->IdEmpleado;
+        }
+        $this->save();
+
+        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
+        return $this;
+    }
+
+    public function deleteData()
+    {
+        return $this->delete();
+    }
+}
+

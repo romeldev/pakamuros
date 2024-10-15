@@ -11,7 +11,8 @@
                 </v-btn>
             </v-card-title>
             <v-card-text>
-                <table width="100%">
+                <v-skeleton-loader v-if="busy" type="table"></v-skeleton-loader>
+                <table v-else width="100%">
                     <thead>
                         <tr>
                             <th rowspan="2">Estancia</th>
@@ -32,28 +33,36 @@
                                     <!-- Muestra Secuencia, Servicio y MedicoRecibe solo una vez por estancia -->
                                     <template v-if="ev === 0 && d === 0">
                                         <td :rowspan="estancia.Evoluciones.length * evolucion.Diagnosticos.length">
-                                            {{ estancia.Secuencia }}<br>
+                                            N°{{ estancia.Secuencia }}<br>
+                                            {{ estancia.FechaRegistro | moment('DD/MM/YYYY H:mm')}}<br>
                                             {{ estancia.Servicio }}<br>
                                             {{ estancia.MedicoRecibe }}
                                         </td>
                                     </template>
 
-                                    <!-- Muestra FechaHora y Médico solo una vez por evolución -->
+                                    <!-- Muestra Fecha y Médico solo una vez por evolución -->
                                     <template v-if="d === 0">
                                         <td :rowspan="evolucion.Diagnosticos.length">
-                                            {{ evolucion.FechaHora }}<br>
+                                            {{ evolucion.Fecha | moment('DD/MM/YYYY H:mm')}}<br>
                                             {{ evolucion.Medico }}
                                         </td>
                                     </template>
 
                                     <!-- Itera sobre los diagnósticos -->
-                                    <td>{{ diagnostico.Codigo }}</td>
-                                    <td>{{ diagnostico.Diagnostico }}</td>
-                                    <td>{{ diagnostico.OrdenDx }}</td>
-                                    <td>
-                                        <v-btn icon @click="clickItem(diagnostico)">
-                                            <v-icon>mdi-gesture-tap</v-icon>
-                                        </v-btn>
+                                    <td id="selected">{{ diagnostico.Codigo }}</td>
+                                    <td id="selected">{{ diagnostico.Diagnostico }}</td>
+                                    <td id="selected">{{ diagnostico.OrdenDx }}</td>
+                                    <td id="selected">
+                                        <v-tooltip bottom>
+                                            <template v-slot:activator="{ on, attrs }">
+                                                <v-btn v-bind="attrs" v-on="on" icon @click="clickItem(diagnostico)">
+                                                    <v-icon>mdi-gesture-tap</v-icon>
+                                                </v-btn>
+                                            </template>
+                                            <span>
+                                                {{ `Seleccionar Dx (${diagnostico.Codigo}) ${diagnostico.Diagnostico}` }}
+                                            </span>
+                                        </v-tooltip>
                                     </td>
                                 </tr>
                             </template>
@@ -66,6 +75,8 @@
 </template>
 
 <script>
+import moment from 'moment';
+
 export default {
     props: {
         IdAtencion: { type: Number },
@@ -123,9 +134,9 @@ table {
 
 th,
 td {
-    border: 1px solid #ddd;
+    border: 1px solid #E6AF47;
     padding: 2px;
-    text-align: center;
+    text-align: center !important;
 }
 
 th {
@@ -138,12 +149,12 @@ tr:nth-child(even) {
     background-color: #f2f2f2;
 }
 
-tr:hover {
-    background-color: #f2f2f2;
+tr:hover #selected {
+    background-color: #fdf7ec;
 }
 
 .text-center {
-    text-align: center;
+    text-align: center !important;
 }
 
 .matched {
@@ -162,4 +173,3 @@ td:last-child {
     text-align: left;
 }
 </style>
-

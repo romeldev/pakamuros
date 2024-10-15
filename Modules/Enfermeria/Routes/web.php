@@ -13,8 +13,8 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
     ]);
-    
- 
+
+
     Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
         'notas-enfermeria' => 'notaEnfermeria'
     ]);
@@ -50,7 +50,7 @@ Route::prefix('enfermeria')->group(function() {
     Route::post('destroyPlan', 'NotaEnfermeriaController@destroyPlan');
     Route::post('destroyIntervencion', 'NotaEnfermeriaController@destroyIntervencion');
     Route::post('destroyEvalucion', 'NotaEnfermeriaController@destroyEvalucion');
-  
+
 
     Route::apiResource('evoluciones', 'EvolucionController')->parameters([
         'evoluciones' => 'evolucion'
@@ -63,13 +63,8 @@ Route::prefix('enfermeria')->group(function() {
 
     Route::get('kardex-recetas', 'KardexController@recetas');
 
-    Route::apiResource('kardex', 'KardexController')->parameters([
-        'kardex' => 'kardex'
-    ]);
-
-    Route::apiResource('kardex-registros', 'KardexRegistroController')->parameters([
-        'kardex-registros' => 'kardexRegistro'
-    ]);
+    Route::apiResource('kardex', 'KardexController')->parameters(['kardex' => 'kardex']);
+    Route::apiResource('kardex/seguimiento', 'KardexSeguimientoController')->parameters(['seguimiento' => 'seguimiento']);
 
 
     Route::get('grafica-sv', 'EnfermeriaController@graficaSv');
@@ -91,7 +86,7 @@ Route::prefix('enfermeria')->group(function() {
         Route::delete('{balanceHidrico}', 'BalanceHidricoController@destroy');
         Route::get('{balanceHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
     });
-   
+
     //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
 
 });

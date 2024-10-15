@@ -11,7 +11,10 @@
                     <DiagnosticosEnfer :form="data" :readonly="readonly" />
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <!-- <v-autocomplete  -->
+                    <v-autocomplete dense outlined :items="meta.dependencias" label="Grado de dependencia"
+                        hide-details="auto" v-model="data.IdGradoDependencia"
+                        :error-messages="data.errors.get('IdGradoDependencia')">
+                    </v-autocomplete>
                 </v-col>
             </v-row>
         </v-card-text>
@@ -79,9 +82,9 @@ export default {
                 this.busy = false
             }
         },
-        async fetchMeta(){
+        async fetchMeta() {
             try {
-                const { data } = await this.$fetchCommon('enfermeria/common', 'crudKardexControl')
+                const { data } = await this.$fetchCommon('/enfermeria/common', 'crudKardexControl')
                 this.meta = data
             } catch (error) {
                 this.$toast2('error', error)
