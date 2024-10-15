@@ -154,12 +154,16 @@ class SolicitadoController extends Controller
             });
         }
 
-        isset($serviciosId) && $query->whereIn("c.IdServicio", $serviciosId);
+        // isset($serviciosId) && $query->whereIn("c.IdServicio", $serviciosId);
+        isset($serviciosId) && $query->where("c.IdServicio", $serviciosId);
         isset($medicoId) && $query->where("c.IdMedico",  $medicoId);
         isset($especialidadId) && $query->where("c.IdEspecialidad",  $especialidadId);
         isset($time_start) && isset($time_end) && $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
         // isset($request['hc']) && $query->where("p.NroHistoriaClinica",  $request['hc']);
         // isset($request['idCuenta']) && $query->where("at.IdCuentaAtencion",  $request['idCuenta']);
+
+
+
         $query->when($request['BuscarPor'] == 'NroCuenta' && !empty($request['BuscarTexto']), function($query) use ($request) {
                 $query->where('at.IdCuentaAtencion', $request['BuscarTexto']);
         });
