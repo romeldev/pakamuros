@@ -16,7 +16,7 @@ export default {
 
         // Fact - Config
         {
-            icon: "mdi-table",
+            icon: "mdi-pill",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Bienes e Insumos",
@@ -24,10 +24,10 @@ export default {
             clave: "CatalogoBienes",
         },
         {
-            icon: "mdi-table",
+            icon: "mdi-needle",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Catalogo de Servicios",
+            title: "Catálogo de Servicios",
             to: { name: "general.catalogo-servicios" },
             clave: "Servicios",
         },
@@ -74,7 +74,7 @@ export default {
             clave: "Especialidades",
         },
         {
-            icon: "mdi-clipboard-account",
+            icon: "mdi-cash-multiple",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Fuente Financiamiento",
@@ -100,7 +100,7 @@ export default {
         },
         {
             // icon: "img-farmacia",
-            icon: "mdi-home",
+            icon: "mdi-domain",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Departamentos",
@@ -117,7 +117,7 @@ export default {
         },
         {
             // icon: "img-comando",
-            icon: "mdi-play-circle",
+            icon: "mdi-code-not-equal-variant",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Tareas Programadas",
@@ -134,7 +134,7 @@ export default {
             clave:"CatalogoProfesiones",
         },
         {
-            icon: "mdi-table",
+            icon: "mdi-sitemap",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Catalogo de Especialidades",
@@ -142,7 +142,7 @@ export default {
             clave:"CatalogoEspecialidades",
         },
         {
-            icon: "mdi-table",
+            icon: "mdi-account-group",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Tipos de Empleados",
@@ -211,16 +211,16 @@ export default {
             clave: "Especialidades",
         },
         {
-            icon: "mdi-poll",
+            icon: "mdi-package",
             title: "Paquetes / Kits",
             to: { name: "common.factcatalogopaquete" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "CatalogoBienes",
+        },
+        {
+            icon: "mdi-pokeball",
+            title: "Nuevo Nuevo",
+            to: { name: "common.nuevonuevo" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
-        // {
-        //     icon: "mdi-pokeball",
-        //     title: "Nuevo Nuevo",
-        //     to: { name: "common.nuevonuevo" }, //debe coincidir con el name de mi routes.js de mi component
-        //     clave: "Especialidades",
-        // },
     ],
 };

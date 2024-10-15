@@ -7,8 +7,8 @@
     <title>Informe Alta</title>
 
     {{-- importar hce.css --}}
-    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
-    {!! cssInLine('css/oficio.css') !!}
+    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
 
     <style>
         body {

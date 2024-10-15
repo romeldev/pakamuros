@@ -194,6 +194,9 @@ class Admision extends Atencion
         $this->IdFormaPago = $request->IdTipoFinanciamiento;
         $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
         $this->idEstadoAtencion = $request->IdEstadoAtencion;
+
+        $this->IntraExtraMural = $request->IntraExtraMural;
+        $this->Interconsulta = $request->Interconsulta ? ($request->IntraExtraMural == 'E' ? 0 : $request->Interconsulta ) : 0;
         $this->save();
         // dd('atencion', $this->toArray());
     }
