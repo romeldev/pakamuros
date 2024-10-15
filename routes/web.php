@@ -89,7 +89,7 @@ Route::group(['prefix' => 'comprobantes', 'namespace' => 'Facturacion'], functio
     Route::get('procesar/anulaciones', 'IntegracionFacturacionController@procesarAnulacionComprobantes');
 });
 
-// Route::get('items/{idEmpleado}', 'Laboratorio\AutorizacionController@permisos');
+Route::get('items/{idEmpleado}', 'Laboratorio\AutorizacionController@permisos');
 
 //Laboratorio
 Route::group(['prefix' => 'reports', 'namespace' => 'Report'], function () {
@@ -108,6 +108,8 @@ Route::group(['prefix' => 'hc', 'namespace' => 'HC'], function () {
         Route::get('filter', 'MovimientoController@filters');
         Route::get('{type}', 'MovimientoController@donwload');
         Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
+        // Route::get('recordsMov', 'MovimientoController@records');
+        Route::apiResource('recordsMov', 'MovimientoController');
     });
 });
 

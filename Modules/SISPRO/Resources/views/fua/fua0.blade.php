@@ -32,9 +32,9 @@
     </tr>
     <tr style="height: 10px;">
         <!-- <td colspan="1" class="bbrl"></td> -->
-        <td colspan="1" class="bbr bl" style='font-size: 11pt; padding: 1px; font-weight: bold !important;'>{{ $CodigoIpress }}</td>
-        <td colspan="1" class="bbr" style='font-size: 11pt; padding: 1px; font-weight: bold !important;'>{{ $fua->Lote }}</td> 
-        <td colspan="1" class="bbr" style='font-size: 11pt; padding: 1px; font-weight: bold !important;'> {{ $fua->Correlativo }}</td>
+        <td colspan="1" class="bbr bl" style='font-size: 10pt; padding: 1px; font-weight: bold !important;'>{{ $CodigoIpress }}</td>
+        <td colspan="1" class="bbr" style='font-size: 10pt; padding: 1px; font-weight: bold !important;'>{{ $fua->Lote }}</td> 
+        <td colspan="1" class="bbr" style='font-size: 10pt; padding: 1px; font-weight: bold !important;'> {{ $fua->Correlativo }}</td>
         <!-- <td colspan="2" class="bbr"></td> -->
     </tr>
 </table>
