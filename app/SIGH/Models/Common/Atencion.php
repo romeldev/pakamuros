@@ -74,6 +74,9 @@ class Atencion extends ModelSIGH
 
     const TC_CONTINUADOR = 3;
 
+    const INTRA_MURAL = "I";
+    const EXTRA_MURAL = "E";
+
     protected $fillable = [
         'IdCuentaAtencion',
         'IdPaciente',
@@ -118,6 +121,9 @@ class Atencion extends ModelSIGH
 
         // (new)
         'IdFua',
+
+        'IntraExtraMural',
+        'Interconsulta'
     ];
 
     protected $casts = [
@@ -164,6 +170,8 @@ class Atencion extends ModelSIGH
         'AlturaUterina' => 'float',
         'CondicionMaterna' => 'integer',
         'OrdenExterna' => 'boolean',
+
+        'Interconsulta' => 'boolean',
     ];
 
     protected $appends = [
