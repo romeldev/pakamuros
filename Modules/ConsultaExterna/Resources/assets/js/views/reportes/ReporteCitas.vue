@@ -59,7 +59,7 @@
             </v-col> -->
             <v-col cols="12" md="2">
                 <v-autocomplete dense hide-details v-model="form.especialidadId" label="Servicios" outlined
-                    :items="especialidades" clearable @change="getData()" @keydown.enter="getData()" prepend-inner-icon="mdi-stethoscope">
+                    :items="especialidades" clearable @change="getData()" @keydown.enter="getData()" prepend-inner-icon="mdi-hospital-box">
                 </v-autocomplete>
             </v-col>
             <!-- <v-col class="col-md-2 col-lg-2">
@@ -156,13 +156,13 @@ import { capitalize } from 'lodash';
         pageOptions: [10, 25, 50, 100],
 
         headers: [
-            { text: "Nº_HC", value: "Nº_HC" },
-            { text: "Archivo Clí.", value: "Nº_Archivo_Cli" },
-            { text: "Paciente.", value: "Paciente" },
-            { text: "Fecha Cita.", value: "Fecha_Cita" },
+            { text: "Nº Historia Clínica", value: "Nº_HC" },
+            { text: "Nº Archivo", value: "Nº_Archivo_Cli" },
+            { text: "Paciente", value: "Paciente" },
+            { text: "Fecha Cita", value: "Fecha_Cita" },
             { text: "Profesión Médico", value: "PROFESION_MEDICO" },
             { text: "Nombre Médico", value: "NOMBRE_MEDICO" },
-            { text: "Fecha A.", value: "Fecha_Cita" },
+            { text: "Fecha Atención", value: "Fecha_Cita" },
             { text: "Servicio", value: "ESPECIALIDAD" },
             { text: "Consultorio", value: "CONSULTORIO" },
             
