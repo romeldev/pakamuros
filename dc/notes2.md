@@ -1,3 +1,9 @@
+# consultar tarjetas de red
+ip a
+
+# consultar una interfaz de red de docker
+ip a show docker0
+
 # cambiar ip del docker0
 
 sudo systemctl stop docker
@@ -8,6 +14,7 @@ sudo nano /etc/docker/daemon.json
 }
 
 sudo systemctl start docker
+sudo systemctl restart docker
 
 # eliminar una red Docker
 docker network ls
