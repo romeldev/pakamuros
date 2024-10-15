@@ -4,7 +4,6 @@ namespace Modules\Center\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
-use Modules\Center\Console\RegResumenAtencion;
 
 class CenterServiceProvider extends ServiceProvider
 {
@@ -43,7 +42,8 @@ class CenterServiceProvider extends ServiceProvider
 
         // Registrar comandos
         $this->commands([
-            RegResumenAtencion::class,
+            \Modules\Center\Console\RegTramaFhir::class,
+            \Modules\Center\Console\UpdateTokenPkc::class,
         ]);
     }
 

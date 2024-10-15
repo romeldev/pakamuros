@@ -11,8 +11,11 @@ use romanzipp\QueueMonitor\Traits\IsMonitored;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
 use Modules\Center\Exceptions\SilentException;
+use Modules\Center\Models\TramaFhir;
+use Modules\Center\Services\PkcService;
 
-class SendResumenAtencion implements ShouldQueue
+class SendTramaFhir
+implements ShouldQueue
 {
     use InteractsWithQueue, IsMonitored;
 
@@ -22,56 +25,54 @@ class SendResumenAtencion implements ShouldQueue
 
     // public $retryAfter = 10;     // The number of seconds to wait before retrying the job.
 
-    public $queue = 'resumenes';
+    public $queue = 'fhir';
 
     public function handle(AtencionFinalizada $event)
     {
-
         $IdAtencion = $event->atencion->IdAtencion;
 
-        $resumenAtencion = ResumenAtencion::where('IdAtencion', $IdAtencion)->first();
+        $trama = TramaFhir::find($IdAtencion);
 
         $estado = null;
         $codigo = null;
-        $respuesta = null;
+        $resData = null;
 
         $errorMessage = null;
 
         // TODO: analizar cuando el servidor retorna codigo success 200 -> 300 pero sin una respuesta correcta
 
         try {
-            $res = Http::withHeaders([
-                'Content-Type' => 'application/json',
-                'Accept' => 'application/json',
-            ])
-            ->post('http://pkcenter.test/api/repo/atenciones/registrar', $resumenAtencion->Resumen);
+            $pkcService = new PkcService();
+            $pkcService->loadConfig();
+
+            $res = $pkcService->http()->post("api/fhir", $trama->ReqData);
 
             $codigo = $res->status();
             $data = $res->json();
 
             if ($res->successful()) {
-                $estado = ResumenAtencion::ESTADO_COMPLETADO;
-                $respuesta = $data['data']?? null;
-                $resumenAtencion->Uuid = $data['data']['uuid']?? null;
+                $estado = TramaFhir::ESTADO_COMPLETADO;
+                $resData = $data;
+                // $trama->Uuid = $data['data']['uuid']?? null;
             } else {
-                $estado = ResumenAtencion::ESTADO_FALLIDO;
-                $respuesta = is_array($data) ? $data : [ 'message' => $data ];
+                $estado = TramaFhir::ESTADO_FALLIDO;
+                $resData = is_array($data) ? $data : [ 'message' => $data ];
 
                 $errorMessage = is_array($data)? $data['message']?? 'NO_MESSAGE': $data;
             }
         } catch (\Exception $e) {
-            $estado = ResumenAtencion::ESTADO_FALLIDO;
+            $estado = TramaFhir::ESTADO_FALLIDO;
             $codigo = 'EXC';
-            $respuesta = [ 'message' => $e->getMessage() ];
+            $resData = [ 'message' => $e->getMessage() ];
 
             $errorMessage = $e->getMessage();
         }
 
-        $resumenAtencion->Estado = $estado;
-        $resumenAtencion->ResCodigo = $codigo;
-        $resumenAtencion->ResData = $respuesta;
-        $resumenAtencion->FechaEnvio = now();
-        $resumenAtencion->save();
+        $trama->Estado = $estado;
+        $trama->ResCodigo = $codigo;
+        $trama->ResData = $resData;
+        $trama->FechaEnvio = now();
+        $trama->save();
 
         if($errorMessage) $this->handleError("[ATE-{$IdAtencion}]: {$codigo} {$errorMessage}");
     }

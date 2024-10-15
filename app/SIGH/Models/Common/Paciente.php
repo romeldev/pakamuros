@@ -344,6 +344,16 @@ class Paciente extends ModelSIGH
         return $data;
     }
 
+    public function madreDocIdentidad()
+    {
+        return $this->hasOne(DocIdentidad::class, 'IdDocIdentidad', 'madreTipoDocumento')->withDefault();
+    }
+
+    public function padreDocIdentidad()
+    {
+        return $this->hasOne(DocIdentidad::class, 'IdDocIdentidad', 'padreTipoDocumento')->withDefault();
+    }
+
     public function getNumeroHistoriaAttribute()
     {
         return $this->NroDocumento;

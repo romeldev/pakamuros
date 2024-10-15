@@ -23,7 +23,12 @@ class RecetaDetalleFarm extends RecetaDetalle {
 
     public function receta()
     {
-        return $this->belongsTo(RecetaFarm::class, 'idReceta', 'idReceta');
+        return $this->belongsTo(RecetaFarm::class, 'idReceta', 'idReceta')->withDefault();
+    }
+
+    public function recetaFarm()
+    {
+        return $this->belongsTo(RecetaFarm::class, 'idReceta', 'idReceta')->withDefault();
     }
 
     public function item()

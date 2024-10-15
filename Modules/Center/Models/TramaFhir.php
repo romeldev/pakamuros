@@ -5,13 +5,14 @@ namespace Modules\Center\Models;
 use Illuminate\Support\Facades\Http;
 use App\Models\ModelBase;
 use Illuminate\Support\Facades\DB;
-use Modules\Center\Services\TramaBuilder;
 
-class ResumenAtencion extends ModelBase
+class TramaFhir extends ModelBase
 {
-    protected $table = 'SISJAEN.dbo.ResumenesAtenciones';
+    protected $table = 'SISJAEN.dbo.TramasFhir';
 
-    protected $primaryKey = 'IdResumen';
+    protected $primaryKey = 'IdAtencion'; // = IdAtencion
+
+    public $incrementing = false;
 
     const CREATED_AT = 'FechaRegistro';
     const UPDATED_AT = 'FechaActualiza';
@@ -23,11 +24,11 @@ class ResumenAtencion extends ModelBase
 
     protected $fillable = [
         'IdAtencion',
-        'Estado',
-        'Resumen',
         'Uuid',
-        'ResCodigo',
+        'ReqData',
         'ResData',
+        'Estado',
+        'ResCodigo',
         'FechaEnvio',
         'FechaRegistro',
         'FechaActualiza',
@@ -35,10 +36,11 @@ class ResumenAtencion extends ModelBase
 
     protected $casts = [
         'IdAtencion' => 'integer',
-        'Estado' => 'integer',
         'Uuid' => 'string',
-        'Resumen' => 'array',
+        'ReqData' => 'array',
         'ResData' => 'array',
+        'Estado' => 'integer',
+        'ResCodigo' => 'string',
         'FechaEnvio' => 'datetime:Y-m-d H:i:s',
         'FechaRegistro' => 'datetime:Y-m-d H:i:s',
         'FechaActualiza' => 'datetime:Y-m-d H:i:s',
@@ -46,9 +48,8 @@ class ResumenAtencion extends ModelBase
 
     public function atencion()
     {
-        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+        return $this->belongsTo(Atencion::class, 'IdRegistro', 'IdAtencion');
     }
-  
 
     public static function send($IdSyncAtencion)
     {

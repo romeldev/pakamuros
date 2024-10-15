@@ -6,23 +6,22 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Console\Command;
 use Modules\Center\Events\AtencionFinalizada;
-use Modules\Center\Models\AtencionSync;
 
-class RegResumenAtencion extends Command
+class RegTramaFhir extends Command
 {
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'center:reg-resumenes-atenciones {--TipoServicio=1 : El ID del tipo de servicio} {--Servicio= : El ID del servicio especifico} {--Cuenta= : El numero de la cuenta de atencion}';
+    protected $signature = 'center:reg-trama-fhir {--TipoServicio=1 : El ID del tipo de servicio} {--Servicio= : El ID del servicio especifico} {--Cuenta= : El numero de la cuenta de atencion}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Registra los resumenes de atenciones por primera vez';
+    protected $description = 'Registra las tramas FHIR de las atenciones finalizadas para envio al repositorio central';
 
     /**
      * Create a new command instance.
@@ -63,7 +62,7 @@ class RegResumenAtencion extends Command
             })
             ->whereNotNull('FechaEgreso')
             ->has('AtencionDiagnosticos')
-            ->doesntHave('ResumenAtencion')
+            ->doesntHave('TramaFhir')
             // ->whereYear('FechaIngreso', '2024')
             // ->whereMonth('FechaIngreso', '1')
             // ->where('IdAtencion', 684475)
@@ -71,18 +70,31 @@ class RegResumenAtencion extends Command
 
         
 
-        dd('cantidad: '.$query->count());
+        // dd('cantidad: '.$query->count());
         // 8462
 
+        // $counter = 0;
+        // $query->chunk(100, function($atenciones) use(&$counter){
+        //     foreach($atenciones as $atencion)
+        //     {
+        //         // dd($atencion->IdAtencion);
+        //         $counter++;
+        //         event(new AtencionFinalizada($atencion));
+        //         $message = $counter.'. Atencion: '.$atencion->IdAtencion.' finalizada!';
+        //         consoleWrite('success', $message);
+        //     }
+        // });
+
+        $atenciones = $query->get();
+
         $counter = 0;
-        $query->chunk(100, function($atenciones) use(&$counter){
-            foreach($atenciones as $atencion)
-            {
-                $counter++;
-                event(new AtencionFinalizada($atencion));
-                $message = $counter.'. Resumen de atencion: '.$atencion->IdAtencion.' registrado!';
-                consoleWrite('success', $message);
-            }
-        });
+        foreach($atenciones as $atencion)
+        {
+            // dd($atencion->IdAtencion);
+            $counter++;
+            event(new AtencionFinalizada($atencion));
+            $message = $counter.'. Atencion: '.$atencion->IdAtencion.' finalizada!';
+            consoleWrite('success', $message);
+        }
     }
 }

@@ -54,13 +54,11 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
-use Modules\Center\Models\AtencionSync;
-use Modules\Center\Models\ResumenAtencion;
+use Modules\Center\Models\TramaFhir;
 use Modules\Emergencia\Models\EvolucionActual;
 
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
-use Modules\Refcon\Models\Referencia;
 
 class Atencion extends ModelSIGH
 {
@@ -223,9 +221,9 @@ class Atencion extends ModelSIGH
         ]);
     }
 
-    public function resumenAtencion()
+    public function TramaFhir()
     {
-        return $this->hasOne(ResumenAtencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+        return $this->hasOne(TramaFhir::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function programacionCqx()

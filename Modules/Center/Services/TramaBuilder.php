@@ -5,6 +5,7 @@ namespace Modules\Center\Services;
 use App\SIGH\Models\Common\Atencion;
 use Modules\Center\Http\Resources\Json\TramaResource;
 
+// TODO: deprecated, this class generate json trama from Atencion model
 class TramaBuilder
 {
     /**

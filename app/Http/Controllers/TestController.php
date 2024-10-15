@@ -6,6 +6,7 @@ use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
@@ -25,12 +26,16 @@ use Modules\Pkcenter\Jobs\AtencionCreated;
 use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
+use Illuminate\Support\Facades\Http;
+use Modules\Center\Models\FhirTrama;
+use Modules\Center\Services\PkcService;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        
+        dd(Empleado::where('nombre', 'hammerlin')->get());
+
     }
 
     public function atencionFull()
