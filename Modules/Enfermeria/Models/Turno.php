@@ -121,5 +121,16 @@ class Turno extends ModelBase {
         }
     }
 
+    public function saveData($request){
+        
+        $this->Codigo = $request->Codigo;
+        $this->Descripcion = $request->Descripcion;
+        $this->Inicio = $request->Inicio;
+        $this->Fin = $request->Fin;
+        $this->Color = $request->Color;
+        $this->save();
+        return $this;
+    }
+
 }
 

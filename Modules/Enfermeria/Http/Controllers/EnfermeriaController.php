@@ -23,7 +23,7 @@ class EnfermeriaController extends Controller
         $hojaGrafica = HojaGrafica::find($request->IdAtencion);
 
         $atencion = Atencion::find($request->IdAtencion);
-        $estancia = Estancia::find($request->IdEstancia);
+        $estancia = Estancia::find($request->IdEstancia); // agregado
 
         // $hojas = $hojaGrafica->calDatos();
         $hojas = $hojaGrafica->calDatosPorHoja($request->IdEstancia);
