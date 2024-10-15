@@ -5,19 +5,25 @@
                 clearable @click:create="$emit('click:crud')" :crud="$can(permissions, 'A')">
                 <template #body.append>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Nombre" v-model="form.descripcion" hide-details dense outlined clearable
+                        <v-text-field label="Código" v-model="form.Codigo" hide-details dense outlined
+                            clearable @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Nombre" v-model="form.Nombre" hide-details dense outlined clearable
                             @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Código" v-model="form.codigoSISMED" hide-details dense outlined
-                            clearable @keydown.enter="getData()">
+                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <!-- <v-col cols="12" md="2">
-                        <VCheckbox3 v-model="form.idEstado" valueTrue="1" valueFalse="0" label="ESTADO"
-                            @keydown.enter="getData()"></VCheckbox3>
-                    </v-col> -->
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -26,21 +32,38 @@
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch queryActions
                 :filters="form">
 
-                <template slot="TipoConcepto" slot-scope="{ item }">
-                    {{ item.TipoConcepto | capitalize }}
+                <template slot="Nombre" slot-scope="{ item }">
+                    {{ item.Nombre | capitalize }}
                 </template>
-                <template slot="Insumo" slot-scope="{ item }">
-                    ({{ item.Codigo }}) - {{ item.Insumo | capitalize }}
+                <template slot="Codigo" slot-scope="{ item }">
+                    {{ item.Codigo | capitalize }}
                 </template>
-                <template #Estado="{ item }">
-                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                <template slot="PrecioCompra" slot-scope="{ item }">
+                    {{ formatPrice(item.PrecioCompra) }}
                 </template>
+                <template slot="PrecioDistribucion" slot-scope="{ item }">
+                    {{ formatPrice(item.PrecioDistribucion) }}
+                </template>
+                <template slot="PrecioVenta" slot-scope="{ item }">
+                    {{ formatPrice(item.PrecioVenta) }}
+                </template>
+                <template slot="PrecioDonacion" slot-scope="{ item }">
+                    {{ formatPrice(item.PrecioDonacion) }}
+                </template>
+                <!-- <template slot="fecha" slot-scope="{ item }">
+                    {{ formatDate(item.fecha) }}
+                </template> -->
+                
+                <template #fecha="{ item }">
+                    {{ $moment(item.fecha, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
+                </template>
+   
                 <template #actions="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions">
+                    <CDataActionsDial  :hiddeEdit="true" :hiddeDelete="true"  @click="$emit('click:crud', $event, item)" :permissions="permissions">
                     </CDataActionsDial>
                 </template>
             </CDataTable>
-            <CPrintTicket ref="PrintTicket" />
+            <CPrintTicket renf="PrintTicket" />
             <CModalFarmInsumo ref="seleccionfarmref" @selected="selectedInsumo($event)">
             </CModalFarmInsumo>
         </v-card-text>
@@ -48,6 +71,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
@@ -55,22 +79,26 @@ export default {
         title: "Precios Históricos",
         icon: "mdi-cash",
         permissions: "FarmAlmacen",
+        items: [],
+            page: 1,
+            loading: false,
         form: new Form({
-            descripcion: null,
-            codigoSISMED: null,
-            idEstado: null
+            idEstado: null,
+            Codigo: null,
+            Nombre: null,
+            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaFin: moment().format('YYYY-MM-DD'),
         }),
         meta: [],
         headers: [
-            { text: 'Codigo', value: 'Codigo' },
+            { text: 'Fecha', value: 'fecha' },
+            { text: 'Código', value: 'Codigo' },
             { text: 'Nombre', value: 'Nombre' },
-            // { text: 'Precio', value: 'TipoLocal' },
-            // { text: 'TipoSuministro', value: 'TipoSuministro' },
-            // { text: 'CódigoSISMED', value: 'CodigoSISMED' },
-            // { text: 'Días Reg.', value: 'RegenerarDiasText' },
-            // { text: 'Hora Reg.', value: 'RegenerarHora' },
-            // { text: 'Estado Reg.', value: 'RegenerarEstadoText' },
-            // { text: 'Estado', value: 'Estado' },
+            { text: 'PrecioCompra', value: 'PrecioCompra' },
+            { text: 'PrecioDistribución', value: 'PrecioDistribucion' },
+            { text: 'PrecioVenta', value: 'PrecioVenta' },
+            { text: 'PrecioDonación', value: 'PrecioDonacion' },
+            // { text: 'idHistPrecio', value: 'idHistPrecio' },
             { text: '', value: 'actions', width: '2rem' },
         ],
     }),
@@ -87,26 +115,36 @@ export default {
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
-        clearForm() {
-            this.form.reset();
-            this.getData();
+        formatPrice(value) {
+            return parseFloat(value).toFixed(4);
         },
-        getData(reset = true) {
-            this.$nextTick(() => {
-                this.$refs.dataTable.getRecords(reset)
-            });
+        formatDate(value) {
+            if (!value) return ''; // Retornar vacío si no hay valor
+            const date = new Date(value);
+            const day = String(date.getDate()).padStart(2, '0'); // Asegurarse de que el día tenga dos dígitos
+            const month = String(date.getMonth() + 1).padStart(2, '0'); // Los meses comienzan desde 0
+            const year = date.getFullYear();
+            return `${day}/${month}/${year}`;
         },
-        async getResources() {
-            try {
-                this.form.busy = true;
-                let { data } = await this.fetchCommon('getMetaDependenciaForm');
-                this.meta = data;
-            } catch (error) {
-                this.$toast2('error', error);
-            } finally {
-                this.form.busy = false;
+        clickCrud(action = 'create', item = null) {
+            this.$emit('click:crud', { action, item });
+            if (action === 'show') {
+                this.loadItemData(item);
             }
         },
+
+        clearForm() {
+            // Reiniciar los valores del formulario
+            this.form.Codigo = null;
+            this.form.Nombre = null;
+            // this.form.idProducto = null; // Limpia todos los campos relevantes
+            this.items = [];  // Opcional: limpiar la lista de elementos
+            this.getData(); // Volver a cargar los datos después de limpiar el formulario
+        },
+        loadItemData(item) {
+            console.log('Cargando datos para:', item);
+        },
+
         print(formato) {
             let params = QueryString.stringify(this.form.data());
             let url = `${this.apiUrl}/export/${formato}?${params}`;
@@ -118,6 +156,43 @@ export default {
         },
         selectedInsumo(event) {
             this.form.codigo = event.Codigo;
+        },
+        updateItem({ action, item }) {
+            if (action === 'create') {
+                this.items.unshift(item);
+            } else if (action === 'delete') {
+                const foundIndex = this.items.findIndex(x => x.idHistPrecio === item.idHistPrecio);
+                this.items.splice(foundIndex, 1);
+            } else if (action === 'edit') {
+                const foundIndex = this.items.findIndex(x => x.idHistPrecio === item.idHistPrecio);
+                this.items.splice(foundIndex, 1, item);
+                console.log('Elemento editado en el índice:', foundIndex);
+            } else {
+                this.getData();
+            }
+        },
+        // async getData(resetPage=true) {
+        //       if(resetPage) this.page = 1
+        //       try {
+        //          this.loading = true
+        //           const params = {
+        //              ...this.form.data(),
+        //            itemsPerPage: this.itemsPerPage,
+        //             page: this.page,
+        //         }
+        //        const {data} = await axios.get(`${this.apiUrl}`, {params}) 
+        //         this.items = data.data
+        //         console.log('holaGetD',this.items)
+        //        this.pageCount = data.data.length==0? 0: data.meta.last_page
+        //     } catch (error) {
+        //      } finally {
+        //           this.loading = false
+        //      }
+        //  },
+        getData(reset = true) {
+            this.$nextTick(() => {
+                this.$refs.dataTable.getRecords(reset)
+            });
         },
     },
 };
