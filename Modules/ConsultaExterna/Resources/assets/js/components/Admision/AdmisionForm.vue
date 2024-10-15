@@ -410,6 +410,51 @@
                                 </v-card>
                             </v-col>
 
+                            <!-- Tipo atencion -->
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        <b>TIPO ATENCIÓN</b>
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text class="pt-0">
+                                        <v-row class="align-center">
+                                            <v-col md="6">
+                                                <v-radio-group class="mt-2 custom-label"
+                                                    outlined 
+                                                    hide-details="auto"
+                                                    v-model="form.IntraExtraMural"
+                                                    column
+                                                    :error="form.errors.has('IntraExtraMural')"
+                                                    :error-messages="form.errors.get('IntraExtraMural')"
+                                                    >
+                                                    <v-radio
+                                                        label="Intra mural"
+                                                        value="I"
+                                                    ></v-radio>
+                                                    <v-radio
+                                                        label="Extra mural"
+                                                        value="E"
+                                                    ></v-radio>
+                                                </v-radio-group>
+                                            
+                                            </v-col>
+                                            <v-col md="4">
+                                                <v-checkbox dense
+                                                    v-if="form.IntraExtraMural == 'I'"
+                                                    class="custom-label"
+                                                    outlined 
+                                                    hide-details="auto"
+                                                    v-model="form.Interconsulta"
+                                                    label="Interconsulta"
+                                                    color="indigo"
+                                                ></v-checkbox>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+
                         </v-row>
                     </v-col>
                 </v-row>
@@ -817,6 +862,9 @@ export default {
                 Procedimientos: [],
                 Diagnosticos: [],
 
+                IntraExtraMural: 'I',
+                Interconsulta: null,
+
 
             }),
 
@@ -849,6 +897,7 @@ export default {
 
             itemAux: null, // pra websocket
             ocupado: null,
+            estadoCupo: false, // maneja estado cupo si fue liberado
 
             tab: 0,
 
@@ -867,12 +916,8 @@ export default {
         }
     },
 
-    mounted() {
-        if (this.someConditionToDetermineViewMode) {
-    }
-    },
     created(){
-        //this.websocket();
+        window.addEventListener('beforeunload', this.handleBeforeUnload);
     },
 
     computed: {
@@ -899,7 +944,7 @@ export default {
         _deleteErrors() {
             let errors = []
 
-            const keys = ['Atencion', 'Consumos', 'Triaje', 'MovimientoHistoria']
+            const keys = ['Atencion', 'Consumos', 'Triaje', 'MovimientoHistoria', 'Cita']
 
             keys.forEach(key => {
                 if(this.form.errors.has(key)) {
@@ -919,11 +964,18 @@ export default {
     },
 
     methods: {
+
+        async handleBeforeUnload(event) {           
+            if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
+            Echo.leave("cita");
+            Echo.leave("cupo");
+        },
+
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
-
-        async lanzarEvento(item,action){
+        
+        async ocuparLiberarCupo(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{
                     ...item, 'action':action
@@ -931,10 +983,9 @@ export default {
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al eliminar cupo')
-            } finally {
-                this.loadingHistorial = false
             }
         },
+        
         openBuscarReferencia() {
             const payload = {
                 IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
@@ -1056,6 +1107,7 @@ export default {
             this.dialog = true
             this.action = action
             this.itemAux = item
+            this.estadoCupo = true
 
 
             if(action=='create') {
@@ -1099,13 +1151,14 @@ export default {
         },
         async close() {
             //elimino el cupo creado y lanzo websocket
-            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {
-                await this.lanzarEvento(this.itemAux,'cerrar')
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
+                await this.ocuparLiberarCupo(this.itemAux,'cerrar')
             }
             this.form.clear()
             this.form.reset()
             this.dialog = false
             this.historial = []
+            this.estadoCupo = false
         },
 
         async getHistorial(IdPaciente) {
@@ -1403,6 +1456,10 @@ export default {
     border: solid;
     border-width: 1px !important;
     border-color: red !important
+}
+
+.custom-label >>> .v-label {
+    margin-bottom: 0 !important;
 }
 
 </style>

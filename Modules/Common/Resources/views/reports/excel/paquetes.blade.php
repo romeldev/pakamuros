@@ -18,11 +18,11 @@
         <thead>
             <tr>
                 <td align="center"><b>#</b></td>
-                <td align="center"><b>CODIGO</b></td>
+                <td align="center"><b>CÓDIGO</b></td>
                 <td align="center"><b>NOMBRE</b></td>
-                <td align="center"><b>FECHA CREACION</b></td>
+                <td align="center"><b>FECHA DE CREACIÓN</b></td>
                 {{-- <td align="center"><b>USUARIO</b></td> --}}
-                <td align="center"><b>PUNTO CARGA</b></td>
+                <td align="center"><b>PUNTO DE CARGA</b></td>
             </tr>
         </thead>
         <tbody>

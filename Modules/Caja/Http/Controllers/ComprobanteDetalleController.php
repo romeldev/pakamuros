@@ -19,7 +19,7 @@ class ComprobanteDetalleController extends Controller
         return response()->json($meta);
     }
 
-    public function records(Request $request)
+    public function index(Request $request)
     {
         $query = $this->getData($request);
         return ComprobanteDetalleResource::collection($query->paginate());
@@ -30,6 +30,7 @@ class ComprobanteDetalleController extends Controller
         //fix pcre.backtrack_limit 1000000
         ini_set('pcre.backtrack_limit', 10000000);
         $query = $this->getData($request);
+        dd($query->get());
         $data = ComprobanteDetalleResource::collection($query->get())->resolve();
         $data = collect($data)->groupBy('CodigoUnificado')->toArray();
         //short by value of sum cantidad in each group
@@ -48,7 +49,6 @@ class ComprobanteDetalleController extends Controller
 
         $query = $this->getData($request);
         $resources['records'] = ComprobanteDetalleResource::collection($query->get())->resolve();
-        // $key = array_keys($resources['records'][0]);
         $resources['headers'] = $this->headersExcel();
 
         return (new CommonExport())->resources($resources)->download('Productos Detallados' . Carbon::now() . '.xlsx');
@@ -56,17 +56,16 @@ class ComprobanteDetalleController extends Controller
 
     public function getData($request)
     {
-        $periodo = perdiodohelper($request->all())->getPeriod('Y-m-d H:i:s');
-        $date_ini = $periodo->start;
-        $date_end = $periodo->end;
         $query = ComprobantePagoDetalle::with(['estadoComprobante','turno','cajero'])
-            ->whereRaw("FechaCobranza BETWEEN {ts'$date_ini'} AND {ts'$date_end'}")
+            // ->whereRaw("FechaCobranza BETWEEN {ts'$date_ini'} AND {ts'$date_end'}")
             ->orderBy('IdComprobantePago', 'DESC');
+        isset($request->fechaInicio) && $query->whereDate('FechaCobranza', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('FechaCobranza', '<=', $request->fechaFin);
         if (isset($request->tipo)) {
             $request->tipo == 'BIEN' && $query->whereNotNull('IdProducto');
             $request->tipo == 'SERVICIO' && $query->whereNotNull('IdProductoSrv');
         }
-        isset($request->comprobanteEstadoId) && $query->where('IdEstadoComprobante', $request->comprobanteEstadoId);
+        isset($request->estadoId) && $query->where('IdEstadoComprobante', $request->estadoId);
         return $query;
     }
     private function headersExcel()
