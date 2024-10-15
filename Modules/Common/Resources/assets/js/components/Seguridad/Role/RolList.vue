@@ -36,6 +36,11 @@
                 hide-default-footer
                 :loading="loading"
             >
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
+                    <v-icon v-if="!item.Estado" color="red" small>mdi-cancel</v-icon>
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -111,6 +116,7 @@ export default {
                 { text: 'Modulos', value: 'ModulosCount', align: 'center' },
                 { text: 'Permisos', value: 'PermisosCount', align: 'center' },
                 { text: 'Reportes', value: 'ReportesCount', align: 'center' },
+                { text: "Estado", value: "Estado" },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
