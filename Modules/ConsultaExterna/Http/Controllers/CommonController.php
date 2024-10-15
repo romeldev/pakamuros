@@ -217,6 +217,51 @@ class CommonController extends Controller
 
         return response()->json(['data' => $data]);
     }
+    public function getMetaCitaReporte($request)
+    {
+        // Obtener todas las especialidades sin filtrar por programaciones
+        $data['especialidades'] = Especialidad::with('programacionesMedicas')
+        ->orderBy('Nombre', 'ASC')
+        ->get(['IdEspecialidad', 'Nombre'])
+        ->transform(function ($especialidad) {
+            return [
+                'value' => $especialidad->IdEspecialidad,
+                'text' => $especialidad->Nombre,
+                // Obtener IdMedicos directamente sin programaciones
+                'IdMedicos' => array_values($especialidad->programacionesMedicas->pluck('IdMedico')->unique()->toArray()),
+            ];
+        });
+
+        // Obtener todos los servicios sin filtrar por programaciones
+        $data['servicios'] = Servicio::with('Programaciones')
+        ->orderBy('Nombre', 'ASC')
+        ->get(['IdServicio', 'IdEspecialidad', 'Nombre'])
+        ->transform(function ($servicio) {
+            return [
+                    'IdServicio' => $servicio->IdServicio,
+                    'IdEspecialidad' => $servicio->IdEspecialidad,
+                    'Nombre' => $servicio->Nombre,
+                    // Obtener IdMedicos directamente sin programaciones
+                    'IdMedicos' => array_values($servicio->Programaciones->pluck('IdMedico')->unique()->toArray()),
+                ];
+        });
+
+        // Obtener todos los médicos sin filtrar por programaciones
+        $data['medicos'] = Medico::with(['Empleado', 'Servicios'])
+        ->get()
+        ->transform(function ($medico) {
+            return [
+                'IdMedico' => $medico->IdMedico,
+                'IdEmpleado' => $medico->IdEmpleado,
+                'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
+                // Obtener IdServicios directamente
+                'IdServicios' => array_values($medico->servicios->pluck('IdServicio')->unique()->toArray()),
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+    }
+
 
     public function getCitaByCuenta($request)
     {

@@ -10,25 +10,28 @@
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter(true)"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
-        <template v-slot:title> MOVIMIENTOS DE HC </template>
+        <!-- <template v-slot:title> MOVIMIENTOS DE HC </template> -->
         
-        <template slot="filters" slot-scope="{ meta }">
-          
-          <div class="col-md-1 col-lg-1" style="font-size: 13px" >
-            <input type="checkbox" v-model="filters.todos" /> TODOS
+       <template slot="filters" slot-scope="{ meta }">
+
+        
+        <!-- <div class="col-md-3 col-lg-3" style="display: flex; justify-content: space-between; align-items: center; "> -->
+          <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 10px;" >
+           <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
-          <div class="col-md-2 col-lg-2" style="font-size: 13px" >
-            <input   type="checkbox" v-model="filters.sinRetorno" />
-            SIN/DEVOLUCION
-          </div>
-          <div class="col-md-1 col-lg-2" style="font-size: 13px">
-            <input   type="checkbox" v-model="filters.vencidos" />
-            VENCIDOS
-          </div>
-          <div class="col-md-7 col-lg-7">
-            
-          </div>
-          
+          <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 10px;">
+           <input   type="checkbox" v-model="filters.vencidos" />
+           VENCIDOS
+         </div>
+         <div class="col-md-1 col-lg-1" style="font-size: 13px; white-space: nowrap; margin-left: 10px;" >
+           <input   type="checkbox" v-model="filters.sinRetorno" />
+           SIN/DEVOLUCION
+         </div>
+        
+       
+       <!-- </div> -->
+        <div class="col-md-7 col-lg-7">
+        </div>
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
               :items="meta.departamentos"
@@ -40,32 +43,13 @@
                @keypress="onlyLetters"
               v-model="filters.departamentoId"
                @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+                class="search-field-spacing"
             >
             </v-autocomplete>
           </div>
-          <!-- <div class="col-md-3 col-lg-3">
-            <v-autocomplete
-              :items="meta.serviciosDestino"
-              outlined
-              multiple
-              chips
-              dense
-              hide-details
-              clearable
-              label="Servicios Destino"
-              v-model="servDestSelected"
-            >
-              <template v-slot:selection="{ item, index }">
-                <v-chip v-if="index === 0">
-                  <span>{{ item.text }}</span>
-                </v-chip>
-                <span v-if="index === 1" class="grey--text text-caption">
-                  (+{{ servDestSelected.length - 1 }} otros)
-                </span>
-              </template>
-            </v-autocomplete>
-          </div> -->
-          <v-col cols="12" md="2">
+
+          <div class="col-md-3 col-lg-3">
+          <!-- <v-col cols="12" md="2"> -->
             <v-autocomplete
               :items="meta.serviciosDestino"
               dense
@@ -76,55 +60,12 @@
               multiple
               v-model="servDestSelected"
                @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+                class="search-field-spacing"
             >
-              <!-- <template v-slot:selection="{ item, index }">
-                <v-chip v-if="index === 0">
-                  <span>{{ item.text }}</span>
-                </v-chip>
-                <span v-if="index === 1">
-                  (+{{ servDestSelected.length - 1 }} otros)
-                </span>
-              </template> -->
             </v-autocomplete>
-       
-        </v-col>
+        <!-- </v-col> -->
+      </div>
 
-
-     
-          
-     
-       
-
-          <!-- <div class="col-md-3 col-lg-3">
-            <v-text-field
-              dense
-              hide-details
-              outlined
-              clearable
-              v-model="filters.nroHistoria"
-              label="Nro HC"
-            ></v-text-field>
-          </div>
-          <div class="col-md-3 col-lg-3">
-            <v-text-field
-              dense
-              hide-details
-              outlined
-              clearable
-              v-model="filters.apePaterno"
-              label="Ape. Paterno"
-            ></v-text-field>
-          </div>
-          <div class="col-md-3 col-lg-3">
-            <v-text-field
-              dense
-              hide-details
-              outlined
-              clearable
-              v-model="filters.apeMaterno"
-              label="Ape. Materno"
-            ></v-text-field>
-          </div> -->
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
               :items="meta.empleados"
@@ -136,16 +77,10 @@
               label="Archivador"
                @keypress="onlyLetters"
                @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+                class="search-field-spacing"
               v-model="empleadosSelected"
             >
-              <!-- <template v-slot:selection="{ item, index }">
-                <v-chip v-if="index === 0">
-                  <span>{{ item.text }}</span>
-                </v-chip>
-                <span v-if="index === 1" class="grey--text text-caption">
-                  (+{{ empleadosSelected.length - 1 }} otros)
-                </span>
-              </template> -->
+
             </v-autocomplete>
           </div>
           <div class="col-md-3 col-lg-3">
@@ -158,41 +93,26 @@
               label="Observaciones"
                @keypress="onlyLetters"
                @keyup.enter="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+                class="search-field-spacing"
             ></v-text-field>
           </div>
-          <!-- <div class="col-md-2 col-lg-2">
-            <v-text-field
-              dense
-              hide-details
-              outlined
-              clearable
-              v-model="filters.IdAtencion"
-              label="Nro Cuenta"
-            ></v-text-field>
-          </div> -->
-             <!-- Buscar -->
 
-              
-             <v-col cols="12" sm="6" md="4">
+            
+             <!-- <v-col cols="12" sm="6" md="4">
               <v-text-field 
               dense outlined
               clearable
-                  type="search"
-                  placeholder="Buscar filtro"
-                  v-model="filters.BuscarTexto"
-                  hide-details="auto"
-                  :error="form.errors.has('BuscarTexto')"
-                  :error-messages="form.errors.get('BuscarTexto')"
-                  
-                    @search="$refs.seleccionfiltersref.getRecordsByFilter(true)"
-             
-
+              type="search"
+              placeholder="Buscar filtro"
+              v-model="filters.BuscarTexto"
+              hide-details="auto"
+              :error="form.errors.has('BuscarTexto')"
+              :error-messages="form.errors.get('BuscarTexto')"
+              @search="$refs.seleccionfiltersref.getRecordsByFilter(true)"
               >
-              <!--  @search="getData()" -->
-                  <template #prepend>
-                      <div style="width: 150px;">
-                          <v-select dense outlined
-                          style="min-width: 150px; height: 40px; margin: 0; transform: translateY(-8px);" 
+                  <template #prepend>     
+                          <v-select 
+                          dense outlined
                               :items="filtros"
                               placeholder="Filtro"
                               v-model="filters.BuscarPor"
@@ -200,12 +120,37 @@
                               :error="form.errors.has('BuscarPor')"
                               :error-messages="form.errors.get('BuscarPor')"
                           ></v-select>
-                      </div>
+                  
                   </template>
               </v-text-field>
-          </v-col>
-       
-    
+          </v-col> -->
+          <!-- <v-col cols="12" sm="6" md="6"> -->
+            <div class="col-md-3 col-lg-3">
+            <v-text-field dense outlined  
+                type="search"
+                placeholder="Buscar filtro"
+                v-model="filters.BuscarTexto"
+                hide-details="auto"
+                :error="form.errors.has('BuscarTexto')"
+                :error-messages="form.errors.get('BuscarTexto')"
+              @search="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+                class="input-prepend"
+            >
+                <template #prepend>
+                    <div style="width: 150px;">
+                        <v-select dense outlined
+                            :items="filtros"
+                            placeholder="Filtro"
+                            v-model="filters.BuscarPor"
+                            hide-details="auto"
+                            :error="form.errors.has('BuscarPor')"
+                            :error-messages="form.errors.get('BuscarPor')"
+                        ></v-select>
+                    </div>
+                </template>
+            </v-text-field>
+          </div>
+        <!-- </v-col> -->
         </template>
      
 
@@ -570,4 +515,8 @@ export default {
       font-size: 2rem; /* Cambia el tamaño según sea necesario */
       margin-left: 5px; /* Espacio entre checkbox y texto */
     }
+    .search-field-spacing {
+      margin-bottom: 16px; /* O ajusta según tus necesidades */
+    }
+    
 </style>

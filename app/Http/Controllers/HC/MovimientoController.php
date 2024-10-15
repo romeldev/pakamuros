@@ -28,8 +28,11 @@ class MovimientoController extends Controller
     {
 
         $meta['departamentos'] = TipoServicio::DisplaySelect();
-        $meta['empleados'] = User::CanBarItem(['MovimientoHistoria'])
-            ->DisplaySelect();
+        // $meta['empleados'] = User::CanBarItem(['MovimientoHistoria'])
+        //     ->DisplaySelect();
+        $meta['empleados'] = User::where('esActivo', 1) // Solo empleados activos
+        ->CanBarItem(['MovimientoHistoria'])
+        ->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
         return response()->json($meta);
     }
