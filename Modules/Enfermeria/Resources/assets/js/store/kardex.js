@@ -31,6 +31,7 @@ export default {
             FechaCierre: null,
             FechaApertura: null,
 
+            Diagnosticos: new Array(),
             Registros: new Array(),
             Atencion: new Object(),
             Paciente: new Object(),

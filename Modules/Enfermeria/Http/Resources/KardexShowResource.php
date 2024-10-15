@@ -38,7 +38,7 @@ class KardexShowResource extends JsonResource
             'Diagnosticos'           => $this->Diagnosticos->map(function($diagnostico){
                 return [
                     'IdDiagnostico' => $diagnostico->IdDiagnostico,
-                    'Diagnostico' => $diagnostico->Diagnostico,
+                    'Diagnostico' => $diagnostico->Descripcion,
                     'Codigo' => $diagnostico->Codigo,
                     'CodigoSis' => $diagnostico->CodigoSis,
                 ];

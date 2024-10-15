@@ -36,8 +36,8 @@
                         <v-progress-linear indeterminate color="yellow darken-2"
                             v-if="updating.includes(item.IdAtencionDiagnostico)"></v-progress-linear>
                     </template>
-                    <template v-slot:[`item.actions`]="{ item }">
-                        <v-btn icon small v-if="!readonly" @click="clickCrud('delete', item)">
+                    <template v-slot:[`item.actions`]="{ index }">
+                        <v-btn icon small v-if="!readonly" @click="clickCrud('delete', index)">
                             <v-icon small>mdi-delete</v-icon>
                         </v-btn>
                     </template>
@@ -98,7 +98,6 @@ export default {
                 { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
                 { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' }
             ];
         }
@@ -112,22 +111,6 @@ export default {
                 }
             }
             this.$emit('click:crud', { action, item })
-        },
-
-        async getData() {
-            try {
-                this.loading = true
-                const params = {
-                    IdAtencion: this.IdAtencion,
-                }
-                const { data } = await this.form.get('/emergencia/atencion-diagnosticos', { params })
-                this.items = data.data
-                // this.$emit('update:diagnosticos', this.items)
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
         },
 
         updateItem({ action, item }) {
@@ -144,44 +127,11 @@ export default {
             }
         },
 
-        async onDelete(item) {
+        async onDelete(index) {
+            let item = this.items[index]
             if (!confirm(`¿Desea eliminar el diagnóstico ${item.Codigo} - ${item.Diagnostico} ?`)) return
-
-            try {
-                this.form.clear()
-                this.deleting = item.IdAtencionDiagnostico
-                const { data } = await this.form.delete(`/externa/atencion-diagnosticos/${item.IdAtencionDiagnostico}`)
-                this.updateItem({ action: 'delete', item })
-            } catch (error) {
-                if (error.response?.status == 422) {
-                    if (this.form.errors.has('IdDiagnostico')) {
-                        this.$toast('error', this.form.errors.get('IdDiagnostico'))
-                    }
-                } else {
-                    console.error(error.message)
-                    this.$toast('error', 'Ocurrio un error al eliminar el diganóstico')
-                }
-            } finally {
-                this.deleting = -1
-            }
+            this.items.splice(index, 1)
         },
-
-        async changeSubClasificacionDx(item) {
-            try {
-                this.updating.push(item.IdAtencionDiagnostico)
-                this.form.clear()
-                const params = { IdSubClasificacionDx: item.IdSubClasificacionDx }
-                const { data } = await axios.put(`/externa/atencion-diagnosticos/${item.IdAtencionDiagnostico}/sub-clasificacion`, params)
-                // this.updateItem({action: 'edit', item})
-            } catch (error) {
-                if (error.response?.status !== 422) {
-                    console.error(error.message)
-                    this.$toast('error', 'Ocurrio un error al eliminar el diganóstico')
-                }
-            } finally {
-                this.updating.splice(this.updating.indexOf(item.IdAtencionDiagnostico), 1)
-            }
-        }
     }
 }
 </script>

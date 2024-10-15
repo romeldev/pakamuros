@@ -8,7 +8,7 @@
             :items="items"
         />
         <ResourceForm ref="resourceForm"
-            @submited="$refs.resourceList.updateItem($event)"
+            @click:item="$refs.resourceList.updateItem({item: $event})"
             :IdAtencion="IdAtencion"
             :Secuencia="Secuencia"
         />
