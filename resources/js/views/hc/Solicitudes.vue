@@ -1,17 +1,17 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS"
-                @click:search="getData()" filter enableDownload>
+            <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS" @click:search="getData()" filter enableDownload>
                 <template #body.append>
-                    <v-col md="2">
+                    <!-- <v-col md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
-                    </v-col>
+                    </v-col> -->
+
                     <!-- <v-col cols="12" md="2">
                         <v-autocomplete dense hide-details v-model="form.medicoId" label="MEDICO" outlined :items="medicos"
                             item-value="IdMedico" clearable @change="getData()" @keydown.enter="getData()">
@@ -33,76 +33,122 @@
                                     (+{{ serviciosSelected.length - 1 }} otros)
                                 </span>
                             </template>
-                        </v-autocomplete>
-                    </v-col> -->
-                    <v-col cols="12"  md="2">
-                        <v-autocomplete outlined dense :items="especialidades" label="Servicio"
+</v-autocomplete>
+</v-col> -->
+                    <!-- <div class="col-md-3 col-lg-3"> -->
+                    <v-col cols="12" md="4">
+                        <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
+                            v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
+                            :error-messages="form.errors.get('BuscarTexto')" @keyup.enter="getData()">
+                            <!--  @search="getData()" -->
+                            <template #prepend>
+
+                                <v-select dense outlined
+                                    style="min-width: 200px; height: 40px; margin-bottom: 16px; transform: translateY(-8px);"
+                                    :items="filtros" placeholder="Filtro" v-model="form.BuscarPor" hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')" :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"></v-select>
+
+                            </template>
+                        </v-text-field>
+                    </v-col>
+                    <!-- </div> -->
+                    <v-col cols="12" md="2">
+                        <v-autocomplete outlined dense :items="especialidades" label="Servicios"
                             v-model="form.IdEspecialidad" hide-details="auto" clearable
                             :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"
                             :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
                     </v-col>
-                    <v-col cols="12"  md="2">
+                    <v-col cols="12" md="2">
                         <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
-                            item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.IdMedico" hide-details="auto"
-                            clearable :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')"
-                            @change="changeMedico()">
+                            item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.IdMedico"
+                            hide-details="auto" clearable :error="form.errors.has('IdMedico')"
+                            :error-message="form.errors.get('IdMedico')" @change="changeMedico()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12"  md="2">
-                        <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio" item-text="Nombre"
-                            label="Consultorios" v-model="form.IdServicio" hide-details="auto"
+                    <v-col cols="12" md="2">
+                        <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
+                            item-text="Nombre" label="Consultorios" v-model="form.IdServicio" hide-details="auto"
                             :error="form.errors.has('IdServicio')" clearable
                             :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
-                            label="Fecha Inicio" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
+                            label="Fecha Inicio" @change="getData()" @keydown.enter="getData()"
+                            clearable></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_start"
                             label="Hora inicio" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field hide-details dense outlined type="date" v-model="form.date_end"
-                            label="Fecha Fin" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
+                        <v-text-field hide-details dense outlined type="date" v-model="form.date_end" label="Fecha Fin"
+                            @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field hide-details dense outlined type="time" v-model="form.time_end"
-                            label="Hora fin" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
+                        <v-text-field hide-details dense outlined type="time" v-model="form.time_end" label="Hora fin"
+                            @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
-                <template #footer.append>
+                <!-- <template #footer.append>
                     <v-row class="mt-2" dense>
-                        <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit"><v-icon left>
+                        <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit">
+                            <v-icon left>
                                 mdi-file-document </v-icon>Exportar PDF</v-btn>
-                        <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" :loading="loading_submit"><v-icon
+                        <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" :loading="loading_submit">
+                            <v-icon
                                 left>
                                 mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
-                        <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"><v-icon
+                        <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit">
+                            <v-icon
                                 left>
                                 mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
                         <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"
-                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel (TEC.
+                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel 
+                            </v-icon>Exportar Excel (TEC.
                             ENFERMERIA)
                         </v-btn>
-                        <v-btn color="primary" @click.prevent="clickDownload('excel-callcenter')"
+               <v-btn color="primary" @click.prevent="clickDownload('excel-callcenter')"
                             :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel (CALL
                             CENTER)</v-btn>
                         <v-btn color="primary" class="ml-2" title="Información respecto a formato CALL CENTER"
                             @click.stop="dialogInformationCallCenter = true">
                             <v-icon>mdi-information</v-icon>
-                        </v-btn>
+                        </v-btn> 
                     </v-row>
+                </template> -->
+                <template #footer.append>
+                    <div class="d-flex">
+                        <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit"
+                            class="mr-2">
+                            <v-icon left>
+                                mdi-file-document </v-icon>Exportar PDF</v-btn>
+                        <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" :loading="loading_submit"
+                            class="mr-2">
+                            <v-icon left>
+                                mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
+                        <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"
+                            class="mr-2">
+                            <v-icon left>
+                                mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
+                        <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"
+                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel
+                            </v-icon>Exportar Excel (TEC.
+                            ENFERMERIA)
+                        </v-btn>
+                    </div>
+
                 </template>
+
             </CDataFilter>
         </v-card-title>
         <v-card-text class="py-1">
-            <v-data-table  :headers="headers" :items="records" :loading="loading" disable-sort disable-filtering
-            hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
-                
+            <v-data-table :headers="headers" :items="records" :loading="loading" disable-sort disable-filtering
+                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
+
                 <template v-slot:[`item.ApellidoPaterno`]="{ item }">
-                    {{ item.ApellidoPaterno +' '+item.ApellidoMaterno +' '+item.PrimerNombre }}
+                    {{ item.ApellidoPaterno + ' ' + item.ApellidoMaterno + ' ' + item.PrimerNombre }}
                 </template>
             </v-data-table>
         </v-card-text>
@@ -151,6 +197,14 @@ export default {
         loading_submit: false,
         apiResource: "hc/solicitadas",
         headers: [],
+
+        filtros: [
+            { text: 'N° Cuenta', value: 'NroCuenta' },
+            { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+            { text: 'N° Archivo', value: 'NumeroArchivo' },
+            { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+
+        ],
         form: new Form({
             date_start: Moment().format("YYYY-MM-DD"),
             date_end: Moment().format("YYYY-MM-DD"),
@@ -167,24 +221,26 @@ export default {
             IdMedico: null,
             IdEspecialidad: null,
             IdServicio: null,
+            BuscarTexto: null,
+            BuscarPor: null,
         }),
         records: [],
-        
-        especialidades: [],
-            programaciones: [],
-            programacionesByServicio: [],
-            servicios: [],
-            medicos: [],
 
-            loadingMedicos: false,
+        especialidades: [],
+        programaciones: [],
+        programacionesByServicio: [],
+        servicios: [],
+        medicos: [],
+
+        loadingMedicos: false,
         page: 1,
-            pageCount: 0,
-            itemsPerPage: 10,
-            pageOptions: [10, 25, 50, 100],
+        pageCount: 0,
+        itemsPerPage: 10,
+        pageOptions: [10, 25, 50, 100],
         loading: false,
-        
+
     }),
-    created(){
+    created() {
         this.getData()
     },
     computed: {
@@ -206,11 +262,12 @@ export default {
             },
         },
 
-        _servicios(){
+        _servicios() {
             return this.form.especialidadId ? this.servicios.filter(item => item.IdEspecialidad == this.form.especialidadId) : this.servicios
         }
     },
     mounted() {
+        this.getMetaCita()
         this.headers = [
             {
                 text: "Fecha",
@@ -219,19 +276,19 @@ export default {
                 value: "Fecha",
             },
             {
-                text: "Hora Ini.",
+                text: "Hora Inicio.",
                 align: "start",
                 sortable: false,
                 value: "HoraInicio",
             },
             {
-                text: "F.F.",
+                text: "Fuente Financiamiento",
                 align: "start",
                 sortable: false,
                 value: "FuenteFinanciamiento",
             },
             {
-                text: "Médico",
+                text: "Profesional de la Salud",
                 align: "start",
                 sortable: false,
                 value: "Doctor",
@@ -249,7 +306,7 @@ export default {
                 value: "ApellidoPaterno",
             },
             {
-                text: "Nro Historia",
+                text: "N° Historia Clínica",
                 align: "start",
                 sortable: false,
                 value: "NroDocumento",
@@ -261,19 +318,19 @@ export default {
                 value: "IdCuentaAtencion",
             },
             {
-                text: "Nro Archivo",
+                text: "N° Archivo",
                 align: "start",
                 sortable: false,
                 value: "NroHistoriaClinica",
             },
             {
-                text: "Telefono",
+                text: "Teléfono",
                 align: "start",
                 sortable: false,
                 value: "Telefono",
             },
             {
-                text: "NroReferencia",
+                text: "N° Referencia",
                 align: "start",
                 sortable: false,
                 value: "NroReferencia",
@@ -335,9 +392,9 @@ export default {
             // {"IdServicio": 1361, "Nombre":	"INFECTOLOGIA - VIH"},
         ];
     },
-    mounted() {
-        this.getMetaCita()
-    },
+    // mounted() {
+    //     this.getMetaCita()
+    // },
     computed: {
         programacionesComp() {
             if (!this.form.Fecha) return this.programaciones;
@@ -365,8 +422,8 @@ export default {
                 let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
                 medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
             }
-            if ((this.form.IdServicio || this.form.Fecha ) && this.programacionesByServicio.length > 0) {
-                if(this.form.IdServicio){
+            if ((this.form.IdServicio || this.form.Fecha) && this.programacionesByServicio.length > 0) {
+                if (this.form.IdServicio) {
                     let programaciones = this.programacionesByServicio.filter(x => x.IdServicio == this.form.IdServicio)
                     const idMedicos = [...new Set(programaciones.map(item => item.IdMedico))];
                     medicos = medicos.filter(medico => idMedicos.includes(medico.IdMedico))
@@ -376,7 +433,7 @@ export default {
                 //     idsFecha = [...new Set(idsFecha)];
                 //     medicos =  medicos.filter(medico => idsFecha.includes(medico.IdMedico));
                 // }
-                
+
             }
 
             return medicos
@@ -418,6 +475,22 @@ export default {
     },
 
     methods: {
+
+        loadFiltro() {
+            this.itemsPerPage = this.$route.query.ItemsPerPage ? parseInt(this.$route.query.ItemsPerPage) : 25
+            this.page = this.$route.query.Page ? parseInt(this.$route.query.Page) : 1
+            this.form.BuscarPor = this.$route.query.BuscarPor || 'NroCuenta'
+            this.form.BuscarTexto = this.$route.query.BuscarTexto || null
+            this.form.IdServicio = this.$route.query.IdServicio ? parseInt(this.$route.query.IdServicio) : null
+
+            this.form.Orden = this.$route.query.Orden ?? 'DESC'
+            if (this.$route.query.Fecha === undefined) {
+                this.form.Fecha = this.$moment().format('YYYY-MM-DD')
+            } else {
+                this.form.Fecha = this.$route.query.Fecha || null
+            }
+
+        },
         changePeriodo() {
             this.programaciones = []
             this.servicios = []
@@ -437,9 +510,21 @@ export default {
             await this.getProgramaciones()
             this.programacionesByServicio = this.programaciones
         },
+        // async changeEspecialidad() {
+        //     this.form.IdMedico = null; // Reiniciar el médico seleccionado
+
+        //     // Llamar a changeMedico para manejar la lógica de selección de médico
+        //     await this.changeMedico();
+
+        //     // Verificar si hay una especialidad seleccionada
+        //     if (!this.form.IdEspecialidad) return;
+
+        //     // Aquí puedes incluir cualquier lógica adicional que necesites
+        //     // relacionada con la especialidad seleccionada
+        // },
         async changeMedico() {
             //this.form.IdServicio = null
-            if (!this.form.IdMedico){
+            if (!this.form.IdMedico) {
                 this.form.IdServicio = null
                 // this.form.IdProgramacion = null
             }
@@ -481,10 +566,25 @@ export default {
             this.form.nro_documento = null;
             this.form.hc = null;
         },
+        // async getMetaCita() {
+        //     try {
+        //         const params = {
+        //             service: 'getMetaCita',
+        //             periodo: this.form.Periodo,
+        //         }
+        //         const { data } = await this.form.get('/externa/common', { params })
+        //         this.medicos = data.data.medicos.sort((a, b) => a.ApellidosNombres.localeCompare(b.ApellidosNombres))
+        //         this.servicios = data.data.servicios
+        //         this.especialidades = data.data.especialidades
+        //     } catch (error) {
+        //         console.error(error.message)
+        //         this.$toast('error', 'No se pudo cargar meta de citas')
+        //     }
+        // },
         async getMetaCita() {
             try {
                 const params = {
-                    service: 'getMetaCita',
+                    service: 'getMetaCitaReporte',
                     periodo: this.form.Periodo,
                 }
                 const { data } = await this.form.get('/externa/common', { params })
@@ -496,25 +596,61 @@ export default {
                 this.$toast('error', 'No se pudo cargar meta de citas')
             }
         },
+        //getMetaCitaReporte
 
-        getData(resetPage=true) {
-            if(resetPage) this.page = 1
+        // getData(resetPage=true) {
+        //     if(resetPage) this.page = 1
+        //     this.loading = true;
+        //     let url = `/${this.apiResource}/records?`;
+        //     return new Form()
+        //         .get(`${url}${this.getQueryParameters()}`)
+        //         .then(({ data }) => {
+        //             this.records = data.data;
+        //             this.totalItems = data.total;        
+        //             this.pageCount = data.last_page;
+        //         }).catch((error) => {
+        //             this.$store.dispatch('SHOW_ERROR', error)
+        //         }).finally(() => {
+        //             this.loading_submit = false;
+        //             this.loading = false;
+        //         });
+
+        // },
+        getData(resetPage = true) {
+            // Reinicia la página a 1 si es necesario
+            if (resetPage) this.page = 1;
+
+            // Indica que se está cargando la información
             this.loading = true;
-            let url = `/${this.apiResource}/records?`;
+
+            // Construir la URL base con los parámetros
+            let url = `/${this.apiResource}/records?${this.getQueryParameters()}`;
+
+            // Agregar los parámetros de búsqueda
+            if (this.form.BuscarPor && this.form.BuscarTexto) {
+                url += `&BuscarPor=${this.form.BuscarPor}&BuscarTexto=${this.form.BuscarTexto}`;
+            }
+
+            // Hacer la solicitud al servidor
             return new Form()
-                .get(`${url}${this.getQueryParameters()}`)
+                .get(url)
                 .then(({ data }) => {
+                    // Actualizar los registros y la paginación
                     this.records = data.data;
-                    this.totalItems = data.total;        
+                    this.totalItems = data.total;
                     this.pageCount = data.last_page;
-                }).catch((error) => {
-                    this.$store.dispatch('SHOW_ERROR', error)
-                }).finally(() => {
+                })
+                .catch((error) => {
+                    // Mostrar errores usando Vuex
+                    this.$store.dispatch('SHOW_ERROR', error);
+                })
+                .finally(() => {
+                    // Finaliza la carga
                     this.loading_submit = false;
                     this.loading = false;
                 });
-            
         },
+
 
         getQueryParameters() {
             return QueryString.stringify({
