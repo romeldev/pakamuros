@@ -53,7 +53,7 @@
                     <div class="row">
                         <div class="col-xs-4">  
                             @if ($logoHospital)                                
-                                <img src="{{ $logoHospital }}" alt="Logo" height="50px">
+                                <img src="{{ $logoHospital }}" alt="Logo" height="70px" width="70px" style="margin-top: -10px;">
                             @endif                                
                         </div>
                         {{-- <div class="col-xs-4 margin-left: 60px;; text-center "> --}}
@@ -183,15 +183,15 @@
                 <div class="panel-body">
 
                     <div class="row d-flex align-items-center">
-                        <div class="col-xs-4" style="font-size: 12px;">
+                        <div class="col-xs-4" >
                             @if ($logoHospital)                                
-                                <img src="{{ $logoHospital }}" alt="Logo" height="50px">
+                                <img src="{{ $logoHospital }}" alt="Logo" height="50px" width="50px" style="margin-top: -10px;">
                             @endif                             
                         </div>
-                        <div class="col-xs-8 d-flex flex-column justify-content-center" style="font-size: 12px; text-align: right;">
-                            <strong class="title single-line" style="white-space: nowrap;">{{ $headerPage->nombre_establecimiento }}</strong> <br>
-                            <span class="single-line" style="white-space: nowrap;">RUC: {{ $headerPage->ruc }}</span> <br>
-                            <span class="single-line" style="white-space: nowrap; font-size: 10px; ">{{ $headerPage->direccion }}</span> <br>
+                        <div class="col-xs-8 d-flex flex-column justify-content-center" style="font-size: 9px; text-align: right;">
+                            <strong class="title " >{{ $headerPage->nombre_establecimiento }}</strong> <br>
+                            <span >RUC: {{ $headerPage->ruc }}</span> <br>
+                            <span class="single-line" style="white-space: nowrap;  margin-left: -55px;">{{ $headerPage->direccion }}</span> <br>
                         </div>
                     </div>
 
