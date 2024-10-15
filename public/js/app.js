@@ -628180,14 +628180,14 @@ __webpack_require__.r(__webpack_exports__);
       name: "farmacia"
     },
     clave: "FarmAlmacen"
-  }, {
-    icon: "mdi-cash",
-    title: "Precios Históricos",
-    to: {
-      name: "farmacia.precio"
-    },
-    clave: "FarmAlmacen"
-  }]
+  }
+  // {
+  //     icon: "mdi-cash",
+  //     title: "Precios Históricos",
+  //     to: { name: "farmacia.precio" },
+  //     clave: "FarmAlmacen",
+  // },
+  ]
 });
 
 /***/ }),
@@ -629478,15 +629478,15 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "ID_ImprimeFormatoHIS",
     color: ""
-  }, {
-    icon: "mdi-file-document-multiple",
-    title: "Reporte de Citas",
-    to: {
-      name: "externa.reportes.citas"
-    },
-    clave: "ID_ImprimeFormatoHIS",
-    color: ""
-  }]
+  }
+  // {
+  //     icon: "mdi-file-document-multiple",
+  //     title: "Reporte de Citas",
+  //     to: { name: "externa.reportes.citas"},
+  //     clave: "ID_ImprimeFormatoHIS",
+  //     color: "",
+  // },
+  ]
 });
 
 /***/ }),
