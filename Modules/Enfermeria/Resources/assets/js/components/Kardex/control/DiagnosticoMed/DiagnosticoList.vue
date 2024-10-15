@@ -20,24 +20,8 @@
                     <template v-slot:[`item.CodigoSis`]="{ item }">
                         <v-chip x-small class="info" oulined>{{ item.CodigoSis }}</v-chip>
                     </template>
-                    <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }">
-                        <select v-model="item.IdSubClasificacionDx" :class="{
-                            'input-cell': true,
-                            'input-invalid': form.errors.has(`Detalles.${index}.IdSubClasificacionDx`)
-                        }" :title="form.errors.get(`Detalles.${index}.IdSubClasificacionDx`) || ''"
-                            :disabled="readonly || updating.includes(item.IdAtencionDiagnostico)"
-                            @change="changeSubClasificacionDx(item)">
-                            <option
-                                v-for="(x, key) in SubClasificacionesDx.filter(x => x.IdClasificacionDx == IdClasificacionDx)"
-                                :key="key" :value="x.value">
-                                {{ x.text }}
-                            </option>
-                        </select>
-                        <v-progress-linear indeterminate color="yellow darken-2"
-                            v-if="updating.includes(item.IdAtencionDiagnostico)"></v-progress-linear>
-                    </template>
                     <template v-slot:[`item.actions`]="{ index }">
-                        <v-btn icon small v-if="!readonly" @click="clickCrud('delete', index)">
+                        <v-btn icon small v-if="!readonly" @click="onDelete(index)">
                             <v-icon small>mdi-delete</v-icon>
                         </v-btn>
                     </template>
