@@ -369,7 +369,7 @@ export default {
                     IdColegioHis: null,
                     Egresado: null,
                     Especialidades: [],
-                    // IdEspecialidad: [], (new)
+                    IdEspecialidad: null,
                 },
 
                 Firma: null,
