@@ -1,3 +1,4 @@
+
 <template>
   
   <fieldset class="border-none">
@@ -96,6 +97,14 @@
                 <v-icon>mdi-magnify</v-icon>
               </v-btn>
             </v-col>
+            <div cols="12" md="4" lg="2" v-if="create">
+              <slot name="optButtons">
+                  <v-btn small color="primary" @click="$emit('crudClicked', { action: 'create' })">
+                      <v-icon left>mdi-plus</v-icon>
+                          Nuevo
+                  </v-btn>
+              </slot>
+            </div>
             
           </div>
    
