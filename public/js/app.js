@@ -193704,8 +193704,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-var _this = undefined,
-  _methods;
+var _this = undefined;
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -193736,30 +193735,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       type: Boolean,
       "default": true
     },
-    filter: {
-      type: Boolean,
-      "default": false
-    },
-    iconColor: {
-      type: String,
-      "default": null
-    },
-    iconTag: {
-      type: String,
-      required: true
-    },
-    textTag: {
-      type: String,
-      required: true
-    },
-    value: {
-      type: Boolean,
-      "default": null
-    },
-    loading: {
-      type: Boolean,
-      "default": false
-    },
     create: {
       type: Boolean,
       "default": false
@@ -193767,6 +193742,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     resource: {
       type: String,
       required: true
+    },
+    icon: {
+      type: String,
+      "default": "mdi-label"
     }
   },
   data: function data() {
@@ -193811,85 +193790,73 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, _callee);
     }))();
   },
-  computed: {
-    see_more: {
-      get: function get() {
-        return this.isNotNull(this.value) ? this.value : this.seeMore;
-      },
-      set: function set(value) {
-        this.seeMore = value;
-        this.$emit('input', value);
-      }
-    }
-  },
-  methods: (_methods = {
+  methods: {
     clickSeeMore: function clickSeeMore() {
-      this.seeMoreCmp = !this.seeMoreCmp;
+      this.see_more = this.see_more ? false : true;
     },
-    clickClean: function clickClean() {
-      this.$router.replace({
-        name: this.$route.name,
-        query: {}
-      });
-      this.$emit('click:clean');
+    clickDownload: function clickDownload(type) {
+      var query = QueryString.stringify(_objectSpread({}, this.form));
+      window.open("/".concat(this.resource, "/").concat(type, "/?").concat(query), "_blank");
+    },
+    changeDisabledDates: function changeDisabledDates() {
+      if (this.form.date_end < this.form.date_start) {
+        this.form.date_end = this.form.date_start;
+      }
+      // this.loadAll();
+    },
+    changeDisabledMonths: function changeDisabledMonths() {
+      if (this.form.month_end < this.form.month_start) {
+        this.form.month_end = this.form.month_start;
+      }
+      // this.loadAll();
+    },
+    changePeriod: function changePeriod() {
+      if (this.form.period === "month") {
+        this.form.month_start = Moment().format("YYYY-MM");
+        this.form.month_end = Moment().format("YYYY-MM");
+      }
+      if (this.form.period === "between_months") {
+        this.form.month_start = Moment().startOf("year").format("YYYY-MM"); //'2019-01';
+        this.form.month_end = Moment().endOf("year").format("YYYY-MM");
+      }
+      if (this.form.period === "date") {
+        this.form.date_start = Moment().format("YYYY-MM-DD");
+        this.form.date_end = Moment().format("YYYY-MM-DD");
+      }
+      if (this.form.period === "between_dates") {
+        this.form.date_start = Moment().startOf("month").format("YYYY-MM-DD");
+        this.form.date_end = Moment().endOf("month").format("YYYY-MM-DD");
+      }
+      // this.loadAll();
+    },
+    fetchResources: function fetchResources() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _context2.next = 3;
+              return axios.get("/".concat(_this3.resource, "/filter"));
+            case 3:
+              _yield$axios$get = _context2.sent;
+              data = _yield$axios$get.data;
+              _this3.meta = data;
+              _context2.next = 11;
+              break;
+            case 8:
+              _context2.prev = 8;
+              _context2.t0 = _context2["catch"](0);
+              _this3.$store.dispatch("SHOW_ERROR", _context2.t0);
+            case 11:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 8]]);
+      }))();
     }
-  }, _defineProperty(_methods, "clickSeeMore", function clickSeeMore() {
-    this.see_more = !this.see_more;
-  }), _defineProperty(_methods, "clickDownload", function clickDownload(type) {
-    var query = QueryString.stringify(_objectSpread({}, this.form));
-    window.open("/".concat(this.resource, "/").concat(type, "/?").concat(query), "_blank");
-  }), _defineProperty(_methods, "changeDisabledDates", function changeDisabledDates() {
-    if (this.form.date_end < this.form.date_start) {
-      this.form.date_end = this.form.date_start;
-    }
-  }), _defineProperty(_methods, "changeDisabledMonths", function changeDisabledMonths() {
-    if (this.form.month_end < this.form.month_start) {
-      this.form.month_end = this.form.month_start;
-    }
-  }), _defineProperty(_methods, "changePeriod", function changePeriod() {
-    if (this.form.period === "month") {
-      this.form.month_start = Moment().format("YYYY-MM");
-      this.form.month_end = Moment().format("YYYY-MM");
-    }
-    if (this.form.period === "between_months") {
-      this.form.month_start = Moment().startOf("year").format("YYYY-MM");
-      this.form.month_end = Moment().endOf("year").format("YYYY-MM");
-    }
-    if (this.form.period === "date") {
-      this.form.date_start = Moment().format("YYYY-MM-DD");
-      this.form.date_end = Moment().format("YYYY-MM-DD");
-    }
-    if (this.form.period === "between_dates") {
-      this.form.date_start = Moment().startOf("month").format("YYYY-MM-DD");
-      this.form.date_end = Moment().endOf("month").format("YYYY-MM-DD");
-    }
-  }), _defineProperty(_methods, "fetchResources", function fetchResources() {
-    var _this3 = this;
-    return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-      var _yield$axios$get, data;
-      return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-        while (1) switch (_context2.prev = _context2.next) {
-          case 0:
-            _context2.prev = 0;
-            _context2.next = 3;
-            return axios.get("/".concat(_this3.resource, "/filter"));
-          case 3:
-            _yield$axios$get = _context2.sent;
-            data = _yield$axios$get.data;
-            _this3.meta = data;
-            _context2.next = 11;
-            break;
-          case 8:
-            _context2.prev = 8;
-            _context2.t0 = _context2["catch"](0);
-            _this3.$store.dispatch("SHOW_ERROR", _context2.t0);
-          case 11:
-          case "end":
-            return _context2.stop();
-        }
-      }, _callee2, null, [[0, 8]]);
-    }))();
-  }), _methods)
+  }
 });
 
 /***/ }),
@@ -361400,10 +361367,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512&scoped=true":
-/*!****************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512&scoped=true ***!
-  \****************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512":
+/*!****************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512 ***!
+  \****************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -361414,77 +361381,59 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("fieldset", {
-    staticClass: "border-none"
-  }, [_c("legend", {
-    staticClass: "full-width"
-  }, [_c("v-row", {
-    attrs: {
-      dense: "",
-      "no-gutters": "",
-      justify: "space-between"
-    }
-  }, [_c("v-col", {
-    attrs: {
-      cols: "auto"
-    }
+  return _c("div", {
+    staticClass: "row"
+  }, [_c("div", {
+    staticClass: "col-md-12 col-lg-12 col-xl-12"
+  }, [_c("div", {
+    staticClass: "row justify-content-between"
+  }, [_c("div", {
+    staticClass: "col-md-8 py-1"
+  }, [_c("div", {
+    staticClass: "form-group my-0"
   }, [_c("v-chip", {
     attrs: {
-      small: "",
       label: "",
       outlined: ""
     }
-  }, [_c("VueIcon", {
+  }, [_vm.$isIcon(_vm.icon) ? _c("v-icon", [_vm._v(_vm._s(_vm.icon))]) : _c("img", {
     attrs: {
-      icon: _vm.iconTag,
-      color: _vm.iconColor
+      src: _vm.$imgIcon(_vm.icon),
+      width: "24",
+      height: "24"
     }
-  }), _vm._v("\n            " + _vm._s(_vm.textTag) + "\n          ")], 1), _vm._v(" "), [_c("v-btn", {
-    staticClass: "font-weight-bold font-custom control-label",
-    attrs: {
-      color: _vm.see_more ? "primary" : "error",
-      small: "",
-      text: ""
-    },
+  }), _vm._v(" "), _vm._t("title")], 2), _vm._v(" "), _vm._m(0), _vm._v(" "), !_vm.see_more ? [_c("a", {
+    staticClass: "control-label font-weight-bold text-info font-custom",
     on: {
       click: _vm.clickSeeMore
     }
-  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.see_more ? "+ Ver filtros" : "- Ocultar") + "\n                ")])])]], 2), _vm._v(" "), [_vm._t("downloads", function () {
-    return [[_vm.pdf ? _c("v-btn", {
+  }, [_c("strong", [_vm._v("\n                                [+ Ver más]")])])] : [_c("a", {
+    staticClass: "control-label font-weight-bold text-info font-custom",
+    on: {
+      click: _vm.clickSeeMore
+    }
+  }, [_c("strong", [_vm._v("\n                                [- Ver menos]")])])]], 2)]), _vm._v(" "), _vm.create ? _c("div", {
+    staticClass: "col-md-4 py-1 text-right"
+  }, [_vm._t("optButtons", function () {
+    return [_c("v-btn", {
       attrs: {
-        color: "error",
-        loading: _vm.loading_submit
-      },
-      on: {
-        click: function click($event) {
-          $event.preventDefault();
-          return _vm.clickDownload("pdf");
-        }
-      }
-    }, [_c("v-icon", {
-      attrs: {
-        left: ""
-      }
-    }, [_vm._v(" mdi-file-document ")]), _vm._v("Exportar PDF\n                ")], 1) : _vm._e(), _vm._v(" "), _vm.excel ? _c("v-btn", {
-      attrs: {
-        color: "#107D42",
-        dark: "",
         small: "",
-        loading: _vm.loading_submit
+        color: "primary"
       },
       on: {
         click: function click($event) {
-          $event.preventDefault();
-          return _vm.clickDownload("excel");
+          return _vm.$emit("crudClicked", {
+            action: "create"
+          });
         }
       }
     }, [_c("v-icon", {
       attrs: {
         left: ""
       }
-    }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n                ")], 1) : _vm._e()]];
-  })]], 2)], 1), _vm._v(" "), !_vm.see_more ? _c("div", {
-    staticClass: "row"
+    }, [_vm._v(" mdi-plus-thick ")]), _vm._v("\n                        AGREGAR\n                    ")], 1)];
+  })], 2) : _vm._e()]), _vm._v(" "), _vm.see_more ? _c("div", {
+    staticClass: "row mt-2"
   }, [_vm._t("filters", null, {
     meta: _vm.meta
   }), _vm._v(" "), _vm.dateFilters ? [_vm._t("datefilters", function () {
@@ -361508,12 +361457,8 @@ var render = function render() {
         },
         expression: "form.period"
       }
-    })], 1), _vm._v(" "), _vm.form.period === "month" || _vm.form.period === "between_months" ? [_c("v-col", {
-      attrs: {
-        cols: "12",
-        md: "4",
-        lg: "2"
-      }
+    })], 1), _vm._v(" "), _vm.form.period === "month" || _vm.form.period === "between_months" ? [_c("div", {
+      staticClass: "col-md-4 col-lg-2"
     }, [_c("v-text-field", {
       attrs: {
         type: "month",
@@ -361525,11 +361470,7 @@ var render = function render() {
         outlined: ""
       },
       on: {
-        change: _vm.changeDisabledMonths,
-        keydown: function keydown($event) {
-          if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-          return _vm.$emit("clicked");
-        }
+        change: _vm.changeDisabledMonths
       },
       model: {
         value: _vm.form.month_start,
@@ -361538,12 +361479,8 @@ var render = function render() {
         },
         expression: "form.month_start"
       }
-    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_months" ? [_c("v-col", {
-      attrs: {
-        cols: "12",
-        md: "4",
-        lg: "2"
-      }
+    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_months" ? [_c("div", {
+      staticClass: "col-md-4 col-lg-2"
     }, [_c("v-text-field", {
       attrs: {
         type: "month",
@@ -361561,12 +361498,8 @@ var render = function render() {
         },
         expression: "form.month_end"
       }
-    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "date" || _vm.form.period === "between_dates" ? [_c("v-col", {
-      attrs: {
-        cols: "12",
-        md: "4",
-        lg: "2"
-      }
+    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "date" || _vm.form.period === "between_dates" ? [_c("div", {
+      staticClass: "col-md-4 col-lg-2"
     }, [_c("v-text-field", {
       attrs: {
         type: "date",
@@ -361578,11 +361511,7 @@ var render = function render() {
         outlined: ""
       },
       on: {
-        change: _vm.changeDisabledDates,
-        keydown: function keydown($event) {
-          if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-          return _vm.$emit("clicked");
-        }
+        change: _vm.changeDisabledDates
       },
       model: {
         value: _vm.form.date_start,
@@ -361591,12 +361520,8 @@ var render = function render() {
         },
         expression: "form.date_start"
       }
-    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_dates" ? [_c("v-col", {
-      attrs: {
-        cols: "12",
-        md: "4",
-        lg: "2"
-      }
+    })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_dates" ? [_c("div", {
+      staticClass: "col-md-4 col-lg-2"
     }, [_c("v-text-field", {
       attrs: {
         type: "date",
@@ -361616,19 +361541,13 @@ var render = function render() {
         expression: "form.date_end"
       }
     })], 1)] : _vm._e()];
-  })] : _vm._e(), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      md: "4",
-      lg: "2"
-    }
+  })] : _vm._e(), _vm._v(" "), _c("div", {
+    staticClass: "col-md-4 col-lg-2"
   }, [_c("v-btn", {
     attrs: {
       color: "primary",
-      fab: "",
-      "x-small": "",
-      title: "BUSCAR",
-      loading: _vm.loading_submit
+      loading: _vm.loading_submit,
+      outlined: ""
     },
     on: {
       click: function click($event) {
@@ -361636,33 +361555,53 @@ var render = function render() {
         return _vm.$emit("clicked");
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1), _vm._v(" "), _vm.create ? _c("div", {
+  }, [_c("v-icon", {
     attrs: {
-      cols: "12",
-      md: "4",
-      lg: "2"
+      left: ""
     }
-  }, [_vm._t("optButtons", function () {
-    return [_c("v-btn", {
+  }, [_vm._v(" mdi-magnify ")]), _vm._v("\n                    Buscar\n                ")], 1)], 1)], 2) : _vm._e()]), _vm._v(" "), (_vm.pdf || _vm.excel ? _vm.donwload : false) ? [_c("div", {
+    staticClass: "col-12"
+  }, [_vm._t("downloads", function () {
+    return [[_vm.pdf ? _c("v-btn", {
       attrs: {
-        small: "",
-        color: "primary"
+        color: "error",
+        loading: _vm.loading_submit
       },
       on: {
         click: function click($event) {
-          return _vm.$emit("crudClicked", {
-            action: "create"
-          });
+          $event.preventDefault();
+          return _vm.clickDownload("pdf");
         }
       }
     }, [_c("v-icon", {
       attrs: {
         left: ""
       }
-    }, [_vm._v("mdi-plus")]), _vm._v("\n                        Nuevo\n                ")], 1)];
-  })], 2) : _vm._e()], 2) : _vm._e()]);
+    }, [_vm._v(" mdi-file-document ")]), _vm._v("Exportar PDF")], 1) : _vm._e(), _vm._v(" "), _vm.excel ? _c("v-btn", {
+      attrs: {
+        color: "success",
+        loading: _vm.loading_submit
+      },
+      on: {
+        click: function click($event) {
+          $event.preventDefault();
+          return _vm.clickDownload("excel");
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        left: ""
+      }
+    }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel")], 1) : _vm._e()]];
+  })], 2)] : _vm._e()], 2);
 };
-var staticRenderFns = [];
+var staticRenderFns = [function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("label", {
+    staticClass: "control-label font-custom"
+  }, [_c("strong", [_vm._v("Filtros de busqueda ")])]);
+}];
 render._withStripped = true;
 
 
@@ -408181,25 +408120,6 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 // module
 exports.push([module.i, "\n.select-prepend > .v-input__prepend-outer[data-v-5544700a] {\n    margin-top: 0px !important;\n}\n.table-detail[data-v-5544700a] {\n    padding: 0px !important;\n}\n\n", ""]);
-
-// exports
-
-
-/***/ }),
-
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css":
-/*!*************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css ***!
-  \*************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
-// imports
-
-
-// module
-exports.push([module.i, "\r\n/* Puedes agregar estilos personalizados aquí si es necesario */\r\n", ""]);
 
 // exports
 
@@ -489360,36 +489280,6 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarServicioDialog.vue?vue&type=style&index=0&id=5544700a&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarServicioDialog.vue?vue&type=style&index=0&id=5544700a&scoped=true&lang=css");
-
-if(typeof content === 'string') content = [[module.i, content, '']];
-
-var transform;
-var insertInto;
-
-
-
-var options = {"hmr":true}
-
-options.transform = transform
-options.insertInto = undefined;
-
-var update = __webpack_require__(/*! ../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
-
-if(content.locals) module.exports = content.locals;
-
-if(false) {}
-
-/***/ }),
-
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css":
-/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css ***!
-  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -624453,12 +624343,10 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _CBasicFilters_vue_vue_type_template_id_3439e512_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CBasicFilters.vue?vue&type=template&id=3439e512&scoped=true */ "./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512&scoped=true");
+/* harmony import */ var _CBasicFilters_vue_vue_type_template_id_3439e512__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CBasicFilters.vue?vue&type=template&id=3439e512 */ "./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512");
 /* harmony import */ var _CBasicFilters_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CBasicFilters.vue?vue&type=script&lang=js */ "./resources/js/components/common/CBasicFilters.vue?vue&type=script&lang=js");
 /* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _CBasicFilters_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _CBasicFilters_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-/* harmony import */ var _CBasicFilters_vue_vue_type_style_index_0_id_3439e512_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css */ "./resources/js/components/common/CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -624466,13 +624354,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
   _CBasicFilters_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
-  _CBasicFilters_vue_vue_type_template_id_3439e512_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"],
-  _CBasicFilters_vue_vue_type_template_id_3439e512_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _CBasicFilters_vue_vue_type_template_id_3439e512__WEBPACK_IMPORTED_MODULE_0__["render"],
+  _CBasicFilters_vue_vue_type_template_id_3439e512__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  "3439e512",
+  null,
   null
   
 )
@@ -624498,35 +624386,19 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/common/CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css":
-/*!******************************************************************************************************************!*\
-  !*** ./resources/js/components/common/CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css ***!
-  \******************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_style_index_0_id_3439e512_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/CBasicFilters.vue?vue&type=style&index=0&id=3439e512&scoped=true&lang=css");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_style_index_0_id_3439e512_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_style_index_0_id_3439e512_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_style_index_0_id_3439e512_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_style_index_0_id_3439e512_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-
-
-/***/ }),
-
-/***/ "./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512&scoped=true":
-/*!****************************************************************************************************!*\
-  !*** ./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512&scoped=true ***!
-  \****************************************************************************************************/
+/***/ "./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512":
+/*!****************************************************************************************!*\
+  !*** ./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512 ***!
+  \****************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_template_id_3439e512_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../node_modules/vue-loader/lib??vue-loader-options!./CBasicFilters.vue?vue&type=template&id=3439e512&scoped=true */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512&scoped=true");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_template_id_3439e512_scoped_true__WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_template_id_3439e512__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../node_modules/vue-loader/lib??vue-loader-options!./CBasicFilters.vue?vue&type=template&id=3439e512 */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/CBasicFilters.vue?vue&type=template&id=3439e512");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_template_id_3439e512__WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_template_id_3439e512_scoped_true__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_CBasicFilters_vue_vue_type_template_id_3439e512__WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
