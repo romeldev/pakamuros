@@ -76216,7 +76216,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-folder-account-outline',
-      title: 'Paciente',
+      title: 'PACIENTE',
       dialog: false,
       saving: false,
       loading: false,
@@ -76488,6 +76488,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee2, null, [[0, 41, 44, 47]]);
       }))();
+    },
+    onlyNumber: function onlyNumber(event) {
+      var charCode = event.which ? event.which : event.keyCode;
+      if (charCode < 48 || charCode > 57) {
+        event.preventDefault(); // Evita la entrada si no es un número (0-9)
+      }
     },
     calEdad: function calEdad(fechaHora) {
       this.form.Edad = null;
@@ -96438,7 +96444,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Estado',
         value: 'EstadoItem'
       }, {
-        text: '',
+        text: 'Acciones',
         value: 'actions',
         width: 100,
         align: 'center'
@@ -99047,7 +99053,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       apiResource: '/common/receta-farms',
       form: new Form({}),
       headers: [{
-        text: 'Codigo',
+        text: 'Código',
         value: 'IdReceta'
       }, {
         text: 'Fecha',
@@ -99057,10 +99063,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: 'Estado',
         align: 'center'
       }, {
-        text: 'Punto',
+        text: 'Punto Carga',
         value: 'PuntoCarga'
       }, {
-        text: '',
+        text: 'Acciones',
         value: 'actions',
         width: 100,
         align: 'center'
@@ -99726,7 +99732,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       apiResource: '/common/receta-servs',
       form: new Form({}),
       headers: [{
-        text: 'Codigo',
+        text: 'Código',
         value: 'IdReceta'
       }, {
         text: 'Fecha',
@@ -99736,10 +99742,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: 'Estado',
         align: 'center'
       }, {
-        text: 'Punto',
+        text: 'Punto Carga',
         value: 'PuntoCarga'
       }, {
-        text: '',
+        text: 'Acciones',
         value: 'actions',
         width: 100,
         align: 'center'
@@ -102981,7 +102987,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: "Descripcion",
         sortable: false
       }, {
-        text: "",
+        text: "Acciones",
         value: "actions",
         sortable: false,
         width: "5rem"
@@ -204313,6 +204319,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   name: "ReportTestGroup",
   data: function data() {
     return {
+      icon: 'mdi-file',
+      title: 'REPORTE RESULTADOS DE LABORATORIO',
       api: "/lab/common",
       meta: new Object(),
       estados: [{
@@ -204349,56 +204357,68 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         total: 0
       }),
       headers: [{
-        text: "N°Orden/ Codigo",
+        text: "N° Orden/Código",
         value: "IdOrdenLaboratorio",
-        width: "4rem"
+        width: "4rem",
+        align: 'center'
       }, {
-        text: "N°Orden Med.",
+        text: "N° Orden P. de la Salud",
         value: "IdReceta",
-        width: "4rem"
+        width: "6rem",
+        align: 'center'
       }, {
-        text: "Estados",
+        text: "Estado",
         value: "Estado",
         width: "5rem",
-        sortable: false
+        sortable: false,
+        align: 'center'
       }, {
-        text: "N°Cuenta",
+        text: "N° Cuenta",
         value: "IdCuenta",
-        width: "4rem"
+        width: "4rem",
+        align: 'center'
       }, {
-        text: "N°HC",
+        text: "N° Historia Clínica",
         value: "NroDocumento",
-        sortable: false
+        sortable: false,
+        align: 'center'
       }, {
-        text: "N°Archivo",
+        text: "N° Archivo",
         value: "NroHistoriaClinica",
-        sortable: false
+        sortable: false,
+        align: 'center'
       }, {
         text: "Paciente",
         value: "ApellidosNombres",
-        sortable: false
+        sortable: false,
+        align: 'center'
       }, {
         text: "Sexo/Edad",
         value: "Sexo",
-        sortable: false
+        sortable: false,
+        align: 'center'
       }, {
         text: "Servicio",
         value: "DescripcionServicio",
-        sortable: false
+        sortable: false,
+        align: 'center'
       }, {
-        text: "Areas",
+        text: "Áreas",
         value: "Areas",
-        sortable: false
+        sortable: false,
+        align: 'center'
       },
       //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante", sortable: false },
       {
         text: "Fecha",
         value: "FechaCreacion",
-        sortable: false
+        sortable: false,
+        align: 'center'
       }, {
-        text: "",
+        text: "Acciones",
         value: "actions",
-        sortable: false
+        sortable: false,
+        align: 'center'
       }]
     };
   },
@@ -374049,10 +374069,17 @@ var render = function render() {
     attrs: {
       elevation: "0"
     }
-  }, [_c("v-card-title", [_c("h3", [_vm._v("REPORTE RESULTADOS DE LABORATORIO ")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_c("v-card-title", {
+    staticClass: "d-flex pt-2"
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     staticClass: "btn btn-outline-secondary ml-2",
     attrs: {
       depressed: "",
+      small: "",
       color: "secundary",
       loading: _vm.form.busy
     },
@@ -374069,6 +374096,7 @@ var render = function render() {
     staticClass: "ml-2",
     attrs: {
       depressed: "",
+      small: "",
       color: "error",
       loading: _vm.form.busy
     },
@@ -374081,10 +374109,8 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                GENERAR PDF CONSOLIDADO\n            ")], 1)], 1), _vm._v(" "), _c("v-card-subtitle", [_c("v-row", {
-    attrs: {
-      dense: ""
-    }
+  }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                EXPORTAR PDF CONSOLIDADO\n            ")], 1)], 1), _vm._v(" "), _c("v-card-subtitle", [_c("v-row", {
+    staticClass: "pa-1"
   }, [_c("v-col", {
     attrs: {
       cols: "12",
@@ -374446,12 +374472,16 @@ var render = function render() {
       },
       expression: "form.IdExamenPlantilla"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-data-table", {
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pa-0"
+  }, [_c("v-data-table", {
     staticClass: "elevation-1",
     attrs: {
       headers: _vm.headers,
       items: _vm.items,
       loading: _vm.form.busy,
+      dense: "",
+      "disable-sort": "",
       "items-per-page": _vm.pagination.per_page,
       "server-items-length": _vm.pagination.total,
       "loading-text": "Consultando items..."
@@ -374591,10 +374621,9 @@ var render = function render() {
           }
         }, [_c("v-icon", {
           attrs: {
-            color: "error",
-            left: ""
+            color: "error"
           }
-        }, [_vm._v(" mdi-file-document\n                        ")])], 1)];
+        }, [_vm._v(" mdi-file-pdf-box\n                        ")])], 1)];
       }
     }])
   }), _vm._v(" "), _c("PDFDialog", {
@@ -406954,7 +406983,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nfieldset[data-v-5bdac635] {\r\n    display: block;\r\n    margin-inline-start: 2px !important;\r\n    margin-inline-end: 2px !important;\r\n    padding-block-start: 0.35em !important;\r\n    padding-inline-start: 0.75em !important;\r\n    padding-inline-end: 0.75em !important;\r\n    padding-block-end: 0.625em !important;\r\n    min-inline-size: -moz-min-content !important;\r\n    min-inline-size: min-content !important;\r\n    border-width: 1px !important;\r\n    border-style: groove !important;\r\n    border-color: threedface !important;\r\n    -o-border-image: initial !important;\r\n       border-image: initial !important;\r\n    width: 100%;\r\n    height: 100%;\n}\nlegend[data-v-5bdac635] {\r\n    font-size: 14px;\r\n    display: block !important;\r\n    padding-inline-start: 2px !important;\r\n    padding-inline-end: 2px !important;\r\n    border-width: initial !important;\r\n    border-style: none !important;\r\n    border-color: initial !important;\r\n    -o-border-image: initial !important;\r\n       border-image: initial !important;\n}\r\n", ""]);
+exports.push([module.i, "\nfieldset[data-v-5bdac635] {\n    display: block;\n    margin-inline-start: 2px !important;\n    margin-inline-end: 2px !important;\n    padding-block-start: 0.35em !important;\n    padding-inline-start: 0.75em !important;\n    padding-inline-end: 0.75em !important;\n    padding-block-end: 0.625em !important;\n    min-inline-size: -moz-min-content !important;\n    min-inline-size: min-content !important;\n    border-width: 1px !important;\n    border-style: groove !important;\n    border-color: threedface !important;\n    -o-border-image: initial !important;\n       border-image: initial !important;\n    width: 100%;\n    height: 100%;\n}\nlegend[data-v-5bdac635] {\n    font-size: 14px;\n    display: block !important;\n    padding-inline-start: 2px !important;\n    padding-inline-end: 2px !important;\n    border-width: initial !important;\n    border-style: none !important;\n    border-color: initial !important;\n    -o-border-image: initial !important;\n       border-image: initial !important;\n}\n", ""]);
 
 // exports
 
