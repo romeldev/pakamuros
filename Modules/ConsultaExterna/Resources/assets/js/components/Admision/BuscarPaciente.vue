@@ -10,13 +10,17 @@
                 <v-row>
                     <v-col cols="12" class="d-flex">
                         <v-icon left>{{icon}}</v-icon>
-                        <span class="mt-1">{{ title }}</span>
+                        <b class="mt-1">{{ title }}</b>
 
+                        <v-btn small icon color="primary" class="ml-1 mt-1"
+                            @click="onNew()">
+                            <v-icon>mdi-plus</v-icon>
+                        </v-btn>
 
                         <div style="width: 300px;">
-                            <v-text-field dense outlined rounded
+                            <v-text-field dense outlined rounded clearable
                                 class="ml-5"
-                                placeholder="Buscar documento | nombre"
+                                label="Buscar documento | Nombre"
                                 v-model="form.BuscarTexto"
                                 hide-details="auto"
                                 autofocus
@@ -26,21 +30,16 @@
 
                         <v-spacer></v-spacer>
 
-                        <v-chip small
-                            class="primary mt-2 mr-3"
-                            @click="onNew()"
-                        >
-                            Nuevo
-                        </v-chip>
 
-                        <v-btn icon @click="close()" tabindex="-1">
-                            <v-icon>mdi-close</v-icon>
+
+                        <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
+                            <v-icon >mdi-close</v-icon>
                         </v-btn>
                     </v-col>
                 </v-row>
             </v-card-title>
             <v-card-text class="pt-3">
-                <v-data-table
+                <v-data-table dense
                     :headers="headers"
                     :items="items"
                     :loading="loading"
@@ -113,7 +112,7 @@ export default {
                 { text: '', value: 'actions', width: '50px', align: 'center' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Nombre', value: 'ApellidosNombres' },
-                { text: 'F.Nacimiento', value: 'FechaNacimiento' },
+                { text: 'Fecha Nacimiento', value: 'FechaNacimiento' },
             ],
         }
     },

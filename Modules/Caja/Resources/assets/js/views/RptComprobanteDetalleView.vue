@@ -1,16 +1,16 @@
 <template>
-    <v-card elevation="0">
-        <v-card-title>
-            <CBasicFilters :form.sync="filters" :resource="apiResource" donwload
+    <v-card>
+        <v-card-title class="py-3">
+            <CBasicFilters class="ma-0" :form.sync="filters" :resource="apiResource" donwload
                 @clicked="$refs.seleccionfiltersref.getRecordsByFilter()" @crudClicked="$refs.frmRef.openForm($event)">
-                <template v-slot:title> DETALLES DE COMPROBANTES </template>
-                <template slot="filters"  slot-scope="{ meta }">
+                <template v-slot:title>Reporte Detallado </template>
+                <template slot="filters"  slot-scope="{ meta }" class="ml-0">
                     <div class="col-md-2">
                         <v-select dense outlined :items="['BIEN', 'SERVICIO']" v-model="filters.tipo" label="Tipo"
                             hide-details clearable></v-select>
                     </div>
                     <div class="col-md-2">
-                        <v-select dense outlined :items="meta.comprobanteEstados" v-model="filters.comprobanteEstadoId" label="Estado Comprobante"
+                        <v-select dense outlined :items="meta.comprobanteEstados" v-model="filters.comprobanteEstadoId" label="Estado"
                             hide-details clearable></v-select>
                     </div>
                     <!-- <div class="col-md-4 col-lg-4">
@@ -22,7 +22,7 @@
                 </template>
             </CBasicFilters>
         </v-card-title>
-        <v-card-text>
+        <v-card-text class="pa-0">
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
                 <template slot="RazonSocial" slot-scope="{ item }">
                     {{ item.RazonSocial | capitalize}}

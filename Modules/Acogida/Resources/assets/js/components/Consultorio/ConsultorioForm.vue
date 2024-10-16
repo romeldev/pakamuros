@@ -92,7 +92,7 @@
                                                     :error="form.errors.has('EsPuntoCarga')"
                                                     :error-messages="form.errors.get('EsPuntoCarga')"
                                                 ></v-checkbox>
-                                            </v-col>                                            
+                                            </v-col>
                                             <!-- Color -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
@@ -225,7 +225,7 @@
                                             </v-col>
                                             <!-- EdadMaxima -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined                                                     
+                                                <v-text-field dense outlined
                                                     label="Edad máxima"
                                                     v-model="form.EdadMaxima"
                                                     hide-details="auto"
@@ -299,7 +299,7 @@
                                                     v-model="form.GeneraFuaEnCita"
                                                     hide-details="auto"
                                                     :error="form.errors.has('GeneraFuaEnCita')"
-                                                    :error-messages="form.errors.get('GeneraFuaEnCita')"                                                    
+                                                    :error-messages="form.errors.get('GeneraFuaEnCita')"
                                                 ></v-checkbox>
                                             </v-col>
                                         </v-row>
@@ -373,22 +373,22 @@ export default {
                 Activo: null,
                 IdProducto: null,
                 EsPuntoCarga: null,
-                
+
                 IdTipoSexo: null,
                 IdTipoEdad: null,
                 EdadMinima: null,
                 EdadMaxima: null,
-                
+
                 GeneraFuaEnCita: null,
                 CostoCeroCe: null,
                 RequiereTriaje: null,
                 UsaModuloNinoSano: null,
                 UsaModuloMaterno: null,
-                
+
                 EsTriajeEmer: null,
                 EsTopicoEmer: null,
                 EsObservacionEmer: null,
-                
+
                 CodigoRenaes: null,
                 TiempoPromedioAtencion: null,
                 Color:null,
@@ -465,7 +465,7 @@ export default {
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdConsultorio}`
-                const {data} = await this.form.submit(method, url)                
+                const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Consultorio registrado!')

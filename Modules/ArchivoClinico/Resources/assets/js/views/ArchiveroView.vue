@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
     <div>
         <ArchiveroList @click:crud="(act, data) => $refs.formRef?.openForm(act, data)" ref="listRef"></ArchiveroList>
         <ArchiveroForm ref="formRef" @event:success="$refs.listRef?.getRecords()"></ArchiveroForm>
@@ -14,4 +14,22 @@ export default {
         ArchiveroForm
     }
 };
+</script> -->
+
+<template>
+    <archivero />
+</template>
+
+<script>
+import archivero from '../components/archivero/Index.vue'
+
+export default {
+    components: {
+        archivero,
+    },
+}
 </script>
+
+<style>
+
+</style>

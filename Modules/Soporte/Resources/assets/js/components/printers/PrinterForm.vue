@@ -1,13 +1,16 @@
 <template>
     <v-dialog v-model="showModal" width="30rem">
         <v-card>
-            <v-fab-transition>
-                <v-btn color="error" fab small dark top right absolute @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-fab-transition>
-            <v-card-title>FORMULARIO IMPRESORA</v-card-title>
-            <v-card-text>
+            <v-card-title>
+            <v-icon left >mdi-printer</v-icon>
+            Formulario Impresora
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
                         <v-text-field dense outlined hide-details="auto" label="Nombre" v-model="form.Nombre"

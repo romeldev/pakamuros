@@ -73,7 +73,7 @@
                       title="Eliminar"
                       @click="removeTable(item, index)"
                     >
-                      <v-icon small>mdi-close</v-icon>
+                      <v-icon small color="red">mdi-close</v-icon>
                     </v-btn>
                   </template>
                 </v-data-table>

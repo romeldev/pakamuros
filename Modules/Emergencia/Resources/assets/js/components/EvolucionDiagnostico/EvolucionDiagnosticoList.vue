@@ -20,10 +20,10 @@
             >
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="openForm('edit', item, index )" icon small v-if="!readMode">
-                        <v-icon small>mdi-pencil</v-icon>
+                        <v-icon small color="success">mdi-pencil</v-icon>
                     </v-btn>
                     <v-btn @click="openForm('delete', item, index )" icon small v-if="!readMode">
-                        <v-icon small>mdi-delete</v-icon>
+                        <v-icon small color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -50,9 +50,9 @@ export default {
             headers: [
                 { text: 'Orden', value: 'OrdenDx' },
                 { text: 'CIE', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'Descripción', value: 'Diagnostico' },
                 { text: 'Tipo', value: 'SubClasificacionDx' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },

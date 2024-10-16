@@ -1,49 +1,40 @@
 <template>
-    <v-card elevation="0" class="m-2">
-        <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
+    <v-card>
+        <v-card-title class="d-flex py-2">
+
                     <v-icon left>{{ icon }}</v-icon>{{ title }}
                     <v-spacer></v-spacer>
-                </v-col>
-            </v-row>
+
         </v-card-title>
-        <v-card-text class="py-1 px-0">
-            <v-row class="m-1">
-                <v-row>
-                    <v-col class="col-md-3 col-lg-3">
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text class="pa-0">
+            <v-row class="pa-3">
+                    <v-col cols="6" sm="6" md="3" >
                         <v-text-field dense outlined
                             v-model="form.NroHistoria"
-                            label="N° Historia"
+                            label="N° Historia" clearable
                             hide-details="auto"
                             @input="inputNroHistoria"
                             @keyup.enter="getData()"
                         />
                     </v-col>
-                    <v-col class="col-md-3 col-lg-3">
+                    <v-col cols="6" sm="6" md="3" >
                         <v-text-field dense outlined
                             v-model="form.NroArchivo"
-                            label="N° Archivo"
+                            label="N° Archivo" clearable
                             hide-details="auto"
                             @input="inputNroArchivo"
                             @keyup.enter="getData()"
                         />
                     </v-col>
-                    <v-col class="col-md-4 col-lg-4">
-                        <CBuscadorPaciente @selected="selected" @input="handleInput" ref="buscadorPaciente" />
+                    <v-col cols="9" sm="9" md="4" >
+                        <CBuscadorPaciente @selected="selected" @input="handleInput" ref="buscadorPaciente" clearable />
                     </v-col>
-                    <v-col class="col-md-2 col-lg-2">
-                        <v-btn
-                            depressed
-                            color="primary"
-                            @click="getData()"
-                            >
-                            Buscar
-                        </v-btn>
+                    <v-col cols="3" sm="2" md="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
-                </v-row>                   
             </v-row>
-            <v-row class="p-1">
+            <v-row class="pa-3">
                 <v-col cols="12" sm="12" class="pt-0">
                     <v-card outlined :loading="loading">
                         <v-card-subtitle class="d-flex py-2">
@@ -53,56 +44,56 @@
                         <v-divider class="my-0"></v-divider>
                         <v-card-text>
                             <v-row>
-                                <v-col cols="5" class="pb-0 pr-0">
-                                    <v-text-field dense outlined
+                                <v-col cols="12" sm="8" md="8" >
+                                    <v-text-field dense outlined clearable
                                                 label="Paciente"
                                                 :readonly="true"
                                                 v-model="Paciente.ApellidosNombre"
                                                 hide-details="auto"
                                     />
                                 </v-col>
-                                <v-col cols="3" class="pb-0 pr-0">
-                                    <v-text-field dense outlined
-                                                label="Fecha Nac."
+                                <v-col cols="6" sm="4" md="4" >
+                                    <v-text-field dense outlined clearable
+                                                label="Fecha Nacimiento"
                                                 :readonly="true"
                                                 v-model="Paciente.FechaNacimiento"
                                                 hide-details="auto"
                                     />
                                 </v-col>
-                                <v-col cols="2" class="pb-0 pr-0">
-                                    <v-text-field dense outlined
-                                                label="Nro Documento"
+                                <v-col cols="6" sm="3" md="3" >
+                                    <v-text-field dense outlined clearable
+                                                label="N° Documento"
                                                 :readonly="true"
                                                 v-model="Paciente.NroDocumento"
                                                 hide-details="auto"
                                     />
                                 </v-col>
-                                <v-col cols="2" class="pb-0">
-                                    <v-text-field dense outlined
+                                <v-col cols="6" sm="3" md="3" >
+                                    <v-text-field dense outlined clearable
                                                 label="Edad"
                                                 v-model="Paciente.Edad"
                                                 :readonly="true"
                                                 hide-details="auto"
                                     />
                                 </v-col>
-                                
-                                <v-col cols="2" class="pb-0 pr-0">
-                                    <v-text-field dense outlined
+
+                                <v-col cols="6" sm="3" md="3" >
+                                    <v-text-field dense outlined clearable
                                                 label="Sexo"
                                                 :readonly="true"
                                                 v-model="Paciente.Sexo"
                                                 hide-details="auto"
                                     />
                                 </v-col>
-                                <v-col cols="2" class="pb-0 pr-0">
-                                    <v-text-field dense outlined
-                                                label="Nro Archivo"
+                                <v-col cols="6" sm="3" md="3" >
+                                    <v-text-field dense outlined clearable
+                                                label="N° Archivo"
                                                 :readonly="true"
                                                 v-model="Paciente.NroArchivo"
                                                 hide-details="auto"
                                     />
                                 </v-col>
-                                
+
                                 <!--v-col cols="12" class="pb-0">
                                     <v-text-field dense outlined
                                                 label="N Padres"
@@ -112,17 +103,17 @@
                                     />
                                 </v-col-->
 
-                                <v-col cols="2" class="pb-0 pr-0">
-                                    <v-text-field dense outlined
-                                                label="Telefono"
+                                <v-col cols="6" sm="4" md="4" >
+                                    <v-text-field dense outlined clearable
+                                                label="Teléfono"
                                                 :readonly="true"
                                                 v-model="Paciente.Telefono"
                                                 hide-details="auto"
                                     />
                                 </v-col>
 
-                                <v-col cols="6" class="pb-0">
-                                    <v-text-field dense outlined
+                                <v-col cols="12" sm="8" md="8" >
+                                    <v-text-field dense outlined clearable
                                                 label="Domicilio"
                                                 :readonly="true"
                                                 v-model="Paciente.Domicilio"
@@ -146,10 +137,10 @@
                                                 hide-details="auto"
                                     />
                                 </v-col-->
-                                <v-col cols="12">
+                                <v-col cols="12" sm="12" md="12" >
                                     <v-textarea
                                         :readonly="true"
-                                        solo
+                                        clearable outlined
                                         rows="2"
                                         name="input-7-4"
                                         v-model="Paciente.Alergias"
@@ -157,13 +148,13 @@
                                         hide-details="auto"
                                     ></v-textarea>
                                 </v-col>
-                                
+
                             </v-row>
                         </v-card-text>
                     </v-card>
                     </v-col>
             </v-row>
-            <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" :items="atenciones"  class="mb-2"
+            <v-data-table dense disable-sort v-if="atenciones.length>0" :headers="headersAtenciones" :items="atenciones"  class="mb-2"
                 mobile-breakpoint="0" :items-per-page="10" density="compact" >
                 <template v-slot:[`item.CitaMotivo`]="{ item }">
                     <v-tooltip top>
@@ -178,7 +169,7 @@
                 <template v-slot:[`item.actions`]="{ item }">
                     <template>
                         <v-btn icon small @click="viewHistoria(item)" v-if="viewIcon(item)/*item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)*/" >
-                            <v-icon small>mdi-file-eye</v-icon>
+                            <v-icon color="success" small>mdi-eye</v-icon>
                         </v-btn>
                         <!--v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })" v-if="$canItem('EstadoCuenta', 'Modificar')">
                             <v-icon small>mdi-file-table-box</v-icon>
@@ -231,7 +222,7 @@ export default {
             },
 
             headers: [
-                
+
                 { text: "Apellido Paterno", value: "ApellidoPaterno" },
                 { text: "Apellido Materno", value: "ApellidoMaterno" },
                 { text: "Nombres", value: "Nombres" },
@@ -251,7 +242,7 @@ export default {
                 //{ text: "Motivo", value: "CitaMotivo" },
                 { text: "Dx Ingreso", value: "DiagnosticoIngreso" },
                 { text: "Médico", value: "MedicoIngreso" },
-                { text: "", value: "actions", width: 100, align: "center" },
+                { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
 
             atenciones: [],
@@ -283,7 +274,7 @@ export default {
 
     limpiarPaciente(){
         Object.keys(this.Paciente).forEach(attr => {
-            this.Paciente[attr] = ""; 
+            this.Paciente[attr] = "";
         });
     },
 
@@ -296,7 +287,7 @@ export default {
         }
         return truncatedText;
     },
-    
+
     selected(pacienteId){
         this.form.NroHistoria = null
         this.form.NroArchivo = null
@@ -315,7 +306,7 @@ export default {
         }else if([2,4].includes(item.IdTipoServicio)){
             window.open(`/emergencia/atenciones/${item.IdAtencion}/historiaAll`, '_blank')
         }
-        
+
     },
 
     viewIcon(item){
@@ -340,16 +331,16 @@ export default {
             }else{
                 this.$toast('info',`Sin resultados`)
                 //this.clear()
-            } 
-            
-            
+            }
+
+
         } catch (error) {
             this.$toast('error',error)
         } finally{
             this.loading = false;
         }
     }
-   
+
   },
 }
 

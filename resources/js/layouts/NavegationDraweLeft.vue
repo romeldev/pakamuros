@@ -1,5 +1,5 @@
 <template>
-  <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71; " v-model="drawerLeft"
+  <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71;" v-model="drawerLeft"
     :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
     <v-list-item class="drawer-header"
       style="background-color: #124A71; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center;">
@@ -32,7 +32,7 @@
             <v-list-item-title :style="{
               color: isActiveGroup(grupo) ? '#fff' : '#fff', fontFamily: 'Roboto, sans-serif', fontSize: '1rem' // Cyan claro cuando está activo, blanco cuando está inactivo
             }" class="v-list-item-title">
-              {{ grupo.title }}
+              {{ grupo.title }} <!--Tutilo del modulo-->
             </v-list-item-title>
           </v-list-item-content>
         </template>
@@ -52,7 +52,7 @@
             <v-list-item-title :style="{
               color: isActive(item) ? '#00ffff' : '#ffffff'
             }" class="v-list-item-title">
-              {{ item.title }}
+              {{ item.title }} <!-- Titulos de Submodulos -->
             </v-list-item-title>
           </v-list-item-content>
         </v-list-item>

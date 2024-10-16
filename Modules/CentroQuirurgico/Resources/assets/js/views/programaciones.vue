@@ -1,5 +1,5 @@
 <template>
-    <Programacion class="ma-3" />
+    <Programacion/>
 </template>
 
 <script>

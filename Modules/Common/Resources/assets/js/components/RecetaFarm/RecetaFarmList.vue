@@ -52,17 +52,17 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
                                 <v-list-item-title>
-                                    <v-icon left>mdi-eye</v-icon>
+                                    <v-icon small left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <!-- Solo se puede modificar si el estado esta en Registrado = 1 -->
+                            <!-- Solo se puede actualizar si el estado esta en Registrado = 1 -->
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-pencil</v-icon>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
@@ -72,16 +72,17 @@
                                     Ticket
                                 </v-list-item-title>
                             </v-list-item> -->
-                            <v-list-item @click="generaPrescripcion(item)">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-book-open-outline</v-icon>
-                                    Prescripción
-                                </v-list-item-title>
-                            </v-list-item>
+
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
                                 <v-list-item-title class="error--text">
-                                    <v-icon left color="error">mdi-delete</v-icon>
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
                                     Eliminar
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="generaPrescripcion(item)">
+                                <v-list-item-title class="purple--text">
+                                    <v-icon small class="purple--text" left>mdi-book-open-outline</v-icon>
+                                    Prescripción
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -131,11 +132,11 @@ export default {
             }),
 
             headers: [
-                { text: 'Codigo', value: 'IdReceta' },
+                { text: 'Código', value: 'IdReceta' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Punto', value: 'PuntoCarga' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Punto Carga', value: 'PuntoCarga' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             // items: [],

@@ -19,7 +19,7 @@
                 <!-- IdColegioHis -->
                 <v-col cols="12" sm="6">
                     <v-select dense outlined
-                        :items="colegios"
+                        :items="colegios"clearable
                         label="Colegio Prof. (HIS)"
                         v-model="form.Medico.IdColegioHis"
                         hide-details="auto"
@@ -31,7 +31,7 @@
                 <!-- Colegiatura -->
                 <v-col cols="12" sm="3">
                     <v-text-field dense outlined
-                        label="Colegiatura"
+                        label="Colegiatura"clearable
                         v-model="form.Medico.Colegiatura"
                         hide-details="auto"
                         :error="form.errors.has('Medico.Colegiatura')"
@@ -42,7 +42,7 @@
                 <!-- LoteHis -->
                 <v-col cols="12" sm="3">
                     <v-text-field dense outlined
-                        label="Lote (HIS)"
+                        label="Lote (HIS)"clearable
                         v-model="form.Medico.LoteHis"
                         hide-details="auto"
                         :error="form.errors.has('Medico.LoteHis')"
@@ -65,7 +65,7 @@
                 <!-- Rne -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="RNE"
+                        label="RNE"clearable
                         v-model="form.Medico.Rne"
                         hide-details="auto"
                         :error="form.errors.has('Medico.Rne')"
@@ -84,7 +84,7 @@
                         :readonly="readonly"
                     ></v-checkbox>
                 </v-col> -->
-                
+
                 <!-- Especialidades -->
                 <v-col cols="12">
                     <MedicoEspecialidades

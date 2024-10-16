@@ -68,7 +68,7 @@
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="removeItem(item, index )" icon small>
-                        <v-icon small>mdi-delete</v-icon>
+                        <v-icon color="error" small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -96,11 +96,11 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'CIE', value: 'CodigoDiagnostico' },
-                { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'CIE', value: 'CodigoDiagnostico', align: 'center' },
+                { text: 'Descripción', value: 'Diagnostico' },
                 { text: 'Tipo', value: 'IdSubclasificacionDx', align: 'center', width: 120 },
                 { text: 'Orden', value: 'IdOrdenDx', align: 'center', width: 120 },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },

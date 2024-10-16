@@ -1,37 +1,32 @@
 <template>
     <v-card outlined>
         <v-card-title class="d-flex py-2">
-            <v-row>
-                <v-col cols="12" class="d-flex">
-                    <v-icon left>{{ icon }}</v-icon>{{ title }}
-                    <v-spacer></v-spacer>
-                    <v-btn color="primary" small rounded @click="clickCrud()">
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
+            <v-icon left>{{ icon }}</v-icon>
+                    <b class="mt-1">{{ title }}</b>
+                    <v-btn small icon color="primary" class="ml-3"
+                        @click="clickCrud()">
+                        <v-icon>mdi-plus</v-icon>
                     </v-btn>
-                    <!-- <condicion-form
-                        v-if="dialog"
-                        :dialog.sync="dialog"
-                        @submited="updateItem"
-                    /> -->
-                </v-col>
-            </v-row>
         </v-card-title>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text class="pa-0">
 
-      <v-card-text class="px-0 py-0">
-
-        <v-row class="pa-3">
-                <v-col cols="12" sm="4">
+            <v-row class="pa-3">
+                <v-col cols="9" md="4" sm="6">
                     <v-text-field dense outlined
-                        label="Descripcion"
+                        label="Descripción"
                         v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
+
+                <v-col cols="3" sm="2" md="2" class="text-left">
+                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
             </v-row>
 
-        <v-data-table
+        <v-data-table dense
         :headers="headers"
         :items="items"
 
@@ -58,20 +53,23 @@
                         </template>
 
                         <v-list dense>
-                            <!-- <v-list-item @click="clickCrud('show', item )">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item> -->
-                            <!-- <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Servicios', 'Consultar')">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item> -->
                             <v-list-item @click="clickCrud('show', item, index)">
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index)">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index)">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -81,11 +79,11 @@
 
 
       <v-card-actions>
-        <div style="width: 180px">
+        <div style="width: 120px">
           <v-select dense outlined
             v-model="itemsPerPage"
             :items="[10, 25, 50, 100]"
-            label="Registros por pagina"
+            label="Items por pagina"
             hide-details="auto"
             @change="getData()"
           ></v-select>
@@ -112,7 +110,7 @@
       headers: [
         { text: 'Id', value: 'IdEstadoComprobante' },
         { text: 'Descripción', value: 'Descripcion' },
-        { text: 'Operaciones', value: 'actions', width: 100, align: 'center' },
+        { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
       ],
       form: new Form({
         // id: null,

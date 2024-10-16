@@ -103,7 +103,7 @@
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('AtencionesTriaje', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title>Actualizar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('AtencionesTriaje', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>
@@ -180,7 +180,7 @@ export default {
     },
 
     mounted() {
-        this.getData()  
+        this.getData()
     },
 
     methods: {

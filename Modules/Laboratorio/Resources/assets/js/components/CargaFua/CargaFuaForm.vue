@@ -2,26 +2,27 @@
     <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon left v-if="icon">{{ icon }}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row class="pt-3">
-                    <v-col class="flex" md="6">
+                <v-row>
+                    <v-col cols="4" sm="4" md="4">
                         <v-text-field dense outlined
                             type="search"
-                            label="Codigo"
+                            label="ID"
                             v-model="form.IdExamenPlantilla"
                             hide-details
                             readonly
                            >
                         </v-text-field>
                     </v-col>
-                    <v-col class="flex" md="6">
+                    <v-col cols="8" sm="8" md="8">
                         <v-text-field dense outlined
                             type="search"
                             label="Codigo"
@@ -31,7 +32,7 @@
                            >
                         </v-text-field>
                     </v-col>
-                    <v-col class="flex" md="12">
+                    <v-col cols="12" sm="12" md="12">
                         <v-text-field  dense outlined
                             type="search"
                             label="Examen"
@@ -44,13 +45,13 @@
                 </v-row>
                 <v-divider></v-divider>
                 <v-row>
-                    <v-col class="d-flex" cols="6" md="6">
+                    <v-col cols="8" sm="8" md="8">
                         <v-autocomplete :loading="loading" :items="meta.pruebaOptions" label="Selecciona Prueba" hide-details="auto"
                         v-model="form.IdPruebaPlantilla" dense outlined clearable :error="form.errors.has('IdPruebaPlantilla')"
                         :error-messages="form.errors.get('IdPruebaPlantilla')" >
                         </v-autocomplete>
                     </v-col>
-                    <v-col class="d-flex" cols="6" md="6">
+                    <v-col cols="4" sm="4" md="4">
                         <v-text-field
                             dense outlined clearable
                             :loading="loading"
@@ -64,9 +65,9 @@
                         >
                         </v-text-field>
                     </v-col>
-                    <v-col class="d-flex" cols="6" md="6">
+                    <v-col cols="6" sm="6" md="6">
                         <v-checkbox dense outlined clearable
-                            :loading="loading"
+                            :loading="loading" class="custom-checkbox"
                             v-model="form.MuestraResultado"
                             hide-details="auto"
                             label="Muestra Resultado"
@@ -74,9 +75,9 @@
                             :error-messages="form.errors.get('MuestraResultado')" >
                         </v-checkbox>
                     </v-col>
-                    <v-col class="d-flex" cols="6" md="3">
+                    <v-col cols="3" sm="3" md="3">
                         <v-checkbox dense outlined clearable
-                            :loading="loading"
+                            :loading="loading" class="custom-checkbox"
                             v-model="form.Estado"
                             hide-details="auto"
                             label="Estado"
@@ -84,15 +85,15 @@
                             :error-messages="form.errors.get('Estado')" >
                         </v-checkbox>
                     </v-col>
-                    <v-col class="d-flex" cols="6" md="3">
-                        <v-btn dense outlined
+                    <v-col cols="3" sm="3" md="3" class="d-flex align-center justify-center">
+                        <v-btn dense small
                             rounded
                             :loading="saving"
                             :disabled="loadingForm"
                             hide-details="auto"
                             color="primary"
                             @click="onSubmit('create',null)"
-                            >Agregar
+                            ><v-icon small>mdi-plus</v-icon>Agregar
                         </v-btn>
                     </v-col>
                 </v-row>
@@ -118,12 +119,12 @@
 
                     <template v-slot:[`item.Estado`]="{item}" >
                         <template v-if="item.Estado">
-                            <v-icon :color="item.Estado ? 'success' : 'danger'">mdi-check</v-icon>
+                            <v-icon :color="item.Estado ? 'success' : 'danger'" small>mdi-check</v-icon>
                         </template>
                     </template>
                     <template v-slot:[`item.actions`]="{item}" >
                         <v-btn small icon>
-                            <v-icon @click="onSubmit('delete',item)" small>mdi-delete-outline</v-icon>
+                            <v-icon @click="onSubmit('delete',item)" color="error" small>mdi-delete</v-icon>
                         </v-btn>
                     </template>
                 </v-data-table>
@@ -158,7 +159,7 @@ export default {
     data() {
         return {
             icon: "mdi-cogs",
-            title: "Gestión - carga FUA",
+            title: "Carga FUA",
             dialog: false,
             saving: false,
             loading: false,
@@ -180,13 +181,13 @@ export default {
                 pruebaOptions:[],
             },
             headers:[
-                { text: "ID", value: "IdCargaFua" },
+                { text: "ID", value: "IdCargaFua", align: "center"},
                 { text: "Examen", value: "ExamenPlantilla.Descripcion" },
                 { text: "Prueba", value: "PruebaPlantilla.Descripcion" },
-                { text: "Orden", value: "OrdenFua" },
+                { text: "Orden", value: "OrdenFua", align: "center" },
                 { text: "Muestra Resultado", value: "MuestraResultado" },
-                { text: "Estado", value: "Estado" },
-                { text: "Operaciones", value: "actions", width: 100, align: "center" },
+                { text: "Estado", value: "Estado", align: "center" },
+                { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
             items: [],
             page: 1,
@@ -305,3 +306,11 @@ export default {
     },
 };
 </script>
+
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        /* padding-bottom: 0 !important; */
+
+        margin-bottom: 0px !important;
+    }
+</style>

@@ -15,7 +15,7 @@
             <template v-for="(item, key) in citasInCupos">
                 <v-menu offset-x max-width="15rem" @input="getDate()">
                     <template v-slot:activator="{ on, attrs }">
-                        <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : (item?.Ocupado == '1' ? '#FFB74D' :'#B2EDB2')" v-bind="attrs"
+                        <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#baa9f5' : (item?.Ocupado == '1' ? '#FFB74D' :'#B2EDB2')" v-bind="attrs"
                             v-on="on">
                             <v-row no-gutters class="pa-1">
                                 <v-col cols="12">
@@ -219,7 +219,7 @@ export default {
     created() {
         this.citaSocket()
         this.cupoSocket()
-        
+
     },
     beforeDestroy() {
         Echo.leave("cita");
@@ -253,7 +253,7 @@ export default {
                     if(indexDelete >= 0)this.citas.splice(indexDelete, 1)
                 }
                 this.$emit('updateCupo',data.cita, data.action)
-            }  
+            }
         },
         cupoSocket() {
             Echo.private('cupo').listen(".cupo", (e) => {
@@ -275,9 +275,9 @@ export default {
                     index >= 0 ? this.citas.splice(index, 1) : ''
                     // eliminamos cupo de la lista de cupos
                     const index2 = this.ocupados.findIndex(x => x.IdProgramacion==data.IdProgramacion && x.Fecha==this.$moment(data.Fecha).format('YYYY-MM-DD') && x.HoraInicio==data.HoraInicio && x.HoraFin==data.HoraFin)
-                    index2 >= 0 ? this.ocupados.splice(index2, 1) : ''                    
+                    index2 >= 0 ? this.ocupados.splice(index2, 1) : ''
                 }
-            }   
+            }
         },
 
         goTicket(item) {
@@ -285,16 +285,16 @@ export default {
         },
 
         async clickCrud(action, item, ocupado) {
-            // registro cupo y lanzo websocket  
+            // registro cupo y lanzo websocket
             if ((action=='create' || action=='transfer') && ocupado != 1 && !item.EsCitaAdicional) {
-                
+
                 if(!await this.lanzarEvento(item,'abrir'))return
                 if (action=='transfer'){
                     await this.$refs.BuscarCita.open(this.programacion, item);
                     return
                 }
             }
-         
+
 
             this.$refs.AdmisionForm.open({ action: action, item: item})
         },
@@ -330,7 +330,7 @@ export default {
         async lanzarEvento(item,action){
             try {
                 const data = await axios.post(`/externa/admisiones/evento/message`,{
-                    ...item, 'action':action 
+                    ...item, 'action':action
                 })
                 if(data.data.message){
                     return true
@@ -338,13 +338,13 @@ export default {
                     this.$toast('info', 'Cupo Ocupado!!')
                     return false
                 }
-                
+
             } catch (error) {
                 console.error(error)
                 this.$toast("error", error.message);
                 if (error.response && error.response.status == 419) {
                     window.location.reload(true);
-                }           
+                }
                 //return false
             }
         },
@@ -376,7 +376,7 @@ export default {
             } finally {
                 this.loadingItems = false
             }
-            
+
         },
 
         async cuposOcupados(IdProgramacion){

@@ -16,7 +16,7 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-         
+
                 <v-col cols="12" sm="4">
                     <v-select dense outlined clearable
                         :items="tiposServicios"
@@ -80,7 +80,7 @@
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Servicios', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title>Actualizar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Servicios', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>
@@ -159,7 +159,7 @@ export default {
     computed: {
         _headers() {
             if(this.form.IdTipoFinanciamiento){
-                return this.headers 
+                return this.headers
             } else {
                 return this.headers.filter(x => x.value != 'Precio')
             }

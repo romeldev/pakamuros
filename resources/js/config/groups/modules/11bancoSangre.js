@@ -6,7 +6,7 @@ export default {
     items: [
         {
             // icon: "img-consentimiento",
-            icon: "mdi-handshake",
+            icon: "mdi-hand-coin",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Selección de Donante",

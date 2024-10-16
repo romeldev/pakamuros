@@ -5,7 +5,7 @@
             <v-row>
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="1"
+                        rows="1" clearable
                         label="General"
                         v-model="form.EFGeneral"
                         hide-details="auto"
@@ -15,7 +15,7 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="1"
+                        rows="1" clearable
                         label="Respiratorio"
                         v-model="form.EFRespiratorio"
                         hide-details="auto"
@@ -25,7 +25,7 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="1"
+                        rows="1" clearable
                         label="Cardiovascular"
                         v-model="form.EFCardiovascular"
                         hide-details="auto"
@@ -35,7 +35,7 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="1"
+                        rows="1" clearable
                         label="Abdomen"
                         v-model="form.EFAbdomen"
                         hide-details="auto"
@@ -45,8 +45,8 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="1"
-                        label="Neurologico"
+                        rows="1" clearable
+                        label="Neurológico"
                         v-model="form.EFNeurologico"
                         hide-details="auto"
                         :error="form.errors.has('EFNeurologico')"
@@ -55,7 +55,7 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="1"
+                        rows="1" clearable
                         label="Genitourinario"
                         v-model="form.EFGenitourinario"
                         hide-details="auto"
@@ -65,7 +65,7 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="1"
+                        rows="1" clearable
                         label="Locomotor"
                         v-model="form.EFLocomotor"
                         hide-details="auto"
@@ -75,7 +75,7 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="1"
+                        rows="1" clearable
                         label="Otros"
                         v-model="form.Otros"
                         hide-details="auto"
@@ -96,7 +96,7 @@ export default {
 
     data() {
         return {
-            title: 'EXAMEN FISICO'
+            title: 'EXAMEN FÍSICO'
         }
     }
 }

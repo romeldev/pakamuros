@@ -6,14 +6,14 @@
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
-                    <v-icon>mdi-close</v-icon>
+                    <v-icon color="red">mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- FechaSolicitud -->
                     <v-col cols="12">
-                        <v-text-field dense outlined type="datetime-local" label="Fecha Solicitud"
+                        <v-text-field dense outlined type="datetime-local" label="Fecha Solicitud" clearable
                             v-model="form.FechaSolicitud" hide-details="auto" :error="form.errors.has('FechaSolicitud')"
                             :error-messages="form.errors.get('FechaSolicitud')"></v-text-field>
                     </v-col>
@@ -21,7 +21,7 @@
                     <!-- IdEspecialidadSolicitada -->
                     <v-col cols="12">
                         <v-autocomplete dense outlined :items="especialidades" label="Especialidad Solicitada"
-                            v-model="form.IdEspecialidadSolicitada" hide-details="auto"
+                            v-model="form.IdEspecialidadSolicitada" hide-details="auto" clearable
                             :error="form.errors.has('IdEspecialidadSolicitada')"
                             :error-messages="form.errors.get('IdEspecialidadSolicitada')"></v-autocomplete>
                     </v-col>
@@ -29,7 +29,7 @@
                     <!-- IdMotivoInterconsulta -->
                     <v-col cols="12">
                         <v-select dense outlined :items="meta.motivosInterconsulta" label="Motivo de Interconsulta"
-                            v-model="form.IdMotivoInterconsulta" hide-details="auto"
+                            v-model="form.IdMotivoInterconsulta" hide-details="auto" clearable
                             :error="form.errors.has('IdMotivoInterconsulta')"
                             :error-messages="form.errors.get('IdMotivoInterconsulta')"></v-select>
                     </v-col>
@@ -37,7 +37,7 @@
                     <!-- Resumen -->
                     <v-col cols="12">
                         <v-textarea dense rows="3" outlined label="Resumen" v-model="form.Resumen" hide-details="auto"
-                            :error="form.errors.has('Resumen')"
+                            :error="form.errors.has('Resumen')" clearable
                             :error-messages="form.errors.get('Resumen')"></v-textarea>
                     </v-col>
 
@@ -46,7 +46,7 @@
                             <v-card-text>
                                 <v-select dense outlined :items="diagnosticos" item-value="IdDiagnostico"
                                     :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" placeholder="Buscar"
-                                    hide-details="auto" return-object ref="SelectDx"
+                                    hide-details="auto" return-object ref="SelectDx" clearable
                                     @change="hanldeSelectDx"></v-select>
                             </v-card-text>
 
@@ -54,7 +54,7 @@
                                 disable-filtering disable-pagination disable-sort hide-default-footer>
                                 <template v-slot:[`item.actions`]="{ item, index }">
                                     <v-btn @click="removeDx(item, index)" icon small>
-                                        <v-icon small>mdi-delete</v-icon>
+                                        <v-icon small color="red">mdi-delete</v-icon>
                                     </v-btn>
                                 </template>
                             </v-data-table>
@@ -68,13 +68,13 @@
             <v-card-actions>
                 <v-spacer />
                 <v-btn text color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
-                    Agregar
+                    Crear
                 </v-btn>
                 <v-btn text color="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
-                    Modificar
+                    Editar
                 </v-btn>
                 <v-btn text color="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
-                    Remover
+                    Eliminar
                 </v-btn>
             </v-card-actions>
         </v-card>

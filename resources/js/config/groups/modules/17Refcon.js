@@ -14,7 +14,7 @@ export default {
         {
             // icon: "mdi-cloud-arrow-right",
             // icon: "mdi-checkbox-blank-circle-outline",
-            icon: "mdi-check-bold",
+            icon: "mdi-arrow-top-right-bottom-left-bold",
             title: "Contrareferencias",
             to: { name: "refcon.contrareferencias" },
             clave: "Contrareferencias",

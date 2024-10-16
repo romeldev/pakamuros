@@ -11,7 +11,7 @@
             <v-card>
                 <v-card-title>
                     <v-text-field dense solo class="select-prepend" type="search" autofocus ref="search"
-                        placeholder="Buscar" v-model="form.search" @keydown.stop="onKeyDown" @keyup.enter="getData()"
+                        LABEL="Buscar" v-model="form.search" @keydown.stop="onKeyDown" @keyup.enter="getData()"
                         hide-details="auto" :error="form.errors.has('search')"
                         :error-messages="form.errors.get('search')">
                         <template #prepend>
@@ -155,16 +155,16 @@ export default {
         productoHeaders() {
             if (this.IdPuntoCarga == 5) {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
+                    { value: 'Codigo', text: 'Código' },
+                    { value: 'Nombre', text: 'Descripción' },
                     { value: 'SaldoFarm', text: 'Stock Farm', align: 'right' },
                     { value: 'StockGeneral', text: 'Stock General', align: 'right' },
                     { value: 'Precio', text: 'Precio', align: 'right' },
                 ]
             } else {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
+                    { value: 'Codigo', text: 'Código' },
+                    { value: 'Nombre', text: 'Descripción' },
                     { value: 'Precio', text: 'Precio', align: 'right' },
                 ]
             }
@@ -172,8 +172,8 @@ export default {
 
         paqueteHeaders() {
             return [
-                { value: 'Codigo', text: 'Codigo' },
-                { value: 'Descripcion', text: 'Descripcion' },
+                { value: 'Codigo', text: 'Código' },
+                { value: 'Descripcion', text: 'Descripción' },
                 { value: 'Precio', text: 'PrecioTotal', align: 'right' },
             ]
         },

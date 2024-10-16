@@ -11,7 +11,7 @@
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
-                    <v-icon>mdi-close</v-icon>
+                    <v-icon color="red">mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
@@ -43,7 +43,7 @@
 
                             <!-- FechaRespuesta -->
                             <v-col cols="12">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="datetime-local"
                                     label="Fecha Respuesta"
                                     v-model="form.FechaRespuesta"
@@ -56,7 +56,7 @@
 
                             <!-- IdMedicoSolicitado -->
                             <v-col cols="12">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     label="Medico"
                                     v-model="form.MedicoSolicitado"
                                     hide-details="auto"
@@ -76,7 +76,7 @@
 
                             <!-- IdTipoInterconsulta -->
                             <v-col cols="12" sm="6">
-                                <v-select dense outlined
+                                <v-select dense outlined clearable
                                     :items="meta.tiposInterconsulta"
                                     label="Tipo"
                                     v-model="form.IdTipoInterconsulta"
@@ -87,7 +87,7 @@
                             </v-col>
                             <!-- Estado -->
                             <v-col cols="12" sm="6">
-                                <v-select dense outlined
+                                <v-select dense outlined clearable
                                     :items="meta.estadosInterconsulta"
                                     label="Estado"
                                     v-model="form.Estado"
@@ -103,7 +103,7 @@
                         <v-row>
                             <!-- Hallazgos -->
                             <v-col cols="12">
-                                <v-textarea dense rows="3" outlined
+                                <v-textarea dense rows="3" outlined clearable
                                     label="Hallazgos"
                                     v-model="form.Hallazgos"
                                     hide-details="auto"
@@ -114,7 +114,7 @@
 
                             <!-- Sugerencias -->
                             <v-col cols="12">
-                                <v-textarea dense rows="3" outlined
+                                <v-textarea dense rows="3" outlined clearable
                                     label="Sugerencias"
                                     v-model="form.Sugerencias"
                                     hide-details="auto"

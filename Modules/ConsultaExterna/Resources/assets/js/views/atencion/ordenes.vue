@@ -1,7 +1,7 @@
 <template>
     <v-row>
         <!-- Recetas -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <Recetas ref="Recetas"
                 :readonly="readonly"
                 :atencion="atencion"
@@ -14,7 +14,7 @@
             />
         </v-col>
         <!-- ApoyoDx -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <ApoyoDx ref="ApoyoDx"
                 :readonly="readonly"
                 :atencion="atencion"
@@ -24,7 +24,7 @@
                 :items="recetasServ"
             />
         </v-col>
-        <!-- SolicitudesProcedimientos -->
+        <!-- SolicitudesProcedimientos
         <v-col cols="12">
             <v-card outlined>
                 <v-card-subtitle class="warning--text py-2">
@@ -35,16 +35,16 @@
                     Esta opción ya no se encuentra disponible. Usar la opcion de "SOLICITUDES - APOYO DX Y PROCEDIMIENTOS"
                 </v-card-text>
             </v-card>
-            <!-- <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
+             <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
                 :readonly="readonly"
                 :IdCuenta="atencion.IdCuenta"
                 :diagnosticos="diagnosticos"
                 :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                 :IdPuntoCarga="atencion.IdPuntoCargaSI"
                 :items="solicitudesProcedimientos"
-            /> -->
+            />
         </v-col>
-        <!-- OrdenTerapias -->
+        OrdenTerapias -->
         <v-col cols="12">
             <OrdenTerapias ref="OrdenTerapias"
                 :readonly="readonly"

@@ -23,12 +23,13 @@
                 />
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="closeForm()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="py-0">
-                <v-data-table
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-data-table dense
                     :headers="headers"
                     :items="form.Detalles"
                     hide-default-footer
@@ -82,7 +83,8 @@
                             }"
                             placeholder="..."
                             :disabled="readonly"
-                        />
+                        >
+                        </textarea>
                     </template>
 
                     <!-- Actions -->
@@ -92,7 +94,7 @@
                         </v-btn>
 
                         <v-btn icon small tabindex="-1" v-if="[2, 3].includes(form.IdEstado)" title="Resultado" @click="openResultado(item)">
-                            <v-icon small>mdi-folder-text-outline</v-icon>
+                            <v-icon color="red" small>mdi-image</v-icon>
                         </v-btn>
 
                     </template>
@@ -102,8 +104,8 @@
                 <v-btn
                     @click="generateTicket()"
                     v-if="form.IdReceta"
-                    text
-                    color="info"
+
+                    color="primary"
                 >
                     <v-icon left>mdi-printer</v-icon>
                     Ticket
@@ -119,7 +121,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"

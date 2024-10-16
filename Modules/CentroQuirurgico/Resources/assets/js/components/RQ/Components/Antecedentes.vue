@@ -10,7 +10,7 @@
                     <v-row>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="2"
-                                label="Quirúrgicos"
+                                label="Quirúrgicos" clearable
                                 v-model="form.Antecedentes.Quirurgicos"
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Quirurgicos')"
@@ -20,7 +20,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="2"
-                                label="Patológicos"
+                                label="Patológicos" clearable
                                 v-model="form.Antecedentes.Patologicos"
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Patologicos')"
@@ -30,7 +30,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="2"
-                                label="Obstétricos"
+                                label="Obstétricos" clearable
                                 v-model="form.Antecedentes.Obstetricos"
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Obstetricos')"
@@ -44,7 +44,7 @@
                     <v-row>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="2"
-                                label="Alergicos"
+                                label="Alergicos" clearable
                                 v-model="form.Antecedentes.Alergicos"
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Alergicos')"
@@ -54,7 +54,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="2"
-                                label="Familiares"
+                                label="Familiares" clearable
                                 v-model="form.Antecedentes.Familiares"
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Familiares')"
@@ -64,7 +64,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="2"
-                                label="Antecedentes.Otros"
+                                label="Otros Antecedentes" clearable
                                 v-model="form.Antecedentes.Otros"
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Otros')"

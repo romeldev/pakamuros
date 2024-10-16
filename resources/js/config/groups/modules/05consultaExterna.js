@@ -4,13 +4,21 @@ export default {
     clave: "KX",
     title: "Consulta Externa",
     items: [
+        // {
+        //     icon: "mdi-calendar",
+        //     // icon: "mdi-checkbox-blank-circle-outline",
+        //     // icon: "mdi-check-bold",
+        //     title: "Citas A Admision",
+        //     to: {name: "externa.citas"},
+        //     clave: "AdmisionCE",
+        // },
         {
-            icon: "mdi-calendar",
+            icon: "mdi-stethoscope",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Citas",
-            to: {name: "externa.citas"},
-            clave: "AdmisionCE",
+            title: "Triajes",
+            to: {name: "ce.triajes"},
+            clave: "AtencionesTriaje",
         },
         {
             icon: "mdi-clipboard-account-outline",
@@ -26,13 +34,6 @@ export default {
         //     to: {name: "ce.odonto"},
         //     clave: "AtencionesCE",
         // },
-        {
-            icon: "mdi-heart-pulse",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Triajes",
-            to: {name: "ce.triajes"},
-            clave: "AtencionesTriaje",
-        },
+
     ],
 };

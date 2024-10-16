@@ -27,7 +27,7 @@
 
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon small @click="onSync(item)" :loading="synchronizing.includes(item.IdSyncCatalogo)"
-                        :color="needUpdate(item)? 'green': 'grey'"
+                        :color="needUpdate(item)? 'primary': 'grey'"
                         :disabled="!$canItem('SyncCatalogos', 'Modificar')"
                     >
                         <v-icon>
@@ -69,16 +69,16 @@ export default {
     data() {
         return {
             icon: 'mdi-database',
-            title: 'SYNC - CATALOGOS',
+            title: 'SYNC - CATÁLOGOS',
             catalogos: [],
             loading: false,
 
             headers: [
                 { text: 'ID', value: 'IdSyncCatalogo', width: 80 },
                 { text: 'Nombre', value: 'Nombre' },
-                { text: 'F.Consulta', value: 'FechaConsulta', width: 180, align: 'center' },
-                { text: 'F.Actualización', value: 'FechaActualizacion', width: 180, align: 'center' },
-                { text: 'F.Sincronizacion', value: 'FechaSincronizacion', width: 180, align: 'center' },
+                { text: 'F. Consulta', value: 'FechaConsulta', width: 180, align: 'center' },
+                { text: 'F. Actualización', value: 'FechaActualizacion', width: 180, align: 'center' },
+                { text: 'F. Sincronizacion', value: 'FechaSincronizacion', width: 180, align: 'center' },
                 { text: 'Sync', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -135,7 +135,7 @@ export default {
             } finally {
                 this.loading = false
             }
-            
+
         },
         async onSync(item) {
             try {
@@ -150,7 +150,7 @@ export default {
                 }else {
                     this.$toast('error', `Error al sincronizar el catalogo <b>${item.Nombre}<b>`)
                 }
-                
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', `Error al sincronizar el catalogo ${item.Nombre}`)

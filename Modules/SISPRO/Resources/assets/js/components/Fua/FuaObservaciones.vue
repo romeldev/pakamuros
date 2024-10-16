@@ -7,12 +7,12 @@
 
                 <v-spacer></v-spacer>
 
-                <v-btn icon @click="close">
+                <v-btn dark fab x-small color="error" @click="close">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-
-            <v-card-text class="pa-0">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
 
                 <v-row class="ma-3">
                     <v-col cols="12">
@@ -60,7 +60,7 @@
                         </template>
                         <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('edit', item)" v-if="$canItem('FuaObservaciones', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title>Actualizar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item)" v-if="$canItem('FuaObservaciones', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>

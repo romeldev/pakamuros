@@ -5,23 +5,6 @@ export default {
     title: "Farmacia",
     items: [
         {
-            icon: "mdi-auto-download",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Nota Ingreso Almacén",
-            to: { name: "farmacia.almacen.nota.ingreso" },
-            clave: "NI",
-        },
-
-        {
-            icon: "mdi-auto-upload",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Nota Salida Almacén",
-            to: { name: "farmacia.almacen.nota.salida" },
-            clave: "NS",
-        },
-        {
             // icon: "img-ventas",
             icon: "mdi-currency-usd",
             // icon: "mdi-checkbox-blank-circle-outline",
@@ -40,6 +23,23 @@ export default {
             clave: "IntervencionS",
         },
         {
+            icon: "mdi-auto-download",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Nota Ingreso Almacén",
+            to: { name: "farmacia.almacen.nota.ingreso" },
+            clave: "NI",
+        },
+
+        {
+            icon: "mdi-auto-upload",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Nota Salida Almacén",
+            to: { name: "farmacia.almacen.nota.salida" },
+            clave: "NS",
+        },
+        {
             icon: "mdi-clipboard-arrow-down-outline",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
@@ -56,29 +56,12 @@ export default {
             clave: "NSF",
         },
         {
-            icon: "mdi-clipboard-arrow-up-outline",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Inventario",
-            to: { name: "farmacia.inventario" },
-            clave: "NI",
-        },
-        {
             icon: "mdi-home-outline",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Dependencias Externas",
             to: { name: "farmacia.dependencia" },
             clave: "DependenciaExt",
-        },
-        {
-            // icon: "img-corazon",
-            icon: "mdi-hand-heart",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Despacho Donanciones",
-            to: { name: "farmacia.donacion" },
-            clave: "DespachoDonaciones",
         },
         {
             // icon: "img-farmacia",
@@ -88,6 +71,23 @@ export default {
             title: "Farmacias",
             to: { name: "farmacia" },
             clave: "FarmAlmacen",
+        },
+        {
+            icon: "mdi-clipboard-arrow-up-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Inventario",
+            to: { name: "farmacia.inventario" },
+            clave: "NI",
+        },
+        {
+            // icon: "img-corazon",
+            icon: "mdi-hand-heart",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Despacho Donanciones",
+            to: { name: "farmacia.donacion" },
+            clave: "DespachoDonaciones",
         },
         // {
         //     icon: "mdi-cash",

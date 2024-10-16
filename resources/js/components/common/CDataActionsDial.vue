@@ -1,7 +1,7 @@
 <template>
     <v-speed-dial v-model="fab" :transition="transition" :direction="direction">
         <template v-slot:activator>
-            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="ACCIONES">
+            <v-btn v-model="fab" fab x-small text :disabled="disabled" title="Acciones">
                 <v-icon v-if="fab">
                     mdi-close
                 </v-icon>
@@ -14,17 +14,17 @@
             <slot name="body.append"></slot>
             <slot name="opt.watch">
                 <v-btn @click="$emit('click', 'read')" v-if="!(hiddeWatch || !can('C'))" fab x-small color="primary"
-                    title="VISUALIZAR">
+                    title="Ver">
                     <v-icon>mdi-eye</v-icon>
                 </v-btn>
             </slot>
-            <v-btn @click="$emit('click', 'edit')" v-if="!(hiddeEdit || !can('M'))" fab x-small color="warning"
-                title="EDITAR">
+            <v-btn @click="$emit('click', 'edit')" v-if="!(hiddeEdit || !can('M'))" fab x-small color="success"
+                title="Editar">
                 <v-icon>mdi-pencil</v-icon>
             </v-btn>
             <slot name="opt.delete">
                 <v-btn @click="$emit('click', 'delete')" v-if="!(hiddeDelete || !can('E'))" fab x-small color="error"
-                    title="ELIMINAR">
+                    title="Eliminar">
                     <v-icon>mdi-delete</v-icon>
                 </v-btn>
             </slot>

@@ -6,44 +6,44 @@
         </v-card-subtitle>
         <v-card-text>
             <v-row dense>
-                <v-col cols="6" class="d-flex justify-content-end">
+                <v-col cols="4" sm="6" class="d-flex justify-content-end">
                     Apertura Bucal:
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="8" sm="6">
                     <VueSwitch v-model="form.Clinico.AperturaBucal" labelFalse="< 5cm" labelTrue="> 5cm" />
                 </v-col>
-                <v-col cols="6" class="d-flex justify-content-end">
-                    <span class="mt-1">Profusión mandibula:</span>
+                <v-col cols="4" sm="6" class="d-flex justify-content-end">
+                    <span class="mt-1">Profusión mandíbula:</span>
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="8" sm="6">
                     <v-radio-group v-model="form.Clinico.ProfusionMandibular" row dense hide-details single-line class="mt-0">
                         <v-radio dense label="1" :value="1"></v-radio>
                         <v-radio dense label="2" :value="2"></v-radio>
                         <v-radio dense label="3" :value="3"></v-radio>
                     </v-radio-group>
                 </v-col>
-                <v-col cols="6" class="d-flex justify-content-end">
+                <v-col cols="4" sm="6" class="d-flex justify-content-end">
                     Distancia tiromentoniana:
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="8" sm="6">
                     <VueSwitch v-model="form.Clinico.DistanciaTiromentoniana" labelFalse="< 6cm" labelTrue="> 6cm" />
                 </v-col>
-                <v-col cols="6" class="d-flex justify-content-end">
+                <v-col cols="4" sm="6" class="d-flex justify-content-end">
                     Retrognatia:
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="8" sm="6">
                     <VueSwitch v-model="form.Clinico.Retrognatia" labelFalse="NO" labelTrue="SI" />
                 </v-col>
-                <v-col cols="6" class="d-flex justify-content-end">
+                <v-col cols="4" sm="6" class="d-flex justify-content-end">
                     Movilidad Cervical:
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="8" sm="6">
                     <VueSwitch v-model="form.Clinico.MovilidadCervical" labelFalse="NO" labelTrue="SI" />
                 </v-col>
-                <v-col cols="6" class="d-flex justify-content-end">
+                <v-col cols="4" sm="6" class="d-flex justify-content-end">
                     <span class="mt-1">Mallampati:</span>
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="8" sm="6">
                     <v-radio-group v-model="form.Clinico.Mallampati" row dense hide-details single-line class="mt-0">
                         <v-radio dense label="I" value="I"></v-radio>
                         <v-radio dense label="II" value="II"></v-radio>

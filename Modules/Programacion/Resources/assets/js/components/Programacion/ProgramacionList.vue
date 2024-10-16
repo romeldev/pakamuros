@@ -1,40 +1,45 @@
 <template>
-  <v-card outlined class="mx-2 my-1">
-    <v-card-title>
-      <v-row>
-        <v-col cols="12" class="d-flex">
-          <v-icon left>{{ icon }}</v-icon
-          >{{ title }}
-          <v-spacer></v-spacer>
-          <v-btn color="primary" small rounded @click="clickCrud()">
-            <v-icon left>mdi-plus</v-icon>
-            Nuevo
-          </v-btn>
-        </v-col>
-      </v-row>      
+  <v-card>
+    <v-card-title class="d-flex py-2">
+          <v-icon left>{{ icon }}</v-icon>
+          <b class="mt-1">{{ title }}</b>
+
+          <v-btn small icon color="primary" class="ml-3"
+                        @click="clickCrud()">
+                        <v-icon>mdi-plus</v-icon>
+                    </v-btn>
+                    <v-spacer></v-spacer>
+                <!-- Botón para mostrar/ocultar
+                <v-btn text
+                    :color="isVisible ? 'error' : 'primary'"
+                    @click="toggleVisibility"
+                    dark>
+                    <v-icon left>{{ isVisible ? 'mdi-minus' : 'mdi-plus' }}</v-icon>
+                    {{ isVisible ? 'Ocultar Filtros' : 'Mostrar Filtros' }}
+                </v-btn>-->
     </v-card-title>
-    <v-card-text class="px-0 py-0">
-      <v-divider></v-divider>
-      <v-row>
-        <v-col class="flex" md="3">
+    <v-divider class="ma-0"></v-divider>
+        <v-card-text class="pa-0">
+            <!-- <v-row v-if="isVisible" class="pa-3"> -->
+      <v-row class="pa-3">
+        <v-col cols="6" md="3">
           <v-select  label="Periodo" :items="meta.periodoOptions" v-model="form.IdPeriodoProgramacion"
                         hide-details dense outlined clearable @change="getData()"></v-select>
         </v-col>
-        <v-col class="flex" md="3">
+        <v-col cols="6" md="3">
           <v-autocomplete label="Departamento" :items="meta.departamentoOptions" v-model="form.IdDepartamento"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
         </v-col>
-        <v-col class="flex" md="3">
-          <v-autocomplete label="Ups" :items="meta.upsDepartamentoHospitalOptions" v-model="form.IdUps"
+        <v-col cols="6" md="3">
+          <v-autocomplete label="UPS" :items="meta.upsDepartamentoHospitalOptions" v-model="form.IdUps"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
         </v-col>
-        <v-col class="flex" md="3">
+        <v-col cols="6" md="3">
           <v-autocomplete label="Servicio" :items="meta.servicioOptions" v-model="form.IdEspecialidad"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
         </v-col>
       </v-row>
-      <v-divider></v-divider>
-      <v-data-table
+      <v-data-table dense
         :headers="headers"
         :items="items"
         :loading="loading"
@@ -61,21 +66,31 @@
             </template>
             <v-list dense>
               <v-list-item @click="clickCrud('show', item)">
-                <v-list-item-title>Ver</v-list-item-title>
+                <v-list-item-title>
+                            <v-icon small left>mdi-eye</v-icon>
+                                Ver
+                            </v-list-item-title>
               </v-list-item>
               <v-list-item @click="clickCrud('edit', item)">
-                <v-list-item-title>Editar</v-list-item-title>
+                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
               </v-list-item>
               <v-list-item @click="clickCrud('reprogramar', item)">
-                <v-list-item-title class="text--lighten-2"
-                  >Reprogramar</v-list-item-title>
-              </v-list-item> 
+                <v-list-item-title class="warning--text">
+                                    <v-icon small class="warning--text" left>mdi-arrow-u-left-top-bold</v-icon>
+                                    Reprogramar
+                                </v-list-item-title>
+              </v-list-item>
               <v-list-item @click="clickCrud('delete', item)">
-                <v-list-item-title class="error--text"
-                  >Eliminar</v-list-item-title>
-              </v-list-item>              
+                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
+              </v-list-item>
             </v-list>
-            
+
           </v-menu>
         </template>
       </v-data-table>
@@ -100,9 +115,9 @@
         @input="getData()"
       ></v-pagination>
     </v-card-actions>
- 
+
   </v-card>
-  
+
 </template>
 <script>
 
@@ -111,12 +126,13 @@ export default {
 
   data() {
     return {
-      icon: "mdi-clipboard-check",
-      title: "Gestión de la Programación",
+      icon: "mdi-calendar-cursor",
+      title: "Programación",
       loading: false,
+      // isVisible: false,  Controla la visibilidad
       form: new Form({
         IdPeriodoProgramacion:null,
-        IdDepartamento:null,        
+        IdDepartamento:null,
         IdUps:null,
         IdEspecialidad: null,
         IdTipoServicio2:null,
@@ -130,12 +146,12 @@ export default {
         upsDepartamentoHospitalOptions:[],
       },
       headers: [
-        { text: "Periodo", value: "PeriodoProgramacion" },
+        { text: "Periodo", value: "PeriodoProgramacion", align: "center" },
         { text: "Departamento", value: "DenominacionDepartamento" },
-        { text: "Ups", value: "DenominacionUps" },
-        { text: "Servicio", value: "DenominacionServicio" },
-        { text: "Programaciones", value: "Programaciones" },
-        { text: "Operaciones", value: "actions", width: 100, align: "center" },
+        { text: "UPS", value: "DenominacionUps" },
+        { text: "Consultorio", value: "DenominacionServicio" },
+        { text: "Programaciones", value: "Programaciones", align: "center" },
+        { text: "Acciones", value: "actions", width: 100, align: "center" },
       ],
       loadedMeta:false,
       items: [],
@@ -145,8 +161,8 @@ export default {
       pageOptions: [10, 25, 50, 100],
       filtros: [
         { text: "Departamento", value: "DenominacionDepartamento" },
-        { text: "Ups", value: "DenominacionUps" },
-        { text: "Servicio", value: "DenominacionServicio" },
+        { text: "UPS", value: "DenominacionUps" },
+        { text: "Consultorio", value: "DenominacionServicio" },
       ],
     };
   },
@@ -159,6 +175,9 @@ export default {
     clickCrud(action = "create", item = null) {
       this.$emit("click:crud", { action, item });
     },
+    // toggleVisibility() {
+    //   this.isVisible = !this.isVisible; // Cambia la visibilidad
+    // },
 
     async getData() {
       try {
@@ -170,9 +189,9 @@ export default {
         };
         const { data } = await this.form.get("/programacion/programacionServicio", {
           params,
-        });       
+        });
         this.items = data.data;
-        this.totalItems = data.meta.total; 
+        this.totalItems = data.meta.total;
         this.pageCount = data.meta.last_page;
       } catch (error) {
         this.$toast("error", error.message);
@@ -199,7 +218,7 @@ export default {
     test(item) {
       console.log(item);
     },
-    updateItem({ action, item }) { 
+    updateItem({ action, item }) {
       this.getData();
     },
 

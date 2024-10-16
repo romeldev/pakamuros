@@ -1,125 +1,119 @@
 <template>
   <v-dialog
     v-model="dialog"
-    width="700"
+    width="800"
     scrollable
-    persistent    
+    persistent
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
-      <v-card-title>
-        <v-icon left v-if="icon">{{ icon }}</v-icon>
-        {{ title }}
+        <v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3" ref="form">
+            <v-row>
+            <v-col cols="3" sm="3" md="3">
+                <v-text-field
+                v-model="form.IdPuntoCarga"
+                type="number"
+                label="ID"
+                hide-details="auto"
+                :error="form.errors.has('IdPuntoCarga')"
+                :error-messages="form.errors.get('IdPuntoCarga')"
+                dense
+                :readonly="action !='create'"
+                outlined
+                >
+                </v-text-field>
+            </v-col>
 
-        <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
-          <v-icon>mdi-close</v-icon>
-        </v-btn>
-      </v-card-title>
-      <v-card-text class="pt-3" ref="form">        
-        <v-row>
-          <v-col class="d-flex" cols="12" md="12">        
-            <v-text-field
-              v-model="form.IdPuntoCarga"
-              type="number"
-              label="ID"
-              hide-details="auto"
-              :error="form.errors.has('IdPuntoCarga')"
-              :error-messages="form.errors.get('IdPuntoCarga')"
-              dense
-              :readonly="action !='create'"
-              outlined 
-            >
-            </v-text-field>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col class="d-flex" cols="12" md="12">        
-            <v-text-field
-            v-model="form.Descripcion"
-              label="Descripción"
-              :error="form.errors.has('Descripcion')"
-              :error-messages="form.errors.get('Descripcion')"
-              hide-details="auto"
-              dense
-              outlined 
-              :readonly="readonly"
-            >
-            </v-text-field>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col class="d-flex" cols="12" md="12">        
-            <v-text-field
-              label="Tipo punto"
-              hide-details="auto"
-              dense
-              outlined
-              maxlength="1"
-              v-model="form.TipoPunto"
-              :readonly="readonly"
-            >
-            </v-text-field>
-          </v-col>
-        </v-row>
-        <v-row>
-            <v-col class="d-flex" cols="6" md="6">
-                <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions"
-                    label="Departamento" hide-details="auto" v-model="form.IdDepartamento" dense outlined>
-                </v-autocomplete>
+            <v-col cols="9" sm="9" md="9">
+                <v-text-field
+                v-model="form.Descripcion"
+                label="Descripción"
+                :error="form.errors.has('Descripcion')"
+                :error-messages="form.errors.get('Descripcion')"
+                hide-details="auto"
+                dense
+                outlined
+                :readonly="readonly"
+                >
+                </v-text-field>
             </v-col>
-            <v-col class="d-flex" cols="6" md="6">
-                <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
-                    :error="upsMsg ? '' :  form.errors.has('IdUPS')"
-                    :error-messages="upsMsg ? 'Seleccione Ups' : form.errors.get('IdUPS')"
-                    hide-details="auto" v-model="form.IdUPS" dense outlined>
-                </v-autocomplete>
+            <v-col cols="3" sm="3" md="3">
+                <v-text-field
+                label="Tipo punto"
+                hide-details="auto"
+                dense
+                outlined
+                maxlength="1"
+                v-model="form.TipoPunto"
+                :readonly="readonly"
+                >
+                </v-text-field>
             </v-col>
-        </v-row>
-        <v-row>
+                <v-col cols="9" sm="5" md="5">
+                    <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions"
+                        label="Departamento" hide-details="auto" v-model="form.IdDepartamento" dense outlined>
+                    </v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="4" md="4">
+                    <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
+                        :error="upsMsg ? '' :  form.errors.has('IdUPS')"
+                        :error-messages="upsMsg ? 'Seleccione Ups' : form.errors.get('IdUPS')"
+                        hide-details="auto" v-model="form.IdUPS" dense outlined>
+                    </v-autocomplete>
+                </v-col>
+
+                <v-col cols="8" sm="8" md="8">
+                    <v-autocomplete :loading="loadingMeta" :items="_servicioDepartamento" label="Servicio"
+                        hide-details="auto" v-model="form.idServicio" dense outlined>
+                    </v-autocomplete>
+                </v-col>
+
+                <v-col cols="4" sm="4" md="4">
+                <v-checkbox dense outlined
+                    v-model="form.GeneraOrdenMedica"
+                    label="Orden Medica"
+                    hide-details="auto"
+                    :error="form.errors.has('GeneraOrdenMedica')"
+                    :error-messages="form.errors.get('GeneraOrdenMedica')"
+                ></v-checkbox>
+                </v-col>
+            </v-row>
+            <!--v-row>
             <v-col class="d-flex" cols="12" md="12">
-                <v-autocomplete :loading="loadingMeta" :items="_servicioDepartamento" label="Servicio"
-                    hide-details="auto" v-model="form.idServicio" dense outlined>
-                </v-autocomplete>
+                <v-select dense outlined
+                clearable
+                :items="meta.upsOptions"
+                type="search"
+                placeholder="Ups"
+                label="Ups"
+                v-model="form.IdUPS"
+                hide-details
+                :disabled="readonly"
+                ></v-select>
             </v-col>
-
-            <v-col cols="12">
-              <v-checkbox dense outlined
-                  v-model="form.GeneraOrdenMedica"
-                  label="Genera Orden Medica"
-                  hide-details="auto"
-                  :error="form.errors.has('GeneraOrdenMedica')"
-                  :error-messages="form.errors.get('GeneraOrdenMedica')"
-              ></v-checkbox>
+            </v-row>
+            <v-row>
+            <v-col class="d-flex" cols="12" md="12">
+                <v-autocomplete dense outlined
+                hide-details="auto"
+                label="Servicio"
+                :items="meta.servicioOptions"
+                placeholder="Servicio"
+                v-model="form.idServicio"
+                :disabled="readonly"
+                ></v-autocomplete>
             </v-col>
-        </v-row>
-        <!--v-row>
-          <v-col class="d-flex" cols="12" md="12">        
-            <v-select dense outlined
-              clearable
-              :items="meta.upsOptions"
-              type="search"
-              placeholder="Ups"
-              label="Ups"
-              v-model="form.IdUPS"
-              hide-details
-              :disabled="readonly"
-            ></v-select>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col class="d-flex" cols="12" md="12">
-            <v-autocomplete dense outlined
-            hide-details="auto"
-              label="Servicio"
-              :items="meta.servicioOptions"
-              placeholder="Servicio"
-              v-model="form.idServicio"
-              :disabled="readonly"
-            ></v-autocomplete>
-          </v-col>
-        </v-row-->
-      </v-card-text>
+            </v-row-->
+        </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn
@@ -128,7 +122,7 @@
           v-if="action == 'create'"
           :loading="saving"
           :disabled="loadingForm"
-          >Guardar</v-btn
+          >Crear</v-btn
         >
         <v-btn
           color="success"
@@ -157,12 +151,12 @@ export default {
   data() {
     return {
       apiResource: '/common/punto-carga',
-      icon: "mdi-clipboard-check",
-      title: "Registro - Punto Carga",
+      icon: "mdi-package-up",
+      title: "Punto de Carga",
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,   
+      loadingForm: false,
 
       upsMsg : false,
       form: new Form({
@@ -170,8 +164,8 @@ export default {
         IdPuntoCarga: null,
         Descripcion: null,
         IdUPS: null,
-        idServicio: null,  
-        TipoPunto: null,     
+        idServicio: null,
+        TipoPunto: null,
         GeneraOrdenMedica: false,
       }),
       meta: {
@@ -209,10 +203,10 @@ export default {
       this.form.reset();
       this.dialog = true;
       this.action = action;
-      
+
       if(!this.loadedMeta) this.getMeta()
       if(action!='create'){
-        try{                    
+        try{
           this.loading=true;
           const itemTemp=  JSON.parse(JSON.stringify(item));
           this.form.fill(itemTemp);
@@ -229,11 +223,11 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
-      
-    }, 
+
+    },
     mounted() {
       this.getMeta();
-    }, 
+    },
 
     async onSubmit() {
       try {
@@ -259,7 +253,7 @@ export default {
               return false;
             }
           }
-          
+
           this.$toast("success", "Punto de carga Actualizado!");
           this.$emit("submited", {
             action: this.action,
@@ -291,7 +285,7 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
-        },   
+        },
     async getMeta() {
       try {
         this.loadingMeta = true;

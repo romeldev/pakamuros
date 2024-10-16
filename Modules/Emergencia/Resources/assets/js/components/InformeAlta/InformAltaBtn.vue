@@ -18,7 +18,7 @@
                     <v-list-item-title>Eliminar</v-list-item-title>
                 </v-list-item>
                 <v-list-item @click="openInformAltaForm('edit')">
-                    <v-list-item-title>Editar</v-list-item-title>
+                    <v-list-item-title>Actualizar</v-list-item-title>
                 </v-list-item>
                 <v-list-item @click="openInformAltaForm('create')">
                     <v-list-item-title>Generar</v-list-item-title>

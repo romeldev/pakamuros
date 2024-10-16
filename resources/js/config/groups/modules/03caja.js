@@ -20,7 +20,7 @@ export default {
             clave: "NotaCredito",
         },
         {
-            icon: "mdi-file-document",
+            icon: "mdi-text-box-search",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Reporte caja diario",
@@ -28,7 +28,7 @@ export default {
             clave: "GestionCaja",
         },
         {
-            icon: "mdi-file-document",
+            icon: "mdi-ticket-percent",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Reporte detallado",
@@ -37,7 +37,7 @@ export default {
         },
         {
             // icon: "gif-recibo",
-            icon: "mdi-receipt",
+            icon: "mdi-note-check",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Fact control",

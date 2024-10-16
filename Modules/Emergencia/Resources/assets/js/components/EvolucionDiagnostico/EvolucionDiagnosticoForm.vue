@@ -10,10 +10,11 @@
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- Buscar -->
@@ -23,7 +24,7 @@
 
                     <!-- Diagnostico -->
                     <v-col cols="12">
-                        <v-text-field dense
+                        <v-text-field dense clearable
                             label="Diagnostico"
                             :value="_codigoDiagnostico"
                             hide-details="auto"
@@ -34,7 +35,7 @@
                     </v-col>
                     <!-- IdOrdenDx -->
                     <v-col cols="12" sm="6">
-                        <v-select dense
+                        <v-select dense clearable
                             :items="ordenesDx"
                             label="Orden"
                             v-model="form.IdOrdenDx"
@@ -46,7 +47,7 @@
                     </v-col>
                     <!-- IdSubClasificacionDx -->
                     <v-col cols="12" sm="6">
-                        <v-select dense
+                        <v-select dense clearable
                             :items="_subClasificacionesDX"
                             :label="`Tipo`"
                             v-model="form.IdSubClasificacionDx"
@@ -66,21 +67,21 @@
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
                 <v-btn text color="success" block
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
                 <v-btn text color="error" block
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Remover
+                    Eliminar
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -99,7 +100,7 @@ export default {
     data() {
         return {
             icon: 'mdi-emoticon-sick-outline',
-            title: 'DIAGNOSTICO',
+            title: 'DIAGNÓSTICO',
             dialog: false,
             saving: false,
             form: new Form({

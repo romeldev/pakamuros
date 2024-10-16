@@ -24,12 +24,12 @@
 
             <v-card>
                 <v-card-title>
-                    <v-text-field dense solo
+                    <v-text-field dense outlined
                         class="select-prepend"
                         type="search"
                         autofocus
                         ref="search"
-                        placeholder="Buscar"
+                        label="Buscar"
                         v-model="form.search"
                         @keydown.stop="onKeyDown"
                         @keyup.enter="getData()"
@@ -113,7 +113,7 @@ export default {
             itemsPerPage: 10,
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
+                { text: 'Código', value: 'Codigo' },
                 { text: 'Descripción', value: 'Nombre' },
             ],
         }

@@ -1,10 +1,19 @@
 export default {
     // icon: "mdi-ambulance",
     // icon: "img-ambulancia",
-    icon: "mdi-car-emergency",
+    icon: "mdi-ambulance",
     clave: "KE",
     title: "Emergencia",
     items: [
+        // {
+        //     icon: "mdi-file-document-outline",
+        //     // icon: "img-recepcion",
+        //     // icon: "mdi-checkbox-blank-circle-outline",
+        //     // icon: "mdi-check-bold",
+        //     title: "Admisión a Admision",
+        //     to: { name: "emer.admisiones" },
+        //     clave: "AdmisionConsultorioEmerg",
+        // },
         {
             icon: "mdi-stethoscope",
             // icon: "img-hospital-ingreso",
@@ -14,15 +23,6 @@ export default {
             // title: "Ingreso Triaje",
             to: { name: "emer.ingresos" },
             clave: "IngresoTriajeE",
-        },
-        {
-            icon: "mdi-file-document-outline",
-            // icon: "img-recepcion",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Admisión",
-            to: { name: "emer.admisiones" },
-            clave: "AdmisionConsultorioEmerg",
         },
         {
             icon: "mdi-clipboard-file-outline ",
@@ -48,5 +48,14 @@ export default {
         //     to: { name: "orden_medica" },
         //     clave: "RecetasE",
         // },
+
+        {
+            icon: "mdi-bed",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Camas",
+            to: { name: "hospitalizacion.camas" },
+            clave: "CamasHospitalizacion",
+        },
     ],
 };

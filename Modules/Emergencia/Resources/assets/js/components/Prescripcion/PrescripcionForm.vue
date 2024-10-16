@@ -40,7 +40,7 @@ export default {
     data() {
         return {
             icon: 'mdi-prescription',
-            title: 'PRESCRIPCION',
+            title: 'PRESCRIPCIÓN',
             saving: false,
             form: new Form({
                 IdEvolucion: null,

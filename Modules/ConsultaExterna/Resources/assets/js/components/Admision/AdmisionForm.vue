@@ -10,8 +10,8 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()" tabindex="-1">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
@@ -45,19 +45,19 @@
                                         <b>CITA</b>
                                         <div>
                                             <!-- Botón que muestra el valor de Cuenta -->
-                                            
+
                                             <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 CUENTA:
                                                 <span  >{{ form.IdCuenta }}</span>
-                                            </v-btn> 
-                                               
-                                  
-                                           
+                                            </v-btn>
+
+
+
                                             <!-- Botón que muestra el valor de Orden de pago -->
                                             <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 O.P:
                                                 <span>{{ form.IdOrdenPago }}</span>
-                                              
+
                                             </v-btn>
                                         </div>
                                     </v-card-subtitle>
@@ -210,7 +210,7 @@
                                         <b>FINANCIAMIENTO</b>
 
                                         <v-spacer></v-spacer>
-                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" 
+                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px"
                                             ref="ConsultaFiliacion"
                                             @click:accept="handleConsultaFiliacion"
                                             show-open-btn
@@ -306,7 +306,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroExpediente')"
                                                     :error-messages="form.errors.get('NroExpediente')"
-                                               
+
                                                     ></v-text-field>
                                             </v-col-->
                                         </v-row>
@@ -676,14 +676,14 @@
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
                 <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
                 <v-btn color="error"
                     v-if="action=='delete'"
@@ -1050,7 +1050,7 @@ export default {
             this.getHistorial(this.form.Paciente.IdPaciente)
         },
 
-        async open({action, item=null}) {            
+        async open({action, item=null}) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -1180,7 +1180,7 @@ export default {
         },
 
         async getMeta() {
-            try {                
+            try {
                 this.loadingMeta = true
                 const params = {
                     service: 'getMetaAdmisionForm',
