@@ -32,10 +32,10 @@ class Admision extends Atencion
 
         if($atencionOrigen->IdTipoServicio === TipoServicio::CONSULTA_EXTERNA) {
 
-            if($atencionOrigen->Origen->Codigo === 'R'){
+            if($atencionOrigen->Origen->Codigo === 'R'){ // referencia
                 $origenHosp = OrigenAtencion::where('TipoServicioHosp', 1)->where('Codigo', 'R')->first();
                 $atencion->IdOrigenAtencion = $origenHosp->IdOrigenAtencion;
-            }else {
+            }else {// C.E
                 $origenHosp = OrigenAtencion::where('TipoServicioHosp', 1)->where('Codigo', 'X')->first();
                 $atencion->IdOrigenAtencion = $origenHosp->IdOrigenAtencion;
             }
@@ -62,9 +62,9 @@ class Admision extends Atencion
                 // dd('no entra a admision por referencia');
                 $esObservacion = $atencionOrigen->EstanciaActual->Servicio->EsObservacionEmergencia===true;
                 if($esObservacion) {
-                    $origenHosp = OrigenAtencion::where('TipoServicioHosp', 1)->where('Codigo', 'O')->first();
+                    $origenHosp = OrigenAtencion::where('TipoServicioHosp', 1)->where('Codigo', 'O')->first(); // Observacion emergemcia
                 }else {
-                    $origenHosp = OrigenAtencion::where('TipoServicioHosp', 1)->where('Codigo', 'E')->first();
+                    $origenHosp = OrigenAtencion::where('TipoServicioHosp', 1)->where('Codigo', 'E')->first(); // consultorio emergencia
                 }
                 $atencion->IdOrigenAtencion = $origenHosp->IdOrigenAtencion;
             }
