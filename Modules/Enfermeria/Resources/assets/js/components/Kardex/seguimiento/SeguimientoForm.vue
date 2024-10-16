@@ -70,12 +70,11 @@ export default {
     },
 
     methods: {
-        async open({ action = 'create', item = null, index = null }) {
+        async open({ action = 'create', item = null }) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
-            console.log('open', action, item, index)
             if (action === 'create') {
                 this.form.IdKardex = item.IdKardex
                 this.form.FechaApertura = this.$moment().format('YYYY-MM-DDTHH:mm')

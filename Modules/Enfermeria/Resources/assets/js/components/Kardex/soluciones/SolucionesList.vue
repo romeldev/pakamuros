@@ -4,7 +4,7 @@
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
-                <v-btn rounded class="ml-3 info" x-small @click="clickCrud('create', null)" v-if="!readonly">
+                <v-btn rounded class="ml-3 info" x-small @click="$emit('click:crud')" v-if="!readonly">
                     <v-icon small left>mdi-plus</v-icon> NUEVO
                 </v-btn>
 

@@ -15,7 +15,7 @@ class CreateEnfKardexSeguimientosTable extends Migration
     {
         Schema::create('EnfKardexSeguimientos', function (Blueprint $table) {
             $table->id('IdSeguimiento');
-            $table->unsignedBigInteger('IdKardex');
+            $table->foreignId('IdKardex')->references('IdKardex')->on('EnfKardex');
             $table->unsignedBigInteger('IdEmpleado');
             // $table->foreignId('IdTurno')->references('id')->on('EnfTurnos');
             $table->longText('Dieta')->nullable();

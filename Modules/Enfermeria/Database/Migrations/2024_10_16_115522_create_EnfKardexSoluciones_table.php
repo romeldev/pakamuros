@@ -15,14 +15,16 @@ class CreateEnfKardexSolucionesTable extends Migration
     {
         Schema::create('EnfKardexSoluciones', function (Blueprint $table) {
             $table->id('IdSolucion');
-            $table->unsignedBigInteger('IdSeguimiento');
+            $table->foreignId('IdSeguimiento')->references('IdSeguimiento')->on('EnfKardexSeguimientos');
             $table->string('Solucion');
             $table->unsignedBigInteger('IdViaAdministracion');
             $table->unsignedBigInteger('IdDosisRecetada');
             $table->unsignedBigInteger('IdFrecuencia');
-
-
-            $table->timestamps();
+            $table->string('DosisUnitaria')->nullable();
+            $table->string('UnidadMedida')->nullable();
+            $table->string('DuracionTratamiento')->nullable();
+            $table->dateTime('FechaRegistro')->useCurrent();
+            $table->unsignedBigInteger('IdEmpleado');
         });
     }
 

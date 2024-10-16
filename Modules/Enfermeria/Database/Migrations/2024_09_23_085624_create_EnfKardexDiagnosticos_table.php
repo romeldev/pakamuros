@@ -14,7 +14,7 @@ class CreateEnfKardexDiagnosticosTable extends Migration
     public function up()
     {
         Schema::create('EnfKardexDiagnosticos', function (Blueprint $table) {
-            $table->unsignedInteger('IdKardex');
+            $table->foreignId('IdKardex')->references('IdKardex')->on('EnfKardex');
             $table->unsignedInteger('IdDiagnostico');
             $table->dateTime('FechaRegistro')->useCurrent();
         });
