@@ -1,28 +1,122 @@
 <template>
-    <div>
-        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"/>
+    <v-row dense>
+        <v-col cols="4">
+            <v-card outlined>
+                <v-card-subtitle class="d-flex py-2">
+                    <v-icon left>mdi-chart-line-variant</v-icon>
+                    <span>SEGUIMIENTOS</span>
+                    <v-spacer></v-spacer>
+                    <v-btn rounded class="ml-3 info" x-small
+                        @click="$refs.ResourceForm.open({ item: { IdKardex: data.IdKardex } })" :disabled="readMode">
+                        <v-icon small left>mdi-plus</v-icon> NUEVO
+                    </v-btn>
+                    <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" />
+                </v-card-subtitle>
+                <v-divider class="ma-0"></v-divider>
+                <v-list dense class="pa-0">
+                    <v-list-item-group active-class="primary lighten-4" v-for="(seguimiento, i) in items" :key="i">
+                        <v-card :key="`card-${seguimiento.IdSeguimiento}`" tile flat>
+                            <v-list-item :key="seguimiento.IdSeguimiento" router exact
+                                :to="{ name: `enfermeria.kardex.seguimiento.${buttonName || 'soluciones'}`, params: { IdSeguimiento: seguimiento.IdSeguimiento } }"
+                                style="text-decoration: none;">
+                                <v-list-item-action>
+                                    <v-btn icon @click="$refs.ResourceForm.open({ item: { IdKardex: data.IdKardex } })">
+                                        <v-icon>mdi-cog</v-icon>
+                                    </v-btn>
+                                </v-list-item-action>
+                                <v-list-item-content>
+                                    <v-list-item-title class="d-flex">
+                                        F.APERTURA: {{ seguimiento.FechaApertura | moment('DD/MM/YYYY HH:mm') }}
+                                        <v-spacer></v-spacer>
+                                        <!-- <v-chip x-small class="emergencia" dark v-if="seguimiento.IdSeguimiento==evolucionCero.IdSeguimiento">Historia</v-chip> -->
+                                    </v-list-item-title>
+                                    <v-list-item-subtitle class="text--primary">
+                                        ID: {{ seguimiento.IdSeguimiento }}
+                                    </v-list-item-subtitle>
+                                    <v-list-item-subtitle>
+                                        DIETA: {{ seguimiento.Dieta }}
+                                    </v-list-item-subtitle>
+                                </v-list-item-content>
+                            </v-list-item>
+                        </v-card>
+                        <v-divider :key="`div2-${seguimiento.IdEvolucion}`" class="ma-0"></v-divider>
+                    </v-list-item-group>
+                </v-list>
+            </v-card>
+        </v-col>
+        <v-col cols="8">
+            <v-row dense>
+                <v-col cols="12">
+                    <v-bottom-navigation dense v-model="btnNav" color="primary">
+                        <template v-for="(menu, key ) in menus">
+                            <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
+                                @click="navigateTo(menu.name)">
+                                <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.title }}</span>
+                                <v-icon>{{ menu.icon }}</v-icon>
+                            </v-btn>
 
-        <ResourceList ref="ResourceList"
-            @click:crud="$refs.ResourceForm.open($event)"
-            @click:registrar="$refs.ResourceForm.open($event)"
-            :readMode="readMode"
-        />
-    </div>
+                            <v-tooltip :key="`tooltop-${key}`" bottom v-else>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn v-bind="attrs" v-on="on" @click="navigateTo(menu.name)">
+                                        <v-icon>{{ menu.icon }}</v-icon>
+                                    </v-btn>
+                                </template>
+                                <span>{{ menu.title }}</span>
+                            </v-tooltip>
+                        </template>
+                    </v-bottom-navigation>
+                </v-col>
+                <v-col cols="12">
+                    <router-view />
+                </v-col>
+            </v-row>
+        </v-col>
+    </v-row>
 </template>
 
 <script>
 
 import ResourceForm from './SeguimientoForm.vue'
 import ResourceList from './SeguimientoList.vue'
+import { mapState, mapActions } from "vuex";
 
 export default {
     props: {
         readMode: { type: Boolean, default: false },
     },
+    data: () => ({
+        selectedGroups: null,
+        btnNav: null,
+        menus: [
+            { title: 'Soluciones', name: 'soluciones', icon: 'mdi-medication-outline' },
+            { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
+            { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
+            { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
+            { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
+            { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
+        ],
+    }),
 
     components: {
         ResourceForm,
         ResourceList,
+    },
+    computed: {
+        buttonName() {
+            return this.menus[this.btnNav]?.name || null
+        },
+        ...mapState({
+            data: state => state.enfermeria.kardex.form || {}
+        }),
+        items() {
+            return this.data.Seguimientos || []
+        }
+    },
+
+    mounted() {
+        const menuIndex = this.menus.findIndex((menu) => `enfermeria.kardex.seguimiento.${menu.name}` === this.$router.currentRoute.name)
+        this.btnNav = menuIndex || 0
+
     },
 }
 </script>

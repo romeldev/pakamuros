@@ -4,11 +4,11 @@
             <v-card-subtitle class="d-flex py-2">
                 <v-icon left>{{ icon }}</v-icon>
                 <b class="mt-1">{{ title }}</b>
-                <v-btn small color="primary" class="ml-3" icon @click="clickCrud('create', null)" v-if="!readonly"
-                    title="Nuevo Diagnóstico">
-                    <v-icon>mdi-plus</v-icon>
-                </v-btn>
+
                 <v-spacer></v-spacer>
+                <v-btn rounded class="ml-3 info" x-small @click="clickCrud('create', null)" v-if="!readonly">
+                    <v-icon small left>mdi-plus</v-icon> NUEVO
+                </v-btn>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="px-0 py-0">

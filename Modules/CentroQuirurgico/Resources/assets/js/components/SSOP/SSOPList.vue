@@ -1,8 +1,9 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters iconTag="gif-cita" textTag="SOLICITUD SALA DE OPERACIÓN" :form.sync="filters" :resource="apiResource" :pdf="false" :excel="false" create
-                @clicked="getData()" @crudClicked="$emit('click:crud', {})">
+            <c-basic-filters iconTag="gif-cita" textTag="SOLICITUD SALA DE OPERACIÓN" :form.sync="filters"
+                :resource="apiResource" :pdf="false" :excel="false" create @clicked="getData()"
+                @crudClicked="$emit('click:crud', {})">
                 <template v-slot:title> SOLICITUD SALA DE OPERACION </template>
                 <template slot="filters">
                     <div class="col-md-4 col-lg-2">
@@ -23,21 +24,23 @@
             </c-basic-filters>
         </v-card-title>
         <v-card-text>
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
+            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters"
+                ref="seleccionfiltersref">
                 <template slot="paciente_text" slot-scope="{ item }">
-                    {{ item.paciente_text | capitalize}}
+                    {{ item.paciente_text | capitalize }}
                 </template>
 
                 <template slot="servicio_text" slot-scope="{ item }">
-                    {{ item.servicio_text | capitalize}}
+                    {{ item.servicio_text | capitalize }}
                 </template>
 
                 <template slot="especialista_text" slot-scope="{ item }">
-                    {{ item.especialista_text | capitalize}}
+                    {{ item.especialista_text | capitalize }}
                 </template>
 
                 <template slot="tipoSolicitud" slot-scope="{ item }">
-                    <v-chip :color="item.es_emergencia === null ? 'warning' : (item.es_emergencia ? 'error' : 'success')"
+                    <v-chip
+                        :color="item.es_emergencia === null ? 'warning' : (item.es_emergencia ? 'error' : 'success')"
                         text x-small>
                         {{ item.tipoSolicitud }}
                     </v-chip>

@@ -13,27 +13,46 @@
                         </v-icon>
                         <b>{{ registro.Atencion.IdCuenta }}</b>
                     </v-chip>
-
-                    <v-icon dark>{{ registro.Paciente.IdSexo == 1 ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
-
-                    <span class="mr-3">{{ `${registro.Paciente.ApellidosNombres} - ${registro.Atencion.EdadText}`
-                        }}</span>
-
-                    <span class="mr-3">({{ registro.Atencion.TipoFinanciamiento }})</span>
-
-                    <span>({{ registro.Atencion.ServicioIngreso }})</span>
-
-                    <v-spacer></v-spacer>
+                    <v-spacer />
 
                     <!-- <Historial ref="Historial" />
                     <v-btn rounded small @click="$refs.Historial.open()" depressed>
                         <v-icon left>mdi-history</v-icon>
                         Historial
                     </v-btn> -->
+                    <template v-for="(menu, key) in menus">
+                        <v-tooltip :key="`tooltop-${key}`" bottom v-if="menu.path == 'enfermeria.kardex.seguimiento'">
+                            <template v-slot:activator="{ on, attrs }">
+                                <v-btn icon dark v-bind="attrs" v-on="on" :to="defaultRouteSeguimiento" router
+                                    :loading="navLoading">
+                                    <v-icon>{{ menu.icon }}</v-icon>
+                                </v-btn>
+                            </template>
+                            <span>{{ menu.text }}</span>
+                        </v-tooltip>
+
+                        <v-tooltip v-else :key="`tooltop-${key}`" bottom>
+                            <template v-slot:activator="{ on, attrs }">
+                                <v-btn icon dark v-bind="attrs" v-on="on" :to="{ name: menu.path }" router>
+                                    <v-icon>{{ menu.icon }}</v-icon>
+                                </v-btn>
+                            </template>
+                            <span>{{ menu.text }}</span>
+                        </v-tooltip>
+
+                    </template>
+                </v-col>
+                <v-col cols="12" class="d-flex">
+                    <v-icon dark>{{ registro.Paciente.IdSexo == 1 ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
+                    <span class="mr-3">
+                        {{ `${registro.Paciente.ApellidosNombres} - ${registro.Atencion.EdadText}` }}
+                    </span>
+                    <span class="mr-3">({{ registro.Atencion.TipoFinanciamiento }})</span>
+                    <span>({{ registro.Atencion.ServicioIngreso }})</span>
                 </v-col>
             </v-row>
         </v-card-subtitle>
-        <v-bottom-navigation dense v-model="btnNav" color="enfermeria">
+        <!-- <v-bottom-navigation dense v-model="btnNav" color="enfermeria">
             <template v-for="(menu, key ) in menus">
                 <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`" @click="navigateTo(menu.path)"
                     :disabled="altered">
@@ -50,7 +69,7 @@
                     <span>{{ menu.text }}</span>
                 </v-tooltip>
             </template>
-        </v-bottom-navigation>
+        </v-bottom-navigation> -->
         <v-card-text class="pt-3 px-3">
             <router-view />
         </v-card-text>
@@ -62,6 +81,7 @@ import { mapActions, mapState, mapGetters } from "vuex";
 export default {
     data: () => ({
         btnNav: null,
+        navLoading: false,
         prevRoute: null,
         menusRaw: [
             { text: 'Resumen', path: 'enfermeria.kardex.resumen', icon: 'mdi-card-account-details-outline' },
@@ -72,12 +92,22 @@ export default {
     computed: {
         ...mapState({
             registro: state => state.enfermeria.kardex.form || [],
+            seguimientoActual: state => state.enfermeria.kardex.SeguimientoActual
         }),
         ...mapGetters({
             altered: 'enfermeria/kardex/altered',
         }),
         menus() {
             return this.menusRaw
+        },
+        defaultRouteSeguimiento() {
+            let IdSeguimiento = this.seguimientoActual.IdSeguimiento ?? 0;
+            return {
+                name: `enfermeria.kardex.seguimiento.${IdSeguimiento? 'soluciones': 'blank'}`,
+                params: {
+                    IdSeguimiento: IdSeguimiento
+                },
+            }
         }
     },
     beforeRouteEnter(to, from, next) {

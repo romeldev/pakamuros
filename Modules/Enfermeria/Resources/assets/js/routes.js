@@ -92,26 +92,22 @@ export default [
                 component: require('@moduleEnfermeria/views/atencion/kardex/KardexControlView').default,
             },
             {
-                path: "seguimiento",
+                path: "seguimiento/:IdSeguimiento",
                 name: "enfermeria.kardex.seguimiento",
                 component: require('@moduleEnfermeria/views/atencion/kardex/KardexSeguimientoView').default,
+                children: [
+                    {
+                        path: "",
+                        name: "enfermeria.kardex.seguimiento.blank",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/blank').default,
+                    },
+                    {
+                        path: "soluciones",
+                        name: "enfermeria.kardex.seguimiento.soluciones",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexSolucionesView').default,
+                    },
+                ]
             },
         ]
     },
-    {
-        path: "/spa/enfermeria/kardex-seguimiento/:id",
-        component: require('@moduleEnfermeria/views/atencion/kardexSeguimiento/SeguimientoPanelView').default,
-        children: [
-            {
-                path: "",
-                redirect: "soluciones",
-                name: "enfermeria.kdxSeguimiento.index",
-            },
-            {
-                path: "soluciones",
-                name: "enfermeria.kdxSeguimiento.soluciones",
-                component: require('@moduleEnfermeria/views/atencion/kardex/KardexResumenView').default,
-            },
-        ]
-    }
 ];

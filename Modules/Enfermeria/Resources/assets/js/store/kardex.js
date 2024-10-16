@@ -37,6 +37,7 @@ export default {
             Paciente: new Object(),
             Estancia: new Object(),
         }),
+        SeguimientoActual: new Object()
     }),
     getters: {
         altered: state => {
