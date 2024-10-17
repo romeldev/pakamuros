@@ -68,10 +68,6 @@ class AtencionController extends Controller
             ->orderBy('HoraIngreso', 'desc')
             ->paginate($request->itemsPerPage ?? 10);
 
-
-        dd($data);
-
-
         return AtencionResource::collection($data);
     }
 }
