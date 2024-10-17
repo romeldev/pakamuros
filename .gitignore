@@ -4,8 +4,8 @@
 /public/storage
 /storage/*.key
 /storage/fonts
-/bootstrap/cache/*
 !bootstrap/cache/.gitignore
+/bootstrap/cache/*
 /vendor
 .env
 .env.backup
