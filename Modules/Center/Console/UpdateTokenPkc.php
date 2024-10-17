@@ -54,6 +54,7 @@ class UpdateTokenPkc extends Command
 
         if($update) {
             $res = $service->fetchToken();
+
             if($res->status) {
                 $this->info($res->message);
             }else {

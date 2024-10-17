@@ -1,0 +1,378 @@
+<template>
+    <v-dialog
+        v-model="dialog"
+        scrollable width="900"
+        persistent
+        :fullscreen="$vuetify.breakpoint.smAndDown"
+    >
+        <v-card outlined>
+            <v-card-title>
+                <v-icon left>{{icon}}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <!-- IdCapitulo -->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined
+                            :items="meta.capitulos"
+                            label="Capítulo"
+                            v-model="form.IdCapitulo"
+                            hide-details="auto"
+                            :error="form.errors.has('IdCapitulo')"
+                            :error-messages="form.errors.get('IdCapitulo')"
+                            :loading="loadingMeta"
+                        ></v-autocomplete>
+                    </v-col>
+                    <!-- IdGrupo -->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined
+                            :items="_grupos"
+                            label="Grupo"
+                            v-model="form.IdGrupo"
+                            hide-details="auto"
+                            :error="form.errors.has('IdGrupo')"
+                            :error-messages="form.errors.get('IdGrupo')"
+                        ></v-autocomplete>
+                    </v-col>
+                    <!-- IdCategoria -->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined
+                            :items="_categorias"
+                            label="Categoría"
+                            v-model="form.IdCategoria"
+                            hide-details="auto"
+                            :error="form.errors.has('IdCategoria')"
+                            :error-messages="form.errors.get('IdCategoria')"
+                        ></v-autocomplete>
+                    </v-col>
+
+
+                    <!-- CodigoCIE10 -->
+                    <v-col cols="12" sm="4">
+                        <v-text-field dense outlined
+                            label="Codigo CIE10"
+                            v-model="form.CodigoCIE10"
+                            hide-details="auto"
+                            :error="form.errors.has('CodigoCIE10')"
+                            :error-messages="form.errors.get('CodigoCIE10')"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- CodigoSis -->
+                    <v-col cols="12" sm="4">
+                        <v-text-field dense outlined
+                            label="Codigo SIS"
+                            v-model="form.CodigoSis"
+                            hide-details="auto"
+                            :error="form.errors.has('CodigoSis')"
+                            :error-messages="form.errors.get('CodigoSis')"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- CodigoExportacion -->
+                    <v-col cols="12" sm="4">
+                        <v-text-field dense outlined
+                            label="Codigo EXP"
+                            v-model="form.CodigoExportacion"
+                            hide-details="auto"
+                            :error="form.errors.has('CodigoExportacion')"
+                            :error-messages="form.errors.get('CodigoExportacion')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- Descripcion -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined
+                            label="Descripción"
+                            v-model="form.Descripcion"
+                            hide-details="auto"
+                            :error="form.errors.has('Descripcion')"
+                            :error-messages="form.errors.get('Descripcion')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- DescripcionMINSA -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined
+                            label="Descripción MINSA"
+                            v-model="form.DescripcionMINSA"
+                            hide-details="auto"
+                            :error="form.errors.has('DescripcionMINSA')"
+                            :error-messages="form.errors.get('DescripcionMINSA')"
+                        ></v-text-field>
+                    </v-col>
+
+                     <!-- FechaInicioVigencia -->
+                    <v-col cols="12" sm="4">
+                        <v-text-field dense outlined
+                            type="date"
+                            label="F.Vigencia"
+                            v-model="form.FechaInicioVigencia"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaInicioVigencia')"
+                            :error-messages="form.errors.get('FechaInicioVigencia')"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- EsActivo -->
+                    <v-col cols="12" sm="4">
+                        <v-checkbox dense outlined
+                            label="Habilitado"
+                            v-model="form.EsActivo"
+                            hide-details="auto"
+                            :error="form.errors.has('EsActivo')"
+                            :error-messages="form.errors.get('EsActivo')"
+                        ></v-checkbox>
+                    </v-col>
+                    <!-- Restriccion -->
+                    <v-col cols="12" sm="4">
+                        <v-checkbox dense outlined
+                            label="Restricciones"
+                            v-model="form.Restriccion"
+                            hide-details="auto"
+                            :error="form.errors.has('Restriccion')"
+                            :error-messages="form.errors.get('Restriccion')"
+                        ></v-checkbox>
+                    </v-col>
+
+                    <!-- Bloque Restriccion -->
+                    <v-col cols="12">
+                        <v-card outlined>
+                            <v-card-text>
+                                <v-row>
+                                    <!-- IdTipoSexo -->
+                                    <v-col cols="12" sm="4">
+                                        <v-select dense outlined clearable
+                                            :items="meta.sexos"
+                                            label="Sexo"
+                                            v-model="form.IdTipoSexo"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdTipoSexo')"
+                                            :error-messages="form.errors.get('IdTipoSexo')"
+                                        ></v-select>
+                                    </v-col>
+                                    <!-- EdadMinDias -->
+                                    <v-col cols="12" sm="4">
+                                        <v-text-field dense outlined
+                                            type="number"
+                                            label="Edad mínima"
+                                            v-model="form.EdadMinDias"
+                                            hide-details="auto"
+                                            :error="form.errors.has('EdadMinDias')"
+                                            :error-messages="form.errors.get('EdadMinDias')"
+                                        ></v-text-field>
+                                    </v-col>
+                                    <!-- EdadMaxDias -->
+                                    <v-col cols="12" sm="4">
+                                        <v-text-field dense outlined
+                                            type="number"
+                                            label="Edad máxima"
+                                            v-model="form.EdadMaxDias"
+                                            hide-details="auto"
+                                            :error="form.errors.has('EdadMaxDias')"
+                                            :error-messages="form.errors.get('EdadMaxDias')"
+                                        ></v-text-field>
+                                    </v-col>
+
+                                    <!-- Morbilidad -->
+                                    <v-col cols="12" sm="4">
+                                        <v-checkbox dense outlined
+                                            label="Morbilidad"
+                                            v-model="form.Morbilidad"
+                                            hide-details="auto"
+                                            :error="form.errors.has('Morbilidad')"
+                                            :error-messages="form.errors.get('Morbilidad')"
+                                        ></v-checkbox>
+                                    </v-col>
+                                    <!-- Intrahospitalario -->
+                                    <v-col cols="12" sm="4">
+                                        <v-checkbox dense outlined
+                                            label="Intrahospitalario"
+                                            v-model="form.Intrahospitalario"
+                                            hide-details="auto"
+                                            :error="form.errors.has('Intrahospitalario')"
+                                            :error-messages="form.errors.get('Intrahospitalario')"
+                                        ></v-checkbox>
+                                    </v-col>
+                                    <!-- Gestacion -->
+                                    <v-col cols="12" sm="4">
+                                        <v-checkbox dense outlined
+                                            label="Gestacion"
+                                            v-model="form.Gestacion"
+                                            hide-details="auto"
+                                            :error="form.errors.has('Gestacion')"
+                                            :error-messages="form.errors.get('Gestacion')"
+                                        ></v-checkbox>
+                                    </v-col>
+
+                                </v-row>
+                            </v-card-text>
+                        </v-card>
+                    </v-col>
+
+                </v-row>
+            </v-card-text>
+
+            <v-card-actions>
+                <v-spacer />
+                <v-btn text color="primary"
+                    v-if="action=='create'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Agregar
+                </v-btn>
+                <v-btn text color="success"
+                    v-if="action=='edit'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Modificar
+                </v-btn>
+                <v-btn text color="error"
+                    v-if="action=='delete'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Remover
+                </v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            icon: 'mdi-loupe',
+            title: 'DIAGNÓSTICO',
+            apiResource: '/general/diagnosticos',
+            dialog: false,
+            saving: false,
+
+            form: new Form({
+                IdDiagnostico: null,
+                CodigoCIE2004: null,
+                Descripcion: null,
+
+                IdCapitulo: null,
+                IdGrupo: null,
+                IdCategoria: null,
+
+                CodigoExportacion: null,
+                // CodigoCIE9: null,
+                CodigoCIE10: null,
+
+                Gestacion: null,
+                Morbilidad: null,
+                Intrahospitalario: null,
+                Restriccion: true,
+                EdadMaxDias: null,
+                EdadMinDias: null,
+                IdTipoSexo: null,
+                ClaseDxHIS: null,
+                DescripcionMINSA: null,
+                codigoCIEsinPto: null,
+                FechaInicioVigencia: null,
+                EsActivo: null,
+                CodigoSis: null,
+            }),
+
+            action: null,
+
+            meta: {
+                sexos: [],
+                capitulos: [],
+                grupos: [],
+                categorias: [],
+            },
+            loadingMeta: false,
+            loadedMeta: false,
+        }
+    },
+
+    computed: {
+        _grupos() {
+            return this.meta.grupos.filter(item => item.IdCapitulo==this.form.IdCapitulo)
+        },
+
+        _categorias() {
+            return this.meta.categorias.filter(item => item.IdGrupo==this.form.IdGrupo)
+        },
+    },
+
+    methods: {
+        open({action, item=null}) {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+            this.action = action
+
+            if(!this.loadedMeta) this.getMeta()
+
+            if(action!=='create'){
+                const itemTmp = JSON.parse(JSON.stringify(item));
+                itemTmp.FechaInicioVigencia = item.FechaInicioVigencia? this.$moment(itemTmp.FechaInicioVigencia).format('YYYY-MM-DD'): null
+                this.form.fill(itemTmp)
+            }
+        },
+
+        close() {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = false
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaDiagnosticoForm',
+                }
+                const {data} = await this.form.get('/general/common', {params})
+                this.meta = data
+                console.log(this.meta)
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdDiagnostico}`
+                const {data} = await this.form.submit(method, url)
+                // return
+                if( this.action== 'create'){
+                    this.$toast('success', 'Diagnóstico registrada!')
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'Diagnóstico actualizada!')
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'Diagnóstico eliminada!')
+                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
+                }
+                this.close()
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+    }
+}
+</script>
+
+<style>
+
+</style>

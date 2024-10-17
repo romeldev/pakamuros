@@ -24,3 +24,5 @@ docker-compose.yml
 
 /certs/*
 !/certs/.gitkeep
+
+/vendor/_tmp

@@ -55,6 +55,7 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Center\Models\TramaFhir;
+use Modules\Center\Models\TramaJson;
 use Modules\Emergencia\Models\EvolucionActual;
 
 use Modules\His\Models\HisAtencion;
@@ -172,6 +173,11 @@ class Atencion extends ModelSIGH
         'IdCuenta',
     ];
 
+    public function scopeWhereCuenta($q, $value)
+    {
+        $q->where('IdCuentaAtencion', $value);
+    }
+
     public function getIdCondicionMaternaSisAttribute()
     {
         switch ($this->idCondicionMaterna) {
@@ -224,6 +230,11 @@ class Atencion extends ModelSIGH
     public function TramaFhir()
     {
         return $this->hasOne(TramaFhir::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function TramaJson()
+    {
+        return $this->hasOne(TramaJson::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function programacionCqx()

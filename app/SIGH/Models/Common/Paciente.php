@@ -143,6 +143,22 @@ class Paciente extends ModelSIGH
         'FechaProbableParto' => 'date',
     ];
 
+    public function scopeWhereNroHistoria($q, $value)
+    {
+        $q->where('NroDocumento', $value);
+    }
+
+    public function scopeWhereNroArchivo($q, $value)
+    {
+        $q->where('NroHistoriaClinica', $value);
+    }
+
+    public function scopeWhereLikeFullname($q, $value)
+    {
+        $value = str_replace(" ", "", $value);
+        $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$value%'");
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

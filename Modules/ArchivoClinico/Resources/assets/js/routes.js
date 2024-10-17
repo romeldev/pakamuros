@@ -76,4 +76,9 @@ export default [
         name: "archivo.seguimiento",
         component: require('./views/Seguimiento.vue').default,
     },
+    {
+        path: "/spa/archivo/centralizado",
+        name: "archivo.centralizado",
+        component: require('./views/centralizado.vue').default,
+    },
 ];

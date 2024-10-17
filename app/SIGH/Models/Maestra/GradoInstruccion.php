@@ -14,6 +14,7 @@ class GradoInstruccion extends ModelSIGH {
         'Descripcion',
         'sip2000',
         'CodigoDiabetes',
+        'CodigoCentral',
     ];
 
     protected $casts = [

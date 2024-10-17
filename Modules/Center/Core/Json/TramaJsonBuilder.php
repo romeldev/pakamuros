@@ -6,16 +6,50 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Center\Services\CTool;
 
-class TramaJson
+class TramaJsonBuilder
 {
     protected Atencion $atencion;
 
     protected $estab;
 
-    public function __construct(Atencion $atencion)
+    public function __construct(int $IdAtencion)
+    {
+        $this->estab = str_pad(param('DATOS_GENERALES.CODIGO'), 8, '0', STR_PAD_LEFT);
+
+        if($IdAtencion){
+            $this->loadAtencion($IdAtencion);
+        }
+    }
+
+    public function setAtencion(Atencion $atencion)
     {
         $this->atencion = $atencion;
-        $this->estab = str_pad(param('DATOS_GENERALES.CODIGO'), 8, '0', STR_PAD_LEFT);
+    }
+
+    public function loadAtencion($IdAtencion)
+    {
+        $resource = Atencion::with([
+            'AtencionDiagnosticos.Diagnostico',
+            'AtencionDiagnosticos.SubClasificacionDx',
+
+            'RecetasFarm.Detalles.RecetaFarm.Medico.Empleado',
+            'RecetasFarm.Detalles.Item',
+            'RecetasFarm.Detalles.Via',
+
+            'RecetasServ.Detalles.RecetaServ.Medico.Empleado',
+            'RecetasServ.Detalles.Item',
+
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+            'Procedimientos.Responsable',
+
+            'AtencionInterconsultas.MotivoInterconsulta',
+            'AtencionInterconsultas.MedicoSolicitante.Empleado',
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+            'AtencionInterconsultas.MotivoInterconsulta',
+        ])->find($IdAtencion);
+
+        $this->setAtencion($resource);
     }
 
     public function generateUniqueId(...$parts)
@@ -53,7 +87,7 @@ class TramaJson
             'fecha_hora' => $this->atencion->FechaHoraEgreso? $this->atencion->FechaHoraEgreso->format('Y-m-d H:i'): null,
             'ipress_codigo' => $this->estab,
             'upss_codigo' => $upsCodigo,
-            'financiador_id' => $this->atencion->idFuenteFinanciamiento,
+            'financiador_id' => $this->atencion->FuenteFinanciamiento->IdFinanciador,
             'codigo_asegurado' => $this->atencion->idFuenteFinanciamiento===3? $this->atencion->DatosAdicionales->SisFiliacion->NroAfiliacion: null,
             'origen_atencion_id' => $this->atencion->IdOrigenAtencion,
             'destino_atencion_id' => $this->atencion->IdDestinoAtencion,
@@ -97,8 +131,8 @@ class TramaJson
             'fecha_nacimiento' => $empleado->FechaNacimiento? $empleado->FechaNacimiento->format('Y-m-d') : null,
             'colegiatura' => $empleado->Medico->Colegiatura,
             'rne' => $empleado->Medico->rne,
-            'telefono' => $empleado->telefono,
-            'correo' => $empleado->correo,
+            'telefono' => in_array($empleado->telefono, ['0', '1'])? null: $empleado->telefono,
+            'correo' => in_array($empleado->correo, ['0', '1'])? null: $empleado->correo,
         ];
 
         return $trama;
@@ -119,8 +153,8 @@ class TramaJson
             'nombres' => CTool::join($paciente->PrimerNombre, $paciente->SegundoNombre, $paciente->TercerNombre),
             'tipo_sexo_id' => $paciente->IdTipoSexo,
             'fecha_nacimiento' => $paciente->FechaNacimiento? $paciente->FechaNacimiento->format('Y-m-d') : null,
-            'grado_instruccion_id' => $paciente->IdGradoInstruccion,
-            'estado_civil_id' => $paciente->IdEstadoCivil,
+            'grado_instruccion_id' => $paciente->GradoInstruccion->CodigoCentral,
+            'estado_civil_id' => $paciente->EstadoCivil->CodigoCentral,
             'ocupacion_id' => $paciente->IdTipoOcupacion,
             'idioma_id' => $paciente->IdIdioma,
             'etnia_codigo' => $paciente->IdEtnia,
@@ -246,7 +280,6 @@ class TramaJson
 
         return $trama;
     }
-
     
     public function generateInterconsultas()
     {

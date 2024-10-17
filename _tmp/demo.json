@@ -1,0 +1,8 @@
+{
+    "message": "The given data was invalid.",
+    "errors": {
+        "responsable.correo": [
+            "El campo responsable.correo debe ser una direcci\u00f3n de correo v\u00e1lida."
+        ]
+    }
+}

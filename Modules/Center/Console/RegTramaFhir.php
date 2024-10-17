@@ -14,7 +14,7 @@ class RegTramaFhir extends Command
      *
      * @var string
      */
-    protected $signature = 'center:reg-trama-fhir {--TipoServicio=1 : El ID del tipo de servicio} {--Servicio= : El ID del servicio especifico} {--Cuenta= : El numero de la cuenta de atencion}';
+    protected $signature = 'center:reg-trama-fhir {--TipoServicio=1 : El ID del tipo de servicio} {--Servicio= : El ID del servicio especifico} {--Cuenta= : El numero de la cuenta de atencion} {--Year= : El año del las atenciones}';
 
     /**
      * The console command description.
@@ -40,12 +40,15 @@ class RegTramaFhir extends Command
      */
     public function handle()
     {
+        ini_set('memory_limit', '-1');
+
         $IdTipoServicio = $this->option('TipoServicio');
 
         $IdServicio = $this->option('Servicio');
         
         $IdCuenta = $this->option('Cuenta');
 
+        $Year = $this->option('Year');
 
         if($IdTipoServicio!=1){
             $this->error('La generacion de tramas para el tipo de servicio '.$IdTipoServicio.' no esta disponible');
@@ -63,29 +66,19 @@ class RegTramaFhir extends Command
             ->whereNotNull('FechaEgreso')
             ->has('AtencionDiagnosticos')
             ->doesntHave('TramaFhir')
+            ->when($Year, function($q, $value){
+                return $q->whereYear('FechaIngreso', $value);
+            })
             // ->whereYear('FechaIngreso', '2024')
             // ->whereMonth('FechaIngreso', '1')
             // ->where('IdAtencion', 684475)
             ;
 
         
-
-        // dd('cantidad: '.$query->count());
-        // 8462
-
-        // $counter = 0;
-        // $query->chunk(100, function($atenciones) use(&$counter){
-        //     foreach($atenciones as $atencion)
-        //     {
-        //         // dd($atencion->IdAtencion);
-        //         $counter++;
-        //         event(new AtencionFinalizada($atencion));
-        //         $message = $counter.'. Atencion: '.$atencion->IdAtencion.' finalizada!';
-        //         consoleWrite('success', $message);
-        //     }
-        // });
-
         $atenciones = $query->get();
+
+        dd($atenciones->count());
+
 
         $counter = 0;
         foreach($atenciones as $atencion)

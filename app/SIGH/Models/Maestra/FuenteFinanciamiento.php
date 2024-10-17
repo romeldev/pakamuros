@@ -26,6 +26,9 @@ class FuenteFinanciamiento extends ModelSIGH {
         'idTipoFinanciador',
         'codigo',
         'esActivo',
+
+        // (new)
+        'IdFinanciador', // pkcenter
     ];
 
     protected $casts = [

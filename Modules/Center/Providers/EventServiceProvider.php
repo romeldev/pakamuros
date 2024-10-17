@@ -13,8 +13,10 @@ class EventServiceProvider extends ServiceProvider
      */
     protected $listen = [
         'Modules\Center\Events\AtencionFinalizada' => [
-            'Modules\Center\Listeners\SaveTramaFhir',
-            'Modules\Center\Listeners\SendTramaFhir',
+            'Modules\Center\Listeners\SaveTramaJson',
+            'Modules\Center\Listeners\SendTramaJson',
+            // 'Modules\Center\Listeners\SaveTramaFhir',
+            // 'Modules\Center\Listeners\SendTramaFhir',
         ],
     ];
 

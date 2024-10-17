@@ -17,19 +17,17 @@ class PkcService
 
     protected $requestedAt;
 
+    protected $tenantCode;
+
     public function loadConfig()
     {
+        $this->tenantCode = str_pad(param('DATOS_GENERALES.CODIGO'), 8, '0', STR_PAD_LEFT);
         $params = Parametro::where('Tipo', 'PKCENTER')->get();
 
         $this->setUrl($params->firstWhere('Codigo', 'URL')->ValorTexto ?? null);
         $this->setOauthClient($params->firstWhere('Codigo', 'OAUTH_CLIENT_SERVER')->ValorTexto?? null);
         $this->setOauthClientToken($params->firstWhere('Codigo', 'OAUTH_CLIENT_SERVER_TOKEN')->ValorTexto?? null);
         $this->setRequestedAt($params->firstWhere('Codigo', 'REQUESTED_AT')->ValorTexto?? null);
-
-        // $this->url = $params->firstWhere('Codigo', 'URL')->ValorTexto ?? null;
-        // $this->oauthClient = $this->parseConfig($params->firstWhere('Codigo', 'OAUTH_CLIENT_SERVER')->ValorTexto?? null);
-        // $this->oauthClientToken = $this->parseConfig($params->firstWhere('Codigo', 'OAUTH_CLIENT_SERVER_TOKEN')->ValorTexto?? null);
-        // $this->requestedAt = $this->parseConfig($params->firstWhere('Codigo', 'REQUESTED_AT')->ValorTexto?? null);
     }
 
 
@@ -89,7 +87,7 @@ class PkcService
     
             $code = $response->status();
             $data = $response->json();
-    
+
             if($code === 200) {
                 $param = $this->saveParam('PKCENTER.REQUESTED_AT', now()->timestamp);
                 $this->setRequestedAt($param->ValorTexto);
@@ -125,6 +123,7 @@ class PkcService
             'Accept' => 'application/json',
             'Content-Type' => 'application/json',
             'Authorization' => 'Bearer ' . $this->getToken(),
+            'X-Tenant-Code' => $this->tenantCode,
         ])->baseUrl($this->url);
     }
 

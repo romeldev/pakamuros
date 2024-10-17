@@ -1,9 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Center\Http\Controllers\AtencionController;
 use romanzipp\QueueMonitor\Controllers\ShowQueueMonitorController;
 use romanzipp\QueueMonitor\Controllers\DeleteMonitorController;
 use romanzipp\QueueMonitor\Controllers\PurgeMonitorsController;
+
+
+
 
 Route::prefix('queue-monitor')->group(function () {
     Route::get('/', [ShowQueueMonitorController::class, '__invoke'])->name('queue-monitor::index');
@@ -15,4 +19,8 @@ Route::prefix('queue-monitor')->group(function () {
     if (config('queue-monitor.ui.allow_purge')) {
         Route::delete('purge', [PurgeMonitorsController::class, '__invoke'])->name('queue-monitor::purge');
     }
+});
+
+Route::prefix('central')->group(function() {
+    Route::get('atenciones', [AtencionController::class, 'index']);
 });
