@@ -100,8 +100,7 @@ class Turno extends ModelBase {
     }
 
     public static function calculaTurnoPorFecha($fecha)
-    {   //dd($fecha);
-        //$fecha = Carbon::parse('2024-10-10 11:12');
+    {
         $turnoM = Turno::rangoPorTurno('M', $fecha);
         $turnoT = Turno::rangoPorTurno('T', $fecha);
         $turnoN = Turno::rangoPorTurno('N', $fecha);
@@ -124,7 +123,6 @@ class Turno extends ModelBase {
             return $turnoN;   
         }
         if($fecha->lt($turnoM->Inicio)){ // si es menor es un dia anterior
-            //dd('fecha::'.$fecha.'----'.$turnoM->Inicio);
             $turnoN->DiaAnterior = true;
             return $turnoN;
         }
