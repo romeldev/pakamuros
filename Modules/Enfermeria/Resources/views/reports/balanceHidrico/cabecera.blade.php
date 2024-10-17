@@ -32,7 +32,7 @@
 <tr><!-- 12 -->
     <td class="border-bottom" colspan="4" >{{ $atencion->Paciente->ApellidoPaterno }}</td>
     <td class="border-bottom" colspan="2">{{ $atencion->Paciente->ApellidoMaterno }}</td>
-    <td class="border-bottom" colspan="4">{{ $atencion->Paciente->Nombres }} DFGDG DFGDFG SDFSD</td>
+    <td class="border-bottom" colspan="4">{{ $atencion->Paciente->Nombres }}</td>
     <td class="border-bottom">{{ $edad }}</td>
     <td class="border-bottom">{{ $atencion->Paciente->NumeroHistoria }}</td>
 </tr>
