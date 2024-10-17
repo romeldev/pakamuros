@@ -14,7 +14,8 @@ class AddCopyColumServicioMedicoInEgresoConusltaEx extends Migration
      */
     public function up()
     {
-        DB::statement('UPDATE Atenciones SET columna_b = columna_a');
+        DB::connection('sigh')->statement('UPDATE Atenciones SET IdMedicoEgreso = IdMedicoIngreso, IdServicioEgreso = IdServicioIngreso 
+                        where IdTipoServicio=1 and idEstadoAtencion not in (0,3) and FechaEgreso is not null');
     }
 
     /**
