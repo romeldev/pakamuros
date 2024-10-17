@@ -134957,7 +134957,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         text: 'Fecha Cierre',
         value: 'FechaCierre'
       }, {
-        text: '',
+        text: 'Acciones',
         value: 'actions'
       }],
       items: [],
@@ -289554,14 +289554,20 @@ var render = function render() {
     staticClass: "mr-2 font-weight-bold"
   }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
     staticClass: "font-weight-bold"
-  }, [_vm._v("A (ANÁLISIS - DIAGNOSTICOS DE ENFERMERIA)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
-    staticClass: "d-flex align-center"
+  }, [_vm._v("A (ANÁLISIS - DIAGNOSTICOS DE ENFERMERIA)")]), _vm._v(" "), _c("v-card-text", [_c("div", [_c("v-row", {
+    staticClass: "mb-2",
+    attrs: {
+      align: "center"
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "10",
+      sm: "11",
+      md: "11"
+    }
   }, [_c("v-textarea", {
-    staticClass: "fecha-field",
     staticStyle: {
-      width: "300px",
-      "margin-right": "25px",
-      position: "relative"
+      "background-color": "white"
     },
     attrs: {
       dense: "",
@@ -289580,9 +289586,15 @@ var render = function render() {
       },
       expression: "form.DescricionDiag"
     }
-  }), _vm._v(" "), _vm.validarbtnvereditar ? _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      color: "primary"
+      cols: "2",
+      sm: "1",
+      md: "1"
+    }
+  }, [_vm.validarbtnvereditar ? _c("v-btn", {
+    attrs: {
+      text: ""
     },
     on: {
       click: function click($event) {
@@ -289591,27 +289603,34 @@ var render = function render() {
     }
   }, [_c("v-icon", {
     attrs: {
-      left: ""
+      color: "primary"
     }
-  }, [_vm._v("mdi-plus")]), _vm._v("\n                                    Agregar")], 1) : _vm._e()], 1), _vm._v(" "), _c("br"), _vm._v(" "), _vm._l(_vm.DescricionDiagList, function (item, index) {
+  }, [_vm._v("mdi-plus")])], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("br"), _vm._v(" "), _vm._l(_vm.DescricionDiagList, function (item, index) {
     return _c("div", {
       key: index,
       staticClass: "reg-sanitario-item"
+    }, [_c("v-row", {
+      staticClass: "mb-2",
+      attrs: {
+        align: "center"
+      }
+    }, [_c("v-col", {
+      attrs: {
+        cols: "10",
+        sm: "11",
+        md: "11"
+      }
     }, [_c("v-textarea", {
-      staticClass: "fecha-field",
       staticStyle: {
-        width: "300px",
-        "margin-right": "25px",
-        position: "relative",
-        "margin-bottom": "15px"
+        "background-color": "white"
       },
       attrs: {
         dense: "",
         outlined: "",
-        rows: "2",
         "hide-details": "auto",
         error: _vm.form.errors.has("DescricionDiag"),
         "error-messages": _vm.form.errors.get("DescricionDiag"),
+        rows: "1",
         disabled: ""
       },
       model: {
@@ -289621,9 +289640,15 @@ var render = function render() {
         },
         expression: "item.descripcion"
       }
-    }), _vm._v(" "), _c("v-btn", {
+    })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
-        color: "red"
+        cols: "2",
+        sm: "1",
+        md: "1"
+      }
+    }, [_c("v-btn", {
+      attrs: {
+        text: ""
       },
       on: {
         click: function click($event) {
@@ -289631,17 +289656,10 @@ var render = function render() {
         }
       }
     }, [_c("v-icon", {
-      staticStyle: {
-        color: "white"
-      },
       attrs: {
-        left: ""
+        color: "error"
       }
-    }, [_vm._v("mdi-delete")]), _vm._v(" "), _c("span", {
-      staticStyle: {
-        color: "white"
-      }
-    }, [_vm._v("Eliminar")])], 1)], 1);
+    }, [_vm._v("mdi-delete")])], 1)], 1)], 1)], 1);
   })], 2)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
     attrs: {
@@ -289653,24 +289671,31 @@ var render = function render() {
     staticClass: "mr-2 font-weight-bold"
   }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
     staticClass: "font-weight-bold"
-  }, [_vm._v("P (PLAN DE CUIDADOS)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
-    staticClass: "d-flex align-center"
+  }, [_vm._v("P (PLAN DE CUIDADOS)")]), _vm._v(" "), _c("v-card-text", [_c("div", [_c("v-row", {
+    staticClass: "mb-2",
+    attrs: {
+      align: "center"
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "10",
+      sm: "11",
+      md: "11"
+    }
   }, [_c("v-textarea", {
-    staticClass: "fecha-field",
     staticStyle: {
-      width: "300px",
-      "margin-right": "25px",
-      position: "relative"
+      "background-color": "white"
     },
     attrs: {
       dense: "",
       outlined: "",
-      rows: "2",
       label: "Ingresar",
       "hide-details": "auto",
       error: _vm.form.errors.has("DescripcionPlan"),
+      clearable: "",
       "error-messages": _vm.form.errors.get("DescripcionPlan"),
-      "auto-grow": ""
+      "auto-grow": "",
+      rows: "1"
     },
     model: {
       value: _vm.form.DescripcionPlan,
@@ -289679,9 +289704,15 @@ var render = function render() {
       },
       expression: "form.DescripcionPlan"
     }
-  }), _vm._v(" "), _vm.validarbtnvereditar ? _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      color: "primary"
+      cols: "2",
+      sm: "1",
+      md: "1"
+    }
+  }, [_vm.validarbtnvereditar ? _c("v-btn", {
+    attrs: {
+      text: ""
     },
     on: {
       click: function click($event) {
@@ -289690,27 +289721,35 @@ var render = function render() {
     }
   }, [_c("v-icon", {
     attrs: {
-      left: ""
+      color: "primary"
     }
-  }, [_vm._v("mdi-plus")]), _vm._v("\n                                    Agregar")], 1) : _vm._e()], 1), _vm._v(" "), _c("br"), _vm._v(" "), _vm._l(_vm.DescripcionPlanList, function (item, index) {
+  }, [_vm._v("mdi-plus")])], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _vm._l(_vm.DescripcionPlanList, function (item, index) {
     return _c("div", {
       key: index,
       staticClass: "reg-sanitario-item"
+    }, [_c("v-row", {
+      staticClass: "mb-2",
+      attrs: {
+        align: "center"
+      }
+    }, [_c("v-col", {
+      attrs: {
+        cols: "10",
+        sm: "11",
+        md: "11"
+      }
     }, [_c("v-textarea", {
-      staticClass: "fecha-field",
       staticStyle: {
-        width: "300px",
-        "margin-right": "25px",
-        position: "relative",
-        "margin-bottom": "15px"
+        "background-color": "white"
       },
       attrs: {
         dense: "",
         outlined: "",
-        rows: "2",
+        label: "Ingresar",
         "hide-details": "auto",
         error: _vm.form.errors.has("DescripcionPlan"),
         "error-messages": _vm.form.errors.get("DescripcionPlan"),
+        rows: "1",
         disabled: ""
       },
       model: {
@@ -289720,9 +289759,15 @@ var render = function render() {
         },
         expression: "item.descripcion"
       }
-    }), _vm._v(" "), _c("v-btn", {
+    })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
-        color: "red"
+        cols: "2",
+        sm: "1",
+        md: "1"
+      }
+    }, [_c("v-btn", {
+      attrs: {
+        text: ""
       },
       on: {
         click: function click($event) {
@@ -289730,17 +289775,10 @@ var render = function render() {
         }
       }
     }, [_c("v-icon", {
-      staticStyle: {
-        color: "white"
-      },
       attrs: {
-        left: ""
+        color: "error"
       }
-    }, [_vm._v("mdi-delete")]), _vm._v(" "), _c("span", {
-      staticStyle: {
-        color: "white"
-      }
-    }, [_vm._v("Eliminar")])], 1)], 1);
+    }, [_vm._v("mdi-delete")])], 1)], 1)], 1)], 1);
   })], 2)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
     attrs: {
@@ -289753,7 +289791,10 @@ var render = function render() {
   }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
     staticClass: "font-weight-bold"
   }, [_vm._v("I (INTERVENCIONES)")]), _vm._v(" "), _c("v-card-text", [_c("div", [_c("v-row", {
-    staticClass: "mb-2"
+    staticClass: "mb-2",
+    attrs: {
+      align: "center"
+    }
   }, [_c("v-col", {
     attrs: {
       cols: "6",
@@ -289787,9 +289828,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
-      sm: "3",
-      md: "3"
+      cols: "5",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-text-field", {
     staticStyle: {
@@ -289817,11 +289858,11 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
-      sm: "3",
-      md: "3"
+      cols: "11",
+      sm: "6",
+      md: "6"
     }
-  }, [_c("v-text-field", {
+  }, [_c("v-textarea", {
     staticStyle: {
       "background-color": "white"
     },
@@ -289832,7 +289873,9 @@ var render = function render() {
       label: "Ingresar ",
       error: _vm.form.errors.has("DescripcionInterv"),
       clearable: "",
-      "error-messages": _vm.form.errors.get("DescripcionInterv")
+      "error-messages": _vm.form.errors.get("DescripcionInterv"),
+      "auto-grow": "",
+      rows: "1"
     },
     model: {
       value: _vm.form.DescripcionInterv,
@@ -289843,14 +289886,13 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
-      sm: "3",
-      md: "3"
+      cols: "2",
+      sm: "1",
+      md: "1"
     }
   }, [_vm.validarbtnvereditar ? _c("v-btn", {
     attrs: {
-      color: "primary",
-      "hide-details": ""
+      text: ""
     },
     on: {
       click: function click($event) {
@@ -289859,14 +289901,17 @@ var render = function render() {
     }
   }, [_c("v-icon", {
     attrs: {
-      left: ""
+      color: "primary"
     }
-  }, [_vm._v("mdi-plus")]), _vm._v("\n                                        Agregar")], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _vm._l(_vm.DescripcionIntervList, function (item, index) {
+  }, [_vm._v("mdi-plus")])], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _vm._l(_vm.DescripcionIntervList, function (item, index) {
     return _c("div", {
       key: index,
       staticClass: "reg-sanitario-item"
     }, [_c("v-row", {
-      staticClass: "mb-2"
+      staticClass: "mb-2",
+      attrs: {
+        align: "center"
+      }
     }, [_c("v-col", {
       attrs: {
         cols: "6",
@@ -289901,9 +289946,9 @@ var render = function render() {
       }
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
-        cols: "6",
-        sm: "3",
-        md: "3"
+        cols: "5",
+        sm: "2",
+        md: "2"
       }
     }, [_c("v-text-field", {
       staticStyle: {
@@ -289932,11 +289977,11 @@ var render = function render() {
       }
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
-        cols: "6",
-        sm: "3",
-        md: "3"
+        cols: "11",
+        sm: "6",
+        md: "6"
       }
-    }, [_c("v-text-field", {
+    }, [_c("v-textarea", {
       staticStyle: {
         "background-color": "white"
       },
@@ -289946,8 +289991,8 @@ var render = function render() {
         outlined: "",
         label: "Ingresar",
         error: _vm.form.errors.has("DescripcionInterv"),
-        clearable: "",
         "error-messages": _vm.form.errors.get("DescripcionInterv"),
+        rows: "2",
         disabled: ""
       },
       model: {
@@ -289959,14 +290004,13 @@ var render = function render() {
       }
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
-        cols: "6",
-        sm: "3",
-        md: "3"
+        cols: "2",
+        sm: "1",
+        md: "1"
       }
     }, [_vm.validarbtnvereditar ? _c("v-btn", {
       attrs: {
-        "hide-details": "",
-        color: "red"
+        text: ""
       },
       on: {
         click: function click($event) {
@@ -289974,13 +290018,10 @@ var render = function render() {
         }
       }
     }, [_c("v-icon", {
-      staticClass: "white--text",
       attrs: {
-        small: ""
+        color: "error"
       }
-    }, [_vm._v("mdi-delete")]), _vm._v(" "), _c("span", {
-      staticClass: "white--text"
-    }, [_vm._v("Eliminar")])], 1) : _vm._e()], 1)], 1)], 1);
+    }, [_vm._v("mdi-delete")])], 1) : _vm._e()], 1)], 1)], 1);
   })], 2)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
     attrs: {
@@ -289992,11 +290033,14 @@ var render = function render() {
     staticClass: "mr-2 font-weight-bold"
   }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
     staticClass: "font-weight-bold"
-  }, [_vm._v("E (EVOLUCIÓN DE LAS INTERVENCIONES EJECUTADAS)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
-    staticClass: "reg-sanitario-item"
-  }, [_c("v-row", [_c("v-col", {
+  }, [_vm._v("E (EVOLUCIÓN DE LAS INTERVENCIONES EJECUTADAS)")]), _vm._v(" "), _c("v-card-text", [_c("div", [_c("v-row", {
+    staticClass: "mb-2",
     attrs: {
-      cols: "12",
+      align: "center"
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "6",
       sm: "3",
       md: "3"
     }
@@ -290005,9 +290049,13 @@ var render = function render() {
       "background-color": "white"
     },
     attrs: {
+      dense: "",
+      "hide-details": "",
+      outlined: "",
       label: "Fecha ",
       type: "date",
-      min: this.dateevolucion
+      min: this.dateevolucion,
+      clearable: ""
     },
     on: {
       change: function change($event) {
@@ -290023,17 +290071,21 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "3",
-      md: "3"
+      cols: "5",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-text-field", {
     staticStyle: {
       "background-color": "white"
     },
     attrs: {
+      dense: "",
+      "hide-details": "",
+      outlined: "",
       label: "Hora ",
-      type: "time"
+      type: "time",
+      clearable: ""
     },
     on: {
       change: function change($event) {
@@ -290049,25 +290101,24 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "3",
-      md: "3"
+      cols: "11",
+      sm: "6",
+      md: "6"
     }
   }, [_c("v-textarea", {
     staticStyle: {
-      width: "400px",
-      right: "25px",
-      position: "relative"
+      "background-color": "white"
     },
     attrs: {
       dense: "",
+      "hide-details": "",
       outlined: "",
-      rows: "2",
       label: "Ingresar",
-      "hide-details": "auto",
       error: _vm.form.errors.has("DescripcionEvol"),
+      clearable: "",
       "error-messages": _vm.form.errors.get("DescripcionEvol"),
-      "auto-grow": ""
+      "auto-grow": "",
+      rows: "1"
     },
     model: {
       value: _vm.form.DescripcionEvol,
@@ -290076,9 +290127,15 @@ var render = function render() {
       },
       expression: "form.DescripcionEvol"
     }
-  })], 1)], 1), _vm._v(" "), _vm.validarbtnvereditar ? _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      color: "primary"
+      cols: "2",
+      sm: "1",
+      md: "1"
+    }
+  }, [_vm.validarbtnvereditar ? _c("v-btn", {
+    attrs: {
+      text: ""
     },
     on: {
       click: function click($event) {
@@ -290087,26 +290144,36 @@ var render = function render() {
     }
   }, [_c("v-icon", {
     attrs: {
-      left: ""
+      color: "primary"
     }
-  }, [_vm._v("mdi-plus")]), _vm._v("\n                                    Agregar")], 1) : _vm._e()], 1), _vm._v(" "), _vm._l(_vm.DescripcionEvolList, function (item, index) {
+  }, [_vm._v("mdi-plus")])], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _vm._l(_vm.DescripcionEvolList, function (item, index) {
     return _c("div", {
       key: index,
       staticClass: "d-flex align-center my-1"
-    }, [_c("v-row", [_c("v-col", {
+    }, [_c("v-row", {
+      staticClass: "mb-2",
       attrs: {
-        cols: "12",
-        md: "4"
+        align: "center"
+      }
+    }, [_c("v-col", {
+      attrs: {
+        cols: "6",
+        sm: "3",
+        md: "3"
       }
     }, [_c("v-text-field", {
       staticStyle: {
         "background-color": "white",
-        "margin-right": "20px"
+        "margin-right": "10px"
       },
       attrs: {
+        dense: "",
+        "hide-details": "",
+        outlined: "",
         label: "Fecha",
         type: "date",
         min: _vm.minDateApertura,
+        clearable: "",
         disabled: ""
       },
       on: {
@@ -290123,16 +290190,21 @@ var render = function render() {
       }
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
-        cols: "12",
-        md: "4"
+        cols: "5",
+        sm: "2",
+        md: "2"
       }
     }, [_c("v-text-field", {
       staticStyle: {
         "background-color": "white"
       },
       attrs: {
+        dense: "",
+        "hide-details": "",
+        outlined: "",
         label: "Hora ",
         type: "time",
+        clearable: "",
         disabled: ""
       },
       on: {
@@ -290149,23 +290221,23 @@ var render = function render() {
       }
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
-        cols: "12",
-        md: "4"
+        cols: "11",
+        sm: "6",
+        md: "6"
       }
     }, [_c("v-textarea", {
       staticStyle: {
-        width: "400px",
-        right: "25px",
-        position: "relative",
-        "margin-bottom": "15px"
+        "background-color": "white",
+        resize: "none"
       },
       attrs: {
         dense: "",
+        "hide-details": "",
         outlined: "",
-        rows: "2",
-        "hide-details": "auto",
+        label: "Ingresar",
         error: _vm.form.errors.has("DescripcionEvol"),
         "error-messages": _vm.form.errors.get("DescripcionEvol"),
+        rows: "2",
         disabled: ""
       },
       model: {
@@ -290175,9 +290247,15 @@ var render = function render() {
         },
         expression: "item.descripcion"
       }
-    })], 1)], 1), _vm._v(" "), _vm.validarbtnvereditar ? _c("v-btn", {
+    })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
-        color: "red"
+        cols: "2",
+        sm: "1",
+        md: "1"
+      }
+    }, [_vm.validarbtnvereditar ? _c("v-btn", {
+      attrs: {
+        text: ""
       },
       on: {
         click: function click($event) {
@@ -290185,17 +290263,10 @@ var render = function render() {
         }
       }
     }, [_c("v-icon", {
-      staticStyle: {
-        color: "white"
-      },
       attrs: {
-        left: ""
+        color: "error"
       }
-    }, [_vm._v("mdi-delete")]), _vm._v(" "), _c("span", {
-      staticStyle: {
-        color: "white"
-      }
-    }, [_vm._v("Eliminar")])], 1) : _vm._e()], 1);
+    }, [_vm._v("mdi-delete")])], 1) : _vm._e()], 1)], 1)], 1);
   })], 2), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     attrs: {
       color: "primary",
@@ -290548,6 +290619,7 @@ var render = function render() {
     staticClass: "elevation-1",
     attrs: {
       headers: _vm.headers,
+      dense: "",
       items: _vm.items,
       "items-per-page": 5,
       density: "compact",
