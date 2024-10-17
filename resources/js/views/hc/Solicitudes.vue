@@ -55,20 +55,20 @@
                     <!-- </div> -->
                     <v-col cols="12" md="2" >
                         <v-autocomplete outlined dense :items="especialidades" label="Servicios"
-                            v-model="form.IdEspecialidad" hide-details="auto" clearable
+                            v-model="form.especialidadId" hide-details="auto" clearable
                             :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"
                             :error-message="form.errors.get('IdEspecialidad')"  @keypress="onlyLetters"></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
-                            item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.IdMedico"
+                            item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.medicoId"
                             hide-details="auto" clearable :error="form.errors.has('IdMedico')"
                             :error-message="form.errors.get('IdMedico')" @change="changeMedico()" @keypress="onlyLetters">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="4">
                         <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
-                            item-text="Nombre" label="Consultorios" v-model="form.IdServicio" hide-details="auto"
+                            item-text="Nombre" label="Consultorios" v-model="form.serviciosId" hide-details="auto"
                             :error="form.errors.has('IdServicio')" clearable
                             :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                     </v-col>

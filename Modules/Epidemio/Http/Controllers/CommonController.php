@@ -23,7 +23,6 @@ use Modules\Epidemio\Models\Diabetes\ConfigLab;
 use Modules\Epidemio\Models\Diabetes\ConfigTratamiento;
 use Modules\Epidemio\Models\EpiCuentaAtencion;
 use Modules\Laboratorio\Models\v1\Examen;
-use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Maestro\Models\TipoSexo;
 
 class CommonController extends Controller
