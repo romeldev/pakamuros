@@ -3,7 +3,8 @@
 namespace Modules\CentroQuirurgico\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Laboratorio\Models\v1\Orden;
+use Modules\CentroQuirurgico\Models\RQConfigLab;
+use Modules\Laboratorio\Models\v1\Examen;
 
 class AtencionShowResource extends JsonResource
 {
@@ -59,49 +60,35 @@ class AtencionShowResource extends JsonResource
 
     private function laboratorio()
     {
-        $data = collect([
-            ['codigo' => ['85018'], 'text' => 'Hemoglobina'],
-            ['codigo' => ['85014'], 'text' => 'Hematocrito'],
-            ['codigo' => ['85590'], 'text' => 'Plaquetas'],
-            ['codigo' => ['86900'], 'text' => 'GrupoSanguineo'],
-            ['codigo' => ['86901'], 'text' => 'FactorRH'],
-            ['codigo' => ['85610'], 'text' => 'TiempoProtrombina'],
-            ['codigo' => ['85730'], 'text' => 'TiempoTromboplastina'],
-            ['codigo' => [], 'text' => 'INR'],
-            ['codigo' => ['82947'], 'text' => 'Glucosa'],
-            ['codigo' => ['84520'], 'text' => 'Urea'],
-            ['codigo' => ['82565'], 'text' => 'Creatinina'],
-            ['codigo' => ['84300'], 'text' => 'Sodio'],
-            ['codigo' => ['84133'], 'text' => 'Potasio'],
-            ['codigo' => [], 'text' => 'Cloro'],
-            ['codigo' => ['86703', '87389'], 'text' => 'VIH'],
-            ['codigo' => ['86706', '87340'], 'text' => 'HepatitisB'],
-            ['codigo' => ['86593'], 'text' => 'Sifilis'],
-            ['codigo' => [], 'text' => 'Otros'],
-        ]);
-        $codigos = $data->pluck('codigo')->flatten();
-        $condition = function ($query) use ($codigos) {
+
+        $values = array();
+        $configsLab = RQConfigLab::all();
+        $codigos = $configsLab->pluck('Codigo')->toArray();
+        $codigos = array_reduce($codigos, 'array_merge', array());
+        $closure = function ($query) use ($codigos) {
             $query->whereHas('Plantilla', function ($query) use ($codigos) {
-                $query->whereIn('codigo', $codigos);
+                $query->whereIn('CodigoInterno', $codigos);
             });
         };
-        $ordenes = Orden::where('id_atencion', $this->IdAtencion)
-            ->whereHas('Examenes', $condition)
-            ->with(['Examenes' => $condition])
+        $examenes = Examen::query()
+            ->whereHas('Orden', function ($query) {
+                $query->where('IdPaciente', $this->IdPaciente);
+            })
+            ->whereHas('Pruebas', $closure)
+            ->with(['Pruebas' => $closure])
+            ->orderBy('FechaCreacion', 'desc')
             ->get();
-
-        $values = [];
-        foreach ($ordenes as $orden) {
-            foreach ($orden->Examenes as $examen) {
-                $config = $data->filter(function ($item) use ($examen) {
-                    return in_array($examen->Plantilla->codigo, $item['codigo']);
-                })->first();
-                if (!$config)  continue;
-                foreach ($examen->Pruebas as $prueba) {
-                    $values[$config['text']] = $prueba->Resultado;
-                    continue;
-                }
-            }
+        $pruebas = $examenes->pluck('Pruebas')->flatten();
+        foreach ($configsLab as $config) {
+            $values[$config->Parametro] = ['Resultado' => null, 'FechaCreacion' => null];
+            $temps = $pruebas->filter(function ($item) use ($config) {
+                return  in_array(trim($item->Plantilla->CodigoInterno), $config->Codigo);
+            });
+            if ($temps->count() == 0) continue;
+            $values[$config->Parametro] = [
+                'Resultado' => $temps->first()->Resultado,
+                'FechaCreacion' => $temps->first()->Examen->FechaCreacion->format('d-m-Y H:i'),
+            ];
         }
         return $values;
     }
