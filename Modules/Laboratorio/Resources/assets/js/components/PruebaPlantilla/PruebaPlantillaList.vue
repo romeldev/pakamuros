@@ -76,7 +76,7 @@ export default {
         }),
         headers: [
             { text: "Id", value: "IdPruebaPlantilla" },
-            { text: "CodigoInterno", value: "CodigoInterno" },
+            { text: "CodigoCPMS", value: "CodigoInterno" },
             { text: "Descripción", value: "Descripcion" },
             { text: "Medida", value: "Medida" },
             { text: "Tipo de referencial", value: "TipoValorReferencial" },
