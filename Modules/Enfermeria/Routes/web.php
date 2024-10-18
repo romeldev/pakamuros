@@ -90,6 +90,7 @@ Route::prefix('enfermeria')->group(function() {
         Route::get('historial', 'BalanceHidricoController@historial');
         Route::delete('{balanceHidrico}', 'BalanceHidricoController@destroy');
         Route::get('{balanceHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
+        Route::get('detalle-parametro-delete', 'BalanceHidricoController@detalleParametroDelete');
     });
    
     //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');

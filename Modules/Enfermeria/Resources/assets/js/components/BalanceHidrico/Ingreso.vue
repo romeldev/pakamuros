@@ -469,8 +469,11 @@
                 </tr>
 
                 <tr class="text-center">
-                    <td colspan="3">AGUA DE OXIDACIÓN</td>
-                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
+                    <td colspan="3">AGUA DE OXIDACIÓN 
+                        <v-switch v-model="oxidacion"  hide-details="auto" class="inline-switch" @change="handleOxidacion(16)"></v-switch>
+                    </td>
+                    <td></td><td></td><td></td>
+                    <!--td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.H2OX[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.H2OX[index]"
@@ -491,7 +494,7 @@
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
-                    </td>
+                    </td-->
                     <td>{{ totalParametro(form.H2OX) }}</td> 
                 </tr>
 
@@ -559,13 +562,15 @@ export default {
             
             turno: ['M','T','N'], 
             historial: [],
-            style: 'd-inline-flex align-center'
+            style: 'd-inline-flex align-center',
+            oxidacion: null
         }
     },
 
     mounted(){
 
-        if(this.detalle.length>0) this.poblarDatos(this.detalle)       
+        if(this.detalle.length>0) this.poblarDatos(this.detalle)
+        if(this.existeIdParametro(16)) this.oxidacion = true       
     },
 
     watch: {
@@ -680,6 +685,35 @@ export default {
         colorTurno(codigo){
             let turno = this.turnos.find(turno => turno.Codigo == codigo)
             return turno?.Color
+        },
+
+        async handleOxidacion(IdParametro){
+            console.log(this.oxidacion)
+            if(this.oxidacion){
+                const valor = this.balance.Peso * 5
+                console.log('valor::'+valor)
+                
+                await this.saveValor(valor,'N',IdParametro)
+            }else await this.detalleParametroDelete(IdParametro, this.balance.IdBalanceHidrico)
+            
+        },
+        //detalleParametroDelete
+        async detalleParametroDelete(IdParametro, IdBalanceHidrico){
+            try {
+                const params = {
+                    IdParametro: IdParametro,
+                    IdBalanceHidrico: IdBalanceHidrico,
+                }
+                const {data} = await axios.get("/enfermeria/balance-hidrico/detalle-parametro-delete",{params})
+                //this.$emit('update:detalle', data.data, item.Tipo)
+                this.$emit('update:detalle', data.data,'I')
+                this.dialog = false
+                this.$toast('success', 'Registro eliminado')
+                
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al eliminar registro')
+            }
         }
        
     }
@@ -711,6 +745,13 @@ export default {
     }
     .bg-grey {
         background: rgb(188, 188, 188);
+    }
+    .inline-switch {
+        display: inline-flex;
+        align-items: center; 
+        margin: 0px;
+        margin-left: 2px;
+        padding: 0px;
     }
 
 </style>
