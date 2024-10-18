@@ -16,7 +16,7 @@
                 <tr class="text-center">
                     <td class="vertical-text bg-grey" rowspan="3"> Vía Oral / <br> Enteral</td>
                     <td colspan="2">DIETA</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.DIET[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.DIET[index]"
@@ -43,7 +43,7 @@
 
                 <tr class="text-center">
                     <td colspan="2">HIDRATACIÓN</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.HIDR[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.HIDR[index]"
@@ -70,7 +70,7 @@
 
                 <tr class="text-center">
                     <td colspan="2">TRATAMIENTO</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.TRATVOE[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.TRATVOE[index]"
@@ -99,7 +99,7 @@
                     <td rowspan="12" class="vertical-text text-center bg-grey">Vía Parenteral</td>
                     <td rowspan="5" class="vertical-text text-center bg-grey">Soluciones</td>
                     <td>Cloruro de Sodio al 0.9%</td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.NACL[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.NACL[index]"
@@ -126,7 +126,7 @@
 
                 <tr>
                     <td>Dextrosa</td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.DEXT[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.DEXT[index]"
@@ -161,7 +161,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.SOL01[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.SOL01"
                                 :return-value.sync="form.SOL01[index]"
@@ -196,7 +196,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.SOL02[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.SOL02"
                                 :return-value.sync="form.SOL02[index]"
@@ -231,7 +231,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.SOL03[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.SOL03"
                                 :return-value.sync="form.SOL03[index]"
@@ -258,7 +258,7 @@
                 <tr>
                     <td rowspan="5" class="vertical-text text-center bg-grey">Hemoderivados</td>
                     <td>Paquete Globular</td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.PG[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.PG[index]"
@@ -285,7 +285,7 @@
 
                 <tr>
                     <td>Plasma Fresco Congelado</td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.PFC[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.PFC[index]"
@@ -320,7 +320,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.HEM01[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.HEM01"
                                 :return-value.sync="form.HEM01[index]"
@@ -355,7 +355,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.HEM02[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.HEM02"
                                 :return-value.sync="form.HEM02[index]"
@@ -390,7 +390,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.HEM03[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.HEM03"
                                 :return-value.sync="form.HEM03[index]"
@@ -416,7 +416,7 @@
 
                 <tr class="text-center">
                     <td colspan="2">TRATAMIENTO</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.TRATVPA[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.TRATVPA[index]"
@@ -443,7 +443,7 @@
 
                 <tr class="text-center">
                     <td colspan="2">NUTRICIÓN</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.NUTR[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.NUTR[index]"
@@ -470,7 +470,7 @@
 
                 <tr class="text-center">
                     <td colspan="3">AGUA DE OXIDACIÓN</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.H2OX[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.H2OX[index]"
@@ -497,9 +497,9 @@
 
                 <tr class="text-center">
                     <td colspan="3"><strong>TOTAL DE INGRESOS</strong></td>
-                    <td>{{ totalesTurno[0]?.toFixed(2) }}</td>
-                    <td>{{ totalesTurno[1]?.toFixed(2) }}</td>
-                    <td>{{ totalesTurno[2]?.toFixed(2) }}</td> 
+                    <td :style="{ color: colorTurno('M') }">{{ totalesTurno[0]?.toFixed(2) }}</td>
+                    <td :style="{ color: colorTurno('T') }">{{ totalesTurno[1]?.toFixed(2) }}</td>
+                    <td :style="{ color: colorTurno('N') }">{{ totalesTurno[2]?.toFixed(2) }}</td> 
                     <td>{{ totalIngreso?.toFixed(2) }}</td> 
                 </tr>
 
@@ -517,6 +517,7 @@ export default {
         IdAtencion: { type: Number },
         balance: { type: Object },
         detalle: { type: Array, default: () => []},
+        turnos: { type: Array, default: () => []},
         action: { type: String}
     },
     components: {
@@ -564,7 +565,7 @@ export default {
 
     mounted(){
 
-        if(this.detalle.length>0) this.poblarDatos(this.detalle);
+        if(this.detalle.length>0) this.poblarDatos(this.detalle)       
     },
 
     watch: {
@@ -675,6 +676,11 @@ export default {
                 //this.$refs.historial.loading = false
             }
         },
+
+        colorTurno(codigo){
+            let turno = this.turnos.find(turno => turno.Codigo == codigo)
+            return turno?.Color
+        }
        
     }
 

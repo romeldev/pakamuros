@@ -788,4 +788,21 @@ class Paciente extends ModelSIGH
         return $this->ultimoResultadoLab('86901');
     }
 
+    public function getEsPediatricoAttribute(){
+        # de 29 dias hasta 14 años 11 meses 29 dias
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $fechaInicio = $fechaNacimiento->copy()->addDays(29);
+        $fechaCorte = $fechaNacimiento->copy()->addYears(14)->addMonths(11)->addDays(29);
+        $fechaActual = Carbon::now();
+        return $fechaActual->greaterThanOrEqualTo($fechaInicio) && $fechaActual->lessThanOrEqualTo($fechaCorte);
+    }
+
+    public function getEsAdultoAttribute(){
+        # >= 15 años
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $fechaCorte = $fechaNacimiento->copy()->addYears(15);
+        $fechaActual = Carbon::now();
+        return $fechaActual->greaterThanOrEqualTo($fechaCorte);
+    }
+
 }

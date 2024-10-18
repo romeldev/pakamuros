@@ -58,7 +58,6 @@ use Modules\Emergencia\Models\EvolucionActual;
 
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
-use Modules\Refcon\Models\Referencia;
 
 class Atencion extends ModelSIGH
 {
