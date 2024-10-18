@@ -10,7 +10,7 @@
                         @click="$refs.ResourceForm.open({ item: { IdKardex: data.IdKardex } })" :disabled="readMode">
                         <v-icon small left>mdi-plus</v-icon> NUEVO
                     </v-btn>
-                    <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" />
+                    <ResourceForm ref="ResourceForm" @submited="updateItem($event)" />
                 </v-card-subtitle>
                 <v-divider class="ma-0"></v-divider>
                 <v-list dense class="pa-0">
@@ -109,14 +109,26 @@ export default {
             data: state => state.enfermeria.kardex.form || {}
         }),
         items() {
-            return this.data.Seguimientos || []
+            return this.data.Seguimientos
         }
     },
-
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `enfermeria.kardex.seguimiento.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
 
     },
+    methods: {
+        updateItem({ action, item }) {
+            const index = this.data.Seguimientos.findIndex((i) => i.IdSeguimiento == item.IdSeguimiento)
+            if (action == 'create') {
+                this.data.Seguimientos.unshift(item)
+            } else if (action == 'edit') {
+                this.data.Seguimientos[index] = item
+            } else if (action == 'delete') {
+                this.data.Seguimientos.splice(index, 1)
+            }
+        }
+
+    }
 }
 </script>

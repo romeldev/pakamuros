@@ -16,6 +16,7 @@ class KardexShowResource extends JsonResource
      */
     public function toArray($request)
     {
+        $seguimientos = $this->Seguimientos->sortByDesc('FechaApertura');
         return [
             'IdKardex'                  => $this->IdKardex,
             'IdAtencion'                => $this->IdAtencion,
@@ -49,7 +50,7 @@ class KardexShowResource extends JsonResource
             'FechaRegistro'             => $this->FechaRegistro,
             'FechaApertura'             => $this->FechaApertura,
             'FechaCierre'               => $this->FechaCierre,
-            'Seguimientos'                 => KardexSeguimientoResource::collection($this->Seguimientos),
+            'Seguimientos'              => KardexSeguimientoResource::collection($seguimientos),
             'Estancia'                  => $this->estancia(),
             'Atencion'                  => $this->atencion(),
             'Paciente'                  => $this->paciente(),

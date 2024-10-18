@@ -18,9 +18,8 @@
                             :error-messages="form.errors.get('FechaApertura')"></v-text-field>
                     </v-col>
                     <v-col cols="12">
-                        <v-text-field dense outlined label="Dieta"
-                            v-model="form.Dieta" hide-details="auto" :error="form.errors.has('Dieta')"
-                            :error-messages="form.errors.get('Dieta')"></v-text-field>
+                        <v-text-field dense outlined label="Dieta" v-model="form.Dieta" hide-details="auto"
+                            :error="form.errors.has('Dieta')" :error-messages="form.errors.get('Dieta')"></v-text-field>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -113,14 +112,12 @@ export default {
                     this.$toast('info', 'Kardex Eliminado!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
                 }
-
-                this.$emit('submited', { item: data.data })
-                this.close()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
+            this.close()
         },
 
         handleResponsable(item) {
