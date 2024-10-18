@@ -1,12 +1,18 @@
 <template>
-    <SolucionesList />
+    <div>
+        <List @click:crud="(act, data) => $refs.formRef?.open(act, data)" ref="listRef" />
+        <Form ref="formRef" @event:success="$refs.listRef.getData(false)" />
+    </div>
+
 </template>
 
 <script>
-import SolucionesList from './SolucionesList.vue';
+import List from './SolucionesList.vue';
+import Form from './SolucionesForm.vue';
 export default {
     components: {
-        SolucionesList
+        List,
+        Form
     }
 
 }

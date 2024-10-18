@@ -18,13 +18,14 @@ class CreateEnfKardexSolucionesTable extends Migration
             $table->foreignId('IdSeguimiento')->references('IdSeguimiento')->on('EnfKardexSeguimientos');
             $table->string('Solucion');
             $table->unsignedBigInteger('IdViaAdministracion');
-            $table->unsignedBigInteger('IdDosisRecetada');
-            $table->unsignedBigInteger('IdFrecuencia');
             $table->string('DosisUnitaria')->nullable();
             $table->string('UnidadMedida')->nullable();
+            $table->unsignedBigInteger('IdFrecuencia');
+            $table->string('FrecuenciaPersonalizada')->nullable();
             $table->string('DuracionTratamiento')->nullable();
             $table->dateTime('FechaRegistro')->useCurrent();
             $table->unsignedBigInteger('IdEmpleado');
+            $table->text('Observaciones')->nullable();
         });
     }
 

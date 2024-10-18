@@ -17,7 +17,6 @@ class KardexSolucion extends ModelBase {
         'IdSeguimiento',
         'Solucion',
         'IdViaAdministracion',
-        'IdDosisRecetada',
         'IdFrecuencia',
         'DosisUnitaria',
         'UnidadMedida',
@@ -45,11 +44,6 @@ class KardexSolucion extends ModelBase {
         return $this->belongsTo(RecetaVia::class, 'IdViaAdministracion')->withDefault();
     }
 
-    public function dosis()
-    {
-        return $this->belongsTo(RecetaDosis::class, 'idDosisRecetada', 'idDosis')->withDefault();
-    }
-
     public function frecuencia()
     {
         return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
@@ -70,10 +64,9 @@ class KardexSolucion extends ModelBase {
         $this->IdSeguimiento = $data['IdSeguimiento'];
         $this->Solucion = $data['Solucion'];
         $this->IdViaAdministracion = $data['IdViaAdministracion'];
-        $this->IdDosisRecetada = $data['IdDosisRecetada'];
-        $this->IdFrecuencia = $data['IdFrecuencia'];
         $this->DosisUnitaria = $data['DosisUnitaria'];
         $this->UnidadMedida = $data['UnidadMedida'];
+        $this->IdFrecuencia = $data['IdFrecuencia'];
         $this->DuracionTratamiento = $data['DuracionTratamiento'];
         $this->IdEmpleado = $data['IdEmpleado'] ?? auth()->user()->IdEmpleado;
 

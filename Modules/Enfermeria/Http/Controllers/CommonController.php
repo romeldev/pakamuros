@@ -5,7 +5,7 @@ namespace Modules\Enfermeria\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Empleado;
-use App\SIGH\Models\Common\Estancia;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoCama;
 use App\SIGH\Models\Maestra\EstadoCama;
@@ -18,8 +18,12 @@ use Modules\Enfermeria\Models\NandaDominio;
 use Modules\Enfermeria\Models\NocResultado;
 use Modules\Enfermeria\Models\NicIntervencion;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use App\SIGH\Models\Maestra\RecetaVia;
 use App\User;
 use Illuminate\Support\Facades\Validator;
+use Modules\Enfermeria\Http\Resources\CatalogoMedicamentoResource;
 use Modules\Enfermeria\Http\Resources\EstanciaResource;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
@@ -235,5 +239,40 @@ class CommonController extends Controller
     private function crudKardexControl(){
         $meta['dependencias'] = GradoDependencia::DisplaySelect();
         return response()->json($meta);
+    }
+
+    private function metaKardexSoluciones(){
+        $meta['vias'] = RecetaVia::DisplaySelect();
+        $meta['dosis'] = RecetaDosis::DisplaySelect();
+        $meta['frecuencias'] = RecetaFrecuencia::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function getMedicamento($request){
+        $validator = Validator::make($request->all(), [
+            'IdTipoFinanciamiento' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = CatalogoBienInsumo::query()
+        ->when($request->search, function($query, $search) {
+            if(is_numeric($search)){
+                return $query->where('Codigo', $search);
+            }else {
+                return $query->where('Nombre', 'like', "{$search}%");
+            }
+        })
+        // ->whereHas('Precios', function($query) use($request) {
+        //     return $query->where('Activo', true)
+        //         ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+        // })
+        ->with(['Precios' => function($query) use($request) {
+            return $query->where('Activo', true)
+                ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+        }])
+        ->orderBy('Nombre')
+        ->paginate($request->itemsPerPage?? 10);
+
+        return CatalogoMedicamentoResource::collection($data);
     }
 }

@@ -45,6 +45,7 @@ export default {
         placeholder: { type: String },
         itemText: { type: String, default: 'text' },
         itemValue: { type: String, default: 'value' },
+        addParams: { type: Object },
         outlined: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         value: { type: String, default: null },
@@ -172,10 +173,17 @@ export default {
             this.$refs.prodRef.focus()
         },
         getParameters() {
-            return {
+            let temps = {
                 'service': this.service,
                 ...this.form.data(),
             };
+            if (this.itemValue) {
+                temps[this.itemValue] = this.value;
+            }
+            if (this.addParams) {
+                temps = { ...temps, ...this.addParams };
+            }
+            return temps;
         },
         async getRecords(reset = true) {
             if (this.form.busy || !this.menu) return;
