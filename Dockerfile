@@ -80,7 +80,7 @@ CMD bash -c "composer install && \
             cp ./bin/sqljdbc41.jar ./vendor/geekcom/phpjasper/bin/jasperstarter/jdbc/ && \
             chmod -R 777 ./vendor && chmod -R +x ./bin && \
             chmod -R 777 /var/www/html/pakamuros/storage && \
-            chown -R www-data ssh/ /var/www/ && \
+            chow -R www-data:www-data /var/www/ && \
             php artisan storage:link && \
             service apache2 start && \
             tail -f /dev/null"

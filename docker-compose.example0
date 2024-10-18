@@ -5,13 +5,10 @@ services:
         container_name: pk.web
         restart: on-failure
         working_dir: /var/www/html/pakamuros
-        environment:
-            - COMPOSER_HOME=/var/www/html/pakamuros/.composer
         volumes:
-            # - /root/.ssh:/root/.ssh
             - ./ssh:/root/.ssh
             - ./ssh:/var/www/.ssh
-            - ./ssh:/var/www/pakamuros/html/.ssh
+            - ./ssh:/var/www/pakamuros/.ssh
             - ./:/var/www/html/pakamuros
             - ./docker/apache-conf/pakamuros.conf:/etc/apache2/sites-available/000-default.conf
             - ./docker/apache-conf/openssl.cnf:/etc/ssl/openssl.cnf

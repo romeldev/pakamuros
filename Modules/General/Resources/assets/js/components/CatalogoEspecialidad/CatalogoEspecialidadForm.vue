@@ -11,11 +11,12 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- Descripcion -->
                     <v-col cols="12">
@@ -33,7 +34,7 @@
                     <v-col cols="12">
                         <v-autocomplete dense outlined clearable
                             :items="meta.especialidadesSis"
-                            label="Codigo (SIS)"
+                            label="Código (SIS)"
                             v-model="form.IdEspecialidadSis"
                             hide-details="auto"
                             :error="form.errors.has('IdEspecialidadSis')"
@@ -56,21 +57,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -86,8 +87,8 @@
 export default {
     data() {
         return {
-            icon: 'mdi-table',
-            title: 'CATALOGO - ESPECIALIDAD',
+            icon: 'mdi-sitemap',
+            title: 'CATÁLOGO - ESPECIALIDAD',
             apiResource: '/common/catalogo-especialidades',
             dialog: false,
             saving: false,
@@ -113,7 +114,7 @@ export default {
 
     computed: {
         readonly() {
-            return ['delelte', 'show'].includes(this.action)
+            return ['delete', 'show'].includes(this.action)
         }
     },
 

@@ -27,11 +27,12 @@
                 />
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="py-0">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <table class="table table-bordered table-sm">
                     <thead>
                         <tr class="text-center">
@@ -283,7 +284,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"

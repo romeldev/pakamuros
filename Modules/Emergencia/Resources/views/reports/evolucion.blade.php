@@ -7,8 +7,8 @@
     <title>Evolucion</title>
 
     {{-- importar hce.css --}}
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInline('css/oficio.css') !!}
 </head>
 <body>
     @php

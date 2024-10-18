@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-@php($detalles = $devolucion->comprobante->DetallesView)
+@php($detalles = $devolucion->comprobante->Detalles)
 @php($comprobante = $devolucion->comprobante)
 
 <body>
@@ -71,11 +71,12 @@
             @foreach ($detalles as $detalle)
                 <tr>
                     @php($detalle = needle($detalle))
-                    <td class="style-detalles align-top text-left">{{ $detalle->Cantidad }}
+                    <td class="style-detalles align-top text-left">{{ $detalle->Cantidad ?? $detalle->cantidad }}
                     </td>
-                    <td class="style-detalles text-left">{{ $detalle->NombreFmt }}</td>
+                    <td class="style-detalles text-left">{{ $detalle->NombreProducto }}</td>
                     <td class="style-detalles align-top text-left">{{ formatMoney($detalle->PrecioUnitario) }}</td>
-                    <td class="text-left style-detalles align-top">{{ formatMoney($detalle->Total) }}</td>
+                    <td class="text-left style-detalles align-top">
+                        {{ formatMoney($detalle->Importe ?? $detalle->totalPorPagar) }}</td>
                 </tr>
             @endforeach
 

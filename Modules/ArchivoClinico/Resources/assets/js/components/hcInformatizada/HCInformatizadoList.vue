@@ -1,43 +1,46 @@
 <template>
-    <v-card elevation="0">
-        <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
+    <v-card>
+        <v-card-subtitle class="py-3">
+            <CDataFilter class="pa-2" iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
                 @click:search="$refs.dataTable.getRecords()" @click:clean="clearFilter()" filter clearable>
                 <template #body.append>
-                    <v-col md="2">
+                    <v-col cols="6" sm="4" md="3">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="4" md="3">
                         <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                  
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.especialidadId" label="Especialidad" outlined
+
+                    <v-col cols="12" sm="4" md="3">
+                        <v-autocomplete dense hide-details v-model="form.especialidadId" label="Servicio" outlined
                             :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.servicioId" label="Servicio" outlined
+                    <v-col cols="6" sm="4" md="3">
+                        <v-autocomplete dense hide-details v-model="form.servicioId" label="Consultorio" outlined
                             :items="servicios" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="3" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="9" sm="3" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
+                    </v-col>
+                    <v-col cols="3" sm="2" md="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text>
+        <v-card-text class="pa-0">
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery :filters="form">
 
                 <template slot="FechaIngreso" slot-scope="{ item }">
@@ -62,9 +65,10 @@
 
                 <template #actions="{ item }">
                     <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
-                    <v-btn fab x-small outlined color="success" title="Visualizar"
-                        :to="{ name: `archivo.informatizado.index`, params: { id: item.IdAtencion } }">
-                        <v-icon x-small color="success"> mdi-eye </v-icon>
+                    <v-btn small icon color="primary" title="Visualizar"
+                        :to="{ name: `archivo.informatizado.index`, params: { id: item.IdAtencion } }"
+                        style="text-decoration: none;">
+                        <v-icon>mdi-arrow-right-bold-circle</v-icon>
                     </v-btn>
                 </template>
             </CDataTable>
@@ -94,15 +98,15 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: 'N° Archivo', value: 'HC' },
-            { text: 'Fecha Ingreso', value: 'FechaIngreso' },
-            { text: 'N° Cuenta', value: 'Cuenta' },
+            { text: 'N° Archivo', value: 'HC', align: 'center' },
+            { text: 'Fecha Ingreso', value: 'FechaIngreso', align: 'center' },
+            { text: 'N° Cuenta', value: 'Cuenta', align: 'center' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'Medico Ingreso', value: 'MedicoIngreso' },
-            { text: 'Servicio Ingreso', value: 'ServicioIngreso' },
-            { text: 'Especialidad', value: 'Especialidad' },
-            { text: 'Fecha Egreso', value: 'FechaEgreso' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
+            { text: 'Consultorio', value: 'ServicioIngreso' },
+            { text: 'Servicio', value: 'Especialidad' },
+            { text: 'Fecha Egreso', value: 'FechaEgreso', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "5rem", align: 'center' },
         ],
     }),
     computed: {

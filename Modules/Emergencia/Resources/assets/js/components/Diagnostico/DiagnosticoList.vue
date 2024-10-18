@@ -25,11 +25,11 @@
             >
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
-                        <v-icon small>mdi-pencil</v-icon>
+                        <v-icon small color="success">mdi-pencil</v-icon>
                     </v-btn>
 
                     <v-btn @click="clickCrud('delete', item, index )" icon small>
-                        <v-icon small>mdi-delete</v-icon>
+                        <v-icon small color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -58,7 +58,7 @@ export default {
                 { text: 'Codigo', value: 'Codigo' },
                 { text: 'Descripcion', value: 'Diagnostico' },
                 { text: 'Tipo', value: 'SubClasificacionDx' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],

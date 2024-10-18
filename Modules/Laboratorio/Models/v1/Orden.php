@@ -237,7 +237,7 @@ class Orden extends ModelBase
         $this->id_atencion               = $data['id_atencion'];
         $this->empleado_id               = auth()->id();
         $this->IdUsuarioReg              = auth()->id();
-        $this->IdReceta                  = $data['IdReceta'] ?? $data['orden_id'] ?? null;
+        $this->IdReceta                  = $data['IdReceta'] ?? $data['orden_id'];
         $this->EsExterna                 = $data['EsExterna'] ?? false;
         if (!isset($this->IdOrdenLaboratorio)) {
             $this->EstadoImpresion = 'No Impreso';

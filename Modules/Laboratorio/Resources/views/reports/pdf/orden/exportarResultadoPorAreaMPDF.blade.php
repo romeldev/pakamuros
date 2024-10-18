@@ -23,7 +23,6 @@
                 }
             @endphp
             <table class="mt-10" style="border: none!important;" width="100%">
-                {{-- <table style="border: none!important;" width="100%"> --}}
                 <thead>
                     @if ($num === 0)
                         <tr width='100%'>

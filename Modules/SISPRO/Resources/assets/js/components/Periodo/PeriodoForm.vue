@@ -2,13 +2,14 @@
     <v-dialog v-model="dialog" width="480" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
@@ -52,7 +53,7 @@
                     :loading="saving"
                     v-if="action === 'create'"
                     :disabled="loading"
-                >Guardar</v-btn>
+                >Crear</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -64,7 +65,7 @@ export default {
         return {
             tab: 0,
             icon: 'mdi-calendar',
-            title: 'PAQUETE',
+            title: 'PERIODOS',
             dialog: false,
             saving: false,
             loading: false,

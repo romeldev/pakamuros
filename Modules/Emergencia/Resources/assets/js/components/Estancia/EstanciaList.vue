@@ -1,17 +1,14 @@
 <template>
-    <v-card outlined>
+    <v-card>
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            <b>{{ title }}</b>
-            <v-spacer></v-spacer>
+            <b class="mt-1">{{ title }}</b>
 
-            <v-btn color="primary"
-                small
+            <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
                 v-if="_showBtnCreate"
             >
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
+                <v-icon>mdi-plus</v-icon>
             </v-btn>
         </v-card-subtitle>
 
@@ -43,7 +40,7 @@
                         title="Eliminar | Cancelar"
                         color="error"
                     >
-                        <v-icon small>mdi-delete</v-icon>
+                        <v-icon small color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -59,7 +56,7 @@ export default {
     data() {
         return {
             icon: 'mdi-swap-horizontal',
-            title: 'DERIVACIONES DE SERVICIO',
+            title: 'DERIVACIONES DE CONSULTORIO',
             loading: false,
 
             form: new Form({
@@ -70,11 +67,11 @@ export default {
                 { text: 'N°', value: 'Secuencia', align: 'center' },
                 { text: 'Fecha', value: 'FechaRegistro' },
                 { text: 'Médico Envía', value: 'MedicoEnvia' },
-                { text: 'Servicio', value: 'Servicio' },
+                { text: 'Consultorio', value: 'Servicio' },
                 { text: 'Cama', value: 'Cama' },
                 { text: 'Médico Recibe', value: 'MedicoRecibe' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
-                { text: '', value: 'actions', width: 100, align: 'right' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'right' },
             ],
 
             meta: {},

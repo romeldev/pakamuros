@@ -1,5 +1,5 @@
 <template>
-    <v-row dense>
+    <v-row class="ml-1 mr-1" dense>
         <template v-for="(row, index) in puntosCarga">
             <v-col cols="12" sm="6" :key="index">
                 <Resultados :atencion="atencion" :items="atencion.Files" :idPuntoCarga="row.id" :title="row.title"

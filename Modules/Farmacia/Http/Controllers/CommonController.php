@@ -2,18 +2,13 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use Log;
+use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\User;
-use App\Models\Servicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\Venta;
-use Modules\Farmacia\Models\Precio;
 use Modules\Farmacia\Models\RelMod;
-use App\Models\Farmacia\FarmAlmacen;
 use App\SIGH\Models\Common\Atencion;
-use Modules\Caja\Models\FactIdenDoc;
 use Modules\Common\Models\Parametro;
 use Modules\Farmacia\Models\Almacen;
 use Modules\Farmacia\Models\TipoVenta;
@@ -26,33 +21,34 @@ use App\SIGH\Models\Maestra\RecetaEstado;
 use Illuminate\Support\Facades\Validator;
 use Modules\Farmacia\Models\SubComponente;
 use Modules\Farmacia\Models\TipoDocumento;
-use App\SIGH\Models\Facturacion\PuntoCarga;
-use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\TipoInventario;
 use Modules\Farmacia\Models\MotivoAnulacion;
 use Modules\Farmacia\Models\EstadoInventario;
-use Modules\Farmacia\Models\VentaDetalleView;
-use App\SIGH\Models\Common\TipoFinanciamiento;
 use Modules\Farmacia\Models\InventarioCabecera;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
-use App\Models\Farmacia\FactCatalogoBienesInsumos;
-use App\SIGH\Models\Common\FactCatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
-use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\MedicamentosResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
-use Modules\Common\Http\Resources\CatalogoBienInsumoResource;
-use Modules\Farmacia\Http\Resources\CatBienesInsumosResource;
-use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
+use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
+use Modules\Farmacia\Models\VentaDetalleView;
+use App\Models\Farmacia\FarmAlmacen;
+use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
+use App\Models\Servicio;
+use App\SIGH\Models\Common\FactCatalogoBienInsumo;
+use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Facturacion\PuntoCarga;
+use Illuminate\Support\Facades\DB;
+use Modules\Caja\Models\FactIdenDoc;
+use Modules\Common\Http\Resources\FactCatalogoBienInsumoResource;
 use Modules\Common\Http\Resources\FactCatalogoPaqueteResource;
 use Modules\Common\Http\Resources\FactCatalogoProductoResource;
-use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
-use Modules\Common\Http\Resources\FactCatalogoBienInsumoResource;
 use Modules\Common\Models\FactCatalogoServiciosPtos as ModelsFactCatalogoServiciosPtos;
+use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
+use Modules\Farmacia\Models\FarmMovimiento;
 
 class CommonController extends Controller
 {
@@ -295,64 +291,6 @@ class CommonController extends Controller
             ->with(['inventarioCabeceraDetalle'])
             ->paginate($request->itemsPerPage ?? 10);
         return InventarioCabeceraResource::collection($data);
-    }
-    public function insumos(Request $request)
-    {
-        // Obtener los datos desde la tabla FactCatalogoBienesInsumos usando la clase CatalogoBienInsumo
-        $data = Precio::query()
-            ->select('Codigo', 'Nombre') // Seleccionar las columnas necesarias
-            ->paginate($request->itemsPerPage ?? 10); // Paginar con el parámetro proporcionado o valor por defecto (10)
-            return CatBienesInsumosResource::collection($data);
-
-    }
-
-
-    // public function insumos_filtro(Request $request)
-    // {
-    //     // Obtener los datos desde la tabla FactCatalogoBienesInsumos usando la clase CatalogoBienInsumo
-    //     $search = $request->input('query');
-    //     $results = Precio::where('Codigo', 'LIKE', "%$search%")->get();
-    //     return response()->json($results);
-
-
-
-    // }
-    public function insumos_filtro(Request $request)
-{
-    $search = $request->input('query');
-    $idsalidainsumo = $request->input('idsalidainsumo');
-    
-    if (empty($search)) {
-        return response()->json([]); // Devuelve un array vacío si no hay búsqueda
-    }
-
-    // $results = Precio::where('Codigo', 'LIKE', "%$search%")
-    // ->where('idTipoSalidaBienInsumo',$idsalidainsumo)
-    // ->get();
-    $results = Precio::from('FactCatalogoBienesInsumos as p') 
-    ->select(DB::raw("CONCAT(p.Codigo, ' - ',p.Nombre) as NombreCodigo,p.*"))
-    ->where(function ($query) use ($search) {
-        $query->where('p.Codigo', 'LIKE', "%$search%")
-              ->orWhere('p.Nombre', 'LIKE', "%$search%");
-    })
-    ->where('idTipoSalidaBienInsumo', $idsalidainsumo)
-    ->get();
-    return response()->json($results);
-}
-
-
-
-
-
-
-
-
-
-    public function getMetaSelectFormInsumos($request)
-    {
-        $data['tipos'] = TipoSalidaBienInsumo::displaySelect();
-      
-        return response()->json($data);
     }
 
     // ESTE ES EL ORIGINAL

@@ -9,7 +9,8 @@
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
-            <v-btn small icon color="success" class="ml-3"
+            <v-spacer></v-spacer>
+            <v-btn class="success"
                 @click="$refs.siga.open()"
                 v-if="$canItem('CatalogoBienes', 'Modificar')"
             >
@@ -17,53 +18,55 @@
             </v-btn>
             <ModalSiga ref="siga" />
 
-            <v-spacer></v-spacer>
+
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-                <v-col cols="12" sm="4">
-                    <v-select dense outlined
-                        clearable
-                        :items="meta.tiposFinanciamiento"
-                        type="search"
-                        placeholder="Plan"
-                        v-model="form.IdTipoFinanciamiento"
-                        hide-details
-                        @change="getData()"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="4">
+
+                <v-col cols="3" sm="4" md="4">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Código"
+                        label="Código"
                         v-model="form.Codigo"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="4">
+
+                <v-col cols="9" sm="5" md="5">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Código SIGA"
-                        v-model="form.CodigoSiga"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Descripción"
+                        label="Descripción"
                         v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="3" sm="3" md="3">
+                    <v-text-field dense outlined
+                        type="search"
+                        label="Cód. SIGA"
+                        v-model="form.CodigoSiga"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="9" sm="4" md="4">
+                    <v-select dense outlined
+                        clearable class="custom-checkbox"
+                        :items="meta.tiposFinanciamiento"
+                        type="search"
+                        label="Plan"
+                        v-model="form.IdTipoFinanciamiento"
+                        hide-details
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="9" sm="5" md="3">
                     <v-checkbox dense
-                        label="Tiene Financiamiento"
+                        label="Financiamiento"
                         true-value="1"
                         false-value="0"
                         v-model="form.TieneFinanciamiento"
@@ -71,8 +74,8 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col>
-                <v-col cols="12" sm="4">
-                    <v-btn class="primary" @click="getData()">Buscar</v-btn>
+                <v-col cols="3" sm="3" md="3" class="text-left">
+                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense
@@ -108,13 +111,22 @@
                         </template>
                         <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoBienes', 'Consultar')">
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoBienes', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoBienes', 'Eliminar')">
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -149,19 +161,19 @@ export default {
     },
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-pill',
             title: 'BIENES E INSUMOS',
             apiResource: '/common/catalogo-bienes-insumos',
             loading: false,
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'CodigoSIGA', value: 'CodigoSiga' },
+                { text: 'Código', value: 'Codigo' },
+                { text: 'Código SIGA', value: 'CodigoSiga' },
                 { text: 'Nombre', value: 'Nombre' },
-                { text: 'T.Producto', value: 'TipoProductoDescripcion' },
+                { text: 'Tipo Producto', value: 'TipoProductoDescripcion' },
                 { text: 'Financiamiento', value: 'Financiamiento', align: 'center' },
                 { text: 'Precio', value: 'Precio', align: 'right' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -260,5 +272,7 @@ export default {
 </script>
 
 <style scoped>
-
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>

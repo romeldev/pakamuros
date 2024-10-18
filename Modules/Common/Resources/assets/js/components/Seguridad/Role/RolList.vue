@@ -1,8 +1,8 @@
 <template>
     <v-card outlined>
-        <v-card-title>
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            <b>{{ title }}</b>
+            <b class="mt-1">{{ title }}</b>
             <v-btn small color="primary" class="ml-3"
                 icon
                 @click="clickCrud()"
@@ -13,20 +13,26 @@
 
             <v-spacer></v-spacer>
 
-            <div style="width: 300px;">
-                <v-text-field dense outlined rounded
-                    type="search"
-                    placeholder="Buscar"
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
+
+        <v-card-text class="pa-0">
+            <v-row class="pa-3">
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
+                    type="search" clearable
+                    label="Buscar Rol"
                     v-model="form.BuscarTexto"
                     hide-details="auto"
                     :error="form.errors.has('BuscarTexto')"
                     :error-messages="form.errors.get('BuscarTexto')"
                     @search="getData()"
                 ></v-text-field>
-            </div>
-        </v-card-title>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
+                </v-col>
+                <v-col cols="12" sm="8" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+            </v-row>
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -36,11 +42,6 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
-                    <v-icon v-if="!item.Estado" color="red" small>mdi-cancel</v-icon>
-                </template>
-
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -51,22 +52,22 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('show', item)">
                                 <v-list-item-title>
-                                    <v-icon left>mdi-eye</v-icon>
+                                    <v-icon small left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item)" :disabled="item.IdRol===1 && $hasRol(1)==false">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-pencil</v-icon>
+                                <v-list-item-title class="success--text" >
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item)" v-if="item.IdRol!==1">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-delete</v-icon>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
@@ -113,17 +114,16 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdRol' },
                 { text: 'Nombre', value: 'Nombre' },
-                { text: 'Modulos', value: 'ModulosCount', align: 'center' },
+                { text: 'Módulos', value: 'ModulosCount', align: 'center' },
                 { text: 'Permisos', value: 'PermisosCount', align: 'center' },
                 { text: 'Reportes', value: 'ReportesCount', align: 'center' },
-                { text: "Estado", value: "Estado" },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],
 
             page: 1,
-            itemsPerPage: 25,
+            itemsPerPage: 10,
             pageCount: 0,
         }
     },

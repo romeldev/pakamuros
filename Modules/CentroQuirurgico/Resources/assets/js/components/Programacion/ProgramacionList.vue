@@ -1,25 +1,22 @@
 <template>
-    <v-card outlined>
+    <v-card>
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn x-small color="cqx" class="ml-3"
+            <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
                 v-if="$canItem('ProgramacionCqx', 'Agregar')"
-                rounded
             >
-                <v-icon left>mdi-plus</v-icon>
-                Nueva
+                <v-icon>mdi-plus</v-icon>
             </v-btn>
 
             <v-spacer></v-spacer>
 
-            <v-btn color="#107D42" dark small
+            <v-btn class="success" small
                 @click="generarReporte()"
                 :loading="loadingReporte"
             >
-                <v-icon left>mdi-microsoft-excel</v-icon>
-                Reporte
+                <v-icon>mdi-microsoft-excel</v-icon>Exportar
             </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -27,7 +24,7 @@
 
             <v-row class="pa-3">
                 <!-- FechaInicio -->
-                <v-col cols="12" sm="6" md="3">
+                <v-col cols="6" sm="4" md="4">
                     <v-text-field dense outlined
                         clearable
                         type="date"
@@ -40,7 +37,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- FechaFin -->
-                <v-col cols="12" sm="6" md="3">
+                <v-col cols="6" sm="4" md="4">
                     <v-text-field dense outlined
                         clearable
                         type="date"
@@ -53,7 +50,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- IdSala -->
-                <v-col cols="12" sm="6" md="3">
+                <v-col cols="12" sm="4" md="4">
                     <v-select dense outlined
                         clearable
                         :items="[1,2,3,4,5,6]"
@@ -66,10 +63,10 @@
                     ></v-select>
                 </v-col>
                 <!-- BuscarTexto -->
-                <v-col cols="12" sm="6" md="6">
+                <v-col cols="9" sm="9" md="6">
                     <v-text-field dense outlined
-                        type="search"
-                        placeholder="Buscar Filtro"
+                        type="search" clearable
+                        label="Buscar Filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -80,8 +77,8 @@
                         <template #prepend>
                             <div style="width: 150px;">
                                 <v-select dense outlined
-                                    :items="filtros"
-                                    placeholder="Filtro"
+                                    :items="filtros" clearable
+                                    label="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -93,10 +90,8 @@
                     </v-text-field>
                 </v-col>
                 <!-- Buscar -->
-                <v-col cols="12" sm="6" md="3">
-                    <v-btn class="cqx" @click="getData()">
-                        BUSCAR
-                    </v-btn>
+                <v-col cols="3" sm="3" md="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense
@@ -143,19 +138,29 @@
                         </template>
                         <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('ProgramacionCqx', 'Consultar')">
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('ProgramacionCqx', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('ProgramacionCqx', 'Eliminar')">
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
 
-                    <v-btn @click="goAtencion(item)" icon color="cqx" title="Entrar en la atencion">
-                        <v-icon >mdi-play</v-icon>
+                    <v-btn @click="goAtencion(item)" x-small rounded outlined
+                        color="info" title="Entrar en la atencion">
+                        Atención
                     </v-btn>
                 </template>
             </v-data-table>
@@ -209,7 +214,7 @@ export default {
                 { text: 'Anestesiologo', value: 'Anestesiologos' },
                 { text: 'Observación', value: 'Observaciones' },
                 { text: 'Tiempo', value: 'TiempoHoras' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -221,7 +226,7 @@ export default {
             }),
 
             items: [],
-            itemsPerPage: 50,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
 

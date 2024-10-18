@@ -389,7 +389,7 @@ class CommonController extends Controller
         $meta['tiposSexo'] = TipoSexoMaestro::displaySelect();
 
         $meta['areas'] = EmpleadoLugarTrabajo::areas();
-        $meta['roles'] = Rol::where('Estado',true)->orderBy('Nombre')->displaySelect();
+        $meta['roles'] = Rol::orderBy('Nombre')->displaySelect();
         $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
         $meta['departamentos'] = DepartamentoHospital::query()
             ->with(['Especialidades' => function ($query) {
@@ -961,7 +961,6 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
-    
     public function getMetaSelectFormDepartamentos($request)
     {
         // $data['tipoSubsectorOptions'] = Subsector::displaySelect();

@@ -5,10 +5,11 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="4">
@@ -20,7 +21,7 @@
                         <v-row>
                             <!-- PresionSistolica -->
                             <v-col cols="6" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`P.Sist ${rangeStr(vnPS)}`"
                                     v-model="form.PresionSistolica"
@@ -32,7 +33,7 @@
                             </v-col>
                             <!-- PresionDiastolica-->
                             <v-col cols="6" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`P.Diast ${rangeStr(vnPD)}`"
                                     v-model="form.PresionDiastolica"
@@ -44,7 +45,7 @@
                             </v-col>
                             <!-- Temp -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`Temp ${rangeStr(vnTemp)}`"
                                     v-model="form.Temp"
@@ -56,7 +57,7 @@
                             </v-col>
                             <!-- Peso -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     label="Peso"
                                     v-model="form.Peso"
@@ -68,7 +69,7 @@
                             </v-col>
                             <!-- Talla -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     label="Talla"
                                     v-model="form.Talla"
@@ -80,7 +81,7 @@
                             </v-col>
                             <!-- Pulso -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`Pulso ${rangeStr(vnPulso)}`"
                                     v-model="form.Pulso"
@@ -92,7 +93,7 @@
                             </v-col>
                             <!-- Sato2 -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`SATO2 ${rangeStr(vnSAT)}`"
                                     v-model="form.Sato2"
@@ -104,7 +105,7 @@
                             </v-col>
                             <!-- Fr -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`F.Respiratoria ${rangeStr(vnFR)}`"
                                     v-model="form.Fr"
@@ -116,7 +117,7 @@
                             </v-col>
                             <!-- Fc -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`F.Cardiaca ${rangeStr(vnFC)}`"
                                     v-model="form.Fc"
@@ -128,7 +129,7 @@
                             </v-col>
                             <!-- Pab -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     label="PAB"
                                     v-model="form.Pab"
@@ -140,7 +141,7 @@
                             </v-col>
                             <!-- FechaCreacion -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="datetime-local"
                                     label="Fecha de Registro"
                                     v-model="form.FechaCreacion"
@@ -162,7 +163,7 @@
                     v-if="action=='create'"
                     :loading="saving"
                     :disabled="loadingForm"
-                >Guardar</v-btn>
+                >Crear</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"

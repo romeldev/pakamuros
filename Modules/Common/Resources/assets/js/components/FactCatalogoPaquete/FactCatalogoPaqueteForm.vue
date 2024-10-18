@@ -16,7 +16,7 @@
                                 <v-text-field dense outlined
                                     label="Código del Paquete"
                                     v-model="form.Codigo"
-                                    hide-details="auto"
+                                    hide-details="auto" clearable
                                     :error="form.errors.has('Codigo')"
                                     :error-messages="form.errors.get('Codigo')"
                                     :loading="form.busy"
@@ -29,7 +29,7 @@
                                 <v-text-field dense outlined
                                     label="Nombre del Paquete"
                                     v-model="form.Descripcion"
-                                    hide-details="auto"
+                                    hide-details="auto" clearable
                                     :error="form.errors.has('Descripcion')"
                                     :error-messages="form.errors.get('Descripcion')"
                                     :loading="form.busy"
@@ -46,7 +46,7 @@
                                     :items="meta.PuntoCarga"
                                     label="Tipo de Punto Carga"
                                     v-model="form.IdPuntoCarga"
-                                    hide-details="auto"
+                                    hide-details="auto" clearable
                                     :error="form.errors.has('IdPuntoCarga')"
                                     :error-messages="form.errors.get('IdPuntoCarga')"
                                     :loading="form.busy"

@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card class="ma-2" outlined>
         <!-- <pre>{{_props }}</pre> -->
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
@@ -50,15 +50,24 @@
                                     <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="item.Estado==1 && !readMode">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="item.Estado==1 && !readMode">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generaTicket(item)">
                                 <v-list-item-title>Ticket</v-list-item-title>
@@ -111,7 +120,7 @@ export default {
                 { text: 'Especialidad', value: 'EspecialidadSolicitada' },
                 { text: 'Motivo', value: 'MotivoInterconsulta' },
                 { text: 'Estado', value: 'EstadoItem' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             IdIterconsultaResponder: null,

@@ -1,7 +1,7 @@
 <template>
     <v-card flat class="d-flex">
         <v-autocomplete dense outlined clearable
-                    label="Profesional de la Salud"
+                    label="Médico"
                     :items="medicos"
                     placeholder="Médico"
                     v-model="medicoId"
@@ -9,7 +9,7 @@
                     class="input-prepend"
                     @keyup="buscarMedico($event)"
                     @change="medicoChange()"
-                    prepend-inner-icon="mdi-doctor"
+                    prepend-inner-icon="mdi-account-search"
                 >
         </v-autocomplete>
     </v-card>

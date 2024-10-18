@@ -66,8 +66,6 @@ class AdmisionRequest extends FormRequest
             'IdProductoCita' => 'required',
 
             'EsCitaAdicional' => 'nullable|boolean',
-
-            'IntraExtraMural' => 'required',
         ];
 
         if($this->IdTipoFinanciamiento== TipoFinanciamiento::SIS) {

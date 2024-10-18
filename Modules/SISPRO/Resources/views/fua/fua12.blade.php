@@ -1,6 +1,6 @@
 @php
     $fua->load('FuaProcedimientos.Producto');
-    // $fua->FuaFuaProcedimientos->pop();
+    // $fua->FuaFuaProcedimientos->pop(); 
 @endphp
 <table>
     <tr>
@@ -56,7 +56,7 @@
             <td colspan="1" class="bbr" style=' font-size: 8pt; '>{{ $item2? $item2->CodigoCPMS: null }}</td>
             <td colspan="1" class="bbr text-left" style=' font-size: 8pt; '>{{ $item2? $item2->Producto->Nombre: null }}</td>
             <td colspan="1" class="bbr" style=' font-size: 8pt; '>{{ $item2? $item2->CantidadPrescrita: null }}</td>
-            <td colspan="1" class="bbr" style=' font-size: 8pt; '>{{ $item2? ($item2->CantidadEjecutada>0? $item2->CantidadEjecutada: null): null }}</td>
+            <td colspan="1" class="bbr" style=' font-size: 8pt; '>{{ $item2? ($item2->CantidadEjecutada>0? $item1->CantidadEjecutada: null): null }}</td>
             <td colspan="1" class="bbr" style=' font-size: 8pt; '>{{ $item2? $item2->NumeroDx: null }}</td>
             <td colspan="1" class="bbr" style=' font-size: 8pt; '>{{ $item2? $item2->Resultado: null }}</td>
         </tr>

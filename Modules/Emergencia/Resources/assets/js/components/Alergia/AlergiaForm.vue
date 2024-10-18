@@ -1,21 +1,22 @@
 <template>
-    <v-dialog v-model="dialog" width="520" scrollable persistent>
+    <v-dialog v-model="dialog" width="550" scrollable persistent>
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- Descripcion -->
                     <v-col cols="12">
                         <v-textarea dense rows="2"
-                            label="Descripcion"
-                            placeholder="medicamentos o alimentos"
+                            label="Descripción" clearable
+                            placeholder="Medicamentos o alimentos"
                             v-model="form.Descripcion"
                             hide-details="auto"
                             :error="form.errors.has('Descripcion')"
@@ -27,7 +28,7 @@
                     <v-col cols="12">
                         <v-select dense
                             :items="tipoRespuestas"
-                            label="Respuesta"
+                            label="Respuesta" clearable
                             v-model="form.Respuesta"
                             hide-details="auto"
                             :error="form.errors.has('Respuesta')"
@@ -48,7 +49,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"

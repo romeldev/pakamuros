@@ -5,16 +5,18 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
+
             </v-card-title>
-            <v-card-text>
-                <v-row class="mt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
                     <!-- Nombre -->
-                    <v-col cols="12" md="10">
+                    <v-col cols="12">
                         <v-text-field dense outlined
-                            label="Nombre"
+                            label="Nombre" clearable
                             v-model="form.Nombre"
                             hide-details="auto"
                             :error="form.errors.has('Nombre')"
@@ -23,22 +25,12 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="12" md="2">
-                        <v-switch
-                            class="mt-0 custom-checkbox"
-                            label="Activo"
-                            v-model="form.Estado"
-                            hide-details="auto"
-                            color="indigo"
-                        ></v-switch>
-                    </v-col>
-
                     <!-- Cantidad -->
                     <v-col cols="12">
                         <v-card flat>
                             <v-tabs v-model="tab"
-                                fixed-tabs
-                                background-color="grey darken-1"
+                                fixed-tabs dense
+                                background-color="#0c3d5b"
                                 dark
                             >
                                 <v-tab>Módulos</v-tab>
@@ -83,14 +75,14 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='create'"
-                >Agregar</v-btn>
+                >Crear</v-btn>
 
                 <v-btn color="success"
                     @click="onSubmit()"
                     :loading="saving"
                     :disabled="loading"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -130,7 +122,6 @@ export default {
                 Modulos: [],
                 Permisos: [],
                 Reportes: [],
-                Estado: true,
             }),
 
             action: null,
@@ -239,8 +230,6 @@ export default {
 }
 </script>
 
-<style scoped>
-    .custom-checkbox >>> .v-label {
-        margin-bottom: 0 !important;
-    }
+<style>
+
 </style>

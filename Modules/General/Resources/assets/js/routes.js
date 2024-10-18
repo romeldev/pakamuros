@@ -23,7 +23,7 @@ export default [
     {
         path: "/spa/general/sistema",
         name: "general.sistema",
-        component: require('./views/sistema.vue').default,
+        component: require('./views/sistemaIndex.vue').default,
         props: { clave: "Sistema" },
     },
     {

@@ -1,13 +1,14 @@
 <template>
-    <v-card outlined width="700" class="mx-auto">
+    <v-card>
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             <span>{{ title }}</span>
         </v-card-title>
-        <v-card-text>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3">
             <v-row>
 
-                
+
                  <!-- Info -->
                  <v-col cols="12">
                     <v-card outlined color="green lighten-5">
@@ -68,7 +69,7 @@
 
                 <!-- IdDestino -->
                 <v-col cols="12" sm="6">
-                    <v-select dense rows="2" outlined
+                    <v-select dense rows="2" outlined clearable
                         :items="meta.destinosAtencion"
                         label="Destino"
                         v-model="form.IdDestino"
@@ -81,7 +82,7 @@
                 </v-col>
                 <!-- IdTipo -->
                 <v-col cols="12" sm="6">
-                    <v-select dense rows="2" outlined
+                    <v-select dense rows="2" outlined clearable
                         :items="meta.tiposAlta"
                         label="Tipo"
                         v-model="form.IdTipo"
@@ -93,7 +94,7 @@
                 </v-col>
                 <!-- IdCondicion -->
                 <v-col cols="12" sm="6">
-                    <v-select dense rows="2" outlined
+                    <v-select dense rows="2" outlined clearable
                         :items="meta.condicionesAlta"
                         label="Condición"
                         v-model="form.IdCondicion"
@@ -105,7 +106,7 @@
                 </v-col>
                 <!-- NroActaDef -->
                 <v-col cols="12" sm="6">
-                    <v-text-field dense rows="2" outlined
+                    <v-text-field dense rows="2" outlined clearable
                         label="N° Acta defunción"
                         v-model="form.NroActaDef"
                         hide-details="auto"
@@ -116,7 +117,7 @@
                 </v-col>
                 <!-- Enfermedad -->
                 <v-col cols="12">
-                    <v-textarea dense rows="2" outlined
+                    <v-textarea dense rows="2" outlined clearable
                         label="Resumen de la enfermedad actual"
                         v-model="form.Enfermedad"
                         hide-details="auto"
@@ -127,7 +128,7 @@
                 </v-col>
                 <!-- Procedimientos -->
                 <v-col cols="12">
-                    <v-textarea dense rows="2" outlined
+                    <v-textarea dense rows="2" outlined clearable
                         label="Procedimientos"
                         v-model="form.Procedimientos"
                         hide-details="auto"
@@ -138,7 +139,7 @@
                 </v-col>
                 <!-- Tratamientos -->
                 <v-col cols="12">
-                    <v-textarea dense rows="2" outlined
+                    <v-textarea dense rows="2" outlined clearable
                         label="Tratamientos"
                         v-model="form.Tratamientos"
                         hide-details="auto"
@@ -149,7 +150,7 @@
                 </v-col>
                 <!-- Pronostico -->
                 <v-col cols="12">
-                    <v-textarea dense rows="2" outlined
+                    <v-textarea dense rows="2" outlined clearable
                         label="Pronostico y evolución"
                         v-model="form.Pronostico"
                         hide-details="auto"
@@ -160,7 +161,7 @@
                 </v-col>
                 <!-- Recomendaciones -->
                 <v-col cols="12">
-                    <v-textarea dense rows="2" outlined
+                    <v-textarea dense rows="2" outlined clearable
                         label="Recomendaciones"
                         v-model="form.Recomendaciones"
                         hide-details="auto"

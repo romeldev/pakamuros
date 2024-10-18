@@ -11,16 +11,17 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
+                <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- FechaProg -->
                     <v-col cols="12">
                         <v-text-field dense outlined
-                            type="date"
+                            type="date" clearable
                             label="Fecha de Programación"
                             v-model="form.FechaProg"
                             hide-details="auto"
@@ -42,7 +43,7 @@
                     </v-col>
 
                     <!-- IdAtencion -->
-                    <v-col cols="12" md="6">
+                    <v-col cols="12" sm="6">
                         <Cuenta
                             :form="form"
                             :readonly="readonly"
@@ -105,7 +106,7 @@
                     <v-col cols="12" sm="6">
                         <v-autocomplete dense outlined
                             :items="meta.especialidades"
-                            label="Especialidad"
+                            label="Especialidad" clearable
                             v-model="form.IdEspecialidad"
                             hide-details="auto"
                             :error="form.errors.has('IdEspecialidad')"
@@ -117,7 +118,7 @@
                     <v-col cols="12" sm="6">
                         <v-select dense outlined
                             :items="meta.tiposAnestesia"
-                            label="Tipo de anestesia"
+                            label="Tipo de anestesia" clearable
                             v-model="form.IdTipoAnestesia"
                             hide-details="auto"
                             :error="form.errors.has('IdTipoAnestesia')"
@@ -126,10 +127,10 @@
                         ></v-select>
                     </v-col>
                     <!-- IdSala -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="4">
                         <v-select dense outlined
                             :items="meta.salas"
-                            label="Sala"
+                            label="Sala" clearable
                             v-model="form.IdSala"
                             hide-details="auto"
                             :error="form.errors.has('IdSala')"
@@ -142,12 +143,12 @@
                         ></v-select>
                     </v-col>
                     <!-- Orden -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="4">
                         <v-select dense outlined
                             :items="ordenOptions"
                             :item-text="item => `N° ${item.Orden}`"
                             item-value="Orden"
-                            label="Orden"
+                            label="Orden" clearable
                             v-model="form.Orden"
                             hide-details="auto"
                             :error="form.errors.has('Orden')"
@@ -159,7 +160,7 @@
                     <!-- TiempoHoras -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Tiempo en horas"
+                            label="Tiempo en horas" clearable
                             v-model="form.TiempoHoras"
                             hide-details="auto"
                             :error="form.errors.has('TiempoHoras')"
@@ -171,7 +172,7 @@
                     <!-- Observaciones -->
                     <v-col cols="12">
                         <v-textarea dense outlined
-                            rows="2"
+                            rows="2" clearable
                             label="Observaciones"
                             v-model="form.Observaciones"
                             hide-details="auto"
@@ -185,19 +186,19 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn color="cqx"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
                 <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
                 <v-btn color="error"
                     v-if="action=='delete'"

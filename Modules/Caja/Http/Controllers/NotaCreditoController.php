@@ -94,13 +94,11 @@ class NotaCreditoController extends Controller
             'Comprobante.DatoAdicional.FactIdenDoc',
             'Comprobante.Paciente',
             'Comprobante.Farmacia',
-            'Comprobante.DetallesView',
             'Comprobante',
             'Usuario',
             'Gestion.Caja'
         ]);
         $data['document'] = $this;
-        // dd($devolucion->Comprobante->DetallesView->toArray());
         $html = view("caja::pdf.notaCredito.ticket", compact('devolucion'))->render();
         // return $html;
         return MPDFClass::makeTicket($html, $format);

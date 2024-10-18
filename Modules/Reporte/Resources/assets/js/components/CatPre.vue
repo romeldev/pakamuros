@@ -5,16 +5,18 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
+
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text>
                 <v-row class="mt-1">
                     <!-- PeriodoCalculo -->
                     <v-col cols="12">
                         <v-text-field dense outlined
-                            type="month"
+                            type="month" clearable
                             label="Periodo de calculo"
                             v-model="form.PeriodoCalculo"
                             hide-details="auto"
@@ -25,7 +27,7 @@
                     <!-- FechaReporte -->
                     <v-col cols="12">
                         <v-text-field dense outlined
-                            type="date"
+                            type="date" clearable
                             label="Fecha de reporte"
                             v-model="form.FechaReporte"
                             hide-details="auto"
@@ -53,7 +55,7 @@ export default {
         return {
             tab: 0,
             icon: 'mdi-tag',
-            title: 'CATALOGO DE PRECIOS',
+            title: 'CATÁLOGO DE PRECIOS',
             apiResource: '/reporte/catpre',
             dialog: false,
             loading: false,

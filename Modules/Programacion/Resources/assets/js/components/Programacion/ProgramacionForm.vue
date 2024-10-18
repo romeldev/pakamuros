@@ -6,11 +6,12 @@
         {{ title }}
 
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
-          <v-icon>mdi-close</v-icon>
-        </v-btn>
+        <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
       </v-card-title>
-      <v-card-text class="pt-3">
+      <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3">
         <v-row>
           <v-col class="d-flex" cols="12" md="12">
             <v-autocomplete :loading="loadingMeta" :items="_medicos" label="Profesional de la Salud" hide-details="auto"
@@ -79,7 +80,7 @@
 export default {
   data() {
     return {
-      icon: "mdi-clipboard-check",
+      icon: "mdi-calendar-cursor",
       title: "Gestión - Programación",
       dialog: false,
       saving: false,
@@ -119,7 +120,7 @@ export default {
       isReadonly: false,
       isReprog: false,
       isMultiple: true,
-      action: null,      
+      action: null,
       apiTurnos: "/programacion/turnos",
       apiServicios: "/programacion/servicios",
       apiMedicos: "/programacion/medico",
@@ -151,7 +152,7 @@ export default {
         // Modifica el formato del médico para incluir DatoMedico
         return {
           value: medico.IdMedico,
-          text: medico.DatoMedico // Asegúrate de que la propiedad DatoMedico sea correcta        
+          text: medico.DatoMedico // Asegúrate de que la propiedad DatoMedico sea correcta
         };
       });
     },
@@ -225,8 +226,8 @@ export default {
             case 22: this.form.IdTipoServicio = 3; break;
           }
 
-          try {         
-            
+          try {
+
             this.saving = true;
             this.form.clear();
             const method =
@@ -418,7 +419,7 @@ export default {
     AsignaTiempoPromedio() {
       // const consultorioSeleccionado = this.servicios.find((consultorio) => consultorio.IdServicio == this.form.IdServicio);
       const consultorioSeleccionado = this.meta.consultorioOptions.find((consultorio) => consultorio.value == this.form.IdServicio);
-      if (consultorioSeleccionado) {       
+      if (consultorioSeleccionado) {
         this.form.TiempoPromedioAtencion = consultorioSeleccionado.TiempoPromedioAtencion;
         this.form.IdTipoServicio=consultorioSeleccionado.IdTipoServicio;
       } else {
@@ -431,7 +432,7 @@ export default {
       // Parsear las cadenas de hora a objetos de fecha
       const fechaInicio = new Date(`01/01/2000 ${this.form.HoraInicio}`);
       const fechaFin = new Date(`01/01/2000 ${this.form.HoraFin}`);
-      var multiplo = false;      
+      var multiplo = false;
       // Obtener la diferencia en minutos
       const minutosDiferencia = Math.abs((fechaFin - fechaInicio) / (60 * 1000));
       /*if (this.form.TiempoPromedioAtencion <= 60) {
@@ -548,7 +549,7 @@ export default {
 
       return true
     }
-    
+
 
   },
 };

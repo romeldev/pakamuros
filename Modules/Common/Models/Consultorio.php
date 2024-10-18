@@ -49,7 +49,6 @@ class Consultorio  extends ModelSIGH
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
         'GeneraFuaEnBuzon',
-        'HisProgramas',
     ];
 
     protected $casts = [

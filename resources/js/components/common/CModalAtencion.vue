@@ -3,11 +3,15 @@
         <v-dialog v-model="showModal" persistent :max-width="dialogWidth">
             <v-card>
                 <v-card-title>
-                    Listado de atenciones
-                    <v-spacer />
+                    <v-icon>mdi-file</v-icon>Listado de atenciones
+                    <v-spacer></v-spacer>
+                    <v-btn dark x-small fab color="error" @click="close()">
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn>
                 </v-card-title>
-                <v-card-text class="pb-0">
-                    <v-data-table :headers="headers" :items="items" :loading="loading" :items-per-page="5" sort-desc
+                <v-divider class="ma-0 mt-2"></v-divider>
+                <v-card-text class="pt-2">
+                    <v-data-table :headers="headers" dense :items="items" :loading="loading" :items-per-page="5" sort-desc
                         loading-text="Consultando Atenciones..." class="elevation-1">
                         <template v-for="head in headers" v-slot:[`item.${head.value}`]="{ item }">
                             <slot :name="head.value" :item="item">
@@ -32,10 +36,10 @@
                         </template>
                     </v-data-table>
                 </v-card-text>
-                <v-card-actions>
+                <!-- <v-card-actions>
                     <v-spacer></v-spacer>
-                    <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
-                </v-card-actions>
+                    <v-btn dark x-small fab color="error" @click="close()"><v-icon>mdi-close</v-icon></v-btn>
+                </v-card-actions> -->
             </v-card>
         </v-dialog>
     </v-row>
@@ -46,7 +50,7 @@ export default {
     props: {
         apiResource: { type: String, default: "/common" },
         metaService: { type: String, default: "getAtencionesByPacienteId" },
-        dialogWidth: { type: String, default: "200rem" },
+        dialogWidth: { type: String, default: "100rem" },
         validateEstate: { type: Boolean, default: false },
         hideFutures: { type: Boolean, default: false },
     },
@@ -71,7 +75,7 @@ export default {
             { text: "Servicio", value: "servicioIngresoText" },
             { text: "Médico", value: "medicoText" },
             { text: "Estado", value: "estadoCuentaText" },
-            { text: "", value: "actions" },
+            { text: "Acciones", value: "actions" },
         ];
     },
     methods: {

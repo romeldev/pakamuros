@@ -45,10 +45,6 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
 
-    Route::get('report-citas', 'ReporteCitasController@reporteCitas');
-    Route::post('buscar-servicio', 'ReporteCitasController@buscarServicios');
-    Route::get('reporte-citas/pdf', 'ReporteCitasController@searchReport');
-
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
     Route::put('atenciones/{atencion}/odonto/evaluacion', 'AtencionController@saveEvaluacionOdonto');
     Route::get('atenciones/{atencion}/consulta', 'AtencionController@getConsulta');

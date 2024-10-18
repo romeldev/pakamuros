@@ -3,7 +3,7 @@
         <v-card-subtitle class="d-flex">
             <b>{{ title }}</b>
             <v-spacer></v-spacer>
-            <v-text-field dense
+            <v-text-field dense outlined
                 v-model="search"
                 append-icon="mdi-magnify"
                 label="Buscar"

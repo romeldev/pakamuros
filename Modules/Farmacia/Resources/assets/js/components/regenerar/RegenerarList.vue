@@ -168,7 +168,7 @@ export default {
                 return 'error';
             }
         },
-        echoAction({ registro, accion, total, actual, item = null }) {
+        echoAction({ registro, accion, total, actual }) {
             switch (accion) {
                 case 'C':
                     registro.Estado = 'Procesando';
@@ -184,9 +184,7 @@ export default {
                         registro.PuedeRegenerar = false;
                         this.items.splice(idx, 1, registro);
                     }
-                    let msg = `${registro.Almacen} EN PROGRESO: ${actual}/${total}`;
-                    msg += item ? ` (${item})` : '';
-                    this.$toast2('warning', msg, { preventDuplicates: false });
+                    this.$toast2('warning', `${registro.Almacen} EN PROGRESO: ${actual}/${total}`, { preventDuplicates: false });
                     break;
                 case 'F':
                     var idx = this.items.findIndex((x) => x.id == registro.id);

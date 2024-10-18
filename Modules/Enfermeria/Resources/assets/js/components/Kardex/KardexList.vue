@@ -52,7 +52,7 @@
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title>Actualizar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
                                 <v-list-item-icon>

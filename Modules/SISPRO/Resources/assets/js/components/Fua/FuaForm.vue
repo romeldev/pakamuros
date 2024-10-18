@@ -15,9 +15,9 @@
                 </span>
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
+                <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
@@ -186,7 +186,7 @@
                     Formato Manual
                 </v-chip>
 
-                <v-btn color="grey" dark
+                <v-btn color="primary" dark
                     @click="onPrint()"
                     v-if="form.IdFua"
                     title="Imprimir"
@@ -198,10 +198,10 @@
                     v-if="form.IdCuentas.length"
                     title="HISTORIA"
                 >
-                    <v-icon>mdi-file-pdf-box</v-icon>
+                    <v-icon color="error">mdi-file-pdf-box</v-icon>
                     HISTORIA
                 </v-btn>
-                RF: {{ form.IdResponsableFinal }}
+                &nbsp;RF: {{ form.IdResponsableFinal }}
 
                 <v-spacer></v-spacer>
                 <v-btn color="error"
@@ -221,8 +221,8 @@
                     :loading="saving"
                     v-if="action === 'create'"
                     :disabled="loading"
-                >Guardar</v-btn>
-    
+                >Crear</v-btn>
+
                 <v-chip label dark
                     color="#00609A"
                     v-if="action === 'preview'"
@@ -270,7 +270,7 @@ export default {
         return {
             tab: 0,
             icon: 'mdi-table',
-            title: 'FUA',
+            title: 'FUA -',
             dialog: false,
             saving: false,
             loading: false,

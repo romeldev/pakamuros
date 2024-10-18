@@ -2,47 +2,47 @@
      <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
             <v-card-title>
-                <v-icon left v-if="icon">{{ icon }}</v-icon>
-                {{ title }}
-
-                <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
-            <v-card-text class="pt-3">   
-                <v-row>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row class="mb-1">
                     <v-col cols="12" md="12">
                         <v-text-field dense outlined type="text" :label="'Nombre'" v-model="form.Descripcion"
                             hide-details="auto" :error="form.errors.has('Descripcion')"
                             :error-messages="form.errors.get('Descripcion')"
                             @change="getData()"></v-text-field>
                     </v-col>
-                </v-row>           
+                </v-row>
 
-                <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+                <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0">
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-btn icon small @click="clickCrud(item)">
                         <v-icon samll>mdi-cursor-pointer</v-icon>
-                    </v-btn>                    
+                    </v-btn>
                 </template>
 
             </v-data-table>
             </v-card-text>
             <v-card-actions>
-                <div style="width: 180px">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
+                <div style="width: 150px">
+                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Items por página"
                     hide-details="auto" @change="getData()"></v-select>
                 </div>
                 <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                    @input="getData(false)"></v-pagination>           
+                    @input="getData(false)"></v-pagination>
             </v-card-actions>
         </v-card>
 
 
 
-    </v-dialog> 
+    </v-dialog>
 </template>
 
 <script>
@@ -53,7 +53,7 @@ export default {
         return {
             icon: "mdi-medical-bag",
             title: "Buscador - Productos",
-            dialog: false,            
+            dialog: false,
             loading: false,
             loadingForm: false,
             form: new Form({
@@ -64,10 +64,10 @@ export default {
             action: null,
             tipoProducto: null,
 
-            headers: [               
-                { text: "Codigo", value: "Codigo" },
-                { text: "Nombre", value: "Nombre" },
+            headers: [
                 { text: "Seleccionar", value: "actions", width: 100, align: "center" },
+                { text: "Código", value: "Codigo" },
+                { text: "Nombre", value: "Nombre" },
             ],
 
             items: [],
@@ -76,12 +76,12 @@ export default {
             itemsPerPage: 10,
             pageOptions: [10, 25, 50, 100],
             filtros: [
-                { text: "Codigo", value: "Codigo" },
-                { text: "Nombre", value: "Nombre" },                
+                { text: "Código", value: "Codigo" },
+                { text: "Nombre", value: "Nombre" },
             ],
 
             loadedMeta: false,
-          
+
         };
     },
 
@@ -90,7 +90,7 @@ export default {
     // },
 
     methods: {
-        async clickCrud(item = null) {                          
+        async clickCrud(item = null) {
             this.$emit('click:select', this.tipoProducto , item );
             this.closeForm();
         },
@@ -100,7 +100,7 @@ export default {
             this.dialog = true
             if(!this.loadedMeta) await this.getData()
         },
-     
+
         close() {
             this.form.clear();
             this.form.reset();
@@ -108,7 +108,7 @@ export default {
             this.item = null;
             this.dialog = false;
 
-        },        
+        },
 
         closeForm() {
             this.form.clear()
@@ -118,8 +118,8 @@ export default {
             this.index = null
             this.dialog = false
 
-        },  
-        
+        },
+
         async getData(resetPage = true) {
             if (resetPage) this.page = 1;
             try {
@@ -146,5 +146,5 @@ export default {
     },
 };
 </script>
-  
+
 <style></style>

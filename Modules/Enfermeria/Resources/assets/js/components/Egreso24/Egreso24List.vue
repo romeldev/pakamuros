@@ -1,18 +1,17 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary"
+            <v-btn class="ml-3" small icon color="primary"
                 @click="clickCrud('create')"
                 v-if="!readMode"
                 :disabled="!itemsLoaded"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+                <v-icon>mdi-plus</v-icon>
             </v-btn>
-        </v-card-subtitle>
+        </v-card-title>
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
@@ -58,22 +57,22 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item)">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-eye</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item)" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item)" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon color="error">mdi-delete</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -110,7 +109,7 @@ export default {
                 { text: 'Otros #1', value: 'OE01' },
                 { text: 'Otros #2', value: 'OE02' },
                 { text: 'Responsable', value: 'Responsable' },
-                { text: '', value: 'actions' },
+                { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
             items: [],

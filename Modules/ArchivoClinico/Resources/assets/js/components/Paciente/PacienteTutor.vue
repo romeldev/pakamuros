@@ -13,9 +13,9 @@
                 <v-row>
                     <!-- madreTipoDocumento -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-select dense
+                        <v-select dense clearable
                             :items="documentos"
-                            :label="`Doc.Tipo`"
+                            :label="`Tipo Documento`"
                             v-model="form.madreTipoDocumento"
                             hide-details="auto"
                             :error="form.errors.has('madreTipoDocumento')"
@@ -24,7 +24,7 @@
                     </v-col>
                     <!-- madreDocumento -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense clearable
                             type="number"
                             label="N° Documento"
                             v-model="form.madreDocumento"
@@ -35,12 +35,13 @@
                             :append-icon="canSearch('madre')? 'mdi-magnify': ''"
                             @click:append="buscarPersona('madre')"
                             @keyup.enter="buscarPersona('madre')"
+                            @keypress="onlyNumber($event)"
                         ></v-text-field>
                     </v-col>
                     <!-- madreApellidoPaterno -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
-                            label="Ap. Paterno"
+                        <v-text-field dense clearable
+                            label="Apellido Paterno"
                             v-model="form.madreApellidoPaterno"
                             hide-details="auto"
                             :error="form.errors.has('madreApellidoPaterno')"
@@ -49,8 +50,8 @@
                     </v-col>
                     <!-- madreApellidoMaterno -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
-                            label="Ap. Materno"
+                        <v-text-field dense clearable
+                            label="Apellido Materno"
                             v-model="form.madreApellidoMaterno"
                             hide-details="auto"
                             :error="form.errors.has('madreApellidoMaterno')"
@@ -59,7 +60,7 @@
                     </v-col>
                     <!-- madrePrimerNombre -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense clearable
                             label="Primer Nombre"
                             v-model="form.madrePrimerNombre"
                             hide-details="auto"
@@ -69,7 +70,7 @@
                     </v-col>
                     <!-- madreSegundoNombre -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense clearable
                             label="Segundo Nombre"
                             v-model="form.madreSegundoNombre"
                             hide-details="auto"
@@ -83,9 +84,9 @@
                 <v-row>
                     <!-- padreTipoDocumento -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-select dense
+                        <v-select dense clearable
                             :items="documentos"
-                            label="Doc.Tipo"
+                            label="Tipo Documento"
                             v-model="form.padreTipoDocumento"
                             hide-details="auto"
                             :error="form.errors.has('padreTipoDocumento')"
@@ -94,7 +95,7 @@
                     </v-col>
                     <!-- padreDocumento -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense clearable
                             type="number"
                             label="N° Documento"
                             v-model="form.padreDocumento"
@@ -105,12 +106,13 @@
                             :append-icon="canSearch('padre')? 'mdi-magnify': ''"
                             @click:append="buscarPersona('padre')"
                             @keyup.enter="buscarPersona('padre')"
+                            @keypress="onlyNumber($event)"
                         ></v-text-field>
                     </v-col>
                     <!-- padreApellidoPaterno -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
-                            label="Ap. Paterno"
+                        <v-text-field dense clearable
+                            label="Apellido Paterno"
                             v-model="form.padreApellidoPaterno"
                             hide-details="auto"
                             :error="form.errors.has('padreApellidoPaterno')"
@@ -119,8 +121,8 @@
                     </v-col>
                     <!-- padreApellidoMaterno -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
-                            label="Ap. Materno"
+                        <v-text-field dense clearable
+                            label="Apellido Materno"
                             v-model="form.padreApellidoMaterno"
                             hide-details="auto"
                             :error="form.errors.has('padreApellidoMaterno')"
@@ -129,7 +131,7 @@
                     </v-col>
                     <!-- padrePrimerNombre -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense clearable
                             label="Primer Nombre"
                             v-model="form.padrePrimerNombre"
                             hide-details="auto"
@@ -139,7 +141,7 @@
                     </v-col>
                     <!-- padreSegundoNombre -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense
+                        <v-text-field dense clearable
                             label="Segundo Nombre"
                             v-model="form.padreSegundoNombre"
                             hide-details="auto"
@@ -172,7 +174,12 @@ export default {
         canSearch(context) {
             return [1,2,3,4,11].includes(this.form[`${context}TipoDocumento`])
         },
-
+        onlyNumber(event) {
+            const charCode = event.which ? event.which : event.keyCode;
+            if (charCode < 48 || charCode > 57) {
+            event.preventDefault(); // Evita la entrada si no es un número (0-9)
+            }
+        },
         async buscarPersona(context) {
             try {
 

@@ -1,55 +1,55 @@
 <template>
-    <v-card elevation="0">
-        <v-card-title>
-            <c-basic-filters  iconTag="gif-cita" textTag="ADMISIÓN" :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
+    <v-card>
+        <v-card-title class="ma-1">
+            <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
                 :excel="false" @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
                 @crudClicked="$refs.seleccionformref.openForm($event)">
-                <template v-slot:title> ADMISION </template>
+                <template v-slot:title> ADMISIÓN </template>
                 <template slot="filters" slot-scope="{ meta }">
-                    <div class="col-md-4 col-lg-2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete label="Admisionista" v-model="filters.admisionista_id" :items="meta.admisionistas"
                             hide-details dense outlined clearable></v-autocomplete>
-                    </div>
-                    <div class="col-md-4 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete label="Tipo Servicio" v-model="filters.tipo_servicio_id"
                             :items="meta.tipos_servicio" hide-details dense outlined clearable></v-autocomplete>
-                    </div>
-                    <div class="col-md-4 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" sm="6" md="3">
                         <v-autocomplete label="Tipo Alta" v-model="filters.tipo_alta_id" :items="meta.tipos_alta"
                             hide-details dense outlined clearable></v-autocomplete>
-                    </div>
-                    <div class="col-md-4 col-lg-4">
+                    </v-col>
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.don_mdl_don.openModal()" @click:clear="clearPaciente"
                             v-on:keyup.enter="$refs.don_mdl_don.openModal()"></v-text-field>
-                    </div>
+                    </v-col>
                 </template>
                 <template v-slot:datefilters>
-                    <div class="col-md-2 col-lg-2">
-                        <v-select hide-details dense outlined :items="tipos_periodos" v-model="filters.tipo_periodo"
+                    <v-col cols="6" sm="6" md="2">
+                        <v-select hide-details dense outlined clearable :items="tipos_periodos" v-model="filters.tipo_periodo"
                             label="Buscar en Periodo por"></v-select>
-                    </div>
-                    <div class="col-md-2 col-lg-2">
-                        <v-text-field hide-details dense outlined type="date" v-model="filters.date_start"
+                    </v-col>
+                    <v-col cols="6" sm="6" md="2">
+                        <v-text-field hide-details dense outlined clearable type="date" v-model="filters.date_start"
                             label="Fecha Inicio"></v-text-field>
-                    </div>
-                    <div class="col-md-2 col-lg-2">
-                        <v-text-field hide-details dense outlined type="time" v-model="filters.time_start" clearable
+                    </v-col>
+                    <v-col cols="6" sm="6" md="2">
+                        <v-text-field hide-details dense outlined clearable type="time" v-model="filters.time_start"
                             label="Hora Inicio"></v-text-field>
-                    </div>
-                    <div class="col-md-2 col-lg-2">
-                        <v-text-field hide-details dense outlined type="date" v-model="filters.date_end"
+                    </v-col>
+                    <v-col cols="6" sm="6" md="2">
+                        <v-text-field hide-details dense outlined clearable type="date" v-model="filters.date_end"
                             label="Fecha Fin"></v-text-field>
-                    </div>
-                    <div class="col-md-2 col-lg-2">
-                        <v-text-field hide-details dense outlined type="time" clearable v-model="filters.time_end"
+                    </v-col>
+                    <v-col cols="6" sm="6" md="2">
+                        <v-text-field hide-details dense outlined clearable type="time" v-model="filters.time_end"
                             label="Hora Fin"></v-text-field>
-                    </div>
+                    </v-col>
                 </template>
             </c-basic-filters>
         </v-card-title>
-        <v-card-text class="py-1">
+        <v-card-text class="pa-0">
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="seleccionfiltersref">
                 <template slot="PacienteFullName" slot-scope="{ item }">

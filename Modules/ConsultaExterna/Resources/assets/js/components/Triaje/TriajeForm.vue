@@ -7,11 +7,12 @@
 
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <BuscarCuenta
                     ref="BuscarCuenta"
                     @searched="handleBuscarCuenta"
@@ -35,17 +36,14 @@
                         <InfoFiliacion class="mt-3"
                             ref="InfoFiliacion"
                             v-if="esAtencionSis"
-                            :loading="loadingFiliacion"   
+                            :loading="loadingFiliacion"
                         />
-                        <span class="text-caption red--text pl-3"
-                            v-if="form.errors.has('Filiacion.IdSiaSis')"
-                            v-html="form.errors.get('Filiacion.IdSiaSis')"
-                        ></span><br>
+
                         <span class="text-caption red--text pl-3"
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
                         ></span>
-                  
+
                         <br>
                     <div v-if="paciente.Sexo !== 'Masculino' ">
 
@@ -65,11 +63,11 @@
                               </div>
 
                         </div>
-                               
+
                     </div>
-                               
-                                
-                            
+
+
+
 
                     </v-col>
 
@@ -77,7 +75,7 @@
                         <v-row>
                             <!-- Presion -->
                             <v-col cols="6" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`"
                                     v-model="form.Presion"
@@ -88,7 +86,7 @@
                             </v-col>
                             <!-- Temperatura -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`Temp ${rangeStr(vnTemp)}`"
                                     v-model="form.Temperatura"
@@ -101,7 +99,7 @@
 
                             <!-- Pulso -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`Pulso ${rangeStr(vnPulso)}`"
                                     v-model="form.Pulso"
@@ -112,7 +110,7 @@
                             </v-col>
                             <!-- FrecRespiratoria -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`F.R ${rangeStr(vnFR)}`"
                                     v-model="form.FrecRespiratoria"
@@ -123,7 +121,7 @@
                             </v-col>
                             <!-- FrecCardiaca -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`F.C ${rangeStr(vnFC)}`"
                                     v-model="form.FrecCardiaca"
@@ -134,7 +132,7 @@
                             </v-col>
                             <!-- SatO2 -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`SATO2 ${rangeStr(vnSAT)}`"
                                     v-model="form.SatO2"
@@ -146,7 +144,7 @@
                             </v-col>
                             <!-- Peso -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     label="Peso"
                                     v-model="form.Peso"
@@ -158,7 +156,7 @@
                             </v-col>
                             <!-- Talla -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     type="tel"
                                     label="Talla"
                                     v-model="form.Talla"
@@ -170,7 +168,7 @@
                             </v-col>
                             <!-- Pab -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     label="PAB"
                                     v-model="form.Pab"
                                     hide-details="auto"
@@ -181,7 +179,7 @@
                             </v-col>
                             <!-- Fecha -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined clearable
                                     disabled
                                     type="date"
                                     label="Fecha de atención"
@@ -206,7 +204,7 @@
                     v-if="action=='create'"
                     :loading="saving"
                     :disabled="loadingForm && loadingFiliacion"
-                >Guardar</v-btn>
+                >Crear</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
@@ -243,8 +241,8 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-heart-pulse',
-            title: 'CE - TRIAJE',
+            icon: 'mdi-stethoscope',
+            title: 'TRIAJE - CE',
             dialog: false,
             saving: false,
             loading: false,
@@ -266,8 +264,8 @@ export default {
                 IdCondicionMaterna: null,
                 EsGestante: null,
                 Pab: null,
-             
-                
+
+
 
                 Fecha: '01/05/2024',
             }),
@@ -290,7 +288,7 @@ export default {
             FR: 8,
             PULSO: 9,
             SAT: 10,
-           
+
 
             // paciente: {},
             paciente: {},
@@ -321,8 +319,8 @@ export default {
             this.form.CondicionMaterna = value;
         }
     },
-    
-  
+
+
         ...mapState({
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
         }),
@@ -393,7 +391,7 @@ export default {
   },
 
     methods: {
-        
+
         clearForm() {
             this.form.clear()
             this.form.reset()
@@ -445,7 +443,7 @@ export default {
 
             let esmasculino = paciente.Sexo === 'Masculino';
             this.filtrar_elementos_sexo(esmasculino)
-           
+
             if(this.esAtencionSis){
                 this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
             }
@@ -476,8 +474,8 @@ export default {
                     this.form.IdAtencion = item.IdAtencion,
                     this.form.Pulso = item.TriajePulso
                     this.form.Temperatura = item.TriajeTemperatura
-             
-             
+
+
 
                     this.form.FrecCardiaca = item.TriajeFrecCardiaca
                     this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
@@ -490,14 +488,14 @@ export default {
 
                     //console.log('obtengodatosform------>',this.form);
                     //console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
- 
-                 
+
+
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
-                    let esmasculino = this.paciente.Sexo === 'Masculino';
-               
+                    let esmasculino = paciente.Sexo === 'Masculino';
+
 
                     this.filtrar_elementos_sexo(esmasculino)
 
@@ -522,7 +520,7 @@ export default {
     },
 
     filtrar_elementos_sexo(esmasculino) {
-        
+
         if (esmasculino) {
                         this.isdisabled = true; // deshabilita
                         this.form.CondicionMaterna = null; // No es gestante por defecto para masculinos
@@ -542,8 +540,8 @@ export default {
                             this.isdisabled = false; // habilita6
                             this.form.CondicionMaterna  = null; // Condición materna no definida
                         }
-                 
-                    }   
+
+                    }
     },
 
         closeForm(){
@@ -567,7 +565,7 @@ export default {
             try {
 
                 // this.form.IdCondicionMaterna = this.paciente.IdCondicionMaterna;
-                
+
                 this.saving = true
                 this.form.clear()
 
@@ -648,7 +646,7 @@ export default {
                 }
             } catch (error) {
                 console.error(error.message)
-                this.$toast('error', 'Error al obtener datos de filiacion')                
+                this.$toast('error', 'Error al obtener datos de filiacion')
             } finally {
                 this.loadingFiliacion = false
             }

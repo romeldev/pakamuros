@@ -1,38 +1,38 @@
 <template>
-    <v-card outline class="mx-2 my-1">
-        <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
+    <v-card outline class="ma-2">
+        <v-card-title class="d-flex py-2">
                     <v-icon left>{{ icon }}</v-icon
                     >{{ title }}
-                    <v-spacer></v-spacer>                    
-                </v-col>
-            </v-row>            
+                    <v-spacer></v-spacer>
+
         </v-card-title>
-        <v-card-text class="px-0 py-0">
-            <v-divider></v-divider>
-                <v-row class="pt-3">
-                    <v-col class="flex" md="6">
-                        <v-text-field dense outlined
-                            type="search"
-                            placeholder="Codigo" 
-                            v-model="form.codigo" 
-                            hide-details 
-                            @keyup.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col class="flex" md="6">
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text class="pa-0">
+                <v-row class="pa-3">
+
+                    <v-col cols="12" md="4" sm="5" >
                         <v-text-field  dense outlined
                             type="search"
-                            placeholder="Examen" 
-                            v-model="form.Descripcion" 
-                            hide-details 
+                            placeholder="Examen"
+                            v-model="form.Descripcion"
+                            hide-details
                             @keyup.enter="getData()">
                         </v-text-field>
                     </v-col>
+                    <v-col cols="9" md="3" sm="3" >
+                        <v-text-field dense outlined
+                            type="search"
+                            placeholder="Codigo"
+                            v-model="form.codigo"
+                            hide-details
+                            @keyup.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="3" md="2" sm="2" class="text-left">
+                        <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
                 </v-row>
-            <v-divider></v-divider>    
-            <v-data-table
+            <v-data-table dense
             :headers="headers"
             :items="items"
             :loading="loading"
@@ -42,9 +42,9 @@
             :items-per-page="itemsPerPage"
             mobile-breakpoint="0"
             >
-                <template v-slot:[`item.actions`]="{ item }">                   
+                <template v-slot:[`item.actions`]="{ item }">
                     <v-btn icon>
-                            <v-icon @click="clickCrud('show', item)" small>mdi-code-greater-than</v-icon>
+                            <v-icon color="success" @click="clickCrud('show', item)" small>mdi-eye</v-icon>
                         </v-btn>
                 </template>
             </v-data-table>
@@ -56,7 +56,7 @@
                 outlined
                 v-model="itemsPerPage"
                 :items="[10, 25, 50, 100]"
-                label="Registros por pagina"
+                label="Items por página"
                 hide-details="auto"
                 @change="getData()"
                 ></v-select>
@@ -81,17 +81,17 @@ export default {
             loading: false,
             form: new Form({
                 IdExamenPlantilla:null,
-                Descripcion:null,  
-                codigo:null,              
+                Descripcion:null,
+                codigo:null,
             }),
             meta:{
 
             },
             headers:[
-                { text: "ID", value: "IdExamenPlantilla" }, 
-                { text: "Codigo", value: "codigo" }, 
-                { text: "Examen", value: "Descripcion" }, 
-                { text: "Operaciones", value: "actions", width: 100, align: "center" },
+                { text: "ID", value: "IdExamenPlantilla" },
+                { text: "Código", value: "codigo" },
+                { text: "Examen", value: "Descripcion" },
+                { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
             loadedMeta:false,
             items: [],
@@ -99,7 +99,7 @@ export default {
             pageCount: 0,
             itemsPerPage: 10,
             pageOptions: [10, 25, 50, 100],
-        };      
+        };
     },
     mounted(){
         this.getData();
@@ -109,7 +109,7 @@ export default {
 
             this.$emit("click:crud", { action, item });
         },
-        
+
         async getData() {
             try {
                 this.loading = true;
@@ -118,9 +118,9 @@ export default {
                     page: this.page,
                     itemsPerPage: this.itemsPerPage,
                 };
-                const { data } = await this.form.get("/laboratorio/listar-examenes-plantillas", {params,});       
+                const { data } = await this.form.get("/laboratorio/listar-examenes-plantillas", {params,});
                 this.items = data.data;
-                this.totalItems = data.meta.total; 
+                this.totalItems = data.meta.total;
                 this.pageCount = data.meta.last_page;
             } catch (error) {
                 this.$toast("error", error.message);
@@ -128,15 +128,15 @@ export default {
                 this.loading = false;
             }
         },
-        
+
         test(item) {
             console.log(item);
         },
 
-        // updateItem({ action, item }) { 
+        // updateItem({ action, item }) {
         //      this.getData();
         // },
     },
 
 };
-</script> 
+</script>

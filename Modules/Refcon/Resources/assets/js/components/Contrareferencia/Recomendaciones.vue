@@ -7,8 +7,8 @@
             <v-row>
                 <v-col cols="12">
                     <v-textarea dense outlined
-                        rows="3"
-                        placeholder="Descripcion"
+                        rows="3" clearable
+                        label="Descripcion"
                         v-model="form.Recomendaciones"
                         hide-details="auto"
                         :error="form.errors.has('Recomendaciones')"

@@ -3,7 +3,7 @@
     v-model="dialog"
     width="700"
     scrollable
-    persistent    
+    persistent
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card> <!--:loading="loading"-->
@@ -11,52 +11,56 @@
         <v-icon left v-if="icon">{{ icon }}</v-icon>
         {{ title }}
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
-          <v-icon>mdi-close</v-icon>
-        </v-btn>
+        <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
       </v-card-title>
-      <v-card-text class="pt-3" ref="form">        
+      <v-divider class="ma-0 mb-2"></v-divider>
+      <v-card-text class="pt-3" ref="form">
         <v-row>
-          <v-col class="d-flex" cols="12" md="12">          
+          <v-col class="d-flex" cols="12" md="12">
             <fieldset class="border">
               <legend class="w-auto">
-                  <label class="text-subtitle-2">Asigancion de Servicios</label>
+                  <label class="text-subtitle-2">Asiganción de Consultorios</label>
               </legend>
               <v-row>
-              <v-col class="d-flex" cols="12" md="12">        
-                <v-autocomplete dense clearable outlined
-                    placeholder="Archivero ( Apellidos y Nombres )"
-                    :items = "empleados"
-                    v-model="form.IdEmpleado"
-                    label="Archivero"
-                    @keyup.enter="handleInput($event)"
+                <v-col class="d-flex" cols="12" sm="12">
+                    <v-autocomplete dense clearable outlined
+                        :items = "empleados"
+                        v-model="form.IdEmpleado"
+                        label="Archivero - Apellidos & Nombres"
+                        @keyup.enter="handleInput($event)"
+                        hide-details="auto"
+                        :error="form.errors.has('IdEmpleado')"
+                        :disabled="action!='create'"
+                        @change="selectEmpleado()"
+                    ></v-autocomplete>
+                </v-col>
+            </v-row>
+            <v-row>
+                <v-col cols="9" sm="9">
+                    <v-select dense clearable outlined
+                    :items = "meta.tipoServicioOptions"
+                    v-model="form.IdTipoServicio"
+                    label="Tipo Servicio"
                     hide-details="auto"
-                    :error="form.errors.has('IdEmpleado')"
-                    :disabled="action!='create'"
-                    @change="selectEmpleado()"
-                  ></v-autocomplete>
-              </v-col>
-              <v-col class="d-flex pt-0" cols="10" md="10">
-                <v-select dense clearable outlined
-                  placeholder="Tipo Servicio"
-                  :items = "meta.tipoServicioOptions"
-                  v-model="form.IdTipoServicio"
-                  label="Tipo Servicio"
-                  hide-details="auto"
-                  :error="form.errors.has('IdTipoServicio')"
-                  :disabled="form.check || action=='delete'"
-                ></v-select>
-              </v-col>
-              <v-col class="d-flex pt-0" cols="2" md="2">
-                <v-checkbox
-                  v-model="form.check"
-                  label="Todos"
-                  hide-details="auto"
-                ></v-checkbox>      
-              </v-col>
-              <v-col class="d-flex pt-0 mb-2" cols="10" md="10">        
+                    :error="form.errors.has('IdTipoServicio')"
+                    :disabled="form.check || action=='delete'"
+                    ></v-select>
+                </v-col>
+                <v-col cols="2" sm="2">
+                    <v-checkbox dense
+                    v-model="form.check"
+                    label="Todos"
+                    hide-details="auto"
+                    ></v-checkbox>
+                </v-col>
+            </v-row>
+            <v-row>
+              <v-col cols="9" sm="9">
                 <v-autocomplete dense clearable outlined
-                    label="Servicios"
+
+                    label="Consultorios"
                     v-model="form.IdServicio"
                     :items = "_servicios"
                     multiple
@@ -67,25 +71,24 @@
                     :disabled="form.check || action=='delete'"
                 ></v-autocomplete>
               </v-col>
-              <v-col class="d-flex" cols="10" md="2">
-                <v-btn small color="secondary" dark  
-                  @click="addServicio()" 
+              <v-col cols="2" sm="2" class="align-content-center">
+                <v-btn color="primary" dark dense fab x-small
+                  @click="addServicio()"
                   :disabled="_servicios.length == 0 || action=='delete'">
-                  +
-                </v-btn>      
+                  <v-icon>mdi-plus</v-icon>
+                </v-btn>
               </v-col>
             </v-row>
             </fieldset>
           </v-col>
         </v-row>
-        <template>     
+        <template>
           <v-text-field class="mt-4"
             v-model="form.NombreServicio"
-            label="Busqueda por Servicio"
-            placeholder="Busqueda por Servicio"
+            label="Búsqueda por Consultorio"
             hide-details="auto"
-            dense
-            outlined 
+            dense clearable
+            outlined
             append-icon="mdi-magnify"
             @keyup.enter="getData()"
           >
@@ -93,8 +96,8 @@
           <v-data-table class="mt-2" :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
           hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" dense density="compact">
             <template v-if="action !='delete'" v-slot:[`item.actions`]="{ item }">
-              <v-btn  color="transparent" dark x-small @click="deleteServicio(item.IdArchivero,item.IdServicio)">
-                <v-icon color="red"> mdi-delete </v-icon>
+              <v-btn text x-small @click="deleteServicio(item.IdArchivero,item.IdServicio)">
+                <v-icon small color="red"> mdi-delete </v-icon>
               </v-btn>
             </template>
           </v-data-table>
@@ -107,7 +110,7 @@
                   @input="getData(false)"></v-pagination>
           </v-card-actions>
         </template>
-        
+
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -135,7 +138,7 @@ export default {
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,  
+      loadingForm: false,
 
       empleados : [],
       archiveroServicios: [],
@@ -156,7 +159,7 @@ export default {
       headers: [
         /*{ text: "ID", value: "IdArchivero" },*/
         { text: "Servicio", value: "servicioNombre"},
-        { text: "Operación", value: "actions", width: 100, align: "center" },
+        { text: "Acciones", value: "actions", width: 100, align: "center" },
       ],
       page: 1,
       pageCount: 0,
@@ -191,7 +194,7 @@ export default {
       if(!this.loadedMeta) await this.getMeta()
 
       if(action!='create'){
-        try{                    
+        try{
           this.loading=true;
           const itemTemp=  JSON.parse(JSON.stringify(item));
           this.form.fill(itemTemp);
@@ -211,7 +214,7 @@ export default {
           this.loading=false
         }
       }
-      
+
     },
     close() {
       if (this.action == 'create' && this.form.IdEmpleado) {
@@ -225,8 +228,8 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
-    }, 
-    
+    },
+
     limpiarPaginacion(){
       this.items      = []
       this.page       = 1
@@ -319,8 +322,8 @@ export default {
         this.item   = null
         this.index  = null
         this.dialog = false
-    }, 
-    
+    },
+
     async handleInput(event){ // busqueda de empleado
       const { data } = await axios.post("/archivoclinico/empleado-busq", {
         data : event.target.value
@@ -343,9 +346,9 @@ export default {
           params,
         });
         this.items = data.data;
-        this.totalItems = data.meta.total;        
+        this.totalItems = data.meta.total;
         this.pageCount = data.meta.last_page;
-       
+
       } catch (error) {
         this.$toast("error", error.message);
       } finally {

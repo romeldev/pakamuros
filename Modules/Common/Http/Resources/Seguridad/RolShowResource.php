@@ -17,7 +17,6 @@ class RolShowResource extends JsonResource
         return [
             'IdRol' => $this->IdRol,
             'Nombre' => $this->Nombre,
-            'Estado' => $this->Estado,
             'Modulos' => $this->BarItems->map(function($item) {
                 return [
                     'IdListItem' => $item->IdListItem,

@@ -11,7 +11,7 @@
                     <v-row>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="1"
-                                label="General"
+                                label="General" clearable
                                 v-model="form.EF.General"
                                 hide-details="auto"
                                 :error="form.errors.has('EF.General')"
@@ -21,7 +21,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="1"
-                                label="Cardiovascular"
+                                label="Cardiovascular" clearable
                                 v-model="form.EF.Cardiovascular"
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Cardiovascular')"
@@ -31,7 +31,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="1"
-                                label="Neurologico"
+                                label="Neurológico" clearable
                                 v-model="form.EF.Neurologico"
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Neurologico')"
@@ -41,7 +41,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="1"
-                                label="Locomotor"
+                                label="Locomotor" clearable
                                 v-model="form.EF.Locomotor"
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Locomotor')"
@@ -55,7 +55,7 @@
                     <v-row>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="1"
-                                label="Respiratorio"
+                                label="Respiratorio" clearable
                                 v-model="form.EF.Respiratorio"
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Respiratorio')"
@@ -65,7 +65,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="1"
-                                label="Abdomen"
+                                label="Abdomen" clearable
                                 v-model="form.EF.Abdomen"
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Abdomen')"
@@ -75,7 +75,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="1"
-                                label="Genitourinario"
+                                label="Genitourinario" clearable
                                 v-model="form.EF.Genitourinario"
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Genitourinario')"
@@ -85,7 +85,7 @@
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined rows="1"
-                                label="Otros"
+                                label="Otros" clearable
                                 v-model="form.EF.Otros"
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Otros')"
