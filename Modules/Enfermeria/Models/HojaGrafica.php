@@ -67,6 +67,9 @@ class HojaGrafica extends Atencion {
         $fechaInicio = $this->RegistrosSv->min('Fecha');
         $fechaFin = $this->RegistrosSv->max('Fecha');
 
+        //si el primer turno es turno noche del siguiente dia, restamos un dia a la fecha de inicio
+        if(self::getTurnoNocheSiguienteDia($this->RegistrosSv)) $fechaInicio = $fechaInicio->subDay();
+
         $fecha = $fechaInicio->clone();
 
         $hojas =  [];
@@ -164,20 +167,19 @@ class HojaGrafica extends Atencion {
     {
         $turnoInicio = Turno::rangoPorTurno('M', $fecha)->Inicio;
         $turnoFin = Turno::rangoPorTurno('N', $fecha)->Fin;
-        
-        $tomasPorTurno = $data->filter(function($sv) use($turnoInicio, $turnoFin) {
+
+        $turnosProcesados = []; //
+        /*$tomasPorTurno = $data->filter(function($sv) use($turnoInicio, $turnoFin) {
             return $sv->Fecha->gte($turnoInicio) && $sv->Fecha->lte($turnoFin);
         })
         ->sortBy('Fecha')
-        ->first(); //
-        $sv = $tomasPorTurno; //
-        /*->map(function($sv) {
+        ->map(function($sv){
 
             $turno = Turno::calculaTurnoPorFecha($sv->Fecha);
 
+            
             $minutosTurno = $turno->Inicio->diffInMinutes($turno->Fin);
-            $minutosToma = $sv->Fecha->diffInMinutes($turno->DiaAnterior ? $turno->Inicio->subDay()->addMinute() : $turno->Inicio); //para turnos noche que coge dia siguiente 
-            //$minutosToma = $sv->Fecha->diffInMinutes($turno->Inicio);
+            $minutosToma = $sv->Fecha->diffInMinutes($turno->Inicio);
 
             $celda = $turno->Numero + $minutosToma/$minutosTurno;
 
@@ -200,17 +202,30 @@ class HojaGrafica extends Atencion {
                 'NumeroTurno' => $turno->Numero,
                 'Celda' => $celda,
             ];
-
+            
             return $body;
         })->toArray();*/
-        if($sv){
-            $turno = Turno::calculaTurnoPorFecha($sv->Fecha);
 
+        $tomasPorTurno = $data->filter(function($sv) use($turnoInicio, $turnoFin) {
+            return $sv->Fecha->gte($turnoInicio) && $sv->Fecha->lte($turnoFin);
+        })
+        ->sortBy('Fecha')
+        ->map(function($sv) use (&$turnosProcesados) {
+
+            $turno = Turno::calculaTurnoPorFecha($sv->Fecha);
+            if (in_array($turno->Numero, $turnosProcesados)) { // solo un registro por turno
+                return null;
+            }
+        
+            $turnosProcesados[] = $turno->Numero;
+            
             $minutosTurno = $turno->Inicio->diffInMinutes($turno->Fin);
             $minutosToma = $sv->Fecha->diffInMinutes($turno->DiaAnterior ? $turno->Inicio->subDay()->addMinute() : $turno->Inicio); //para turnos noche que coge dia siguiente 
 
             $celda = $turno->Numero + $minutosToma/$minutosTurno;
-            return  array([
+
+
+            $body = [
                 'Presion' => $sv->Presion,
                 'Temp' => $sv->Temp,
                 'Pulso' => $sv->Pulso,
@@ -227,11 +242,12 @@ class HojaGrafica extends Atencion {
                 'MinutosToma' => $minutosToma,
                 'NumeroTurno' => $turno->Numero,
                 'Celda' => $celda,
-            ]);
-        }else return  [];
+            ];
+            
+            return $body;
+        })->filter()->toArray();
         
-
-        //return $tomasPorTurno;
+        return $tomasPorTurno;
     }
 
     public function calPesosTallasPorDia($fecha, $data)
@@ -474,6 +490,14 @@ class HojaGrafica extends Atencion {
         }
 
         return $arr;
+    }
+
+    public static function getTurnoNocheSiguienteDia($data){
+
+        $firstToma = $data->sortBy('Fecha')->first();        
+        $turno = Turno::calculaTurnoPorFecha($firstToma->Fecha);
+        return $turno->DiaAnterior;
+
     }
 }
 
