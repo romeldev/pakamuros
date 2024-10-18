@@ -15,7 +15,7 @@
         </v-card-subtitle>
 
         <v-card-text class="pa-0">
-            <v-data-table :headers="headers" :items="items" :items-per-page="5" density="compact" item-key="name"
+            <v-data-table :headers="headers" dense :items="items" :items-per-page="5" density="compact" item-key="name"
                 class="elevation-1">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
                
@@ -111,7 +111,7 @@ export default {
                 { text: 'Responsable', value: 'IdResponsable' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Fecha Cierre', value: 'FechaCierre' },
-                { text: '', value: 'actions' },
+                { text: 'Acciones', value: 'actions' },
             ],
             items: [],
             itemsLoaded: false,
