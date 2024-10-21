@@ -126,11 +126,11 @@
               label="Hora fin"
             ></v-text-field>
           </v-col>
-          <v-col cols="2" sm="4" md="3">
+          <!-- <v-col cols="2" sm="4" md="3">
                 <v-btn color="primary" fab small @click.prevent="$emit('clicked')" :loading="loading_submit">
                     <v-icon> mdi-magnify </v-icon>
                 </v-btn>
-            </v-col>
+            </v-col> -->
         </template>
       </c-basic-filters>
     </v-card-title>

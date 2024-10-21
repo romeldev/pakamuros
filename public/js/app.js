@@ -326031,26 +326031,7 @@ var render = function render() {
             },
             expression: "filters.time_end"
           }
-        })], 1), _vm._v(" "), _c("v-col", {
-          attrs: {
-            cols: "2",
-            sm: "4",
-            md: "3"
-          }
-        }, [_c("v-btn", {
-          attrs: {
-            color: "primary",
-            fab: "",
-            small: "",
-            loading: _vm.loading_submit
-          },
-          on: {
-            click: function click($event) {
-              $event.preventDefault();
-              return _vm.$emit("clicked");
-            }
-          }
-        }, [_c("v-icon", [_vm._v(" mdi-magnify ")])], 1)], 1)];
+        })], 1)];
       },
       proxy: true
     }])
@@ -360494,23 +360475,23 @@ var render = function render() {
         },
         expression: "form.date_end"
       }
-    })], 1)] : _vm._e(), _vm._v(" "), _c("div", {
-      staticClass: "col-md-4 col-lg-2"
-    }, [_c("v-btn", {
-      attrs: {
-        color: "primary",
-        fab: "",
-        small: "",
-        loading: _vm.loading_submit
-      },
-      on: {
-        click: function click($event) {
-          $event.preventDefault();
-          return _vm.$emit("clicked");
-        }
+    })], 1)] : _vm._e()];
+  })] : _vm._e(), _vm._v(" "), _c("div", {
+    staticClass: "col-md-4 col-lg-2"
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary",
+      fab: "",
+      small: "",
+      loading: _vm.loading_submit
+    },
+    on: {
+      click: function click($event) {
+        $event.preventDefault();
+        return _vm.$emit("clicked");
       }
-    }, [_c("v-icon", [_vm._v(" mdi-magnify ")])], 1)], 1)];
-  })] : _vm._e()], 2) : _vm._e()])]);
+    }
+  }, [_c("v-icon", [_vm._v(" mdi-magnify ")])], 1)], 1)], 2) : _vm._e()])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;

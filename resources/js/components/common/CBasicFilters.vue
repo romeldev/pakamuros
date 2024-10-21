@@ -66,14 +66,13 @@
                                     outlined></v-text-field>
                             </div>
                         </template>
-                        <div class="col-md-4 col-lg-2">
-                            <v-btn color="primary" fab small @click.prevent="$emit('clicked')" :loading="loading_submit">
-                                <v-icon> mdi-magnify </v-icon>
-                            </v-btn>
-                        </div>
                     </slot>
                 </template>
-
+                <div class="col-md-4 col-lg-2">
+                    <v-btn color="primary" fab small @click.prevent="$emit('clicked')" :loading="loading_submit">
+                        <v-icon> mdi-magnify </v-icon>
+                    </v-btn>
+                </div>
             </div>
         </div>
     </div>
