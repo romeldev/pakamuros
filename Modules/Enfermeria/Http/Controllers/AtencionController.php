@@ -32,6 +32,12 @@ class AtencionController extends Controller
         $query->when($request->Fecha, function($query) use($request){
             return $query->whereDate('FechaIngreso', $request->Fecha);
         });
+        // $query->when($request->SoloSinEgreso==='1', function($q) {
+        //     $q->where('FechaEgreso');
+        // });
+        $query->when($request->SoloSinEgreso==='1',function($query) use($request) {
+            return $query->whereDate('FechaEgreso', $request->SoloSinEgreso);
+        });
 
         $query->when($request->IdServicio, function($query) use($request){
             return $query->where('IdServicioEgreso', $request->IdServicio);
