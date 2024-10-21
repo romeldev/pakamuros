@@ -1,24 +1,16 @@
 <template>
   <v-card elevation="0">
     <v-card-title>
-      
       <CbasicFilterNuevo iconTag="gif-cita" textTag="MOVIMIENTOS DE HC" @click:search="getData()" 
-      
       :form.sync="filters"
       :resource="apiResource"
       :donwload="donwload"
       :pdf='false'
       @clicked="$refs.seleccionfiltersref.getRecordsByFilter(true)"
       @crudClicked="$refs.seleccionformref.openForm($event)"
-
-
       >
-                
        <template slot="filters" slot-scope="{ meta }">
         <!-- <template #body.append > -->
-
-        
-        <!-- <div class="col-md-3 col-lg-3" style="display: flex; justify-content: space-between; align-items: center; "> -->
           <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 7px;" >
            <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
@@ -30,8 +22,6 @@
            <input   type="checkbox" v-model="filters.sinRetorno" />
            SIN/DEVOLUCIÓN
          </div>
-        
-    
        <!-- </div> -->
         <div class="col-md-7 col-lg-7">
         </div>
@@ -46,17 +36,13 @@
                @keypress="onlyLetters"
               v-model="filters.departamentoId"
                @keyup.enter="$refs.seleccionfiltersref.getRecordsByFilter(true)"
-              
-          
                 class="search-field-spacing"
             >
             </v-autocomplete>
           </div>
-
           <div class="col-md-3 col-lg-3">
           <!-- <v-col cols="12" md="2"> -->
             <v-autocomplete
-            
               :items="serviciosDestino"
               dense
               outlined
@@ -71,7 +57,6 @@
             </v-autocomplete>
         <!-- </v-col> -->
       </div>
-
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
               :items="empleados"
@@ -86,7 +71,6 @@
                 class="search-field-spacing"
               v-model="empleadosSelected"
             >
-
             </v-autocomplete>
           </div>
           <div class="col-md-3 col-lg-3">
@@ -101,11 +85,6 @@
                 class="search-field-spacing"
             ></v-text-field>
           </div>
-
-          
-          
-
-
             <div class="col-md-3 col-lg-3">
               <v-text-field dense outlined  
                 type="search"
@@ -129,69 +108,22 @@
                             :error-messages="form.errors.get('BuscarPor')"
                         ></v-select>
                     </div>
-
-                    
                 </template>
-
-                <!-- <template v-if="dateFilters">
-                  <slot name="datefilters">
-                      <div class="col-md-3 col-lg-2">
-                          <v-select v-model="form.period" :items="periods" @change="changePeriod" label="Periodo"
-                              hide-details dense outlined></v-select>
-                      </div>
-                      <template v-if="form.period === 'month' || form.period === 'between_months'">
-                          <div class="col-md-4 col-lg-2">
-                              <v-text-field v-model="form.month_start" type="month" @change="changeDisabledMonths"
-                                  value-format="yyyy-MM" format="MM/yyyy" label="Mes de" hide-details dense
-                                  outlined></v-text-field>
-                          </div>
-                      </template>
-                      <template v-if="form.period === 'between_months'">
-                          <div class="col-md-4 col-lg-2">
-                              <v-text-field v-model="form.month_end" type="month" value-format="yyyy-MM" format="MM/yyyy"
-                                  label="Mes al" hide-details dense outlined></v-text-field>
-                          </div>
-                      </template>
-                      <template v-if="form.period === 'date' || form.period === 'between_dates'">
-                          <div class="col-md-4 col-lg-2">
-                              <v-text-field v-model="form.date_start" type="date" @change="changeDisabledDates"
-                                  value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
-                                  outlined></v-text-field>
-                          </div>
-                      </template>
-                      <template v-if="form.period === 'between_dates'">
-                          <div class="col-md-4 col-lg-2">
-                              <v-text-field v-model="form.date_end" type="date" :picker-options="pickerOptionsDates"
-                                  value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
-                                  outlined></v-text-field>
-                          </div>
-                      </template>
-                  </slot>
-              </template> -->
             </v-text-field>
           </div>
-      
-     
-        <!-- </v-col> -->
         </template>
         <template #footer.append>
           <div class="d-flex">
            
-                      <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
+        <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
           :loading="loading_submit"   class="mr-2">
           <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
         </v-btn>
-
-             
           </div>
-
       </template>
-     
-
       </CbasicFilterNuevo>
     </v-card-title>
     <v-card-text class="py-1">
-      
       <c-simple-data-table
         :apiResource="apiResource"
         :headers="headers"
@@ -203,7 +135,6 @@
         <template slot="fechaSolicitud" slot-scope="{ item }">
           <div>{{ item.fechaSolicitud }} {{ item.horaSolicitud }}</div>
         </template>
-        
         <template slot="devuelto" slot-scope="{ item }">
           <v-chip small label>
             <v-icon v-if="item.vencido" color="error"
@@ -488,10 +419,7 @@ export default {
             departamentos =  []
       
         },
-
- 
-  
-                
+   
     loadFiltro(){
             this.itemsPerPage = this.$route.query.ItemsPerPage? parseInt(this.$route.query.ItemsPerPage): 25
             this.page = this.$route.query.Page? parseInt(this.$route.query.Page): 1
@@ -507,38 +435,10 @@ export default {
             }
 
         },
-
-  
     generateDoc(id) {
       window.open(`/${this.apiResource}/print/${id}`, "_blank");
     },
-    // async getData(resetPage=true) {
-    //         if(resetPage) this.page = 1
-    //         try {
-    //             this.loading = true
-    //             const params = {
-    //                 ...this.filters,
-    //                 page: this.page,
-    //                 itemsPerPage: this.itemsPerPage,
-    //             }
-
-    //             Object.keys(params).forEach(key => {
-    //                 if (params[key] === null) {
-    //                     params[key] = ''; // Cambia 'null' para que sea explícito en la solicitud
-    //                 }
-    //             });
-    //             const {data} = await this.form.get('/hc/movimientos/records', {params})
-    //             this.items = data.data
-    //             this.totalItems = data.meta.total
-
-    //             this.items = data.data
-    //             this.pageCount = data.meta.last_page
-    //         } catch (error) {
-    //             this.$toast('error', error.message)
-    //         } finally {
-    //             this.loading = false
-    //         }
-    //     },
+  
     async getMetaCita() {
     try {
         const params = {
@@ -559,37 +459,8 @@ export default {
         this.$toast('error', 'No se pudo cargar meta de citas');
     }
 },
-//     async getData(resetPage = true) {
-//     if (resetPage) this.page = 1;
-//     try {
-//         this.loading = true;
 
-//         const params = {
-//             ...this.filters,
-//             page: this.page,
-//             itemsPerPage: this.itemsPerPage,
-//         };
-
-//         // Convertimos null a cadenas vacías para que se incluyan en la URL
-//         Object.keys(params).forEach(key => {
-//             if (params[key] === null || params[key] === '') {
-//                 params[key] = ''; // Asegura que el parámetro se envía aunque esté vacío
-//             }
-//         });
-
-//         // Ahora realizamos la llamada con todos los parámetros presentes
-//         const { data } = await this.form.get('/hc/movimientos/records', { params });
-
-//         this.items = data.data;
-//         this.totalItems = data.meta.total;
-//         this.pageCount = data.meta.last_page;
-//     } catch (error) {
-//         this.$toast('error', error.message);
-//     } finally {
-//         this.loading = false;
-//     }
-// },
-getData(resetPage = true) {
+    getData(resetPage = true) {
             // Reinicia la página a 1 si es necesario
             if (resetPage) this.page = 1;
 

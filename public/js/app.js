@@ -116874,7 +116874,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         nro_documento: null,
         hc: null,
         idCuenta: null
-      }, _defineProperty(_Form, "medicoId", null), _defineProperty(_Form, "especialidadId", null), _defineProperty(_Form, "servicioId", null), _defineProperty(_Form, "IdMedico", null), _defineProperty(_Form, "IdEspecialidad", null), _defineProperty(_Form, "IdServicio", null), _defineProperty(_Form, "BuscarTexto", null), _defineProperty(_Form, "BuscarPor", 'NroCuenta'), _Form)),
+      }, _defineProperty(_Form, "medicoId", null), _defineProperty(_Form, "especialidadId", null), _defineProperty(_Form, "servicioId", null), _defineProperty(_Form, "IdMedico", null), _defineProperty(_Form, "IdEspecialidad", null), _defineProperty(_Form, "IdServicio", null), _defineProperty(_Form, "BuscarTexto", null), _defineProperty(_Form, "BuscarPor", 'NroCuenta'), _defineProperty(_Form, "NroDocumento", null), _Form)),
       records: [],
       especialidades: [],
       programaciones: [],
@@ -116924,6 +116924,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   }),
   mounted: function mounted() {
     this.getMetaCita();
+    this.getData();
     this.headers = [
     // {
     //     text: "Hora Inicio.",
@@ -117380,7 +117381,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   clickDownload: function clickDownload(type) {
     var query = QueryString.stringify(_objectSpread({}, this.form.data()));
-    window.open("/".concat(this.apiResource, "/").concat(type, "/?").concat(query), "_blank");
+    window.open("/".concat(this.apiReport, "/").concat(type, "/?").concat(query), "_blank");
   },
   handlePaciente: function handlePaciente(data) {
     this.form.hc = data.NroHistoriaClinica;
@@ -117483,24 +117484,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           case 6:
             _yield$_this14$form$g = _context6.sent;
             data = _yield$_this14$form$g.data;
-            _this14.items = data.data;
+            console.log(data); // Verifica la estructura de los datos
+            _this14.records = data.data; // Asegúrate de que 'data.data' sea realmente un array
             _this14.totalItems = data.total;
             _this14.pageCount = data.last_page;
-            _context6.next = 16;
+            _context6.next = 17;
             break;
-          case 13:
-            _context6.prev = 13;
+          case 14:
+            _context6.prev = 14;
             _context6.t0 = _context6["catch"](2);
             _this14.$toast('error', _context6.t0.message);
-          case 16:
-            _context6.prev = 16;
+          case 17:
+            _context6.prev = 17;
             _this14.loading = false;
-            return _context6.finish(16);
-          case 19:
+            return _context6.finish(17);
+          case 20:
           case "end":
             return _context6.stop();
         }
-      }, _callee6, null, [[2, 13, 16, 19]]);
+      }, _callee6, null, [[2, 14, 17, 20]]);
     }))();
   },
   getQueryParameters: function getQueryParameters() {
@@ -203914,31 +203916,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     generateDoc: function generateDoc(id) {
       window.open("/".concat(this.apiResource, "/print/").concat(id), "_blank");
     },
-    // async getData(resetPage=true) {
-    //         if(resetPage) this.page = 1
-    //         try {
-    //             this.loading = true
-    //             const params = {
-    //                 ...this.filters,
-    //                 page: this.page,
-    //                 itemsPerPage: this.itemsPerPage,
-    //             }
-    //             Object.keys(params).forEach(key => {
-    //                 if (params[key] === null) {
-    //                     params[key] = ''; // Cambia 'null' para que sea explícito en la solicitud
-    //                 }
-    //             });
-    //             const {data} = await this.form.get('/hc/movimientos/records', {params})
-    //             this.items = data.data
-    //             this.totalItems = data.meta.total
-    //             this.items = data.data
-    //             this.pageCount = data.meta.last_page
-    //         } catch (error) {
-    //             this.$toast('error', error.message)
-    //         } finally {
-    //             this.loading = false
-    //         }
-    //     },
     getMetaCita: function getMetaCita() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
@@ -203976,32 +203953,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee2, null, [[0, 11]]);
       }))();
     },
-    //     async getData(resetPage = true) {
-    //     if (resetPage) this.page = 1;
-    //     try {
-    //         this.loading = true;
-    //         const params = {
-    //             ...this.filters,
-    //             page: this.page,
-    //             itemsPerPage: this.itemsPerPage,
-    //         };
-    //         // Convertimos null a cadenas vacías para que se incluyan en la URL
-    //         Object.keys(params).forEach(key => {
-    //             if (params[key] === null || params[key] === '') {
-    //                 params[key] = ''; // Asegura que el parámetro se envía aunque esté vacío
-    //             }
-    //         });
-    //         // Ahora realizamos la llamada con todos los parámetros presentes
-    //         const { data } = await this.form.get('/hc/movimientos/records', { params });
-    //         this.items = data.data;
-    //         this.totalItems = data.meta.total;
-    //         this.pageCount = data.meta.last_page;
-    //     } catch (error) {
-    //         this.$toast('error', error.message);
-    //     } finally {
-    //         this.loading = false;
-    //     }
-    // },
     getData: function getData() {
       var _this2 = this;
       var resetPage = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
@@ -362427,7 +362378,21 @@ var render = function render() {
     on: {
       click: _vm.clickSeeMore
     }
-  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.seeMoreCmp ? "- Ocultar" : "+ Ver filtros") + "\n                        ")])])] : _vm._e()], 2), _vm._v(" "), _vm._t("footer.append"), _vm._v(" "), _vm.crud ? [_vm._t("crud", function () {
+  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.seeMoreCmp ? "- Ocultar" : "+ Ver filtros") + "\n                        ")])])] : _vm._e(), _vm._v(" "), [_vm.clearable ? _c("v-btn", {
+    attrs: {
+      color: "error",
+      fab: "",
+      "x-small": "",
+      title: "LIMPIAR FILTROS",
+      loading: _vm.loading,
+      outlined: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.clickClean();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-broom")])], 1) : _vm._e()]], 2), _vm._v(" "), _vm._t("footer.append"), _vm._v(" "), _vm.crud ? [_vm._t("crud", function () {
     return [_c("v-col", {
       attrs: {
         cols: "auto"
@@ -372721,6 +372686,10 @@ var render = function render() {
             change: function change($event) {
               return _vm.changeEspecialidad();
             },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            },
             keypress: _vm.onlyLetters
           },
           model: {
@@ -372749,6 +372718,10 @@ var render = function render() {
             "error-message": _vm.form.errors.get("IdMedico")
           },
           on: {
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            },
             change: function change($event) {
               return _vm.changeMedico();
             },
@@ -372778,6 +372751,12 @@ var render = function render() {
             error: _vm.form.errors.has("IdServicio"),
             clearable: "",
             "error-message": _vm.form.errors.get("IdServicio")
+          },
+          on: {
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
           },
           model: {
             value: _vm.form.serviciosId,
@@ -372932,7 +372911,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v("\n                                mdi-file-document ")]), _vm._v("Exportar PDF")], 1), _vm._v(" "), _c("v-btn", {
+        }, [_vm._v("\n                            mdi-file-document ")]), _vm._v("Exportar PDF")], 1), _vm._v(" "), _c("v-btn", {
           staticClass: "mr-2",
           attrs: {
             color: "#107D42",
@@ -372950,7 +372929,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n                  ")], 1), _vm._v(" "), _c("v-btn", {
+        }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n              ")], 1), _vm._v(" "), _c("v-btn", {
           attrs: {
             color: "warning",
             loading: _vm.loading_submit,
@@ -372967,7 +372946,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v(" mdi-microsoft-excel\n                            ")]), _vm._v("Exportar Excel (TEC.\n                            ENFERMERIA)\n                        ")], 1)], 1)];
+        }, [_vm._v(" mdi-microsoft-excel\n                        ")]), _vm._v("Exportar Excel (TEC.\n                        ENFERMERIA)\n                    ")], 1)], 1)];
       },
       proxy: true
     }])
@@ -372989,7 +372968,7 @@ var render = function render() {
       key: "item.ApellidoPaterno",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n                    " + _vm._s(item.ApellidoPaterno + " " + item.ApellidoMaterno + " " + item.PrimerNombre) + "\n                ")];
+        return [_vm._v("\n                " + _vm._s(item.ApellidoPaterno + " " + item.ApellidoMaterno + " " + item.PrimerNombre) + "\n            ")];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
@@ -373047,7 +373026,7 @@ var render = function render() {
     }
   }, [_c("v-card", [_c("v-card-title", {
     staticClass: "text-h5"
-  }, [_vm._v("\n                    Reporte: Excel (Call Center)\n                ")]), _vm._v(" "), _c("v-card-text", [_vm._v("\n                    Este reporte muestra la información en un orden específico acorde\n                    requerimientos de Call Center. Así mismo, no muestra información de\n                    los siguientes servicios:\n\n                    "), _c("v-data-table", {
+  }, [_vm._v("\n                Reporte: Excel (Call Center)\n            ")]), _vm._v(" "), _c("v-card-text", [_vm._v("\n                Este reporte muestra la información en un orden específico acorde\n                requerimientos de Call Center. Así mismo, no muestra información de\n                los siguientes servicios:\n\n                "), _c("v-data-table", {
     attrs: {
       dense: "",
       headers: _vm.informationCallCenterHeaders,
@@ -373064,7 +373043,7 @@ var render = function render() {
         _vm.dialogInformationCallCenter = false;
       }
     }
-  }, [_vm._v("\n                        Cerrar\n                    ")])], 1)], 1)], 1)], 1);
+  }, [_vm._v("\n                    Cerrar\n                ")])], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -632724,15 +632703,15 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "ID_ImprimeFormatoHIS",
     color: ""
-  }
-  //    {
-  //         icon: "mdi-file-document-multiple",
-  //         title: "Reporte de Citas",
-  //         to: { name: "externa.reportes.citas"},
-  //         clave: "ID_ImprimeFormatoHIS",
-  //         color: "",
-  //     },
-  ]
+  }, {
+    icon: "mdi-file-document-multiple",
+    title: "Reporte de Citas",
+    to: {
+      name: "externa.reportes.citas"
+    },
+    clave: "ID_ImprimeFormatoHIS",
+    color: ""
+  }]
 });
 
 /***/ }),

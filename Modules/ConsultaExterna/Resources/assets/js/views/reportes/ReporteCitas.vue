@@ -174,6 +174,7 @@ export default {
             IdServicio: null,
             BuscarTexto: null,
             BuscarPor: 'NroCuenta',
+            NroDocumento: null,
            // BuscarPor: null,
         }),
         records: [],
@@ -219,7 +220,8 @@ export default {
         }
     },
     mounted() {
-        this.getMetaCita()
+        this.getMetaCita();
+        this.getData();
         this.headers = [
           
             // {
@@ -506,7 +508,7 @@ export default {
             let query = QueryString.stringify({
                 ...this.form.data(),
             });
-            window.open(`/${this.apiResource}/${type}/?${query}`, "_blank");
+            window.open(`/${this.apiReport}/${type}/?${query}`, "_blank");
         },
         handlePaciente(data) {
             this.form.hc = data.NroHistoriaClinica;
@@ -566,26 +568,29 @@ export default {
         //         });
 
         // },
-        async getData(resetPage=true) {
-            if(resetPage) this.page = 1
+        async getData(resetPage = true) {
+            if (resetPage) this.page = 1;
             try {
-                this.loading = true
-                const {data} = await this.form.get(this.apiReport, {
-                    params: {...this.form.data(),
+                this.loading = true;
+                const { data } = await this.form.get(this.apiReport, {
+                    params: {
+                        ...this.form.data(),
                         page: this.page,
                         itemsPerPage: this.itemsPerPage,
-                     }
-                })
-                this.items = data.data
-                this.totalItems = data.total;        
+                    }
+                });
+
+                console.log(data);  // Verifica la estructura de los datos
+                this.records = data.data;  // Asegúrate de que 'data.data' sea realmente un array
+                this.totalItems = data.total;
                 this.pageCount = data.last_page;
+
             } catch (error) {
-                this.$toast('error', error.message)
+                this.$toast('error', error.message);
             } finally {
-                this.loading = false
+                this.loading = false;
             }
         },
-   
 
 
         getQueryParameters() {
