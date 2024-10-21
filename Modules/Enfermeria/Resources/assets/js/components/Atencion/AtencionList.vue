@@ -55,6 +55,20 @@
                         </template>
                     </v-text-field>
                 </v-col>
+                <v-col cols="12" sm="6" md="4">
+                    <v-switch dense inset 
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="SOLO SIN ALTA"
+                        v-model="form.SoloSinEgreso"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloSinEgreso')"
+                        :error-messages="form.errors.get('SoloSinEgreso')"
+                        @change="getData()"
+                    ></v-switch>
+                </v-col>
+            
             </v-row>
 
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
@@ -173,9 +187,10 @@ export default {
             apiResource: '/enfermeria/atenciones',
 
             form: new Form({
-                Fecha: this.$moment().format('YYYY-MM-DD'),
-                // Fecha: null,
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+                Fecha: null,
                 BuscarPor: 'NroCuenta',
+                SoloSinEgreso: '1',
                 BuscarTexto: null,
                 IdServicio: null,
                 page: 1,
