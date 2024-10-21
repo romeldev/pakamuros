@@ -85806,24 +85806,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           Otros: null
         },
         Laboratorio: {
-          Hemoglobina: null,
-          Hematocrito: null,
-          Plaquetas: null,
-          GrupoSanguineo: null,
-          FactorRH: null,
-          TiempoProtrombina: null,
-          TiempoTromboplastina: null,
-          INR: null,
-          Glucosa: null,
-          Urea: null,
-          Creatinina: null,
-          Sodio: null,
-          Potasio: null,
-          Cloro: null,
-          VIH: null,
-          HepatitisB: null,
-          Sifilis: null,
-          Otros: null
+          Hemoglobina: {},
+          Hematocrito: {},
+          Plaquetas: {},
+          GrupoSanguineo: {},
+          FactorRH: {},
+          TiempoProtrombina: {},
+          TiempoTromboplastina: {},
+          INR: {},
+          Glucosa: {},
+          Urea: {},
+          Creatinina: {},
+          Sodio: {},
+          Potasio: {},
+          Cloro: {},
+          VIH: {},
+          HepatitisB: {},
+          Sifilis: {},
+          Otros: {}
         }
       })
     };
@@ -85979,7 +85979,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     handleCuenta: function handleCuenta(data) {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var _data$Laboratorio$Hem, _data$Laboratorio$Hem2, _data$Laboratorio$Pla, _data$Laboratorio$Gru, _data$Laboratorio$Fac, _data$Laboratorio$Tie, _data$Laboratorio$Tie2, _data$Laboratorio$INR, _data$Laboratorio$Glu, _data$Laboratorio$Ure, _data$Laboratorio$Cre, _data$Laboratorio$Sod, _data$Laboratorio$Pot, _data$Laboratorio$Clo, _data$Laboratorio$VIH, _data$Laboratorio$Hep, _data$Laboratorio$Sif, _data$Laboratorio$Otr;
+        var _data$Laboratorio$Hem, _data$Laboratorio$Hem2, _data$Laboratorio$Pla, _data$Laboratorio$Gru, _data$Laboratorio$Fac, _data$Laboratorio$Tie, _data$Laboratorio$Tie2, _data$Laboratorio$INR, _data$Laboratorio$Glu, _data$Laboratorio$Ure, _data$Laboratorio$Cre, _data$Laboratorio$Sod, _data$Laboratorio$Pot, _data$Laboratorio$Clo, _data$Laboratorio$VIH, _data$Laboratorio$Hep, _data$Laboratorio$Sif;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
@@ -86022,8 +86022,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this3.form.Laboratorio.VIH = (_data$Laboratorio$VIH = data.Laboratorio.VIH) !== null && _data$Laboratorio$VIH !== void 0 ? _data$Laboratorio$VIH : null;
               _this3.form.Laboratorio.HepatitisB = (_data$Laboratorio$Hep = data.Laboratorio.HepatitisB) !== null && _data$Laboratorio$Hep !== void 0 ? _data$Laboratorio$Hep : null;
               _this3.form.Laboratorio.Sifilis = (_data$Laboratorio$Sif = data.Laboratorio.Sifilis) !== null && _data$Laboratorio$Sif !== void 0 ? _data$Laboratorio$Sif : null;
-              _this3.form.Laboratorio.Otros = (_data$Laboratorio$Otr = data.Laboratorio.Otros) !== null && _data$Laboratorio$Otr !== void 0 ? _data$Laboratorio$Otr : null;
-            case 40:
+              //this.form.Laboratorio.Otros = data.Laboratorio.Otros ?? null;
+            case 39:
             case "end":
               return _context3.stop();
           }
@@ -86378,24 +86378,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           Otros: null
         },
         Laboratorio: {
-          Hemoglobina: null,
-          Hematocrito: null,
-          Plaquetas: null,
-          GrupoSanguineo: null,
-          FactorRH: null,
-          TiempoProtrombina: null,
-          TiempoTromboplastina: null,
-          INR: null,
-          Glucosa: null,
-          Urea: null,
-          Creatinina: null,
-          Sodio: null,
-          Potasio: null,
-          Cloro: null,
-          VIH: null,
-          HepatitisB: null,
-          Sifilis: null,
-          Otros: null
+          Hemoglobina: {},
+          Hematocrito: {},
+          Plaquetas: {},
+          GrupoSanguineo: {},
+          FactorRH: {},
+          TiempoProtrombina: {},
+          TiempoTromboplastina: {},
+          INR: {},
+          Glucosa: {},
+          Urea: {},
+          Creatinina: {},
+          Sodio: {},
+          Potasio: {},
+          Cloro: {},
+          VIH: {},
+          HepatitisB: {},
+          Sifilis: {},
+          Otros: {}
         }
       })
     };
@@ -86551,7 +86551,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     handleCuenta: function handleCuenta(data) {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var _data$Laboratorio$Hem, _data$Laboratorio$Hem2, _data$Laboratorio$Pla, _data$Laboratorio$Gru, _data$Laboratorio$Fac, _data$Laboratorio$Tie, _data$Laboratorio$Tie2, _data$Laboratorio$INR, _data$Laboratorio$Glu, _data$Laboratorio$Ure, _data$Laboratorio$Cre, _data$Laboratorio$Sod, _data$Laboratorio$Pot, _data$Laboratorio$Clo, _data$Laboratorio$VIH, _data$Laboratorio$Hep, _data$Laboratorio$Sif, _data$Laboratorio$Otr;
+        var _data$Laboratorio$Hem, _data$Laboratorio$Hem2, _data$Laboratorio$Pla, _data$Laboratorio$Gru, _data$Laboratorio$Fac, _data$Laboratorio$Tie, _data$Laboratorio$Tie2, _data$Laboratorio$INR, _data$Laboratorio$Glu, _data$Laboratorio$Ure, _data$Laboratorio$Cre, _data$Laboratorio$Sod, _data$Laboratorio$Pot, _data$Laboratorio$Clo, _data$Laboratorio$VIH, _data$Laboratorio$Hep, _data$Laboratorio$Sif;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
@@ -86594,8 +86594,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this3.form.Laboratorio.VIH = (_data$Laboratorio$VIH = data.Laboratorio.VIH) !== null && _data$Laboratorio$VIH !== void 0 ? _data$Laboratorio$VIH : null;
               _this3.form.Laboratorio.HepatitisB = (_data$Laboratorio$Hep = data.Laboratorio.HepatitisB) !== null && _data$Laboratorio$Hep !== void 0 ? _data$Laboratorio$Hep : null;
               _this3.form.Laboratorio.Sifilis = (_data$Laboratorio$Sif = data.Laboratorio.Sifilis) !== null && _data$Laboratorio$Sif !== void 0 ? _data$Laboratorio$Sif : null;
-              _this3.form.Laboratorio.Otros = (_data$Laboratorio$Otr = data.Laboratorio.Otros) !== null && _data$Laboratorio$Otr !== void 0 ? _data$Laboratorio$Otr : null;
-            case 40:
+              //this.form.Laboratorio.Otros = data.Laboratorio.Otros ?? null;
+            case 39:
             case "end":
               return _context3.stop();
           }
@@ -87514,24 +87514,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           Otros: null
         },
         Laboratorio: {
-          Hemoglobina: null,
-          Hematocrito: null,
-          Plaquetas: null,
-          GrupoSanguineo: null,
-          FactorRH: null,
-          TiempoProtrombina: null,
-          TiempoTromboplastina: null,
-          INR: null,
-          Glucosa: null,
-          Urea: null,
-          Creatinina: null,
-          Sodio: null,
-          Potasio: null,
-          Cloro: null,
-          VIH: null,
-          HepatitisB: null,
-          Sifilis: null,
-          Otros: null
+          Hemoglobina: {},
+          Hematocrito: {},
+          Plaquetas: {},
+          GrupoSanguineo: {},
+          FactorRH: {},
+          TiempoProtrombina: {},
+          TiempoTromboplastina: {},
+          INR: {},
+          Glucosa: {},
+          Urea: {},
+          Creatinina: {},
+          Sodio: {},
+          Potasio: {},
+          Cloro: {},
+          VIH: {},
+          HepatitisB: {},
+          Sifilis: {},
+          Otros: {}
         }
       })
     };
@@ -87687,7 +87687,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     handleCuenta: function handleCuenta(data) {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var _data$Laboratorio$Hem, _data$Laboratorio$Hem2, _data$Laboratorio$Pla, _data$Laboratorio$Gru, _data$Laboratorio$Fac, _data$Laboratorio$Tie, _data$Laboratorio$Tie2, _data$Laboratorio$INR, _data$Laboratorio$Glu, _data$Laboratorio$Ure, _data$Laboratorio$Cre, _data$Laboratorio$Sod, _data$Laboratorio$Pot, _data$Laboratorio$Clo, _data$Laboratorio$VIH, _data$Laboratorio$Hep, _data$Laboratorio$Sif, _data$Laboratorio$Otr;
+        var _data$Laboratorio$Hem, _data$Laboratorio$Hem2, _data$Laboratorio$Pla, _data$Laboratorio$Gru, _data$Laboratorio$Fac, _data$Laboratorio$Tie, _data$Laboratorio$Tie2, _data$Laboratorio$INR, _data$Laboratorio$Glu, _data$Laboratorio$Ure, _data$Laboratorio$Cre, _data$Laboratorio$Sod, _data$Laboratorio$Pot, _data$Laboratorio$Clo, _data$Laboratorio$VIH, _data$Laboratorio$Hep, _data$Laboratorio$Sif;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
@@ -87730,8 +87730,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this3.form.Laboratorio.VIH = (_data$Laboratorio$VIH = data.Laboratorio.VIH) !== null && _data$Laboratorio$VIH !== void 0 ? _data$Laboratorio$VIH : null;
               _this3.form.Laboratorio.HepatitisB = (_data$Laboratorio$Hep = data.Laboratorio.HepatitisB) !== null && _data$Laboratorio$Hep !== void 0 ? _data$Laboratorio$Hep : null;
               _this3.form.Laboratorio.Sifilis = (_data$Laboratorio$Sif = data.Laboratorio.Sifilis) !== null && _data$Laboratorio$Sif !== void 0 ? _data$Laboratorio$Sif : null;
-              _this3.form.Laboratorio.Otros = (_data$Laboratorio$Otr = data.Laboratorio.Otros) !== null && _data$Laboratorio$Otr !== void 0 ? _data$Laboratorio$Otr : null;
-            case 40:
+              //this.form.Laboratorio.Otros = data.Laboratorio.Otros ?? null;
+            case 39:
             case "end":
               return _context3.stop();
           }
@@ -166867,7 +166867,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: "Id",
         value: "IdPruebaPlantilla"
       }, {
-        text: "CodigoInterno",
+        text: "CodigoCPMS",
         value: "CodigoInterno"
       }, {
         text: "Descripción",
@@ -169919,22 +169919,25 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {},
   data: function data() {
     return {
+      icon: "mdi-label",
+      textTag: "ATENCIONES DIARIAS",
       donwload: false,
-      apiResource: "laboratorio/reports/atenciones",
+      apiResource: "/laboratorio/reports/atenciones",
       headers: [],
-      filters: {
-        period: "between_dates",
-        date_start: Moment().startOf("month").format("YYYY-MM-DD"),
-        time_start: null,
-        date_end: Moment().format("YYYY-MM-DD"),
-        time_end: null,
-        month_start: Moment().format("YYYY-MM"),
-        month_end: Moment().format("YYYY-MM")
-      }
+      filters: new Form({
+        fechaInicio: Moment().startOf("month").format("YYYY-MM-DD"),
+        fechaFin: Moment().format("YYYY-MM-DD")
+      })
     };
   },
   mounted: function mounted() {
@@ -170026,8 +170029,20 @@ __webpack_require__.r(__webpack_exports__);
     }];
   },
   methods: {
-    print: function print(orden) {
-      window.open("/".concat(this.apiResource, "/print/").concat(orden.id), "_blank");
+    getData: function getData() {
+      var _this = this;
+      var reset = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+      this.$nextTick(function () {
+        _this.$refs.dataTable.getRecords(reset);
+      });
+    },
+    print: function print() {
+      var type = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'pdf';
+      var params = _objectSpread(_objectSpread({}, this.filters.data()), {}, {
+        type: type
+      });
+      params = QueryString.stringify(params);
+      window.open("".concat(this.apiResource, "/export/?").concat(params), "_blank");
     },
     clearPaciente: function clearPaciente() {
       this.paciente.clear();
@@ -229527,7 +229542,7 @@ var render = function render() {
     }
   }, [_c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229536,22 +229551,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "Hb",
+      hint: _vm.form.Laboratorio.Hemoglobina.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Hemoglobina"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Hemoglobina"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Hemoglobina,
+      value: _vm.form.Laboratorio.Hemoglobina.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Hemoglobina", $$v);
+        _vm.$set(_vm.form.Laboratorio.Hemoglobina, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Hemoglobina"
+      expression: "form.Laboratorio.Hemoglobina.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229560,22 +229576,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "Htto",
+      hint: _vm.form.Laboratorio.Hematocrito.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Hematocrito"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Hematocrito"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Hematocrito,
+      value: _vm.form.Laboratorio.Hematocrito.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Hematocrito", $$v);
+        _vm.$set(_vm.form.Laboratorio.Hematocrito, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Hematocrito"
+      expression: "form.Laboratorio.Hematocrito.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229584,22 +229601,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "Plaq",
+      hint: _vm.form.Laboratorio.Plaquetas.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Plaquetas"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Plaquetas"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Plaquetas,
+      value: _vm.form.Laboratorio.Plaquetas.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Plaquetas", $$v);
+        _vm.$set(_vm.form.Laboratorio.Plaquetas, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Plaquetas"
+      expression: "form.Laboratorio.Plaquetas.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229608,22 +229626,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "GS",
+      hint: _vm.form.Laboratorio.GrupoSanguineo.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.GrupoSanguineo"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.GrupoSanguineo"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.GrupoSanguineo,
+      value: _vm.form.Laboratorio.GrupoSanguineo.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "GrupoSanguineo", $$v);
+        _vm.$set(_vm.form.Laboratorio.GrupoSanguineo, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.GrupoSanguineo"
+      expression: "form.Laboratorio.GrupoSanguineo.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229632,18 +229651,19 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "RH",
+      hint: _vm.form.Laboratorio.FactorRH.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.FactorRH"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.FactorRH"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.FactorRH,
+      value: _vm.form.Laboratorio.FactorRH.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "FactorRH", $$v);
+        _vm.$set(_vm.form.Laboratorio.FactorRH, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.FactorRH"
+      expression: "form.Laboratorio.FactorRH.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -229656,18 +229676,19 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "TP",
+      hint: _vm.form.Laboratorio.TiempoProtrombina.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.TiempoProtrombina"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.TiempoProtrombina"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.TiempoProtrombina,
+      value: _vm.form.Laboratorio.TiempoProtrombina.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "TiempoProtrombina", $$v);
+        _vm.$set(_vm.form.Laboratorio.TiempoProtrombina, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.TiempoProtrombina"
+      expression: "form.Laboratorio.TiempoProtrombina.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -229680,22 +229701,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "TTPA",
+      hint: _vm.form.Laboratorio.TiempoTromboplastina.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.TiempoTromboplastina"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.TiempoTromboplastina"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.TiempoTromboplastina,
+      value: _vm.form.Laboratorio.TiempoTromboplastina.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "TiempoTromboplastina", $$v);
+        _vm.$set(_vm.form.Laboratorio.TiempoTromboplastina, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.TiempoTromboplastina"
+      expression: "form.Laboratorio.TiempoTromboplastina.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229704,18 +229726,19 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "INR",
+      hint: _vm.form.Laboratorio.INR.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.INR"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.INR"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.INR,
+      value: _vm.form.Laboratorio.INR.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "INR", $$v);
+        _vm.$set(_vm.form.Laboratorio.INR, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.INR"
+      expression: "form.Laboratorio.INR.Resultado"
     }
   })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -229728,7 +229751,7 @@ var render = function render() {
     }
   }, [_c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229737,22 +229760,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "Glucosa",
+      hint: _vm.form.Laboratorio.Glucosa.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Glucosa"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Glucosa"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Glucosa,
+      value: _vm.form.Laboratorio.Glucosa.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Glucosa", $$v);
+        _vm.$set(_vm.form.Laboratorio.Glucosa, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Glucosa"
+      expression: "form.Laboratorio.Glucosa.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229760,19 +229784,20 @@ var render = function render() {
       dense: "",
       outlined: "",
       rows: "1",
-      label: "Úrea",
+      label: "Urea",
+      hint: _vm.form.Laboratorio.Urea.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Urea"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Urea"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Urea,
+      value: _vm.form.Laboratorio.Urea.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Urea", $$v);
+        _vm.$set(_vm.form.Laboratorio.Urea, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Urea"
+      expression: "form.Laboratorio.Urea.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -229785,22 +229810,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "Creatinina",
+      hint: _vm.form.Laboratorio.Creatinina.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Creatinina"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Creatinina"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Creatinina,
+      value: _vm.form.Laboratorio.Creatinina.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Creatinina", $$v);
+        _vm.$set(_vm.form.Laboratorio.Creatinina, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Creatinina"
+      expression: "form.Laboratorio.Creatinina.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229809,22 +229835,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "Sodio",
+      hint: _vm.form.Laboratorio.Sodio.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Sodio"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Sodio"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Sodio,
+      value: _vm.form.Laboratorio.Sodio.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Sodio", $$v);
+        _vm.$set(_vm.form.Laboratorio.Sodio, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Sodio"
+      expression: "form.Laboratorio.Sodio.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229833,22 +229860,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "Potasio",
+      hint: _vm.form.Laboratorio.Potasio.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Potasio"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Potasio"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Potasio,
+      value: _vm.form.Laboratorio.Potasio.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Potasio", $$v);
+        _vm.$set(_vm.form.Laboratorio.Potasio, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Potasio"
+      expression: "form.Laboratorio.Potasio.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229857,22 +229885,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "Cloro",
+      hint: _vm.form.Laboratorio.Cloro.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Cloro"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Cloro"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Cloro,
+      value: _vm.form.Laboratorio.Cloro.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Cloro", $$v);
+        _vm.$set(_vm.form.Laboratorio.Cloro, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Cloro"
+      expression: "form.Laboratorio.Cloro.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229881,22 +229910,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "VIH",
+      hint: _vm.form.Laboratorio.VIH.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.VIH"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.VIH"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.VIH,
+      value: _vm.form.Laboratorio.VIH.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "VIH", $$v);
+        _vm.$set(_vm.form.Laboratorio.VIH, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.VIH"
+      expression: "form.Laboratorio.VIH.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229905,22 +229935,23 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "AgHVB",
+      hint: _vm.form.Laboratorio.HepatitisB.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.HepatitisB"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.HepatitisB"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.HepatitisB,
+      value: _vm.form.Laboratorio.HepatitisB.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "HepatitisB", $$v);
+        _vm.$set(_vm.form.Laboratorio.HepatitisB, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.HepatitisB"
+      expression: "form.Laboratorio.HepatitisB.Resultado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
+      cols: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -229929,18 +229960,19 @@ var render = function render() {
       outlined: "",
       rows: "1",
       label: "VDRL",
+      hint: _vm.form.Laboratorio.Sifilis.FechaCreacion,
+      "persistent-hint": "",
       "hide-details": "auto",
       error: _vm.form.errors.has("Laboratorio.Sifilis"),
-      clearable: "",
       "error-messages": _vm.form.errors.get("Laboratorio.Sifilis"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.Laboratorio.Sifilis,
+      value: _vm.form.Laboratorio.Sifilis.Resultado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form.Laboratorio, "Sifilis", $$v);
+        _vm.$set(_vm.form.Laboratorio.Sifilis, "Resultado", $$v);
       },
-      expression: "form.Laboratorio.Sifilis"
+      expression: "form.Laboratorio.Sifilis.Resultado"
     }
   })], 1)], 1)], 1)], 1)], 1)], 1);
 };
@@ -327930,7 +327962,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "Codigo Interno",
+            label: "Codigo CPMS",
             "hide-details": "auto",
             loading: _vm.form.busy,
             "error-messages": _vm.form.errors.get("CodigoInterno"),
@@ -331773,99 +331805,131 @@ var render = function render() {
     attrs: {
       elevation: "0"
     }
-  }, [_c("v-card-title", [_c("c-basic-filters", {
+  }, [_c("v-card-title", [_c("CDataFilter", {
     attrs: {
-      form: _vm.filters,
-      resource: _vm.apiResource,
-      donwload: _vm.donwload,
-      pdf: false,
-      create: ""
+      filter: "",
+      iconTag: _vm.icon,
+      textTag: _vm.textTag,
+      crud: ""
     },
     on: {
-      "update:form": function updateForm($event) {
-        _vm.filters = $event;
-      },
-      "update:donwload": function updateDonwload($event) {
-        _vm.donwload = $event;
-      },
-      clicked: function clicked($event) {
-        return _vm.$refs.dataRef.getRecordsByFilter();
-      },
-      crudClicked: function crudClicked($event) {
-        return _vm.$refs.frmRef.openForm($event);
+      "click:search": function clickSearch($event) {
+        return _vm.getData();
       }
     },
     scopedSlots: _vm._u([{
-      key: "title",
+      key: "crud",
       fn: function fn() {
-        return [_vm._v(" ATENCIONES DIARIAS ")];
+        return [_c("v-col", {
+          attrs: {
+            cols: "auto"
+          }
+        }, [_c("v-spacer"), _vm._v(" "), _c("v-tooltip", {
+          attrs: {
+            bottom: ""
+          },
+          scopedSlots: _vm._u([{
+            key: "activator",
+            fn: function fn(_ref) {
+              var on = _ref.on,
+                attrs = _ref.attrs;
+              return [_c("v-btn", _vm._g(_vm._b({
+                attrs: {
+                  color: "#107D42",
+                  small: "",
+                  fab: "",
+                  dark: "",
+                  loading: _vm.filters.busy
+                },
+                on: {
+                  click: function click($event) {
+                    return _vm.print("excel");
+                  }
+                }
+              }, "v-btn", attrs, false), on), [_c("v-icon", [_vm._v("mdi-microsoft-excel")])], 1)];
+            }
+          }])
+        }, [_vm._v(" "), _c("span", [_vm._v("EXPORTAR EXCEL")])])], 1)];
+      },
+      proxy: true
+    }, {
+      key: "body.append",
+      fn: function fn() {
+        return [_c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "3"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Fecha Inicio",
+            type: "date",
+            "hide-details": "",
+            dense: "",
+            outlined: "",
+            clearable: ""
+          },
+          on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.filters.fechaInicio,
+            callback: function callback($$v) {
+              _vm.$set(_vm.filters, "fechaInicio", $$v);
+            },
+            expression: "filters.fechaInicio"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "3"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Fecha Fin",
+            type: "date",
+            "hide-details": "",
+            dense: "",
+            outlined: "",
+            clearable: ""
+          },
+          on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.filters.fechaFin,
+            callback: function callback($$v) {
+              _vm.$set(_vm.filters, "fechaFin", $$v);
+            },
+            expression: "filters.fechaFin"
+          }
+        })], 1)];
       },
       proxy: true
     }])
   })], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "py-1"
-  }, [_c("c-simple-data-table", {
-    ref: "dataRef",
+  }, [_c("CDataTable", {
+    ref: "dataTable",
     attrs: {
       apiResource: _vm.apiResource,
       headers: _vm.headers,
-      filters: _vm.filters,
-      donwload: _vm.donwload,
-      height: "60vh"
-    },
-    on: {
-      "update:donwload": function updateDonwload($event) {
-        _vm.donwload = $event;
-      }
-    },
-    scopedSlots: _vm._u([{
-      key: "actions",
-      fn: function fn(_ref) {
-        var item = _ref.item;
-        return [_c("v-menu", {
-          attrs: {
-            bottom: "",
-            "offset-y": ""
-          },
-          scopedSlots: _vm._u([{
-            key: "activator",
-            fn: function fn(_ref2) {
-              var on = _ref2.on,
-                attrs = _ref2.attrs;
-              return [_c("v-btn", _vm._g(_vm._b({
-                staticClass: "ma-0",
-                attrs: {
-                  color: "primary",
-                  "x-small": ""
-                }
-              }, "v-btn", attrs, false), on), [_vm._v("\n              ACCIONES\n              "), _c("v-icon", {
-                attrs: {
-                  right: ""
-                }
-              }, [_vm._v("\n                mdi-arrow-down-drop-circle-outline\n              ")])], 1)];
-            }
-          }], null, true)
-        }, [_vm._v(" "), _c("v-list", {
-          attrs: {
-            dense: ""
-          }
-        }, [_c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.print(item);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "success--text"
-        }, [_c("v-icon", {
-          attrs: {
-            left: "",
-            "x-small": "",
-            color: "success"
-          }
-        }, [_vm._v(" mdi-printer ")]), _vm._v("\n                GENERAR ORDEN\n              ")], 1)], 1)], 1)], 1)];
-      }
-    }])
+      autoSearch: "",
+      queryActions: "",
+      filters: _vm.filters
+    }
   })], 1)], 1);
 };
 var staticRenderFns = [];
@@ -631659,15 +631723,15 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "ID_LabProduccion",
     color: ""
-  }
-  // {
-  //     icon: "mdi-file-document",
-  //     title: "Atenciones Diarias",
-  //     to: { name: "lb.reportes.atencion.diaria" },
-  //     clave: "ID_LabProduccion",
-  //     color: "",
-  // },
-  ]
+  }, {
+    icon: "mdi-file-document",
+    title: "Atenciones Diarias",
+    to: {
+      name: "lb.reportes.atencion.diaria"
+    },
+    clave: "ID_LabProduccion",
+    color: ""
+  }]
 });
 
 /***/ }),
