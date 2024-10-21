@@ -220,53 +220,39 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function getMetaCitaReporte($request)
-    {
-        // $prograCallback = function ($query) use ($request) {
-        //     $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-        //         ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-        // };
 
-        $data['especialidades'] = Especialidad::whereHas('programacionesMedicas')
-            ->with(['programacionesMedicas' ])
-            ->orderBy('Nombre', 'ASC')
-            ->get(['IdEspecialidad', 'Nombre'])
-            ->transform(function ($especialidad) {
-                return [
-                    'value' => $especialidad->IdEspecialidad,
-                    'text' => $especialidad->Nombre,
-                    'IdMedicos' => array_values($especialidad->programacionesMedicas->pluck('IdMedico')->unique()->toArray()),
-                ];
-            });
+            public function getMetaCitaReporte($request)
+        {
+            // Obtenemos la especialidad seleccionada
+            $especialidad = Especialidad::with(['medicos.empleado', 'servicios'])
+                ->findOrFail($request->IdEspecialidad);  // Busca la especialidad por el ID proporcionado
 
-        $data['servicios'] = Servicio::whereHas('Programaciones')
-            ->with(['Programaciones' ])
-            ->orderBy('Nombre', 'ASC')
-            ->get(['IdServicio', 'IdEspecialidad', 'Nombre'])
-            ->transform(function ($servicio) {
-                $temp = $servicio->Programaciones;
-                return [
-                    'IdServicio' => $servicio->IdServicio,
-                    'IdEspecialidad' => $servicio->IdEspecialidad,
-                    'Nombre' => $servicio->Nombre,
-                    'IdMedicos' => array_values($temp->pluck('IdMedico')->unique()->toArray()),
-                ];
-            });
-
-        $data['medicos'] = Medico::whereHas('programacionesMedicas')
-            ->with(['Empleado', 'Servicios'])
-            ->get()
-            ->transform(function ($medico) {
+            // Formateamos los médicos asociados a la especialidad
+            $medicos = $especialidad->medicos->map(function ($medico) {
                 return [
                     'IdMedico' => $medico->IdMedico,
                     'IdEmpleado' => $medico->IdEmpleado,
                     'ApellidosNombres' => $medico->empleado->ApellidosNombres,
-                    'IdServicios' => array_values($medico->servicios->pluck('IdServicio')->unique()->toArray()),
                 ];
             });
 
-        return response()->json(['data' => $data]);
-    }
+            // Formateamos los servicios asociados a la especialidad
+            $servicios = $especialidad->servicios->map(function ($servicio) {
+                return [
+                    'IdServicio' => $servicio->IdServicio,
+                    'Nombre' => $servicio->Nombre,
+                ];
+            });
+
+            // Devolvemos la respuesta en formato JSON con los médicos y servicios
+            return response()->json([
+                'medicos' => $medicos,      // Lista de médicos
+                'servicios' => $servicios   // Lista de servicios
+            ]);
+        }
+
+
+
 
 
 
