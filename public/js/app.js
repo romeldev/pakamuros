@@ -128210,9 +128210,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       itemsPerPage: 10,
       apiResource: '/enfermeria/atenciones',
       form: new Form({
-        Fecha: this.$moment().format('YYYY-MM-DD'),
-        // Fecha: null,
+        // Fecha: this.$moment().format('YYYY-MM-DD'),
+        Fecha: null,
         BuscarPor: 'NroCuenta',
+        SoloSinEgreso: '1',
         BuscarTexto: null,
         IdServicio: null,
         page: 1
@@ -128932,8 +128933,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         message: null
       }),
       meta: {
-        ParametrosIngreso: [],
-        ParametrosEgreso: []
+        //ParametrosIngreso: [],
+        //ParametrosEgreso: [],
+        Turnos: []
       },
       tab: 0,
       info: false
@@ -128950,6 +128952,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return this.detalleEgreso.reduce(function (acc, item) {
         return acc + parseFloat(item.Total);
       }, 0);
+    },
+    totalBalance: function totalBalance() {
+      return (this.totalI - this.totalE).toFixed(2);
+    },
+    paciente: function paciente() {
+      return this.Atencion.Paciente;
     }
   },
   methods: {
@@ -128961,6 +128969,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context.prev = _context.next) {
             case 0:
               action = _ref.action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
+              if (!_this.loadedMeta) _this.getMeta();
               _this.form.reset();
               _this.info = false;
               _this.$set(_this, 'detalleIngreso', []);
@@ -128969,15 +128978,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this.balance = item;
               _this.action = action;
               if (!(action != 'create')) {
-                _context.next = 12;
+                _context.next = 13;
                 break;
               }
               _this.form.fill(item);
-              _context.next = 12;
+              _context.next = 13;
               return _this.getData();
-            case 12:
-              _this.info = true;
             case 13:
+              _this.info = true;
+            case 14:
             case "end":
               return _context.stop();
           }
@@ -128995,7 +129004,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this2.loading = true;
+              _this2.loadingMeta = true;
               params = {
                 service: 'getMetaBalanceHidrico'
               };
@@ -129016,7 +129025,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this2.$toast('error', _context2.t0.message);
             case 14:
               _context2.prev = 14;
-              _this2.loading = false;
+              _this2.loadingMeta = false;
               return _context2.finish(14);
             case 17:
             case "end":
@@ -129129,29 +129138,30 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _yield$_this5$form$po = _context5.sent;
               data = _yield$_this5$form$po.data;
               _this5.balance = data.data;
+              _this5.form.Sc = data.data.Sc.toFixed(2);
               _this5.$emit("submited", {
                 action: 'create',
                 item: data.data
               });
               _this5.action = 'edit';
               _this5.$toast('success', 'Balance aperturado');
-              _context5.next = 16;
+              _context5.next = 17;
               break;
-            case 13:
-              _context5.prev = 13;
+            case 14:
+              _context5.prev = 14;
               _context5.t0 = _context5["catch"](0);
               if (_context5.t0.response && _context5.t0.response.status != 422) {
                 _this5.$toast("error", _context5.t0.message);
               }
-            case 16:
-              _context5.prev = 16;
+            case 17:
+              _context5.prev = 17;
               _this5.saving = false;
-              return _context5.finish(16);
-            case 19:
+              return _context5.finish(17);
+            case 20:
             case "end":
               return _context5.stop();
           }
-        }, _callee5, null, [[0, 13, 16, 19]]);
+        }, _callee5, null, [[0, 14, 17, 20]]);
       }))();
     },
     confirmar: function confirmar() {
@@ -129381,6 +129391,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return [];
       }
     },
+    turnos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
     action: {
       type: String
     }
@@ -129561,6 +129577,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee2, null, [[0, 9, 13, 15]]);
       }))();
+    },
+    colorTurno: function colorTurno(codigo) {
+      var turno = this.turnos.find(function (turno) {
+        return turno.Codigo == codigo;
+      });
+      return turno.Color;
     }
   }
 });
@@ -129734,6 +129756,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return [];
       }
     },
+    turnos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
     action: {
       type: String
     }
@@ -129769,11 +129797,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }),
       turno: ['M', 'T', 'N'],
       historial: [],
-      style: 'd-inline-flex align-center'
+      style: 'd-inline-flex align-center',
+      oxidacion: null
     };
   },
   mounted: function mounted() {
     if (this.detalle.length > 0) this.poblarDatos(this.detalle);
+    if (this.existeIdParametro(16)) this.oxidacion = true;
   },
   watch: {
     detalle: function detalle(newVal) {
@@ -129914,6 +129944,79 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               return _context2.stop();
           }
         }, _callee2, null, [[0, 10, 14, 16]]);
+      }))();
+    },
+    colorTurno: function colorTurno(codigo) {
+      var turno = this.turnos.find(function (turno) {
+        return turno.Codigo == codigo;
+      });
+      return turno === null || turno === void 0 ? void 0 : turno.Color;
+    },
+    handleOxidacion: function handleOxidacion(IdParametro) {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var valor;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              console.log(_this6.oxidacion);
+              if (!_this6.oxidacion) {
+                _context3.next = 8;
+                break;
+              }
+              valor = _this6.balance.Peso * 5;
+              console.log('valor::' + valor);
+              _context3.next = 6;
+              return _this6.saveValor(valor, 'N', IdParametro);
+            case 6:
+              _context3.next = 10;
+              break;
+            case 8:
+              _context3.next = 10;
+              return _this6.detalleParametroDelete(IdParametro, _this6.balance.IdBalanceHidrico);
+            case 10:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3);
+      }))();
+    },
+    //detalleParametroDelete
+    detalleParametroDelete: function detalleParametroDelete(IdParametro, IdBalanceHidrico) {
+      var _this7 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var params, _yield$axios$get2, data;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              _context4.prev = 0;
+              params = {
+                IdParametro: IdParametro,
+                IdBalanceHidrico: IdBalanceHidrico
+              };
+              _context4.next = 4;
+              return axios.get("/enfermeria/balance-hidrico/detalle-parametro-delete", {
+                params: params
+              });
+            case 4:
+              _yield$axios$get2 = _context4.sent;
+              data = _yield$axios$get2.data;
+              //this.$emit('update:detalle', data.data, item.Tipo)
+              _this7.$emit('update:detalle', data.data, 'I');
+              _this7.dialog = false;
+              _this7.$toast('success', 'Registro eliminado');
+              _context4.next = 15;
+              break;
+            case 11:
+              _context4.prev = 11;
+              _context4.t0 = _context4["catch"](0);
+              console.error(_context4.t0.message);
+              _this7.$toast('error', 'Ocurrio un error al eliminar registro');
+            case 15:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4, null, [[0, 11]]);
       }))();
     }
   }
@@ -132996,11 +133099,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdNotaDiagnostico: null,
         IdNotaPlan: null,
         IdNota: null,
-        FechaRegistroInter: this.getTodayDate(),
-        FechaRegistroEvol: this.getTodayDate(),
+        //  FechaRegistroInter: this.getTodayDate(),
+        FechaRegistroInter: this.$moment().format('YYYY-MM-DD'),
+        // FechaRegistroEvol: this.getTodayDate(),
+        FechaRegistroEvol: this.$moment().format('YYYY-MM-DD'),
         HoraApertura: this.obtenghoraactual(),
-        horaintervencion: null,
-        horaevaluacion: null
+        horaintervencion: this.obtenghoraactual(),
+        horaevaluacion: this.obtenghoraactual()
+        // horaintervencion: null,
+        // horaevaluacion: null,
+
         // IdServicio: null,
       }),
 
@@ -282462,6 +282570,36 @@ var render = function render() {
       },
       expression: "form.BuscarTexto"
     }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "4"
+    }
+  }, [_c("v-switch", {
+    staticClass: "mt-1",
+    attrs: {
+      dense: "",
+      inset: "",
+      "true-value": "1",
+      "false-value": "0",
+      label: "SOLO SIN ALTA",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("SoloSinEgreso"),
+      "error-messages": _vm.form.errors.get("SoloSinEgreso")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.SoloSinEgreso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "SoloSinEgreso", $$v);
+      },
+      expression: "form.SoloSinEgreso"
+    }
   })], 1)], 1), _vm._v(" "), _c("v-data-table", {
     attrs: {
       headers: _vm.headers,
@@ -283369,7 +283507,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
 var render = function render() {
-  var _vm$balance, _vm$balance2, _vm$balance3;
+  var _vm$balance, _vm$balance2;
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-dialog", {
@@ -283400,7 +283538,14 @@ var render = function render() {
       small: "",
       color: "primary"
     }
-  }, [_vm._v("\n                " + _vm._s(_vm.balance.FechaApertura) + "\n            ")]) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v("\n                " + _vm._s(_vm.balance.FechaApertura) + "\n            ")]) : _vm._e(), _vm._v(" "), _vm.paciente.EsPediatrico || _vm.paciente.EsAdulto ? _c("v-chip", {
+    staticClass: "ma-2",
+    attrs: {
+      small: "",
+      color: "cyan",
+      "text-color": "white"
+    }
+  }, [_vm._v("\n                " + _vm._s(_vm.paciente.EsPediatrico ? "Paciente Pediátrico" : "Paciente Adulto") + "\n            ")]) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       icon: ""
     },
@@ -283416,7 +283561,7 @@ var render = function render() {
     attrs: {
       cols: "6"
     }
-  }, [_c("label", [_c("strong", [_vm._v("Paciente:")])]), _vm._v("\n                    " + _vm._s(_vm.Atencion.Paciente.ApellidosNombres) + "\n                    \n                ")]), _vm._v(" "), _c("v-col", {
+  }, [_c("label", [_c("strong", [_vm._v("Paciente:")])]), _vm._v("\n                    " + _vm._s(_vm.paciente.ApellidosNombres) + "\n                    \n                ")]), _vm._v(" "), _c("v-col", {
     staticClass: "pb-1",
     attrs: {
       cols: "6"
@@ -283449,7 +283594,7 @@ var render = function render() {
     attrs: {
       message: this.form.errors.get("message")
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _vm.paciente.EsPediatrico ? _c("v-col", {
     staticClass: "pt-0",
     attrs: {
       cols: "5"
@@ -283460,7 +283605,7 @@ var render = function render() {
       outlined: "",
       type: "number",
       label: "Superficie Corporal",
-      readonly: !!((_vm$balance3 = _vm.balance) !== null && _vm$balance3 !== void 0 && _vm$balance3.IdBalanceHidrico),
+      readonly: true,
       "hide-details": "auto",
       error: _vm.form.errors.has("Sc"),
       "error-messages": _vm.form.errors.get("Sc")
@@ -283472,7 +283617,7 @@ var render = function render() {
       },
       expression: "form.Sc"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
     staticClass: "pt-0",
     attrs: {
       cols: "2"
@@ -283515,6 +283660,7 @@ var render = function render() {
       detalle: _vm.detalleIngreso,
       IdAtencion: _vm.IdAtencion,
       balance: _vm.balance,
+      turnos: _vm.meta.Turnos,
       action: _vm.action
     },
     on: {
@@ -283531,6 +283677,7 @@ var render = function render() {
       detalle: _vm.detalleEgreso,
       IdAtencion: _vm.IdAtencion,
       balance: _vm.balance,
+      turnos: _vm.meta.Turnos,
       action: _vm.action
     },
     on: {
@@ -283541,7 +283688,7 @@ var render = function render() {
     }
   }) : _vm._e()], 1)], 1), _vm._v(" "), _vm.info ? _c("v-col", {
     staticClass: "text-center"
-  }, [_c("strong", [_vm._v("Balance: ")]), _vm._v(" " + _vm._s((_vm.totalI - _vm.totalE).toFixed(2)) + "\n                ")]) : _vm._e()] : _vm._e()], 2), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "edit" && _vm.info ? _c("v-btn", {
+  }, [_c("strong", [_vm._v("Balance: ")]), _vm._v(" "), _vm.totalBalance >= 0 ? _c("span", [_vm._v("+")]) : _vm._e(), _vm._v(_vm._s(_vm.totalBalance) + "\n                ")]) : _vm._e()] : _vm._e()], 2), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "edit" && _vm.info ? _c("v-btn", {
     attrs: {
       color: "primary",
       loading: _vm.saving
@@ -283766,7 +283913,10 @@ var render = function render() {
     }
   }, [_vm._v("DIURESIS")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.DIUR[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -283829,7 +283979,10 @@ var render = function render() {
     }
   }, [_vm._v("DEPOSICIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.DEP[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -283892,7 +284045,10 @@ var render = function render() {
     }
   }, [_vm._v("VÓMITO")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.VOM[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -283955,7 +284111,10 @@ var render = function render() {
     }
   }, [_vm._v("ASPIRACIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.ASP[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -284043,7 +284202,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.DRE01[index] ? _vm.style : ""
     }, [_vm.form2.DRE01 ? _c("v-edit-dialog", {
@@ -284125,7 +284287,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.DRE02[index] ? _vm.style : ""
     }, [_vm.form2.DRE02 ? _c("v-edit-dialog", {
@@ -284207,7 +284372,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.DRE03[index] ? _vm.style : ""
     }, [_vm.form2.DRE03 ? _c("v-edit-dialog", {
@@ -284289,7 +284457,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.DRE04[index] ? _vm.style : ""
     }, [_vm.form2.DRE04 ? _c("v-edit-dialog", {
@@ -284371,7 +284542,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.OE01[index] ? _vm.style : ""
     }, [_vm.form2.OE01 ? _c("v-edit-dialog", {
@@ -284453,7 +284627,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.OE02[index] ? _vm.style : ""
     }, [_vm.form2.OE02 ? _c("v-edit-dialog", {
@@ -284535,7 +284712,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.OE03[index] ? _vm.style : ""
     }, [_vm.form2.OE03 ? _c("v-edit-dialog", {
@@ -284595,7 +284775,10 @@ var render = function render() {
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE03)))])], 2), _vm._v(" "), _c("tr", [_vm._m(2), _vm._v(" "), _c("td", [_vm._v("Basales")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.BAS[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -284655,7 +284838,10 @@ var render = function render() {
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.BAS)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Fiebre/Febrícula")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.FIFE[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -284715,7 +284901,10 @@ var render = function render() {
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.FIFE)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Taquipnea")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.TAQP[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -284775,7 +284964,10 @@ var render = function render() {
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.TAQP)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("VM/Traqueotomía")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.VMTRAQ[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -284835,7 +285027,10 @@ var render = function render() {
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.VMTRAQ)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Sudoración/Diaforesis")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.DIAF[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -284894,7 +285089,19 @@ var render = function render() {
     staticClass: "text-center"
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DIAF)))])], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
-  }, [_vm._m(3), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$ = _vm.totalesTurno[0]) === null || _vm$totalesTurno$ === void 0 ? void 0 : _vm$totalesTurno$.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$2 = _vm.totalesTurno[1]) === null || _vm$totalesTurno$2 === void 0 ? void 0 : _vm$totalesTurno$2.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$3 = _vm.totalesTurno[2]) === null || _vm$totalesTurno$3 === void 0 ? void 0 : _vm$totalesTurno$3.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalEgreso = _vm.totalEgreso) === null || _vm$totalEgreso === void 0 ? void 0 : _vm$totalEgreso.toFixed(2)))])])])])]);
+  }, [_vm._m(3), _vm._v(" "), _c("td", {
+    style: {
+      color: _vm.colorTurno("M")
+    }
+  }, [_vm._v(_vm._s((_vm$totalesTurno$ = _vm.totalesTurno[0]) === null || _vm$totalesTurno$ === void 0 ? void 0 : _vm$totalesTurno$.toFixed(2)))]), _vm._v(" "), _c("td", {
+    style: {
+      color: _vm.colorTurno("T")
+    }
+  }, [_vm._v(_vm._s((_vm$totalesTurno$2 = _vm.totalesTurno[1]) === null || _vm$totalesTurno$2 === void 0 ? void 0 : _vm$totalesTurno$2.toFixed(2)))]), _vm._v(" "), _c("td", {
+    style: {
+      color: _vm.colorTurno("N")
+    }
+  }, [_vm._v(_vm._s((_vm$totalesTurno$3 = _vm.totalesTurno[2]) === null || _vm$totalesTurno$3 === void 0 ? void 0 : _vm$totalesTurno$3.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalEgreso = _vm.totalEgreso) === null || _vm$totalEgreso === void 0 ? void 0 : _vm$totalEgreso.toFixed(2)))])])])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -285118,7 +285325,10 @@ var render = function render() {
     }
   }, [_vm._v("DIETA")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.DIET[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -285181,7 +285391,10 @@ var render = function render() {
     }
   }, [_vm._v("HIDRATACIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.HIDR[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -285244,7 +285457,10 @@ var render = function render() {
     }
   }, [_vm._v("TRATAMIENTO")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.TRATVOE[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -285312,7 +285528,10 @@ var render = function render() {
   }, [_vm._v("Soluciones")]), _vm._v(" "), _c("td", [_vm._v("Cloruro de Sodio al 0.9%")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.NACL[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -285372,7 +285591,10 @@ var render = function render() {
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.NACL)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Dextrosa")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.DEXT[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -285454,7 +285676,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.SOL01[index] ? _vm.style : ""
     }, [_vm.form2.SOL01 ? _c("v-edit-dialog", {
@@ -285536,7 +285761,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.SOL02[index] ? _vm.style : ""
     }, [_vm.form2.SOL02 ? _c("v-edit-dialog", {
@@ -285618,7 +285846,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.SOL03[index] ? _vm.style : ""
     }, [_vm.form2.SOL03 ? _c("v-edit-dialog", {
@@ -285683,7 +285914,10 @@ var render = function render() {
   }, [_vm._v("Hemoderivados")]), _vm._v(" "), _c("td", [_vm._v("Paquete Globular")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.PG[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -285743,7 +285977,10 @@ var render = function render() {
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.PG)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Plasma Fresco Congelado")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.PFC[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -285825,7 +286062,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.HEM01[index] ? _vm.style : ""
     }, [_vm.form2.HEM01 ? _c("v-edit-dialog", {
@@ -285907,7 +286147,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.HEM02[index] ? _vm.style : ""
     }, [_vm.form2.HEM02 ? _c("v-edit-dialog", {
@@ -285989,7 +286232,10 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
-      staticClass: "text-center"
+      staticClass: "text-center",
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.HEM03[index] ? _vm.style : ""
     }, [_vm.form2.HEM03 ? _c("v-edit-dialog", {
@@ -286054,7 +286300,10 @@ var render = function render() {
     }
   }, [_vm._v("TRATAMIENTO")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.TRATVPA[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -286117,7 +286366,10 @@ var render = function render() {
     }
   }, [_vm._v("NUTRICIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      style: {
+        color: _vm.colorTurno(item)
+      }
     }, [_c("div", {
       "class": _vm.form.NUTR[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -286178,66 +286430,38 @@ var render = function render() {
     attrs: {
       colspan: "3"
     }
-  }, [_vm._v("AGUA DE OXIDACIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
-    return _c("td", {
-      key: index
-    }, [_c("div", {
-      "class": _vm.form.H2OX[index] ? _vm.style : ""
-    }, [_c("v-edit-dialog", {
-      attrs: {
-        "return-value": _vm.form.H2OX[index]
-      },
-      on: {
-        "update:returnValue": function updateReturnValue($event) {
-          return _vm.$set(_vm.form.H2OX, index, $event);
-        },
-        "update:return-value": function updateReturnValue($event) {
-          return _vm.$set(_vm.form.H2OX, index, $event);
-        },
-        save: function save($event) {
-          return _vm.saveValor(_vm.form.H2OX[index], item, 16);
-        }
-      },
-      scopedSlots: _vm._u([{
-        key: "input",
-        fn: function fn() {
-          return [_vm.action == "edit" ? _c("v-text-field", {
-            attrs: {
-              "single-line": "",
-              counter: "",
-              type: "Number"
-            },
-            model: {
-              value: _vm.form.H2OX[index],
-              callback: function callback($$v) {
-                _vm.$set(_vm.form.H2OX, index, $$v);
-              },
-              expression: "form.H2OX[index]"
-            }
-          }) : _vm._e()];
-        },
-        proxy: true
-      }], null, true)
-    }, [_c("span", {
-      staticClass: "fixed-width-span"
-    }, [_vm._v(_vm._s(_vm.form.H2OX[index]))])]), _vm._v(" "), _vm.form.H2OX[index] ? _c("v-btn", {
-      attrs: {
-        icon: "",
-        small: ""
-      },
-      on: {
-        click: function click($event) {
-          return _vm.getHistorial(16, item);
-        }
+  }, [_vm._v("AGUA DE OXIDACIÓN \n                        "), _c("v-switch", {
+    staticClass: "inline-switch",
+    attrs: {
+      "hide-details": "auto"
+    },
+    on: {
+      change: function change($event) {
+        return _vm.handleOxidacion(16);
       }
-    }, [_c("v-icon", {
-      attrs: {
-        small: ""
-      }
-    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.H2OX)))])], 2), _vm._v(" "), _c("tr", {
+    },
+    model: {
+      value: _vm.oxidacion,
+      callback: function callback($$v) {
+        _vm.oxidacion = $$v;
+      },
+      expression: "oxidacion"
+    }
+  })], 1), _vm._v(" "), _c("td"), _c("td"), _c("td"), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.H2OX)))])]), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
-  }, [_vm._m(2), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$ = _vm.totalesTurno[0]) === null || _vm$totalesTurno$ === void 0 ? void 0 : _vm$totalesTurno$.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$2 = _vm.totalesTurno[1]) === null || _vm$totalesTurno$2 === void 0 ? void 0 : _vm$totalesTurno$2.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$3 = _vm.totalesTurno[2]) === null || _vm$totalesTurno$3 === void 0 ? void 0 : _vm$totalesTurno$3.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalIngreso = _vm.totalIngreso) === null || _vm$totalIngreso === void 0 ? void 0 : _vm$totalIngreso.toFixed(2)))])])])])]);
+  }, [_vm._m(2), _vm._v(" "), _c("td", {
+    style: {
+      color: _vm.colorTurno("M")
+    }
+  }, [_vm._v(_vm._s((_vm$totalesTurno$ = _vm.totalesTurno[0]) === null || _vm$totalesTurno$ === void 0 ? void 0 : _vm$totalesTurno$.toFixed(2)))]), _vm._v(" "), _c("td", {
+    style: {
+      color: _vm.colorTurno("T")
+    }
+  }, [_vm._v(_vm._s((_vm$totalesTurno$2 = _vm.totalesTurno[1]) === null || _vm$totalesTurno$2 === void 0 ? void 0 : _vm$totalesTurno$2.toFixed(2)))]), _vm._v(" "), _c("td", {
+    style: {
+      color: _vm.colorTurno("N")
+    }
+  }, [_vm._v(_vm._s((_vm$totalesTurno$3 = _vm.totalesTurno[2]) === null || _vm$totalesTurno$3 === void 0 ? void 0 : _vm$totalesTurno$3.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalIngreso = _vm.totalIngreso) === null || _vm$totalIngreso === void 0 ? void 0 : _vm$totalIngreso.toFixed(2)))])])])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -409847,7 +410071,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.vertical-text[data-v-988f1860] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-988f1860] {\n    width: 12%;\n}\n.input-cell[data-v-988f1860] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-988f1860]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.bg-grey[data-v-988f1860] {\n    background: rgb(188, 188, 188);\n}\n\n", ""]);
+exports.push([module.i, "\n.vertical-text[data-v-988f1860] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-988f1860] {\n    width: 12%;\n}\n.input-cell[data-v-988f1860] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-988f1860]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.bg-grey[data-v-988f1860] {\n    background: rgb(188, 188, 188);\n}\n.inline-switch[data-v-988f1860] {\n    display: inline-flex;\n    align-items: center; \n    margin: 0px;\n    margin-left: 2px;\n    padding: 0px;\n}\n\n", ""]);
 
 // exports
 

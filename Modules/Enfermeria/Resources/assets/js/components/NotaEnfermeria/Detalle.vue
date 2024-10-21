@@ -586,11 +586,17 @@ export default {
                 IdNotaDiagnostico: null,
                 IdNotaPlan: null,
                 IdNota: null,
-                FechaRegistroInter: this.getTodayDate(),
-                FechaRegistroEvol: this.getTodayDate(),
+              //  FechaRegistroInter: this.getTodayDate(),
+                FechaRegistroInter: this.$moment().format('YYYY-MM-DD'),
+                // FechaRegistroEvol: this.getTodayDate(),
+                FechaRegistroEvol: this.$moment().format('YYYY-MM-DD'),
                 HoraApertura: this.obtenghoraactual(),
-                horaintervencion: null,
-                horaevaluacion: null,
+                
+                horaintervencion: this.obtenghoraactual(),
+                horaevaluacion: this.obtenghoraactual(),
+                // horaintervencion: null,
+                // horaevaluacion: null,
+
                 // IdServicio: null,
             }),
             fechaInvalida: false,
@@ -603,6 +609,7 @@ export default {
             DescripcionEvol: '',
             FechaRegistroInter: '',
             FechaRegistroEvol: '',
+               
 
             DescricionDiagList: [],
             DescripcionIntervList: [],
