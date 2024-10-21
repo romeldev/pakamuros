@@ -1,39 +1,48 @@
 <template>
-    <div class="container">
-        <div class="row">
+    <v-card>
+        <div class="row ma-1">
             <div class="col-12">
-                <v-row>
+                <v-row class="pb-4 pt-1">
                     <v-col cols="12" class="pb-0">
                         <h4>Reporte: Relación de camas en hospitalización</h4>
-                        <hr class="mb-1 pb-1">
-                        <fieldset class="border pl-2 pb-2">
+                        <v-divider class="mb-4"></v-divider>
+                        <fieldset class="pl-2 pb-2">
                             <legend class="w-auto">
-                                <label>Parámetros de búsqueda</label>
+                                <v-chip outlined label small>Parámetros de búsqueda</v-chip>
                             </legend>
 
 
-                            <input type="checkbox" v-model="totalServiciosCheckBox" id="labelTotalServicios">
-                            <label for="labelTotalServicios">Mostrar camas de todos los servicios</label>
+                            <v-row align="center">
+                                <v-col cols="12" sm="6" md="4" class="mt-1">
+                                    <input type="checkbox" v-model="totalServiciosCheckBox" id="labelTotalServicios">
+                                    <label for="labelTotalServicios">Mostrar camas de todos los servicios</label>
+                                </v-col>
 
-                            <v-autocomplete
-                                dense
-                                outlined
-                                v-model="servicioSeleccionado"
-                                :items="servicios"
-                                label="Seleccione servicio de análisis"
-                                item-value="IdServicio"
-                                item-text="DescripcionLarga"
-                                :disabled="totalServiciosCheckBox"
-                            ></v-autocomplete>
+                                <v-col cols="12" sm="6" md="4">
+                                    <v-autocomplete
+                                        dense outlined clearable hide-details
+                                        v-model="servicioSeleccionado"
+                                        :items="servicios"
+                                        label="Servicio de análisis"
+                                        item-value="IdServicio"
+                                        item-text="DescripcionLarga"
+                                        :disabled="totalServiciosCheckBox"
+                                    ></v-autocomplete>
+                                </v-col>
 
-                            <v-btn color="primary" class="d-block" @click="generarReporte">Generar reporte <v-icon>mdi-file-document</v-icon></v-btn>
+                                <v-col cols="12" sm="12" md="2">
+                                    <v-btn color="primary" block @click="generarReporte">
+                                        <v-icon>mdi-file-document</v-icon>Generar reporte
+                                    </v-btn>
+                                </v-col>
+                            </v-row>
 
                         </fieldset>
                     </v-col>
                 </v-row>
             </div>
         </div>
-    </div>
+    </v-card>
 </template>
 
 <script>

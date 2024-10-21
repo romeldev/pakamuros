@@ -27481,9 +27481,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _his_vue_vue_type_template_id_b891073a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./his.vue?vue&type=template&id=b891073a& */ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&");
+/* harmony import */ var _his_vue_vue_type_template_id_b891073a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./his.vue?vue&type=template&id=b891073a&scoped=true& */ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&scoped=true&");
 /* harmony import */ var _his_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./his.vue?vue&type=script&lang=js& */ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _his_vue_vue_type_style_index_0_id_b891073a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css& */ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -27491,13 +27493,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _his_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _his_vue_vue_type_template_id_b891073a___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _his_vue_vue_type_template_id_b891073a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _his_vue_vue_type_template_id_b891073a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _his_vue_vue_type_template_id_b891073a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "b891073a",
   null
   
 )
@@ -27523,19 +27525,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&":
-/*!***********************************************************************************************************!*\
-  !*** ./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a& ***!
-  \***********************************************************************************************************/
+/***/ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css&":
+/*!*************************************************************************************************************************************!*\
+  !*** ./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css& ***!
+  \*************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_style_index_0_id_b891073a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_style_index_0_id_b891073a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_style_index_0_id_b891073a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_style_index_0_id_b891073a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_style_index_0_id_b891073a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&scoped=true&":
+/*!***********************************************************************************************************************!*\
+  !*** ./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&scoped=true& ***!
+  \***********************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_template_id_b891073a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./his.vue?vue&type=template&id=b891073a& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_template_id_b891073a___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_template_id_b891073a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./his.vue?vue&type=template&id=b891073a&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_template_id_b891073a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_template_id_b891073a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_his_vue_vue_type_template_id_b891073a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -31200,7 +31218,9 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ReporteDiagnostico_vue_vue_type_template_id_3e63e471_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ReporteDiagnostico.vue?vue&type=template&id=3e63e471&scoped=true& */ "./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=template&id=3e63e471&scoped=true&");
 /* harmony import */ var _ReporteDiagnostico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ReporteDiagnostico.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _ReporteDiagnostico_vue_vue_type_style_index_0_id_3e63e471_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css& */ "./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -31208,7 +31228,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _ReporteDiagnostico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
   _ReporteDiagnostico_vue_vue_type_template_id_3e63e471_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
   _ReporteDiagnostico_vue_vue_type_template_id_3e63e471_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
@@ -31237,6 +31257,22 @@ component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Re
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteDiagnostico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ReporteDiagnostico.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteDiagnostico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css&":
+/*!***************************************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css& ***!
+  \***************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteDiagnostico_vue_vue_type_style_index_0_id_3e63e471_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteDiagnostico_vue_vue_type_style_index_0_id_3e63e471_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteDiagnostico_vue_vue_type_style_index_0_id_3e63e471_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteDiagnostico_vue_vue_type_style_index_0_id_3e63e471_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteDiagnostico_vue_vue_type_style_index_0_id_3e63e471_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
 
 /***/ }),
 
@@ -76756,7 +76792,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Paciente',
         value: 'ApellidosNombres'
       }, {
-        text: 'Documento Identidad',
+        text: 'N° Documento',
         value: 'DocIdentidad'
       }, {
         text: 'N° Historia Clínica',
@@ -115762,8 +115798,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     return {
       loading: false,
       icon: "mdi-file-document",
-      title: "ORDENES MÉDICAS - CE",
+      title: "ÓRDENES MÉDICAS - CE",
       apiResource: "/ce/atencion/ordenes-medicas/records",
+      isVisible: true,
+      //Controla la visibilidad
+
       form: new Form({
         IdMedico: null,
         BuscarPor: 'NroHistoria',
@@ -115777,40 +115816,51 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }),
       headers: [{
         text: "N° Cuenta",
-        value: "IdCuentaAtencion"
+        value: "IdCuentaAtencion",
+        align: "center"
       }, {
         text: "N° Archivo",
-        value: "NumeroArchivo"
+        value: "NumeroArchivo",
+        align: "center"
       }, {
         text: "N° Historia",
-        value: "NumeroHistoria"
+        value: "NumeroHistoria",
+        align: "center"
       }, {
         text: "Paciente",
-        value: "Paciente"
+        value: "Paciente",
+        align: "center"
       }, {
-        text: "ServicioIngreso",
-        value: "ServicioIngreso"
+        text: "Consultorio Ingreso",
+        value: "ServicioIngreso",
+        align: "center"
       }, {
-        text: "MedicoIngreso",
-        value: "MedicoIngreso"
+        text: "Médico Ingreso",
+        value: "MedicoIngreso",
+        align: "center"
       }, {
-        text: "FechaConsulta",
-        value: "FechaIngreso"
+        text: "Fecha Consulta",
+        value: "FechaIngreso",
+        align: "center"
       }, {
         text: "Interconsultas",
-        value: "Interconsultas"
+        value: "Interconsultas",
+        align: "center"
       }, {
         text: "Solicitudes",
-        value: "Recetas"
+        value: "Recetas",
+        align: "center"
       }, {
         text: "Destino",
-        value: "DestinoAtencion"
+        value: "DestinoAtencion",
+        align: "center"
       }, {
         text: "Observacion",
-        value: "Observaciones"
+        value: "Observaciones",
+        align: "center"
       }, {
-        text: "",
-        align: "end",
+        text: "Acciones",
+        align: "center",
         value: "actions",
         "with": "50px"
       }],
@@ -115851,6 +115901,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   })),
   methods: {
+    toggleVisibility: function toggleVisibility() {
+      this.isVisible = !this.isVisible; // Cambia la visibilidad
+    },
     getData: function getData() {
       var _arguments = arguments,
         _this = this;
@@ -123637,6 +123690,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       apiReport: "/emergencia/reporte/atencion-diagnostico",
       headers: [],
       pacientes: [],
+      isVisible: false,
+      //Controla la visibilidad
       form: new Form({
         filtroFecha: 'I',
         archivo: null,
@@ -123669,51 +123724,65 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: "E"
       }]
     }, "headers", [{
-      text: "Nro Cuenta",
-      value: "IdCuentaAtencion"
+      text: "N° Cuenta",
+      value: "IdCuentaAtencion",
+      align: 'center'
     }, {
-      text: "Nro Archivo",
-      value: "paciente.NroHistoriaClinica"
+      text: "N° Archivo",
+      value: "paciente.NroHistoriaClinica",
+      align: 'center'
     }, {
-      text: "Nro Historia",
-      value: "paciente.NroDocumento"
+      text: "N° Historia",
+      value: "paciente.NroDocumento",
+      align: 'center'
     }, {
       text: "Paciente",
-      value: "ApellidosNombre"
+      value: "ApellidosNombre",
+      align: 'center'
     }, {
       text: "Fuente Financiamiento",
-      value: "fuenteFinanciamiento.Descripcion"
+      value: "fuenteFinanciamiento.Descripcion",
+      align: 'center'
     }, {
       text: "Estado",
       value: "CuentaDescripcion",
       align: 'center'
     }, {
       text: "Fecha Ingreso",
-      value: "FechaIngreso"
+      value: "FechaIngreso",
+      align: 'center'
     }, {
-      text: "Servicio Ingreso",
-      value: "ServicioIngreso.Nombre"
+      text: "Consultorio Ingreso",
+      value: "ServicioIngreso.Nombre",
+      align: 'center'
     }, {
       text: "DX Ingreso",
-      value: "DXIngreso"
+      value: "DXIngreso",
+      align: 'center'
     }, {
       text: "Gravedad",
-      value: "Gravedad.Descripcion"
+      value: "Gravedad.Descripcion",
+      align: 'center'
     }, {
       text: "Fecha Egreso",
-      value: "FechaEgreso"
+      value: "FechaEgreso",
+      align: 'center'
     }, {
-      text: "Servicio Egreso",
-      value: "ServicioEgreso.Nombre"
+      text: "Consultorio Egreso",
+      value: "ServicioEgreso.Nombre",
+      align: 'center'
     }, {
       text: "DX Egreso",
-      value: "DXEgreso"
+      value: "DXEgreso",
+      align: 'center'
     }, {
       text: "Tipo Alta",
-      value: "TipoAlta.Descripcion"
+      value: "TipoAlta.Descripcion",
+      align: 'center'
     }, {
       text: "Condición Alta",
-      value: "CondicionAlta.Descripcion"
+      value: "CondicionAlta.Descripcion",
+      align: 'center'
     }]);
   },
   mounted: function mounted() {
@@ -123726,6 +123795,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     selected: function selected(pacienteId) {
       this.form.pacienteId = pacienteId;
       this.getData();
+    },
+    toggleVisibility: function toggleVisibility() {
+      this.isVisible = !this.isVisible; // Cambia la visibilidad
     },
     departamentoChange: function departamentoChange() {
       var _this = this;
@@ -125444,22 +125516,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       downloading: false,
       headers: [{
         value: 'index',
-        text: 'N°'
+        text: 'N°',
+        align: 'center'
       }, {
         value: 'Servicio',
-        text: 'Servicio'
+        text: 'Consultorio'
       }, {
         value: 'CamasTotales',
-        text: 'Camas',
-        align: 'right'
+        text: 'N° Camas',
+        align: 'center'
       }, {
         value: 'CamasOcupadas',
-        text: 'Ocupadas',
-        align: 'right'
+        text: 'Camas Ocupadas',
+        align: 'center'
       }, {
         value: 'CamasLibres',
-        text: 'Libres',
-        align: 'right'
+        text: 'Camas Libres',
+        align: 'center'
       }],
       form: new Form({
         // desdeFecha: this.$moment('05-12-2022 7:30 AM', 'MM-DD-YYYY hh:mm A').format('YYYY-MM-DDTHH:mm'),
@@ -131950,19 +132023,24 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       controlestadocerrado: null,
       headers: [{
         text: 'Fecha Apertura',
-        value: 'FechaApertura'
+        value: 'FechaApertura',
+        align: 'center'
       }, {
         text: 'Responsable',
-        value: 'IdResponsable'
+        value: 'IdResponsable',
+        align: 'center'
       }, {
         text: 'Estado',
-        value: 'Estado'
+        value: 'Estado',
+        align: 'center'
       }, {
         text: 'Fecha Cierre',
-        value: 'FechaCierre'
+        value: 'FechaCierre',
+        align: 'center'
       }, {
         text: 'Acciones',
-        value: 'actions'
+        value: 'actions',
+        align: 'center'
       }],
       items: [],
       itemsLoaded: false,
@@ -162175,33 +162253,42 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: "T"
       }],
       headers: [{
-        text: "Atencion",
-        value: "IdAtencion"
+        text: "Atención",
+        value: "IdAtencion",
+        align: "center"
       }, {
         text: "Paciente",
-        value: "Paciente"
+        value: "Paciente",
+        align: "center"
       }, {
-        text: "Nro Historia",
-        value: "NroDocumento"
+        text: "N° Historia",
+        value: "NroDocumento",
+        align: "center"
       }, {
         text: "Edad",
-        value: "Edad"
+        value: "Edad",
+        align: "center"
       }, {
         text: "Fecha Ingreso",
-        value: "FechaIngreso"
+        value: "FechaIngreso",
+        align: "center"
       }, {
         text: "Usuario",
-        value: "UsuarioCrea"
+        value: "UsuarioCrea",
+        align: "center"
       }, {
         text: "Fecha Registro",
-        value: "FechaCrea"
+        value: "FechaCrea",
+        align: "center"
       }, {
-        text: "Operaciones",
+        text: "Acciomes",
         value: "actions",
         width: 100,
         align: "center"
       }],
       items: [],
+      isVisible: true,
+      //Controla la visibilidad
       page: 1,
       pageCount: 0,
       itemsPerPage: 10,
@@ -162218,7 +162305,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         servicios: []
       },
       loadingMeta: false,
-      loadedMeta: false
+      loadedMeta: false,
+      loading: false
     };
   },
   mounted: function mounted() {
@@ -162247,6 +162335,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         action: action,
         item: item
       });
+    },
+    toggleVisibility: function toggleVisibility() {
+      this.isVisible = !this.isVisible; // Cambia la visibilidad
     },
     registrar: function registrar() {
       var _this2 = this;
@@ -163132,6 +163223,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: "mdi-clipboard-account",
+      isVisible: true,
+      //Controla la visibilidad
+
       filtros: [{
         text: "Fecha Atención",
         value: "FechaAtencion"
@@ -163189,6 +163283,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }))();
   },
   methods: {
+    toggleVisibility: function toggleVisibility() {
+      this.isVisible = !this.isVisible; // Cambia la visibilidad
+    },
     updateAtencion: function updateAtencion(idAtencion) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
@@ -163208,17 +163305,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       clearTimeout(this.timeoutId);
       this.timeoutId = setTimeout(() => {
         this.updateDescripcion(event.target.value, idAtencion, detalle)
-      }, 500); 
+      }, 500);
     },
-      updateDescripcion(newDescripcion,idAtencion, detalle){
-        const orden = detalle.Orden
+     updateDescripcion(newDescripcion,idAtencion, detalle){
+       const orden = detalle.Orden
       const atencion = this.items.find(item => item.IdAtencion === idAtencion);
       if (!atencion) return;
       const index = atencion.Detalles.findIndex(detalle => detalle.Orden === orden);
       if(index !== -1){
         atencion.Detalles[index].Descripcion = newDescripcion
       }
-      },*/
+     },*/
     handleAccion: function handleAccion(accion, idAtencion, detalle) {
       var orden = detalle.Orden;
       if (accion == 'ELIMINAR') {
@@ -165152,71 +165249,74 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     this.headers = [{
       text: "N° Cuenta",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "IdAtencion"
     }, {
       text: "Paciente",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "PacienteFullName"
     }, {
-      text: "H.C.",
-      align: "start",
+      text: "N° H. Clínica",
+      align: "center",
       sortable: false,
       value: "hc"
     }, {
-      text: "Origen",
-      align: "start",
+      text: "Lugar Origen",
+      align: "center",
       sortable: false,
       value: "origenText"
     }, {
-      text: "F. Ingreso",
-      align: "start",
+      text: "Fecha Ingreso",
+      align: "center",
       sortable: false,
       value: "FechaIngreso"
     }, {
-      text: "S. Ingreso",
-      align: "start",
+      text: "Consultorio Ingreso",
+      align: "center",
       sortable: false,
       value: "ServicioIngreso"
     }, {
-      text: "MedicoIngreso",
-      align: "start",
+      text: "P. de la Salud Ingreso",
+      align: "center",
       sortable: false,
       value: "MedicoIngresoText"
     }, {
-      text: "F. Egreso",
-      align: "start",
+      text: "Fecha Egreso",
+      align: "center",
       sortable: false,
       value: "FechaEgreso"
     }, {
       text: "Alta",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "tipoAlta"
     }, {
       text: "Plan",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "FuenteFinanciamiento"
     }, {
       text: "Estado Cuenta",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "Estado"
     }, {
-      text: "Adm.Reg.",
-      align: "start",
+      text: "Admisionista",
+      align: "center",
       sortable: false,
       value: "empleado_text"
-    }, {
-      text: "Reg.",
-      align: "start",
-      sortable: false,
-      value: "FechaCreacion"
-    }];
+    }
+    //   {
+    //     text: "Reg.",
+    //     align: "center",
+    //     sortable: false,
+    //     value: "FechaCreacion",
+    //   },
+    ];
   },
+
   methods: {
     print: function print(idAtencion) {
       var idEstancia = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
@@ -168399,7 +168499,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   data: function data() {
     return {
-      title: "ORDENES-LAB",
+      title: "ÓRDENES - LAB",
       icon: "gif-jeringuilla",
       apiUrl: "/lab/orden",
       showModalEditarExamenes: false,
@@ -172992,6 +173092,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       urlPowerBi: "https://app.powerbi.com/view?r=eyJrIjoiMzhmODA4N2EtMmJlOS00N2ViLTgyOTctYzNmZjg4NTcxOTkyIiwidCI6ImQ1NjU3MDA4LTBlYzItNDA3MS04YjZmLTNjYjg0MDUzYjAwMiJ9&pageName=ReportSectionf6d8bfd6b565e694e799",
       headers: [],
       medicos: [],
+      isVisible: true,
+      //Controla la visibilidad
       form: new Form({
         medicoId: null,
         departamentoId: null,
@@ -173015,38 +173117,47 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       itemsPerPage: 10,
       pageOptions: [10, 25, 50, 100]
     }, "headers", [{
-      text: "Profesión Médico",
-      value: "PROFESION_MEDICO"
+      text: "Profesional de la Salud",
+      value: "PROFESION_MEDICO",
+      align: 'center'
     }, {
-      text: "Nombre Médico",
+      text: "Nombre",
       value: "NOMBRE_MEDICO"
     }, {
       text: "Departamento",
-      value: "Nombre"
+      value: "Nombre",
+      align: 'center'
     }, {
       text: "Especialidad",
-      value: "ESPECIALIDAD"
+      value: "ESPECIALIDAD",
+      align: 'center'
     }, {
       text: "Consultorio",
       value: "CONSULTORIO"
     }, {
       text: "Fecha Prog.",
-      value: "FECHA_PROGR"
+      value: "FECHA_PROGR",
+      align: 'center'
     }, {
       text: "Turno",
-      value: "TURNO"
+      value: "TURNO",
+      align: 'center'
     }, {
       text: "Total Cupos",
-      value: "CUPOS_TOTAL"
+      value: "CUPOS_TOTAL",
+      align: 'center'
     }, {
       text: "Cupos Asignados",
-      value: "CUPOS_ASIGNADOS"
+      value: "CUPOS_ASIGNADOS",
+      align: 'center'
     }, {
       text: "Cupos Libres",
-      value: "CUPOS_LIBRES"
+      value: "CUPOS_LIBRES",
+      align: 'center'
     }, {
       text: "Cupos Adicionales",
-      value: "CUPOS_ADICIONALES"
+      value: "CUPOS_ADICIONALES",
+      align: 'center'
     }]);
   },
   mounted: function mounted() {
@@ -173054,6 +173165,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.getData();
   },
   methods: {
+    toggleVisibility: function toggleVisibility() {
+      this.isVisible = !this.isVisible; // Cambia la visibilidad
+    },
     selected: function selected(medicoId) {
       this.form.medicoId = medicoId;
       this.getData();
@@ -203376,15 +203490,15 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ModalPaciente__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ModalPaciente */ "./resources/js/views/laboratorio/reportes/ModalPaciente.vue");
-/* harmony import */ var _ModalAtencion__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ModalAtencion */ "./resources/js/views/laboratorio/reportes/ModalAtencion.vue");
+/* harmony import */ var _ModalPaciente_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ModalPaciente.vue */ "./resources/js/views/laboratorio/reportes/ModalPaciente.vue");
+/* harmony import */ var _ModalAtencion_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ModalAtencion.vue */ "./resources/js/views/laboratorio/reportes/ModalAtencion.vue");
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "ReporteConsumoCuenta",
   components: {
-    ModalPaciente: _ModalPaciente__WEBPACK_IMPORTED_MODULE_0__["default"],
-    ModalAtencion: _ModalAtencion__WEBPACK_IMPORTED_MODULE_1__["default"]
+    ModalPaciente: _ModalPaciente_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
+    ModalAtencion: _ModalAtencion_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
     return {
@@ -203914,7 +204028,7 @@ __webpack_require__.r(__webpack_exports__);
       text: "Médico",
       value: "Medico"
     }, {
-      text: "",
+      text: "Acciones",
       value: "actions"
     }];
   },
@@ -204320,8 +204434,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-file',
-      title: 'REPORTE RESULTADOS DE LABORATORIO',
+      title: 'RESULTADOS DE LABORATORIO',
       api: "/lab/common",
+      isVisible: true,
+      //Controla la visibilidad
+
       meta: new Object(),
       estados: [{
         text: "Ingresado",
@@ -204454,6 +204571,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee2);
       }))();
+    },
+    toggleVisibility: function toggleVisibility() {
+      this.isVisible = !this.isVisible; // Cambia la visibilidad
     },
     handlePageSizeChange: function handlePageSizeChange(size) {
       var _this3 = this;
@@ -247354,16 +247474,12 @@ var render = function render() {
     attrs: {
       outlined: ""
     }
-  }, [_c("v-card-title", {
-    staticClass: "d-flex py-2"
-  }, [_c("v-icon", {
+  }, [_c("v-card-title", [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", {
-    staticClass: "mt-1"
-  }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _vm.$canItem("Empleado", "Agregar") ? _c("v-btn", {
-    staticClass: "ml-3",
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _vm.$canItem("Empleado", "Agregar") ? _c("v-btn", {
+    staticClass: "ml-1",
     attrs: {
       small: "",
       icon: "",
@@ -247376,8 +247492,9 @@ var render = function render() {
       }
     }
   }, [_c("v-icon", [_vm._v("mdi-plus")])], 1) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    staticClass: "success",
     attrs: {
+      color: "#107D42",
+      dark: "",
       small: "",
       title: "Imprimir Reporte"
     },
@@ -247390,13 +247507,9 @@ var render = function render() {
     attrs: {
       small: ""
     }
-  }, [_vm._v("mdi-microsoft-excel")]), _vm._v(" Exportar Excel\n                ")], 1)], 1), _vm._v(" "), _c("v-divider", {
+  }, [_vm._v("mdi-microsoft-excel")]), _vm._v("Exportar\n                ")], 1)], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
-  }), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pa-0 mt-2"
-  }, [_c("v-row", {
-    staticClass: "pa-3"
-  }, [_c("v-col", {
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
       sm: "12",
@@ -247461,17 +247574,17 @@ var render = function render() {
       expression: "form.BuscarTexto"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "text-left",
+    staticClass: "text-left mt-n3",
     attrs: {
-      cols: "3",
-      sm: "2",
+      cols: "4",
+      sm: "4",
       md: "2"
     }
-  }, [_c("v-checkbox", {
+  }, [_c("v-switch", {
     staticClass: "custom-checkbox",
     attrs: {
-      dense: "",
       outlined: "",
+      inset: "",
       label: "Médicos",
       "true-value": 1,
       "false-value": 0,
@@ -247509,8 +247622,15 @@ var render = function render() {
         return _vm.getData();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1), _vm._v(" "), _c("v-data-table", {
-    staticClass: "mt-2",
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    staticClass: "mt-n5",
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-data-table", {
+    staticClass: "mt-2 elevation-2 rounded",
     attrs: {
       dense: "",
       headers: _vm.headers,
@@ -247525,7 +247645,7 @@ var render = function render() {
       key: "item.ApellidosNombres",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.ApellidosNombres)) + "\n            ")];
+        return [_vm._v("\n                        " + _vm._s(_vm._f("capitalize")(item.ApellidosNombres)) + "\n                    ")];
       }
     }, {
       key: "item.Activo",
@@ -247584,7 +247704,7 @@ var render = function render() {
             small: "",
             left: ""
           }
-        }, [_vm._v("mdi-eye")]), _vm._v("\n                                Ver\n                            ")], 1)], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("Empleado", "Modificar") ? _c("v-list-item", {
+        }, [_vm._v("mdi-eye")]), _vm._v("\n                                        Ver\n                                    ")], 1)], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("Empleado", "Modificar") ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("edit", item);
@@ -247598,7 +247718,7 @@ var render = function render() {
             small: "",
             left: ""
           }
-        }, [_vm._v("mdi-pencil")]), _vm._v("\n                                Editar\n                            ")], 1)], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("Empleado", "Eliminar") && item.IdRol !== 1 ? _c("v-list-item", {
+        }, [_vm._v("mdi-pencil")]), _vm._v("\n                                        Editar\n                                    ")], 1)], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("Empleado", "Eliminar") && item.IdRol !== 1 ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("delete", item);
@@ -247612,12 +247732,14 @@ var render = function render() {
             small: "",
             left: ""
           }
-        }, [_vm._v("mdi-delete")]), _vm._v("\n                                Eliminar\n                            ")], 1)], 1) : _vm._e()], 1)], 1)];
+        }, [_vm._v("mdi-delete")]), _vm._v("\n                                        Eliminar\n                                    ")], 1)], 1) : _vm._e()], 1)], 1)];
       }
     }], null, true)
-  })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
-    staticStyle: {
-      width: "120px"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
@@ -247639,8 +247761,13 @@ var render = function render() {
       },
       expression: "itemsPerPage"
     }
-  })], 1), _vm._v(" "), _c("v-pagination", {
-    staticClass: "mx-auto",
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
+  }, [_c("v-pagination", {
     attrs: {
       length: _vm.pageCount,
       "total-visible": "7"
@@ -247657,7 +247784,7 @@ var render = function render() {
       },
       expression: "page"
     }
-  })], 1)], 1);
+  })], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -264973,23 +265100,170 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-card", {
-    staticClass: "ma-3",
+  return _c("v-card", [_c("v-card-subtitle", {
+    staticClass: "pa-3 ml-2 mr-2 mt-1"
+  }, [_c("legend", {
+    staticClass: "full-width"
+  }, [_c("v-row", {
     attrs: {
+      dense: "",
+      "no-gutters": ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-chip", {
+    attrs: {
+      small: "",
+      label: "",
       outlined: ""
     }
-  }, [_c("v-card-title", [_c("v-icon", {
+  }, [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n\n        "), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pa-0"
-  }, [_c("v-row", {
-    staticClass: "pa-3 mb-3"
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+    staticClass: "font-weight-bold font-custom control-label",
+    attrs: {
+      text: "",
+      color: _vm.isVisible ? "error" : "primary",
+      dark: ""
+    },
+    on: {
+      click: _vm.toggleVisibility
+    }
+  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1), _vm._v(" "), _c("v-spacer")], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", {
+    staticClass: "pt-3 pl-3 pr-3"
   }, [_c("v-col", {
     attrs: {
       cols: "12",
-      sm: "3"
+      sm: "12",
+      md: "5"
+    }
+  }, [_c("v-text-field", {
+    staticClass: "input-prepend",
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "search",
+      clearable: "",
+      label: "Buscar",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("BuscarTexto"),
+      "error-messages": _vm.form.errors.get("BuscarTexto")
+    },
+    on: {
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.getData();
+      }
+    },
+    scopedSlots: _vm._u([{
+      key: "prepend",
+      fn: function fn() {
+        return [_c("div", {
+          staticStyle: {
+            width: "150px"
+          }
+        }, [_c("v-select", {
+          attrs: {
+            dense: "",
+            outlined: "",
+            items: _vm.filtros,
+            label: "Filtro",
+            "hide-details": "auto",
+            error: _vm.form.errors.has("BuscarPor"),
+            "error-messages": _vm.form.errors.get("BuscarPor")
+          },
+          on: {
+            search: function search($event) {
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.BuscarPor,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "BuscarPor", $$v);
+            },
+            expression: "form.BuscarPor"
+          }
+        })], 1)];
+      },
+      proxy: true
+    }], null, false, 374496908),
+    model: {
+      value: _vm.form.BuscarTexto,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "BuscarTexto", $$v);
+      },
+      expression: "form.BuscarTexto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "8",
+      sm: "9",
+      md: "5"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.medicos,
+      label: "Profesional de la Salud",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdMedico"),
+      "error-messages": _vm.form.errors.get("IdMedico")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.IdMedico,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdMedico", $$v);
+      },
+      expression: "form.IdMedico"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4",
+      sm: "3",
+      md: "2"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      clearable: "",
+      outlined: "",
+      "true-value": "1",
+      "false-value": "0",
+      label: "Con Orden",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("SoloConOrdenes"),
+      "error-messages": _vm.form.errors.get("SoloConOrdenes")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.SoloConOrdenes,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "SoloConOrdenes", $$v);
+      },
+      expression: "form.SoloConOrdenes"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -265017,8 +265291,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "3"
+      cols: "6",
+      sm: "6",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -265046,127 +265321,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-autocomplete", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      clearable: "",
-      items: _vm.medicos,
-      label: "Médico",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdMedico"),
-      "error-messages": _vm.form.errors.get("IdMedico")
-    },
-    on: {
-      change: function change($event) {
-        return _vm.getData();
-      }
-    },
-    model: {
-      value: _vm.form.IdMedico,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdMedico", $$v);
-      },
-      expression: "form.IdMedico"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    staticClass: "input-prepend",
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "search",
-      placeholder: "Buscar Filtro",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("BuscarTexto"),
-      "error-messages": _vm.form.errors.get("BuscarTexto")
-    },
-    on: {
-      keyup: function keyup($event) {
-        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-        return _vm.getData();
-      }
-    },
-    scopedSlots: _vm._u([{
-      key: "prepend",
-      fn: function fn() {
-        return [_c("div", {
-          staticStyle: {
-            width: "150px"
-          }
-        }, [_c("v-select", {
-          attrs: {
-            dense: "",
-            outlined: "",
-            items: _vm.filtros,
-            placeholder: "Filtro",
-            "hide-details": "auto",
-            error: _vm.form.errors.has("BuscarPor"),
-            "error-messages": _vm.form.errors.get("BuscarPor")
-          },
-          on: {
-            search: function search($event) {
-              return _vm.getData();
-            }
-          },
-          model: {
-            value: _vm.form.BuscarPor,
-            callback: function callback($$v) {
-              _vm.$set(_vm.form, "BuscarPor", $$v);
-            },
-            expression: "form.BuscarPor"
-          }
-        })], 1)];
-      },
-      proxy: true
-    }]),
-    model: {
-      value: _vm.form.BuscarTexto,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "BuscarTexto", $$v);
-      },
-      expression: "form.BuscarTexto"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "3"
-    }
-  }, [_c("v-checkbox", {
-    attrs: {
-      dense: "",
-      clearable: "",
-      outlined: "",
-      "true-value": "1",
-      "false-value": "0",
-      label: "Solo con ordenes",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("SoloConOrdenes"),
-      "error-messages": _vm.form.errors.get("SoloConOrdenes")
-    },
-    on: {
-      change: function change($event) {
-        return _vm.getData();
-      }
-    },
-    model: {
-      value: _vm.form.SoloConOrdenes,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "SoloConOrdenes", $$v);
-      },
-      expression: "form.SoloConOrdenes"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "3"
+      cols: "9",
+      sm: "9",
+      md: "3"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -265193,12 +265350,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "3"
+      cols: "3",
+      sm: "3",
+      md: "3"
     }
   }, [_c("v-btn", {
-    staticClass: "info",
+    staticClass: "primary",
     attrs: {
+      fab: "",
+      small: "",
       loading: _vm.loading
     },
     on: {
@@ -265206,11 +265366,9 @@ var render = function render() {
         return _vm.getData();
       }
     }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-magnify")]), _vm._v("\n                    Buscar\n                ")], 1)], 1)], 1), _vm._v(" "), _c("v-data-table", {
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pa-0"
+  }, [_c("v-data-table", {
     attrs: {
       dense: "",
       headers: _vm.headers,
@@ -265254,7 +265412,7 @@ var render = function render() {
               return _vm.openCuenta(item);
             }
           }
-        }, [_c("v-icon", [_vm._v(" mdi-arrow-right-drop-circle ")])], 1)];
+        }, [_c("v-icon", [_vm._v(" mdi-arrow-right-bold-circle ")])], 1)];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
@@ -265307,10 +265465,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&":
-/*!***********************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a& ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&scoped=true&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&scoped=true& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -265322,21 +265480,22 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
-    staticClass: "mx-auto mt-5",
     attrs: {
-      width: "500",
       outlined: ""
     }
-  }, [_c("v-card-title", [_vm._v("\n    Imprime Formato HIS\n    "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
-    staticClass: "mt-1"
-  }, [_c("v-col", {
+  }, [_c("v-card-title", [_vm._v("\n    Imprime Formato HIS\n    "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "pa-0 mb-1 mt-n2"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6",
+      md: "6"
     }
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.meta.medicos,
       label: "Médico",
       "hide-details": "auto",
@@ -265353,12 +265512,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6",
+      md: "6"
     }
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.meta.servicios,
       label: "Servicio CE",
       "hide-details": "auto",
@@ -265375,12 +265537,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.turnos,
       label: "Turno",
       "hide-details": "auto",
@@ -265401,13 +265566,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "6",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       type: "datetime-local",
       label: "Fecha",
       "hide-details": "auto",
@@ -265423,13 +265590,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "6",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       type: "datetime-local",
       label: "Inicio",
       "hide-details": "auto",
@@ -265446,12 +265615,14 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "py-0",
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "4",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
     attrs: {
-      label: "Agregar Procedimientos",
+      label: "Procedimientos",
       "hide-details": "auto"
     },
     model: {
@@ -265464,12 +265635,14 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "py-0",
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "5",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
     attrs: {
-      label: "Agregar Órdenes Médicas",
+      label: "Órdenes Médicas",
       "hide-details": "auto"
     },
     model: {
@@ -265482,12 +265655,14 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "py-0",
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "3",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
     attrs: {
-      label: "Agregar Triaje",
+      label: "Triaje",
       "hide-details": "auto"
     },
     model: {
@@ -265497,14 +265672,28 @@ var render = function render() {
       },
       expression: "form.triaje"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "d-flex justify-end",
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
     staticClass: "primary",
+    attrs: {
+      block: _vm.$vuetify.breakpoint.smAndDown
+    },
     on: {
       click: function click($event) {
         return _vm.generateReport();
       }
     }
-  }, [_vm._v("GENERAR")])], 1)], 1);
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-file")]), _vm._v("Reporte")], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions")], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -266802,7 +266991,7 @@ var render = function render() {
             fn: function fn(_ref9) {
               var on = _ref9.on,
                 attrs = _ref9.attrs;
-              return [_vm.$canItem("Servicios", "Consultar") || _vm.$canItem("Servicios", "Modificar") || _vm.$canItem("Servicios", "Eliminar") ? _c("v-btn", _vm._g(_vm._b({
+              return [_c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
                   small: ""
@@ -266811,7 +267000,7 @@ var render = function render() {
                 attrs: {
                   small: ""
                 }
-              }, [_vm._v("mdi-cog")])], 1) : _vm._e()];
+              }, [_vm._v("mdi-cog")])], 1)];
             }
           }], null, true)
         }, [_vm._v(" "), _c("v-list", {
@@ -272860,23 +273049,23 @@ var render = function render() {
           attrs: {
             dense: ""
           }
-        }, [_c("v-list-item", {
+        }, [_vm.$canItem("PacienteEmerg", "Consultar") ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("show", item, index);
             }
           }
-        }, [_c("v-list-item-title", [_vm.$canItem("PacienteEmerg", "Modificar") ? _c("v-icon", {
+        }, [_c("v-list-item-title", [_c("v-icon", {
           attrs: {
             small: "",
             left: ""
           },
           on: {
             click: function click($event) {
-              return _vm.clickCrud("edit", item, index);
+              return _vm.clickCrud("show", item, index);
             }
           }
-        }, [_vm._v("mdi-eye")]) : _vm._e(), _vm._v("\n                                Ver\n                            ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+        }, [_vm._v("mdi-eye")]), _vm._v("\n                                Ver\n                            ")], 1)], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("PacienteEmerg", "Modificar") ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("edit", item, index);
@@ -272884,7 +273073,7 @@ var render = function render() {
           }
         }, [_c("v-list-item-title", {
           staticClass: "success--text"
-        }, [_vm.$canItem("PacienteEmerg", "Modificar") ? _c("v-icon", {
+        }, [_c("v-icon", {
           staticClass: "success--text",
           attrs: {
             small: "",
@@ -272895,7 +273084,7 @@ var render = function render() {
               return _vm.clickCrud("edit", item, index);
             }
           }
-        }, [_vm._v("mdi-pencil")]) : _vm._e(), _vm._v("\n                                Editar\n                            ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+        }, [_vm._v("mdi-pencil")]), _vm._v("\n                                Editar\n                            ")], 1)], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("PacienteEmerg", "Eliminar") ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("delete", item, index);
@@ -272903,7 +273092,7 @@ var render = function render() {
           }
         }, [_c("v-list-item-title", {
           staticClass: "error--text"
-        }, [_vm.$canItem("PacienteEmerg", "Eliminar") ? _c("v-icon", {
+        }, [_c("v-icon", {
           staticClass: "error--text",
           attrs: {
             small: "",
@@ -272914,7 +273103,7 @@ var render = function render() {
               return _vm.clickCrud("delete", item, index);
             }
           }
-        }, [_vm._v("mdi-delete")]) : _vm._e(), _vm._v("\n                                Eliminar\n                            ")], 1)], 1)], 1)], 1)];
+        }, [_vm._v("mdi-delete")]), _vm._v("\n                                Eliminar\n                            ")], 1)], 1) : _vm._e()], 1)], 1)];
       }
     }, {
       key: "item.selector",
@@ -274788,28 +274977,55 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
-    staticClass: "m-2",
     attrs: {
-      outlined: "",
-      elevation: "0"
+      outlined: ""
     }
-  }, [_c("v-card-title", {
-    staticClass: "pb-1"
-  }, [_c("v-row", [_c("v-col", {
-    staticClass: "d-flex",
+  }, [_c("v-card-subtitle", {
+    staticClass: "pa-3 ml-2 mr-2 mt-1"
+  }, [_c("legend", {
+    staticClass: "full-width"
+  }, [_c("v-row", {
     attrs: {
-      cols: "12"
+      dense: "",
+      "no-gutters": "",
+      justify: "space-between"
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-chip", {
+    attrs: {
+      small: "",
+      label: "",
+      outlined: ""
     }
   }, [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(_vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    staticClass: "mr-2",
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                            " + _vm._s(_vm.title) + "\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+    staticClass: "font-weight-bold font-custom control-label",
     attrs: {
-      color: "success",
+      text: "",
       small: "",
-      rounded: ""
+      color: _vm.isVisible ? "error" : "primary",
+      dark: ""
+    },
+    on: {
+      click: _vm.toggleVisibility
+    }
+  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-col", {
+    staticClass: "d-flex flex-column flex-sm-row",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      block: _vm.$vuetify.breakpoint.smAndDown,
+      dark: "",
+      color: "#107D42",
+      small: ""
     },
     on: {
       click: function click($event) {
@@ -274820,27 +275036,14 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n            ")], 1), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "primary",
-      small: "",
-      rounded: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.getData();
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-magnify")]), _vm._v("\n                Buscar\n            ")], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "py-1 px-0"
-  }, [_c("v-row", {
-    staticClass: "m-1"
+  }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar\n                        ")], 1)], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", {
+    staticClass: "mt-2"
   }, [_c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
   }, [_c("v-autocomplete", {
     staticClass: "input-prepend",
     attrs: {
@@ -274850,7 +275053,6 @@ var render = function render() {
       items: _vm.meta.departamentos,
       loading: _vm.loadingMeta,
       label: "Departamento Ingreso",
-      placeholder: "Departamento Ingreso",
       "hide-details": "auto"
     },
     on: {
@@ -274866,7 +275068,11 @@ var render = function render() {
       expression: "form.departamentoId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
   }, [_c("v-autocomplete", {
     staticClass: "input-prepend",
     attrs: {
@@ -274874,8 +275080,7 @@ var render = function render() {
       outlined: "",
       clearable: "",
       items: _vm.especialidades,
-      label: "Especialidad Ingreso",
-      placeholder: "Especialidad Ingreso",
+      label: "Servicio Ingreso",
       "hide-details": "auto"
     },
     on: {
@@ -274891,7 +275096,11 @@ var render = function render() {
       expression: "form.especialidadId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
   }, [_c("v-autocomplete", {
     staticClass: "input-prepend",
     attrs: {
@@ -274899,8 +275108,7 @@ var render = function render() {
       outlined: "",
       clearable: "",
       items: _vm.servicios,
-      label: "Servicio Ingreso",
-      placeholder: "Servicio Ingreso",
+      label: "Consultorio Ingreso",
       "hide-details": "auto"
     },
     on: {
@@ -274916,21 +275124,28 @@ var render = function render() {
       expression: "form.servicioId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
   }, [_c("CBuscadorPaciente", {
     on: {
       selected: _vm.selected
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "3"
+    }
   }, [_c("v-text-field", {
     staticClass: "input-prepend",
     attrs: {
       dense: "",
       outlined: "",
       clearable: "",
-      label: "Nro Cuenta",
-      placeholder: "Nro Cuenta",
+      label: "N° Cuenta",
       "hide-details": "auto"
     },
     on: {
@@ -274947,15 +275162,18 @@ var render = function render() {
       expression: "form.cuentaAtencion"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "3"
+    }
   }, [_c("v-text-field", {
     staticClass: "input-prepend",
     attrs: {
       dense: "",
       outlined: "",
       clearable: "",
-      label: "Nro Archivo",
-      placeholder: "Nro Archivo",
+      label: "N° Archivo",
       "hide-details": "auto"
     },
     on: {
@@ -274972,15 +275190,18 @@ var render = function render() {
       expression: "form.archivo"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "3"
+    }
   }, [_c("v-text-field", {
     staticClass: "input-prepend",
     attrs: {
       dense: "",
       outlined: "",
       clearable: "",
-      label: "Nro Historia",
-      placeholder: "Nro Historia",
+      label: "N° Historia",
       "hide-details": "auto"
     },
     on: {
@@ -274997,13 +275218,18 @@ var render = function render() {
       expression: "form.historia"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "3"
+    }
   }, [_c("v-select", {
     attrs: {
       "hide-details": "",
       dense: "",
       items: _vm.tipoFiltro,
       outlined: "",
+      clearable: "",
       label: "Tipo"
     },
     on: {
@@ -275019,7 +275245,11 @@ var render = function render() {
       expression: "form.filtroFecha"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "5",
+      sm: "4",
+      md: "4"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "date",
@@ -275045,7 +275275,11 @@ var render = function render() {
       expression: "form.fecha_desde"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "5",
+      sm: "4",
+      md: "4"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "date",
@@ -275070,24 +275304,46 @@ var render = function render() {
       },
       expression: "form.fecha_hasta"
     }
-  })], 1)], 1), _vm._v(" "), _c("v-data-table", {
-    staticClass: "mt-3",
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2",
+      sm: "3",
+      md: "3"
+    }
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary",
+      small: "",
+      fab: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.getData();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-data-table", {
+    staticClass: "mt-2 elevation-2 rounded",
     attrs: {
       headers: _vm.headers,
       items: _vm.items,
       loading: _vm.loading,
       "disable-sort": "",
       "disable-filtering": "",
+      dense: "",
       "hide-default-footer": "",
-      "items-per-page": _vm.itemsPerPage,
-      "mobile-breakpoint": "0",
-      density: "compact"
+      "items-per-page": _vm.itemsPerPage
     },
     scopedSlots: _vm._u([{
       key: "item.ApellidosNombre",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n            " + _vm._s(_vm._f("capitalize")(item.ApellidosNombre)) + "\n        ")];
+        return [_vm._v("\n                        " + _vm._s(_vm._f("capitalize")(item.ApellidosNombre)) + "\n                    ")];
       }
     }, {
       key: "item.CuentaDescripcion",
@@ -275102,16 +275358,18 @@ var render = function render() {
         }, [_vm._v(_vm._s(item.CuentaDescripcion))])];
       }
     }], null, true)
-  })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
-    staticStyle: {
-      width: "180px"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       items: [10, 25, 50, 100],
-      label: "Registros por pagina",
+      label: "ítems por pagina",
       "hide-details": "auto"
     },
     on: {
@@ -275126,11 +275384,16 @@ var render = function render() {
       },
       expression: "itemsPerPage"
     }
-  })], 1), _vm._v(" "), _c("v-pagination", {
-    staticClass: "mx-auto",
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
+  }, [_c("v-pagination", {
     attrs: {
       length: _vm.pageCount,
-      "total-visible": "10"
+      "total-visible": "7"
     },
     on: {
       input: function input($event) {
@@ -275144,7 +275407,7 @@ var render = function render() {
       },
       expression: "page"
     }
-  })], 1)], 1);
+  })], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -276934,17 +277197,17 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-card", {
-    staticClass: "mt-3",
+  return _c("v-card", [_c("v-card-title", [_c("v-icon", {
     attrs: {
-      outlined: ""
+      left: ""
     }
-  }, [_c("v-card-title", [_vm._v("\n        " + _vm._s(_vm.title) + "\n\n        "), _c("v-btn", {
+  }, [_vm._v("mdi-bed")]), _vm._v("\n        " + _vm._s(_vm.title) + "\n\n        "), _c("v-btn", {
     staticClass: "ml-3",
     attrs: {
-      icon: "",
       color: "primary",
-      loading: _vm.loading
+      loading: _vm.loading,
+      fab: "",
+      small: ""
     },
     on: {
       click: function click($event) {
@@ -276953,9 +277216,9 @@ var render = function render() {
     }
   }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
-      color: "green",
+      color: "#107D42",
       dark: "",
-      "x-small": "",
+      small: "",
       loading: _vm.downloading
     },
     on: {
@@ -276967,9 +277230,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-file-excel")]), _vm._v("\n            Excel\n        ")], 1)], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pa-0"
-  }, [_c("v-data-table", {
+  }, [_vm._v("mdi-microsoft-excel")]), _vm._v("\n            Exportar\n        ")], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-data-table", {
     attrs: {
       dense: "",
       headers: _vm.headers,
@@ -276977,8 +277238,7 @@ var render = function render() {
       "pagination.sync": "pagination",
       loading: _vm.loading,
       "disable-filtering": "",
-      "disable-sort": "",
-      "mobile-breakpoint": "0"
+      "disable-sort": ""
     },
     scopedSlots: _vm._u([{
       key: "item.index",
@@ -283806,12 +284066,20 @@ var render = function render() {
     staticClass: "mr-2 font-weight-bold"
   }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
     staticClass: "font-weight-bold"
-  }, [_vm._v("A (ANÁLISIS - DIAGNOSTICOS DE ENFERMERIA)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
-    staticClass: "d-flex align-center"
-  }, [_c("v-text-field", {
+  }, [_vm._v("A (ANÁLISIS - DIAGNOSTICOS DE ENFERMERIA)")]), _vm._v(" "), _c("v-card-text", [_c("div", [_c("v-row", {
+    staticClass: "mb-2",
+    attrs: {
+      align: "center"
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "8",
+      sm: "9",
+      md: "9"
+    }
+  }, [_c("v-textarea", {
     staticStyle: {
-      "background-color": "white",
-      "margin-right": "10px"
+      "background-color": "white"
     },
     attrs: {
       dense: "",
@@ -283820,7 +284088,9 @@ var render = function render() {
       "hide-details": "auto",
       error: _vm.form.errors.has("DescricionDiag"),
       clearable: "",
-      "error-messages": _vm.form.errors.get("DescricionDiag")
+      "error-messages": _vm.form.errors.get("DescricionDiag"),
+      "auto-grow": "",
+      rows: "1"
     },
     model: {
       value: _vm.form.DescricionDiag,
@@ -283829,7 +284099,13 @@ var render = function render() {
       },
       expression: "form.DescricionDiag"
     }
-  }), _vm._v(" "), _vm.validarbtnvereditar ? _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4",
+      sm: "3",
+      md: "3"
+    }
+  }, [_vm.validarbtnvereditar ? _c("v-btn", {
     attrs: {
       color: "primary"
     },
@@ -283842,21 +284118,34 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-plus")]), _vm._v("\n                                    Agregar")], 1) : _vm._e()], 1), _vm._v(" "), _c("br"), _vm._v(" "), _vm._l(_vm.DescricionDiagList, function (item, index) {
+  }, [_vm._v("mdi-plus")]), _vm._v("\n                                            Agregar\n                                        ")], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _vm._l(_vm.DescricionDiagList, function (item, index) {
     return _c("div", {
       key: index,
       staticClass: "reg-sanitario-item"
-    }, [_c("v-text-field", {
+    }, [_c("v-row", {
+      staticClass: "mb-2",
+      attrs: {
+        align: "center"
+      }
+    }, [_c("v-col", {
+      attrs: {
+        cols: "8",
+        sm: "9",
+        md: "9"
+      }
+    }, [_c("v-textarea", {
       staticStyle: {
-        "background-color": "white",
-        "margin-right": "10px"
+        "background-color": "white"
       },
       attrs: {
         label: "Ingresar",
         "hide-details": "auto",
         error: _vm.form.errors.has("DescricionDiag"),
         clearable: "",
+        outlined: "",
         "error-messages": _vm.form.errors.get("DescricionDiag"),
+        "auto-grow": "",
+        rows: "1",
         disabled: ""
       },
       model: {
@@ -283866,7 +284155,13 @@ var render = function render() {
         },
         expression: "item.descripcion"
       }
-    }), _vm._v(" "), _c("v-btn", {
+    })], 1), _vm._v(" "), _c("v-col", {
+      attrs: {
+        cols: "4",
+        sm: "3",
+        md: "3"
+      }
+    }, [_c("v-btn", {
       attrs: {
         color: "red"
       },
@@ -283879,7 +284174,7 @@ var render = function render() {
       staticClass: "white--text"
     }, [_vm._v("mdi-delete")]), _vm._v(" "), _c("span", {
       staticClass: "white--text"
-    }, [_vm._v("Eliminar")])], 1)], 1);
+    }, [_vm._v("Eliminar")])], 1)], 1)], 1)], 1);
   })], 2)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
     attrs: {
@@ -283891,12 +284186,20 @@ var render = function render() {
     staticClass: "mr-2 font-weight-bold"
   }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
     staticClass: "font-weight-bold"
-  }, [_vm._v("P (PLAN DE CUIDADOS)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
-    staticClass: "d-flex align-center"
-  }, [_c("v-text-field", {
+  }, [_vm._v("P (PLAN DE CUIDADOS)")]), _vm._v(" "), _c("v-card-text", [_c("div", [_c("v-row", {
+    staticClass: "mb-2",
+    attrs: {
+      align: "center"
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "8",
+      sm: "9",
+      md: "9"
+    }
+  }, [_c("v-textarea", {
     staticStyle: {
-      "background-color": "white",
-      "margin-right": "10px"
+      "background-color": "white"
     },
     attrs: {
       dense: "",
@@ -283905,7 +284208,9 @@ var render = function render() {
       "hide-details": "auto",
       error: _vm.form.errors.has("DescripcionPlan"),
       clearable: "",
-      "error-messages": _vm.form.errors.get("DescripcionPlan")
+      "error-messages": _vm.form.errors.get("DescripcionPlan"),
+      "auto-grow": "",
+      rows: "1"
     },
     model: {
       value: _vm.form.DescripcionPlan,
@@ -283914,7 +284219,13 @@ var render = function render() {
       },
       expression: "form.DescripcionPlan"
     }
-  }), _vm._v(" "), _vm.validarbtnvereditar ? _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4",
+      sm: "3",
+      md: "3"
+    }
+  }, [_vm.validarbtnvereditar ? _c("v-btn", {
     attrs: {
       color: "primary"
     },
@@ -283927,14 +284238,24 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-plus")]), _vm._v("\n                                    Agregar")], 1) : _vm._e()], 1), _vm._v(" "), _c("br"), _vm._v(" "), _vm._l(_vm.DescripcionPlanList, function (item, index) {
+  }, [_vm._v("mdi-plus")]), _vm._v("\n                                        Agregar")], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _vm._l(_vm.DescripcionPlanList, function (item, index) {
     return _c("div", {
       key: index,
       staticClass: "reg-sanitario-item"
-    }, [_c("v-text-field", {
+    }, [_c("v-row", {
+      staticClass: "mb-2",
+      attrs: {
+        align: "center"
+      }
+    }, [_c("v-col", {
+      attrs: {
+        cols: "8",
+        sm: "9",
+        md: "9"
+      }
+    }, [_c("v-textarea", {
       staticStyle: {
-        "background-color": "white",
-        "margin-right": "10px"
+        "background-color": "white"
       },
       attrs: {
         dense: "",
@@ -283943,6 +284264,8 @@ var render = function render() {
         "hide-details": "auto",
         error: _vm.form.errors.has("DescripcionPlan"),
         clearable: "",
+        "auto-grow": "",
+        rows: "1",
         "error-messages": _vm.form.errors.get("DescripcionPlan"),
         disabled: ""
       },
@@ -283953,7 +284276,13 @@ var render = function render() {
         },
         expression: "item.descripcion"
       }
-    }), _vm._v(" "), _c("v-btn", {
+    })], 1), _vm._v(" "), _c("v-col", {
+      attrs: {
+        cols: "4",
+        sm: "3",
+        md: "3"
+      }
+    }, [_c("v-btn", {
       attrs: {
         color: "red"
       },
@@ -283966,7 +284295,7 @@ var render = function render() {
       staticClass: "white--text"
     }, [_vm._v("mdi-delete")]), _vm._v(" "), _c("span", {
       staticClass: "white--text"
-    }, [_vm._v("Eliminar")])], 1)], 1);
+    }, [_vm._v("Eliminar")])], 1)], 1)], 1)], 1);
   })], 2)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
     attrs: {
@@ -283978,18 +284307,18 @@ var render = function render() {
     staticClass: "mr-2 font-weight-bold"
   }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
     staticClass: "font-weight-bold"
-  }, [_vm._v("I (INTERVENCIONES)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
-    staticClass: "reg-sanitario-item"
-  }, [_c("v-row", {
-    staticClass: "mb-2"
+  }, [_vm._v("I (INTERVENCIONES)")]), _vm._v(" "), _c("v-card-text", [_c("div", [_c("v-row", {
+    staticClass: "mb-2",
+    attrs: {
+      align: "center"
+    }
   }, [_c("v-col", {
     attrs: {
       cols: "6",
-      sm: "6",
+      sm: "3",
       md: "3"
     }
   }, [_c("v-text-field", {
-    staticClass: "fecha-field",
     staticStyle: {
       "background-color": "white"
     },
@@ -284017,11 +284346,10 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      sm: "6",
+      sm: "3",
       md: "3"
     }
   }, [_c("v-text-field", {
-    staticClass: "fecha-field",
     staticStyle: {
       "background-color": "white"
     },
@@ -284048,11 +284376,10 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      sm: "6",
+      sm: "3",
       md: "3"
     }
-  }, [_c("v-text-field", {
-    staticClass: "fecha-field",
+  }, [_c("v-textarea", {
     staticStyle: {
       "background-color": "white"
     },
@@ -284062,8 +284389,9 @@ var render = function render() {
       outlined: "",
       label: "Ingresar ",
       error: _vm.form.errors.has("DescripcionInterv"),
-      clearable: "",
-      "error-messages": _vm.form.errors.get("DescripcionInterv")
+      "error-messages": _vm.form.errors.get("DescripcionInterv"),
+      "auto-grow": "",
+      rows: "1"
     },
     model: {
       value: _vm.form.DescripcionInterv,
@@ -284075,7 +284403,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      sm: "6",
+      sm: "3",
       md: "3"
     }
   }, [_vm.validarbtnvereditar ? _c("v-btn", {
@@ -284097,15 +284425,17 @@ var render = function render() {
       key: index,
       staticClass: "reg-sanitario-item"
     }, [_c("v-row", {
-      staticClass: "mb-2"
+      staticClass: "mb-2",
+      attrs: {
+        align: "center"
+      }
     }, [_c("v-col", {
       attrs: {
         cols: "6",
-        sm: "6",
+        sm: "3",
         md: "3"
       }
     }, [_c("v-text-field", {
-      staticClass: "fecha-field",
       staticStyle: {
         "background-color": "white"
       },
@@ -284134,11 +284464,10 @@ var render = function render() {
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
         cols: "6",
-        sm: "6",
+        sm: "3",
         md: "3"
       }
     }, [_c("v-text-field", {
-      staticClass: "fecha-field",
       staticStyle: {
         "background-color": "white"
       },
@@ -284166,11 +284495,10 @@ var render = function render() {
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
         cols: "6",
-        sm: "6",
+        sm: "3",
         md: "3"
       }
-    }, [_c("v-text-field", {
-      staticClass: "fecha-field",
+    }, [_c("v-textarea", {
       staticStyle: {
         "background-color": "white"
       },
@@ -284182,6 +284510,8 @@ var render = function render() {
         error: _vm.form.errors.has("DescripcionInterv"),
         clearable: "",
         "error-messages": _vm.form.errors.get("DescripcionInterv"),
+        "auto-grow": "",
+        rows: "1",
         disabled: ""
       },
       model: {
@@ -284194,7 +284524,7 @@ var render = function render() {
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
         cols: "6",
-        sm: "6",
+        sm: "3",
         md: "3"
       }
     }, [_vm.validarbtnvereditar ? _c("v-btn", {
@@ -284229,11 +284559,14 @@ var render = function render() {
   }, [_vm._v("E (EVOLUCIÓN DE LAS INTERVENCIONES EJECUTADAS)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
     staticClass: "reg-sanitario-item"
   }, [_c("v-row", {
-    staticClass: "mb-2"
+    staticClass: "mb-2",
+    attrs: {
+      align: "center"
+    }
   }, [_c("v-col", {
     attrs: {
       cols: "6",
-      sm: "6",
+      sm: "3",
       md: "3"
     }
   }, [_c("v-text-field", {
@@ -284265,7 +284598,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      sm: "6",
+      sm: "3",
       md: "3"
     }
   }, [_c("v-text-field", {
@@ -284296,11 +284629,10 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      sm: "6",
+      sm: "3",
       md: "3"
     }
-  }, [_c("v-text-field", {
-    staticClass: "fecha-field",
+  }, [_c("v-textarea", {
     staticStyle: {
       "background-color": "white"
     },
@@ -284311,7 +284643,9 @@ var render = function render() {
       label: "Ingresar",
       error: _vm.form.errors.has("DescripcionEvol"),
       clearable: "",
-      "error-messages": _vm.form.errors.get("DescripcionEvol")
+      "error-messages": _vm.form.errors.get("DescripcionEvol"),
+      "auto-grow": "",
+      rows: "1"
     },
     model: {
       value: _vm.form.DescripcionEvol,
@@ -284323,7 +284657,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      sm: "6",
+      sm: "3",
       md: "3"
     }
   }, [_vm.validarbtnvereditar ? _c("v-btn", {
@@ -284345,16 +284679,19 @@ var render = function render() {
       key: index,
       staticClass: "d-flex align-center my-1"
     }, [_c("v-row", {
-      staticClass: "mb-2"
+      staticClass: "mb-2",
+      attrs: {
+        align: "center"
+      }
     }, [_c("v-col", {
       attrs: {
         cols: "6",
+        sm: "3",
         md: "3"
       }
     }, [_c("v-text-field", {
       staticStyle: {
-        "background-color": "white",
-        "margin-right": "10px"
+        "background-color": "white"
       },
       attrs: {
         dense: "",
@@ -284381,6 +284718,7 @@ var render = function render() {
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
         cols: "6",
+        sm: "3",
         md: "3"
       }
     }, [_c("v-text-field", {
@@ -284412,10 +284750,10 @@ var render = function render() {
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
         cols: "6",
+        sm: "3",
         md: "3"
       }
-    }, [_c("v-text-field", {
-      staticClass: "fecha-field",
+    }, [_c("v-textarea", {
       staticStyle: {
         "background-color": "white"
       },
@@ -284427,6 +284765,8 @@ var render = function render() {
         error: _vm.form.errors.has("DescripcionEvol"),
         clearable: "",
         "error-messages": _vm.form.errors.get("DescripcionEvol"),
+        "auto-grow": "",
+        rows: "1",
         disabled: ""
       },
       model: {
@@ -284439,6 +284779,7 @@ var render = function render() {
     })], 1), _vm._v(" "), _c("v-col", {
       attrs: {
         cols: "6",
+        sm: "3",
         md: "3"
       }
     }, [_vm.validarbtnvereditar ? _c("v-btn", {
@@ -321617,46 +321958,54 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
-    staticClass: "m-2",
     attrs: {
-      elevation: "0"
+      loading: _vm.loading
     }
-  }, [_c("v-card-title", {
-    staticClass: "pb-1"
-  }, [_c("v-row", [_c("v-col", {
-    staticClass: "d-flex",
+  }, [_c("v-card-subtitle", [_c("legend", {
+    staticClass: "full-width"
+  }, [_c("v-row", {
     attrs: {
-      cols: "12"
+      dense: "",
+      "no-gutters": "",
+      justify: "space-between"
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-chip", {
+    attrs: {
+      small: "",
+      label: "",
+      outlined: ""
     }
   }, [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("Atenciones Hiseadas\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        Atenciones Hiseadas\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+    staticClass: "font-weight-bold font-custom control-label",
     attrs: {
-      color: "primary",
-      small: "",
-      rounded: ""
+      text: "",
+      color: _vm.isVisible ? "error" : "primary",
+      dark: ""
     },
     on: {
-      click: function click($event) {
-        return _vm.getData();
-      }
+      click: _vm.toggleVisibility
     }
-  }, [_c("v-icon", {
+  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", [_c("v-col", {
     attrs: {
-      left: ""
+      cols: "12",
+      sm: "5",
+      md: "4"
     }
-  }, [_vm._v("mdi-magnify")]), _vm._v("\n                Listar\n            ")], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
-    staticClass: "mt-1"
-  }, [_c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.meta.medicos,
-      label: "Médico",
+      label: "Profesional de la Salud",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdMedico"),
       "error-messages": _vm.form.errors.get("IdMedico"),
@@ -321670,13 +322019,18 @@ var render = function render() {
       expression: "form.IdMedico"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
+    attrs: {
+      cols: "12",
+      sm: "4",
+      md: "4"
+    }
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.meta.servicios,
-      label: "Servicio CE",
+      label: "Consultorio CE",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdServicio"),
       "error-messages": _vm.form.errors.get("IdServicio"),
@@ -321690,11 +322044,16 @@ var render = function render() {
       expression: "form.IdServicio"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "3",
+      md: "4"
+    }
   }, [_c("v-select", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.turnos,
       label: "Turno",
       "hide-details": "auto",
@@ -321714,14 +322073,16 @@ var render = function render() {
       expression: "form.Turno"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2",
     attrs: {
-      cols: "12"
+      cols: "6",
+      sm: "5",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       type: "datetime-local",
       label: "Fecha",
       "hide-details": "auto",
@@ -321736,14 +322097,16 @@ var render = function render() {
       expression: "form.FechaInicio"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2",
     attrs: {
-      cols: "12"
+      cols: "10",
+      sm: "5",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       type: "datetime-local",
       label: "Inicio",
       "hide-details": "auto",
@@ -321757,28 +322120,52 @@ var render = function render() {
       },
       expression: "form.FechaFin"
     }
-  })], 1)], 1), _vm._v(" "), _c("br"), _vm._v(" "), _vm.items.length > 0 ? _c("v-data-table", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2",
+      sm: "2",
+      md: "2"
+    }
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary",
+      small: "",
+      fab: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.getData();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_vm.items.length > 0 ? _c("v-data-table", {
+    staticClass: "mt-2 elevation-2 rounded",
     attrs: {
       headers: _vm.headers,
       items: _vm.items,
       "disable-sort": "",
       "disable-filtering": "",
+      dense: "",
       "hide-default-footer": "",
       "items-per-page": _vm.itemsPerPage,
-      "mobile-breakpoint": "0",
       density: "compact"
     },
     scopedSlots: _vm._u([{
       key: "item.FechaIngreso",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n              " + _vm._s(_vm.$moment(item.FechaIngreso).format("DD/MM/YYYY HH:mm")) + "\n            ")];
+        return [_vm._v("\n                    " + _vm._s(_vm.$moment(item.FechaIngreso).format("DD/MM/YYYY HH:mm")) + "\n                    ")];
       }
     }, {
       key: "item.FechaCrea",
       fn: function fn(_ref2) {
         var item = _ref2.item;
-        return [_vm._v("\n              " + _vm._s(_vm.$moment(item.FechaCrea).format("DD/MM/YYYY HH:mm")) + "\n            ")];
+        return [_vm._v("\n                    " + _vm._s(_vm.$moment(item.FechaCrea).format("DD/MM/YYYY HH:mm")) + "\n                    ")];
       }
     }, {
       key: "item.actions",
@@ -321815,7 +322202,12 @@ var render = function render() {
               return _vm.clickCrud("show", item);
             }
           }
-        }, [_c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), _c("v-list-item", {
+        }, [_c("v-list-item-title", [_c("v-icon", {
+          attrs: {
+            small: "",
+            left: ""
+          }
+        }, [_vm._v("mdi-eye")]), _vm._v("\n                                            Ver\n                                        ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("delete", item);
@@ -321823,19 +322215,27 @@ var render = function render() {
           }
         }, [_c("v-list-item-title", {
           staticClass: "error--text"
-        }, [_vm._v("Eliminar")])], 1)], 1)], 1)];
+        }, [_c("v-icon", {
+          staticClass: "error--text",
+          attrs: {
+            small: "",
+            left: ""
+          }
+        }, [_vm._v("mdi-delete")]), _vm._v("\n                                            Eliminar\n                                        ")], 1)], 1)], 1)], 1)];
       }
     }], null, true)
-  }) : _vm._e()], 1), _vm._v(" "), _vm.items.length > 0 ? _c("v-card-actions", [_c("div", {
-    staticStyle: {
-      width: "180px"
+  }) : _vm._e()], 1), _vm._v(" "), _vm.items.length > 0 ? _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       items: [10, 25, 50, 100],
-      label: "Registros por pagina",
+      label: "Items por página",
       "hide-details": "auto"
     },
     on: {
@@ -321850,11 +322250,16 @@ var render = function render() {
       },
       expression: "itemsPerPage"
     }
-  })], 1), _vm._v(" "), _c("v-pagination", {
-    staticClass: "mx-auto",
+  })], 1) : _vm._e(), _vm._v(" "), _vm.items.length > 0 ? _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
+  }, [_c("v-pagination", {
     attrs: {
       length: _vm.pageCount,
-      "total-visible": "10"
+      "total-visible": "7"
     },
     on: {
       input: function input($event) {
@@ -321868,7 +322273,7 @@ var render = function render() {
       },
       expression: "page"
     }
-  })], 1) : _vm._e()], 1);
+  })], 1) : _vm._e()], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -321914,14 +322319,19 @@ var render = function render() {
     }
   }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n      " + _vm._s(_vm.title) + "\n\n      "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
-      icon: ""
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
     },
     on: {
       click: function click($event) {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", {
     ref: "form",
     staticClass: "pt-3"
   }, [_c("v-row", {
@@ -322009,7 +322419,7 @@ var render = function render() {
     attrs: {
       colspan: "8"
     }
-  }, [_vm._v("\n                    (*)FECHA DE NACIMIENTO: " + _vm._s(_vm.$moment(_vm.item.FechaNacimiento, "YYYY-MM-DD").format("DD/MM/YYYY")) + " \n                  ")])]), _vm._v(" "), _vm._l(_vm.item.Detalles, function (det, indexDet) {
+  }, [_vm._v("\n                    (*)FECHA DE NACIMIENTO: " + _vm._s(_vm.$moment(_vm.item.FechaNacimiento, "YYYY-MM-DD").format("DD/MM/YYYY")) + "\n                  ")])]), _vm._v(" "), _vm._l(_vm.item.Detalles, function (det, indexDet) {
     return _c("tr", {
       key: indexDet,
       staticClass: "hover-row"
@@ -322494,9 +322904,7 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "pa-3"
-  }, [_c("ResourceForm", {
+  return _c("div", [_c("ResourceForm", {
     ref: "ResourceForm",
     on: {
       submited: function submited($event) {
@@ -322533,47 +322941,56 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
-    staticClass: "m-2",
     attrs: {
-      loading: _vm.loading,
-      elevation: "0"
+      loading: _vm.loading
     }
-  }, [_c("v-card-title", {
-    staticClass: "pb-1"
-  }, [_c("v-row", [_c("v-col", {
-    staticClass: "d-flex",
+  }, [_c("v-card-subtitle", {
+    staticClass: "pa-3 ml-2 mr-2 mt-1"
+  }, [_c("legend", {
+    staticClass: "full-width"
+  }, [_c("v-row", {
     attrs: {
-      cols: "12"
+      dense: "",
+      "no-gutters": "",
+      justify: "space-between"
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-chip", {
+    attrs: {
+      small: "",
+      label: "",
+      outlined: ""
     }
   }, [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("Hisear Atenciones\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        Hisear Atenciones\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+    staticClass: "font-weight-bold font-custom control-label",
     attrs: {
-      color: "primary",
-      small: "",
-      rounded: ""
+      text: "",
+      color: _vm.isVisible ? "error" : "primary",
+      dark: ""
     },
     on: {
-      click: function click($event) {
-        return _vm.getData();
-      }
+      click: _vm.toggleVisibility
     }
-  }, [_c("v-icon", {
+  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", [_c("v-col", {
     attrs: {
-      left: ""
+      cols: "12",
+      sm: "5",
+      md: "4"
     }
-  }, [_vm._v("mdi-magnify")]), _vm._v("\n                Listar\n            ")], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
-    staticClass: "mt-1"
-  }, [_c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.meta.medicos,
-      label: "Médico",
+      label: "Profesional de la Salud",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdMedico"),
       "error-messages": _vm.form.errors.get("IdMedico"),
@@ -322587,13 +323004,18 @@ var render = function render() {
       expression: "form.IdMedico"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
+    attrs: {
+      cols: "12",
+      sm: "4",
+      md: "4"
+    }
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.meta.servicios,
-      label: "Servicio CE",
+      label: "Consultorio CE",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdServicio"),
       "error-messages": _vm.form.errors.get("IdServicio"),
@@ -322607,11 +323029,16 @@ var render = function render() {
       expression: "form.IdServicio"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "3",
+      md: "4"
+    }
   }, [_c("v-select", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.turnos,
       label: "Turno",
       "hide-details": "auto",
@@ -322631,16 +323058,18 @@ var render = function render() {
       expression: "form.Turno"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2",
     attrs: {
-      cols: "12"
+      cols: "6",
+      sm: "5",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       type: "datetime-local",
-      label: "Fecha",
+      label: "Fecha Inicio",
       "hide-details": "auto",
       error: _vm.form.errors.has("FechaInicio"),
       "error-messages": _vm.form.errors.get("FechaInicio")
@@ -322653,16 +323082,18 @@ var render = function render() {
       expression: "form.FechaInicio"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2",
     attrs: {
-      cols: "12"
+      cols: "10",
+      sm: "5",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       type: "datetime-local",
-      label: "Inicio",
+      label: "Fecha Fin",
       "hide-details": "auto",
       error: _vm.form.errors.has("FechaFin"),
       "error-messages": _vm.form.errors.get("FechaFin")
@@ -322674,11 +323105,28 @@ var render = function render() {
       },
       expression: "form.FechaFin"
     }
-  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2",
+      sm: "2",
+      md: "2"
+    }
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary",
+      small: "",
+      fab: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.getData();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_vm._l(_vm.items, function (item, index) {
+  }, _vm._l(_vm.items, function (item, index) {
     return _c("table", {
       key: index,
       staticStyle: {
@@ -322722,7 +323170,7 @@ var render = function render() {
       attrs: {
         rowspan: "2"
       }
-    }, [_vm._v("CODIGO CIE/CPT")]), _vm._v(" "), _c("td", {
+    }, [_vm._v("CÓDIGO CIE/CPT")]), _vm._v(" "), _c("td", {
       staticClass: "text-center",
       staticStyle: {
         width: "60px"
@@ -322765,21 +323213,22 @@ var render = function render() {
       }
     }, [_vm._v("3°")])])]) : _vm._e(), _vm._v(" "), _c("tbody", [_c("tr", [_c("td", {
       staticClass: "text-left pl-1 p-color"
-    }, [_vm._v("APELLIDOS Y NOMBRE : \n                  "), _c("strong", [_vm._v(_vm._s(item.Paciente.ApellidoPaterno + " " + item.Paciente.ApellidoMaterno + " " + item.Paciente.PrimerNombre))]), _vm._v(" | \n                  "), _c("v-chip", {
+    }, [_vm._v("APELLIDOS Y NOMBRE :\n                  "), _c("strong", [_vm._v(_vm._s(item.Paciente.ApellidoPaterno + " " + item.Paciente.ApellidoMaterno + " " + item.Paciente.PrimerNombre))]), _vm._v(" |\n                  "), _c("v-chip", {
       attrs: {
         "x-small": "",
         color: "teal",
         "text-color": "white"
       }
-    }, [_vm._v("\n                    " + _vm._s(item.IdAtencion) + "\n                  ")]), _vm._v("  \n                  " + _vm._s(_vm.$moment(item.FechaIngreso).format("DD/MM/YYYY")) + "\n                ")], 1), _vm._v(" "), _c("td", {
+    }, [_vm._v("\n                    " + _vm._s(item.IdAtencion) + "\n                  ")]), _vm._v("\n                  " + _vm._s(_vm.$moment(item.FechaIngreso).format("DD/MM/YYYY")) + "\n                ")], 1), _vm._v(" "), _c("td", {
       staticClass: "text-left",
       attrs: {
         colspan: "9"
       }
-    }, [_vm._v(" (*)FECHA DE NACIMIENTO: " + _vm._s(_vm.$moment(item.Paciente.FechaNacimiento /*, "YYYY-MM-DD"*/).format("DD/MM/YYYY")) + " \n                  "), _c("v-btn", {
+    }, [_vm._v(" (*)FECHA DE NACIMIENTO: " + _vm._s(_vm.$moment(item.Paciente.FechaNacimiento /*, "YYYY-MM-DD"*/).format("DD/MM/YYYY")) + "\n                  "), _c("v-btn", {
       attrs: {
         small: "",
-        icon: ""
+        icon: "",
+        title: "Actualizar"
       },
       on: {
         click: function click($event) {
@@ -322788,6 +323237,7 @@ var render = function render() {
       }
     }, [_c("v-icon", {
       attrs: {
+        color: "primary",
         small: ""
       }
     }, [_vm._v("\n                      mdi-sync\n                    ")])], 1)], 1)]), _vm._v(" "), _vm._l(item.Detalles, function (det, indexDet) {
@@ -322842,7 +323292,8 @@ var render = function render() {
       }, [indexDet != 0 ? _c("v-btn", {
         attrs: {
           small: "",
-          icon: ""
+          icon: "",
+          title: "Subir"
         },
         on: {
           click: function click($event) {
@@ -322861,7 +323312,8 @@ var render = function render() {
       }, [_c("v-btn", {
         attrs: {
           small: "",
-          icon: ""
+          icon: "",
+          title: "Eliminar"
         },
         on: {
           click: function click($event) {
@@ -322870,22 +323322,25 @@ var render = function render() {
         }
       }, [_c("v-icon", {
         attrs: {
+          color: "error",
           small: ""
         }
       }, [_vm._v("\n                      mdi mdi-delete\n                    ")])], 1)], 1)]);
     })], 2)]);
-  }), _vm._v(" "), _vm.items.length > 0 ? _c("v-btn", {
+  }), 0), _vm._v(" "), _c("v-col", {
+    staticClass: "text-right"
+  }, [_vm.items.length > 0 ? _c("v-btn", {
+    staticClass: "mr-2",
     attrs: {
       color: "primary",
-      small: "",
-      rounded: ""
+      small: ""
     },
     on: {
       click: function click($event) {
         return _vm.confirmar();
       }
     }
-  }, [_vm._v("\n            Registrar\n        ")]) : _vm._e()], 2)], 1)], 1), _vm._v(" "), _c("v-overlay", {
+  }, [_vm._v("\n            Registrar\n        ")]) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-overlay", {
     attrs: {
       value: _vm.isSending,
       relative: ""
@@ -322968,24 +323423,29 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-card", {
-    staticClass: "mx-auto mt-5",
+  return _c("v-card", [_c("v-card-title", {
+    staticClass: "d-flex pa-4"
+  }, [_c("v-icon", {
     attrs: {
-      width: "500",
-      outlined: ""
+      left: ""
     }
-  }, [_c("v-card-title", [_vm._v("\n    Imprime Formato HIS\n    "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+  }, [_vm._v("mdi-file")]), _vm._v(" "), _c("b", {
     staticClass: "mt-1"
-  }, [_c("v-col", {
+  }, [_vm._v("Imprime Formato HIS")]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6",
+      md: "5"
     }
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearble: "",
       items: _vm.meta.medicos,
-      label: "Médico",
+      label: "Profesional de la Salud",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdMedico"),
       "error-messages": _vm.form.errors.get("IdMedico"),
@@ -323000,14 +323460,17 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6",
+      md: "5"
     }
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearble: "",
       items: _vm.meta.servicios,
-      label: "Servicio CE",
+      label: "Consultorio CE",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdServicio"),
       "error-messages": _vm.form.errors.get("IdServicio"),
@@ -323022,12 +323485,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "5",
+      sm: "6",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
       outlined: "",
       dense: "",
+      clearble: "",
       items: _vm.turnos,
       label: "Turno",
       "hide-details": "auto",
@@ -323048,15 +323514,17 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "7",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearble: "",
       type: "datetime-local",
-      label: "Fecha",
+      label: "Fecha Inicio",
       "hide-details": "auto",
       error: _vm.form.errors.has("FechaInicio"),
       "error-messages": _vm.form.errors.get("FechaInicio")
@@ -323070,15 +323538,17 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "7",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearble: "",
       type: "datetime-local",
-      label: "Inicio",
+      label: "Fecha Fin",
       "hide-details": "auto",
       error: _vm.form.errors.has("FechaFin"),
       "error-messages": _vm.form.errors.get("FechaFin")
@@ -323091,14 +323561,15 @@ var render = function render() {
       expression: "form.FechaFin"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "py-0",
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "5",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-checkbox", {
     attrs: {
-      label: "Agregar Triaje",
+      label: "Triaje",
+      dense: "",
       "hide-details": "auto"
     },
     model: {
@@ -323115,7 +323586,7 @@ var render = function render() {
         return _vm.generateReport();
       }
     }
-  }, [_vm._v("GENERAR")])], 1)], 1);
+  }, [_c("v-icon", [_vm._v("mdi-file")]), _vm._v("Reporte")], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -325122,30 +325593,35 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("div", {
-    staticClass: "row"
+  return _c("v-card", [_c("div", {
+    staticClass: "row ma-1"
   }, [_c("div", {
     staticClass: "col-12"
-  }, [_c("v-row", [_c("v-col", {
+  }, [_c("v-row", {
+    staticClass: "pb-4 pt-1"
+  }, [_c("v-col", {
     staticClass: "pb-0",
     attrs: {
       cols: "12"
     }
-  }, [_c("h4", [_vm._v("Reporte: Cuentas de hospitalización sin código de prestación")]), _vm._v(" "), _c("hr", {
-    staticClass: "mb-1 pb-1"
+  }, [_c("h4", [_vm._v("Reporte: Cuentas de hospitalización sin código de prestación")]), _vm._v(" "), _c("v-divider", {
+    staticClass: "mb-4"
   }), _vm._v(" "), _c("div", {
     staticClass: "alert alert-info"
-  }, [_vm._v("\n                        El presente reporte permite visualizar las cuentas de hospitalización con fuente de financiamiento SIS que no han consignado código de prestación,\n                        a efectos de que el personal encargado de realizar la admisión hospitalización pueda consignarlo.\n                        "), _c("br"), _vm._v("\n                        Se debe indicar el código de prestación para que farmacia pueda hacer la descarga de medicamentos.\n                    ")]), _vm._v(" "), _c("v-btn", {
-    staticClass: "d-block",
+  }, [_vm._v("\n                        El presente reporte permite visualizar las cuentas de hospitalización con fuente de financiamiento SIS que no han consignado código de prestación,\n                        a efectos de que el personal encargado de realizar la admisión hospitalización pueda consignarlo.\n                        "), _c("br"), _vm._v("\n                        Se debe indicar el código de prestación para que farmacia pueda hacer la descarga de medicamentos.\n                    ")])], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "d-flex justify-end",
     attrs: {
-      color: "primary"
+      cols: "12"
+    }
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary",
+      block: _vm.$vuetify.breakpoint.smAndDown
     },
     on: {
       click: _vm.generarReporte
     }
-  }, [_vm._v("Generar reporte "), _c("v-icon", [_vm._v("mdi-file-document")])], 1)], 1)], 1)], 1)])]);
+  }, [_c("v-icon", [_vm._v("mdi-file-document")]), _vm._v("Generar reporte\n                    ")], 1)], 1)], 1)], 1)])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -325167,25 +325643,23 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
-  }, [_c("v-row", [_c("v-col", {
+  return _c("v-card", [_c("v-row", {
+    staticClass: "ma-2 pb-4"
+  }, [_c("v-col", {
     staticClass: "pb-0",
     attrs: {
       cols: "12"
     }
-  }, [_c("h4", [_vm._v("Reporte: Información de Hospitalización y Emergencia")]), _vm._v(" "), _c("hr", {
-    staticClass: "mb-1 pb-1"
+  }, [_c("h4", [_vm._v("Reporte: Información de Hospitalización y Emergencia")]), _vm._v(" "), _c("v-divider", {
+    staticClass: "pa-0 mb-2"
   }), _vm._v(" "), _c("div", {
     staticClass: "alert alert-info"
-  }, [_vm._v("\n                        El presente reporte muestra la información de Hospitalización y Emergencia de los Pacientes.\n                    ")])]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                        El presente reporte muestra la información de Hospitalización y Emergencia de los Pacientes.\n                    ")])], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pb-0",
     attrs: {
-      cols: "4"
+      cols: "12",
+      sm: "12",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -325203,30 +325677,34 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pb-0",
     attrs: {
-      cols: "4"
+      cols: "12",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-btn", {
-    staticClass: "d-block",
     attrs: {
-      color: "primary"
+      color: "error",
+      block: ""
     },
     on: {
       click: _vm.generarReporte
     }
-  }, [_vm._v("Generar reporte Emergencia\n                        "), _c("v-icon", [_vm._v("mdi-file-document")])], 1)], 1), _vm._v(" "), _c("v-col", {
+  }, [_c("v-icon", [_vm._v("mdi-file-document")]), _vm._v("Reporte Emergencia\n                    ")], 1)], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pb-0",
     attrs: {
-      cols: "4"
+      cols: "12",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-btn", {
-    staticClass: "d-block",
     attrs: {
-      color: "primary"
+      color: "primary",
+      block: ""
     },
     on: {
       click: _vm.generarReporteHospi
     }
-  }, [_vm._v("Generar reporte\n                        Hospitalización\n                        "), _c("v-icon", [_vm._v("mdi-file-document")])], 1)], 1)], 1)], 1)])]);
+  }, [_c("v-icon", [_vm._v("mdi-file-document")]), _vm._v("Reporte hospitalización\n                    ")], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -325250,7 +325728,8 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("v-card", {
     attrs: {
-      elevation: "0"
+      elevation: "0",
+      outlined: ""
     }
   }, [_c("v-card-title", [_c("c-basic-filters", {
     attrs: {
@@ -325283,8 +325762,12 @@ var render = function render() {
       key: "filters",
       fn: function fn(_ref) {
         var meta = _ref.meta;
-        return [_c("div", {
-          staticClass: "col-md-4 col-lg-2"
+        return [_c("v-col", {
+          attrs: {
+            cols: "12",
+            sm: "4",
+            md: "3"
+          }
         }, [_c("v-autocomplete", {
           attrs: {
             label: "Admisionista",
@@ -325301,8 +325784,12 @@ var render = function render() {
             },
             expression: "filters.admisionista_id"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-4 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "6",
+            sm: "4",
+            md: "3"
+          }
         }, [_c("v-autocomplete", {
           attrs: {
             label: "Tipo Financiamiento",
@@ -325319,8 +325806,12 @@ var render = function render() {
             },
             expression: "filters.fuente_finan_id"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-4 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "6",
+            sm: "4",
+            md: "3"
+          }
         }, [_c("v-autocomplete", {
           attrs: {
             label: "Tipo Servicio",
@@ -325337,26 +325828,12 @@ var render = function render() {
             },
             expression: "filters.tipo_servicio_id"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-4 col-lg-2"
-        }, [_c("v-autocomplete", {
+        })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            label: "Tipo Alta",
-            items: meta.tipos_alta,
-            "hide-details": "",
-            dense: "",
-            outlined: "",
-            clearable: ""
-          },
-          model: {
-            value: _vm.filters.tipo_alta_id,
-            callback: function callback($$v) {
-              _vm.$set(_vm.filters, "tipo_alta_id", $$v);
-            },
-            expression: "filters.tipo_alta_id"
+            cols: "12",
+            sm: "4",
+            md: "3"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-4 col-lg-4"
         }, [_c("v-text-field", {
           attrs: {
             label: "Paciente",
@@ -325385,17 +325862,44 @@ var render = function render() {
             },
             expression: "paciente.ApellidosNombres"
           }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "6",
+            sm: "4",
+            md: "3"
+          }
+        }, [_c("v-autocomplete", {
+          attrs: {
+            label: "Tipo Alta",
+            items: meta.tipos_alta,
+            "hide-details": "",
+            dense: "",
+            outlined: "",
+            clearable: ""
+          },
+          model: {
+            value: _vm.filters.tipo_alta_id,
+            callback: function callback($$v) {
+              _vm.$set(_vm.filters, "tipo_alta_id", $$v);
+            },
+            expression: "filters.tipo_alta_id"
+          }
         })], 1)];
       }
     }, {
       key: "datefilters",
       fn: function fn() {
-        return [_c("div", {
-          staticClass: "col-md-2 col-lg-2"
+        return [_c("v-col", {
+          attrs: {
+            cols: "6",
+            sm: "4",
+            md: "3"
+          }
         }, [_c("v-select", {
           attrs: {
             "hide-details": "",
             dense: "",
+            clearable: "",
             outlined: "",
             items: _vm.tipos_periodos,
             label: "Buscar en Periodo por"
@@ -325407,12 +325911,17 @@ var render = function render() {
             },
             expression: "filters.tipo_periodo"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "6",
+            sm: "4",
+            md: "3"
+          }
         }, [_c("v-text-field", {
           attrs: {
             "hide-details": "",
             dense: "",
+            clearable: "",
             outlined: "",
             type: "date",
             label: "Fecha Inicio"
@@ -325424,8 +325933,12 @@ var render = function render() {
             },
             expression: "filters.date_start"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "6",
+            sm: "4",
+            md: "3"
+          }
         }, [_c("v-text-field", {
           attrs: {
             "hide-details": "",
@@ -325442,12 +325955,17 @@ var render = function render() {
             },
             expression: "filters.time_start"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "5",
+            sm: "4",
+            md: "3"
+          }
         }, [_c("v-text-field", {
           attrs: {
             "hide-details": "",
             dense: "",
+            clearable: "",
             outlined: "",
             type: "date",
             label: "Fecha Fin"
@@ -325459,8 +325977,12 @@ var render = function render() {
             },
             expression: "filters.date_end"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "5",
+            sm: "4",
+            md: "3"
+          }
         }, [_c("v-text-field", {
           attrs: {
             "hide-details": "",
@@ -325477,13 +325999,30 @@ var render = function render() {
             },
             expression: "filters.time_end"
           }
-        })], 1)];
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "2",
+            sm: "4",
+            md: "3"
+          }
+        }, [_c("v-btn", {
+          attrs: {
+            color: "primary",
+            fab: "",
+            small: "",
+            loading: _vm.loading_submit
+          },
+          on: {
+            click: function click($event) {
+              $event.preventDefault();
+              return _vm.$emit("clicked");
+            }
+          }
+        }, [_c("v-icon", [_vm._v(" mdi-magnify ")])], 1)], 1)];
       },
       proxy: true
     }])
-  })], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "py-1"
-  }, [_c("c-simple-data-table", {
+  })], 1), _vm._v(" "), _c("v-card-text", [_c("c-simple-data-table", {
     ref: "seleccionfiltersref",
     attrs: {
       apiResource: _vm.apiResource,
@@ -325589,29 +326128,31 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
-  }, [_c("v-row", [_c("v-col", {
+  return _c("v-card", [_c("v-card-title", {
+    staticClass: "d-flex pl-4 mb-n2"
+  }, [_c("b", {
+    staticClass: "mt-1"
+  }, [_vm._v("Ingresos por emergencia / hospitalización diarios")]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "pa-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    staticClass: "pa-1"
+  }, [_c("v-col", {
     staticClass: "pb-0",
     attrs: {
       cols: "12"
     }
-  }, [_c("h4", [_vm._v("Reporte: Ingresos por emergencia / hospitalización diarios")]), _vm._v(" "), _c("hr", {
-    staticClass: "mb-1 pb-1"
-  }), _vm._v(" "), _c("div", {
+  }, [_c("div", {
     staticClass: "alert alert-info"
   }, [_vm._v("\n                        El presente reporte muestra la relación de pacientes ingresados por emergencia u\n                        hospitalización que se encuentren sin alta médica.\n                    ")])]), _vm._v(" "), _c("v-col", {
     staticClass: "pb-0",
     attrs: {
-      cols: "4"
+      cols: "6",
+      sm: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "date",
       label: "Fecha Inicial",
       clearable: "",
@@ -325627,11 +326168,13 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pb-0",
     attrs: {
-      cols: "4"
+      cols: "6",
+      sm: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "date",
       label: "Fecha Final",
       clearable: "",
@@ -325647,17 +326190,18 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pb-0",
     attrs: {
-      cols: "4"
+      cols: "12",
+      sm: "2"
     }
   }, [_c("v-btn", {
-    staticClass: "d-block",
     attrs: {
-      color: "primary"
+      color: "primary",
+      block: ""
     },
     on: {
       click: _vm.generarReporte
     }
-  }, [_vm._v("Generar reporte\n                        "), _c("v-icon", [_vm._v("mdi-file-document")])], 1)], 1)], 1)], 1)])]);
+  }, [_c("v-icon", [_vm._v("mdi-file-document")]), _vm._v("Reporte\n                    ")], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -325705,24 +326249,41 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("div", {
-    staticClass: "row"
+  return _c("v-card", [_c("div", {
+    staticClass: "row ma-1"
   }, [_c("div", {
     staticClass: "col-12"
-  }, [_c("v-row", [_c("v-col", {
+  }, [_c("v-row", {
+    staticClass: "pb-4 pt-1"
+  }, [_c("v-col", {
     staticClass: "pb-0",
     attrs: {
       cols: "12"
     }
-  }, [_c("h4", [_vm._v("Reporte: Relación de camas en hospitalización")]), _vm._v(" "), _c("hr", {
-    staticClass: "mb-1 pb-1"
+  }, [_c("h4", [_vm._v("Reporte: Relación de camas en hospitalización")]), _vm._v(" "), _c("v-divider", {
+    staticClass: "mb-4"
   }), _vm._v(" "), _c("fieldset", {
-    staticClass: "border pl-2 pb-2"
+    staticClass: "pl-2 pb-2"
   }, [_c("legend", {
     staticClass: "w-auto"
-  }, [_c("label", [_vm._v("Parámetros de búsqueda")])]), _vm._v(" "), _c("input", {
+  }, [_c("v-chip", {
+    attrs: {
+      outlined: "",
+      label: "",
+      small: ""
+    }
+  }, [_vm._v("Parámetros de búsqueda")])], 1), _vm._v(" "), _c("v-row", {
+    attrs: {
+      align: "center"
+    }
+  }, [_c("v-col", {
+    staticClass: "mt-1",
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "4"
+    }
+  }, [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -325758,12 +326319,20 @@ var render = function render() {
     attrs: {
       "for": "labelTotalServicios"
     }
-  }, [_vm._v("Mostrar camas de todos los servicios")]), _vm._v(" "), _c("v-autocomplete", {
+  }, [_vm._v("Mostrar camas de todos los servicios")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "4"
+    }
+  }, [_c("v-autocomplete", {
     attrs: {
       dense: "",
       outlined: "",
+      clearable: "",
+      "hide-details": "",
       items: _vm.servicios,
-      label: "Seleccione servicio de análisis",
+      label: "Servicio de análisis",
       "item-value": "IdServicio",
       "item-text": "DescripcionLarga",
       disabled: _vm.totalServiciosCheckBox
@@ -325775,15 +326344,21 @@ var render = function render() {
       },
       expression: "servicioSeleccionado"
     }
-  }), _vm._v(" "), _c("v-btn", {
-    staticClass: "d-block",
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      color: "primary"
+      cols: "12",
+      sm: "12",
+      md: "2"
+    }
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary",
+      block: ""
     },
     on: {
       click: _vm.generarReporte
     }
-  }, [_vm._v("Generar reporte "), _c("v-icon", [_vm._v("mdi-file-document")])], 1)], 1)])], 1)], 1)])]);
+  }, [_c("v-icon", [_vm._v("mdi-file-document")]), _vm._v("Generar reporte\n                                ")], 1)], 1)], 1)], 1)], 1)], 1)], 1)])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -336036,30 +336611,56 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
-    staticClass: "m-2",
     attrs: {
       outlined: "",
       elevation: "0"
     }
-  }, [_c("v-card-title", {
-    staticClass: "pb-1"
-  }, [_c("v-row", [_c("v-col", {
-    staticClass: "d-flex",
+  }, [_c("v-card-subtitle", {
+    staticClass: "pa-3 ml-2 mr-2 mt-1"
+  }, [_c("legend", {
+    staticClass: "full-width"
+  }, [_c("v-row", {
     attrs: {
-      cols: "12"
+      dense: "",
+      "no-gutters": ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-chip", {
+    attrs: {
+      small: "",
+      label: "",
+      outlined: ""
     }
   }, [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(_vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+    staticClass: "font-weight-bold font-custom control-label",
+    attrs: {
+      text: "",
+      color: _vm.isVisible ? "error" : "primary",
+      dark: ""
+    },
+    on: {
+      click: _vm.toggleVisibility
+    }
+  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-col", {
+    staticClass: "d-flex flex-column flex-sm-row",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-btn", {
     staticStyle: {
       "text-decoration": "none"
     },
     attrs: {
-      color: "orange lighten-2 mr-2",
+      color: "orange lighten-2 mr-2 mb-1",
       small: "",
-      rounded: "",
+      block: _vm.$vuetify.breakpoint.smAndDown,
       href: _vm.urlPowerBi,
       target: "_blank"
     }
@@ -336072,12 +336673,11 @@ var render = function render() {
       src: __webpack_require__(/*! ./img/powerbi_icon.svg */ "./Modules/Programacion/Resources/assets/js/components/Reporte/img/powerbi_icon.svg"),
       alt: "Power BI"
     }
-  }), _vm._v(" \n                Power BI\n            ")]), _vm._v(" "), _c("v-btn", {
-    staticClass: "mr-2",
+  }), _vm._v("\n                        Power BI\n                    ")]), _vm._v(" "), _c("v-btn", {
     attrs: {
       color: "success",
       small: "",
-      rounded: ""
+      block: _vm.$vuetify.breakpoint.smAndDown
     },
     on: {
       click: function click($event) {
@@ -336088,33 +336688,24 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n            ")], 1), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "primary",
-      small: "",
-      rounded: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.getData();
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-magnify")]), _vm._v("\n                Buscar\n            ")], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "py-1 px-0"
-  }, [_c("v-row", {
-    staticClass: "m-1"
+  }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar\n                    ")], 1)], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", {
+    staticClass: "pt-3 pl-3 pr-3"
   }, [_c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "4"
+    }
   }, [_c("CBuscadorMedico", {
     on: {
       selected: _vm.selected
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "4"
+    }
   }, [_c("v-autocomplete", {
     staticClass: "input-prepend",
     attrs: {
@@ -336124,7 +336715,6 @@ var render = function render() {
       items: _vm.meta.departamentos,
       loading: _vm.loadingMeta,
       label: "Departamento Ingreso",
-      placeholder: "Departamento Ingreso",
       "hide-details": "auto"
     },
     on: {
@@ -336140,7 +336730,11 @@ var render = function render() {
       expression: "form.departamentoId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "4"
+    }
   }, [_c("v-autocomplete", {
     staticClass: "input-prepend",
     attrs: {
@@ -336148,8 +336742,7 @@ var render = function render() {
       outlined: "",
       clearable: "",
       items: _vm.especialidades,
-      label: "Especialidad Ingreso",
-      placeholder: "Especialidad Ingreso",
+      label: "Servicio Ingreso",
       "hide-details": "auto"
     },
     on: {
@@ -336165,7 +336758,11 @@ var render = function render() {
       expression: "form.especialidadId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "4"
+    }
   }, [_c("v-autocomplete", {
     staticClass: "input-prepend",
     attrs: {
@@ -336173,8 +336770,7 @@ var render = function render() {
       outlined: "",
       clearable: "",
       items: _vm.servicios,
-      label: "Servicio Ingreso",
-      placeholder: "Servicio Ingreso",
+      label: "Consultorio Ingreso",
       "hide-details": "auto"
     },
     on: {
@@ -336190,7 +336786,11 @@ var render = function render() {
       expression: "form.servicioId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "5",
+      sm: "5",
+      md: "3"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "date",
@@ -336216,7 +336816,11 @@ var render = function render() {
       expression: "form.fecha_desde"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "5",
+      sm: "5",
+      md: "3"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "date",
@@ -336241,7 +336845,26 @@ var render = function render() {
       },
       expression: "form.fecha_hasta"
     }
-  })], 1)], 1), _vm._v(" "), _c("v-data-table", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2",
+      sm: "2",
+      md: "2"
+    }
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary",
+      small: "",
+      fab: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.getData();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pa-0"
+  }, [_c("v-data-table", {
     staticClass: "mt-3",
     attrs: {
       headers: _vm.headers,
@@ -336249,6 +336872,7 @@ var render = function render() {
       loading: _vm.loading,
       "disable-sort": "",
       "disable-filtering": "",
+      dense: "",
       "hide-default-footer": "",
       "items-per-page": _vm.itemsPerPage,
       "mobile-breakpoint": "0",
@@ -359665,7 +360289,7 @@ var render = function render() {
     on: {
       click: _vm.clickSeeMore
     }
-  }, [_c("strong", [_vm._v("\n                                [+ Ver filtros]")])])] : [_c("a", {
+  }, [_c("strong", [_vm._v("\n                                [+ Filtros]")])])] : [_c("a", {
     staticClass: "control-label font-weight-bold font-custom",
     staticStyle: {
       color: "#ff2323"
@@ -359673,7 +360297,7 @@ var render = function render() {
     on: {
       click: _vm.clickSeeMore
     }
-  }, [_c("strong", [_vm._v("\n                                [- Ocultar Filtros]")])])]], 2)]), _vm._v(" "), _vm.create ? _c("div", {
+  }, [_c("strong", [_vm._v("\n                                [- Filtros]")])])]], 2)]), _vm._v(" "), _vm.create ? _c("div", {
     staticClass: "col-md-4 py-1 text-right"
   }, [_vm._t("optButtons", function () {
     return [_c("v-btn", {
@@ -359806,23 +360430,23 @@ var render = function render() {
         },
         expression: "form.date_end"
       }
-    })], 1)] : _vm._e()];
-  })] : _vm._e(), _vm._v(" "), _c("div", {
-    staticClass: "col-md-4 col-lg-2"
-  }, [_c("v-btn", {
-    attrs: {
-      color: "primary",
-      fab: "",
-      small: "",
-      loading: _vm.loading_submit
-    },
-    on: {
-      click: function click($event) {
-        $event.preventDefault();
-        return _vm.$emit("clicked");
+    })], 1)] : _vm._e(), _vm._v(" "), _c("div", {
+      staticClass: "col-md-4 col-lg-2"
+    }, [_c("v-btn", {
+      attrs: {
+        color: "primary",
+        fab: "",
+        small: "",
+        loading: _vm.loading_submit
+      },
+      on: {
+        click: function click($event) {
+          $event.preventDefault();
+          return _vm.$emit("clicked");
+        }
       }
-    }
-  }, [_c("v-icon", [_vm._v(" mdi-magnify ")])], 1)], 1)], 2) : _vm._e()])]);
+    }, [_c("v-icon", [_vm._v(" mdi-magnify ")])], 1)], 1)];
+  })] : _vm._e()], 2) : _vm._e()])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -359965,9 +360589,8 @@ var render = function render() {
       outlined: "",
       clearable: "",
       loading: _vm.loading,
-      label: "Paciente",
       items: _vm.pacientes,
-      placeholder: "Paciente [Apellidos y Nombres]",
+      label: "Paciente [Apellidos y Nombres]",
       "hide-details": "auto",
       "prepend-inner-icon": "mdi-account-search"
     },
@@ -360493,12 +361116,13 @@ var render = function render() {
       dense: ""
     }
   }, [_c("v-col", {
-    staticClass: "ma-0",
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-data-table", {
-    staticClass: "elevation-0",
+    staticClass: "mt-2 mb-1 elevation-2 rounded",
     attrs: {
       "disable-sort": "",
       dense: "",
@@ -360507,7 +361131,6 @@ var render = function render() {
       loading: _vm.loading,
       "loading-text": "Cargando...",
       elevation: "0",
-      "mobile-breakpoint": "0",
       height: _vm.height ? _vm.height : "auto",
       "disable-pagination": "",
       "hide-default-footer": true,
@@ -360553,15 +361176,13 @@ var render = function render() {
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "ml-2",
     attrs: {
-      cols: "1"
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     staticClass: "rm-inputline",
-    staticStyle: {
-      width: "120px !important"
-    },
     attrs: {
       outlined: "",
       items: _vm.pagesOpts,
@@ -360582,12 +361203,14 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "9"
+      cols: "12",
+      sm: "10",
+      md: "10"
     }
   }, [_c("v-pagination", {
     attrs: {
       length: _vm.pagination.last_page,
-      "total-visible": 10,
+      "total-visible": 7,
       disabled: _vm.loading,
       dense: ""
     },
@@ -361382,7 +362005,9 @@ var render = function render() {
         }, [_c("v-icon", [_vm._v("mdi-plus")])], 1)];
       }
     }], null, true)
-  }), _vm._v(" "), _c("v-row", [_c("v-col", {
+  }), _vm._v(" "), _c("v-row", {
+    staticClass: "mt-2"
+  }, [_c("v-col", {
     attrs: {
       cols: "3",
       sm: "2"
@@ -362083,15 +362708,14 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "row",
-    staticStyle: {
-      "border-bottom": "1px solid black"
+  return _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
     }
-  }, [_c("div", {
-    staticClass: "col-12"
   }, [_c("v-data-table", {
-    staticClass: "elevation-0",
+    staticClass: "elevation-2 rounded",
     attrs: {
       dense: "",
       headers: _vm.headerComputed,
@@ -362121,12 +362745,13 @@ var render = function render() {
         }
       };
     })], null, true)
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col-md-2"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
+    }
   }, [_c("v-select", {
-    staticStyle: {
-      width: "8rem !important"
-    },
     attrs: {
       items: [{
         text: 5,
@@ -362157,8 +362782,12 @@ var render = function render() {
       },
       expression: "pagination.per_page"
     }
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col-md-10"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
   }, [_c("v-pagination", {
     attrs: {
       disabled: _vm.loading_submit,
@@ -362176,7 +362805,7 @@ var render = function render() {
       },
       expression: "pagination.current_page"
     }
-  })], 1)]);
+  })], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -366108,66 +366737,9 @@ var render = function render() {
     }
   }, [_c("v-col", {
     attrs: {
-      cols: "4",
-      md: "4"
-    }
-  }, [_c("v-text-field", {
-    directives: [{
-      name: "mask",
-      rawName: "v-mask",
-      value: "############",
-      expression: "'############'"
-    }],
-    attrs: {
-      label: "ID",
-      dense: "",
-      "hide-details": "auto",
-      outlined: "",
-      clearable: ""
-    },
-    on: {
-      keydown: function keydown($event) {
-        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-        return _vm.$refs.dataTable.getRecords();
-      }
-    },
-    model: {
-      value: _vm.form.idPaciente,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "idPaciente", $$v);
-      },
-      expression: "form.idPaciente"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "8",
-      md: "8"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      label: "Apellidos y Nombres",
-      dense: "",
-      "hide-details": "auto",
-      outlined: "",
-      clearable: ""
-    },
-    on: {
-      keydown: function keydown($event) {
-        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-        return _vm.$refs.dataTable.getRecords();
-      }
-    },
-    model: {
-      value: _vm.form.fullName,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "fullName", $$v);
-      },
-      expression: "form.fullName"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
       cols: "6",
-      md: "6"
+      sm: "6",
+      md: "3"
     }
   }, [_c("v-text-field", {
     directives: [{
@@ -366199,7 +366771,8 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "6"
+      sm: "6",
+      md: "3"
     }
   }, [_c("v-text-field", {
     directives: [{
@@ -366229,6 +366802,52 @@ var render = function render() {
       expression: "form.hc"
     }
   })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "9",
+      sm: "9",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Apellidos y Nombres",
+      dense: "",
+      "hide-details": "auto",
+      outlined: "",
+      clearable: ""
+    },
+    on: {
+      keydown: function keydown($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.$refs.dataTable.getRecords();
+      }
+    },
+    model: {
+      value: _vm.form.fullName,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "fullName", $$v);
+      },
+      expression: "form.fullName"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "3",
+      sm: "3",
+      md: "2"
+    }
+  }, [_c("v-btn", {
+    staticClass: "ml-2",
+    attrs: {
+      color: "primary",
+      loading: _vm.loading,
+      fab: "",
+      small: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.$refs.dataTable.getRecords();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -372699,19 +373318,18 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("v-row", [_c("v-col", {
+  return _c("v-card", [_c("v-card-title", [_c("v-icon", {
     attrs: {
-      cols: "12"
+      left: ""
     }
-  }, [_c("h4", [_vm._v("Reporte: Consumo por cuenta")]), _vm._v(" "), _c("hr", {
-    staticClass: "mb-1 pb-1"
-  })])], 1), _vm._v(" "), _c("v-row", {
-    staticClass: "mt-0 pt-0"
+  }, [_vm._v("mdi-file")]), _vm._v(" "), _c("h4", [_vm._v("Reporte: Consumo por cuenta")])], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    staticClass: "mt-0 pt-0 pb-2"
   }, [_c("v-col", {
     attrs: {
       cols: "12",
+      sm: "5",
       md: "4"
     }
   }, [_c("v-text-field", {
@@ -372719,6 +373337,7 @@ var render = function render() {
       dense: "",
       type: "number",
       label: "N° de cuenta",
+      outlined: "",
       "append-icon": "mdi-account-search-outline",
       clearable: "",
       "clear-icon": "mdi-close-circle",
@@ -372748,6 +373367,7 @@ var render = function render() {
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       label: "N° de cuenta relacionada encontrada (emergencia): ",
       disabled: ""
     },
@@ -372785,7 +373405,7 @@ var render = function render() {
           attrs: {
             color: _vm.comboAtencionesSeleccion.length > 0 ? "primary" : ""
           }
-        }, [_vm._v("\n                                    " + _vm._s(_vm.icon) + "\n                                ")])], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_vm._v(" Seleccionar todo ")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+        }, [_vm._v("\n                                        " + _vm._s(_vm.icon) + "\n                                    ")])], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_vm._v(" Seleccionar todo ")])], 1)], 1), _vm._v(" "), _c("v-divider", {
           staticClass: "mt-2"
         })];
       },
@@ -372818,41 +373438,41 @@ var render = function render() {
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("\n                                            N°C: " + _vm._s(item.IdCuentaAtencion) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                                N°C: " + _vm._s(item.IdCuentaAtencion) + "\n                                            ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("\n                                            F.Ingreso: " + _vm._s(item.FechaIngreso) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                                F.Ingreso: " + _vm._s(item.FechaIngreso) + "\n                                            ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("\n                                            FF: " + _vm._s(item.FuenteFinanciamiento) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                                FF: " + _vm._s(item.FuenteFinanciamiento) + "\n                                            ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "blue-grey lighten-4",
                   small: ""
                 }
-              }, [_vm._v("\n                                            N°Recetas: " + _vm._s(item.NroRecetas) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                                N°Recetas: " + _vm._s(item.NroRecetas) + "\n                                            ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("\n                                            " + _vm._s(item.Servicio) + "\n                                        ")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                                " + _vm._s(item.Servicio) + "\n                                            ")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-chip", {
                 attrs: {
                   "text-color": "white",
                   color: item.Color,
                   small: ""
                 }
-              }, [_vm._v("\n                                            " + _vm._s(item.TipoServicio) + "\n                                        ")])], 1)], 1)], 1)];
+              }, [_vm._v("\n                                                " + _vm._s(item.TipoServicio) + "\n                                            ")])], 1)], 1)], 1)];
             }
           }], null, true)
         }, "v-list-item", attrs, false), on))];
@@ -372866,7 +373486,7 @@ var render = function render() {
           staticClass: "mt-1"
         }, [_c("span", [_vm._v(_vm._s(item.IdAtencion))])]) : _vm._e(), _vm._v(" "), index === 1 ? _c("span", {
           staticClass: "grey--text text-caption"
-        }, [_vm._v("\n                            (+" + _vm._s(_vm.comboAtencionesSeleccion.length - 1) + " cuenta(s))\n                        ")]) : _vm._e()];
+        }, [_vm._v("\n                                (+" + _vm._s(_vm.comboAtencionesSeleccion.length - 1) + " cuenta(s))\n                            ")]) : _vm._e()];
       }
     }, {
       key: "append-item",
@@ -372881,7 +373501,7 @@ var render = function render() {
           attrs: {
             color: "grey lighten-3"
           }
-        }, [_c("v-icon", [_vm._v(" mdi-alert-circle-outline ")])], 1), _vm._v(" "), _vm.likesAllAtenciones ? _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                    Has seleccionado todas las cuentas del paciente\n                                ")])], 1) : _vm.likesSomeAtenciones ? _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                    Atenciones adicionales a incluir:\n                                ")]), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v("\n                                    " + _vm._s(_vm.comboAtencionesSeleccion.length) + "\n                                ")])], 1) : _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                    Si no deseas incluir cuentas relacionadas...\n                                ")]), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v("\n                                    No selecciones ninguna opción en esta lista\n                                ")])], 1)], 1)];
+        }, [_c("v-icon", [_vm._v(" mdi-alert-circle-outline ")])], 1), _vm._v(" "), _vm.likesAllAtenciones ? _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                        Has seleccionado todas las cuentas del paciente\n                                    ")])], 1) : _vm.likesSomeAtenciones ? _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                        Atenciones adicionales a incluir:\n                                    ")]), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v("\n                                        " + _vm._s(_vm.comboAtencionesSeleccion.length) + "\n                                    ")])], 1) : _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                        Si no deseas incluir cuentas relacionadas...\n                                    ")]), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v("\n                                        No selecciones ninguna opción en esta lista\n                                    ")])], 1)], 1)];
       },
       proxy: true
     }]),
@@ -372895,13 +373515,15 @@ var render = function render() {
   })], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
+      sm: "7",
       md: "8"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       label: "Descripción de cuenta",
-      disabled: ""
+      disabled: "",
+      outlined: ""
     },
     model: {
       value: _vm.outputs.descripcion,
@@ -372912,14 +373534,16 @@ var render = function render() {
     }
   }), _vm._v(" "), _c("v-row", {}, [_c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "4",
+      sm: "5",
       md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       label: "N° HC",
-      disabled: ""
+      disabled: "",
+      outlined: ""
     },
     model: {
       value: _vm.outputs.nroHistoria,
@@ -372930,14 +373554,16 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "8",
+      sm: "7",
       md: "8"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       label: "Paciente",
-      disabled: ""
+      disabled: "",
+      outlined: ""
     },
     model: {
       value: _vm.outputs.nombrePaciente,
@@ -373051,7 +373677,7 @@ var render = function render() {
     on: {
       click: _vm.generarPdf
     }
-  }, [_vm._v("Ver reporte")])], 1)], 1)], 1)], 1), _vm._v(" "), _c("modal-paciente", {
+  }, [_c("v-icon", [_vm._v("mdi-file")]), _vm._v("Ver reporte")], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("modal-paciente", {
     attrs: {
       showModal: _vm.dialogPaciente,
       "return": _vm.paciente
@@ -373630,7 +374256,7 @@ var render = function render() {
   }, [_c("v-dialog", {
     attrs: {
       persistent: "",
-      "max-width": "70vw"
+      "max-width": "70rem"
     },
     model: {
       value: _vm.showModal,
@@ -373639,24 +374265,33 @@ var render = function render() {
       },
       expression: "showModal"
     }
-  }, [_c("v-card", [_c("v-card-title", [_vm._v("\n                Listado de atenciones\n                "), _c("v-spacer"), _vm._v(" "), _c("v-text-field", {
+  }, [_c("v-card", [_c("v-card-title", [_c("v-icon", {
     attrs: {
-      label: "Filtrar"
-    },
-    model: {
-      value: _vm.searchText,
-      callback: function callback($$v) {
-        _vm.searchText = $$v;
-      },
-      expression: "searchText"
+      left: ""
     }
-  })], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pb-0"
+  }, [_vm._v("mdi-account-search")]), _vm._v("\n                Listado de Atenciones\n\n                "), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-2"
   }, [_c("v-data-table", {
     staticClass: "elevation-1",
     attrs: {
       headers: _vm.headers,
       items: _vm.items,
+      "disable-sort": "",
+      dense: "",
       loading: _vm.loading,
       search: _vm.searchText,
       "items-per-page": 5,
@@ -373682,17 +374317,7 @@ var render = function render() {
         }, [_c("v-icon", [_vm._v("mdi-plus")])], 1)];
       }
     }])
-  })], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "blue darken-1",
-      text: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.close();
-      }
-    }
-  }, [_vm._v(" Cerrar")])], 1)], 1)], 1)], 1);
+  })], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -373730,19 +374355,42 @@ var render = function render() {
       },
       expression: "showModal"
     }
-  }, [_c("v-card", [_c("v-card-title", [_c("h6", [_vm._v("Buscar paciente")])]), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pb-0"
-  }, [_c("v-row", [_c("v-col", {
-    staticClass: "py-0",
+  }, [_c("v-card", [_c("v-card-title", [_c("v-icon", {
     attrs: {
-      cols: "5"
+      left: ""
+    }
+  }, [_vm._v("mdi-account-search")]), _vm._v(" "), _c("h4", [_vm._v("Buscar paciente")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-2"
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "5",
+      md: "5"
     }
   }, [_c("v-select", {
     staticClass: "pr-4",
     attrs: {
       dense: "",
-      filled: "",
-      label: "Tip. Busq. Paciente",
+      outlined: "",
+      label: "Tipo Búsqueda",
       items: _vm.tiposBusquedasPac,
       "item-value": "id",
       "item-text": "nombre",
@@ -373757,15 +374405,19 @@ var render = function render() {
       expression: "tipBusSelecPac"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "py-0",
     attrs: {
-      cols: "5"
+      cols: "9",
+      sm: "5",
+      md: "5"
     }
   }, [_c("v-text-field", {
     ref: "paciente_input_buscar",
     attrs: {
       "error-messages": _vm.errors.IdPaciente,
-      rules: _vm.reglaNull
+      rules: _vm.reglaNull,
+      label: "Buscar",
+      dense: "",
+      outlined: ""
     },
     on: {
       keyup: function keyup($event) {
@@ -373782,27 +374434,36 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "3",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-btn", {
     staticClass: "align-content-end",
     attrs: {
       color: "primary",
-      block: "",
-      dark: ""
+      fab: "",
+      small: ""
     },
     on: {
       click: function click($event) {
         return _vm.search();
       }
     }
-  }, [_c("span", {
-    staticClass: "fa fa-search"
-  })])], 1)], 1), _vm._v(" "), _c("v-data-table", {
-    staticClass: "elevation-1",
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "mt-n5",
     attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-data-table", {
+    staticClass: "mt-2 mb-1 elevation-2 rounded",
+    attrs: {
+      dense: "",
       headers: _vm.headers,
       items: _vm.items,
+      "disable-sort": "",
       loading: _vm.loading,
       "loading-text": "Consultando pacientes...",
       "disable-pagination": "",
@@ -373827,13 +374488,16 @@ var render = function render() {
         }, [_c("v-icon", [_vm._v("mdi-plus")])], 1)];
       }
     }])
-  }), _vm._v(" "), _c("v-row", [_c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "4",
-      sm: "3"
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
+      outlined: "",
+      dense: "",
       items: _vm.pageSizes,
       label: "Elementos por página"
     },
@@ -373850,11 +374514,13 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "9"
+      sm: "10",
+      md: "10"
     }
   }, [_c("v-pagination", {
     staticClass: "align-content-end",
     attrs: {
+      dense: "",
       length: _vm.totalPages,
       "total-visible": "7",
       "next-icon": "mdi-menu-right",
@@ -373870,17 +374536,7 @@ var render = function render() {
       },
       expression: "page"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "blue darken-1",
-      text: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.close();
-      }
-    }
-  }, [_vm._v(" Cerrar")])], 1)], 1)], 1)], 1);
+  })], 1)], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -374069,13 +374725,44 @@ var render = function render() {
     attrs: {
       elevation: "0"
     }
-  }, [_c("v-card-title", {
-    staticClass: "d-flex pt-2"
+  }, [_c("v-card-subtitle", [_c("legend", {
+    staticClass: "full-width"
+  }, [_c("v-row", {
+    attrs: {
+      dense: "",
+      "no-gutters": "",
+      justify: "space-between"
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-chip", {
+    attrs: {
+      small: "",
+      label: "",
+      outlined: ""
+    }
   }, [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                            " + _vm._s(_vm.title) + "\n                        ")], 1), _vm._v(" "), _c("v-btn", {
+    staticClass: "font-weight-bold font-custom control-label",
+    attrs: {
+      text: "",
+      color: _vm.isVisible ? "error" : "primary",
+      dark: ""
+    },
+    on: {
+      click: _vm.toggleVisibility
+    }
+  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                        ")])], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "text-right",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-btn", {
     staticClass: "btn btn-outline-secondary ml-2",
     attrs: {
       depressed: "",
@@ -374092,7 +374779,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-broom")]), _vm._v("\n                LIMPIAR\n            ")], 1), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v("mdi-broom")]), _vm._v("\n                            LIMPIAR\n                        ")], 1), _vm._v(" "), _c("v-btn", {
     staticClass: "ml-2",
     attrs: {
       depressed: "",
@@ -374109,12 +374796,11 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                EXPORTAR PDF CONSOLIDADO\n            ")], 1)], 1), _vm._v(" "), _c("v-card-subtitle", [_c("v-row", {
-    staticClass: "pa-1"
-  }, [_c("v-col", {
+  }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                            EXPORTAR\n                            ")], 1)], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", [_c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("PacienteField", {
     attrs: {
@@ -374137,8 +374823,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -374166,12 +374853,13 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
-      label: "N°DOC.IDENTIDAD",
+      label: "N° Documento",
       "hide-details": "",
       dense: "",
       outlined: "",
@@ -374195,8 +374883,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-select", {
     attrs: {
@@ -374225,8 +374914,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -374255,8 +374945,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -374285,8 +374976,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     directives: [{
@@ -374296,7 +374988,7 @@ var render = function render() {
       expression: "'################'"
     }],
     attrs: {
-      label: "N°Orden Med.",
+      label: "N° Orden Médica",
       "hide-details": "",
       dense: "",
       outlined: "",
@@ -374320,8 +375012,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     directives: [{
@@ -374331,7 +375024,7 @@ var render = function render() {
       expression: "'################'"
     }],
     attrs: {
-      label: "N°Cuenta",
+      label: "N° Cuenta",
       "hide-details": "",
       dense: "",
       outlined: "",
@@ -374355,8 +375048,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -374384,8 +375078,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "6",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
@@ -374415,7 +375110,8 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      md: "2"
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -374444,8 +375140,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "2"
+      cols: "9",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -374472,10 +375169,27 @@ var render = function render() {
       },
       expression: "form.IdExamenPlantilla"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pa-0"
-  }, [_c("v-data-table", {
-    staticClass: "elevation-1",
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "text-left",
+    attrs: {
+      cols: "3",
+      sm: "3",
+      md: "2",
+      small: ""
+    }
+  }, [_c("v-btn", {
+    staticClass: "primary",
+    attrs: {
+      small: "",
+      fab: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.getData();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", [_c("v-data-table", {
+    staticClass: "mt-2 elevation-2 rounded",
     attrs: {
       headers: _vm.headers,
       items: _vm.items,
@@ -403658,7 +404372,26 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.input-prepend[data-v-504ba74c] .v-input__prepend-outer {\n    margin-top: 0px !important;\n}\n\n/* work with scoped */\n/* /deep/ .v-input__prepend-outer {\n    margin-top: 0px !important;\n} */\n", ""]);
+exports.push([module.i, "\n.input-prepend[data-v-504ba74c] .v-input__prepend-outer {\n    margin-top: 0px !important;\n}\n\n/* work with scoped */\n/* /deep/ .v-input__prepend-outer {\n    margin-top: 0px !important;\n} */\n.custom-checkbox[data-v-504ba74c] .v-label {\n    /* padding-bottom: 0 !important; */\n\n    margin-bottom: 0px !important;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.custom-checkbox[data-v-b891073a] .v-label {\n    /* padding-bottom: 0 !important; */\n\n    margin-bottom: 0px !important;\n}\n", ""]);
 
 // exports
 
@@ -403868,6 +404601,25 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 // module
 exports.push([module.i, "\n.input-cell[data-v-c4fb1072] {\n    width: 100% !important;\n    outline: 0 !important;\n    padding: 0 5px;\n    /* text-align-last:center !important; */\n}\n.input-cell[data-v-c4fb1072]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.input-invalid[data-v-c4fb1072] {\n    border: solid;\n    border-width: 0 0 2px 0!important;\n    border-color: red !important\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.bordered-subtitle[data-v-3e63e471] {\n    border: 1px solid #313030;  /* Ajusta el color y estilo del borde */\n    padding: 16px;           /* Ajusta el padding si es necesario */\n    border-radius: 4px;      /* Opcional: Añadir bordes redondeados */\n}\n", ""]);
 
 // exports
 
@@ -405425,7 +406177,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\ntable, td.nb {\r\n    /*border: none !important;*/\r\n    border-color: #c5c5c3;\n}\n.hover-row:hover {\r\n  background-color: #f0f0f0;\n}\n.input-cell {\r\n  width: 100% !important;\r\n  outline: 0 !important;\n}\n.head{\r\n  background-color: #ededed;\n}\n.p-color{\r\n  background-color: #e5e5e5;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\ntable, td.nb {\n    /*border: none !important;*/\n    border-color: #c5c5c3;\n}\n.hover-row:hover {\n  background-color: #f0f0f0;\n}\n.input-cell {\n  width: 100% !important;\n  outline: 0 !important;\n}\n.head{\n  background-color: #ededed;\n}\n.p-color{\n  background-color: #e5e5e5;\n}\n\n", ""]);
 
 // exports
 
@@ -405463,7 +406215,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\nlegend[data-v-97184b96] {\r\n    font-size: 1em;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\nlegend[data-v-97184b96] {\n    font-size: 1em;\n}\n\n", ""]);
 
 // exports
 
@@ -405482,7 +406234,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\nlegend[data-v-2eab7f0d] {\r\n    font-size: 1em;\n}\r\n", ""]);
+exports.push([module.i, "\nlegend[data-v-2eab7f0d] {\n    font-size: 1em;\n}\n", ""]);
 
 // exports
 
@@ -405501,7 +406253,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\nlegend[data-v-5fd3c04d] {\r\n    font-size: 1em;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\nlegend[data-v-5fd3c04d] {\n    font-size: 1em;\n}\n\n", ""]);
 
 // exports
 
@@ -406565,7 +407317,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.rm-inputline[data-v-4e73aaac] ::before,[data-v-4e73aaac]::after {\r\n    content: none !important;\n}\n.rm-inputline[data-v-4e73aaac] .v-input__slot::after {\r\n    content: none !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.rm-inputline[data-v-4e73aaac] ::before,[data-v-4e73aaac]::after {\n    content: none !important;\n}\n.rm-inputline[data-v-4e73aaac] .v-input__slot::after {\n    content: none !important;\n}\n", ""]);
 
 // exports
 
@@ -406584,7 +407336,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.font-custom {\r\n    font-size: 15px !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.font-custom {\n    font-size: 15px !important;\n}\n", ""]);
 
 // exports
 
@@ -406926,7 +407678,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nlegend[data-v-3a846da8] {\r\n    font-size: 1em;\n}\r\n", ""]);
+exports.push([module.i, "\nlegend[data-v-3a846da8] {\n    font-size: 1em;\n}\n", ""]);
 
 // exports
 
@@ -483272,6 +484024,36 @@ if(false) {}
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=style&index=0&id=b891073a&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Adminision/AdmisionList.vue?vue&type=style&index=0&id=6e3eeca6&scoped=true&lang=css&":
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Adminision/AdmisionList.vue?vue&type=style&index=0&id=6e3eeca6&scoped=true&lang=css& ***!
@@ -483581,6 +484363,36 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionForm.vue?vue&type=style&index=0&id=c4fb1072&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Prescripcion/PrescripcionForm.vue?vue&type=style&index=0&id=c4fb1072&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteDiagnostico.vue?vue&type=style&index=0&id=3e63e471&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -628669,7 +629481,7 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   icon: "img-ce",
-  clave: "SO",
+  clave: "KX",
   title: "Admisión",
   items: [{
     icon: "mdi-calendar",
@@ -628877,7 +629689,7 @@ __webpack_require__.r(__webpack_exports__);
   //     // icon: "mdi-check-bold",
   //     title: "Citas A Admision",
   //     to: {name: "externa.citas"},
-  //     clave: "AdmisionCE",
+  //     clave: "AdmisionCE ",
   // },
   {
     icon: "mdi-stethoscope",
@@ -628931,7 +629743,7 @@ __webpack_require__.r(__webpack_exports__);
   //     // icon: "mdi-checkbox-blank-circle-outline",
   //     // icon: "mdi-check-bold",
   //     title: "Admisión a Admision",
-  //     to: { name: "emer.admisiones" },
+  //     to: { name: "emer.admisiones " },
   //     clave: "AdmisionConsultorioEmerg",
   // },
   {

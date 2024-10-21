@@ -186,7 +186,7 @@ export default {
             headers: [
                 { text: 'N° Archivo', value: 'NroHistoriaClinica' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Documento Identidad', value: 'DocIdentidad' },
+                { text: 'N° Documento', value: 'DocIdentidad' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento' },
                 // { text: 'Ficha Familiar', value: 'FichaFamiliar' },
                 { text: 'Fecha Nacimiento', value: 'FechaNacimiento' },

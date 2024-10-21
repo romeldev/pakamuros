@@ -187,7 +187,7 @@ export default {
         ModalAsociarPago,
     },
     data: () => ({
-        title: "ORDENES-LAB",
+        title: "ÓRDENES - LAB",
         icon: "gif-jeringuilla",
         apiUrl: "/lab/orden",
         showModalEditarExamenes: false,

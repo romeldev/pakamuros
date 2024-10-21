@@ -1,37 +1,31 @@
 <template>
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <v-row>
+    <v-card>
+        <v-row class="ma-2 pb-4">
                     <v-col cols="12" class="pb-0">
                         <h4>Reporte: Información de Hospitalización y Emergencia</h4>
-                        <hr class="mb-1 pb-1">
+                        <v-divider class="pa-0 mb-2"></v-divider>
                         <div class="alert alert-info">
                             El presente reporte muestra la información de Hospitalización y Emergencia de los Pacientes.
                         </div>
                     </v-col>
 
-                    <v-col cols="4" class="pb-0">
+                    <v-col cols="12" sm="12" md="4" class="pb-0">
                         <v-text-field dense outlined type="month" label="Periodo" :value="formattedMonth" clearable
                             hide-details="auto" @input="updateMonthYear"></v-text-field>
                     </v-col>
 
-                    <v-col cols="4" class="pb-0">
-                        <v-btn color="primary" class="d-block" @click="generarReporte">Generar reporte Emergencia
-                            <v-icon>mdi-file-document</v-icon>
+                    <v-col cols="12" sm="6" md="4" class="pb-0">
+                        <v-btn color="error" block @click="generarReporte">
+                            <v-icon>mdi-file-document</v-icon>Reporte Emergencia
                         </v-btn>
                     </v-col>
-                    <v-col cols="4" class="pb-0">
-                        <v-btn color="primary" class="d-block" @click="generarReporteHospi">Generar reporte
-                            Hospitalización
-                            <v-icon>mdi-file-document</v-icon>
+                    <v-col cols="12" sm="6" md="4" class="pb-0">
+                        <v-btn color="primary" block @click="generarReporteHospi">
+                            <v-icon>mdi-file-document</v-icon>Reporte hospitalización
                         </v-btn>
                     </v-col>
- 
-                </v-row>
-            </div>
-        </div>
-    </div>
+        </v-row>
+    </v-card>
 </template>
 
 <script>

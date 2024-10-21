@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
-        <v-card-title class="d-flex py-2">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 title="Nuevo empleado"
                 v-if="$canItem('Empleado', 'Agregar')"
@@ -12,19 +12,18 @@
             </v-btn>
 
             <v-spacer></v-spacer>
-                    <v-btn class="success" small
+                    <v-btn  color="#107D42" dark small
                         @click="generateReport()"
                         title="Imprimir Reporte"
                     >
-                        <v-icon small>mdi-microsoft-excel</v-icon> Exportar Excel
+                        <v-icon small>mdi-microsoft-excel</v-icon>Exportar
                     </v-btn>
 
 
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0 mt-2">
-
-            <v-row class="pa-3">
+        <v-card-text>
+            <v-row>
                 <v-col cols="12" sm="12" md="6">
                     <v-text-field dense outlined
                         type="search" clearable
@@ -52,7 +51,7 @@
                     </v-text-field>
                 </v-col>
 
-                <v-col cols="3" sm="2" md="2" class="text-left">
+                <!-- <v-col cols="4" sm="2" md="2" class="text-left">
                     <v-checkbox dense outlined class="custom-checkbox"
                         label="Médicos"
                         :true-value="1"
@@ -63,69 +62,102 @@
                         :error-messages="form.errors.get('SoloMedicos')"
                         @change="getData()"
                     ></v-checkbox>
+                </v-col> -->
+                <v-col cols="4" sm="4" md="2" class="text-left mt-n3">
+                    <v-switch
+                        outlined inset
+                        class="custom-checkbox"
+                        label="Médicos"
+                        :true-value="1"
+                        :false-value="0"
+                        v-model="form.SoloMedicos"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloMedicos')"
+                        :error-messages="form.errors.get('SoloMedicos')"
+                        @change="getData()"
+                    ></v-switch>
                 </v-col>
                 <v-col cols="2" sm="2" md="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
-
             </v-row>
-
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-                class="mt-2"
-            >
-                <template v-slot:[`item.ApellidosNombres`]="{ item}">
-                    {{ item.ApellidosNombres | capitalize }}
-                </template>
-
-                <template v-slot:[`item.Activo`]="{ item }" >
-                    <v-icon small v-if="item.Activo" color="success">mdi-check</v-icon>
-                    <v-icon small v-else color="error">mdi-cancel</v-icon>
-                </template>
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                                v-if="$canItem('Empleado', 'Consultar') || $canItem('Empleado', 'Modificar') || $canItem('Empleado', 'Eliminar')"
-                            >
-                                 <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
+            <v-row>
+                <v-col cols="12" sm="12" md="12" class="mt-n5">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        :loading="loading"
+                        class="mt-2 elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.ApellidosNombres`]="{ item}">
+                            {{ item.ApellidosNombres | capitalize }}
                         </template>
-                        <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item)" v-if="$canItem('Empleado', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)" v-if="$canItem('Empleado', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)" v-if="$canItem('Empleado', 'Eliminar') && item.IdRol!==1">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
-                            </v-list-item>
 
-                        </v-list>
-                    </v-menu>
-                </template>
-            </v-data-table>
+                        <template v-slot:[`item.Activo`]="{ item }" >
+                            <v-icon small v-if="item.Activo" color="success">mdi-check</v-icon>
+                            <v-icon small v-else color="error">mdi-cancel</v-icon>
+                        </template>
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                        v-if="$canItem('Empleado', 'Consultar') || $canItem('Empleado', 'Modificar') || $canItem('Empleado', 'Eliminar')"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list class="py-0" dense>
+                                    <v-list-item @click="clickCrud('show', item)" v-if="$canItem('Empleado', 'Consultar')">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item)" v-if="$canItem('Empleado', 'Modificar')">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item)" v-if="$canItem('Empleado', 'Eliminar') && item.IdRol!==1">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+
+                                </v-list>
+                            </v-menu>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Item por pagina"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
+        <!-- <v-card-actions>
+            <div class="col-md-2">
                 <v-select dense outlined
                     v-model="itemsPerPage"
                     :items="[10, 25, 50, 100]"
@@ -134,13 +166,15 @@
                     @change="getData()"
                 ></v-select>
             </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
+            <div class="col-md-10">
+                <v-pagination class="mx-auto"
+                    v-model="page"
+                    :length="pageCount"
+                    total-visible="7"
+                    @input="getData(false)"
+                ></v-pagination>
+            </div>
+        </v-card-actions> -->
     </v-card>
 </template>
 

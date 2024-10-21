@@ -1,6 +1,6 @@
 export default {
     icon: "img-ce",
-    clave: "SO",
+    clave: "KX",
     title: "Admisión",
     items: [
         {

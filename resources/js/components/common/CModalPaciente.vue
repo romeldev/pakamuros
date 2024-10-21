@@ -71,7 +71,7 @@
               </v-btn>
             </template>
           </v-data-table>
-          <v-row>
+          <v-row class="mt-2">
             <v-col cols="3" sm="2">
               <v-select
               width="80px" outlined dense

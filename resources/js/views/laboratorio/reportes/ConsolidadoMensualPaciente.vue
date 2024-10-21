@@ -1,178 +1,179 @@
 <template>
-    <div class="container">
-        <v-row>
-            <v-col cols="12">
+    <v-card>
+        <v-card-title>
+            <v-icon left>mdi-file</v-icon>
                 <h4>Reporte: Consumo por cuenta</h4>
-                <hr class="mb-1 pb-1" />
-            </v-col>
-        </v-row>
 
-        <v-row class="mt-0 pt-0">
-            <v-col cols="12" md="4">
-                <v-text-field dense v-model="nroCuenta" type="number" label="N° de cuenta"
-                    append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
-                    :readonly="!enableTextFieldNroCuenta" @click:append="buscarInterfaz" @click:clear="limpiarVista"
-                    v-on:keyup.enter="buscarInterfaz"></v-text-field>
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
+            <v-row class="mt-0 pt-0 pb-2">
+                <v-col cols="12" sm="5" md="4">
+                    <v-text-field dense v-model="nroCuenta" type="number" label="N° de cuenta" outlined
+                        append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
+                        :readonly="!enableTextFieldNroCuenta" @click:append="buscarInterfaz" @click:clear="limpiarVista"
+                        v-on:keyup.enter="buscarInterfaz"></v-text-field>
 
-                <fieldset class="border pl-2">
-                    <legend class="w-auto">
-                        <label>Cuentas relacionadas</label>
-                    </legend>
+                    <fieldset class="border pl-2">
+                        <legend class="w-auto">
+                            <label>Cuentas relacionadas</label>
+                        </legend>
 
-                    <div class="d-block">
-                        <v-text-field dense v-model="nroCuentaRelacionada"
-                            label="N° de cuenta relacionada encontrada (emergencia): " disabled></v-text-field>
-                    </div>
+                        <div class="d-block">
+                            <v-text-field dense v-model="nroCuentaRelacionada" outlined
+                                label="N° de cuenta relacionada encontrada (emergencia): " disabled></v-text-field>
+                        </div>
 
-                    <v-select multiple chips class="mr-1" dense outlined v-model="comboAtencionesSeleccion"
-                        :items="comboAtencionesOpciones" label="Incluir otras cuentas en reporte" item-value="value"
-                        hint="Seleccione cuentas a incluir, o deje en blanco" persistent-hint>
-                        <template v-slot:prepend-item>
-                            <v-list-item ripple @click="toggle">
-                                <v-list-item-action>
-                                    <v-icon :color="comboAtencionesSeleccion.length > 0 ? 'primary' : ''">
-                                        {{ icon }}
-                                    </v-icon>
-                                </v-list-item-action>
-                                <v-list-item-content>
-                                    <v-list-item-title> Seleccionar todo </v-list-item-title>
-                                </v-list-item-content>
-                            </v-list-item>
-                            <v-divider class="mt-2"></v-divider>
-                        </template>
+                        <v-select multiple chips class="mr-1" dense outlined v-model="comboAtencionesSeleccion"
+                            :items="comboAtencionesOpciones" label="Incluir otras cuentas en reporte" item-value="value"
+                            hint="Seleccione cuentas a incluir, o deje en blanco" persistent-hint>
+                            <template v-slot:prepend-item>
+                                <v-list-item ripple @click="toggle">
+                                    <v-list-item-action>
+                                        <v-icon :color="comboAtencionesSeleccion.length > 0 ? 'primary' : ''">
+                                            {{ icon }}
+                                        </v-icon>
+                                    </v-list-item-action>
+                                    <v-list-item-content>
+                                        <v-list-item-title> Seleccionar todo </v-list-item-title>
+                                    </v-list-item-content>
+                                </v-list-item>
+                                <v-divider class="mt-2"></v-divider>
+                            </template>
 
-                        <template v-slot:item="{ active, item, attrs, on }">
-                            <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
-                                <v-list-item-action>
-                                    <v-checkbox :input-value="active"></v-checkbox>
-                                </v-list-item-action>
-                                <v-list-item-content>
-                                    <v-list-item-title>
-                                        <v-row no-gutters align="center">
-                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
-                                                N°C: {{ item.IdCuentaAtencion }}
-                                            </v-chip>
-                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
-                                                F.Ingreso: {{ item.FechaIngreso }}
-                                            </v-chip>
-                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
-                                                FF: {{ item.FuenteFinanciamiento }}
-                                            </v-chip>
-                                            <v-chip class="mr-1" text-color="black" color="blue-grey lighten-4" small>
-                                                N°Recetas: {{ item.NroRecetas }}
-                                            </v-chip>
-                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
-                                                {{ item.Servicio }}
-                                            </v-chip>
-                                            <v-spacer></v-spacer>
-                                            <v-chip text-color="white" :color="item.Color" small>
-                                                {{ item.TipoServicio }}
-                                            </v-chip>
-                                        </v-row>
-                                    </v-list-item-title>
-                                </v-list-item-content>
-                            </v-list-item>
-                        </template>
+                            <template v-slot:item="{ active, item, attrs, on }">
+                                <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
+                                    <v-list-item-action>
+                                        <v-checkbox :input-value="active"></v-checkbox>
+                                    </v-list-item-action>
+                                    <v-list-item-content>
+                                        <v-list-item-title>
+                                            <v-row no-gutters align="center">
+                                                <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
+                                                    N°C: {{ item.IdCuentaAtencion }}
+                                                </v-chip>
+                                                <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
+                                                    F.Ingreso: {{ item.FechaIngreso }}
+                                                </v-chip>
+                                                <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
+                                                    FF: {{ item.FuenteFinanciamiento }}
+                                                </v-chip>
+                                                <v-chip class="mr-1" text-color="black" color="blue-grey lighten-4" small>
+                                                    N°Recetas: {{ item.NroRecetas }}
+                                                </v-chip>
+                                                <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
+                                                    {{ item.Servicio }}
+                                                </v-chip>
+                                                <v-spacer></v-spacer>
+                                                <v-chip text-color="white" :color="item.Color" small>
+                                                    {{ item.TipoServicio }}
+                                                </v-chip>
+                                            </v-row>
+                                        </v-list-item-title>
+                                    </v-list-item-content>
+                                </v-list-item>
+                            </template>
 
-                        <template v-slot:selection="{ item, index }">
-                            <v-chip v-if="index === 0" class="mt-1">
-                                <span>{{ item.IdAtencion }}</span>
-                            </v-chip>
-                            <span v-if="index === 1" class="grey--text text-caption">
-                                (+{{ comboAtencionesSeleccion.length - 1 }} cuenta(s))
-                            </span>
-                        </template>
+                            <template v-slot:selection="{ item, index }">
+                                <v-chip v-if="index === 0" class="mt-1">
+                                    <span>{{ item.IdAtencion }}</span>
+                                </v-chip>
+                                <span v-if="index === 1" class="grey--text text-caption">
+                                    (+{{ comboAtencionesSeleccion.length - 1 }} cuenta(s))
+                                </span>
+                            </template>
 
-                        <template v-slot:append-item>
-                            <v-divider class="mb-2"></v-divider>
-                            <v-list-item disabled>
-                                <v-list-item-avatar color="grey lighten-3">
-                                    <v-icon> mdi-alert-circle-outline </v-icon>
-                                </v-list-item-avatar>
+                            <template v-slot:append-item>
+                                <v-divider class="mb-2"></v-divider>
+                                <v-list-item disabled>
+                                    <v-list-item-avatar color="grey lighten-3">
+                                        <v-icon> mdi-alert-circle-outline </v-icon>
+                                    </v-list-item-avatar>
 
-                                <v-list-item-content v-if="likesAllAtenciones">
-                                    <v-list-item-title>
-                                        Has seleccionado todas las cuentas del paciente
-                                    </v-list-item-title>
-                                </v-list-item-content>
+                                    <v-list-item-content v-if="likesAllAtenciones">
+                                        <v-list-item-title>
+                                            Has seleccionado todas las cuentas del paciente
+                                        </v-list-item-title>
+                                    </v-list-item-content>
 
-                                <v-list-item-content v-else-if="likesSomeAtenciones">
-                                    <v-list-item-title>
-                                        Atenciones adicionales a incluir:
-                                    </v-list-item-title>
-                                    <v-list-item-subtitle>
-                                        {{ comboAtencionesSeleccion.length }}
-                                    </v-list-item-subtitle>
-                                </v-list-item-content>
+                                    <v-list-item-content v-else-if="likesSomeAtenciones">
+                                        <v-list-item-title>
+                                            Atenciones adicionales a incluir:
+                                        </v-list-item-title>
+                                        <v-list-item-subtitle>
+                                            {{ comboAtencionesSeleccion.length }}
+                                        </v-list-item-subtitle>
+                                    </v-list-item-content>
 
-                                <v-list-item-content v-else>
-                                    <v-list-item-title>
-                                        Si no deseas incluir cuentas relacionadas...
-                                    </v-list-item-title>
-                                    <v-list-item-subtitle>
-                                        No selecciones ninguna opción en esta lista
-                                    </v-list-item-subtitle>
-                                </v-list-item-content>
-                            </v-list-item>
-                        </template>
-                    </v-select>
-                </fieldset>
-            </v-col>
+                                    <v-list-item-content v-else>
+                                        <v-list-item-title>
+                                            Si no deseas incluir cuentas relacionadas...
+                                        </v-list-item-title>
+                                        <v-list-item-subtitle>
+                                            No selecciones ninguna opción en esta lista
+                                        </v-list-item-subtitle>
+                                    </v-list-item-content>
+                                </v-list-item>
+                            </template>
+                        </v-select>
+                    </fieldset>
+                </v-col>
 
-            <v-col cols="12" md="8">
-                <v-text-field dense v-model="outputs.descripcion" label="Descripción de cuenta" disabled></v-text-field>
-                <v-row class="">
-                    <v-col cols="12" md="4">
-                        <v-text-field dense v-model="outputs.nroHistoria" label="N° HC" disabled></v-text-field>
-                    </v-col>
+                <v-col cols="12" sm="7" md="8">
+                    <v-text-field dense v-model="outputs.descripcion" label="Descripción de cuenta" disabled outlined></v-text-field>
+                    <v-row class="">
+                        <v-col cols="4" sm="5" md="4">
+                            <v-text-field dense v-model="outputs.nroHistoria" label="N° HC" disabled outlined></v-text-field>
+                        </v-col>
 
-                    <v-col cols="12" md="8">
-                        <v-text-field dense v-model="outputs.nombrePaciente" label="Paciente" disabled></v-text-field>
-                    </v-col>
-                </v-row>
+                        <v-col cols="8" sm="7" md="8">
+                            <v-text-field dense v-model="outputs.nombrePaciente" label="Paciente" disabled outlined></v-text-field>
+                        </v-col>
+                    </v-row>
 
-                <!-- Tipo de reporte -->
-                <v-row class="mt-0 pt-0">
-                    <v-col cols="12">
-                        <fieldset class="border pl-2">
-                            <legend class="w-auto">
-                                <label>Tipo de reporte</label>
-                            </legend>
+                    <!-- Tipo de reporte -->
+                    <v-row class="mt-0 pt-0">
+                        <v-col cols="12">
+                            <fieldset class="border pl-2">
+                                <legend class="w-auto">
+                                    <label>Tipo de reporte</label>
+                                </legend>
 
-                            <input type="radio" name="radio_opcion" id="radio_mensual" value="mensual"
-                                v-model="tipoReporte" disabled />
-                            <label for="radio_mensual">Mensual</label>
-                            <input type="radio" name="radio_opcion" id="radio_detallado" value="detallado"
-                                v-model="tipoReporte" disabled />
-                            <label for="radio_detallado">Detallado</label>
-                            <v-select dense outlined v-model="tiposFinanciamientoSelected" :items="tiposFinanciamiento"
-                                label="Seleccione tipos de financiamiento" multiple></v-select>
-                            <v-select dense outlined v-model="comboMensualSeleccion" :items="comboMensualOpciones"
-                                label="Seleccione mes de análisis">
-                            </v-select>
-                        </fieldset>
-                    </v-col>
-                </v-row>
+                                <input type="radio" name="radio_opcion" id="radio_mensual" value="mensual"
+                                    v-model="tipoReporte" disabled />
+                                <label for="radio_mensual">Mensual</label>
+                                <input type="radio" name="radio_opcion" id="radio_detallado" value="detallado"
+                                    v-model="tipoReporte" disabled />
+                                <label for="radio_detallado">Detallado</label>
+                                <v-select dense outlined v-model="tiposFinanciamientoSelected" :items="tiposFinanciamiento"
+                                    label="Seleccione tipos de financiamiento" multiple></v-select>
+                                <v-select dense outlined v-model="comboMensualSeleccion" :items="comboMensualOpciones"
+                                    label="Seleccione mes de análisis">
+                                </v-select>
+                            </fieldset>
+                        </v-col>
+                    </v-row>
 
-                <!-- Boton buscar -->
-                <v-row class="mt-0 pt-0">
-                    <v-col cols="12">
-                        <v-btn color="primary" @click="generarPdf" :loading="loading">Ver reporte</v-btn>
-                    </v-col>
-                </v-row>
-            </v-col>
-        </v-row>
+                    <!-- Boton buscar -->
+                    <v-row class="mt-0 pt-0">
+                        <v-col cols="12">
+                            <v-btn color="primary" @click="generarPdf" :loading="loading"><v-icon>mdi-file</v-icon>Ver reporte</v-btn>
+                        </v-col>
+                    </v-row>
+                </v-col>
+            </v-row>
+        </v-card-text>
 
         <modal-paciente :showModal.sync="dialogPaciente" :return.sync="paciente"></modal-paciente>
 
         <modal-atencion :showModal.sync="dialogAtencion" :searchParam="paciente.IdPaciente"
             :return.sync="atencion"></modal-atencion>
-    </div>
+    </v-card>
 </template>
 
 <script>
-import ModalPaciente from "./ModalPaciente";
-import ModalAtencion from "./ModalAtencion";
+import ModalPaciente from "./ModalPaciente.vue";
+import ModalAtencion from "./ModalAtencion.vue";
 
 export default {
     name: "ReporteConsumoCuenta",

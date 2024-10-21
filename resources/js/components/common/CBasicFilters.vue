@@ -14,11 +14,11 @@
                         </label>
                         <template v-if="see_more">
                             <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
-                                    [+ Ver filtros]</strong></a>
+                                    [+ Filtros]</strong></a>
                         </template>
                         <template v-else>
                             <a class="control-label font-weight-bold font-custom" style="color: #ff2323;" @click="clickSeeMore"><strong>
-                                    [- Ocultar Filtros]</strong></a>
+                                    [- Filtros]</strong></a>
                         </template>
                     </div>
                 </div>
@@ -66,13 +66,14 @@
                                     outlined></v-text-field>
                             </div>
                         </template>
+                        <div class="col-md-4 col-lg-2">
+                            <v-btn color="primary" fab small @click.prevent="$emit('clicked')" :loading="loading_submit">
+                                <v-icon> mdi-magnify </v-icon>
+                            </v-btn>
+                        </div>
                     </slot>
                 </template>
-                <div class="col-md-4 col-lg-2">
-                    <v-btn color="primary" fab small @click.prevent="$emit('clicked')" :loading="loading_submit">
-                        <v-icon> mdi-magnify </v-icon>
-                    </v-btn>
-                </div>
+
             </div>
         </div>
     </div>

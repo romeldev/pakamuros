@@ -11,7 +11,7 @@ export default {
         //     // icon: "mdi-checkbox-blank-circle-outline",
         //     // icon: "mdi-check-bold",
         //     title: "Admisión a Admision",
-        //     to: { name: "emer.admisiones" },
+        //     to: { name: "emer.admisiones " },
         //     clave: "AdmisionConsultorioEmerg",
         // },
         {

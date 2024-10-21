@@ -1,19 +1,19 @@
 <template>
-    <v-card outlined class="mt-3">
-        <v-card-title>
+    <v-card>
+        <v-card-title><v-icon left>mdi-bed</v-icon>
             {{ title }}
 
-            <v-btn icon color="primary" @click="getData()" :loading="loading" class="ml-3">
+            <v-btn color="primary" @click="getData()" :loading="loading" fab small class="ml-3">
                 <v-icon>mdi-magnify</v-icon>
             </v-btn>
 
             <v-spacer></v-spacer>
-            <v-btn color="green" dark x-small @click="onDownload('excel')" :loading="downloading">
-                <v-icon left>mdi-file-excel</v-icon>
-                Excel
+            <v-btn color="#107D42" dark small @click="onDownload('excel')" :loading="downloading">
+                <v-icon left>mdi-microsoft-excel</v-icon>
+                Exportar
             </v-btn>
         </v-card-title>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -21,7 +21,6 @@
                 :loading="loading"
                 disable-filtering
                 disable-sort
-                mobile-breakpoint="0"
             >
                 <template v-slot:[`item.index`]="{ index }" >
                     {{ index + 1 }}
@@ -43,11 +42,11 @@ export default {
             downloading: false,
 
             headers: [
-                { value: 'index', text: 'N°' },
-                { value: 'Servicio', text: 'Servicio' },
-                { value: 'CamasTotales', text: 'Camas', align: 'right' },
-                { value: 'CamasOcupadas', text: 'Ocupadas', align: 'right' },
-                { value: 'CamasLibres', text: 'Libres', align: 'right' },
+                { value: 'index', text: 'N°', align: 'center'  },
+                { value: 'Servicio', text: 'Consultorio' },
+                { value: 'CamasTotales', text: 'N° Camas', align: 'center' },
+                { value: 'CamasOcupadas', text: 'Camas Ocupadas', align: 'center' },
+                { value: 'CamasLibres', text: 'Camas Libres', align: 'center' },
             ],
 
             form: new Form({
@@ -86,7 +85,7 @@ export default {
                 // return
 
                 const title = response.headers['content-disposition'].split('=')[1];
-                
+
                 const url = window.URL.createObjectURL(new Blob([response.data]));
                 const link = document.createElement('a');
                 link.href = url;

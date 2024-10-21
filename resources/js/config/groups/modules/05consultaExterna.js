@@ -10,7 +10,7 @@ export default {
         //     // icon: "mdi-check-bold",
         //     title: "Citas A Admision",
         //     to: {name: "externa.citas"},
-        //     clave: "AdmisionCE",
+        //     clave: "AdmisionCE ",
         // },
         {
             icon: "mdi-stethoscope",
