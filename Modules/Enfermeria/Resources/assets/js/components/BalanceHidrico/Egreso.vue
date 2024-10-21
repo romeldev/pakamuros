@@ -367,8 +367,18 @@
 
                 <tr>
                     <td style="font-size: 11px;" rowspan="5" class="vertical-text text-center bg-grey">PERDIDAS<br>INSENSIBLES</td>
-                    <td>Basales</td>
+                    <td>Basales
+                        <v-switch v-model="basales"
+                            v-if="paciente.EsAdulto || paciente.EsPediatrico"  
+                            hide-details="auto" 
+                            class="inline-switch" 
+                            @change="handleBasales(28)">
+                        </v-switch>
+                    </td>
                     <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
+                        {{ form.BAS[index]}}
+                    </td>
+                    <!--td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.BAS[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.BAS[index]"
@@ -389,7 +399,7 @@
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
-                    </td> 
+                    </td--> 
                     <td class="text-center">{{ totalParametro(form.BAS) }}</td> 
                 </tr>
 
@@ -521,7 +531,7 @@
 export default {
 
     props: {
-        IdAtencion: { type: Number },
+        atencion: { type: Object },
         balance: { type: Object },
         detalle: { type: Array, default: () => []},
         turnos: { type: Array, default: () => []},
@@ -565,12 +575,14 @@ export default {
             
             turno: ['M','T','N'], 
             historial: [],
-            style: 'd-inline-flex align-center'
+            style: 'd-inline-flex align-center',
+            basales: null,
         }
     },
 
     mounted(){
         if(this.detalle.length>0) this.poblarDatos(this.detalle);
+        if(this.existeIdParametro(28)) this.basales = true
     },
 
     watch: {
@@ -606,7 +618,11 @@ export default {
 
         totalEgreso(){
             return Object.values(this.totalesTurno).reduce((acc, value) => acc + value, 0);
-        }
+        },
+
+        paciente(){
+            return this.atencion.Paciente
+        },
 
     },
 
@@ -628,7 +644,7 @@ export default {
             try {
                 this.saving = true
                 const { data } = await axios.post("/enfermeria/balance-hidrico/detalle", {
-                    IdAtencion: this.IdAtencion,
+                    IdAtencion: this.atencion.IdAtencion,
                     Valor : valor,
                     Turno: index,
                     IdParametro: IdParametro,
@@ -683,7 +699,37 @@ export default {
         colorTurno(codigo){
             const turno = this.turnos.find(turno => turno.Codigo == codigo)
             return turno.Color
+        },
+
+        async handleBasales(IdParametro){
+            if(this.basales){
+                await this.detalleParametroDelete(IdParametro, this.balance.IdBalanceHidrico, 'E')
+
+            }else await this.detalleParametroDelete(IdParametro, this.balance.IdBalanceHidrico, 'E', 'delete')
+            
+        },
+
+        async detalleParametroDelete(IdParametro, IdBalanceHidrico, tipo, action='create'){
+            try {
+                const params = {
+                    IdParametro: IdParametro,
+                    IdBalanceHidrico: IdBalanceHidrico,
+                    Peso: this.balance.Peso,
+                    Tipo: tipo,
+                    Sc: this.balance.Sc,
+                }
+                let ruta = action == 'create' ? 'save' : 'delete';
+                const {data} = await axios.get("/enfermeria/balance-hidrico/detalle-parametro-"+ruta,{params})
+                this.$emit('update:detalle', data.data, tipo)
+                this.dialog = false
+                this.$toast('success', action == 'create' ? 'Valor registrado' : 'Registro eliminado')
+                
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al eliminar registro')
+            }
         }
+
     }
 
 
@@ -713,5 +759,12 @@ export default {
     }
     .bg-grey {
         background: rgb(188, 188, 188);
+    }
+    .inline-switch {
+        display: inline-flex;
+        align-items: center; 
+        margin: 0px;
+        margin-left: 2px;
+        padding: 0px;
     }
 </style>

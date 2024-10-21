@@ -25,7 +25,7 @@
                 </template>
 
                 <template v-slot:[`item.Delete`]="{ item }" v-if="action=='edit'">
-                    <v-btn icon small>
+                    <v-btn icon small :disabled="item.IdUsuario != $user().IdEmpleado">
                         <v-icon color="error" small @click="deleteRegistro(item)">mdi-delete</v-icon>
                     </v-btn>
                 </template>

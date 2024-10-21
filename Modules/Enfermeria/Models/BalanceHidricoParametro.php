@@ -16,6 +16,8 @@ class BalanceHidricoParametro extends ModelBase {
     
     CONST INGRESO = 'I';
     CONST EGRESO  = 'E';
+    CONST OXIDACION = 16;
+    CONST BASALES = 28;
 
     protected $fillable = [
         'Nombre',

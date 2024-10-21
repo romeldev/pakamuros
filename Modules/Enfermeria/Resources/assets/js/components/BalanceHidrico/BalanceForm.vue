@@ -86,7 +86,7 @@
                                 @historial="$refs.historial.open($event)"
                                 @update:detalle="updateDetalle"
                                 :detalle="detalleIngreso"
-                                :IdAtencion="IdAtencion" 
+                                :atencion="Atencion" 
                                 :balance="balance" 
                                 :turnos="meta.Turnos"
                                 :action="action"/>
@@ -97,7 +97,7 @@
                                 @historial="$refs.historial.open($event)"
                                 @update:detalle="updateDetalle"
                                 :detalle="detalleEgreso"
-                                :IdAtencion="IdAtencion"
+                                :atencion="Atencion"
                                 :balance="balance"
                                 :turnos="meta.Turnos"
                                 :action="action" />
