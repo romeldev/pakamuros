@@ -23,8 +23,8 @@
                         <td>{{ tiempoEstancia }}</td>
                     </tr>
                     <tr>
-                        <th>Estancia en el Servicio</th>
-                        <td>{{ tiempoEnServicio }}</td>
+                        <th>Estancia en Consultorio</th>
+                        <td>{{ tiempoEnConsultorio }}</td>
                     </tr>
                     <tr>
                         <th>Cama</th>
@@ -70,7 +70,7 @@ export default {
             return this.updateCountdown(this.atencion.FechaHoraIngreso)
         },
 
-        tiempoEnServicio(){
+        tiempoEnConsultorio(){
             return this.updateCountdown(this.estanciaActual.FechaHoraOcupacion)
         },
         
