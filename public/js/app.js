@@ -130720,12 +130720,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.items.unshift(item);
       } else if (action == 'delete') {
         var foundIndex = this.items.findIndex(function (x) {
-          return x.IdSignoVital == item.IdSignoVital;
+          return x.IdEgreso == item.IdEgreso;
         });
         this.items.splice(foundIndex, 1);
       } else if (action == 'edit') {
         var _foundIndex = this.items.findIndex(function (x) {
-          return x.IdSignoVital == item.IdSignoVital;
+          return x.IdEgreso == item.IdEgreso;
         });
         this.items.splice(_foundIndex, 1, item);
       }
@@ -282559,35 +282559,6 @@ var render = function render() {
     attrs: {
       cols: "12",
       sm: "6",
-      md: "2"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      clearable: "",
-      outlined: "",
-      type: "date",
-      label: "Fecha",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Fecha"),
-      "error-messages": _vm.form.errors.get("Fecha")
-    },
-    on: {
-      change: function change($event) {
-        return _vm.getData();
-      }
-    },
-    model: {
-      value: _vm.form.Fecha,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Fecha", $$v);
-      },
-      expression: "form.Fecha"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6",
       md: "4"
     }
   }, [_c("v-select", {
@@ -282612,6 +282583,35 @@ var render = function render() {
         _vm.$set(_vm.form, "IdServicio", $$v);
       },
       expression: "form.IdServicio"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      clearable: "",
+      outlined: "",
+      type: "date",
+      label: "Fecha",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Fecha"),
+      "error-messages": _vm.form.errors.get("Fecha")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.Fecha,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Fecha", $$v);
+      },
+      expression: "form.Fecha"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {

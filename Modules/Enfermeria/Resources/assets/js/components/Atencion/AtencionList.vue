@@ -27,18 +27,19 @@
                         }"
                     ></v-autocomplete>
                 </v-col>
-                <!-- Fecha -->
-                <v-col cols="12" sm="6" md="2">
-                    <v-text-field dense clearable outlined type="date" label="Fecha" v-model="form.Fecha"
-                        hide-details="auto" :error="form.errors.has('Fecha')" :error-messages="form.errors.get('Fecha')"
-                        @change="getData()"></v-text-field>
-                </v-col>
 
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
                     <v-select dense outlined clearable :items="_servicios" label="Servicio"
                         v-model="form.IdServicio" hide-details="auto" :error="form.errors.has('IdServicio')"
                         :error-messages="form.errors.get('IdServicio')" @change="getData()"></v-select>
+                </v-col>
+
+                   <!-- Fecha -->
+                   <v-col cols="12" sm="6" md="2">
+                    <v-text-field dense clearable outlined type="date" label="Fecha" v-model="form.Fecha"
+                        hide-details="auto" :error="form.errors.has('Fecha')" :error-messages="form.errors.get('Fecha')"
+                        @change="getData()"></v-text-field>
                 </v-col>
 
                 <!-- BuscarTexto / BuscarPor -->
