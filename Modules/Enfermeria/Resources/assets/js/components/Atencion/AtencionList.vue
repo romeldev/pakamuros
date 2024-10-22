@@ -280,6 +280,7 @@ export default {
                     itemsPerPage: this.itemsPerPage,
                 }
                 const { data } = await this.form.get(this.apiResource, { params })
+                console.log("hola mundo")
                 this.items = data.data
                 this.pageCount = data.meta.last_page
             } catch (error) {
