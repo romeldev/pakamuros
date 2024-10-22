@@ -47,7 +47,7 @@
 </tr>
 
 <tr>
-    <td class="border-bottom" colspan="3">&nbsp;</td>
+    <td class="border-bottom" colspan="3">{{ $balanceHidrico->Estancia->Servicio->Especialidad->Ups->Denominacion }}</td>
     <td class="border-bottom" colspan="1">{{ $balanceHidrico->Estancia->Servicio->Especialidad->Piso}}</td>
     <td class="border-bottom">{{ $balanceHidrico->Estancia->Servicio->Nombre}}</td>
     <td class="border-bottom" colspan="2">{{ $balanceHidrico->Estancia->Cama->Codigo}}</td>

@@ -133,7 +133,7 @@ class BalanceHidricoController extends Controller
 
     public function hojaBalance(BalanceHidrico $balanceHidrico){
 
-        $turnos = Turno::all();
+        $turnos = Turno::data();
         $mpdf = mpdfclass(["margin_top" => 28], false);
         $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
         $mpdf->loadView('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico','turnos'));
