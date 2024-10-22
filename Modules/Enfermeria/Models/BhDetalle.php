@@ -77,5 +77,76 @@ class BhDetalle extends ModelBase {
         return $this;
     }
 
+    public function saveIdParametro($request){
+
+        $this->IdParametro = $request->IdParametro;
+        $this->Fecha = now();
+        $turnos = ['M','T','N'];
+        $insert = [];
+        $fecha = now();
+        $IdUsuario = userId();
+        $descripcion = $this->Parametro->Nombre;
+        $peso = $request->Peso;
+
+        if( $request->IdParametro == BalanceHidricoParametro::OXIDACION){
+            $valor = ($peso * 5) / 4;
+            //dd(count($turnos));
+            foreach ($turnos as $turno) {
+
+                BhDetalle::create([
+                    'IdBalanceHidrico' => $request->IdBalanceHidrico,
+                    'IdParametro' => $request->IdParametro,
+                    'Descripcion' => $descripcion,
+                    'Valor' => $turno == 'N' ? $valor * 2 : $valor,
+                    'Turno' => $turno,
+                    'Fecha' => $fecha,
+                    'IdUsuario' => $IdUsuario
+                ]);
+                /*$this->IdParametro = $request->IdParametro;
+                $this->IdBalanceHidrico = $request->IdBalanceHidrico;
+                $this->Descripcion = $descripcion;
+                $this->Fecha = now();
+                $this->IdUsuario = userId();
+                $this->Turno = $turno;
+                $this->Valor = $turno == 'N' ? $valor * 2 : $valor;
+                $this->save();*/
+                /*$insert[] = [
+                    'IdBalanceHidrico' => $request->IdBalanceHidrico,
+                    'IdParametro' => $request->IdParametro,
+                    'Descripcion' => $descripcion,
+                    'Valor' => $turno == 'N' ? $valor * 2 : $valor,
+                    'Turno' => $turno,
+                    'Fecha' => $fecha,
+                    'IdUsuario' => $IdUsuario
+
+                ];*/
+            }
+            //BhDetalle::insert($insert);
+        }
+
+        if($request->IdParametro == BalanceHidricoParametro::BASALES){
+            if($request->EsPediatrico){
+                if($peso < 10) $valor =  ($peso * 33)/4;
+                else if($peso > 10 && $peso <= 50) $valor = ($request->Sc * 400)/4; 
+            }else{
+                $valor = ($peso * 12)/4;
+            }
+
+            foreach ($turnos as $turno) {
+
+                BhDetalle::create([
+                    'IdBalanceHidrico' => $request->IdBalanceHidrico,
+                    'IdParametro' => $request->IdParametro,
+                    'Descripcion' => $descripcion,
+                    'Valor' => $turno == 'N' ? $valor * 2 : $valor,
+                    'Turno' => $turno,
+                    'Fecha' => $fecha,
+                    'IdUsuario' => $IdUsuario
+                ]);
+            }
+        }
+
+    }
+
 }
 

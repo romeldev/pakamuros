@@ -14,6 +14,7 @@ use Modules\Enfermeria\Http\Resources\BhDetalleResource;
 use Modules\Enfermeria\Models\BalanceHidrico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\BhDetalle;
+use Modules\Enfermeria\Models\Turno;
 
 class BalanceHidricoController extends Controller
 {
@@ -132,11 +133,13 @@ class BalanceHidricoController extends Controller
 
     public function hojaBalance(BalanceHidrico $balanceHidrico){
 
+        $turnos = Turno::all();
         $mpdf = mpdfclass(["margin_top" => 28], false);
         $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
-        $mpdf->loadView('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico'));
+        $mpdf->loadView('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico','turnos'));
         return $mpdf->stream("Balance.pdf");
     }
+
     public function detalleParametroDelete(Request $request){
 
         DB::beginTransaction();
@@ -154,6 +157,20 @@ class BalanceHidricoController extends Controller
             DB::rollBack();
             return response()->json($e, 500);
         }
+    }
+
+    public function detalleParametroSave(Request $request){
+
+        DB::beginTransaction();
+        try {
+            $detalle = (new BhDetalle())->saveIdParametro($request);
+            DB::commit();
+            return  $this->getSumDetalleTipo($request->IdBalanceHidrico,$request->Tipo);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e, 500);
+        }
+
     }
 
 }

@@ -470,9 +470,14 @@
 
                 <tr class="text-center">
                     <td colspan="3">AGUA DE OXIDACIÓN 
-                        <v-switch v-model="oxidacion"  hide-details="auto" class="inline-switch" @change="handleOxidacion(16)"></v-switch>
+                        <v-switch v-model="oxidacion"
+                            v-if="paciente.EsAdulto"  
+                            hide-details="auto" 
+                            class="inline-switch" 
+                            @change="handleOxidacion(16)">
+                        </v-switch>
                     </td>
-                    <td></td><td></td><td></td>
+                    <td v-for="(item, index) in turno" :style="{ color: colorTurno(item) }">{{ form.H2OX[index] }}</td>
                     <!--td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.H2OX[index] ?  style : '' ">
                             <v-edit-dialog
@@ -517,7 +522,7 @@
 
 export default {
     props: {
-        IdAtencion: { type: Number },
+        atencion: { type: Object },
         balance: { type: Object },
         detalle: { type: Array, default: () => []},
         turnos: { type: Array, default: () => []},
@@ -606,7 +611,11 @@ export default {
 
         totalIngreso(){
             return Object.values(this.totalesTurno).reduce((acc, value) => acc + value, 0);
-        }
+        },
+
+        paciente(){
+            return this.atencion.Paciente
+        },
 
     },
 
@@ -629,7 +638,7 @@ export default {
             try {
                 this.saving = true
                 const { data } = await axios.post("/enfermeria/balance-hidrico/detalle", {
-                    IdAtencion: this.IdAtencion,
+                    IdAtencion: this.atencion.IdAtencion,
                     Valor : valor,
                     Turno: index,
                     IdParametro: IdParametro,
@@ -688,27 +697,26 @@ export default {
         },
 
         async handleOxidacion(IdParametro){
-            console.log(this.oxidacion)
             if(this.oxidacion){
-                const valor = this.balance.Peso * 5
-                console.log('valor::'+valor)
-                
-                await this.saveValor(valor,'N',IdParametro)
-            }else await this.detalleParametroDelete(IdParametro, this.balance.IdBalanceHidrico)
+                await this.detalleParametroDelete(IdParametro, this.balance.IdBalanceHidrico, 'I')
+
+            }else await this.detalleParametroDelete(IdParametro, this.balance.IdBalanceHidrico, 'I', 'delete')
             
         },
-        //detalleParametroDelete
-        async detalleParametroDelete(IdParametro, IdBalanceHidrico){
+
+        async detalleParametroDelete(IdParametro, IdBalanceHidrico, tipo, action='create'){
             try {
                 const params = {
                     IdParametro: IdParametro,
                     IdBalanceHidrico: IdBalanceHidrico,
+                    Peso: this.balance.Peso,
+                    Tipo: tipo
                 }
-                const {data} = await axios.get("/enfermeria/balance-hidrico/detalle-parametro-delete",{params})
-                //this.$emit('update:detalle', data.data, item.Tipo)
-                this.$emit('update:detalle', data.data,'I')
+                let ruta = action == 'create' ? 'save' : 'delete';
+                const {data} = await axios.get("/enfermeria/balance-hidrico/detalle-parametro-"+ruta,{params})
+                this.$emit('update:detalle', data.data, tipo)
                 this.dialog = false
-                this.$toast('success', 'Registro eliminado')
+                this.$toast('success', action == 'create' ? 'Valor registrado' : 'Registro eliminado')
                 
             } catch (error) {
                 console.error(error.message)
