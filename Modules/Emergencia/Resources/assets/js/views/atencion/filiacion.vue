@@ -11,7 +11,7 @@
                 <FiliacionPaciente :paciente="paciente || {}" />
             </v-col>
             <v-col cols="12" sm="6">
-                <FiliacionCama :cama="estanciaActual.Cama || {}" />
+                <FiliacionCama :atencion="atencion" :estanciaActual="estanciaActual" />
             </v-col>
         </v-row>
     </v-card>

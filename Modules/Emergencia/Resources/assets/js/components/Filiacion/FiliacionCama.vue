@@ -11,8 +11,20 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Especialidad</th>
+                        <th width="100">Servicio<!--Especialidad--></th>
                         <td>{{ cama.EspecialidadActual }}</td>
+                    </tr>
+                    <tr>
+                        <th width="100">Consultorio / Ambiente</th>
+                        <td>{{ cama.ServicioActual }}</td>
+                    </tr>
+                    <tr>
+                        <th>Estancia Hospitalaria</th>
+                        <td>{{ tiempoEstancia }}</td>
+                    </tr>
+                    <tr>
+                        <th>Estancia en el Servicio</th>
+                        <td>{{ tiempoEnServicio }}</td>
                     </tr>
                     <tr>
                         <th>Cama</th>
@@ -40,16 +52,62 @@
 <script>
 export default {
     props: {
-        cama: {
-            type: Object,
-        },
+        //cama: { type: Object},
+        atencion: { type: Object },
+        estanciaActual: { type: Object},
     },
 
     data() {
         return {
-            title: 'III.- INFORMACIÓN - CAMA',
+            title: 'III.- INFORMACIÓN - ACTUAL', //CAMA
+            //countdown: '',
         }
     },
+
+    computed:{
+
+        tiempoEstancia(){
+            return this.updateCountdown(this.atencion.FechaHoraIngreso)
+        },
+
+        tiempoEnServicio(){
+            return this.updateCountdown(this.estanciaActual.FechaHoraOcupacion)
+        },
+        
+        cama(){
+            return this.estanciaActual.Cama
+        }
+    },
+
+    methods: {
+        updateCountdown(fecha) {
+            //let fecha = this.atencion.FechaHoraIngreso
+            // fecha = '2023-02-06 15:09:00'
+            let countdown = ''
+            let diff = this.$moment().diff(this.$moment(fecha));
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            if(days == 0){
+                if(hours == 0){
+                    if(minutes == 0){
+                        countdown = `${seconds} segundos`;
+                    }else {
+                        countdown = `${minutes} minutos`;
+                    }
+                }else {
+                    countdown = `${hours} horas`;
+                }
+            }else {
+                countdown = `${days} dias`;
+            }
+
+            return countdown
+            // this.countdown = `${days}d ${hours}h ${minutes}m ${seconds}s`
+        }
+    }
 }
 </script>
 

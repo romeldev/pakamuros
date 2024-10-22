@@ -266,10 +266,17 @@ class HojaGrafica extends Atencion {
     }
 
     public function calPesosTallasPorDia($fecha, $data)
-    {
-        $ultimaTomaSv = $data->filter(function($sv) use ($fecha) {
-            return $sv->Fecha->isSameDay($fecha);
+    {   
+        $start = Turno::rangoPorTurno('M', $fecha)->Inicio;
+        $end = Turno::rangoPorTurno('N', $fecha)->Fin;
+
+        $ultimaTomaSv = $data->filter(function($sv) use ($start, $end) {
+            return $sv->Fecha->gte($start) && $sv->Fecha->lte($end);
         })->sortByDesc('Fecha')->first();
+
+        /*$ultimaTomaSv = $data->filter(function($sv) use ($fecha) {
+            return $sv->Fecha->isSameDay($fecha);
+        })->sortByDesc('Fecha')->first();*/
 
         return [
             'Peso' => $ultimaTomaSv? $ultimaTomaSv->Peso : null,
