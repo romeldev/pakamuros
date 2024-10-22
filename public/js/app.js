@@ -129380,8 +129380,8 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    IdAtencion: {
-      type: Number
+    atencion: {
+      type: Object
     },
     balance: {
       type: Object
@@ -129433,11 +129433,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }),
       turno: ['M', 'T', 'N'],
       historial: [],
-      style: 'd-inline-flex align-center'
+      style: 'd-inline-flex align-center',
+      basales: null
     };
   },
   mounted: function mounted() {
     if (this.detalle.length > 0) this.poblarDatos(this.detalle);
+    if (this.existeIdParametro(28)) this.basales = true;
   },
   watch: {
     detalle: function detalle(newVal) {
@@ -129473,6 +129475,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return Object.values(this.totalesTurno).reduce(function (acc, value) {
         return acc + value;
       }, 0);
+    },
+    paciente: function paciente() {
+      return this.atencion.Paciente;
     }
   },
   methods: {
@@ -129501,7 +129506,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this3.saving = true;
               _context.next = 4;
               return axios.post("/enfermeria/balance-hidrico/detalle", _objectSpread({
-                IdAtencion: _this3.IdAtencion,
+                IdAtencion: _this3.atencion.IdAtencion,
                 Valor: valor,
                 Turno: index,
                 IdParametro: IdParametro,
@@ -129584,6 +129589,73 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return turno.Codigo == codigo;
       });
       return turno.Color;
+    },
+    handleBasales: function handleBasales(IdParametro) {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              if (!_this6.basales) {
+                _context3.next = 5;
+                break;
+              }
+              _context3.next = 3;
+              return _this6.detalleParametroDelete(IdParametro, _this6.balance.IdBalanceHidrico, 'E');
+            case 3:
+              _context3.next = 7;
+              break;
+            case 5:
+              _context3.next = 7;
+              return _this6.detalleParametroDelete(IdParametro, _this6.balance.IdBalanceHidrico, 'E', 'delete');
+            case 7:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3);
+      }))();
+    },
+    detalleParametroDelete: function detalleParametroDelete(IdParametro, IdBalanceHidrico, tipo) {
+      var _arguments = arguments,
+        _this7 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var action, params, ruta, _yield$axios$get2, data;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              action = _arguments.length > 3 && _arguments[3] !== undefined ? _arguments[3] : 'create';
+              _context4.prev = 1;
+              params = {
+                IdParametro: IdParametro,
+                IdBalanceHidrico: IdBalanceHidrico,
+                Peso: _this7.balance.Peso,
+                Tipo: tipo,
+                Sc: _this7.balance.Sc
+              };
+              ruta = action == 'create' ? 'save' : 'delete';
+              _context4.next = 6;
+              return axios.get("/enfermeria/balance-hidrico/detalle-parametro-" + ruta, {
+                params: params
+              });
+            case 6:
+              _yield$axios$get2 = _context4.sent;
+              data = _yield$axios$get2.data;
+              _this7.$emit('update:detalle', data.data, tipo);
+              _this7.dialog = false;
+              _this7.$toast('success', action == 'create' ? 'Valor registrado' : 'Registro eliminado');
+              _context4.next = 17;
+              break;
+            case 13:
+              _context4.prev = 13;
+              _context4.t0 = _context4["catch"](1);
+              console.error(_context4.t0.message);
+              _this7.$toast('error', 'Ocurrio un error al eliminar registro');
+            case 17:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4, null, [[1, 13]]);
+      }))();
     }
   }
 });
@@ -129745,8 +129817,8 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    IdAtencion: {
-      type: Number
+    atencion: {
+      type: Object
     },
     balance: {
       type: Object
@@ -129840,6 +129912,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return Object.values(this.totalesTurno).reduce(function (acc, value) {
         return acc + value;
       }, 0);
+    },
+    paciente: function paciente() {
+      return this.atencion.Paciente;
     }
   },
   methods: {
@@ -129868,7 +129943,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this3.saving = true;
               _context.next = 4;
               return axios.post("/enfermeria/balance-hidrico/detalle", _objectSpread({
-                IdAtencion: _this3.IdAtencion,
+                IdAtencion: _this3.atencion.IdAtencion,
                 Valor: valor,
                 Turno: index,
                 IdParametro: IdParametro,
@@ -129956,68 +130031,67 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     handleOxidacion: function handleOxidacion(IdParametro) {
       var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var valor;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              console.log(_this6.oxidacion);
               if (!_this6.oxidacion) {
-                _context3.next = 8;
+                _context3.next = 5;
                 break;
               }
-              valor = _this6.balance.Peso * 5;
-              console.log('valor::' + valor);
-              _context3.next = 6;
-              return _this6.saveValor(valor, 'N', IdParametro);
-            case 6:
-              _context3.next = 10;
+              _context3.next = 3;
+              return _this6.detalleParametroDelete(IdParametro, _this6.balance.IdBalanceHidrico, 'I');
+            case 3:
+              _context3.next = 7;
               break;
-            case 8:
-              _context3.next = 10;
-              return _this6.detalleParametroDelete(IdParametro, _this6.balance.IdBalanceHidrico);
-            case 10:
+            case 5:
+              _context3.next = 7;
+              return _this6.detalleParametroDelete(IdParametro, _this6.balance.IdBalanceHidrico, 'I', 'delete');
+            case 7:
             case "end":
               return _context3.stop();
           }
         }, _callee3);
       }))();
     },
-    //detalleParametroDelete
-    detalleParametroDelete: function detalleParametroDelete(IdParametro, IdBalanceHidrico) {
-      var _this7 = this;
+    detalleParametroDelete: function detalleParametroDelete(IdParametro, IdBalanceHidrico, tipo) {
+      var _arguments = arguments,
+        _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var params, _yield$axios$get2, data;
+        var action, params, ruta, _yield$axios$get2, data;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
-              _context4.prev = 0;
+              action = _arguments.length > 3 && _arguments[3] !== undefined ? _arguments[3] : 'create';
+              _context4.prev = 1;
               params = {
                 IdParametro: IdParametro,
-                IdBalanceHidrico: IdBalanceHidrico
+                IdBalanceHidrico: IdBalanceHidrico,
+                Peso: _this7.balance.Peso,
+                Tipo: tipo
               };
-              _context4.next = 4;
-              return axios.get("/enfermeria/balance-hidrico/detalle-parametro-delete", {
+              ruta = action == 'create' ? 'save' : 'delete';
+              _context4.next = 6;
+              return axios.get("/enfermeria/balance-hidrico/detalle-parametro-" + ruta, {
                 params: params
               });
-            case 4:
+            case 6:
               _yield$axios$get2 = _context4.sent;
               data = _yield$axios$get2.data;
-              //this.$emit('update:detalle', data.data, item.Tipo)
-              _this7.$emit('update:detalle', data.data, 'I');
+              _this7.$emit('update:detalle', data.data, tipo);
               _this7.dialog = false;
-              _this7.$toast('success', 'Registro eliminado');
-              _context4.next = 15;
+              _this7.$toast('success', action == 'create' ? 'Valor registrado' : 'Registro eliminado');
+              _context4.next = 17;
               break;
-            case 11:
-              _context4.prev = 11;
-              _context4.t0 = _context4["catch"](0);
+            case 13:
+              _context4.prev = 13;
+              _context4.t0 = _context4["catch"](1);
               console.error(_context4.t0.message);
               _this7.$toast('error', 'Ocurrio un error al eliminar registro');
-            case 15:
+            case 17:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[0, 11]]);
+        }, _callee4, null, [[1, 13]]);
       }))();
     }
   }
@@ -130646,12 +130720,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.items.unshift(item);
       } else if (action == 'delete') {
         var foundIndex = this.items.findIndex(function (x) {
-          return x.IdSignoVital == item.IdSignoVital;
+          return x.IdEgreso == item.IdEgreso;
         });
         this.items.splice(foundIndex, 1);
       } else if (action == 'edit') {
         var _foundIndex = this.items.findIndex(function (x) {
-          return x.IdSignoVital == item.IdSignoVital;
+          return x.IdEgreso == item.IdEgreso;
         });
         this.items.splice(_foundIndex, 1, item);
       }
@@ -133107,6 +133181,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         HoraApertura: this.obtenghoraactual(),
         horaintervencion: this.obtenghoraactual(),
         horaevaluacion: this.obtenghoraactual()
+
         // horaintervencion: null,
         // horaevaluacion: null,
 
@@ -133389,6 +133464,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       if (horaval != this.obtenghoraactual()) {
         //valido que no se ingrese la fecha diferente a la del sistema
         this.form.HoraApertura = this.obtenghoraactual();
+      }
+      ;
+    },
+    validohoraInter: function validohoraInter() {
+      var horavalin = this.form.horaintervencion; //obtengo lo que escribo de la hora
+      if (horavalin != this.obtenghoraactual()) {
+        //valido que no se ingrese la fecha diferente a la del sistema
+        this.form.horaintervencion = this.obtenghoraactual();
+      }
+      ;
+    },
+    validohoraEv: function validohoraEv() {
+      var horavalevo = this.form.horaevaluacion; //obtengo lo que escribo de la hora
+      if (horavalevo != this.obtenghoraactual()) {
+        //valido que no se ingrese la fecha diferente a la del sistema
+        this.form.horaevaluacion = this.obtenghoraactual();
       }
       ;
     },
@@ -133949,6 +134040,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                       cont: _this10.contanalisis++,
                       idnotaevalucion: response.data.id
                     });
+                    _this10.sortIntervenciones();
                     _this10.$toast('success', 'Nota del paciente agregada!');
                     _this10.$emit('submited', {
                       action: _this10.action,
@@ -134009,6 +134101,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                       cont: _this11.contanalisis++,
                       idnotaintervencion: response.data.id
                     });
+                    // Ordenar las intervenciones después de agregar una nueva
+                    _this11.sortIntervenciones();
                     _this11.$toast('success', 'Nota del paciente agregada!');
                     _this11.$emit('submited', {
                       action: _this11.action,
@@ -134226,6 +134320,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee15, null, [[3, 13]]);
       }))();
     },
+    sortIntervenciones: function sortIntervenciones() {
+      // Método para ordenar de la más reciente a la más antigua
+      this.DescripcionIntervList.sort(function (a, b) {
+        var dateA = new Date("".concat(a.fecha, "T").concat(a.hora));
+        var dateB = new Date("".concat(b.fecha, "T").concat(b.hora));
+        return dateB - dateA; // Orden descendente (de más reciente a más antigua)
+      });
+    },
     open2: function open2(_ref) {
       var _this16 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee16() {
@@ -134304,9 +134406,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   idnotadiagnostico: diag.IdNotaDiagnostico || ''
                 });
               });
+              _this16.form.horaintervencion = _this16.obtenghoraactual();
+              _this16.form.horaevaluacion = _this16.obtenghoraactual();
               _this16.validofechaaperturaintervenciones();
               _this16.validofechaaperturaevolucion();
-            case 25:
+            case 27:
             case "end":
               return _context16.stop();
           }
@@ -282455,35 +282559,6 @@ var render = function render() {
     attrs: {
       cols: "12",
       sm: "6",
-      md: "2"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      clearable: "",
-      outlined: "",
-      type: "date",
-      label: "Fecha",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Fecha"),
-      "error-messages": _vm.form.errors.get("Fecha")
-    },
-    on: {
-      change: function change($event) {
-        return _vm.getData();
-      }
-    },
-    model: {
-      value: _vm.form.Fecha,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Fecha", $$v);
-      },
-      expression: "form.Fecha"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6",
       md: "4"
     }
   }, [_c("v-select", {
@@ -282508,6 +282583,35 @@ var render = function render() {
         _vm.$set(_vm.form, "IdServicio", $$v);
       },
       expression: "form.IdServicio"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      clearable: "",
+      outlined: "",
+      type: "date",
+      label: "Fecha",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Fecha"),
+      "error-messages": _vm.form.errors.get("Fecha")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.Fecha,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Fecha", $$v);
+      },
+      expression: "form.Fecha"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -283659,7 +283763,7 @@ var render = function render() {
     ref: "ingreso",
     attrs: {
       detalle: _vm.detalleIngreso,
-      IdAtencion: _vm.IdAtencion,
+      atencion: _vm.Atencion,
       balance: _vm.balance,
       turnos: _vm.meta.Turnos,
       action: _vm.action
@@ -283676,7 +283780,7 @@ var render = function render() {
     ref: "egreso",
     attrs: {
       detalle: _vm.detalleEgreso,
-      IdAtencion: _vm.IdAtencion,
+      atencion: _vm.Atencion,
       balance: _vm.balance,
       turnos: _vm.meta.Turnos,
       action: _vm.action
@@ -284773,67 +284877,31 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE03)))])], 2), _vm._v(" "), _c("tr", [_vm._m(2), _vm._v(" "), _c("td", [_vm._v("Basales")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE03)))])], 2), _vm._v(" "), _c("tr", [_vm._m(2), _vm._v(" "), _c("td", [_vm._v("Basales\n                    "), _vm.paciente.EsAdulto || _vm.paciente.EsPediatrico ? _c("v-switch", {
+    staticClass: "inline-switch",
+    attrs: {
+      "hide-details": "auto"
+    },
+    on: {
+      change: function change($event) {
+        return _vm.handleBasales(28);
+      }
+    },
+    model: {
+      value: _vm.basales,
+      callback: function callback($$v) {
+        _vm.basales = $$v;
+      },
+      expression: "basales"
+    }
+  }) : _vm._e()], 1), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center",
       style: {
         color: _vm.colorTurno(item)
       }
-    }, [_c("div", {
-      "class": _vm.form.BAS[index] ? _vm.style : ""
-    }, [_c("v-edit-dialog", {
-      attrs: {
-        "return-value": _vm.form.BAS[index]
-      },
-      on: {
-        "update:returnValue": function updateReturnValue($event) {
-          return _vm.$set(_vm.form.BAS, index, $event);
-        },
-        "update:return-value": function updateReturnValue($event) {
-          return _vm.$set(_vm.form.BAS, index, $event);
-        },
-        save: function save($event) {
-          return _vm.saveValor(_vm.form.BAS[index], item, 28);
-        }
-      },
-      scopedSlots: _vm._u([{
-        key: "input",
-        fn: function fn() {
-          return [_vm.action == "edit" ? _c("v-text-field", {
-            attrs: {
-              "single-line": "",
-              counter: "",
-              type: "Number"
-            },
-            model: {
-              value: _vm.form.BAS[index],
-              callback: function callback($$v) {
-                _vm.$set(_vm.form.BAS, index, $$v);
-              },
-              expression: "form.BAS[index]"
-            }
-          }) : _vm._e()];
-        },
-        proxy: true
-      }], null, true)
-    }, [_c("span", {
-      staticClass: "fixed-width-span"
-    }, [_vm._v(_vm._s(_vm.form.BAS[index]))])]), _vm._v(" "), _vm.form.BAS[index] ? _c("v-btn", {
-      attrs: {
-        icon: "",
-        small: ""
-      },
-      on: {
-        click: function click($event) {
-          return _vm.getHistorial(28, item);
-        }
-      }
-    }, [_c("v-icon", {
-      attrs: {
-        small: ""
-      }
-    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+    }, [_vm._v("\n                    " + _vm._s(_vm.form.BAS[index]) + "\n                ")]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.BAS)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Fiebre/Febrícula")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
@@ -285214,7 +285282,8 @@ var render = function render() {
         return [_c("v-btn", {
           attrs: {
             icon: "",
-            small: ""
+            small: "",
+            disabled: item.IdUsuario != _vm.$user().IdEmpleado
           }
         }, [_c("v-icon", {
           attrs: {
@@ -286431,7 +286500,7 @@ var render = function render() {
     attrs: {
       colspan: "3"
     }
-  }, [_vm._v("AGUA DE OXIDACIÓN \n                        "), _c("v-switch", {
+  }, [_vm._v("AGUA DE OXIDACIÓN \n                        "), _vm.paciente.EsAdulto ? _c("v-switch", {
     staticClass: "inline-switch",
     attrs: {
       "hide-details": "auto"
@@ -286448,7 +286517,13 @@ var render = function render() {
       },
       expression: "oxidacion"
     }
-  })], 1), _vm._v(" "), _c("td"), _c("td"), _c("td"), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.H2OX)))])]), _vm._v(" "), _c("tr", {
+  }) : _vm._e()], 1), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      style: {
+        color: _vm.colorTurno(item)
+      }
+    }, [_vm._v(_vm._s(_vm.form.H2OX[index]))]);
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.H2OX)))])], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_vm._m(2), _vm._v(" "), _c("td", {
     style: {
@@ -410053,7 +410128,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.vertical-text[data-v-26e7e4bc] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-26e7e4bc] {\n    width: 12%;\n}\n.input-cell[data-v-26e7e4bc] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-26e7e4bc]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.bg-grey[data-v-26e7e4bc] {\n    background: rgb(188, 188, 188);\n}\n", ""]);
+exports.push([module.i, "\n.vertical-text[data-v-26e7e4bc] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-26e7e4bc] {\n    width: 12%;\n}\n.input-cell[data-v-26e7e4bc] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-26e7e4bc]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.bg-grey[data-v-26e7e4bc] {\n    background: rgb(188, 188, 188);\n}\n.inline-switch[data-v-26e7e4bc] {\n    display: inline-flex;\n    align-items: center; \n    margin: 0px;\n    margin-left: 2px;\n    padding: 0px;\n}\n", ""]);
 
 // exports
 
