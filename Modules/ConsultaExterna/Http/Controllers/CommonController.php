@@ -221,35 +221,9 @@ class CommonController extends Controller
     }
 
 
-            public function getMetaCitaReporte($request)
-        {
-            // Obtenemos la especialidad seleccionada
-            $especialidad = Especialidad::with(['medicos.empleado', 'servicios'])
-                ->findOrFail($request->IdEspecialidad);  // Busca la especialidad por el ID proporcionado
+    
 
-            // Formateamos los médicos asociados a la especialidad
-            $medicos = $especialidad->medicos->map(function ($medico) {
-                return [
-                    'IdMedico' => $medico->IdMedico,
-                    'IdEmpleado' => $medico->IdEmpleado,
-                    'ApellidosNombres' => $medico->empleado->ApellidosNombres,
-                ];
-            });
-
-            // Formateamos los servicios asociados a la especialidad
-            $servicios = $especialidad->servicios->map(function ($servicio) {
-                return [
-                    'IdServicio' => $servicio->IdServicio,
-                    'Nombre' => $servicio->Nombre,
-                ];
-            });
-
-            // Devolvemos la respuesta en formato JSON con los médicos y servicios
-            return response()->json([
-                'medicos' => $medicos,      // Lista de médicos
-                'servicios' => $servicios   // Lista de servicios
-            ]);
-        }
+     
 
 
 
