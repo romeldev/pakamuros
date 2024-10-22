@@ -128350,23 +128350,24 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 7:
               _yield$_this2$form$ge = _context.sent;
               data = _yield$_this2$form$ge.data;
+              console.log("hola mundo");
               _this2.items = data.data;
               _this2.pageCount = data.meta.last_page;
-              _context.next = 16;
+              _context.next = 17;
               break;
-            case 13:
-              _context.prev = 13;
+            case 14:
+              _context.prev = 14;
               _context.t0 = _context["catch"](2);
               _this2.$toast('error', _context.t0.message);
-            case 16:
-              _context.prev = 16;
+            case 17:
+              _context.prev = 17;
               _this2.loading = false;
-              return _context.finish(16);
-            case 19:
+              return _context.finish(17);
+            case 20:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[2, 13, 16, 19]]);
+        }, _callee, null, [[2, 14, 17, 20]]);
       }))();
     },
     updateItem: function updateItem(_ref2) {
