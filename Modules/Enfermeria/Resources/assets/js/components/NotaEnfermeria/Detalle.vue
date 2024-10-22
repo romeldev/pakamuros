@@ -594,6 +594,7 @@ export default {
                 
                 horaintervencion: this.obtenghoraactual(),
                 horaevaluacion: this.obtenghoraactual(),
+                
                 // horaintervencion: null,
                 // horaevaluacion: null,
 
@@ -893,6 +894,20 @@ export default {
                 this.form.HoraApertura = this.obtenghoraactual();
             };
         },
+        validohoraInter() {
+            let horavalin = this.form.horaintervencion; //obtengo lo que escribo de la hora
+            if (horavalin != this.obtenghoraactual()) { //valido que no se ingrese la fecha diferente a la del sistema
+                this.form.horaintervencion = this.obtenghoraactual();
+            };
+        },
+        validohoraEv() {
+            let horavalevo = this.form.horaevaluacion; //obtengo lo que escribo de la hora
+            if (horavalevo != this.obtenghoraactual()) { //valido que no se ingrese la fecha diferente a la del sistema
+                this.form.horaevaluacion = this.obtenghoraactual();
+            };
+        },
+       
+
         clearFilter() {
             this.form.reset();
             this.getData();
@@ -1258,6 +1273,7 @@ export default {
                         console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
                         if (response.data.msms == 'success') {
                             this.DescripcionEvolList.push({ fecha: fecha, descripcion: detalle, hora: hora, cont: this.contanalisis++, idnotaevalucion: response.data.id });
+                            this.sortIntervenciones();
                             this.$toast('success', 'Nota del paciente agregada!')
                             this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                             this.$nextTick(() => {
@@ -1298,6 +1314,9 @@ export default {
                         console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
                         if (response.data.msms == 'success') {
                             this.DescripcionIntervList.push({ fecha: fecha, descripcion: detalle, hora: hora, cont: this.contanalisis++, idnotaintervencion: response.data.id });
+                               // Ordenar las intervenciones después de agregar una nueva
+                            this.sortIntervenciones();
+
                             this.$toast('success', 'Nota del paciente agregada!')
                             this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                             this.$nextTick(() => {
@@ -1428,6 +1447,14 @@ export default {
                 this.$toast2('error', error)
             }
         },
+                sortIntervenciones() {
+            // Método para ordenar de la más reciente a la más antigua
+            this.DescripcionIntervList.sort((a, b) => {
+                const dateA = new Date(`${a.fecha}T${a.hora}`);
+                const dateB = new Date(`${b.fecha}T${b.hora}`);
+                return dateB - dateA; // Orden descendente (de más reciente a más antigua)
+            });
+            },
 
         async open2({ action = 'create', item = null, index = null, mensaje }) {
             this.currentAction = action;
@@ -1502,6 +1529,8 @@ export default {
                     idnotadiagnostico: diag.IdNotaDiagnostico || ''
                 });
             });
+            this.form.horaintervencion = this.obtenghoraactual();
+            this.form.horaevaluacion = this.obtenghoraactual();
 
             this.validofechaaperturaintervenciones();
             this.validofechaaperturaevolucion();
