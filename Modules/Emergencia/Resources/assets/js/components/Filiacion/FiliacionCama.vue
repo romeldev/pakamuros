@@ -66,24 +66,49 @@ export default {
         }
     },
 
-    mounted(){
+    mounted(){        
         this.actualizarTiempos()
         this.intervalId = setInterval(this.actualizarTiempos, 1000)
+    },
+
+    beforeDestroy() {
+        clearInterval(this.intervalId);
     },
 
     computed:{
 
         cama(){
             return this.estanciaActual.Cama
+        },
+
+        emerHosp(){
+            return this.atencion.EmerHosp
+        },
+
+        exisEmerHosp(){
+            return this.atencion.EmerHosp != null
         }
+
     },
 
     methods: {
-        updateCountdown(fecha) {
+        updateCountdown(fecha, hosp=false) {
 
-            let fechaEgreso = this.atencion.FechaHoraEgreso ? this.$moment(this.atencion.FechaHoraEgreso) :  this.$moment()
+            let fechaHoraEgreso = this.atencion?.FechaHoraEgreso;
+            let fechaEgreso = fechaHoraEgreso ? this.$moment(fechaHoraEgreso) :  this.$moment()
+            
+            let diff = fechaEgreso.diff(this.$moment(fecha))
+            let diff2 = 0
+
+            if(hosp){              
+                let fechaHoraEgreso = this.emerHosp?.FechaHoraEgreso;
+                let fechaEgreso = fechaHoraEgreso ? this.$moment(fechaHoraEgreso) :  this.$moment()
+                diff2 = fechaEgreso.diff(this.$moment(this.emerHosp.FechaHoraIngreso));
+            }
+
+            diff = diff + diff2
+
             let countdown = ''
-            let diff = fechaEgreso.diff(this.$moment(fecha));
             let days = Math.floor(diff / (1000 * 60 * 60 * 24));
             let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -107,7 +132,7 @@ export default {
             // this.countdown = `${days}d ${hours}h ${minutes}m ${seconds}s`
         },
 
-        getTime(fecha2){
+        /*getTime(fecha2){
             let fecha = this.$moment(fecha2);
             //let ahora = this.$moment();
             let fechaEgreso = this.atencion.FechaHoraEgreso ? this.$moment(this.atencion.FechaHoraEgreso) :  this.$moment()
@@ -119,10 +144,10 @@ export default {
             let minutos = diferencia.minutes();
 
             return  `${dias} días, ${horas} horas, ${minutos} minutos`;
-        },
+        },*/
 
         actualizarTiempos() {
-            this.timeEstancia = this.updateCountdown(this.atencion.FechaHoraIngreso)
+            this.timeEstancia = this.updateCountdown(this.atencion.FechaHoraIngreso, this.exisEmerHosp)
             this.timeServicio = this.updateCountdown(this.estanciaActual.FechaHoraOcupacion)
         },
     }
