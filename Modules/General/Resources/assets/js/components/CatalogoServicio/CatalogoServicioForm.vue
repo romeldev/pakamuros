@@ -8,17 +8,18 @@
     >
         <v-card outlined>
             <v-card-title>
-                <v-icon left>{{icon}}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
 
                 <v-row>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="5" md="5">
                         <v-row>
                             <!-- Codigo -->
                             <v-col cols="12">
@@ -65,11 +66,11 @@
                                     :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
-                            
+
                             <!-- IdEstado -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-checkbox dense outlined
-                                    label="Habilitado"
+                                    label="Habilitado" class="custom-checkbox"
                                     v-model="form.IdEstado"
                                     hide-details="auto"
                                     :error="form.errors.has('IdEstado')"
@@ -78,7 +79,7 @@
                                 ></v-checkbox>
                             </v-col>
                             <!-- EsCpt -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-select dense outlined
                                     :items="tiposProducto"
                                     label="Tipo"
@@ -89,7 +90,7 @@
                                     :readonly="readonly"
                                 ></v-select>
                             </v-col>
-                            
+
                             <!-- IdServicioGrupo -->
                             <v-col cols="12">
                                 <v-autocomplete dense outlined
@@ -150,10 +151,10 @@
                                     :readonly="readonly"
                                 ></v-autocomplete>
                             </v-col>
-                            
+
                         </v-row>
                     </v-col>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="7" md="7">
                         <v-row>
                             <!-- Precios -->
                             <v-col cols="12">
@@ -215,7 +216,7 @@
                                             <v-autocomplete dense outlined
                                                 single-line
                                                 :items="meta.puntosCarga"
-                                                placeholder="buscar puntos..."
+                                                placeholder="Buscar Pto. Carga"
                                                 hide-details="auto"
                                                 @change="handlePuntoCarga"
                                                 return-object
@@ -280,21 +281,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -311,7 +312,7 @@ export default {
     data() {
         return {
             tab: 0,
-            icon: 'mdi-table',
+            icon: 'mdi-needle',
             title: 'CATALOGO DE SERVICIO',
             apiResource: '/common/catalogo-servicios',
             dialog: false,
@@ -524,7 +525,7 @@ export default {
 <style scoped>
     .input-cell {
         background-color: #E0E0E0 !important;
-        width: 100% !important;
+        width: 90% !important;
         outline: 0 !important;
         text-align-last:center !important;
     }
@@ -539,5 +540,9 @@ export default {
         border: solid;
         border-width: 1px !important;
         border-color: red !important
+    }
+
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
     }
 </style>

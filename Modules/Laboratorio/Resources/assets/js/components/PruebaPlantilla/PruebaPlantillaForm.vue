@@ -32,7 +32,7 @@
                                 outlined dense />
                         </v-col>
                         <v-col cols="12" md="3">
-                            <v-text-field label="Codigo Interno" hide-details="auto" v-model="form.CodigoInterno"
+                            <v-text-field label="Codigo CPMS" hide-details="auto" v-model="form.CodigoInterno"
                                 :loading="form.busy" :error-messages="form.errors.get('CodigoInterno')" outlined dense />
                         </v-col>
                         <v-col cols="12">

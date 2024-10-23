@@ -23,7 +23,6 @@ use Modules\Caja\Http\Resources\RecetaResource;
 use Modules\Caja\Http\Resources\SrvOrdenPagoResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaComprobantePago;
-use Modules\Caja\Models\CajaEstadoComprobante;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
 use Modules\Caja\Models\FactIdenDoc;
@@ -352,12 +351,5 @@ class CommonController extends Controller
         }
 
         return response()->json(AtencionConsumoResource::make($atencion));
-    }
-
-    public function metaRptComprobanteDetallado(){
-        $data = [];
-        $data['tipos_documento'] = FactIdenDoc::DisplaySelect();
-        $data['estados_comprobante'] = CajaEstadoComprobante::DisplaySelect();
-        return $data;
     }
 }

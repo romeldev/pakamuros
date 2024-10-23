@@ -10,8 +10,8 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()" tabindex="-1">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
@@ -45,19 +45,19 @@
                                         <b>CITA</b>
                                         <div>
                                             <!-- Botón que muestra el valor de Cuenta -->
-                                            
+
                                             <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 CUENTA:
                                                 <span  >{{ form.IdCuenta }}</span>
-                                            </v-btn> 
-                                               
-                                  
-                                           
+                                            </v-btn>
+
+
+
                                             <!-- Botón que muestra el valor de Orden de pago -->
                                             <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 O.P:
                                                 <span>{{ form.IdOrdenPago }}</span>
-                                              
+
                                             </v-btn>
                                         </div>
                                     </v-card-subtitle>
@@ -210,7 +210,7 @@
                                         <b>FINANCIAMIENTO</b>
 
                                         <v-spacer></v-spacer>
-                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" 
+                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px"
                                             ref="ConsultaFiliacion"
                                             @click:accept="handleConsultaFiliacion"
                                             show-open-btn
@@ -306,7 +306,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroExpediente')"
                                                     :error-messages="form.errors.get('NroExpediente')"
-                                               
+
                                                     ></v-text-field>
                                             </v-col-->
                                         </v-row>
@@ -676,14 +676,14 @@
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
                 <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
                 <v-btn color="error"
                     v-if="action=='delete'"
@@ -849,7 +849,6 @@ export default {
 
             itemAux: null, // pra websocket
             ocupado: null,
-            estadoCupo: false, // maneja estado cupo si fue liberado
 
             tab: 0,
 
@@ -868,8 +867,12 @@ export default {
         }
     },
 
+    mounted() {
+        if (this.someConditionToDetermineViewMode) {
+    }
+    },
     created(){
-        window.addEventListener('beforeunload', this.handleBeforeUnload);
+        //this.websocket();
     },
 
     computed: {
@@ -896,7 +899,7 @@ export default {
         _deleteErrors() {
             let errors = []
 
-            const keys = ['Atencion', 'Consumos', 'Triaje', 'MovimientoHistoria', 'Cita']
+            const keys = ['Atencion', 'Consumos', 'Triaje', 'MovimientoHistoria']
 
             keys.forEach(key => {
                 if(this.form.errors.has(key)) {
@@ -916,18 +919,11 @@ export default {
     },
 
     methods: {
-
-        async handleBeforeUnload(event) {           
-            if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
-            Echo.leave("cita");
-            Echo.leave("cupo");
-        },
-
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
-        
-        async ocuparLiberarCupo(item,action){
+
+        async lanzarEvento(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{
                     ...item, 'action':action
@@ -935,9 +931,10 @@ export default {
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al eliminar cupo')
+            } finally {
+                this.loadingHistorial = false
             }
         },
-        
         openBuscarReferencia() {
             const payload = {
                 IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
@@ -1053,13 +1050,12 @@ export default {
             this.getHistorial(this.form.Paciente.IdPaciente)
         },
 
-        async open({action, item=null}) {            
+        async open({action, item=null}) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
             this.itemAux = item
-            this.estadoCupo = true
 
 
             if(action=='create') {
@@ -1103,14 +1099,13 @@ export default {
         },
         async close() {
             //elimino el cupo creado y lanzo websocket
-            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
-                await this.ocuparLiberarCupo(this.itemAux,'cerrar')
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {
+                await this.lanzarEvento(this.itemAux,'cerrar')
             }
             this.form.clear()
             this.form.reset()
             this.dialog = false
             this.historial = []
-            this.estadoCupo = false
         },
 
         async getHistorial(IdPaciente) {
@@ -1185,7 +1180,7 @@ export default {
         },
 
         async getMeta() {
-            try {                
+            try {
                 this.loadingMeta = true
                 const params = {
                     service: 'getMetaAdmisionForm',

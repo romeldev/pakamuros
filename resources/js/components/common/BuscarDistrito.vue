@@ -3,24 +3,23 @@
         v-model="dialog"
         persistent
         scrollable
-        width="900"
+        width="750"
         :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card>
             <v-card-title>
-                <v-row>
-                    <v-col cols="12" class="pb-0 d-flex">
-                        <v-icon v-if="icon" left>{{ icon }}</v-icon>
-                        {{ title }}
-                        <v-spacer></v-spacer>
-
-                        <v-btn icon @click="close()">
-                            <v-icon>mdi-close</v-icon>
-                        </v-btn>
-                    </v-col>
-
-                    <v-col cols="12" sm="3" md="2">
-                        <v-text-field outlined dense
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-1">
+            <v-row>
+                    <v-col cols="12" sm="3" md="3">
+                        <v-text-field outlined dense clearable
                             type="search"
                             label="Código"
                             v-model="form.Codigo"
@@ -28,8 +27,8 @@
                             @search="getData()"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="9" md="10">
-                        <v-text-field outlined dense
+                    <v-col cols="12" sm="9" md="9">
+                        <v-text-field outlined dense clearable
                             type="search"
                             label="Nombre"
                             v-model="form.Nombre"
@@ -39,9 +38,6 @@
                         ></v-text-field>
                     </v-col>
                 </v-row>
-            </v-card-title>
-
-            <v-card-text class="px-0 pb-0">
                     <v-data-table  dense
                         :headers="headers"
                         :items="items"
@@ -101,7 +97,7 @@ export default {
 
             headers: [
                 { text: '', value: 'actions', align: 'center', width: 60 },
-                { text: 'Codigo', value: 'IdDistrito',  },
+                { text: 'Código', value: 'IdDistrito',  },
                 { text: 'Distrito', value: 'Nombre',  },
                 { text: 'Provincia', value: 'Provincia',  },
                 { text: 'Departamento', value: 'Departamento',  },

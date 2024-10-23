@@ -8,27 +8,27 @@
             <v-row dense>
                 <v-col cols="12" md="4">
                     <v-select dense outlined label="Cardiológico" hide-details="auto" :items="meta['tiposRiesgos']"
-                        v-model="form.IdTipoRiesgoCardio" :error="form.errors.has('IdTipoRiesgoCardio')"
+                        v-model="form.IdTipoRiesgoCardio" :error="form.errors.has('IdTipoRiesgoCardio')" clearable
                         :error-messages="form.errors.get('IdTipoRiesgoCardio')" :readonly="readonly" />
                 </v-col>
                 <v-col cols="12" md="4">
                     <v-select dense outlined label="Endocrinológico" hide-details="auto" :items="meta['tiposRiesgos']"
-                        v-model="form.IdTipoRiesgoEndocrino" :error="form.errors.has('IdTipoRiesgoEndocrino')"
+                        v-model="form.IdTipoRiesgoEndocrino" :error="form.errors.has('IdTipoRiesgoEndocrino')" clearable
                         :error-messages="form.errors.get('IdTipoRiesgoEndocrino')" :readonly="readonly" />
                 </v-col>
                 <v-col cols="12" md="4">
                     <v-select dense outlined label="Neumológico" hide-details="auto" :items="meta['tiposRiesgos']"
-                        v-model="form.IdTipoRiesgoNeumo" :error="form.errors.has('IdTipoRiesgoNeumo')"
+                        v-model="form.IdTipoRiesgoNeumo" :error="form.errors.has('IdTipoRiesgoNeumo')" clearable
                         :error-messages="form.errors.get('IdTipoRiesgoNeumo')" :readonly="readonly" />
                 </v-col>
                 <v-col cols="12">
                     <v-row dense>
                         <v-col cols="12" md="6">
                             <v-row dense>
-                                <v-col cols="6" class="d-flex justify-content-end">
+                                <v-col cols="4" class="d-flex justify-content-end">
                                     <span class="mt-1"> ASA:</span>
                                 </v-col>
-                                <v-col cols="6">
+                                <v-col cols="8">
                                     <v-radio-group v-model="form.ASA" row dense hide-details single-line class="mt-0">
                                         <v-radio dense label="I" value="I"></v-radio>
                                         <v-radio dense label="II" value="II"></v-radio>

@@ -1,6 +1,7 @@
 <template>
   <CSimpleForm
-    title="APERTURA DE CAJA"
+    title="Apertura de Caja"
+    icon="mdi-cash-register"
     :showModal="showModal"
     @click:close="close()"
     @click:save="save()"
@@ -27,7 +28,7 @@
             :error-messages="form.errors.get('caja_id')"
             :disabled="loading"
             outlined
-            dense
+            dense clearable
           ></v-select>
         </v-col>
         <v-col cols="12">
@@ -40,7 +41,7 @@
             :loading="loading"
             :disabled="loading"
             outlined
-            dense
+            dense clearable
           ></v-select>
         </v-col>
       </v-row>

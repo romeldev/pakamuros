@@ -17,14 +17,14 @@
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                             :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                            :IdPuntoCarga="IdPuntoCarga"
+                            :IdPuntoCarga="IdPuntoCarga" clearable
                             :IdServicio="IdServicio"
                             />
                     </v-col>
 
                     <!-- IdDiagnostico -->
                     <v-col cols="12" sm="6">
-                        <v-select dense outlined item-value="IdDiagnostico"
+                        <v-select dense outlined item-value="IdDiagnostico" clearable
                             :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Diagnóstico"
                             v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"></v-select>
@@ -33,7 +33,7 @@
                     <!-- CantidadSolicitada -->
                     <v-col cols="12" sm="3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
-                            v-model="form.CantidadSolicitada" hide-details="auto"
+                            v-model="form.CantidadSolicitada" hide-details="auto" clearable
                             :error="form.errors.has('CantidadSolicitada')"
                             :error-messages="form.errors.get('CantidadSolicitada')"
                             disabled
@@ -43,14 +43,14 @@
                     <!-- CantidadEjecutada -->
                     <v-col cols="12" sm="3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
-                            v-model="form.CantidadEjecutada" hide-details="auto"
+                            v-model="form.CantidadEjecutada" hide-details="auto" clearable
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
                     </v-col>
 
                     <!-- Observacion -->
                     <v-col cols="12">
-                        <v-textarea dense outlined rows="2" :items="diagnosticos" label="Observación"
+                        <v-textarea dense outlined rows="2" :items="diagnosticos" label="Observación" clearable
                             v-model="form.Observacion" hide-details="auto" :error="form.errors.has('Observacion')"
                             :error-messages="form.errors.get('Observacion')"></v-textarea>
                     </v-col>
@@ -62,7 +62,7 @@
                 <v-spacer></v-spacer>
                 <v-btn color="primary" @click="onSubmit()" :loading="saving" v-if="action == 'create'">Agregar</v-btn>
 
-                <v-btn color="success" @click="onSubmit()" :loading="saving" v-if="action == 'edit'">Modificar</v-btn>
+                <v-btn color="success" @click="onSubmit()" :loading="saving" v-if="action == 'edit'">Actualizar</v-btn>
 
                 <v-btn color="error" @click="onSubmit()" :loading="saving" v-if="action == 'delete'">Eliminar</v-btn>
             </v-card-actions>

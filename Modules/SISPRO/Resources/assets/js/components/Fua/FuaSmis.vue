@@ -40,7 +40,7 @@
                         }"
                     >
                         <option value="1">SI</option>
-                    </select> 
+                    </select>
                     <!--Consejeria integral-->
                     <select v-else-if="item.Codigo=='013'"
                         v-model="item.Resultado"
@@ -93,14 +93,14 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-hand-back-left',
             title: 'ACTIVIDADES PREVENTIVAS',
 
             headers: [
                 { text: 'CODIGO', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
                 { text: 'RESULTADO', value: 'Resultado', width: 200, align: 'center' },
-                { text: '', value: 'Actions', width: 60, align: 'center' },
+                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },

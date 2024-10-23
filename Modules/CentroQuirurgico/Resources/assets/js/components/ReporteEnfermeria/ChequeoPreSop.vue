@@ -10,11 +10,12 @@
             <v-card-title>
                 {{  title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
+                <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- Paciente -->
                     <v-col cols="12">
@@ -108,7 +109,7 @@
                                             :title="form.errors.get(`Items.${index}.Descripcion`)"
                                             :disabled="item.Original==1"
                                         >
-                                        
+
                                     </template>
                                     <template v-slot:[`item.Respuesta`]="{ item }" >
                                         <v-switch dense inset
@@ -232,7 +233,7 @@ export default {
         removeItem(index){
             this.form.Items.splice(index, 1)
         },
-        
+
         async open({action, id, atencion}) {
             this.dialog = true
             this.action = action

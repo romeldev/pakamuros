@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="750" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="850" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -13,24 +13,25 @@
                     {{ balance.FechaApertura}}
                 </v-chip>
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="6" class="pb-0">
                         <label><strong>Paciente:</strong></label>
                         {{ Atencion.Paciente.ApellidosNombres }}
-                        
+
                     </v-col>
                     <v-col cols="6" class="pb-1">
                         <label v-if="balance"><strong>Estancia:</strong></label>
                         {{ balance?.Estancia }}
                     </v-col>
-                    <v-col cols="5" class="pt-0">
+                    <v-col cols="12" sm="5" class="pt-0">
                         <v-text-field dense outlined
-                            type="number"
+                            type="number" clearable
                             label="Peso"
                             v-model="form.Peso"
                             hide-details="auto"
@@ -40,9 +41,9 @@
                         ></v-text-field>
                         <error-message class="ml-2" :message="this.form.errors.get('message')"></error-message>
                     </v-col>
-                    <v-col cols="5" class="pt-0">
+                    <v-col cols="12" sm="5" class="pt-0">
                         <v-text-field dense outlined
-                            type="number"
+                            type="number" clearable
                             label="Superficie Corporal"
                             :readonly="!!balance?.IdBalanceHidrico"
                             v-model="form.Sc"
@@ -51,9 +52,8 @@
                             :error-messages="form.errors.get('Sc')"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="2" class="pt-0">
+                    <v-col cols="12" sm="2" class="pt-0">
                         <v-btn
-                            small
                             color="primary"
                             @click="aperturarBalance()"
                             :loading="saving"
@@ -76,8 +76,8 @@
                                 @historial="$refs.historial.open($event)"
                                 @update:detalle="updateDetalle"
                                 :detalle="detalleIngreso"
-                                :IdAtencion="IdAtencion" 
-                                :balance="balance" 
+                                :IdAtencion="IdAtencion"
+                                :balance="balance"
                                 :action="action"/>
                         </v-tab-item>
                         <v-tab-item class="mt-3">
@@ -95,7 +95,7 @@
                         <strong>Balance: </strong> {{ (totalI - totalE).toFixed(2) }}
                     </v-col>
                 </template>
-                
+
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
@@ -114,8 +114,8 @@
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
-        <Historial 
-            ref="historial" 
+        <Historial
+            ref="historial"
             :action="action"
             @update:detalle="updateDetalle"
          />
@@ -169,7 +169,7 @@ export default {
     },
 
     mounted(){
-        
+
     },
 
     computed: {
@@ -200,7 +200,7 @@ export default {
                 await this.getData()
             }
             this.info = true
-        
+
         },
 
         close(){
@@ -211,7 +211,7 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    service: 'getMetaBalanceHidrico', 
+                    service: 'getMetaBalanceHidrico',
                 }
                 const {data} = await this.form.get('/enfermeria/common', {params})
                 this.meta = data
@@ -228,7 +228,7 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdBalanceHidrico: this.balance.IdBalanceHidrico, 
+                    IdBalanceHidrico: this.balance.IdBalanceHidrico,
                 }
                 const {data} = await this.form.get('/enfermeria/balance-hidrico/detalle', {params})
                 this.detalleIngreso = data.Ingreso
@@ -288,9 +288,9 @@ export default {
                 });
                 this.action = 'edit'
                 this.$toast('success','Balance aperturado')
-                
+
             } catch (error) {
-                
+
                 if (error.response && error.response.status != 422) {
                     this.$toast("error", error.message);
                 }
@@ -335,5 +335,5 @@ export default {
 </script>
 
 <style scoped>
-    
+
 </style>

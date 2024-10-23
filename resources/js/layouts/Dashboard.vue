@@ -220,7 +220,7 @@ export default {
             showPassForm: false,
             VueEnv: "development",
             LaravelEnv: "local",
-            drawer: false,
+            drawer: true,
             fixed: false,
             noAction: false,
             miniVariant: false,

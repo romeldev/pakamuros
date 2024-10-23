@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import BuscadorHCList from "@moduleArchivo/components/hcAntiguas/BuscadorHCList.vue";
+import BuscadorHCList from "../components/hcAntiguas/BuscadorHCList.vue";
 export default {
     components: {
         BuscadorHCList,

@@ -1,8 +1,8 @@
 <template>
     <v-card flat class="d-flex">
-        <v-autocomplete dense solo
+        <v-autocomplete dense outlined
             :items="items"
-            :placeholder="placeholder"
+            :label="label"
             hide-details="auto"
             :loading="isLoading"
             :search-input.sync="search"
@@ -43,7 +43,7 @@ export default {
 
     props: {
         showBtnClose: { type: Boolean, default: false },
-        placeholder: { type: String, default: 'Buscar diagnostico' },
+        label: { type: String, default: 'Buscar diagnostico' },
     },
     data() {
         return {

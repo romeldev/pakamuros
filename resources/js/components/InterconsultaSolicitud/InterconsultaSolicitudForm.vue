@@ -29,7 +29,7 @@
                         ></v-text-field>
                     </v-col>
 
-                    
+
                     <!-- IdEspecialidadSolicitante -->
                     <v-col cols="12">
                         <v-autocomplete dense

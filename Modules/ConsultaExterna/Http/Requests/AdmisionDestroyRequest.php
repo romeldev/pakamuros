@@ -30,8 +30,6 @@ class AdmisionDestroyRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
-                $this->validarFecha($validator);
-
                 $this->validarTriaje($validator);
 
                 $this->validarMovimientoHistoria($validator);
@@ -41,16 +39,6 @@ class AdmisionDestroyRequest extends FormRequest
                 $this->validarConsumos($validator);
             });
         }
-    }
-
-    public function validarFecha($validator){
-
-        $now = now()->format('Y-m-d');
-        if($this->admision->Cita->Fecha->format('Y-m-d') < $now){
-            $validator->errors()->add('Cita', 'La cita tiene fecha pasada');
-            return false;
-        }
-        return true;
     }
 
     public function validarTriaje($validator)

@@ -1,13 +1,13 @@
 <template>
-    <v-card elevation="0">
-        <v-card-subtitle>
+    <v-card>
+        <v-card-subtitle class="pa-3">
             <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" clearable :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text>
+        <v-card-text class="pa-0">
 
-            <v-data-table :headers="headers" :items="items" dense>
+            <v-data-table :headers="headers" :items="items" dense disable-sort>
             </v-data-table>
             <!-- <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions :filters="form"
                 @dblclick:row="ticket">
@@ -37,13 +37,13 @@ export default {
             SeeMore: false,
         }),
         headers: [
-            { text: 'Id', value: 'id' },
-            { text: 'IdExamenPlantilla', value: 'IdExamenPlantilla' },
-            { text: 'ExamenPlantilla', value: 'ExamenPlantilla' },
-            { text: 'CodigoInternoPrueba', value: 'CodigoInternoPrueba' },
-            { text: 'PruebaPlantilla', value: 'PruebaPlantilla' },
+            { text: 'ID', value: 'id' },
+            { text: 'ID Examen Plantilla', value: 'IdExamenPlantilla' },
+            { text: 'Examen Plantilla', value: 'ExamenPlantilla' },
+            { text: 'Código Interno Prueba', value: 'CodigoInternoPrueba' },
+            { text: 'Prueba Plantilla', value: 'PruebaPlantilla' },
             { text: 'Fecha', value: 'FechaCreacion' },
-            { text: '', value: 'actions', sortable: false, "width": "1rem" },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem" },
         ],
         items: [],
     }),

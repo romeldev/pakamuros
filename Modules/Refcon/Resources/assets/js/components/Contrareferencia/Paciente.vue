@@ -1,5 +1,5 @@
 <template>
-  
+
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <b>DATOS DEL PACIENTE</b>
@@ -8,10 +8,10 @@
         <v-card-text>
             <v-row>
                 <!-- Paciente.IdTipoDocumento -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-select dense outlined
                         :items="_tiposDocumento"
-                        label="Documento"
+                        label="Documento" clearable
                         v-model="form.Paciente.IdTipoDocumento"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.IdTipoDocumento')"
@@ -19,9 +19,9 @@
                     ></v-select>
                 </v-col>
                 <!-- Paciente.NroDocumento -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-text-field dense outlined
-                        label="Numero"
+                        label="Numero" clearable
                         v-model="form.Paciente.NroDocumento"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.NroDocumento')"
@@ -35,7 +35,7 @@
                 <!-- Paciente.Nombres -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Nombres"
+                        label="Nombres" clearable
                         v-model="form.Paciente.Nombres"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.Nombres')"
@@ -45,7 +45,7 @@
                 <!-- Paciente.Celular -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        type="tel"
+                        type="tel" clearable
                         label="Celular"
                         v-model="form.Paciente.Celular"
                         hide-details="auto"
@@ -56,7 +56,7 @@
                 <!-- Paciente.ApellidoPaterno -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Apellido Paterno"
+                        label="Apellido Paterno" clearable
                         v-model="form.Paciente.ApellidoPaterno"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.ApellidoPaterno')"
@@ -66,7 +66,7 @@
                 <!-- Paciente.ApellidoMaterno -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Apellido Materno"
+                        label="Apellido Materno" clearable
                         v-model="form.Paciente.ApellidoMaterno"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.ApellidoMaterno')"
@@ -76,7 +76,7 @@
                 <!-- Paciente.NroHistoria -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="N° Historia"
+                        label="N° Historia" clearable
                         v-model="form.Paciente.NroHistoria"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.NroHistoria')"
@@ -84,10 +84,10 @@
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.IdTipoSexo -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-select dense outlined
                         :items="meta.tiposSexo"
-                        label="Sexo"
+                        label="Sexo" clearable
                         v-model="form.Paciente.IdTipoSexo"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.IdTipoSexo')"
@@ -95,9 +95,9 @@
                     ></v-select>
                 </v-col>
                 <!-- Paciente.FechaNacimiento -->
-                <v-col cols="12" sm="6">
+                <v-col cols="6" sm="6">
                     <v-text-field dense outlined
-                        type="date"
+                        type="date" clearable
                         label="FechaNacimiento"
                         v-model="form.Paciente.FechaNacimiento"
                         hide-details="auto"
@@ -111,7 +111,7 @@
                         :items="meta.financiadores"
                         :label="`Seguro ${form.Cita.IdSiaSis||''}`"
                         v-model="form.Cita.IdFinanciador"
-                        hide-details="auto"
+                        hide-details="auto" clearable
                         :error="form.errors.has('Cita.IdFinanciador')"
                         :error-messages="form.errors.get('Cita.IdFinanciador')"
                     >
@@ -127,7 +127,7 @@
                         :items="_tiposSeguro"
                         label="Tipo seguro"
                         v-model="form.Cita.IdTipoSeguro"
-                        hide-details="auto"
+                        hide-details="auto" clearable
                         :error="form.errors.has('Cita.IdTipoSeguro')"
                         :error-messages="form.errors.get('Cita.IdTipoSeguro')"
                     ></v-select>
@@ -137,7 +137,7 @@
                     <v-text-field dense outlined
                         label="N° Seguro"
                         v-model="form.Cita.NroSeguro"
-                        hide-details="auto"
+                        hide-details="auto" clearable
                         :error="form.errors.has('Cita.NroSeguro')"
                         :error-messages="form.errors.get('Cita.NroSeguro')"
                     ></v-text-field>
@@ -145,7 +145,7 @@
                 <!-- Cita.FechaVenceSeguro -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        type="date"
+                        type="date" clearable
                         label="Fecha Vencimiento"
                         v-model="form.Paciente.FechaVenceSeguro"
                         hide-details="auto"
@@ -156,7 +156,7 @@
                 <!-- Paciente.Direccion -->
                 <v-col cols="12">
                     <v-text-field dense outlined
-                        label="Dirección"
+                        label="Dirección" clearable
                         v-model="form.Paciente.Direccion"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.Direccion')"
@@ -166,7 +166,7 @@
                 <!-- Paciente.IdDistritoActual -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Ubigeo Actual"
+                        label="Ubigeo Actual" clearable
                         v-model="form.Paciente.DescDistritoActual"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.IdDistritoActual')"
@@ -179,7 +179,7 @@
                 <!-- Paciente.IdDistritoReniec -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Ubigeo Reniec"
+                        label="Ubigeo Reniec" clearable
                         v-model="form.Paciente.DescDistritoReniec"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.IdDistritoReniec')"
@@ -254,7 +254,7 @@ export default {
                 item.Departamento,
             ].join(' - ')
         },
-        
+
         async buscarPaciente() {
             try {
                 this.loadingPaciente = true
@@ -299,7 +299,7 @@ export default {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al buscar el paciente')
             } finally {
-                this.loadingPaciente = false   
+                this.loadingPaciente = false
             }
         },
 

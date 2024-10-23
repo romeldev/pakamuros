@@ -30,8 +30,8 @@ export default {
         {
             icon: "mdi-database-eye",
             // icon: "mdi-checkbox-blank-circle-outline",
-            icon: "mdi-check-bold",
-            // title: "Auditoria",
+            // icon: "mdi-check-bold",
+            title: "Auditoria",
             to: { name: "common.seguridad.auditoria" },
             clave: "AuditoriaSistema",
         },

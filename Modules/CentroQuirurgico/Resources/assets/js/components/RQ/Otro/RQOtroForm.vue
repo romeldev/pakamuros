@@ -1,10 +1,10 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent max-width="90rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable persistent max-width="80rem" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
             <v-card-title>
-                <span class="headline">
+                <span>
                     <v-icon left> {{ icon }} </v-icon> {{ title }}
-                </span>
+                </span>&nbsp;&nbsp;
                 <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuenta"
                     @handleItem="handleCuenta" :readonly="readonly || !isCreate" apiUrl="/cqx/common"
                     service="getAtenciones" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
@@ -71,7 +71,7 @@ export default {
         Indicaciones,
     },
     data: () => ({
-        title: "FORMULARIO OTRO RIESGO QUIRÚRGICO",
+        title: "OTRO RIESGO QUIRÚRGICO",
         dialog: false,
         action: "create",
         apiUrl: "/cqx/rq/otro",
@@ -113,24 +113,24 @@ export default {
                 Otros: null,
             },
             Laboratorio: {
-                Hemoglobina: null,
-                Hematocrito: null,
-                Plaquetas: null,
-                GrupoSanguineo: null,
-                FactorRH: null,
-                TiempoProtrombina: null,
-                TiempoTromboplastina: null,
-                INR: null,
-                Glucosa: null,
-                Urea: null,
-                Creatinina: null,
-                Sodio: null,
-                Potasio: null,
-                Cloro: null,
-                VIH: null,
-                HepatitisB: null,
-                Sifilis: null,
-                Otros: null,
+                Hemoglobina: {},
+                Hematocrito: {},
+                Plaquetas: {},
+                GrupoSanguineo: {},
+                FactorRH: {},
+                TiempoProtrombina: {},
+                TiempoTromboplastina: {},
+                INR: {},
+                Glucosa: {},
+                Urea: {},
+                Creatinina: {},
+                Sodio: {},
+                Potasio: {},
+                Cloro: {},
+                VIH: {},
+                HepatitisB: {},
+                Sifilis: {},
+                Otros: {},
             },
         }),
     }),
@@ -142,7 +142,7 @@ export default {
             return this.action === "create";
         },
         icon() {
-            return this.action === "create" ? "mdi-file-plus" : "mdi-pencil";
+            return this.action === "create" ? "mdi-medication-outline" : "mdi-medication-outline";
         },
         text_btn() {
             switch (this.action) {
@@ -259,7 +259,7 @@ export default {
             this.form.Laboratorio.VIH = data.Laboratorio.VIH ?? null;
             this.form.Laboratorio.HepatitisB = data.Laboratorio.HepatitisB ?? null;
             this.form.Laboratorio.Sifilis = data.Laboratorio.Sifilis ?? null;
-            this.form.Laboratorio.Otros = data.Laboratorio.Otros ?? null;
+            //this.form.Laboratorio.Otros = data.Laboratorio.Otros ?? null;
         },
         async searchCuenta() {
             if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;

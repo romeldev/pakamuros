@@ -1,46 +1,50 @@
 <template>
-    <div class="container">
-        <div class="row">
+    <v-card>
+        <v-card-title>
+            <h4><v-icon class="mr-1">mdi-calendar-clock</v-icon>Corrección de reprogramación de citas</h4>
+        </v-card-title>
+        <v-divider class="ma-0 mb-4"></v-divider>
+
             <div class="col-12">
                 <v-row>
-                    <v-col cols="8" class="pb-0">
-                        <h4>Corrección de reprogramación de citas</h4>
-                        <hr class="mb-1 pb-1">
+                    <v-col cols="12" sm="12" md="7">
                         <div class="row">
-                            <div class="col">
-                                <v-text-field v-model="nombres_medico" label="Apellido y nombres del médico" disabled></v-text-field>
-                            </div>
-                            <div class="col">
-                                <v-btn color="primary"
-                                       block
+                            <v-col cols="8" sm="9" md="9">
+                                <v-text-field v-model="nombres_medico"
+                                    outlined dense label="Nombre del médico"
+                                    clearable disabled>
+                                </v-text-field>
+                            </v-col>
+                            <v-col cols="4" sm="3" md="3">
+                                <v-btn color="primary" block
                                        @click="dialogMedico = true">
-                                    <v-icon>mdi-account-search</v-icon> Buscar médico
+                                    <v-icon>mdi-account-search</v-icon>Médico
                                 </v-btn>
-                            </div>
-                        </div>
-
-                        <div class="row mt-0 pt-0">
-                            <div class="col">
-                                <v-text-field v-model="nro_cuenta" type="number" label="Número de cuenta"></v-text-field>
-                            </div>
-
-                            <div class="col">
-                                <v-select label="Tipo de producto" v-model="tipo_producto" :items="tipos_productos" item-text="text" item-value="id"></v-select>
-                            </div>
+                            </v-col>
                         </div>
 
                         <div class="row">
-                            <div class="col">
-                                <v-text-field v-model="fecha_cita" type="date" label="Fecha cita"></v-text-field>
-                            </div>
+                            <v-col cols="6" sm="4" md="4">
+                                <v-text-field v-model="nro_cuenta" type="number" clearable outlined dense label="Número de cuenta"></v-text-field>
+                            </v-col>
 
-                            <div class="col">
-                                <v-text-field v-model="hora_inicio" type="time" label="Hora inicio"></v-text-field>
-                            </div>
+                            <v-col cols="6" sm="8" md="8">
+                                <v-select label="Tipo de producto" v-model="tipo_producto" clearable outlined dense :items="tipos_productos" item-text="text" item-value="id"></v-select>
+                            </v-col>
+                        </div>
 
-                            <div class="col">
-                                <v-text-field v-model="hora_fin" type="time" label="Hora fin"></v-text-field>
-                            </div>
+                        <div class="row">
+                            <v-col cols="12" sm="6" md="4">
+                                <v-text-field v-model="fecha_cita" type="date" clearable outlined dense label="Fecha cita"></v-text-field>
+                            </v-col>
+
+                            <v-col cols="6" sm="3" md="4">
+                                <v-text-field v-model="hora_inicio" type="time" clearable outlined dense label="Hora inicio"></v-text-field>
+                            </v-col>
+
+                            <v-col cols="6" sm="3" md="4">
+                                <v-text-field v-model="hora_fin" type="time" clearable outlined dense label="Hora fin"></v-text-field>
+                            </v-col>
                         </div>
 
                         <v-btn color="primary" class="btn btn-block" @click="enviar" :loading="loading">
@@ -49,7 +53,7 @@
 
 
                     </v-col>
-                    <v-col cols="4" class="pb-0">
+                    <v-col cols="12" sm="12" md="5" class="pb-0">
                         <div class="alert alert-info pb-0">
                             <ul>
                                 <li>
@@ -75,7 +79,7 @@
                     </v-col>
                 </v-row>
             </div>
-        </div>
+
 
 
         <modal-medico
@@ -83,11 +87,11 @@
             :return.sync="medico"
         ></modal-medico>
 
-    </div>
+    </v-card>
 </template>
 
 <script>
-import ModalMedico from "./ModalMedico";
+import ModalMedico from "./ModalMedico.vue";
 
 export default {
 

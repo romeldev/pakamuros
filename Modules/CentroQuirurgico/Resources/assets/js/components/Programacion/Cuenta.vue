@@ -7,10 +7,10 @@
 
             <div v-if="form.SolicitudSop.IdSolicitudSop">
                 <v-btn class="ml-3" icon small @click="openBuscarCuentaHosp()" v-if="!form.Atencion.IdAtencion">
-                    <v-icon>mdi-magnify</v-icon>
+                    <v-icon color="primary">mdi-magnify</v-icon>
                 </v-btn>
                 <v-btn class="ml-3" icon small @click="clearCuentaHosp()" v-else>
-                    <v-icon>mdi-delete-outline</v-icon>
+                    <v-icon small color="error">mdi-delete</v-icon>
                 </v-btn>
             </div>
 

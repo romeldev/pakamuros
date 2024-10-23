@@ -1,47 +1,43 @@
 <template>
-    <v-container fluid>
-        <v-row>
-            <v-col cols="12">
-                <h4>
-                    <v-chip color="grey lighten-2" label><span class="text-h5">HOSPITALIZACIÓN</span></v-chip>
-                    <v-chip color="blue blue-lighten-5" label><span class="text-white"><v-icon>mdi-bed</v-icon> Administración de camas</span></v-chip>
-                    <v-btn
-                        depressed
-                        color="primary"
-                        :loading="cargando"
-                        v-if="can('CamasHospitalizacion', 'Agregar')"
-                        class="float-right text-xs mr-2"
+    <v-card >
+        <v-card-title>
+            <v-icon left>{{ icon }}</v-icon>
+                    <b class="mt-1">{{ title }}</b>
+                    <v-btn small icon color="primary" class="ml-3"
                         @click="registrar()"
+                        v-if="can('CamasHospitalizacion', 'Agregar')"
                     >
-                        <i class="fa fa-plus"></i> &nbsp; NUEVO INGRESO
+                        <v-icon>mdi-plus</v-icon>
                     </v-btn>
-                </h4>
-                <hr>
-            </v-col>
-        </v-row>
+        </v-card-title>
 
-        <listado-camas-component
-            :IdTipoServicio                     = IdTipoServicio
-            :IdServicioPropietario.sync         = IdServicioPropietario
-            :IdCama.sync                        = IdCama
-            :TipoComportamiento                 = tipoComportamiento
-            :accion.sync                        = accion
-            :modalShow.sync                     = modalShow
-        ></listado-camas-component>
 
-        <cama-modal-component
-            :IdServicioPropietario              = IdServicioPropietario
-            :IdCama.sync                        = IdCama
-            :accion.sync                        = accion
-            :modalShow.sync                     = modalShow
-        ></cama-modal-component>
+        <v-card-text class="pa-0" >
+            <v-row class="pa-0">
+                <listado-camas-component
+                    :IdTipoServicio                     = IdTipoServicio
+                    :IdServicioPropietario.sync         = IdServicioPropietario
+                    :IdCama.sync                        = IdCama
+                    :TipoComportamiento                 = tipoComportamiento
+                    :accion.sync                        = accion
+                    :modalShow.sync                     = modalShow
+                ></listado-camas-component>
 
-    </v-container>
+                <cama-modal-component
+                    :IdServicioPropietario              = IdServicioPropietario
+                    :IdCama.sync                        = IdCama
+                    :accion.sync                        = accion
+                    :modalShow.sync                     = modalShow
+                ></cama-modal-component>
+            </v-row>
+        </v-card-text>
+
+    </v-card>
 </template>
 
 <script>
-import ListadoCamasComponent from '../components/ListadoCamasComponent';
-import CamaModalComponent from "../components/CamaModalComponent";
+import ListadoCamasComponent from '../components/ListadoCamasComponent.vue';
+import CamaModalComponent from "../components/CamaModalComponent.vue";
 
 export default {
     components: {
@@ -51,7 +47,8 @@ export default {
     data: () => ({
         // Interfaz
         cargando: false,
-
+        title: 'Administración de CAMAS',
+        icon: 'mdi-bed',
         // Propiedades compartidas
         tipoComportamiento: 'static',
         IdTipoServicio: 3,

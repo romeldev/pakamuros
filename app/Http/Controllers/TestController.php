@@ -11,7 +11,6 @@ use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
-use Modules\Common\Models\AuditoriaReniec;
 use Modules\Emergencia\Models\EvolucionActual;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
@@ -35,6 +34,7 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+<<<<<<< HEAD
         $atencion = Atencion::find(654577);
         event(new AtencionFinalizada($atencion));
 
@@ -70,6 +70,18 @@ class TestController extends Controller
 
 
         return $atencion;
+=======
+        // obtener la ip publica
+        $this->getPublicIp();
+
+
+
+        dd('test....');
+        // crear solicitar token pkc
+        $tokenHandler = new TokenHandler();
+        $accessToken = $tokenHandler->getAccessToken();
+        dd('accessToken', $accessToken);
+>>>>>>> 1ac128f44188252499e87bde010448bb1bfc152b
     }
 
     public function getPublicIp()

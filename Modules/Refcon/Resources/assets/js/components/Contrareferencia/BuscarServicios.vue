@@ -3,36 +3,36 @@
         v-model="dialog"
         persistent
         scrollable
-        width="700"
+        width="750"
     >
         <v-card>
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn @click="close()" icon>
+                <v-btn @click="close()" dark fab x-small color="error">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pa-0">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
 
-                <v-row no-gutters class="px-5">
+                <v-row>
                     <v-col cols="12">
-                        <div style="width: 250px">
                             <v-text-field dense outlined
-                                placeholder="Buscar"
+                                label="Buscar" clearable
                                 v-model="search"
                                 hide-details="auto"
                             ></v-text-field>
-                        </div>
                     </v-col>
                 </v-row>
-                <v-data-table
+                <v-data-table dense
                     :headers="headers"
                     :items="items"
                     :loading="loading"
                     :search.sync="search"
                     mobile-breakpoint="0"
+                    disable-sort
                 >
                     <template v-slot:[`item.select`]="{ item }" >
                         <v-btn icon @click="selectItem(item)" title="Seleccionar">
@@ -64,8 +64,8 @@ export default {
 
             headers: [
                 { text: '', value: 'select', width: 40 },
-                { text: 'Codigo', value: 'codUps', width: 100, align: 'center' },
-                { text: 'Descripcion', value: 'descripcion' },
+                { text: 'Código', value: 'codUps', width: 100, align: 'center' },
+                { text: 'Descripción', value: 'descripcion' },
             ],
 
             IdEstab: null,

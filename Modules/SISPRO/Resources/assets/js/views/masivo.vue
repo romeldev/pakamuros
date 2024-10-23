@@ -14,7 +14,7 @@
 
         <v-row class="ma-0">
             <!-- Desde -->
-            <v-col cols="12" sm="3">
+            <v-col cols="12" sm="6" md="4">
                 <v-text-field dense outlined
                     type="date"
                     label="Desde"
@@ -26,7 +26,7 @@
                 ></v-text-field>
             </v-col>
             <!-- Hasta -->
-            <v-col cols="12" sm="3">
+            <v-col cols="12" sm="6" md="4">
                 <v-text-field dense outlined
                     type="date"
                     label="Hasta"
@@ -38,7 +38,7 @@
                 ></v-text-field>
             </v-col>
             <!-- IdServicio -->
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="12" md="4">
                 <v-autocomplete dense outlined
                     :items="serviciosCE"
                     label="Servicio"
@@ -73,7 +73,7 @@
             </v-toolbar>
         </v-card>
 
-                
+
         <v-card-text class="pa-0">
             <v-tabs-items v-model="tab">
                 <v-tab-item eager>
@@ -98,7 +98,7 @@
         </v-card-text>
 
         <FuaForm ref="FuaForm" @submited="handleFuaForm"/>
-        
+
     </v-card>
 </template>
 

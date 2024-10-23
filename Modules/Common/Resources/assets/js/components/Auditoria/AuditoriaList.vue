@@ -7,7 +7,7 @@
         <v-divider class="ma-0"></v-divider>
 
         <v-row class="ma-0">
-            <v-col cols="12" sm="6" md="3">
+            <v-col cols="12" sm="4" md="3">
                 <v-text-field outlined dense
                     clearable
                     type="date"
@@ -16,7 +16,7 @@
                     hide-details="auto"
                 ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" md="3">
+            <v-col cols="12" sm="8" md="3">
                 <v-text-field outlined dense
                     clearable
                     v-model="form.Tabla"
@@ -24,7 +24,7 @@
                     hide-details="auto"
                 ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" md="3">
+            <v-col cols="12" sm="4" md="3">
                 <v-text-field outlined dense
                     clearable
                     type="number"
@@ -33,7 +33,7 @@
                     hide-details="auto"
                 ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" md="3">
+            <v-col cols="12" sm="8" md="3">
                 <v-select outlined dense
                     clearable
                     :items="acciones"
@@ -42,7 +42,7 @@
                     hide-details="auto"
                 ></v-select>
             </v-col>
-            <v-col cols="12" sm="6" md="9">
+            <v-col cols="12" sm="9" md="5">
                 <v-autocomplete outlined dense
                     clearable
                     :items="meta.empleados"
@@ -52,10 +52,9 @@
                     :loading="loadingMeta"
                 ></v-autocomplete>
             </v-col>
-            <v-col cols="12" sm="6" md="3">
-                <v-btn @click="getData()" class="primary">
+            <v-col cols="12" sm="3" md="3">
+                <v-btn fab small @click="getData()" class="primary">
                     <v-icon>mdi-magnify</v-icon>
-                    Buscar
                 </v-btn>
             </v-col>
         </v-row>
@@ -82,7 +81,7 @@
 
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon small @click="clickCrud('show', item )">
-                        <v-icon>mdi-eye</v-icon>
+                        <v-icon small>mdi-eye</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -137,7 +136,7 @@ export default {
                 { text: 'Registro', value: 'IdRegistro' },
                 { text: 'Accion', value: 'Accion' },
                 { text: 'Empleado', value: 'Empleado' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             acciones: [
@@ -149,7 +148,7 @@ export default {
             ],
 
             items: [],
-            itemsPerPage: 25,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
 

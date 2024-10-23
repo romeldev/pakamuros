@@ -3,23 +3,27 @@
         v-model="dialog"
         persistent
         scrollable
-        width="900"
+        width="800"
     >
         <v-card>
             <v-card-title>
                 <v-icon v-if="icon" left>{{ icon }}</v-icon>
                 {{ title }} {{ form.NoMinsa? 'No Minsa': '' }}
                 <v-spacer></v-spacer>
-                <v-btn @click="closeForm()" icon>
+                <v-btn @click="closeForm()" dark fab x-small color="error">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
+
+            </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text>
                 <v-row class="pt-3">
                     <v-col cols="12">
                         <v-row>
                             <!-- Codigo -->
                             <v-col cols="4">
                                 <v-text-field dense outlined
-                                    label="Codigo"
+                                    label="Código" clearable
                                     v-model="form.Codigo"
                                     hide-details="auto"
                                     :error="form.errors.has('Codigo')"
@@ -30,7 +34,7 @@
                             <!-- Nombre -->
                             <v-col cols="4">
                                 <v-text-field dense outlined
-                                    label="Nombre"
+                                    label="Nombre" clearable
                                     v-model="form.Nombre"
                                     hide-details="auto"
                                     :error="form.errors.has('Nombre')"
@@ -42,11 +46,11 @@
                             <!-- actions -->
                             <v-col cols="4">
                                 <v-btn-toggle dense>
-                                    <v-btn @click="getData()">
+                                    <v-btn dark color="primary" @click="getData()">
                                         <v-icon>mdi-magnify</v-icon>
                                     </v-btn>
 
-                                    <v-btn @click="clearForm()">
+                                    <v-btn dark color="error" @click="clearForm()">
                                         <v-icon>mdi-broom</v-icon>
                                     </v-btn>
                                 </v-btn-toggle>
@@ -93,9 +97,8 @@
                         </v-row>
                     </v-col>
                 </v-row>
-            </v-card-title>
-            <v-card-text class="pa-0">
-                <v-data-table
+
+                <v-data-table dense
                     :headers="headers"
                     :items="items"
                     disable-sort
@@ -161,7 +164,7 @@ export default {
 
             headers: [
                 { value: 'select', text: '', width: 40 },
-                { value: 'Codigo', text: 'Codigo', width: 120 },
+                { value: 'Codigo', text: 'Código', width: 120 },
                 { value: 'Nombre', text: 'Nombre' },
                 { value: 'Distrito', text: 'Distrito' },
                 { value: 'Provincia', text: 'Provincia' },

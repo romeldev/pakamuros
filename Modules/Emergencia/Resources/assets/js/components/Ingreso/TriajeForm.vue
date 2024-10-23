@@ -3,28 +3,29 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }} {{ form.IdTriaje? 'N°'+form.IdTriaje: '' }}
+                {{ title }} {{ form.IdTriaje? 'N° '+form.IdTriaje: '' }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="12" md="4">
                         <v-row>
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6" md="12">
                                 <InfoPaciente :pre-admision="ingreso" :loading="loading" />
                             </v-col>
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6" md="12">
                                 <InfoSignosVitales ref="InfoSignosVitales" :pre-admision="ingreso"/>
                             </v-col>
-                            <v-col cols="12">
+                            <v-col cols="12" sm="12" md="12">
                                 <InfoFiliacion :filiacion="filiacion" :loading="loading"/>
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col  cols="12" sm="8">
+                    <v-col  cols="12" sm="12" md="8">
                         <v-row>
                             <!-- INFO -->
                             <v-col cols="12">
@@ -33,7 +34,7 @@
                                         <v-row>
                                             <!-- IdEmpleado -->
                                             <v-col cols="12" sm="6">
-                                                <v-autocomplete dense outlined
+                                                <v-autocomplete dense outlined clearable
                                                     :items="medicos"
                                                     label="Profesional de la Salud"
                                                     v-model="form.IdEmpleado"
@@ -45,9 +46,9 @@
                                             </v-col>
                                             <!-- TipoAtencion -->
                                             <v-col cols="12" sm="6">
-                                                <v-select dense outlined
+                                                <v-select dense outlined clearable
                                                     :items="meta.tiposAtencion"
-                                                    label="Atencion"
+                                                    label="Atención"
                                                     v-model="form.TipoAtencion"
                                                     hide-details="auto"
                                                     :error="form.errors.has('TipoAtencion')"
@@ -57,7 +58,7 @@
                                             </v-col>
                                             <!-- IdServicio -->
                                             <v-col cols="12" v-show="seDerivaAServicio">
-                                                <v-autocomplete dense outlined
+                                                <v-autocomplete dense outlined clearable
                                                     :items="meta.servicios"
                                                     :label="`Enviar a Servicio`"
                                                     v-model="form.IdServicio"
@@ -68,7 +69,7 @@
                                             </v-col>
                                             <!-- IdTipoGravedad -->
                                             <v-col cols="12" sm="6">
-                                                <v-select dense outlined
+                                                <v-select dense outlined clearable
                                                     :items="meta.gravedades"
                                                     label="Gravedad"
                                                     v-model="form.IdTipoGravedad"
@@ -79,7 +80,7 @@
                                             </v-col>
                                             <!-- IdCausaExternaMorbilidad -->
                                             <v-col cols="12" sm="6">
-                                                <v-select dense outlined
+                                                <v-select dense outlined clearable
                                                     :items="meta.causasEM"
                                                     label="Causa de Morbilidad"
                                                     v-model="form.IdCausaExternaMorbilidad"
@@ -90,7 +91,7 @@
                                             </v-col>
                                             <!-- MotivoConsulta -->
                                             <v-col cols="12">
-                                                <v-textarea dense rows="3" outlined
+                                                <v-textarea dense rows="3" outlined clearable
                                                     label="Motivo de Consulta"
                                                     v-model="form.MotivoConsulta"
                                                     hide-details="auto"
@@ -116,7 +117,7 @@
 
             </v-card-text>
             <v-card-actions>
-                <v-btn color="info" text
+                <v-btn color="primary"
                     v-if="tieneTriaje"
                     @click="generateFicha(ingreso.IdTriaje, 'pdf')"
                     :loading="printing"
@@ -137,7 +138,7 @@
                     v-if="action=='edit'"
                     :loading="saving"
                     :disabled="loadingForm"
-                >Guardar</v-btn>
+                >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
                     v-if="action=='delete'"
@@ -249,7 +250,7 @@ export default {
             var baseUrl = window.location.origin;
             let url = `${baseUrl}/emergencia/triajes/${IdTriaje}/ficha?format=${format}`
             let printName = null
-            
+
             // TRIAJE ADULTO
             if( this.ingreso.IdServicioTriaje === 1359 ) {
                 printName = `emergencia.triaje2`

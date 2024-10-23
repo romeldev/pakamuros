@@ -1,44 +1,46 @@
 <template>
     <v-container fluid>
         <v-row>
-            <v-col cols="12">
+            <v-col cols="12" sm="12" md="12">
                 <v-alert prominent text type="info">
                     El mantenimiento de asegurados es una acción que tiene como objetivo actualizar la información de los seguros
                     asociados a los diferentes pacientes. Dada la cantidad de pacientes asegurados, esta acción tomará un tiempo importante.
                     A continuación puede comenzar el mantenimiento. Si se cierra el sitio web, puede hacer clic en el botón continuar el mantenimiento previo para reanudar.
                 </v-alert>
-
-                <v-btn :loading="loadingButton" @click="manteniance()">
+            </v-col>
+            <v-col cols="12" sm="12" md="6">
+                <v-btn :loading="loadingButton" block @click="manteniance()">
                     Ejecutar acción de mantenimiento
                 </v-btn>
-
-                <v-btn :loading="loadingButton" @click="individualManteniance()" color="warning" class="float-right">
+            </v-col>
+            <v-col cols="12" sm="12" md="6">
+                <v-btn :loading="loadingButton" block @click="individualManteniance()" color="warning">
                     Continuar mantenimiento previo
                 </v-btn>
             </v-col>
         </v-row>
 
         <v-row>
-            <v-col cols="12">
+            <v-col cols="12 mt-2">
                 <h5>RESULTADOS</h5>
                 <hr>
-                <v-simple-table>
+                <v-simple-table dense>
                     <template v-slot:default>
                         <thead>
-                        <tr>
-                            <th>IDSIASIS</th>
-                            <th>PENDIENTE</th>
-                            <th>TOTAL</th>
-                            <th>MENSAJE</th>
-                        </tr>
+                            <tr>
+                                <th>ID SIASIS</th>
+                                <th>PENDIENTE</th>
+                                <th>TOTAL</th>
+                                <th>MENSAJE</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr>
-                            <td>{{ idSiasisCurrent}}</td>
-                            <td>{{ pendingCount }}</td>
-                            <td>{{ totalCount }}</td>
-                            <td>{{ result }}</td>
-                        </tr>
+                            <tr>
+                                <td>{{ idSiasisCurrent}}</td>
+                                <td>{{ pendingCount }}</td>
+                                <td>{{ totalCount }}</td>
+                                <td>{{ result }}</td>
+                            </tr>
                         </tbody>
                     </template>
                 </v-simple-table>
@@ -56,7 +58,7 @@ export default {
         executed: false,
         pendingCount: null,
         totalCount: null,
-        result: "Sin resultados"
+        result: ""
     }),
     created() {
         console.log(this.userEx);

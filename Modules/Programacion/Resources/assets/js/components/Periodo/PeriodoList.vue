@@ -1,41 +1,37 @@
 <template>
-    <v-card outlined class="mx-2 my-1">
-    <v-card-title>
-      <v-row>
-        <v-col cols="12" class="d-flex">
-          <v-icon left>{{ icon }}</v-icon
-          >{{ title }}
-          <v-spacer></v-spacer>
-          <v-btn color="primary" small rounded @click="clickCrud()">
-            <v-icon left>mdi-plus</v-icon>
-            Nuevo
-          </v-btn>
-        </v-col>
-      </v-row>
-    </v-card-title>
-    <v-card-text class="px-0 py-0">
-      <v-data-table
-        :headers="headers"
-        :items="items"
-        :loading="loading"
-        disable-sort
-        disable-filtering
-        hide-default-footer
-        :items-per-page="itemsPerPage"
-        mobile-breakpoint="0"
-      >
-       <template v-slot:[`item.FechaInicio`]="{item}">
-          <template v-if="item.FechaInicio">
-              {{$moment(item.FechaInicio).format('DD/MM/YYYY')}}
-          </template>  
-       </template> 
-       <template v-slot:[`item.FechaCierre`]="{item}">
-          <template v-if="item.FechaCierre">
-              {{$moment(item.FechaCierre).format('DD/MM/YYYY')}}
-          </template>  
-       </template> 
-       
-       <template v-slot:[`item.actions`]="{ item }" >
+    <v-card>
+        <v-card-title class="d-flex py-2">
+            <v-icon left>{{ icon }}</v-icon>
+                    <b class="mt-1">{{ title }}</b>
+                    <v-btn small icon color="primary" class="ml-3"
+                        @click="clickCrud()">
+                        <v-icon>mdi-plus</v-icon>
+                    </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text class="pa-0">
+            <v-data-table dense
+                :headers="headers"
+                :items="items"
+                :loading="loading"
+                disable-sort
+                disable-filtering
+                hide-default-footer
+                :items-per-page="itemsPerPage"
+                mobile-breakpoint="0"
+            >
+            <template v-slot:[`item.FechaInicio`]="{item}">
+                <template v-if="item.FechaInicio">
+                    {{$moment(item.FechaInicio).format('DD/MM/YYYY')}}
+                </template>
+            </template>
+            <template v-slot:[`item.FechaCierre`]="{item}">
+                <template v-if="item.FechaCierre">
+                    {{$moment(item.FechaCierre).format('DD/MM/YYYY')}}
+                </template>
+            </template>
+
+                <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -47,21 +43,30 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item )">
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item )">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item )">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
 
-                </template>  
+                </template>
 
-      </v-data-table>
-    </v-card-text>
+            </v-data-table>
+        </v-card-text>
     <v-card-actions>
       <div style="width: 180px">
         <v-select
@@ -69,7 +74,7 @@
           outlined
           v-model="itemsPerPage"
           :items="[10, 25, 50, 100]"
-          label="Registros por pagina"
+          label="ítems por página"
           hide-details="auto"
           @change="getData()"
         ></v-select>
@@ -98,12 +103,12 @@ export default {
       }),
 
       headers: [
-        { text: "Año", value: "Anio" },
-        { text: "Mes", value: "Mes" },
-        { text: "Inicio", value: "FechaInicio" },
-        { text: "Cierre", value: "FechaCierre" },
-        { text: "Estado", value: "Abierto" },
-        { text: "Operaciones", value: "actions", width: 100, align: "center" },
+        { text: "Año", value: "Anio", width: 100, align: "center" },
+        { text: "Mes", value: "Mes", align: "center" },
+        { text: "Fecha Inicio", value: "FechaInicio", align: "center" },
+        { text: "Fecha Cierre", value: "FechaCierre", align: "center" },
+        { text: "Estado", value: "Abierto", align: "center" },
+        { text: "Acciones", value: "actions", width: 100, align: "center" },
       ],
 
       items: [],
@@ -137,9 +142,9 @@ export default {
           params,
         });
         this.items = data.data;
-        this.totalItems = data.meta.total;        
+        this.totalItems = data.meta.total;
         this.pageCount = data.meta.last_page;
-        
+
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
@@ -150,18 +155,18 @@ export default {
       console.log(item);
     },
     updateItem({action, item}){
-            
+
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdPeriodoProgramacion==item.IdPeriodoProgramacion)
-                this.items.splice(index, 1, item)                                
+                this.items.splice(index, 1, item)
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdPeriodoProgramacion==item.IdPeriodoProgramacion)
                 this.items.splice(index, 1)
             }else{
                 this.getData()
             }
-        },       
-   
+        },
+
   },
 };
 </script>

@@ -16,7 +16,6 @@ use App\SIGH\Models\Common\Atencion;
 use Modules\ConsultaExterna\Events\CitaEvent;
 use Modules\Programacion\Models\Consultorio;
 use App\SIGH\Models\Common\Auditoria;
-use Modules\ConsultaExterna\Http\Requests\TransferenciaCitaRequest;
 use Modules\ConsultaExterna\Http\Resources\BuscarCitaTransferResource;
 use Modules\ConsultaExterna\Http\Resources\CuposTempResource;
 use Modules\ConsultaExterna\Models\CuposTemp;
@@ -151,13 +150,24 @@ class CitaController extends Controller
         return BuscarCitaTransferResource::collection($citas);
     }
 
-    public function transferirCita(TransferenciaCitaRequest $request){
+    public function transferirCita(Request $request){
         
         $cita = $request->cita;
         $cupo = $request->cupo;
         
+        if (!$cita['EstadoFecha'] || !$cita['EstadoEspecialidad'] || !$cita['EstadoCodigoServicioRenaes']  
+                                    || !$cita['EstadoTiempoPromedioAtencion']  || $cita['FechaEgreso'] || $cita['Triaje']) {
+            return response()->json(['message' => 'Cita no cumple con requisitos de Reprogramación']);
+        }
+
         DB::connection('sigh')->beginTransaction();
         try {
+
+            if($this->verificarCruceCita($cupo, $cita)) 
+                return response()->json(['message' => 'Ya tiene cita que se cruza con este horario']);
+
+            if($this->validarCitaUnicaEnElDia($cupo, $cita))
+                return response()->json(['message' => 'El paciente ya tiene una cita para el servicio en este día']); 
 
             $citaActual = Cita::with(['atencion'])->find($cita['IdCita']);
             Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $citaActual->toArray());
@@ -169,12 +179,52 @@ class CitaController extends Controller
             event(new CitaEvent(new BuscarCitaResource( $citaActualizada)));
 
             DB::connection('sigh')->commit();
-            return response()->json(['message' => 'OK']);
+            return response()->json(['message' => '']);
 
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
+
+    public function verificarCruceCita($cupo, $cita){
+
+        $fechaCita = Carbon::parse($cupo['Fecha']);
+        $citas = Cita::whereDate('Fecha', $fechaCita->format('Y-m-d'))
+            ->where('IdPaciente', $cita['IdPaciente'])
+            ->where('IdCita','<>',$cita['IdCita'])
+            ->get();
+
+        $fechaInicio = Carbon::parse($cupo['Fecha'].' '.$cupo['HoraInicio']);
+        $fechaFin = Carbon::parse($cupo['Fecha'].' '.$cupo['HoraFin']);
+
+        $citasCruce = $citas->filter(function($cita) use ($fechaInicio, $fechaFin) {
+            $fechaInicioCita = $cita->FechaInicio;
+            $fechaFinCita = $cita->FechaFin;
+            return $fechaInicio->between($fechaInicioCita, $fechaFinCita->addMinutes(-1)) || $fechaFin->between($fechaInicioCita->addMinutes(1), $fechaFinCita);
+        });
+
+        if($citasCruce->count()>0) {
+            return true;
+        }
+            
+        return false;
+    }
+
+    public function validarCitaUnicaEnElDia($cupo, $cita)
+    {
+        $fechaCita = Carbon::parse($cupo['Fecha']);
+        $citas = Cita::whereDate('Fecha', $fechaCita->format('Y-m-d'))
+            ->where('IdServicio', $cupo['IdServicio'])
+            ->where('IdPaciente', $cita['IdPaciente'])
+            ->where('IdCita','<>',$cita['IdCita'])
+            ->get();
+
+        if($citas->count()>0) {
+            return true;
+        }
+        return false;
+    }
+
     
 }

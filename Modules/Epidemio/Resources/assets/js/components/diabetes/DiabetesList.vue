@@ -1,25 +1,28 @@
 <template>
-    <v-card elevation="0">
-        <v-card-subtitle>
+    <v-card outlined class="ma-2" elevation="0">
+        <v-card-subtitle class="pa-0">
             <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="9" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
+                    </v-col>
+                    <v-col cols="3" md="2" class="text-left">
+                        <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text>
+        <v-card-text class="pa-0">
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template #EsControl="{ item }">
@@ -84,8 +87,8 @@ export default {
     },
     data: () => ({
         apiUrl: "/epidemio/diabetes",
-        title: "EPIDEMIOLOGÍA-DIABETES",
-        icon: "mdi-clipboard-arrow-up-outline",
+        title: "EPIDEMIOLOGÍA - DIABETES",
+        icon: "img-nivel-de-azucar",
         permissions: "Diabetes",
         form: new Form({
             almacenId: null,
