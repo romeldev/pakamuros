@@ -144,6 +144,7 @@ class AtencionInfoResource extends JsonResource
             'Alta' => $this->FechaEgreso? new AltaResource($this->AtencionAlta): null,
 
             'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+            'Hospitalizacion' => $this->TieneHospitalizacion, // continuar
         ];
     }
 }
