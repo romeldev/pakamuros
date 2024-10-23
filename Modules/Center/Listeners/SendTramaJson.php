@@ -22,7 +22,7 @@ implements ShouldQueue
 
     // public $retryAfter = 10;     // The number of seconds to wait before retrying the job.
 
-    public $queue = 'sync-atencion';
+    public $queue = 'tramas';
 
     public function handle(AtencionFinalizada $event)
     {
@@ -42,7 +42,10 @@ implements ShouldQueue
             $pkcService = new PkcService();
             $pkcService->loadConfig();
 
-            $res = $pkcService->http()->post("api/repo/atenciones/bundle", $trama->ReqData);
+            $reqData = $trama->ReqData;
+            // unset($reqData['paciente']['numero_documento']); // generar error de validacion 422
+
+            $res = $pkcService->http()->post("api/repo/atenciones/bundle", $reqData);
 
             $codigo = $res->status();
             $data = $res->json();
@@ -54,10 +57,10 @@ implements ShouldQueue
             } else {
                 $estado = TramaJson::ESTADO_FALLIDO;
                 $resData = is_array($data) ? $data : [ 'message' => $data ];
-
                 $errorMessage = is_array($data)? $data['message']?? 'NO_MESSAGE': $data;
             }
         } catch (\Exception $e) {
+
             $estado = TramaJson::ESTADO_FALLIDO;
             $codigo = 'EXC';
             $resData = [ 'message' => $e->getMessage() ];

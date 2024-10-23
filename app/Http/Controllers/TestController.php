@@ -34,10 +34,9 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $atencion = Atencion::find(654577);
+        // $atencion = Atencion::find(654577);
+        $atencion = Atencion::find(2);
         event(new AtencionFinalizada($atencion));
-
-
         dd('event dispached!');
 
 

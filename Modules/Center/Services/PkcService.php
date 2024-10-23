@@ -83,7 +83,9 @@ class PkcService
             $response = Http::withHeaders([
                 'Accept' => 'application/json',
                 'Content-Type' => 'application/json',
-            ])->post($this->url.'/oauth/token', (array) $this->oauthClient);
+            ])
+            ->withoutVerifying()
+            ->post($this->url.'/oauth/token', (array) $this->oauthClient);
     
             $code = $response->status();
             $data = $response->json();
@@ -124,7 +126,9 @@ class PkcService
             'Content-Type' => 'application/json',
             'Authorization' => 'Bearer ' . $this->getToken(),
             'X-Tenant-Code' => $this->tenantCode,
-        ])->baseUrl($this->url);
+        ])
+        ->withoutVerifying()
+        ->baseUrl($this->url);
     }
 
     public function saveParam($key, $value)

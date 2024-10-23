@@ -124,12 +124,12 @@
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Diagnosticos', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Diagnosticos', 'Modificar')">
+                            <!-- <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Diagnosticos', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Diagnosticos', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>
-                            </v-list-item>
+                            </v-list-item> -->
                         </v-list>
                     </v-menu>
                 </template>

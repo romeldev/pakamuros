@@ -25,7 +25,7 @@ implements ShouldQueue
 
     // public $retryAfter = 10;     // The number of seconds to wait before retrying the job.
 
-    public $queue = 'fhir';
+    public $queue = 'tramas-fhir';
 
     public function handle(AtencionFinalizada $event)
     {

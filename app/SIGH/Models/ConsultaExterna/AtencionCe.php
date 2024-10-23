@@ -99,6 +99,9 @@ class AtencionCe extends ModelEXT {
     public function getImcAttribute()
     {
         if( $this->TriajePeso && $this->TriajeTalla && is_numeric($this->TriajePeso) && is_numeric($this->TriajeTalla) ){
+
+            if($this->TriajeTalla==0) return null;
+
             $value = number_format($this->TriajePeso / (($this->TriajeTalla / 100) ** 2), 2);
             return $value;
         }

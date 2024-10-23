@@ -7,21 +7,21 @@ use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Console\Command;
 use Modules\Center\Events\AtencionFinalizada;
 
-class RegTramaJson extends Command
+class RegInitTramas extends Command
 {
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'center:reg-trama-json {--TipoServicio=1 : El ID del tipo de servicio} {--IdServicio= : El ID del servicio especifico} {--Cuenta= : El numero de la cuenta de atencion} {--Year= : El año del las atenciones}';
+    protected $signature = 'center:reg-init-tramas {--TipoServicio=1 : El ID del tipo de servicio} {--IdServicio= : El ID del servicio especifico} {--Cuenta= : El numero de la cuenta de atencion} {--Year= : El año del las atenciones}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Registra las tramas JSON de las atenciones finalizadas para envio al repositorio central';
+    protected $description = 'Registra inicial de tramas de atenciones finalizadas para envio al repositorio central';
 
     /**
      * Create a new command instance.

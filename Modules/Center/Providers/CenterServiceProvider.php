@@ -42,8 +42,7 @@ class CenterServiceProvider extends ServiceProvider
 
         // Registrar comandos
         $this->commands([
-            \Modules\Center\Console\RegTramaJson::class,
-            \Modules\Center\Console\RegTramaFhir::class,
+            \Modules\Center\Console\RegInitTramas::class,
             \Modules\Center\Console\UpdateTokenPkc::class,
         ]);
     }

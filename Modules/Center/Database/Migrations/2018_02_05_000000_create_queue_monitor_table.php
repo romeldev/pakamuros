@@ -15,10 +15,10 @@ class CreateQueueMonitorTable extends Migration
             $table->string('name')->nullable();
             $table->string('queue')->nullable();
 
-            $table->timestamp('started_at')->nullable()->index();
+            $table->timestamp('started_at', 7)->nullable()->index();
             $table->string('started_at_exact')->nullable();
 
-            $table->timestamp('finished_at')->nullable();
+            $table->timestamp('finished_at', 7)->nullable();
             $table->string('finished_at_exact')->nullable();
 
             $table->float('time_elapsed', 12, 6)->nullable()->index();
