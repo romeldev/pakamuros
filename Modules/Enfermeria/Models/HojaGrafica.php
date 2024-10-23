@@ -227,13 +227,10 @@ class HojaGrafica extends Atencion {
             //dd($sv->Fecha);
             //cambio de hora a toma
             if(!$turno->DiaAnterior){
-                //dd('--');
                 $codigo = $turno->Codigo;
                 $hora = self::AsignaHoraTurno($codigo);
                 $sv->Fecha = $sv->Fecha->setTime($hora[0], $hora[1], 0);
             }
-            
-            //dd($sv->Fecha);
             
             $minutosTurno = $turno->Inicio->diffInMinutes($turno->Fin);
             $minutosToma = $sv->Fecha->diffInMinutes($turno->DiaAnterior ? $turno->Inicio->subDay()->addMinute() : $turno->Inicio); //para turnos noche que coge dia siguiente 

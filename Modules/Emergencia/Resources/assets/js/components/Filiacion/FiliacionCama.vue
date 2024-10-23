@@ -20,11 +20,11 @@
                     </tr>
                     <tr>
                         <th>Estancia Hospitalaria</th>
-                        <td>{{ tiempoEstancia }}</td>
+                        <td>{{ timeEstancia }}</td>
                     </tr>
                     <tr>
                         <th>Estancia en Consultorio</th>
-                        <td>{{ tiempoEnConsultorio }}</td>
+                        <td>{{ timeServicio }}</td>
                     </tr>
                     <tr>
                         <th>Cama</th>
@@ -60,20 +60,19 @@ export default {
     data() {
         return {
             title: 'III.- INFORMACIÓN - ACTUAL', //CAMA
-            //countdown: '',
+            timeEstancia: '',
+            timeServicio: '',
+            intervalId: null,
         }
+    },
+
+    mounted(){
+        this.actualizarTiempos()
+        this.intervalId = setInterval(this.actualizarTiempos, 1000)
     },
 
     computed:{
 
-        tiempoEstancia(){
-            return this.updateCountdown(this.atencion.FechaHoraIngreso)
-        },
-
-        tiempoEnConsultorio(){
-            return this.updateCountdown(this.estanciaActual.FechaHoraOcupacion)
-        },
-        
         cama(){
             return this.estanciaActual.Cama
         }
@@ -81,10 +80,10 @@ export default {
 
     methods: {
         updateCountdown(fecha) {
-            //let fecha = this.atencion.FechaHoraIngreso
-            // fecha = '2023-02-06 15:09:00'
+
+            let fechaEgreso = this.atencion.FechaHoraEgreso ? this.$moment(this.atencion.FechaHoraEgreso) :  this.$moment()
             let countdown = ''
-            let diff = this.$moment().diff(this.$moment(fecha));
+            let diff = fechaEgreso.diff(this.$moment(fecha));
             let days = Math.floor(diff / (1000 * 60 * 60 * 24));
             let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -106,7 +105,26 @@ export default {
 
             return countdown
             // this.countdown = `${days}d ${hours}h ${minutes}m ${seconds}s`
-        }
+        },
+
+        getTime(fecha2){
+            let fecha = this.$moment(fecha2);
+            //let ahora = this.$moment();
+            let fechaEgreso = this.atencion.FechaHoraEgreso ? this.$moment(this.atencion.FechaHoraEgreso) :  this.$moment()
+
+            let diferencia = this.$moment.duration(fechaEgreso.diff(fecha));
+
+            let dias = Math.floor(diferencia.asDays());
+            let horas = diferencia.hours();
+            let minutos = diferencia.minutes();
+
+            return  `${dias} días, ${horas} horas, ${minutos} minutos`;
+        },
+
+        actualizarTiempos() {
+            this.timeEstancia = this.updateCountdown(this.atencion.FechaHoraIngreso)
+            this.timeServicio = this.updateCountdown(this.estanciaActual.FechaHoraOcupacion)
+        },
     }
 }
 </script>
