@@ -572,7 +572,7 @@ class HojaGrafica extends Atencion {
 
             'MinutosTurno' => $minutosTurno,
             'MinutosToma' => $minutosToma,
-            'NumeroTurno' => 0,//$turnoN->Numero,
+            'NumeroTurno' => $turnoM->Numero,//$turnoN->Numero,
             'Celda' => $celda,
         ];
 
@@ -595,14 +595,14 @@ class HojaGrafica extends Atencion {
     }
 
     public static function AsignaHoraTurno($codigo){
-        /*$turnos = Turno::data();
-        $turno = $turnos->where('Codigo', $codigo)->first();
-        $horaInicio = $turno->Inicio;
-        $horaFin = $turno->Fin;*/
-        
+        //$turno = Turno::data()->where('Codigo', $codigo)->first();
+        $turno = Turno::rangoPorTurno($codigo, now());
+        $hora = $turno->Inicio->addMinutes($turno->Minutos/2)->format('H:i');
+        $hora = explode(':', $hora);
+        //dd($hora);
         switch($codigo) {
-            case 'M': return [10,30];
-            case 'T': return [16,30];
+            case 'M': return $hora; //[10,30];
+            case 'T': return $hora; //[16,30];
             case 'N': return [11,59];
         }
 
