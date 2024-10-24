@@ -68,7 +68,7 @@ class HojaGrafica extends Atencion {
         $fechaFin = $this->RegistrosSv->max('Fecha');
 
         //si el primer turno es turno noche del siguiente dia, restamos un dia a la fecha de inicio
-        //if(self::getTurnoNocheSiguienteDia($this->RegistrosSv)) $fechaInicio = $fechaInicio->subDay();
+        if(self::getTurnoNocheSiguienteDia($this->RegistrosSv)) $fechaInicio = $fechaInicio->subDay();
 
         $fecha = $fechaInicio->clone();
 
@@ -111,8 +111,8 @@ class HojaGrafica extends Atencion {
         }
 
         //dd($count, $hojas[0]['SignosVitales']);
-        if(self::modificaHoja($fechaInicio, $this->RegistrosSv)) // si no hay turno mañana coge y hay turno noche que le pertenece a la fecha
-            $hojas = self::modificarHoja($hojas, $fechaInicio, $this->RegistrosSv); // inserta la ultima toma del turno noche
+        /*if(self::modificaHoja($fechaInicio, $this->RegistrosSv)) // si no hay turno mañana coge y hay turno noche que le pertenece a la fecha
+            $hojas = self::modificarHoja($hojas, $fechaInicio, $this->RegistrosSv); // inserta la ultima toma del turno noche*/
 
         return $hojas;
     }

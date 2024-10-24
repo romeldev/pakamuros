@@ -12,11 +12,11 @@
                 <tbody>
                     <tr>
                         <th width="100">Servicio<!--Especialidad--></th>
-                        <td>{{ cama.EspecialidadActual }}</td>
+                        <td>{{ estanciaActual.Especialidad }}</td>
                     </tr>
                     <tr>
                         <th width="100">Consultorio / Ambiente</th>
-                        <td>{{ cama.ServicioActual }}</td>
+                        <td>{{ estanciaActual.Servicio }}</td>
                     </tr>
                     <tr>
                         <th>Estancia Hospitalaria</th>
@@ -101,8 +101,8 @@ export default {
             let diff2 = 0
 
             if(hosp){              
-                let fechaHoraEgreso = this.emerHosp?.FechaHoraEgreso;
-                let fechaEgreso = fechaHoraEgreso ? this.$moment(fechaHoraEgreso) :  this.$moment()
+                fechaHoraEgreso = this.emerHosp?.FechaHoraEgreso;
+                fechaEgreso = fechaHoraEgreso ? this.$moment(fechaHoraEgreso) :  this.$moment()
                 diff2 = fechaEgreso.diff(this.$moment(this.emerHosp.FechaHoraIngreso));
             }
 
