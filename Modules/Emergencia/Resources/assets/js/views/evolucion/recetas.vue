@@ -61,7 +61,7 @@ export default {
                 return 211 //FARMACIA 6 - EMERGENCIA (NUEVA) - SISMED
             } else if(evoServicio?.TipoEmergencia == 2) { // EMERGENCIA MADRE NINO
                 return 6 //FARMACIA 1 PRINCIPAL-SISMED
-            }
+            }else return 8
         }
     },
 

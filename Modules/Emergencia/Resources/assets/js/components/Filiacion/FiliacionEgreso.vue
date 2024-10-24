@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined v-if="alta?.TieneAlta">
+    <v-card outlined>
         <v-simple-table dense class="theme--light.v-data-table ">
             <template v-slot:default>
                 <thead>
@@ -20,7 +20,7 @@
                     </tr>
                     <tr>
                         <th>Fecha</th>
-                        <td>{{ alta.Fecha ? $moment(alta.Fecha).format('DD/MM/YYYY HH:mm') : '' }}</td>
+                        <td>{{ alta?.Fecha ? $moment(alta.Fecha).format('DD/MM/YYYY HH:mm') : '' }}</td>
                     </tr>
                     <!--tr>
                         <th>Edad</th>
