@@ -89,9 +89,9 @@ export default {
         btnNav: null,
         menus: [
             { title: 'Soluciones', name: 'soluciones', icon: 'mdi-medication-outline' },
+            { title: 'Medicamentos', name: 'medicamentos', icon: 'mdi-pill' },
             { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
             { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
-            { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
             { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
             { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
         ],
@@ -127,7 +127,14 @@ export default {
             } else if (action == 'delete') {
                 this.data.Seguimientos.splice(index, 1)
             }
-        }
+        },
+        navigateTo(path) {
+            path = `enfermeria.kardex.seguimiento.${path}`
+            const currentRoute = this.$router.currentRoute
+            if (currentRoute.name !== path) {
+                this.$router.replace({ name: path })
+            }
+        },
 
     }
 }

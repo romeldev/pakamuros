@@ -1,0 +1,144 @@
+<template>
+    <v-dialog v-model="dialog" width="40rem" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+        <v-card :loading="form.busy">
+            <v-card-title>
+                <v-icon left v-if="icon">{{ icon }}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-3">
+                <v-row dense>
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined label="Solución" :items="soluciones" v-model="form.IdSolucion"
+                            hide-details="auto" :error="form.errors.has('IdSolucion')" item-value="IdSolucion"
+                            item-text="Solucion" :error-messages="form.errors.get('IdSolucion')" :readonly="form.busy">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined label="Turno" :items="meta.turnos" v-model="form.IdTurno"
+                            hide-details="auto" :error="form.errors.has('IdTurno')"
+                            :error-messages="form.errors.get('IdTurno')" :readonly="form.busy">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined label="Estado" :items="meta.estados" v-model="form.IdEstado"
+                            hide-details="auto" :error="form.errors.has('IdEstado')"
+                            :error-messages="form.errors.get('IdEstado')" :readonly="form.busy">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-text-field dense outlined label="Fecha Hora Inicio" type="datetime-local"
+                            v-model="form.FechaHoraInicio" hide-details="auto"
+                            :error="form.errors.has('FechaHoraInicio')"
+                            :error-messages="form.errors.get('FechaHoraInicio')" />
+                    </v-col>
+                    <v-col cols="12">
+                        <v-text-field dense outlined label="Fecha Hora Fin" type="datetime-local"
+                            v-model="form.FechaHoraFin" hide-details="auto" :error="form.errors.has('FechaHoraFin')"
+                            :error-messages="form.errors.get('FechaHoraFin')" />
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" @click="onSubmit()" :loading="form.busy">GUARDAR</v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+<script>
+import moment from 'moment';
+import { mapState } from 'vuex';
+export default {
+    data: () => ({
+        icon: 'mdi-table',
+        title: 'ADMINISTRACIÓN',
+        action: 'create',
+        dialog: false,
+        apiUrl: '/enfermeria/kardex/seguimiento/solucion/administracion',
+        meta: {},
+        form: new Form({
+            IdSolucionAdministracion: null,
+            IdSolucion: null,
+            IdSeguimiento: null,
+            IdEstado: 1,
+            IdTurno: null,
+            FechaHoraRegistro: null,
+            FechaHoraInicio: moment().format('YYYY-MM-DDTHH:mm'),
+            FechaHoraFin: null,
+        }),
+    }),
+    computed: {
+        ...mapState({
+            soluciones: state => state.enfermeria.kardex.form.Soluciones || [],
+        }),
+    },
+    created() {
+        this.fetchMeta();
+    },
+    methods: {
+        clear() {
+            this.form.reset();
+            this.form.clear();
+            this.form.errors.clear();
+        },
+        open(action = "create", data) {
+            this.action = action;
+            this.dialog = true;
+            this.form.fillMatch(data);
+            if (this.isNull(this.form.IdTurno)) {
+                this.currentTurno();
+            }
+        },
+        close() {
+            this.clear();
+            this.dialog = false;
+        },
+        async onSubmit() {
+            try {
+                if (
+                    this.action === "delete" &&
+                    !confirm("¿Está seguro de eliminar este registro?")
+                )
+                    return;
+                if (this.action === "create") {
+                    let { data } = await this.form.post(this.apiUrl);
+                    this.$emit("event:success", this.action, data.data);
+                } else if (this.action === "delete") {
+                    let { data } = await this.form.delete(
+                        `${this.apiUrl}/${this.form.IdSolucionAdministracion}`
+                    );
+                    this.$emit("event:success", this.action, this.form.data());
+                } else if (this.action === "edit") {
+                    let { data } = await this.form.put(
+                        `${this.apiUrl}/${this.form.IdSolucionAdministracion}`
+                    );
+                    this.$emit("event:success", this.action, data.data);
+                }
+                this.$toast("success", "Operación realizada con éxito");
+                this.close();
+            } catch (error) {
+                this.$toast2("error", error);
+            }
+        },
+        async fetchMeta() {
+            try {
+                let { data } = await this.$fetchCommon('/enfermeria/common', 'metaKardexSolucionAdministracion');
+                this.meta = data;
+            } catch (error) {
+                this.$toast2("error", error);
+            }
+        },
+        currentTurno() {
+            let time = moment().format('HH:mm');
+            let turno = this.meta.turnos.find(t => t.inicio <= time && t.fin >= time);
+            this.form.IdTurno = turno?.value || 3;
+        }
+    }
+}
+</script>
+
+<style></style>
