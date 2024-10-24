@@ -6,12 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Enfermeria\Http\Resources\KardexSeguimientoResource;
-use Modules\Enfermeria\Http\Requests\KardexRegistroRequest;
+use Modules\Enfermeria\Http\Requests\KardexSeguimientoRequest;
 use Modules\Enfermeria\Models\KardexSeguimiento;
 
 class KardexSeguimientoController extends Controller
 {
-    public function store(KardexRegistroRequest $request)
+    public function store(KardexSeguimientoRequest $request)
     {
         DB::connection()->beginTransaction();
         try {
@@ -30,7 +30,7 @@ class KardexSeguimientoController extends Controller
 
     }
 
-    public function update(KardexRegistroRequest $request, KardexSeguimiento $kardexRegistro)
+    public function update(KardexSeguimientoRequest $request, KardexSeguimiento $kardexRegistro)
     {
         DB::connection()->beginTransaction();
         try {

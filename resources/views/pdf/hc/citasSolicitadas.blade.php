@@ -25,10 +25,10 @@
                  <table class="full-width mt-10 mb-10">
                      <tr>
                          <td width="60%" class="border-bottom">
-                             <strong>CONSULTORIO: </strong>{{ $service }}
+                             <strong>SERVICIO: </strong>{{ $service }}
                          </td>
                          <td width="40%" class="border-bottom">
-                             <strong>PROFESIONAL DE LA SALUD: </strong>{{ $doctor }}
+                             <strong>MEDICO: </strong>{{ $doctor }}
                          </td>
                      </tr>
                  </table>

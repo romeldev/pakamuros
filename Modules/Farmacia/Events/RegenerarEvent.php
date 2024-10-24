@@ -16,20 +16,18 @@ class RegenerarEvent implements ShouldBroadcastNow
     public $accion;
     public $total;
     public $actual;
-    public $item;
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($registro, String $accion, $total = 0, $actual = 0, $item = null)
+    public function __construct($registro, String $accion, $total = 0, $actual = 0)
     {
         $this->registro = RegeneracionListResource::make($registro)->resolve();
         $this->accion = $accion;
         $this->total = $total;
         $this->actual = $actual;
-        $this->item = $item;
     }
 
     public function broadcastAs()

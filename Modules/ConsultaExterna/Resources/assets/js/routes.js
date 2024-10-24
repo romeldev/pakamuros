@@ -31,11 +31,6 @@ export default [
         component: require('@moduleCE/views/reportes/his.vue').default,
     },
     {
-        path: "/spa/externa/reportes/citas",
-        name: "externa.reportes.citas",
-        component: require('@moduleCE/views/reportes/ReporteCitas.vue').default,
-    },
-    {
         path: "/spa/externa/reportes/his-reporte",
         name: "externa.reportes.his2",
         component: require('@moduleHis/views/reportes/his.vue').default,

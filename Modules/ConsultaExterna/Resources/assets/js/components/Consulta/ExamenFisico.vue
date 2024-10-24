@@ -10,7 +10,7 @@
                 <v-col cols="12" sm="6">
                     <v-row>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="1"
+                            <v-textarea dense outlined rows="1" clearable
                                 label="General"
                                 v-model="form.EF.General"
                                 hide-details="auto"
@@ -20,7 +20,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="1"
+                            <v-textarea dense outlined rows="1" clearable
                                 label="Cardiovascular"
                                 v-model="form.EF.Cardiovascular"
                                 hide-details="auto"
@@ -30,7 +30,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="1"
+                            <v-textarea dense outlined rows="1" clearable
                                 label="Neurologico"
                                 v-model="form.EF.Neurologico"
                                 hide-details="auto"
@@ -40,7 +40,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="1"
+                            <v-textarea dense outlined rows="1" clearable
                                 label="Locomotor"
                                 v-model="form.EF.Locomotor"
                                 hide-details="auto"
@@ -54,7 +54,7 @@
                 <v-col cols="12" sm="6">
                     <v-row>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="1"
+                            <v-textarea dense outlined rows="1" clearable
                                 label="Respiratorio"
                                 v-model="form.EF.Respiratorio"
                                 hide-details="auto"
@@ -64,7 +64,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="1"
+                            <v-textarea dense outlined rows="1" clearable
                                 label="Abdomen"
                                 v-model="form.EF.Abdomen"
                                 hide-details="auto"
@@ -74,7 +74,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="1"
+                            <v-textarea dense outlined rows="1" clearable
                                 label="Genitourinario"
                                 v-model="form.EF.Genitourinario"
                                 hide-details="auto"
@@ -84,7 +84,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="1"
+                            <v-textarea dense outlined rows="1" clearable
                                 label="Otros"
                                 v-model="form.EF.Otros"
                                 hide-details="auto"

@@ -1,9 +1,9 @@
 <template>
-    <div class="container">
+    <v-card class="pa-3">
         <v-row>
             <v-col cols="12" class="pb-0">
-                <h4>Migración de tarifario</h4>
-                <hr class="mb-1 pb-1">
+                <h4><v-icon>mdi-folder-arrow-up-down</v-icon> Migración de tarifario</h4>
+                <v-divider class="mt-1 mb-2"></v-divider>
                 <div class="alert alert-info pb-0">
                     La opción migración de tarifario te permitirá actualizar los precios y migrar nuevos productos al
                     tarifario.
@@ -63,7 +63,7 @@
                     </label>
                 </div>
 
-                <h5 class="mt-2">PRODUCTO / PLAN</h5>
+                <h5 class="mt-4">PRODUCTO / PLAN</h5>
                 <hr class="mt-0">
 
                 <div class="form-check">
@@ -113,10 +113,12 @@
                         </ul>
                     </div>
 
-                    <label class="" for="txtArchivo">Subir archivo tarifario: </label>
-                    <input
-                        accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-                        type="file" class="form-control" id="txtArchivo" name="txtArchivo" ref="txtArchivo" @change="handleFileUpload()">
+                    <div class="custom-file">
+                        <input
+                            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                            type="file" class="custom-file-label" id="txtArchivo" name="txtArchivo" ref="txtArchivo" @change="handleFileUpload()">
+                        <label class="custom-file-label text-center" for="txtArchivo"><v-icon>mdi-file-arrow-up-down</v-icon><strong>Subir archivo tarifario</strong> </label>
+                    </div>
                 </div>
 
                 <button class="btn btn-primary btn-block" @click="migrar">COMENZAR MIGRACIÓN</button>
@@ -125,7 +127,7 @@
         </div>
 
 
-    </div>
+    </v-card>
 </template>
 
 <script>

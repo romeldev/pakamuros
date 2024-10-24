@@ -29,12 +29,5 @@ export default {
             clave: "ID_ImprimeFormatoHIS",
             color: "",
         },
-       // {
-         //    icon: "mdi-file-document-multiple",
-        //     title: "Reporte de Citas",
-          //   to: { name: "externa.reportes.citas"},
-          //   clave: "ID_ImprimeFormatoHIS",
-          //   color: "",
-       //  },
     ],
 };

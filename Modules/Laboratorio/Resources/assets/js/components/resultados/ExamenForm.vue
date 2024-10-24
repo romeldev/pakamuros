@@ -334,7 +334,7 @@ export default {
             try {
                 let result = await Swal.fire({
                     title: "Estas seguro?",
-                    text: "Una vez validado no se podran modificar los resultados de este examen!",
+                    text: "Una vez validado no se podran editar los resultados de este examen!",
                     icon: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#3085d6",

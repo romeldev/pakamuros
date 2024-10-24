@@ -2,13 +2,14 @@
     <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="6">
@@ -97,7 +98,7 @@
                                 </template>
                                 <template v-slot:[`item.actions`]="{ item }" >
                                     <v-btn icon small @click="$refs.FuaForm.open({action: 'show', item})">
-                                        <v-icon small>mdi-eye</v-icon>
+                                        <v-icon color="success" small>mdi-eye</v-icon>
                                     </v-btn>
                                 </template>
                             </v-data-table>
@@ -196,8 +197,8 @@ export default {
                 { text: 'PACIENTE', value: 'Paciente' },
                 { text: 'SERVICIO', value: 'Servicio' },
                 { text: 'PERIODO', value: 'Periodo' },
-                { text: 'ESTADO', value: 'Estado' },
-                { text: 'OPCIONES', value: 'actions', align: 'right' },
+                { text: 'ESTADO', value: 'Estado', align: 'center' },
+                { text: 'OPCIONES', value: 'actions', align: 'center' },
             ],
 
             obsHeaders: [

@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined class="mt-2">
+    <v-card>
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
@@ -9,22 +9,11 @@
             </v-btn> -->
             <v-spacer></v-spacer>
         </v-card-title>
-
+        <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-            <v-row class="pa-3 mb-3">
-                <!-- Fecha -->
-                <v-col cols="12" sm="3" md="2">
-                    <v-text-field dense clearable outlined
-                        type="date"
-                        label="Fecha"
-                        v-model="form.Fecha"
-                        hide-details="auto"
-                        :error="form.errors.has('Fecha')"
-                        :error-messages="form.errors.get('Fecha')"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <!-- Orden -->
+            <v-row class="pa-3">
+
+                <!-- Orden
                 <v-col cols="12" sm="3" md="2">
                     <v-select dense outlined
                         :items="['ASC', 'DESC']"
@@ -35,11 +24,11 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <!-- IdServicio -->
+                IdServicio -->
                 <v-col cols="12" sm="6" md="4">
                     <v-autocomplete dense outlined clearable
                         :items="serviciosCE"
-                        label="Servicio"
+                        label="Consultorio"
                         v-model="form.IdServicio"
                         hide-details="auto"
                         :error="form.errors.has('IdServicio')"
@@ -50,9 +39,9 @@
 
                 <!-- BuscarTexto / BuscarPor -->
                 <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense outlined
+                    <v-text-field dense outlined clearable
                         type="search"
-                        placeholder="Buscar Filtro"
+                        label="Buscar Filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -75,13 +64,28 @@
                         </template>
                     </v-text-field>
                 </v-col>
+                <!-- Fecha -->
+                <v-col cols="9" sm="6" md="2">
+                    <v-text-field dense clearable outlined
+                        type="date"
+                        label="Fecha"
+                        v-model="form.Fecha"
+                        hide-details="auto"
+                        :error="form.errors.has('Fecha')"
+                        :error-messages="form.errors.get('Fecha')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="3" sm="2" md="2">
+                    <v-btn class="primary right" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
             </v-row>
 
-            <v-data-table
+            <v-data-table dense
                 :headers="headers"
                 :items="items"
                 :loading="loading"
-                disable-sort
+
                 disable-filtering
                 disable-pagination
                 hide-default-footer
@@ -139,7 +143,7 @@
                         v-if="item.IdEstado!==0"
                     >
                         <!-- Atencion -->
-                        <v-icon>mdi-arrow-right-drop-circle</v-icon>
+                        <v-icon>mdi-arrow-right-bold-circle</v-icon>
                     </v-btn>
 
                 </template>
@@ -173,7 +177,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES - CE',
+            title: 'ATENCIONES - CE',
             loading: false,
 
             apiResource: '/externa/atenciones',
@@ -195,19 +199,19 @@ export default {
 
             headers: [
                 // { text: 'ID', value: 'IdAtencion' },
-                { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
-                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
-                { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
-                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'N° Cuenta', value: 'IdCuentaAtencion', sortable: false, align: 'center', width: '90'},
+                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center', width: '150px', sortable: true, },
+                { text: 'Paciente', value: 'Paciente', sortable: false, },
+                { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center', sortable: false, },
+                { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center', sortable: false, },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
-                { text: 'Estado Atención', value: 'Estado', align: 'center' },
-                { text: 'Tipo Financiamiento', value: 'Plan' },
-                { text: 'Servicio', value: 'ServicioIngreso' },
-                { text: 'Médico', value: 'MedicoIngreso' },
-                { text: 'Atendido', value: 'TieneAlta', align: 'center' },
-                { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
-                { text: '', value: 'actions', align: 'center' },
+                { text: 'Estado Atención', value: 'Estado', align: 'center', sortable: false, },
+                { text: 'Tipo Financiamiento', value: 'Plan', align: 'center', sortable: false, },
+                { text: 'Consultorio', value: 'ServicioIngreso', sortable: false, },
+                { text: 'Profesional de la Salud', value: 'MedicoIngreso', sortable: false, },
+                { text: 'Atendido', value: 'TieneAlta', align: 'center', sortable: false, },
+                { text: 'Triaje', value: 'FechaTriaje', align: 'center', sortable: false, },
+                { text: 'Acciones', value: 'actions', align: 'center', width: '20px',sortable: false, },
             ],
 
             items: [],

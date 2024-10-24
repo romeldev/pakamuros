@@ -1,18 +1,33 @@
 <template>
-    <div>
-        <List @click:crud="(act, data) => $refs.formRef?.open(act, data)" ref="listRef" />
-        <Form ref="formRef" @event:success="$refs.listRef.getData(false)" />
-    </div>
-
+    <v-row dense>
+        <v-col cols="12">
+            <SolucionesList @click:crud="(act, data) => $refs.solFormRef?.open(act, data)" ref="solListRef" @click:row="clickSolucion($event)" />
+            <SolucionesForm ref="solFormRef" @event:success="(event, data) => $refs.solListRef?.update(event, data)" />
+        </v-col>
+        <v-col cols="12">
+            <AdminList @click:crud="(act, data) => $refs.adminFormRef?.open(act, data)" ref="adminListRef" />
+            <AdminForm ref="adminFormRef" @event:success="(event, data) => $refs.adminListRef?.update(event, data)" />
+        </v-col>
+    </v-row>
 </template>
 
 <script>
-import List from './SolucionesList.vue';
-import Form from './SolucionesForm.vue';
+import SolucionesList from './SolucionesList.vue';
+import SolucionesForm from './SolucionesForm.vue';
+import AdminList from './administracion/AdministracionList.vue';
+import AdminForm from './administracion/AdministracionForm.vue';
 export default {
     components: {
-        List,
-        Form
+        SolucionesList,
+        SolucionesForm,
+        AdminList,
+        AdminForm
+    },
+    methods: {
+        clickSolucion(IdSolucion){
+            this.$refs.adminFormRef.form.IdSolucion = IdSolucion;
+            this.$refs.adminListRef.IdSolucion = IdSolucion;
+        }
     }
 
 }

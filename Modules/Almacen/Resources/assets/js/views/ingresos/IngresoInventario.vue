@@ -1,12 +1,11 @@
 <template>
   <v-card elevation="0">
     <v-card-title>
-      <c-basic-filters iconTag="gif-cita" textTag="INGRESOS" 
+      <c-basic-filters
         :form.sync="filters"
         :resource="apiResource"
         :dateFilters="false"
         create
-         :excel='false'
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.formIngInv.openForm({ action: 'CREATE' })"
       >

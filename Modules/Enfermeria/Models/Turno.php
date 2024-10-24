@@ -19,6 +19,18 @@ class Turno extends ModelBase {
 
     protected $casts = [];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => (int)$item->Id,
+                'text'  => $item->Descripcion . ' (' . $item->Inicio . ' - ' . $item->Fin . ')',
+                'inicio' => $item->Inicio,
+                'fin' => $item->Fin,
+            ];
+        });
+    }
+
     public function getHoraInicioAttribute()
     {
         return (int) explode(':', $this->Inicio)[0]?? null;

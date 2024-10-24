@@ -1,17 +1,16 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
+        <v-card-title class="d-flex py-2">
+            <v-icon left>{{ icon }}</v-icon>
+                    <b class="mt-1">{{ title }}</b>
+                    <v-btn small icon color="primary" class="ml-3"
+                        @click="clickCrud()">
+                        <v-icon>mdi-plus</v-icon>
+                    </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
 
-            <v-btn x-small color="primary" rounded @click="clickCrud()">
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
-            </v-btn>
-        </v-card-subtitle>
-
-        <v-card-text class="px-0 py-0">
+        <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -55,35 +54,41 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="clickCrud('show', item)">
                                 <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item)">
-                                <v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item)">
-                                <v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
 
                             <v-list-item @click="abrir(item)" v-if="item.FechaApertura==null">
-                                <v-list-item-title>
+                                <v-list-item-title class="cyan--text">
+                                    <v-icon small class="cyan--text" left>mdi-door-open</v-icon>
                                     Abrir
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="cerrar(item)" v-if="item.FechaCierre==null">
-                                <v-list-item-title>
+                                <v-list-item-title class="warning--text">
+                                    <v-icon small class="warning--text" left>mdi-door-closed-lock</v-icon>
                                     Cerrar
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="reapertura(item)" v-if="item.FechaApertura!=null && item.FechaCierre!=null">
-                                <v-list-item-title>
+                                <v-list-item-title class="purple--text">
+                                    <v-icon small class="purple--text" left>mdi-lock-percent-open-variant-outline</v-icon>
                                     Re-Apertura
                                 </v-list-item-title>
                             </v-list-item>
@@ -127,12 +132,12 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdPeriodo' },
-                { text: 'AÑO', value: 'Anio', align: 'center' },
-                { text: 'MES', value: 'DescripcionMes' },
-                { text: 'CORRELATIVO', value: 'Correlativo' },
-                { text: 'APERTURA', value: 'Apertura' },
-                { text: 'CIERRE', value: 'Cierre' },
-                { text: '', value: 'opciones', width: 80, align: 'center' },
+                { text: 'Año', value: 'Anio', align: 'center' },
+                { text: 'Mes', value: 'DescripcionMes' },
+                { text: 'Correlativo', value: 'Correlativo' },
+                { text: 'Apertura', value: 'Apertura' },
+                { text: 'Cierre', value: 'Cierre' },
+                { text: 'Acciones', value: 'opciones', width: 80, align: 'center' },
             ],
 
             items: [],

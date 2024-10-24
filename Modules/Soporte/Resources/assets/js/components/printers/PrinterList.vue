@@ -1,37 +1,37 @@
 <template>
-    <v-card elevation="0">
-        <v-card-subtitle>
+    <v-card>
+        <v-card-subtitle class="pa-3">
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable crud @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col md="2">
+                    <v-col cols="6" md="4">
                         <VCheckbox3 v-model="form.status" valueTrue="1" valueFalse="0" label="DISPONIBLES"
                             @keydown.enter="getData()"></VCheckbox3>
                     </v-col>
-                    <v-col cols="12" md="3">
+                    <v-col cols="6" md="4">
                         <v-text-field label="Nombre" v-model="form.nombre" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" md="4">
                         <v-text-field label="CONEXIÓN" v-model="form.conexion" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" md="4">
                         <v-text-field label="Shared" v-model="form.shared" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" md="4">
                         <v-text-field label="Driver" v-model="form.driver" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" md="4">
                         <v-text-field label="Port" v-model="form.port" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text>
+        <v-card-text class="pa-0">
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch :filters="form" queryActions>
                 <template #index="{ index }">
                     {{ index + 1 }}
@@ -81,14 +81,14 @@ export default {
     created() {
         this.headers = [
             { text: "N°", value: "index" },
-            { text: "Id", value: "IdImpresora" },
+            { text: "ID", value: "IdImpresora" },
             { text: "Nombre", value: "Nombre", sortable: true },
             { text: "Conexion", value: "Conexion", sortable: true },
             { text: "Shared", value: "shared", sortable: true },
             { text: "Driver", value: "driver", sortable: true },
             { text: "Port", value: "port", sortable: true },
             { text: "Estado", value: "online_status", sortable: true },
-            { text: "", value: "actions", width: "8rem" },
+            { text: "Acciones", value: "actions", width: "4rem" },
         ];
     },
     methods: {

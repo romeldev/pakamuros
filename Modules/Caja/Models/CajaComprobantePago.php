@@ -277,7 +277,7 @@ class CajaComprobantePago extends ModelSIGH
 
     public function estadoComprobante()
     {
-        return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante')->withDefault();
+        return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante');
     }
 
     public function tipoComprobante()

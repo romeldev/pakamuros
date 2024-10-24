@@ -6,7 +6,6 @@ use App\User;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Resources\ComprobanteDocResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaComprobantePago;

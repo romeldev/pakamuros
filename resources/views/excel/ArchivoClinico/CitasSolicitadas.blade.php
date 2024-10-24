@@ -10,7 +10,7 @@
             <th style="font-weight: bold;">DNI/CE.</th>
             <th style="font-weight: bold;">Edad</th>
             <th style="font-weight: bold;">Teléfono</th>
-            <th style="font-weight: bold;">Consultorio</th>
+            <th style="font-weight: bold;">Servicio</th>
             <th style="font-weight: bold;">Médico</th>
             <th style="font-weight: bold;">F.Financia.</th>
             <th style="font-weight: bold;">N°Referen.</th>

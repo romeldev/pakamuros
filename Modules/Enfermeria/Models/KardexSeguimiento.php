@@ -40,6 +40,11 @@ class KardexSeguimiento extends ModelBase {
         return $this->belongsTo(User::class, 'IdEmpleado')->withDefault();
     }
 
+    public function solucionAdministraciones()
+    {
+        return $this->hasMany(KardexSolucionAdministracion::class, 'IdSeguimiento');
+    }
+
     public function saveData($data)
     {
         $exits = isset($this->IdKardex);

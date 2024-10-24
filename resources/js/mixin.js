@@ -205,15 +205,16 @@ const mixin = {
             }
         },
 
-        async $fetchCommon(url, _params, fallback = () => { }) {
-            let service = _params;
-            let params = {};
-            if (typeof _params === 'object') {
-                service = _params.service;
-                params = _params.params;
+        async $fetchCommon(url, _service, params = {}) {
+            let service = _service;
+            let _params = Object.assign({}, params);
+            if (typeof _service === 'object') {
+                service = _service.service;
+                // _params = _service.params;
+                Object.assign(_params, _service.params);
             }
             return new Promise((resolve, reject) => {
-                axios.get(url, { params: { service: service, ...params } })
+                axios.get(url, { params: { service: service, ..._params } })
                     .then((response) => {
                         resolve(response);
                     })
@@ -222,7 +223,7 @@ const mixin = {
                         reject(error);
                     });
             });
-        }
+        },
     }
 }
 

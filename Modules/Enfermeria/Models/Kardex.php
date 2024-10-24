@@ -101,8 +101,14 @@ class Kardex extends ModelBase
         return $this->belongsTo(Estancia::class, ['IdAtencion', 'Secuencia'], ['IdAtencion', 'Secuencia']);
     }
 
-    public function diagnosticos(){
+    public function diagnosticos()
+    {
         return $this->belongsToMany(Diagnostico::class, 'SISJAEN.dbo.EnfKardexDiagnosticos', 'IdKardex', 'IdDiagnostico');
+    }
+
+    public function soluciones()
+    {
+        return $this->hasMany(KardexSolucion::class, 'IdKardex');
     }
 
     public function getDiagnosticosEnfAttribute($value)
@@ -148,10 +154,8 @@ class Kardex extends ModelBase
             return $item['IdDiagnostico'];
         });
         $this->diagnosticos()->sync($diagnosticos);
-        // dd($diagnosticos);
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
-
         return $this;
     }
 

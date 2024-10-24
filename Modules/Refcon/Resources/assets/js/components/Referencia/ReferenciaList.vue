@@ -86,7 +86,7 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    
+
                     <v-btn @click="estadoReferencia(item.IdReferencia)" color="info" dark icon small
                         :loading="querying.includes(item.IdReferencia)"
                         v-if="item.IdReferenciaRefcon"

@@ -25,7 +25,7 @@
                  <table class="full-width mt-10 mb-10">
                      <tr>
                          <td width="60%" class="border-bottom">
-                             <strong>CONSULTORIO: </strong>{{ $service }}
+                             <strong>SERVICIO: </strong>{{ $service }}
                          </td>
                          <td width="40%" class="border-bottom">
                              <strong>MEDICO: </strong>{{ $doctor }}

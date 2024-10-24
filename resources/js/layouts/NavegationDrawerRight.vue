@@ -12,7 +12,7 @@
             <v-divider class="ma-0"></v-divider>
             <ZoomPicker />
             <v-divider class="ma-0"></v-divider>
-            <!--ClearCache /-->
+            <ClearCache />
             <v-divider class="ma-0"></v-divider>
             <ModoTema />
             <v-divider class="ma-0"></v-divider>

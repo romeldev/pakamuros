@@ -174,7 +174,7 @@ class Seguimiento extends ModelBase
             "sexo" => (string)$this->Paciente->IdTipoSexo,
             "fecha_nac" => (string)optional($this->Paciente->FechaNacimiento)->format('Y-m-d'),
             "edad" => (string)$this->Paciente->Edad,
-            "instruccion" => (string)$this->GradoInstruccion->CodigoDiabetes,
+            "instruccion" => (string)$this->IdGradoInstruccion,
             "tipodoc" => (string)$this->Paciente->DocIdentidad->CodigoDiabetes,
             "dni" => (string)$this->Paciente->NroDocumento,
             "ubigeo_res" => (string)$this->Paciente->DistritoDomicilio->CodigoDiabetes,

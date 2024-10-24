@@ -2,13 +2,11 @@
 
 namespace Modules\ConsultaExterna\Models;
 
+use App\Models\ModelSIGH;
 use Carbon\Carbon;
 use App\Models\Atencion;
-use App\Models\Paciente;
 use App\Models\Servicio;
-use App\Models\ModelSIGH;
-use Modules\Programacion\Models\Medico;
-use Modules\Programacion\Models\Consultorio;
+use App\Models\Paciente;
 use App\Models\Admision\FacturacionCuentaAtencion;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
 
@@ -90,16 +88,5 @@ class Cita extends ModelSIGH
 
     public function ultimoMovimiento(){ //all
         return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
-    }
-
-    public function Medico(){
-        return $this->belongsTo(Medico::class,'IdMedico')->withDefault();
-    }
-    public function Especialidades(){
-        return $this->belongsTo(Servicio::class,'IdEspecialidad')->withDefault();
-    }
-    public function Servicios(){
-        //return $this->belongsTo(Consultorio::class,'IdConsultorio')->withDefault();
-        return $this->belongsTo(Consultorio::class,'IdServicio')->withDefault();
     }
 }

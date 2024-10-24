@@ -16,10 +16,10 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="5">
                     <v-text-field dense outlined
-                        type="search"
-                        placeholder="Buscar filtro"
+                        type="search" clearable
+                        label="Buscar filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -31,7 +31,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    placeholder="Filtro"
+                                    label="Buscar"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -42,12 +42,12 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="9" sm="4" md="3">
                     <v-select dense outlined clearable
                         :items="meta.estados"
                         item-value="IdEstado"
                         item-text="Descripcion"
-                        placeholder="Estado"
+                        label="Estado"
                         v-model="form.IdEstado"
                         hide-details="auto"
                         :error="form.errors.has('IdEstado')"
@@ -70,6 +70,9 @@
                             </v-list-item-content>
                         </template>
                     </v-select>
+                </v-col>
+                <v-col cols="3" md="2" sm="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense
@@ -114,14 +117,23 @@
                         </template>
                         <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Contrareferencias', 'Consultar')">
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Contrareferencias', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
                             <!-- <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar')"> -->
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -152,16 +164,16 @@
 export default {
     data() {
         return {
-            icon: 'mdi-table',
-            title: 'CONTRAREFERENCIAS',
+            icon: 'mdi-arrow-top-right-bottom-left-bold',
+            title: 'Contrareferencias',
             apiResource: '/refcon/contrareferencias',
             loading: false,
 
             headers: [
                 { text: 'ID', value: 'IdSolicitud' },
-                { text: 'N°', value: 'NroContrareferencia' },
-                { text: 'Registro', value: 'Registro' },
-                { text: 'Enviado', value: 'Enviado' },
+                { text: 'N° Contraref', value: 'NroContrareferencia' },
+                { text: 'F. Registro', value: 'Registro' },
+                { text: 'F. Envío', value: 'Enviado' },
                 { text: 'Estab. Destino', value: 'EstabDestino' },
                 { text: 'Servicio Destino', value: 'ServicioDestino' },
                 { text: 'Paciente', value: 'Paciente' },
@@ -170,7 +182,7 @@ export default {
                 { text: 'Condición', value: 'Condicion' },
                 { text: 'Calificación', value: 'Calificacion' },
                 { text: 'Estado', value: 'Estado' },
-                { text: '', value: 'actions', width: 160, align: 'right' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({

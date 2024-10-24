@@ -3,7 +3,6 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Farmacia\Models\Precio;
@@ -11,117 +10,56 @@ use Modules\Farmacia\Models\Almacen;
 use Modules\Farmacia\Http\Resources\DependenciaResource;
 use Modules\Farmacia\Http\Resources\CatBienesInsumosResource;
 use Illuminate\Support\Facades\DB;
-use Modules\Farmacia\Http\Resources\HisPrecioResource;
-use Modules\Farmacia\Models\farmHistPrecio;
 
 class PrecioController extends Controller
 {
-   
-
-    // public function index(Request $request)
-    // {
-    //     $data = farmHistPrecio::query()
-    //         ->with(['catalogo'])
-    //         ->when($request->Codigo, function($q, $value){
-    //             $q->whereHas('catalogo', function($query) use ($value) {
-    //                 $query->where("Codigo", "like", "%{$value}%");
-    //             });
-    //         })
-    //         ->when($request->Nombre, function($q, $value){
-    //             $q->whereHas('catalogo', function($query) use ($value) {
-    //                 $query->where("Nombre", "like", "%{$value}%");
-    //             });
-    //         })
-    //         ->paginate($request->itemsPerPage ?? 10);
-    
-    //     return HisPrecioResource::collection($data);
-    // }
     public function index(Request $request)
     {
-        $data = farmHistPrecio::query()
-            ->with(['catalogo'])
-            
-            ->when($request->Codigo, function($q, $value) {
-                $q->whereHas('catalogo', function($query) use ($value) {
-                    $query->where("Codigo", "like", "%{$value}%");
-                });
-            })
-    
-            ->when($request->Nombre, function($q, $value) {
-                $q->whereHas('catalogo', function($query) use ($value) {
-                    $query->where("Nombre", "like", "%{$value}%");
-                });
-            })
-            
-            ->when($request->fechaInicio, function($q, $value) {
-                $q->whereDate('fecha', '>=', $value);
-            })
-            ->when($request->fechaFin, function($q, $value) {
-                $q->whereDate('fecha', '<=', $value);
-            })
-            
-            // ->when($request->fechaInicio && $request->fechaFin, function($q) use ($request) {
-            //     // Convertir las fechas al formato correcto 'Y-m-d'
-            //     $fechaInicio = \Carbon\Carbon::parse($request->fechaInicio)->format('d/m/Y ');
-            //     $fechaFin = \Carbon\Carbon::parse($request->fechaFin)->format('d/m/Y ');
-    
-            //     if ($fechaInicio === $fechaFin) {
-            //         $q->whereDate('fecha', $fechaInicio);
-            //     } else {
-            //         $q->whereBetween('fecha', [$fechaInicio, $fechaFin]);
-            //     }
-            // })
-            ->orderBy('fecha', 'desc')
-    
-            ->paginate($request->itemsPerPage ?? 10);
-    
-        return HisPrecioResource::collection($data);
+        // Consultar los registros usando el modelo Precio y seleccionando solo 'Codigo' y 'Nombre'
+        $records = Precio::select('Codigo', 'Nombre')->paginate();
+
+        // Retornar los registros usando el recurso CatBienesInsumosResource
+        return CatBienesInsumosResource::collection($records);
     }
-    
+
+    // public function store(Request $request)
+    // {
+    //     $request->validate([
+    //         'Descripcion' => 'required|max:50|unique:sigh.dbo.farmAlmacen,descripcion',
+    //         'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED',
+    //         'IdEstado' => 'required|boolean',
+    //     ]);
+    //     $almacen = new Almacen();
+    //     $almacen->saveData($request);
+    //     return DependenciaResource::make($almacen);
+    // }
     public function store(Request $request)
     {
-       
-        // dd($request->idProducto['IdProducto']);
+        DB::beginTransaction();
         try {
-            // $precio = (new farmHistPrecio())->saveData($request);
+            $precio = (new Precio())->saveData($request);
 
-            $precio = new farmHistPrecio();
-            $precio->idProducto = $request->idProducto['IdProducto'];
-
-            $precio->PrecioCompra = $request->PrecioCompra;
-            $precio->PrecioDistribucion = $request->PrecioDistribucion;
-            $precio->PrecioVenta = $request->PrecioVenta;
-            $precio->PrecioDonacion = $request->PrecioDonacion;
-            // $precio->fecha=Carbon::now();
-            $precio->fecha =  Carbon::now()->format('d/m/Y H:i:s');
-            $precio->IdUsuario = auth()->id();
-            $precio->save();
- 
- 
-             // Obtener los productos del año actual
-             $otenerproductos = farmHistPrecio::where('idProducto', $precio->idProducto)
-             ->whereYear('fecha', Carbon::now()->year)
-             ->get();
- 
-            // Calcular la suma de PrecioVenta y el número de registros obtenidos
-            $sumaPrecioVenta = $otenerproductos->sum('PrecioVenta');
-            $numeroDeRegistros = $otenerproductos->count();
-
-            if ($numeroDeRegistros) {
-                $promedioPrecioVenta = $sumaPrecioVenta / $numeroDeRegistros;
-                // $ultimoRegistro = $otenerproductos->last();
-                // $ultimoRegistro->PrecioVenta = $promedioPrecioVenta;
-                // $ultimoRegistro->save();
-                $precio->PrecioVenta = $promedioPrecioVenta;
-                $precio->save();  // Guardar los cambios
-                       
-            }
-
-        
-          
+         
+            // dd($programacion->toArray());
+            // return new ProgramacionResource($programacion);
+            DB::commit();
+            return new CatBienesInsumosResource($precio);
         } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function update(Request $request,Almacen  $almacen)
+    {
+        $id = $request->IdAlmacen;
+        $request->validate([
+            'Descripcion' => 'required|max:50|unique:sigh.dbo.farmAlmacen,descripcion,' . $id . ',idAlmacen',
+            'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED,' . $id . ',idAlmacen',
+            'IdEstado' => 'required|boolean',
+        ]);
+        $almacen->saveData($request);
+        return DependenciaResource::make($almacen);
     }
 
     public function destroy(Almacen $almacen)
@@ -132,5 +70,19 @@ class PrecioController extends Controller
         return response()->json('ok');
     }
 
+    private function getData($request): \Illuminate\Database\Eloquent\Builder
+    {
+        ini_set('memory_limit', '-1');
+        $query = Almacen::with([
+            'TipoLocal',
+            'TipoSuministro',
+        ])
+        ->where('idTipoLocales', '!=', 'X')
+            ->OrderBy('descripcion', 'asc');
 
+        isset($request->descripcion) && $query->where('descripcion', 'like', '%' . $request->descripcion . '%');
+        isset($request->codigoSISMED) && $query->where('codigoSISMED', 'like', '%' . $request->codigoSISMED . '%');
+        isset($request->idEstado) && $query->where('idEstado',  $request->idEstado);
+        return $query;
+    }
 }

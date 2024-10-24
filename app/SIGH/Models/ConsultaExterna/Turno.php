@@ -77,11 +77,5 @@ class Turno extends ModelSIGH {
     public function deleteData(){
         return $this->delete();
     } 
-    // public static function displaySelect()
-    // {
-    //     // Obtener solo los turnos con estado = 1
-    //     return self::where('Estado', 1)->pluck('Descripcion', 'IdTurno');
-    // }
-
 
 }

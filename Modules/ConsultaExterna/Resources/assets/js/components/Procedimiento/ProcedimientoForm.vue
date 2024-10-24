@@ -5,15 +5,16 @@
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
-                </v-btn>                
+                </v-btn>
             </v-card-title>
-            <v-card-text>
-                <v-row class="mt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row >
                     <!-- IdProducto -->
-                    <v-col cols="12" sm="12">
-                        <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
+                    <v-col cols="12" sm="6">
+                        <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento" clearable
                             :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
                             :IdPuntoCarga="IdPuntoCarga" />
@@ -21,7 +22,7 @@
 
                     <!-- IdDiagnostico -->
                     <v-col cols="12" sm="6">
-                        <v-select dense outlined item-value="IdDiagnostico"
+                        <v-select dense outlined item-value="IdDiagnostico" clearable
                             :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Diagnóstico"
                             v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
@@ -31,29 +32,29 @@
                     </v-col>
 
                     <!-- tipo diagnostico -->
-                    <v-col cols="12" v-if="HisProgramas" sm="2">
-                        <v-select dense outlined 
-                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
+                    <v-col cols="12" v-if="HisProgramas" sm="6">
+                        <v-select dense outlined clearable
+                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)"
                             label="Tipo"
                             v-model="form.IdSubclasificacionDx"
-                            hide-details="auto" 
+                            hide-details="auto"
                             :error="form.errors.has('IdSubclasificacionDx')"
                             :error-messages="form.errors.get('IdSubclasificacionDx')">
                         </v-select>
                     </v-col>
 
                     <!-- CantidadSolicitada -->
-                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
+                    <v-col cols="6" :sm="HisProgramas ? 3 : 3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
-                            v-model="form.CantidadSolicitada" hide-details="auto"
+                            v-model="form.CantidadSolicitada" hide-details="auto" clearable
                             :error="form.errors.has('CantidadSolicitada')"
                             :error-messages="form.errors.get('CantidadSolicitada')"></v-text-field>
                     </v-col>
 
                     <!-- CantidadEjecutada -->
-                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
+                    <v-col cols="6" :sm="HisProgramas ? 3 : 3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
-                            v-model="form.CantidadEjecutada" hide-details="auto"
+                            v-model="form.CantidadEjecutada" hide-details="auto" clearable
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
                     </v-col>
@@ -98,7 +99,7 @@
 
                     <!-- Resultado -->
                     <v-col cols="12">
-                        <v-text-field dense outlined type="text" min="1" label="Resultado"
+                        <v-text-field dense outlined type="text" min="1" label="Resultado" clearable
                             v-model="form.Resultado" hide-details="auto" maxlength="50"
                             :error="form.errors.has('Resultado')"
                             :error-messages="form.errors.get('Resultado')"></v-text-field>
@@ -106,7 +107,7 @@
 
                     <!-- Observacion -->
                     <v-col cols="12">
-                        <v-textarea dense outlined rows="2" :items="diagnosticos" label="Observación"
+                        <v-textarea dense outlined rows="2" :items="diagnosticos" label="Observación" clearable
                             v-model="form.Observacion" hide-details="auto" :error="form.errors.has('Observacion')"
                             :error-messages="form.errors.get('Observacion')"></v-textarea>
                     </v-col>
@@ -116,9 +117,9 @@
             <v-card-actions>
                 <span><sup>*PUNTO CARGA: {{ IdPuntoCarga }}</sup></span>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="onSubmit()" :loading="saving" v-if="action == 'create'">Agregar</v-btn>
+                <v-btn color="primary" @click="onSubmit()" :loading="saving" v-if="action == 'create'">Crear</v-btn>
 
-                <v-btn color="success" @click="onSubmit()" :loading="saving" v-if="action == 'edit'">Modificar</v-btn>
+                <v-btn color="success" @click="onSubmit()" :loading="saving" v-if="action == 'edit'">Actualizar</v-btn>
 
                 <v-btn color="error" @click="onSubmit()" :loading="saving" v-if="action == 'delete'">Eliminar</v-btn>
             </v-card-actions>

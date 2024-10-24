@@ -59,7 +59,7 @@ export default {
                 { text: 'Descripcion', value: 'Descripcion' },
                 { text: 'Tipo', value: 'TipoDPR', width: 100, align: 'center' },
                 { text: 'I/E', value: 'TipoIE', width: 100, align: 'center' },
-                { text: '', value: 'Actions', width: 60, align: 'center' },
+                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },

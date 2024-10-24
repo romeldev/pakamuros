@@ -116,7 +116,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"

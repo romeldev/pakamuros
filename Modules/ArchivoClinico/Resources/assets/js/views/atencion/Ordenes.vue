@@ -1,5 +1,5 @@
 <template>
-    <v-row>
+    <v-row class="ml-1 mr-1">
         <!-- Recetas -->
         <v-col cols="12" sm="6">
             <Recetas ref="Recetas"

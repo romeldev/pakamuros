@@ -1,5 +1,5 @@
 <template>
-    
+
     <v-card outlined>
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
@@ -15,18 +15,7 @@
         </v-card-title>
         <v-card-text class="pa-0">
 
-            <v-col cols="12" sm="6">
-                <v-checkbox dense outlined class="custom-checkbox"
-                    label="Habilitados"
-                    :true-value="1"
-                    :false-value="0"
-                    v-model="form.Estado"
-                    hide-details="auto"
-                    :error="form.errors.has('Estado')"
-                    :error-messages="form.errors.get('Estado')"
-                    @change="getData()"
-                ></v-checkbox>
-            </v-col>
+
 
             <!-- <v-col cols="12" sm="6" md="2">
                 <v-checkbox dense outlined
@@ -44,31 +33,44 @@
            -->
 
             <v-row class="pa-3">
-                         <!--Nombre -->
-                 <v-col cols="12" sm="5">
+                <!--Código -->
+                <v-col cols="12" sm="5" md="3" >
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Nombre"
-                        v-model="form.Nombre"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                  </v-col>
-                          <!--Código -->
-                <v-col cols="12" sm="5">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Código"
+                        label="Código"
                         v-model="form.Codigo"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-              <v-col cols="12" sm="2">
-                    <v-btn class="primary" @click="getData()">Buscar</v-btn>
+                         <!--Nombre -->
+                 <v-col cols="12" sm="7" md="4" >
+                    <v-text-field dense outlined
+                        type="search"
+                        label="Nombre"
+                        v-model="form.Nombre"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                  </v-col>
+
+                <v-col cols="9" sm="6" md="2" >
+                    <v-checkbox dense outlined class="custom-checkbox"
+                        label="Habilitados"
+                        :true-value="1"
+                        :false-value="0"
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        @change="getData()"
+                    ></v-checkbox>
+                </v-col>
+                <v-col cols="3" sm="6" md="2" class="text-right">
+                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
-                <v-data-table
+                <v-data-table dense
                 :headers="headers"
                 :items="items"
                 disable-filtering
@@ -92,7 +94,7 @@
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                   
+
                         <v-list dense>
                             <!-- <v-list-item @click="clickCrud('show', item )">
                                 <v-list-item-title>Ver</v-list-item-title>
@@ -101,13 +103,22 @@
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item> -->
                             <v-list-item @click="clickCrud('show', item)">
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item )">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item )">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -141,7 +152,7 @@
   export default {
     data() {
       return {
-            icon: 'mdi-table',
+            icon: 'mdi-hospital-building',
             title: 'ESTABLECIMIENTOS',
             apiResource: '/common/establecimientos',
             loading: false,
@@ -150,7 +161,7 @@
                 { text: 'Código', value: 'Codigo', width: 80 },
                 { text: 'Nombre', value: 'Nombre' },
                 { text: 'Estado', value: 'Estado' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -173,7 +184,7 @@
 
       };
     },
-   
+
     created() {
         this.getMeta()
     },
@@ -186,36 +197,36 @@
             this.$emit('click:crud',{action, item})
         },
 
-        // updateItem({action, item}){  
+        // updateItem({action, item}){
         //     if(action=='edit'){
         //         const index = this.items.findIndex(x => x.IdEstablecimiento==item.IdEstablecimiento)
-        //         this.items.splice(index, 1, item) 
-        //         console.log('hola'+foundIndex)  
-                                           
+        //         this.items.splice(index, 1, item)
+        //         console.log('hola'+foundIndex)
+
         //     } else if(action=='delete'){
         //         const index = this.items.findIndex(x => x.IdEstablecimiento==item.IdEstablecimiento)
         //         this.items.splice(index, 1)
-    
+
         //     }else{
         //         this.getData()
         //     }
-        // },  
+        // },
 
 
-        // updateItem({action, item}){  
+        // updateItem({action, item}){
         //     if(action=='edit'){
         //         const index = this.items.findIndex(x => x.IdEstablecimiento==item.IdEstablecimiento)
-        //         this.items.splice(index, 1, item) 
-        //         console.log('hola'+index)  
-                                           
+        //         this.items.splice(index, 1, item)
+        //         console.log('hola'+index)
+
         //     } else if(action=='delete'){
         //         const index = this.items.findIndex(x => x.IdEstablecimiento==item.IdEstablecimiento)
         //         this.items.splice(index, 1)
-    
+
         //     }else{
         //         this.getData()
         //     }
-        // }, 
+        // },
 
         updateItem({action, item}){
             if(action=='create'){
@@ -223,12 +234,12 @@
             } else if(action=='delete'){
                 const foundIndex = this.items.findIndex(x => x.IdEstablecimiento == item.IdEstablecimiento)
                 this.items.splice(foundIndex, 1)
-                
+
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdEstablecimiento == item.IdEstablecimiento)
                 this.items.splice(foundIndex, 1, item)
                 console.log('hola'+foundIndex)
-                
+
             }else{
                 this.getData()
             }
@@ -243,7 +254,7 @@
                    itemsPerPage: this.itemsPerPage,
                     page: this.page,
                 }
-               const {data} = await axios.get(`${this.apiResource}`, {params}) 
+               const {data} = await axios.get(`${this.apiResource}`, {params})
                 this.items = data.data
                 console.log('=-->',this.items)
                this.pageCount = data.data.length==0? 0: data.meta.last_page
@@ -270,7 +281,7 @@
                 this.loadingMeta = false
             }
         },
-        
+
     },
   };
   </script>

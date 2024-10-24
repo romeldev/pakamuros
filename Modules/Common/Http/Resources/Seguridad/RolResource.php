@@ -20,7 +20,6 @@ class RolResource extends JsonResource
             'ModulosCount' => $this->bar_items_count,
             'PermisosCount' => $this->permisos_count,
             'ReportesCount' => $this->reportes_count,
-            'Estado'    => $this->Estado,
         ];
     }
 }

@@ -14,6 +14,7 @@ class KardexSolucionInsumo extends ModelBase {
         'IdSolucion',
         'IdInsumo',
         'Cantidad',
+        'Unidad',
         'Precio',
         'Total',
     ];
@@ -31,7 +32,7 @@ class KardexSolucionInsumo extends ModelBase {
         return $this->belongsTo(KardexSolucion::class, 'IdSolucion')->withDefault();
     }
 
-    public function item()
+    public function insumo()
     {
         return $this->belongsTo(CatalogoBienInsumo::class, 'IdInsumo', 'IdProducto');
     }
@@ -39,12 +40,14 @@ class KardexSolucionInsumo extends ModelBase {
 
     public function saveData($data)
     {
-        $exits = isset($this->IdItem);
+        $exits = isset($this->IdSolucionInsumo);
         $this->IdSolucion = $data['IdSolucion'];
         $this->IdInsumo = $data['IdInsumo'];
         $this->Cantidad = $data['Cantidad'];
+        $this->Unidad = $data['Unidad'];
         $this->Precio = $data['Precio'];
-        $this->Total = $data['Total'];
+        $this->Total = $data['Cantidad'] * $data['Precio'];
+        $this->save();
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
         return $this;

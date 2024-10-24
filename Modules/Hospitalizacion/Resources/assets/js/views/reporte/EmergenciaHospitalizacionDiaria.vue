@@ -1,7 +1,7 @@
 <template>
   <v-card elevation="0">
     <v-card-title>
-      <c-basic-filters iconTag="gif-cita" textTag="INGRESOS"
+      <c-basic-filters
         :form.sync="filters"
         :resource="apiResource"
         :donwload.sync="donwload"

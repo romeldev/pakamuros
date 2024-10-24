@@ -11,9 +11,30 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row dense>
-                    <v-col cols="12">
-                        <v-text-field dense outlined label="Solucion" v-model="form.Solucion" hide-details="auto"
-                            :error="form.errors.has('Solucion')" :error-messages="form.errors.get('Solucion')" />
+                    <v-col cols="12" md="2">
+                        <v-autocomplete dense outlined label="Tipo Solución" :items="meta.tipos"
+                            v-model="form.IdTipoSolucion" hide-details="auto" :error="form.errors.has('IdTipoSolucion')"
+                            :error-messages="form.errors.get('IdTipoSolucion')" :readonly="form.busy">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="8">
+                        <v-text-field dense outlined label="Solución" v-model="form.Solucion" hide-details="auto"
+                            :error="form.errors.has('Solucion')" :error-messages="form.errors.get('Solucion')">
+                            <template #append>
+                                <v-btn v-if="isNull(form.Solucion)" icon color="primary"
+                                    @click="$refs.prescripcion.open(atencion.IdAtencion)" :disabled="form.busy">
+                                    <v-icon>mdi-magnify</v-icon>
+                                </v-btn>
+                                <v-btn v-else icon color="error" :disabled="form.busy" @click="clearPrescripcion()">
+                                    <v-icon>mdi-close</v-icon>
+                                </v-btn>
+                            </template>
+                        </v-text-field>
+                        <PrescripcionesModal ref="prescripcion" @click:item="handlePrescripcion" />
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field dense outlined label="Abreviatura" v-model="form.Abreviatura" hide-details="auto"
+                            :error="form.errors.has('Abreviatura')" :error-messages="form.errors.get('Abreviatura')" />
                     </v-col>
                     <v-col cols="12" md="4">
                         <v-autocomplete dense outlined label="Via Administración" :items="meta.vias"
@@ -39,7 +60,7 @@
                             :readonly="form.busy">
                         </v-autocomplete>
                     </v-col>
-                    <v-col v-if="form.IdFrecuencia === 1" cols="12" md="8">
+                    <v-col v-if="form.IdFrecuencia === 1" cols="12" md="4">
                         <v-text-field dense outlined label="Frecuencia Personalizada"
                             v-model="form.FrecuenciaPersonalizada" hide-details="auto"
                             :error="form.errors.has('FrecuenciaPersonalizada')"
@@ -51,18 +72,41 @@
                             :error-messages="form.errors.get('DuracionTratamiento')" />
                     </v-col>
                     <v-col cols="12">
+                        <v-textarea dense outlined label="Observaciones" v-model="form.Observaciones"
+                            :rows="$global.textArea.rows" :background-color="$global.textArea.backgroundColor"
+                            hide-details="auto" :error="form.errors.has('Observaciones')"
+                            :error-messages="form.errors.get('Observaciones')" />
+                    </v-col>
+                    <v-col cols="12">
                         <table width="100%">
                             <thead>
                                 <tr>
                                     <th colspan="4">
-                                        <h5>INSUMOS QUE COMPONEN LA SOLUCIÓN</h5>
+                                        <h5>INSUMOS QUE COMPONEN UNA DOSIS DE LA SOLUCIÓN</h5>
                                     </th>
-                                    <th class="text-right">
-                                        <v-btn x-small color="primary" rounded @click="addClearInsumo()"
-                                            :disabled="form.busy">
-                                            <v-icon left>mdi-plus</v-icon>
-                                            Nuevo
-                                        </v-btn>
+                                    <th>
+                                        <v-btn-toggle rounded>
+                                            <v-tooltip bottom>
+                                                <template v-slot:activator="{ on, attrs }">
+                                                    <v-btn small icon rounded @click="addClearInsumo()"
+                                                        :disabled="form.busy" v-bind="attrs" v-on="on">
+                                                        <v-icon color="primary">mdi-plus</v-icon>
+                                                    </v-btn>
+                                                </template>
+                                                <span>NUEVO DETALLE</span>
+                                            </v-tooltip>
+                                            <v-tooltip bottom>
+                                                <template v-slot:activator="{ on, attrs }">
+                                                    <v-btn small icon rounded
+                                                        @click="$refs.receta.open(atencion.IdAtencion)"
+                                                        :disabled="form.busy" v-bind="attrs" v-on="on">
+                                                        <v-icon color="warning">mdi-magnify</v-icon>
+                                                    </v-btn>
+                                                </template>
+                                                <span>CARGAR DETALLE DE RECETA</span>
+                                            </v-tooltip>
+                                        </v-btn-toggle>
+                                        <RecetasModal ref="receta" @click:item="handleInsumoReceta" />
                                     </th>
                                 </tr>
                                 <tr>
@@ -76,14 +120,16 @@
                             <tbody>
                                 <tr v-for="(item, index) in form.Insumos" :key="index">
                                     <td>
-                                        <VSelectMedicamento v-model="form.Insumos[index].Insumo"
-                                            :ref="`insRef${index}`" :IdTipoFinanciamiento="1" top :readonly="form.busy"
+                                        <VSelectMedicamento v-model="form.Insumos[index].Insumo" :ref="`insRef${index}`"
+                                            :IdTipoFinanciamiento="form.IdTipoFinanciamiento" top :readonly="form.busy"
                                             @click:item="handleInsumo($event, index)" @click:clear="clearInsumo(index)"
-                                            :search="isNull(form.Insumos[index].IdInsumo)" />
+                                            :search="isNull(form.Insumos[index].IdInsumo)"
+                                            :errors="`Insumos.${index}.IdInsumo`" />
                                     </td>
                                     <td>
                                         <v-text-field dense outlined v-model="form.Insumos[index].Unidad"
-                                            hide-details="auto" tabindex="-1" />
+                                            hide-details="auto" tabindex="-1"
+                                            :error-messages="form.errors.get(`Insumos.${index}.Unidad`)" />
                                     </td>
                                     <td>
                                         <v-text-field dense outlined type="number" @keydown.enter="addClearInsumo()"
@@ -93,10 +139,11 @@
                                     </td>
                                     <td>
                                         <v-text-field dense outlined v-model="form.Insumos[index].Precio"
-                                            hide-details="auto" :readonly="true" tabindex="-1" />
+                                            hide-details="auto" :readonly="true" tabindex="-1"
+                                            :error-messages="form.errors.get(`Insumos.${index}.Precio`)" />
                                     </td>
                                     <td>
-                                        <v-btn icon small @click="clearInsumo(index)" :disabled="form.busy">
+                                        <v-btn icon small @click="rmInsumo(index)" :disabled="form.busy">
                                             <v-icon>mdi-close</v-icon>
                                         </v-btn>
                                     </td>
@@ -118,30 +165,45 @@
 </template>
 
 <script>
+import { mapState } from 'vuex';
 import VSelectMedicamento from '../VSelectMedicamento.vue';
+import PrescripcionesModal from '../PrescripcionesModal.vue';
+import RecetasModal from '../RecetasModal.vue';
 export default {
     components: {
-        VSelectMedicamento
+        PrescripcionesModal,
+        VSelectMedicamento,
+        RecetasModal
     },
     data: () => ({
         icon: 'mdi-table',
         title: 'SOLUCIONES',
         action: 'create',
         dialog: false,
-        apiResource: '/enfermeria/kardex',
+        apiUrl: '/enfermeria/kardex/seguimiento/solucion',
         meta: new Object(),
         form: new Form({
+            IdTipoSolucion: 1,
             IdSolucion: null,
-            IdSeguimiento: null,
+            IdTipoFinanciamiento: null,
+            IdKardex: null,
             Solucion: null,
+            Abreviatura: null,
             IdViaAdministracion: null,
             DosisUnitaria: null,
             UnidadMedida: null,
             IdFrecuencia: null,
             DuracionTratamiento: null,
+            FrecuenciaPersonalizada: null,
+            Observaciones: null,
             Insumos: [],
         })
     }),
+    computed: {
+        ...mapState({
+            atencion: (state) => state.enfermeria.kardex.form.Atencion,
+        }),
+    },
     created() {
         this.fetchMeta();
     },
@@ -156,14 +218,19 @@ export default {
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
-                this.find(data.IdSeguimiento);
+                // this.find(data.IdSolucion);
+            } else {
+                //get route params
+                let params = this.$route.params;
+                this.form.IdKardex = params.id;
+                this.form.IdTipoFinanciamiento = this.atencion.IdTipoFinanciamiento;
             }
         },
         close() {
             this.clear();
             this.dialog = false;
         },
-        async submit() {
+        async onSubmit() {
             try {
                 if (
                     this.action === "delete" &&
@@ -172,17 +239,17 @@ export default {
                     return;
                 if (this.action === "create") {
                     let { data } = await this.form.post(this.apiUrl);
-                    this.$emit("event:success", data, this.action);
+                    this.$emit("event:success", this.action, data.data);
                 } else if (this.action === "delete") {
                     let { data } = await this.form.delete(
-                        `${this.apiUrl}/${this.form.IdSeguimiento}`
+                        `${this.apiUrl}/${this.form.IdSolucion}`
                     );
-                    this.$emit("event:success", data, this.action);
+                    this.$emit("event:success", this.action, this.form.data());
                 } else if (this.action === "edit") {
                     let { data } = await this.form.put(
-                        `${this.apiUrl}/${this.form.IdSeguimiento}`
+                        `${this.apiUrl}/${this.form.IdSolucion}`
                     );
-                    this.$emit("event:success", data, this.action);
+                    this.$emit("event:success", this.action, data.data);
                 }
                 this.$toast("success", "Operación realizada con éxito");
                 this.close();
@@ -225,6 +292,9 @@ export default {
             });
             this.focusDetail(index);
         },
+        rmInsumo(index) {
+            this.form.Insumos.splice(index, 1);
+        },
         clearInsumo(index) {
             this.form.Insumos[index].IdInsumo = null;
             this.form.Insumos[index].Insumo = null;
@@ -242,6 +312,21 @@ export default {
             const insRef = this.$refs[`cantRef${index}`];
             Array.isArray(insRef) ? insRef[0].focus() : insRef.focus();
         },
+        async handleInsumoReceta(item) {
+            this.form.Insumos.push({
+                IdInsumo: item.IdProducto,
+                Insumo: item.Nombre,
+                Precio: item.Precio,
+                Cantidad: item.Cantidad,
+                Unidad: item.UnidadMedida,
+            });
+        },
+        handlePrescripcion(value) {
+            this.form.Solucion = value;
+        },
+        clearPrescripcion() {
+            this.form.Solucion = null;
+        }
     }
 
 }

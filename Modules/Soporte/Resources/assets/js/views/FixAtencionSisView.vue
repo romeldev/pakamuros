@@ -1,8 +1,9 @@
 <template>
-    <v-card flat>
+    <v-card outlined class="ma-3">
         <v-card-title>
-            CORRIGE IDSIASIS NO ENCONTRADO
+            <v-icon class="mr-1">mdi-alert-octagon</v-icon>CORRIGE IDSIASIS NO ENCONTRADO
         </v-card-title>
+        <v-divider class="ma-0 mb-4"></v-divider>
         <v-card-text>
             <v-row>
                 <v-col cols="auto">

@@ -7,13 +7,14 @@
     >
         <v-card outlined>
             <v-card-title>
-                <v-icon left>{{icon}}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- IdCapitulo -->
@@ -55,7 +56,7 @@
                     <!-- CodigoCIE10 -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Codigo CIE10"
+                            label="Código CIE10"
                             v-model="form.CodigoCIE10"
                             hide-details="auto"
                             :error="form.errors.has('CodigoCIE10')"
@@ -65,7 +66,7 @@
                     <!-- CodigoSis -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Codigo SIS"
+                            label="Código SIS"
                             v-model="form.CodigoSis"
                             hide-details="auto"
                             :error="form.errors.has('CodigoSis')"
@@ -75,7 +76,7 @@
                     <!-- CodigoExportacion -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Codigo EXP"
+                            label="Código EXP"
                             v-model="form.CodigoExportacion"
                             hide-details="auto"
                             :error="form.errors.has('CodigoExportacion')"
@@ -117,7 +118,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- EsActivo -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="4">
                         <v-checkbox dense outlined
                             label="Habilitado"
                             v-model="form.EsActivo"
@@ -127,7 +128,7 @@
                         ></v-checkbox>
                     </v-col>
                     <!-- Restriccion -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="4">
                         <v-checkbox dense outlined
                             label="Restricciones"
                             v-model="form.Restriccion"
@@ -154,7 +155,7 @@
                                         ></v-select>
                                     </v-col>
                                     <!-- EdadMinDias -->
-                                    <v-col cols="12" sm="4">
+                                    <v-col cols="6" sm="4">
                                         <v-text-field dense outlined
                                             type="number"
                                             label="Edad mínima"
@@ -165,7 +166,7 @@
                                         ></v-text-field>
                                     </v-col>
                                     <!-- EdadMaxDias -->
-                                    <v-col cols="12" sm="4">
+                                    <v-col cols="6" sm="4">
                                         <v-text-field dense outlined
                                             type="number"
                                             label="Edad máxima"
@@ -217,26 +218,26 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Remover
+                    Eliminar
                 </v-btn>
             </v-card-actions>
         </v-card>

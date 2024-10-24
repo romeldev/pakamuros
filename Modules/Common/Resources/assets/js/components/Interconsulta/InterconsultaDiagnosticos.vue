@@ -43,7 +43,7 @@
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="removeItem(item, index )" icon small>
-                        <v-icon small>mdi-delete</v-icon>
+                        <v-icon small color="red">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>

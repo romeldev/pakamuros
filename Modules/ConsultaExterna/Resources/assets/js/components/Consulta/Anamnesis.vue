@@ -8,7 +8,7 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <v-textarea dense outlined rows="2"
+                    <v-textarea dense outlined rows="2" clearable
                         label="Motivo de consulta"
                         v-model="form.Anamnesis.MotivoConsulta"
                         hide-details="auto"
@@ -18,7 +18,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense outlined rows="1"
+                    <v-textarea dense outlined rows="1" clearable
                         label="Tiempo de enfermedad"
                         v-model="form.Anamnesis.TiempoEnfermedad"
                         hide-details="auto"
@@ -28,7 +28,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense outlined rows="3"
+                    <v-textarea dense outlined rows="3" clearable
                         label="Relato"
                         v-model="form.Anamnesis.Relato"
                         hide-details="auto"

@@ -10,7 +10,7 @@
                 <v-col cols="12" sm="6">
                     <v-row>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" clearable
                                 label="Quirúrgicos"
                                 v-model="form.Antecedentes.Quirurgicos"
                                 hide-details="auto"
@@ -20,7 +20,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" clearable
                                 label="Patológicos"
                                 v-model="form.Antecedentes.Patologicos"
                                 hide-details="auto"
@@ -30,7 +30,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" clearable
                                 label="Obstétricos"
                                 v-model="form.Antecedentes.Obstetricos"
                                 hide-details="auto"
@@ -44,7 +44,7 @@
                 <v-col cols="12" sm="6">
                     <v-row>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" clearable
                                 label="Alergicos"
                                 v-model="form.Antecedentes.Alergicos"
                                 hide-details="auto"
@@ -54,7 +54,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" clearable
                                 label="Familiares"
                                 v-model="form.Antecedentes.Familiares"
                                 hide-details="auto"
@@ -64,7 +64,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" clearable
                                 label="Antecedentes.Otros"
                                 v-model="form.Antecedentes.Otros"
                                 hide-details="auto"

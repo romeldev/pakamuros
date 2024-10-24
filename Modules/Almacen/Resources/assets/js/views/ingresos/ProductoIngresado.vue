@@ -1,11 +1,10 @@
 <template>
   <v-card elevation="0">
     <v-card-title>
-      <c-basic-filters iconTag="gif-cita" textTag="PRODUCTOS INGRESADOS A INVENTARIO DESDE ALMACÉN PRINCIPAL"
+      <c-basic-filters
         :form.sync="filters"
         :resource="apiResource"
         :dateFilters="false"
-        :excel='false'
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
       >
         <template v-slot:title

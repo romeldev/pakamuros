@@ -33,6 +33,7 @@ export default {
 
             Diagnosticos: new Array(),
             Seguimientos: new Array(),
+            Soluciones: new Array(),
             Atencion: new Object(),
             Paciente: new Object(),
             Estancia: new Object(),

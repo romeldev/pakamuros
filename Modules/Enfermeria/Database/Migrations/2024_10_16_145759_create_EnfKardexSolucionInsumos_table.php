@@ -14,10 +14,11 @@ class CreateEnfKardexSolucionInsumosTable extends Migration
     public function up()
     {
         Schema::create('EnfKardexSolucionInsumos', function (Blueprint $table) {
-            $table->id('IdItem');
+            $table->id('IdSolucionInsumo');
             $table->foreignId('IdSolucion')->references('IdSolucion')->on('EnfKardexSoluciones');
             $table->unsignedBigInteger('IdInsumo');
             $table->float('Cantidad');
+            $table->string('Unidad');
             $table->float('Precio');
             $table->float('Total');
         });

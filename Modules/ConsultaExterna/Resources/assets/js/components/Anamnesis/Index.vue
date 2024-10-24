@@ -11,7 +11,7 @@
                     <v-textarea dense outlined rows="2"
                         label="Motivo de consulta"
                         v-model="form.MotivoConsulta"
-                        hide-details="auto"
+                        hide-details="auto" clearable
                         :error="form.errors.has('MotivoConsulta')"
                         :error-messages="form.errors.get('MotivoConsulta')"
                     ></v-textarea>
@@ -20,7 +20,7 @@
                     <v-textarea dense outlined rows="1"
                         label="Tiempo de enfermedad"
                         v-model="form.TiempoEnfermedad"
-                        hide-details="auto"
+                        hide-details="auto" clearable
                         :error="form.errors.has('TiempoEnfermedad')"
                         :error-messages="form.errors.get('TiempoEnfermedad')"
                     ></v-textarea>
@@ -29,7 +29,7 @@
                     <v-textarea dense outlined rows="2"
                         label="Relato"
                         v-model="form.Relato"
-                        hide-details="auto"
+                        hide-details="auto" clearable
                         :error="form.errors.has('Relato')"
                         :error-messages="form.errors.get('Relato')"
                     ></v-textarea>

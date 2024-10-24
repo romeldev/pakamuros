@@ -1,6 +1,6 @@
 <template>
     <v-row dense>
-        <v-col cols="4">
+        <v-col cols="3">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>mdi-chart-line-variant</v-icon>
@@ -44,7 +44,7 @@
                 </v-list>
             </v-card>
         </v-col>
-        <v-col cols="8">
+        <v-col cols="9">
             <v-row dense>
                 <v-col cols="12">
                     <v-bottom-navigation dense v-model="btnNav" color="primary">

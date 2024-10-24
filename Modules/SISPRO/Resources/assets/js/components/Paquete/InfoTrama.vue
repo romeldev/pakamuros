@@ -5,11 +5,12 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-card outlined v-if="trama">
                     <v-card-subtitle class="d-flex py-2">
                         <b>PAQUETE - {{ trama.nombre }}</b>
@@ -26,12 +27,12 @@
                                         Registros: {{ trama.cantidad_ate }}
                                     </v-col>
                                     <v-col cols="12">
-                                        
+
                                         Observados: {{ trama.cantidad_observado }}
                                         <v-icon small color="error" v-if="trama.cantidad_observado>0">mdi-close</v-icon>
                                     </v-col>
                                     <v-col cols="12">
-                                        
+
                                         Consolidados: {{ trama.cantidad_exito }}
                                         <v-icon small color="success" v-if="trama.cantidad_exito>0">mdi-check</v-icon>
                                     </v-col>

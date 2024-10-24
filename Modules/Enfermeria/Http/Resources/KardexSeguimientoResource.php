@@ -15,14 +15,15 @@ class KardexSeguimientoResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdSeguimiento' => $this->IdSeguimiento,
-            'IdKardex'      => $this->IdKardex,
-            'IdEmpleado'    => $this->IdEmpleado,
-            'Empleado'      => $this->Empleado->ApellidosNombres,
-            'Dieta'         => $this->Dieta,
-            'FechaApertura' => $this->FechaApertura,
-            'FechaCierre'   => $this->FechaCierre,
-            'FechaRegistro' => $this->FechaRegistro,
+            'IdSeguimiento'                 => $this->IdSeguimiento,
+            'IdKardex'                      => $this->IdKardex,
+            'IdEmpleado'                    => $this->IdEmpleado,
+            'Empleado'                      => $this->Empleado->ApellidosNombres,
+            'Dieta'                         => $this->Dieta,
+            'FechaApertura'                 => $this->FechaApertura,
+            'FechaCierre'                   => $this->FechaCierre,
+            'FechaRegistro'                 => $this->FechaRegistro,
+            'SolucionAdministraciones'      => KardexSolucionAdministracionResource::collection($this->SolucionAdministraciones),
         ];
     }
 }

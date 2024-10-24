@@ -4,12 +4,12 @@
 
         <v-card-subtitle class="py-2">
             <v-icon left>mdi-information</v-icon>
-            <span>ATENCION</span>
+            <span>ATENCIÓN</span>
         </v-card-subtitle>
         <v-row class="m-2">
             <!-- Fecha -->
             <v-col cols="12" sm="6">
-                <v-text-field dense outlined
+                <v-text-field dense outlined clearable
                     type="datetime-local"
                     label="Fecha"
                     v-model="form.Fecha"
@@ -21,8 +21,8 @@
             </v-col>
             <!-- IdMedico -->
             <v-col cols="12" sm="6">
-                <v-text-field dense outlined
-                    :label="`Medico ${this.form.IdMedico || ''}`"
+                <v-text-field dense outlined clearable
+                    :label="`Profesional de la Salud ${this.form.IdMedico || ''}`"
                     :value="form.Medico"
                     hide-details="auto"
                     :error="form.errors.has('IdMedico')"
@@ -40,7 +40,7 @@
         <!-- Subjetivo -->
         <v-row class="m-2" v-if="esEvolucionCero==false">
             <v-col cols="12">
-                <v-textarea dense rows="2" outlined
+                <v-textarea dense rows="2" outlined clearable
                     v-model="form.Subjetivo"
                     label="Subjetivo*"
                     hide-details="auto"
@@ -60,7 +60,7 @@
                 <!-- Motivo -->
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="2"
+                        rows="2" clearable
                         label="Motivo de consulta"
                         v-model="form.Motivo"
                         hide-details="auto"
@@ -71,8 +71,8 @@
                 <!-- TiempoEnfermedad -->
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="2"
-                        label="Tiempo de efermedad"
+                        rows="2" clearable
+                        label="Tiempo de enfermedad"
                         v-model="form.TiempoEnfermedad"
                         hide-details="auto"
                         :error="form.errors.has('TiempoEnfermedad')"
@@ -82,7 +82,7 @@
                 <!-- Relato -->
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="2"
+                        rows="2" clearable
                         label="Relato"
                         v-model="form.Relato"
                         hide-details="auto"
@@ -93,7 +93,7 @@
                 <!-- Antecedentes -->
                 <v-col cols="12" sm="6">
                     <v-textarea dense outlined
-                        rows="2"
+                        rows="2" clearable
                         label="Antecedentes"
                         v-model="form.Antecedentes"
                         hide-details="auto"
@@ -104,7 +104,7 @@
                 <!-- Rams -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Rams"
+                        label="Rams" clearable
                         v-model="form.Rams"
                         hide-details="auto"
                         :error="form.errors.has('Rams')"
@@ -114,7 +114,7 @@
                 <!-- Transfusiones -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Transfusiones"
+                        label="Transfusiones" clearable
                         v-model="form.Transfusiones"
                         hide-details="auto"
                         :error="form.errors.has('Transfusiones')"
@@ -128,7 +128,7 @@
         <v-divider class="my-0"></v-divider>
         <v-card-subtitle>
             <v-icon left>mdi-human</v-icon>
-            <span>EXAMEN FISICO</span>
+            <span>EXAMEN FÍSICO</span>
         </v-card-subtitle>
         <v-row class="mx-2">
             <v-col cols="12">
@@ -145,8 +145,8 @@
                 <!-- Apreciacion -->
                 <v-col cols="12">
                     <v-textarea dense outlined
-                        rows="2"
-                        label="Apreciacion"
+                        rows="2" clearable
+                        label="Apreciación"
                         v-model="form.Apreciacion"
                         hide-details="auto"
                         :error="form.errors.has('Apreciacion')"
@@ -162,7 +162,7 @@
             <v-btn
                 v-if="form.IdEvolucion != evolucionCero.IdEvolucion"
                 @click="printEvolucion()"
-                title="Imprimir evolucion"
+                title="Imprimir evolución"
                 class="info"
             >
                 <v-icon left>mdi-file-eye-outline</v-icon>

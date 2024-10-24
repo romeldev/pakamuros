@@ -5,16 +5,16 @@
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{ icon }}</v-icon>{{ title }}
                     <v-spacer></v-spacer>
-                    <v-btn color="primary" small rounded @click="getData()">
+                    <!-- <v-btn color="primary" small rounded @click="getData()">
                         <v-icon left>mdi-magnify</v-icon>
                         Buscar
-                    </v-btn>
+                    </v-btn> -->
                 </v-col>
             </v-row>
         </v-card-title>
         <v-card-text class="px-0 py-0">
             <v-row class="pa-3">
-                <v-col cols="12" sm="2">
+                <v-col cols="12" sm="4" md="3" >
                     <v-text-field outlined clearable dense type="date" label="Periodo"
                             @keyup.enter="getData()"
                             v-model="form.Fecha"
@@ -22,7 +22,7 @@
                         ></v-text-field>
                 </v-col>
 
-                <v-col cols="12" sm="3">
+                <v-col cols="12" sm="8" md="4" >
                     <v-autocomplete dense outlined clearable
                     label="Médico"
                     :items="medicos"
@@ -37,13 +37,16 @@
                 </v-autocomplete>
                 </v-col>
 
-                <v-col cols="12" sm="3">
+                <v-col cols="9" sm="10" md="3" >
                     <v-autocomplete outlined dense
                         :items="meta.especialidades"
                         label="Especialidad"
                         v-model="form.EspecialidadId"
                         @change="getData()"
                         hide-details="auto" clearable ></v-autocomplete>
+                </v-col>
+                <v-col cols="3" sm="2" md="2" class="text-left">
+                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
 
                 <!--v-col cols="12" sm="3">
@@ -53,7 +56,7 @@
                         :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                 </v-col-->
             </v-row>
-            <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+            <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
 
@@ -74,14 +77,34 @@
                 </template>
 
                 <template v-slot:[`item.action`]="{ item }">
-                    <v-btn
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+
+                        <v-list dense>
+                            <v-list-item @click="deleteCupo(item.Id)">
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+
+                    <!-- <v-btn
                         x-small
                         color="error"
                         dark
                         @click="deleteCupo(item.Id)"
                         >
                         Eliminar
-                    </v-btn>
+                    </v-btn> -->
                 </template>
 
             </v-data-table>
@@ -123,7 +146,7 @@ export default {
                 { text: "Hora Fin", value: "HoraFin" },
                 { text: "Ocupado Por", value: "Empleado" },
                 { text: "Fecha Registro", value: "FechaRegistro" },
-                { text: "Operación", value: "action", width: 100, align: "center" },
+                { text: "Acciones", value: "action", width: 100, align: "center" },
             ],
 
             items: [],

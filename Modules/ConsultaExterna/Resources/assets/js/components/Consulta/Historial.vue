@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable width="1000"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -10,7 +10,10 @@
                 <v-icon left>{{icon}}</v-icon>
                 <b class="mt-1">{{ title }}</b>
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <!-- <v-btn icon @click="close()">
+                    <v-icon color="red">mdi-close</v-icon>
+                </v-btn> -->
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
@@ -53,19 +56,19 @@ export default {
             dialog: false,
 
             headers: [
-                { text: '', value: 'actions', width: 60, align: 'center' },
+                { text: '', value: 'actions', width: 40, align: 'center' },
                 { text: 'CUENTA', value: 'IdCuenta' },
                 { text: 'FECHA', value: 'FechaHoraIngreso' },
                 { text: 'MÉDICO', value: 'MedicoIngreso' },
-                { text: 'SERVICIO', value: 'ServicioIngreso' },
+                { text: 'SERVICIO', value: 'ServicioIngreso', width: 100,},
                 { text: 'EDAD', value: 'Edad' },
                 { text: 'PRESION', value: 'Triaje.Presion' },
-                { text: 'TALLA', value: 'Triaje.Talla' },
-                { text: 'TEMP', value: 'Triaje.Temp' },
-                { text: 'PESO', value: 'Triaje.Peso' },
-                { text: 'PULSO', value: 'Triaje.Pulso' },
-                { text: 'FR', value: 'Triaje.Fr' },
-                { text: 'FC', value: 'Triaje.Fc' },
+                { text: 'TALLA', value: 'Triaje.Talla', width: 40, },
+                { text: 'TEMP', value: 'Triaje.Temp', width: 40, },
+                { text: 'PESO', value: 'Triaje.Peso', width: 40, },
+                { text: 'PULSO', value: 'Triaje.Pulso', width: 40, },
+                { text: 'FR', value: 'Triaje.Fr', width: 40, },
+                { text: 'FC', value: 'Triaje.Fc', width: 40, },
                 { text: 'OBS', value: 'Observacion' },
             ],
         }
@@ -88,7 +91,7 @@ export default {
         close() {
             this.dialog = false
         },
-        
+
         async getData() {
             try {
                 this.loading = true

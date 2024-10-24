@@ -3,30 +3,39 @@
 namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\RecetaVia;
 use App\User;
 
-class KardexSolucion extends ModelBase {
+class KardexSolucion extends ModelBase
+{
     protected $table = 'EnfKardexSoluciones';
     protected $primaryKey = 'IdSolucion';
     public $timestamps = false;
 
     protected $fillable = [
-        'IdSeguimiento',
+        'IdTipoSolucion',
+        'IdKardex',
+        'IdTipoFinanciamiento',
         'Solucion',
+        'Abreviatura',
         'IdViaAdministracion',
         'IdFrecuencia',
         'DosisUnitaria',
         'UnidadMedida',
         'DuracionTratamiento',
+        'FrecuenciaPersonalizada',
         // 'FechaRegistro',
         'IdEmpleado',
+        'Observaciones',
     ];
 
     protected $casts = [
-        'IdSeguimiento' => 'integer',
+        'IdTipoSolucion' => 'integer',
+        'IdTipoFinanciamiento' => 'integer',
+        'IdKardex' => 'integer',
         'IdViaAdministracion' => 'integer',
         'IdDosisRecetada' => 'integer',
         'IdFrecuencia' => 'integer',
@@ -34,9 +43,19 @@ class KardexSolucion extends ModelBase {
         'IdEmpleado' => 'integer',
     ];
 
-    public function seguimiento()
+    public function tipo()
     {
-        return $this->belongsTo(KardexSeguimiento::class, 'IdSeguimiento')->withDefault();
+        return $this->belongsTo(TipoSolucion::class, 'IdTipoSolucion')->withDefault();
+    }
+
+    public function tipoFinanciamiento()
+    {
+        return $this->belongsTo(TipoFinanciamiento::class, 'IdTipoFinanciamiento')->withDefault();
+    }
+
+    public function kardex()
+    {
+        return $this->belongsTo(Kardex::class, 'IdKardex')->withDefault();
     }
 
     public function via()
@@ -54,21 +73,46 @@ class KardexSolucion extends ModelBase {
         return $this->belongsTo(User::class, 'IdEmpleado')->withDefault();
     }
 
-    public function insumos(){
+    public function insumos()
+    {
         return $this->hasMany(KardexSolucionInsumo::class, 'IdSolucion');
+    }
+
+    public function administraciones()
+    {
+        return $this->hasMany(KardexSolucionAdministracion::class, 'IdSolucion');
     }
 
     public function saveData($data)
     {
         $exits = isset($this->IdSolucion);
-        $this->IdSeguimiento = $data['IdSeguimiento'];
+        $this->IdTipoSolucion = $data['IdTipoSolucion'];
+        $this->IdKardex = $data['IdKardex'];
+        $this->IdTipoFinanciamiento = $data['IdTipoFinanciamiento'];
         $this->Solucion = $data['Solucion'];
+        $this->Abreviatura = $data['Abreviatura'];
         $this->IdViaAdministracion = $data['IdViaAdministracion'];
         $this->DosisUnitaria = $data['DosisUnitaria'];
-        $this->UnidadMedida = $data['UnidadMedida'];
+        $this->UnidadMedida = strtoupper($data['UnidadMedida']);
         $this->IdFrecuencia = $data['IdFrecuencia'];
         $this->DuracionTratamiento = $data['DuracionTratamiento'];
+        $this->FrecuenciaPersonalizada = $data['FrecuenciaPersonalizada'] ?? null;
         $this->IdEmpleado = $data['IdEmpleado'] ?? auth()->user()->IdEmpleado;
+        $this->Observaciones = $data['Observaciones'] ?? null;
+        $this->save();
+        //detalles
+        $insumos = collect($data['Insumos']);
+        //eliminados
+        $insumosActuales = $this->insumos->pluck('IdSolucionInsumo');
+        $insumosEliminar = $insumosActuales->diff($insumos->pluck('IdSolucionInsumo'));
+        KardexSolucionInsumo::whereIn('IdSolucionInsumo', $insumosEliminar)->delete();
+        //guardar o actualizar
+        $insumos->each(function ($insumo) {
+            $item = isset($insumo['IdSolucionInsumo']) ? KardexSolucionInsumo::find($insumo['IdSolucionInsumo']) : new KardexSolucionInsumo();
+            $insumo['IdSolucion'] = $this->IdSolucion;
+            $item->saveData($insumo);
+            return $item;
+        });
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
         return $this;
@@ -76,7 +120,7 @@ class KardexSolucion extends ModelBase {
 
     public function deleteData()
     {
+        $this->insumos()->delete();
         return $this->delete();
     }
 }
-

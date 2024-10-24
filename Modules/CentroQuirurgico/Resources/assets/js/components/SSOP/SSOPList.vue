@@ -1,31 +1,29 @@
 <template>
-    <v-card elevation="0">
+    <v-card elevation="0" class="py-2">
         <v-card-title>
-            <c-basic-filters iconTag="gif-cita" textTag="SOLICITUD SALA DE OPERACIÓN" :form.sync="filters"
-                :resource="apiResource" :pdf="false" :excel="false" create @clicked="getData()"
-                @crudClicked="$emit('click:crud', {})">
-                <template v-slot:title> SOLICITUD SALA DE OPERACION </template>
+            <c-basic-filters :form.sync="filters" :resource="apiResource" :pdf="false" :excel="false" create
+                @clicked="getData()" @crudClicked="$emit('click:crud', {})">
+                <template v-slot:title> Solicitud Sala de Operación </template>
                 <template slot="filters">
-                    <div class="col-md-4 col-lg-2">
+                    <v-col cols="12" sm="4">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
                             v-on:keyup.enter="$refs.mdlPacienteRef.openModal()"></v-text-field>
-                    </div>
-                    <div class="col-md-4 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" sm="4">
                         <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
                             v-model="filters.user_id" label="Especialista"></v-autocomplete>
-                    </div>
-                    <div class="col-md-4 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" sm="4">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
-                            v-model="filters.srv_origen_id" label="Servicio Origen"></v-autocomplete>
-                    </div>
+                            v-model="filters.srv_origen_id" label="Consultorio Origen"></v-autocomplete>
+                    </v-col>
                 </template>
             </c-basic-filters>
         </v-card-title>
-        <v-card-text>
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters"
-                ref="seleccionfiltersref">
+        <v-card-text class="pa-0">
+            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
                 <template slot="paciente_text" slot-scope="{ item }">
                     {{ item.paciente_text | capitalize }}
                 </template>
@@ -51,37 +49,34 @@
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
-                                ACCIONES
-                                <v-icon right>
-                                    mdi-arrow-down-drop-circle-outline
-                                </v-icon></v-btn>
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" icon small>
+                                <v-icon small>mdi-cog</v-icon></v-btn>
                         </template>
                         <v-list dense>
                             <v-list-item v-if="barItem('SalaOp', 'Modificar')"
                                 @click="$emit('click:crud', { action: 'edit', item: item })">
-                                <v-list-item-title class="primary--text">
-                                    <v-icon left x-small color="primary"> mdi-pencil </v-icon>
-                                    EDITAR
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="print(item)">
-                                <v-list-item-title class="success--text">
-                                    <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                    GENERAR SOLICITUD
+                                <v-list-item-title class="warning--text">
+                                    <v-icon small class="warning--text" left>mdi-file-account</v-icon>
+                                    Solicitud
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="print(item, 'consentimiento')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon left x-small color="primary"> mdi-printer </v-icon>
-                                    GENERAR CONSENTIMIENTO
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Consentimiento
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="barItem('SalaOp', 'Eliminar')"
                                 @click="$emit('click:crud', { action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
-                                    <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
-                                    ELIMINAR
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -127,10 +122,10 @@ export default {
         this.headers = [
             { text: "N° Cuenta", value: "IdCuentaAtencion", },
             { text: "Paciente", value: "paciente_text", },
-            { text: "Serv.Origen", value: "servicio_text", },
+            { text: "Consultorio Origen", value: "servicio_text", },
             { text: "Tipo", value: "tipoSolicitud", },
-            { text: "Cirujano", value: "especialista_text", },
-            { text: "F.Cirugía", value: "fecha_estimada_qx", },
+            { text: "Profesional de la Salud", value: "especialista_text", },
+            { text: "F. Cirugía", value: "fecha_estimada_qx", },
             { text: "Reg.", value: "created_at", },
             // { text: "Estado", value: "estado", },
             { text: "", value: "actions", width: "5", },

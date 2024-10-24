@@ -9,14 +9,13 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" md="6">
-                    <v-autocomplete dense outlined label="ESPECIALIDAD MÉDICA" :items="especialidades"
-                        v-model="form.IdEspecialidadMed" hide-details="auto"
-                        :error="form.errors.has('IdEspecialidadMed')"
+                    <v-autocomplete dense outlined label="Servicio Médico" :items="especialidades" clearable
+                        v-model="form.IdEspecialidadMed" hide-details="auto" :error="form.errors.has('IdEspecialidadMed')"
                         :error-messages="form.errors.get('IdEspecialidadMed')" :readonly="readonly">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12" md="6">
-                    <v-autocomplete dense outlined label="ESPECIALIDAD QUIRÚRGICA" :items="especialidades"
+                    <v-autocomplete dense outlined label="Servicio Quirúrjico" :items="especialidades" clearable
                         v-model="form.IdEspecialidadQX" hide-details="auto" :error="form.errors.has('IdEspecialidadQX')"
                         :error-messages="form.errors.get('IdEspecialidadQX')" :readonly="readonly">
                     </v-autocomplete>
@@ -31,9 +30,9 @@
                 <v-col cols="12" md="6">
                     <VSelectPaginate outlined v-model="form.Procedimiento" ref="procedimiento" :readonly="readonly"
                         @click:item="handleProcedimiento($event)" @click:clear="clearProcedimiento()"
-                        label="CIRUGÍA PROPUESTA" api="/cqx/common" service="servicios"
-                        :search="isNull(form.IdProcedimiento)" :errors="form.errors.get('IdProcedimiento')" />
-                    <!-- <ErrorsMsg :errors="form.errors.get('IdProcedimiento')" /> -->
+                        label="Cirugía Propuesta" api="/cqx/common" service="servicios"
+                        :search="isNull(form.IdProcedimiento)" />
+                    <ErrorsMsg :errors="form.errors.get('IdProcedimiento')" />
                 </v-col>
             </v-row>
         </v-card-text>

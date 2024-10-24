@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 Route::prefix('enfermeria')->group(function() {
 
     Route::get('common', 'CommonController@index');
@@ -65,6 +67,8 @@ Route::prefix('enfermeria')->group(function() {
 
     Route::apiResource('kardex', 'KardexController')->parameters(['kardex' => 'kardex']);
     Route::apiResource('kardex/seguimiento', 'KardexSeguimientoController')->parameters(['seguimiento' => 'seguimiento']);
+    Route::apiResource('kardex/seguimiento/solucion', 'KardexSolucionController')->parameters(['solucion' => 'solucion']);
+    Route::apiResource('kardex/seguimiento/solucion/administracion', 'KardexSolucionAdminController')->parameters(['administracion' => 'administracion']);
 
 
     Route::get('grafica-sv', 'EnfermeriaController@graficaSv');

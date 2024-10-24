@@ -53,7 +53,7 @@
                         ">mdi-eye</v-icon>
                 </template>
                 <template v-slot:item.actions="{ item }">
-                    <v-btn x-small outlined color="green darken-1" class="mr-2" @click="editItem(item)">Editar</v-btn>
+                    <v-btn x-small outlined color="green darken-1" class="mr-2" @click="editItem(item)">Actualizar</v-btn>
                 </template>
                 <template v-slot:no-data>
                     <v-btn color="primary" @click="initialize()"> Reset </v-btn>

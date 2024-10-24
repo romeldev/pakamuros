@@ -8,37 +8,16 @@
     <title></title>
 </head>
 
-@php
-($headerPage = \App\Helpers\PDFHelper::getDatosEncabezadoPdf());
-$datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
-        $getValue = function($codigo) use($datosGenerales) {
-            return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
-        };
-
-        $nombre =  $getValue('NOMBRE');
-        $ruc =  $getValue('RUC_EESS');
-        $direccion =  $getValue('DIRECCION');
-        $telefono =  $getValue('TELEFONO');
-        $logoHospital = logoHospital('base64');
-
-@endphp
-
 <body>
     <header>
         <table width="100%">
             <tr>
                 <td width="10%" rowspan="3">
-                    {{-- <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 60px; height: 60px;"> --}}
-                    <img src="{{ $logoHospital }}" alt="" style="width: 160px; height: 60px;">
-
+                    <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 60px; height: 60px;">
                 </td>
                 <td width="90%">
                     <div class="col-12 header title" style="float: center;">
-                        {{-- HOSPITAL GENERAL DE JAÉN --}}
-                        <strong class="title">{{ $headerPage->nombre_establecimiento }}</strong> <br>
-                        <span class="">RUC: {{ $headerPage->ruc }}</span> <br>
-                        {{-- <span class="">{{ $headerPage->direccion }}</span> <br> --}}
-                        <span class="single-line;" style="white-space: nowrap;  margin-left: -55px;">{{ $headerPage->direccion }}</span> <br>
+                        HOSPITAL GENERAL DE JAÉN
                     </div>
                 </td>
             </tr>

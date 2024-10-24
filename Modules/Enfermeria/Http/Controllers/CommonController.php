@@ -28,6 +28,7 @@ use Modules\Enfermeria\Http\Resources\EstanciaResource;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\GradoDependencia;
+use Modules\Enfermeria\Models\TipoSolucion;
 
 class CommonController extends Controller
 {
@@ -236,43 +237,95 @@ class CommonController extends Controller
         return response()->json(EstanciaResource::collection($rows));
     }
 
-    private function crudKardexControl(){
+    private function crudKardexControl()
+    {
         $meta['dependencias'] = GradoDependencia::DisplaySelect();
         return response()->json($meta);
     }
 
-    private function metaKardexSoluciones(){
+    private function metaKardexSoluciones()
+    {
         $meta['vias'] = RecetaVia::DisplaySelect();
         $meta['dosis'] = RecetaDosis::DisplaySelect();
         $meta['frecuencias'] = RecetaFrecuencia::DisplaySelect();
+        $meta['tipos'] = TipoSolucion::DisplaySelect();
         return response()->json($meta);
     }
 
-    private function getMedicamento($request){
+    private function getMedicamento($request)
+    {
         $validator = Validator::make($request->all(), [
             'IdTipoFinanciamiento' => 'required|integer',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = CatalogoBienInsumo::query()
-        ->when($request->search, function($query, $search) {
-            if(is_numeric($search)){
-                return $query->where('Codigo', $search);
-            }else {
-                return $query->where('Nombre', 'like', "{$search}%");
-            }
-        })
-        // ->whereHas('Precios', function($query) use($request) {
-        //     return $query->where('Activo', true)
-        //         ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
-        // })
-        ->with(['Precios' => function($query) use($request) {
-            return $query->where('Activo', true)
-                ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
-        }])
-        ->orderBy('Nombre')
-        ->paginate($request->itemsPerPage?? 10);
+            ->when($request->search, function ($query, $search) {
+                if (is_numeric($search)) {
+                    return $query->where('Codigo', $search);
+                } else {
+                    return $query->where('Nombre', 'like', "{$search}%");
+                }
+            })
+            ->with(['Precios' => function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            }])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
 
         return CatalogoMedicamentoResource::collection($data);
+    }
+
+    private function getMetaKardexPrescripciones($request)
+    {
+        $validator = Validator::make($request->all(), ['IdAtencion' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $records = \App\SIGH\Models\Common\Evolucion::query()
+            ->with(['Atencion', 'Servicio'])
+            ->where('IdAtencion', $request->IdAtencion)
+            ->whereNotNull('Prescripcion')
+            ->orderBy('Fecha', 'desc')
+            ->get()->transform(function ($item) {
+                return [
+                    'Fecha' => $item->Fecha->format('d-m-Y H:i:s'),
+                    'Prescripcion' => $item->PrescripcionItems,
+                    'IdCuenta' => $item->Atencion->IdCuentaAtencion,
+                    'Servicio' => $item->Servicio->Nombre,
+                ];
+            });
+        return response()->json($records);
+    }
+
+    private function getMetaKardexRecetas($request)
+    {
+        $validator = Validator::make($request->all(), ['IdAtencion' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $closure = function ($query) {
+            return $query->where('TipoProducto', 0);
+        };
+        $records = \App\SIGH\Models\Common\RecetaFarm::query()
+            ->whereHas('Detalles', function ($query) use ($closure) {
+                $query->whereHas('Item', $closure);
+            })
+            ->with([
+                'Servicio',
+                'Detalles' => function ($query) use ($closure) {
+                    $query->whereHas('Item', $closure)
+                        ->with(['Item', 'Via']);
+                }
+            ])
+            ->where('IdAtencion', $request->IdAtencion)
+            ->orderBy('FechaReceta', 'desc')
+            ->get();
+
+        return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaRecetaResource::collection($records));
+    }
+
+    private function metaKardexSolucionAdministracion()
+    {
+        $meta['turnos'] = \Modules\Enfermeria\Models\Turno::DisplaySelect();
+        $meta['estados'] = \Modules\Enfermeria\Models\EstadoAdministracion::DisplaySelect();
+        return response()->json($meta);
     }
 }
