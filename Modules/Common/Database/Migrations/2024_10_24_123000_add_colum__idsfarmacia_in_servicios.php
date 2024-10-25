@@ -13,8 +13,8 @@ class AddColumIdsfarmaciaInServicios extends Migration
      */
     public function up()
     {
-        Schema::connection('sgh')->table('servicios', function (Blueprint $table) {
-            //
+        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
+            $table->string('IdsFarmacia')->nullable();
         });
     }
 
@@ -25,8 +25,8 @@ class AddColumIdsfarmaciaInServicios extends Migration
      */
     public function down()
     {
-        Schema::connection('sgh')->table('servicios', function (Blueprint $table) {
-            //
+        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
+            $table->dropColumn('IdsFarmacia');
         });
     }
 }

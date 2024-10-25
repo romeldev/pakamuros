@@ -8,6 +8,7 @@
                 <BuscadorServMed class="ml-3"
                     :TienePaquetes="true"
                     :IdFarmacia="IdFarmacia"
+                    :IdServicio="IdServicio"
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
@@ -20,6 +21,7 @@
                     ref="SelectorPaqueteFarmacia"
                     :IdPuntoCarga="5"
                     :IdFarmacia="8"
+                    :IdServicio="IdServicio"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     :diagnosticos="diagnosticos"
                     @click:select="handleSelectPack"
@@ -326,6 +328,7 @@ export default {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdFarmacia: { type: Number },
+        IdServicio: { type: Number },
     },
 
     data() {

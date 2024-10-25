@@ -29,6 +29,7 @@
 
                         </template>
                     </v-text-field>
+                    <error-message class="ml-2 mt-1" :message="this.form.errors.get('message')"></error-message>
                 </v-card-title>
 
                 <v-card-text class="pa-0">
@@ -101,6 +102,7 @@ export default {
         IdPuntoCarga: { type: Number, default: null },
         IdTipoFinanciamiento: { type: Number },
         IdFarmacia: { type: Number },
+        IdServicio: { type: Number },
         title: { type: String, default: 'Producto' },
         hideStockZero: { type: Boolean, default: false },
     },
@@ -248,6 +250,7 @@ export default {
                     IdTipoFinanciamiento: this.IdTipoFinanciamiento,
                     hideStockZero: this.hideStockZero,
                     IdFarmacia: this.IdFarmacia,
+                    IdServicio: this.IdServicio,
                 }
 
                 const { data } = await this.form.get(url, { params })

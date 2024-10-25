@@ -25,6 +25,7 @@
 
             :IdFarmacia="IdFarmacia"
             :enablePrescriptor="enablePrescriptor"
+            :IdServicio="IdServicio"
         />
     </div>
 </template>

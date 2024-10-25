@@ -89,6 +89,7 @@ use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
+use App\SIGH\Models\Farmacia\Almacen;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Facturacion\Models\CatalogoServicioSeccion;
@@ -199,6 +200,7 @@ class CommonController extends Controller
                 'Descripcion' => $item->Descripcion,
             ];
         });
+        $data['farmacias'] = Almacen::where('idTipoLocales','F')->displaySelect();
 
         return response()->json(['data' => $data]);
     }
