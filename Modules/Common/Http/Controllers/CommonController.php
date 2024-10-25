@@ -200,7 +200,7 @@ class CommonController extends Controller
                 'Descripcion' => $item->Descripcion,
             ];
         });
-        $data['farmacias'] = Almacen::where('idTipoLocales','F')->displaySelect();
+        $data['farmacias'] = Almacen::where('esFarmacia','1')->displaySelect();
 
         return response()->json(['data' => $data]);
     }

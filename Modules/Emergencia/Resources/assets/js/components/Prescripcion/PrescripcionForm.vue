@@ -52,6 +52,15 @@
                     </v-list-item>
                 </v-list>
             </v-menu>
+            <v-btn
+                @click="printPrescripcion()"
+                title="Imprimir prescripcion"
+                class="info ml-2"
+                x-small
+            >
+                <v-icon left>mdi-file-eye-outline</v-icon>
+                Pescripción
+            </v-btn>
         </v-card-subtitle>
         <v-card-text>
             <v-row>
@@ -207,6 +216,10 @@ export default {
 
         handleBlur() {
             this.isTextareaActive = false
+        },
+
+        printPrescripcion(tipo='evolucion') {
+            window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporte-prescripcion`, '_blank')
         },
     }
 }

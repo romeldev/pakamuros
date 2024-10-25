@@ -128,6 +128,8 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
 
     Route::get('/evoluciones/{evolucion}/reporteEnfermedad', 'EvolucionController@reporteEnfermedad');
 
+    Route::get('/evoluciones/{evolucion}/reporte-prescripcion', 'EvolucionController@reportePrescripcion');
+
     // Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 
     Route::apiResource('/evolucion-dietas', 'EvolucionDietaController')->parameters([
