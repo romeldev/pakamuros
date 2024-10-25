@@ -14,7 +14,7 @@
                 <v-row>
                     <v-col cols="12">
                         <v-text-field dense outlined
-                            type="month"
+                            type="month" clearable
                             label="Periodo"
                             v-model="form.Periodo"
                             hide-details="auto"
@@ -24,7 +24,7 @@
                     </v-col>
                     <v-col cols="12">
                         <v-text-field dense outlined
-                            type="number"
+                            type="number" clearable
                             label="Correlativo"
                             v-model="form.Correlativo"
                             hide-details="auto"

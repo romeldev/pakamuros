@@ -1,11 +1,11 @@
 <template>
-    <v-card class="py-3">
-        <v-card-subtitle class="pa-0">
+    <v-card>
+        <v-card-subtitle>
             <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Asignación de HC" @click:create="$emit('click:crud')"
                 @click:search="$refs.dataTable.getRecords()" crud>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable apiResource="/archivoclinico/archivero" ref="dataTable" :headers="headers" autoSearch>
                 <template slot="empleado" slot-scope="{ item }">
                     {{ item.empleado | capitalize}}

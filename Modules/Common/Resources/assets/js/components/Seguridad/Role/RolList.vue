@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
-        <v-card-title class="d-flex py-2">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3"
+            <b>{{ title }}</b>
+            <v-btn small color="primary" class="ml-1"
                 icon
                 @click="clickCrud()"
                 title="Nuevo rol"
@@ -16,9 +16,9 @@
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
 
-        <v-card-text class="pa-0">
-            <v-row class="pa-3">
-                <v-col cols="12" sm="4">
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="10" sm="6" md="6">
                     <v-text-field dense outlined
                     type="search" clearable
                     label="Buscar Rol"
@@ -29,54 +29,76 @@
                     @search="getData()"
                 ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="8" class="text-left">
+                <v-col cols="2" sm="2" md="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
-            </v-row>
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-            >
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                            >
-                                 <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
+                <v-col cols="12" sm="12" md="12" class="mb-2">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        :loading="loading"
+                        class="mt-2 elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list class="py-0" dense>
+                                    <v-list-item @click="clickCrud('show', item)">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item)" :disabled="item.IdRol===1 && $hasRol(1)==false">
+                                        <v-list-item-title class="success--text" >
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item)" v-if="item.IdRol!==1">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
                         </template>
-                        <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item)">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)" :disabled="item.IdRol===1 && $hasRol(1)==false">
-                                <v-list-item-title class="success--text" >
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)" v-if="item.IdRol!==1">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
-                </template>
-            </v-data-table>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
         </v-card-text>
-        <v-card-actions>
+
+
+        <!-- <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -92,7 +114,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 

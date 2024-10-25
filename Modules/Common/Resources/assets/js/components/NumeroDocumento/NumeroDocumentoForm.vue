@@ -48,7 +48,7 @@
                         <v-text-field dense outlined
                             label="N° de Serie"
                             v-model="form.NroSerie"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('NroSerie')"
                             :error-messages="form.errors.get('NroSerie')"
                             :loading="loadingMeta"
@@ -60,7 +60,7 @@
                         <v-text-field dense outlined
                             label="N° de Documento"
                             v-model="form.NroDocumento"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('NroDocumento')"
                             :error-messages="form.errors.get('NroDocumento')"
                             :loading="loadingMeta"
@@ -73,7 +73,7 @@
                         <v-text-field dense outlined
                             label="N° de Documento Inicial"
                             v-model="form.NroDocumentoInicial"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('NroDocumentoInicial')"
                             :error-messages="form.errors.get('NroDocumentoInicial')"
                             :loading="loadingMeta"
@@ -85,7 +85,7 @@
                         <v-text-field dense outlined
                             label="N° de Documento Final"
                             v-model="form.NroDocumentoFinal"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('NroDocumentoFinal')"
                             :error-messages="form.errors.get('NroDocumentoFinal')"
                             :loading="loadingMeta"

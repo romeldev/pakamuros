@@ -3,7 +3,6 @@
         <v-autocomplete dense outlined clearable
                     label="Médico"
                     :items="medicos"
-                    placeholder="Médico"
                     v-model="medicoId"
                     hide-details="auto"
                     class="input-prepend"
@@ -44,7 +43,7 @@ export default {
                     this.loading = false
                 }
             }
-            
+
         },
 
         medicoChange(){
@@ -52,7 +51,7 @@ export default {
                 this.medicos = []
             }
             this.$emit('selected',this.medicoId)
-            
+
         },
 
     }

@@ -116,7 +116,7 @@
                     <!-- Telefono -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Telefono" clearable
+                            label="Teléfono" clearable
                             v-model="form.Telefono"
                             hide-details="auto"
                             :error="form.errors.has('Telefono')"
@@ -136,10 +136,10 @@
                         ></v-text-field>
                     </v-col>
                     <!-- FechaNacimiento -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="4">
                         <v-text-field dense outlined
                             type="date" clearable
-                            label="F.Nacimiento"
+                            label="F. Nacimiento"
                             v-model="form.FechaNacimiento"
                             hide-details="auto"
                             :error="form.errors.has('FechaNacimiento')"
@@ -148,7 +148,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- IdTipoSexo -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="4">
                         <v-autocomplete dense outlined
                             :items="meta.tiposSexo"
                             label="Sexo" clearable
@@ -175,7 +175,7 @@
                     <v-col cols="12" sm="4">
                         <v-select dense outlined clearable
                             :items="meta.condicionesTrabajo"
-                            label="Condicion trabajo"
+                            label="Condición trabajo"
                             v-model="form.IdCondicionTrabajo"
                             hide-details="auto"
                             :error="form.errors.has('IdCondicionTrabajo')"

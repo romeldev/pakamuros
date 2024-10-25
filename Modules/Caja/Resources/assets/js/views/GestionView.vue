@@ -88,16 +88,16 @@
                         <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details
                             outlined dense clearable />
                     </v-col>
-                    <v-col cols="3" sm="6" md="3">
+                    <!-- <v-col cols="3" sm="6" md="3">
                         <v-btn color="primary" fab small @click="getData()" :loading="loading_submit">
                             <v-icon> mdi-magnify </v-icon>
                         </v-btn>
-                    </v-col>
+                    </v-col> -->
                     </v-row>
                 </template>
             </CDataFilter>
         </v-card-title>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CSimpleDataTable @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters.data()"
                 :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
 

@@ -1,6 +1,6 @@
 <template>
     <v-card >
-        <v-card-subtitle class="pa-3">
+        <v-card-subtitle>
             <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
@@ -23,16 +23,16 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="3" sm="3" md="2">
+                    <!-- <v-col cols="2" sm="2" md="2">
                         <v-btn fab small class="primary right" @click="getData()">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
-                    </v-col>
+                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions :filters="form"
                 @dblclick:row="ticket">
                 <template #Estado="{ item }">
@@ -70,15 +70,15 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: 'N° Cuenta', value: 'IdCuenta' },
+            { text: 'N° Cuenta', value: 'IdCuenta', align: 'center' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+            { text: 'N° Archivo', value: 'NroHistoriaClinica' , align: 'center'},
             { text: 'Diagnóstico', value: 'Diagnostico' },
             { text: 'Procedimiento', value: 'Procedimiento' },
-            { text: 'Tipo Riesgo', value: 'TipoRiesgo' },
-            { text: 'Estado', value: 'Estado' },
-            { text: 'Fecha', value: 'FechaCreacion' },
-            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem" },
+            { text: 'Tipo Riesgo', value: 'TipoRiesgo', align: 'center' },
+            { text: 'Estado', value: 'Estado', align: 'center' },
+            { text: 'Fecha', value: 'FechaCreacion', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem", align: 'center' },
         ],
     }),
     computed: {

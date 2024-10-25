@@ -31,7 +31,7 @@
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch :filters="form" queryActions>
                 <template #index="{ index }">
                     {{ index + 1 }}

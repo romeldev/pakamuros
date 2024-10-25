@@ -150,11 +150,11 @@ export default {
             }),
 
             headers: [
-                { text: 'Codigo', value: 'IdReceta' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: 'Codigo', value: 'IdReceta', align: 'center' },
+                { text: 'Fecha', value: 'Fecha', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 // { text: 'Punto', value: 'PuntoCarga' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             // items: [],

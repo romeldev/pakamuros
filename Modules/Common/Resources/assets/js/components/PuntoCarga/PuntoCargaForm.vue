@@ -18,11 +18,11 @@
         <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text class="pt-3" ref="form">
             <v-row>
-            <v-col cols="3" sm="3" md="3">
+            <v-col cols="4" sm="3" md="3">
                 <v-text-field
                 v-model="form.IdPuntoCarga"
                 type="number"
-                label="ID"
+                label="ID" clearable
                 hide-details="auto"
                 :error="form.errors.has('IdPuntoCarga')"
                 :error-messages="form.errors.get('IdPuntoCarga')"
@@ -33,24 +33,24 @@
                 </v-text-field>
             </v-col>
 
-            <v-col cols="9" sm="9" md="9">
+            <v-col cols="8" sm="9" md="9">
                 <v-text-field
                 v-model="form.Descripcion"
                 label="Descripción"
                 :error="form.errors.has('Descripcion')"
                 :error-messages="form.errors.get('Descripcion')"
                 hide-details="auto"
-                dense
+                dense clearable
                 outlined
                 :readonly="readonly"
                 >
                 </v-text-field>
             </v-col>
-            <v-col cols="3" sm="3" md="3">
+            <v-col cols="4" sm="3" md="3">
                 <v-text-field
                 label="Tipo punto"
                 hide-details="auto"
-                dense
+                dense clearable
                 outlined
                 maxlength="1"
                 v-model="form.TipoPunto"
@@ -58,33 +58,33 @@
                 >
                 </v-text-field>
             </v-col>
-                <v-col cols="9" sm="5" md="5">
-                    <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions"
+                <v-col cols="8" sm="5" md="5">
+                    <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions" clearable
                         label="Departamento" hide-details="auto" v-model="form.IdDepartamento" dense outlined>
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="4" md="4">
                     <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
-                        :error="upsMsg ? '' :  form.errors.has('IdUPS')"
+                        :error="upsMsg ? '' :  form.errors.has('IdUPS')" clearable
                         :error-messages="upsMsg ? 'Seleccione Ups' : form.errors.get('IdUPS')"
                         hide-details="auto" v-model="form.IdUPS" dense outlined>
                     </v-autocomplete>
                 </v-col>
 
                 <v-col cols="8" sm="8" md="8">
-                    <v-autocomplete :loading="loadingMeta" :items="_servicioDepartamento" label="Servicio"
+                    <v-autocomplete :loading="loadingMeta" :items="_servicioDepartamento" label="Servicio" clearable
                         hide-details="auto" v-model="form.idServicio" dense outlined>
                     </v-autocomplete>
                 </v-col>
 
                 <v-col cols="4" sm="4" md="4">
-                <v-checkbox dense outlined
-                    v-model="form.GeneraOrdenMedica"
-                    label="Orden Medica"
-                    hide-details="auto"
-                    :error="form.errors.has('GeneraOrdenMedica')"
-                    :error-messages="form.errors.get('GeneraOrdenMedica')"
-                ></v-checkbox>
+                    <v-checkbox dense outlined
+                        v-model="form.GeneraOrdenMedica"
+                        label="Orden Medica" class="custom-checkbox"
+                        hide-details="auto"
+                        :error="form.errors.has('GeneraOrdenMedica')"
+                        :error-messages="form.errors.get('GeneraOrdenMedica')"
+                    ></v-checkbox>
                 </v-col>
             </v-row>
             <!--v-row>
@@ -305,5 +305,8 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>

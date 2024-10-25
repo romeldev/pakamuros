@@ -1,9 +1,10 @@
 <template>
     <v-card :loading="loading" >
-        <v-card-subtitle  class="pa-3 ml-2 mr-2 mt-1">
-            <legend class="full-width">
-                <v-row dense no-gutters justify="space-between">
-                    <v-col cols="auto">
+        <v-card-subtitle>
+        <fieldset>
+            <legend>
+                <v-row>
+                    <v-col>
                         <v-chip small label outlined>
                             <v-icon left>{{ icon }}</v-icon>
                             Hisear Atenciones
@@ -18,86 +19,87 @@
                 </v-row>
             </legend>
             <v-row v-if="isVisible">
-          <!-- IdMedico -->
-          <v-col cols="12" sm="5" md="4">
-                <v-autocomplete
-                outlined
-                dense clearable
-                :items="meta.medicos"
-                v-model="form.IdMedico"
-                label="Profesional de la Salud"
-                hide-details="auto"
-                :error="form.errors.has('IdMedico')"
-                :error-messages="form.errors.get('IdMedico')"
-                :loading="loadingMeta"
-                ></v-autocomplete>
-            </v-col>
-            <!-- IdServicio -->
-            <v-col cols="12" sm="4" md="4">
-                <v-autocomplete
-                outlined
-                dense clearable
-                :items="meta.servicios"
-                v-model="form.IdServicio"
-                label="Consultorio CE"
-                hide-details="auto"
-                :error="form.errors.has('IdServicio')"
-                :error-messages="form.errors.get('IdServicio')"
-                :loading="loadingMeta"
-                ></v-autocomplete>
-            </v-col>
-            <!-- Turno -->
-            <v-col cols="6" sm="3" md="4">
-                <v-select
-                outlined
-                dense clearable
-                :items="turnos"
-                v-model="form.Turno"
-                label="Turno"
-                hide-details="auto"
-                :error="form.errors.has('Turno')"
-                :error-messages="form.errors.get('Turno')"
-                @change="changeTurno()"
-                ></v-select>
-            </v-col>
-            <!-- Fecha -->
-            <v-col cols="6" sm="5" md="4">
-                <v-text-field
-                outlined
-                dense clearable
-                type="datetime-local"
-                v-model="form.FechaInicio"
-                label="Fecha Inicio"
-                hide-details="auto"
-                :error="form.errors.has('FechaInicio')"
-                :error-messages="form.errors.get('FechaInicio')"
-                ></v-text-field>
-            </v-col>
-            <v-col cols="10" sm="5" md="4">
-                <v-text-field
-                outlined
-                dense clearable
-                type="datetime-local"
-                v-model="form.FechaFin"
-                label="Fecha Fin"
-                hide-details="auto"
-                :error="form.errors.has('FechaFin')"
-                :error-messages="form.errors.get('FechaFin')"
-                ></v-text-field>
-            </v-col>
-          <v-col cols="2" sm="2" md="2">
-                <v-btn color="primary" small fab @click="getData()">
-                        <v-icon>mdi-magnify</v-icon>
-                    </v-btn>
-            </v-col>
-        </v-row>
+                <!-- IdMedico -->
+                <v-col cols="12" sm="5" md="4">
+                    <v-autocomplete
+                    outlined
+                    dense clearable
+                    :items="meta.medicos"
+                    v-model="form.IdMedico"
+                    label="Profesional de la Salud"
+                    hide-details="auto"
+                    :error="form.errors.has('IdMedico')"
+                    :error-messages="form.errors.get('IdMedico')"
+                    :loading="loadingMeta"
+                    ></v-autocomplete>
+                </v-col>
+                <!-- IdServicio -->
+                <v-col cols="12" sm="4" md="4">
+                    <v-autocomplete
+                    outlined
+                    dense clearable
+                    :items="meta.servicios"
+                    v-model="form.IdServicio"
+                    label="Consultorio CE"
+                    hide-details="auto"
+                    :error="form.errors.has('IdServicio')"
+                    :error-messages="form.errors.get('IdServicio')"
+                    :loading="loadingMeta"
+                    ></v-autocomplete>
+                </v-col>
+                <!-- Turno -->
+                <v-col cols="12" sm="3" md="4">
+                    <v-select
+                    outlined
+                    dense clearable
+                    :items="turnos"
+                    v-model="form.Turno"
+                    label="Turno"
+                    hide-details="auto"
+                    :error="form.errors.has('Turno')"
+                    :error-messages="form.errors.get('Turno')"
+                    @change="changeTurno()"
+                    ></v-select>
+                </v-col>
+                <!-- Fecha -->
+                <v-col cols="12" sm="5" md="4">
+                    <v-text-field
+                    outlined
+                    dense clearable
+                    type="datetime-local"
+                    v-model="form.FechaInicio"
+                    label="Fecha Inicio"
+                    hide-details="auto"
+                    :error="form.errors.has('FechaInicio')"
+                    :error-messages="form.errors.get('FechaInicio')"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="10" sm="5" md="4">
+                    <v-text-field
+                    outlined
+                    dense clearable
+                    type="datetime-local"
+                    v-model="form.FechaFin"
+                    label="Fecha Fin"
+                    hide-details="auto"
+                    :error="form.errors.has('FechaFin')"
+                    :error-messages="form.errors.get('FechaFin')"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="2" sm="2" md="2">
+                        <v-btn color="primary" small fab @click="getData()">
+                                <v-icon>mdi-magnify</v-icon>
+                            </v-btn>
+                    </v-col>
+            </v-row>
+        </fieldset>
     </v-card-subtitle>
     <v-card-text>
         <v-row>
 
           <!--  -->
           <v-col cols="12">
-            <table style="width: 100%;margin-bottom: 10px;" border="1" v-for="(item, index) in items" :key="index">
+            <table style="width: 100%;" border="1" v-for="(item, index) in items" :key="index">
               <thead v-if="index == 0">
                 <tr class="head">
                     <td rowspan="2" class="text-center" style="width: 1000px;">
@@ -173,7 +175,7 @@
 
           </v-col>
           <v-col class="text-right">
-            <v-btn v-if="items.length>0" color="primary" small class="mr-2" @click="confirmar()">
+            <v-btn v-if="items.length>0" color="primary" @click="confirmar()">
                 Registrar
             </v-btn>
           </v-col>

@@ -1,11 +1,11 @@
 <template>
-    <v-card outlined class="ma-2" elevation="0">
-        <v-card-subtitle class="pa-0">
+    <v-card outlined>
+        <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" clearable
                 :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template #actions="{ item }">

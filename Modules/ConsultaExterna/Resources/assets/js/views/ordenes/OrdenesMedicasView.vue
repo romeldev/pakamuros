@@ -1,8 +1,9 @@
 <template>
     <v-card>
-        <v-card-subtitle class="pa-3 ml-2 mr-2 mt-1">
-            <legend class="full-width">
-                <v-row dense no-gutters>
+        <v-card-subtitle>
+            <fieldset>
+                <legend class="full-width">
+                <v-row>
                     <v-col cols="auto">
                         <v-chip small label outlined>
                             <v-icon left>{{ icon }}</v-icon>
@@ -19,7 +20,7 @@
                     <v-spacer></v-spacer>
                 </v-row>
             </legend>
-            <v-row v-if="isVisible" class="pt-3 pl-3 pr-3">
+            <v-row v-if="isVisible" dense>
 
                 <!-- BuscarTexto / BuscarPor -->
                 <v-col cols="12" sm="12" md="5">
@@ -97,7 +98,7 @@
                     ></v-text-field>
                 </v-col>
 
-                <v-col cols="9" sm="9" md="3">
+                <v-col cols="10" sm="9" md="3">
                     <v-autocomplete dense outlined clearable
                         :items="ordenOpt"
                         label="Ordenar por"
@@ -108,46 +109,69 @@
                         @change="getData()"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="3" sm="3" md="3">
+                <v-col cols="2" sm="3" md="3">
                     <v-btn fab small @click="getData()" :loading="loading" class="primary">
                         <v-icon>mdi-magnify</v-icon>
                     </v-btn>
                 </v-col>
             </v-row>
+            </fieldset>
         </v-card-subtitle>
 
-        <v-card-text class="pa-0">
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                :loading="loading"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                mobile-breakpoint="0"
-            >
-                <template v-slot:[`item.Interconsultas`]="{ item }" >
-                    <v-chip v-for="(interconsulta, key) in item.Interconsultas"
-                        :key="key"
-                        label
-                        color="info"
-                        outlined
-                        small
-                        class="mt-1"
+        <v-card-text>
+            <v-row>
+                <v-col cols="12">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        :loading="loading"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        class="elevation-2 rounded"
                     >
-                        {{ interconsulta }}
-                    </v-chip>
-                </template>
-                <template  v-slot:[`item.actions`]="{ item }" >
-                    <v-btn icon small color="primary" @click="openCuenta(item)">
-                        <v-icon> mdi-arrow-right-bold-circle </v-icon>
-                    </v-btn>
-                </template>
-            </v-data-table>
+                        <template v-slot:[`item.Interconsultas`]="{ item }" >
+                            <v-chip v-for="(interconsulta, key) in item.Interconsultas"
+                                :key="key"
+                                label
+                                color="info"
+                                outlined
+                                small
+                                class="mt-1"
+                            >
+                                {{ interconsulta }}
+                            </v-chip>
+                        </template>
+                        <template  v-slot:[`item.actions`]="{ item }" >
+                            <v-btn icon small color="primary" @click="openCuenta(item)">
+                                <v-icon> mdi-arrow-right-bold-circle </v-icon>
+                            </v-btn>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                    v-model="page"
+                    :length="pageCount"
+                    total-visible="7"
+                    @input="getData(false)"
+                ></v-pagination>
+                </v-col>
+            </v-row>
+
         </v-card-text>
 
-        <v-card-actions>
+        <!-- <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -163,7 +187,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 

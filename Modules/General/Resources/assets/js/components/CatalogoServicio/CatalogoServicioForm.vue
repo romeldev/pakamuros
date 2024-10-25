@@ -24,7 +24,7 @@
                             <!-- Codigo -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
-                                    label="Código"
+                                    label="Código" clearable
                                     v-model="form.Codigo"
                                     hide-details="auto"
                                     :error="form.errors.has('Codigo')"
@@ -36,7 +36,7 @@
                             <!-- Nombre -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
-                                    label="Nombre"
+                                    label="Nombre" clearable
                                     v-model="form.Nombre"
                                     hide-details="auto"
                                     :error="form.errors.has('Nombre')"
@@ -49,7 +49,7 @@
                                 <v-text-field dense outlined
                                     label="Codigo (SIS)"
                                     v-model="form.CodigoSis"
-                                    hide-details="auto"
+                                    hide-details="auto" clearable
                                     :error="form.errors.has('CodigoSis')"
                                     :error-messages="form.errors.get('CodigoSis')"
                                     :readonly="readonly"
@@ -58,7 +58,7 @@
                             <!-- NombreMinsa -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
-                                    label="Nombre (Minsa)"
+                                    label="Nombre (Minsa)" clearable
                                     v-model="form.NombreMinsa"
                                     hide-details="auto"
                                     :error="form.errors.has('NombreMinsa')"
@@ -82,7 +82,7 @@
                             <v-col cols="6" sm="6">
                                 <v-select dense outlined
                                     :items="tiposProducto"
-                                    label="Tipo"
+                                    label="Tipo" clearable
                                     v-model="form.EsCpt"
                                     hide-details="auto"
                                     :error="form.errors.has('EsCpt')"
@@ -95,7 +95,7 @@
                             <v-col cols="12">
                                 <v-autocomplete dense outlined
                                     :items="meta.grupos"
-                                    label="Grupo"
+                                    label="Grupo" clearable
                                     v-model="form.IdServicioGrupo"
                                     hide-details="auto"
                                     :error="form.errors.has('IdServicioGrupo')"
@@ -112,7 +112,7 @@
                             <v-col cols="12">
                                 <v-autocomplete dense outlined
                                     :items="_subGrupos"
-                                    label="Sub Grupo"
+                                    label="Sub Grupo" clearable
                                     v-model="form.IdServicioSubGrupo"
                                     hide-details="auto"
                                     :error="form.errors.has('IdServicioSubGrupo')"
@@ -128,7 +128,7 @@
                             <v-col cols="12">
                                 <v-autocomplete dense outlined
                                     :items="_secciones"
-                                    label="Sección"
+                                    label="Sección" clearable
                                     v-model="form.IdServicioSeccion"
                                     hide-details="auto"
                                     :error="form.errors.has('IdServicioSeccion')"
@@ -143,7 +143,7 @@
                             <v-col cols="12">
                                 <v-autocomplete dense outlined
                                     :items="_subSecciones"
-                                    label="Sub Sección"
+                                    label="Sub Sección" clearable
                                     v-model="form.IdServicioSubSeccion"
                                     hide-details="auto"
                                     :error="form.errors.has('IdServicioSubSeccion')"
@@ -164,7 +164,7 @@
                                         <div style="width: 300px;">
                                             <v-tabs v-model="tab">
                                                 <v-tab>Precios</v-tab>
-                                                <v-tab>P.Carga</v-tab>
+                                                <v-tab>P. Carga</v-tab>
                                             </v-tabs>
                                         </div>
 
@@ -213,35 +213,39 @@
                                         </v-tab-item>
                                         <!-- Puntos -->
                                         <v-tab-item>
-                                            <v-autocomplete dense outlined
-                                                single-line
-                                                :items="meta.puntosCarga"
-                                                placeholder="Buscar Pto. Carga"
-                                                hide-details="auto"
-                                                @change="handlePuntoCarga"
-                                                return-object
-                                                ref="autocompletePuntos"
-                                                v-if="!readonly"
-                                            ></v-autocomplete>
+                                            <v-row dense>
+                                                <v-col cols="11" class="mt-3 ml-3 mr-1">
+                                                    <v-autocomplete dense outlined
+                                                        :items="meta.puntosCarga"
+                                                        label="Buscar Punto Carga"
+                                                        hide-details="auto" clearable
+                                                        @change="handlePuntoCarga"
+                                                        return-object
+                                                        ref="autocompletePuntos"
+                                                        v-if="!readonly"
+                                                    ></v-autocomplete>
+                                                </v-col>
+                                                <v-col cols="12">
+                                                    <v-data-table dense
+                                                        :headers="headersPtos"
+                                                        :items="form.Puntos"
+                                                        disable-filtering
+                                                        disable-pagination
+                                                        disable-sort
+                                                        hide-default-footer
+                                                        :loading="loading"
 
-                                            <v-data-table dense
-                                                :headers="headersPtos"
-                                                :items="form.Puntos"
-                                                disable-filtering
-                                                disable-pagination
-                                                disable-sort
-                                                hide-default-footer
-                                                :loading="loading"
-                                                fixed-header
-                                                height="384px"
-                                            >
-                                                <template v-slot:[`item.EsPreVenta`]="{ item }" >
-                                                    <input type="checkbox" v-model="item.EsPreVenta" :disabled="readonly">
-                                                </template>
-                                                <template v-slot:[`item.actions`]="{ index }" v-if="!readonly">
-                                                    <v-icon @click="form.Puntos.splice(index, 1)" tabindex="-1">mdi-close</v-icon>
-                                                </template>
-                                            </v-data-table>
+                                                        height="384px"
+                                                    >
+                                                        <template v-slot:[`item.EsPreVenta`]="{ item }" >
+                                                            <input type="checkbox" v-model="item.EsPreVenta" :disabled="readonly">
+                                                        </template>
+                                                        <template v-slot:[`item.actions`]="{ index }" v-if="!readonly">
+                                                            <v-icon small icon @click="form.Puntos.splice(index, 1)" tabindex="-1" color="error">mdi-delete</v-icon>
+                                                        </template>
+                                                    </v-data-table>
+                                                </v-col>
+                                            </v-row>
                                         </v-tab-item>
                                     </v-tabs-items>
 
@@ -371,10 +375,10 @@ export default {
             ],
 
             headersPtos: [
-                { text: 'IdPunto', value: 'IdPuntoCarga' },
-                { text: 'Descripcion', value: 'Descripcion' },
+                { text: 'ID Punto', value: 'IdPuntoCarga', width: 80, align: 'center' },
+                { text: 'Descripción', value: 'Descripcion', align: 'center' },
                 { text: 'PreVenta', value: 'EsPreVenta', width: 80, align: 'center' },
-                { text: '', value: 'actions', width: 60, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 60, align: 'center' },
             ],
         }
     },

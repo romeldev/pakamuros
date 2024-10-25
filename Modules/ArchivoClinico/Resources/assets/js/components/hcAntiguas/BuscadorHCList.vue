@@ -1,10 +1,10 @@
 <template>
     <v-card>
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC S/N CUENTA j"
+            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC S/N CUENTA"
                 @click:search="$refs.dataTable.getRecords()" filter>
                 <template #body.append>
-                    <v-col md="2">
+                    <v-col md="4">
                         <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()" clearable>
                         </PacienteField>
                     </v-col>
@@ -12,7 +12,7 @@
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch>
                 <template #actions="{ item }">
                     <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
@@ -41,8 +41,8 @@ export default {
         }),
         headers: [
             { text: 'Archivo', value: 'name' },
-            { text: 'F. Actualización', value: 'date', 'width': '15rem' },
-            { text: 'Acciones', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'F. Actualización', value: 'date', 'width': '15rem', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "5rem", align: 'center' },
         ],
     }),
     methods: {

@@ -23,23 +23,23 @@
         <v-row>
             <v-col cols="12 mt-2">
                 <h5>RESULTADOS</h5>
-                <hr>
+                <!-- <hr> -->
                 <v-simple-table dense>
                     <template v-slot:default>
                         <thead>
                             <tr>
-                                <th>ID SIASIS</th>
-                                <th>PENDIENTE</th>
-                                <th>TOTAL</th>
-                                <th>MENSAJE</th>
+                                <th class="text-center">ID SIASIS</th>
+                                <th class="text-center">PENDIENTE</th>
+                                <th class="text-center">TOTAL</th>
+                                <th class="text-center">MENSAJE</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>{{ idSiasisCurrent}}</td>
-                                <td>{{ pendingCount }}</td>
-                                <td>{{ totalCount }}</td>
-                                <td>{{ result }}</td>
+                                <td class="text-center">{{ idSiasisCurrent}}</td>
+                                <td class="text-center">{{ pendingCount }}</td>
+                                <td class="text-center">{{ totalCount }}</td>
+                                <td class="text-center">{{ result }}</td>
                             </tr>
                         </tbody>
                     </template>

@@ -1,8 +1,8 @@
 <template>
     <v-card>
-      <v-card-title class="d-flex pa-4">
+      <v-card-title>
             <v-icon left>mdi-file</v-icon>
-            <b class="mt-1">Imprime Formato HIS</b>
+            <b>Imprime Formato HIS</b>
             <v-spacer></v-spacer>
         </v-card-title>
       <v-divider class="ma-0"></v-divider>
@@ -88,12 +88,17 @@
                     v-model="form.triaje">
             </v-checkbox>
           </v-col>
+          <v-col cols="12" sm="12" md="12" class="d-flex justify-end">
+            <v-btn class="primary" :block="$vuetify.breakpoint.smAndDown" @click="generateReport()">
+                <v-icon>mdi-file</v-icon>Reporte
+            </v-btn>
+          </v-col>
         </v-row>
       </v-card-text>
 
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn class="primary" @click="generateReport()"><v-icon>mdi-file</v-icon>Reporte</v-btn>
+
       </v-card-actions>
     </v-card>
 </template>

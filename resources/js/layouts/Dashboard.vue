@@ -1,7 +1,7 @@
 <template>
     <v-app dark>
 
-        <navegation-drawer-left :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
+        <navegation-drawer-left class="custom-drawer" :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
             :noAction.sync="noAction" ></navegation-drawer-left>
 
         <v-app-bar :clipped-left="clipped" fixed app>
@@ -127,10 +127,14 @@
                 </v-avatar>
             </v-btn>
 
-            <!-- <notifications></notifications> -->
+            <v-btn @click="onClear" fab dark title="Limpiar cache" small color="primary">
+                <v-icon>mdi-broom</v-icon>
+            </v-btn>
+
+            <!-- <notifications></notifications>
             <v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
                 <v-icon>mdi-refresh</v-icon>
-            </v-btn>
+            </v-btn>-->
 
             <v-btn icon @click.stop="rightDrawer = !rightDrawer">
                 <v-icon>mdi-cog</v-icon>
@@ -324,10 +328,30 @@ export default {
                     console.log(error.config);
                 });
         },
+
+        async onClear() {
+            try {
+                this.saving = true
+                const data = await axios.get("/cache/clear")
+                this.$toast('info', 'Cache limpiado!')
+            } catch (error) {
+                console.error(error.message);
+                this.$toast('error', 'Error al limpiar cache')
+            } finally {
+                this.saving = false
+                this.$router.replace({ query: null });
+                window.location.href = window.location.href;
+            }
+        },
     },
 };
 </script>
 <style scoped>
+
+/* .custom-drawer {
+    width: 280px !important;
+    background-color: #124A71;
+} */
 .v-enter-active,
 .v-leave-active {
     transition: opacity 0.3s;

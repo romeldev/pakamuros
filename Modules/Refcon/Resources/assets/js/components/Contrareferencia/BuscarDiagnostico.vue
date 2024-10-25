@@ -14,11 +14,11 @@
                 <v-icon >mdi-close</v-icon>
             </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-divider class="ma-0"></v-divider>
             <v-card-text class="pt-3">
 
-                <v-row>
-                    <v-col cols="12" sm="4">
+                <v-row dense>
+                    <v-col cols="12" sm="4" md="4">
                         <v-text-field dense outlined
                             label="Código" clearable
                             v-model="filtro.Codigo"
@@ -26,7 +26,7 @@
                             @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="8">
+                    <v-col cols="10" sm="6" md="6">
                         <v-text-field dense outlined
                             label="Descripción" clearable
                             v-model="filtro.Descripcion"
@@ -34,32 +34,47 @@
                             @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
-                </v-row>
-                <v-data-table dense
-                    :headers="headers"
-                    :items="items"
-                    :loading="loading"
-                    :search.sync="search"
-                    mobile-breakpoint="0"
-                    hide-default-footer
-                >
-                    <template v-slot:[`item.select`]="{ item }" >
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar"
-                            :loading="loadingCiex.includes(item.CodigoSinPto)"
+                    <v-col cols="2" md="2" sm="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12" sm="12" md="12">
+                        <v-data-table dense
+                            :headers="headers"
+                            :items="items"
+                            :loading="loading"
+                            :search.sync="search"
+                            hide-default-footer
+                            disable-sort
+                            class="elevation-2 rounded"
                         >
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
+                            <template v-slot:[`item.select`]="{ item }" >
+                                <v-btn icon @click="selectItem(item)" title="Seleccionar"
+                                    :loading="loadingCiex.includes(item.CodigoSinPto)"
+                                >
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="12" md="12">
+                        <v-pagination
+                            v-model="page"
+                            :length="pageCount"
+                            total-visible="7"
+                            @input="getData(false)"
+                        ></v-pagination>
+                    </v-col>
+                </v-row>
+
             </v-card-text>
-            <v-card-actions>
+            <!-- <v-card-actions>
                 <v-pagination class="mx-auto"
                     v-model="page"
                     :length="pageCount"
                     total-visible="7"
                     @input="getData(false)"
                 ></v-pagination>
-            </v-card-actions>
+            </v-card-actions> -->
         </v-card>
     </v-dialog>
 </template>
@@ -82,7 +97,7 @@ export default {
             dialog: false,
 
             headers: [
-                { text: '', value: 'select', width: 40 },
+                { text: '', value: 'select', width: 40, align: 'center' },
                 { text: 'Código', value: 'CodigoSinPto', width: 100, align: 'center' },
                 { text: 'Descripción', value: 'Descripcion' },
             ],

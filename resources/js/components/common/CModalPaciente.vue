@@ -10,22 +10,21 @@
                 <v-icon >mdi-close</v-icon>
             </v-btn>
         </v-card-title>
-        <v-divider class="ma-0 mb-4"></v-divider>
+        <v-divider class="ma-0"></v-divider>
         <v-card-text class="pt-3">
-          <v-row>
-            <v-col cols="12" sm="5" class="py-0">
+          <v-row dense>
+            <v-col cols="12" sm="5" md="5">
               <v-select
                 dense outlined clearable
-                label="Tipo Busqueda Paciente"
+                label="Tipo Búsqueda Paciente"
                 v-model="tipBusSelecPac"
                 :items="tiposBusquedasPac"
                 item-value="id"
                 item-text="nombre"
                 persistent-hint
-                class="pr-4"
               ></v-select>
             </v-col>
-            <v-col cols="9" sm="5" class="py-0">
+            <v-col cols="10" sm="5" md="5">
               <v-text-field outlined dense clearable
                 ref="paciente_input_buscar"
                 label="Buscar Filtro"
@@ -35,43 +34,61 @@
                 v-on:keyup.enter="getRecordsByFilter(true)"
               ></v-text-field>
             </v-col>
-            <v-col cols="3" sm="2" class="py-0">
-              <v-btn
-                dark fab small
-                class="primary"
-                @click="getRecordsByFilter(true)"
-              >
-              <v-icon>mdi-magnify</v-icon>
-              </v-btn>
+            <v-col cols="2" sm="2" md="2">
+                <v-btn
+                    dark fab small
+                    class="primary"
+                    @click="getRecordsByFilter(true)"
+                >
+                <v-icon>mdi-magnify</v-icon>
+                </v-btn>
+            </v-col>
+            <v-col cols="12" sm="12" md="12" class="mt-n5 mb-2">
+                <v-data-table dense
+                    disable-sort
+                    :headers="headers"
+                    :items="items"
+                    :loading="loading"
+                    loading-text="Consultando pacientes..."
+                    class="mt-2 elevation-2 rounded"
+                    disable-pagination
+                    :hide-default-footer="true"
+                >
+                    <template v-slot:[`item.ApellidosNombres`]="{ item }">
+                    {{ item.ApellidosNombres | capitalize}}
+                    </template>
+                    <template v-slot:item.actions="{ item }">
+                    <v-btn
+                        icon @click="addPaciente(item)"
+                    >
+                        <v-icon color="primary" >mdi-plus</v-icon>
+                    </v-btn>
+                    </template>
+                </v-data-table>
+            </v-col>
+            <v-col cols="12" sm="2" md="2">
+                <v-select
+                    outlined dense
+                    v-model="pagination.per_page"
+                    :items="pageSizes"
+                    label="Ítems por página"
+                    @change="handlePageSizeChange"
+                ></v-select>
+            </v-col>
+            <v-col cols="12" sm="10" md="10">
+                <v-pagination
+                v-model="pagination.current_page"
+                :length="pagination.last_page"
+                total-visible="7"
+                next-icon="mdi-menu-right"
+                prev-icon="mdi-menu-left"
+                @input="handlePageChange"
+              ></v-pagination>
             </v-col>
           </v-row>
 
-          <v-data-table dense
-            disable-sort
-            :headers="headers"
-            :items="items"
-            :loading="loading"
-            loading-text="Consultando pacientes..."
-            class="elevation-0"
-            disable-pagination
-            :hide-default-footer="true"
-          >
-            <template v-slot:[`item.ApellidosNombres`]="{ item }">
-              {{ item.ApellidosNombres | capitalize}}
-            </template>
-            <template v-slot:item.actions="{ item }">
-              <v-btn
-                color="primary"
-                fab
-                x-small
-                dark
-                @click="addPaciente(item)"
-              >
-                <v-icon>mdi-plus</v-icon>
-              </v-btn>
-            </template>
-          </v-data-table>
-          <v-row class="mt-2">
+
+          <!-- <v-row class="mt-2">
             <v-col cols="3" sm="2">
               <v-select
               width="80px" outlined dense
@@ -93,7 +110,7 @@
                 class="align-content-end"
               ></v-pagination>
             </v-col>
-          </v-row>
+          </v-row> -->
         </v-card-text>
         <!-- <v-card-actions>
           <v-spacer></v-spacer>

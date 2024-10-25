@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
-        <v-card-title class="d-flex py-2">
+        <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
                     <b class="mt-1">{{ title }}</b>
-                    <v-btn small icon color="primary" class="ml-3"
+                    <v-btn small icon color="primary" class="ml-1"
                         @click="clickCrud()">
                         <v-icon>mdi-plus</v-icon>
                     </v-btn>
@@ -19,152 +19,170 @@
             ></v-switch>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-        <v-row class="pa-3">
-            <v-col cols="12" sm="5" md="4">
-                <v-text-field dense outlined
-                    label="Paquete"
-                    v-model="form.NombrePaquete"
-                    hide-details="auto"
-                    :error="form.errors.has('NombrePaquete')"
-                    :error-messages="form.errors.get('NombrePaquete')"
-                    @keyup.enter="getData()"
-                ></v-text-field>
-            </v-col>
-            <v-col cols="9" sm="4" md="3">
-                <v-text-field dense outlined clearable
-                    type="date"
-                    label="F. Registro"
-                    v-model="form.FechaRegistro"
-                    hide-details="auto"
-                    :error="form.errors.has('FechaRegistro')"
-                    :error-messages="form.errors.get('FechaRegistro')"
-                    @keyup.enter="getData()"
-                ></v-text-field>
-            </v-col>
-
-            <v-col cols="3" md="2" sm="3" class="text-left">
-                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined
+                        label="Paquete" clearable
+                        v-model="form.NombrePaquete"
+                        hide-details="auto"
+                        :error="form.errors.has('NombrePaquete')"
+                        :error-messages="form.errors.get('NombrePaquete')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
                 </v-col>
-        </v-row>
+                <v-col cols="10" sm="4" md="3">
+                    <v-text-field dense outlined clearable
+                        type="date"
+                        label="F. Registro"
+                        v-model="form.FechaRegistro"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaRegistro')"
+                        :error-messages="form.errors.get('FechaRegistro')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
 
+                <v-col cols="2" md="2" sm="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12" sm="12" md="12" class="mb-2">
+                    <v-data-table dense
+                        :headers="_headers"
+                        :items="items"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        :loading="loading"
+                        class="elevation-2 rounded"
+                    >
 
-            <v-data-table dense
-                :headers="_headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-            >
+                        <template v-slot:[`item.FechaAtencion`]="{ item }" >
+                            {{ item.FechaAtencion? $moment(item.FechaAtencion).format('DD/MM/YYYY HH:mm'): '' }}
+                        </template>
 
-                <template v-slot:[`item.FechaAtencion`]="{ item }" >
-                    {{ item.FechaAtencion? $moment(item.FechaAtencion).format('DD/MM/YYYY HH:mm'): '' }}
-                </template>
+                        <template v-slot:[`item.FechaEnvio`]="{ item }" >
+                            {{ item.FechaEnvio? $moment(item.FechaEnvio).format('DD/MM/YYYY HH:mm'): '' }}
+                        </template>
 
-                <template v-slot:[`item.FechaEnvio`]="{ item }" >
-                    {{ item.FechaEnvio? $moment(item.FechaEnvio).format('DD/MM/YYYY HH:mm'): '' }}
-                </template>
+                        <template v-slot:[`item.FechaConsulta`]="{ item }" >
+                            {{ item.FechaConsulta? $moment(item.FechaConsulta).format('DD/MM/YYYY HH:mm'): '' }}
+                        </template>
 
-                <template v-slot:[`item.FechaConsulta`]="{ item }" >
-                    {{ item.FechaConsulta? $moment(item.FechaConsulta).format('DD/MM/YYYY HH:mm'): '' }}
-                </template>
+                        <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                            {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
+                        </template>
 
-                <template v-slot:[`item.FechaRegistro`]="{ item }" >
-                    {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
-                </template>
+                        <template v-slot:[`item.oc_estado`]="{ item }" >
+                            <div v-if="item.Trama">
+                                <v-btn icon x-small color="info" @click="$refs.InfoTrama.open(item.IdPaquete)">
+                                    <v-icon small>mdi-information</v-icon>
+                                </v-btn>
+                                <v-chip
+                                    x-small
+                                    label
+                                    outlined
+                                    :color="sisTramaEstadoColor(item)"
+                                >
+                                    {{ item.Trama.estado }}
+                                </v-chip>
 
-                <template v-slot:[`item.oc_estado`]="{ item }" >
-                    <div v-if="item.Trama">
-                        <v-btn icon x-small color="info" @click="$refs.InfoTrama.open(item.IdPaquete)">
-                            <v-icon small>mdi-information</v-icon>
-                        </v-btn>
-                        <v-chip
-                            x-small
-                            label
-                            outlined
-                            :color="sisTramaEstadoColor(item)"
-                        >
-                            {{ item.Trama.estado }}
-                        </v-chip>
+                            </div>
+                        </template>
+                        <template v-slot:[`item.oc_registros`]="{ item }" >
+                            {{ item.Trama?.cantidad_ate }}
+                        </template>
+                        <template v-slot:[`item.oc_consolidados`]="{ item }" >
+                            {{ item.Trama?.cantidad_exito }}
+                        </template>
+                        <template v-slot:[`item.oc_observados`]="{ item }">
+                            <div v-if="item.Trama">
+                                {{ item.Trama.cantidad_observado }}
+                                <v-btn x-small icon
+                                    @click="$refs.ObservacionesOc.open(item.IdPaquete)"
+                                    v-if="item.Trama.cantidad_observado>0"
+                                >
+                                    <v-icon small icon>mdi-eye-outline</v-icon>
+                                </v-btn>
+                            </div>
+                        </template>
 
-                    </div>
-                </template>
-                <template v-slot:[`item.oc_registros`]="{ item }" >
-                    {{ item.Trama?.cantidad_ate }}
-                </template>
-                <template v-slot:[`item.oc_consolidados`]="{ item }" >
-                    {{ item.Trama?.cantidad_exito }}
-                </template>
-                <template v-slot:[`item.oc_observados`]="{ item }">
-                    <div v-if="item.Trama">
-                        {{ item.Trama.cantidad_observado }}
-                        <v-btn x-small icon
-                            @click="$refs.ObservacionesOc.open(item.IdPaquete)"
-                            v-if="item.Trama.cantidad_observado>0"
-                        >
-                            <v-icon small icon>mdi-eye-outline</v-icon>
-                        </v-btn>
-                    </div>
-                </template>
+                        <template v-slot:[`item.oc_completado`]="{ item }" >
+                            <div v-if="item.Trama">
+                                <v-progress-linear
+                                    :color="item.Trama.progreso==100? '#BAF6AE': 'light-blue'"
+                                    height="20"
+                                    :value="item.Trama.progreso"
+                                >
+                                    <span class="font-weight-bold text-caption">{{ item.Trama.progreso }}%</span>
+                                </v-progress-linear>
+                            </div>
+                        </template>
 
-                <template v-slot:[`item.oc_completado`]="{ item }" >
-                    <div v-if="item.Trama">
-                        <v-progress-linear
-                            :color="item.Trama.progreso==100? '#BAF6AE': 'light-blue'"
-                            height="20"
-                            :value="item.Trama.progreso"
-                        >
-                            <span class="font-weight-bold text-caption">{{ item.Trama.progreso }}%</span>
-                        </v-progress-linear>
-                    </div>
-                </template>
+                        <template v-slot:[`item.Estado`]="{ item }" >
+                            <v-chip x-small :color="`#${item.Estado.Color}`" dark>
+                                {{ item.Estado.Descripcion }}
+                            </v-chip>
+                        </template>
 
-                <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-chip x-small :color="`#${item.Estado.Color}`" dark>
-                        {{ item.Estado.Descripcion }}
-                    </v-chip>
-                </template>
+                        <template v-slot:[`item.Info`]="{ item }" >
+                            <v-btn @click="$refs.InfoPaquete.open(item)" small icon title="Informacion">
+                                <v-icon color="primary">mdi-information-outline</v-icon>
+                            </v-btn>
+                            <v-btn @click="downloadZip(item)" small icon title="Descargar ZIP" :loading="downloadingZip.includes(item.IdPaquete)">
+                                <v-icon color="orange">mdi-folder-zip</v-icon>
+                            </v-btn>
+                        </template>
 
-                <template v-slot:[`item.Info`]="{ item }" >
-                     <v-btn @click="$refs.InfoPaquete.open(item)" small icon title="Informacion">
-                        <v-icon color="primary">mdi-information-outline</v-icon>
-                    </v-btn>
-                     <v-btn @click="downloadZip(item)" small icon title="Descargar ZIP" :loading="downloadingZip.includes(item.IdPaquete)">
-                        <v-icon color="orange">mdi-folder-zip</v-icon>
-                    </v-btn>
-                </template>
-
-                <template v-slot:[`item.opciones`]="{ item }" >
-                    <v-btn-toggle dense>
-                        <v-btn @click="enviar(item)" small
-                            title="Enviar"
-                            :loading="sending==item.IdPaquete"
-                            :disabled="item.Estado.IdEstado!=0"
-                            v-if="ArfsisActivo"
-                        >
-                            <v-icon small color="primary" class="te">mdi-send</v-icon>
-                        </v-btn>
-                        <v-btn @click="eliminar(item)" small
-                            title="Eliminar"
-                            :loading="deleting==item.IdPaquete"
-                            :disabled="item.Estado.IdEstado!=0"
-                        >
-                            <v-icon small color="error">mdi-delete</v-icon>
-                        </v-btn>
-                        <!-- <v-btn @click="consultar(item)" small
-                            title="Consultar"
-                            :loading="consulting==item.IdPaquete"
-                        >
-                            <v-icon small>mdi-reload</v-icon>
-                        </v-btn> -->
-                    </v-btn-toggle>
-                </template>
-            </v-data-table>
+                        <template v-slot:[`item.opciones`]="{ item }" >
+                            <v-btn-toggle dense>
+                                <v-btn @click="enviar(item)" small
+                                    title="Enviar"
+                                    :loading="sending==item.IdPaquete"
+                                    :disabled="item.Estado.IdEstado!=0"
+                                    v-if="ArfsisActivo"
+                                >
+                                    <v-icon small color="primary" class="te">mdi-send</v-icon>
+                                </v-btn>
+                                <v-btn @click="eliminar(item)" small
+                                    title="Eliminar"
+                                    :loading="deleting==item.IdPaquete"
+                                    :disabled="item.Estado.IdEstado!=0"
+                                >
+                                    <v-icon small color="error">mdi-delete</v-icon>
+                                </v-btn>
+                                <!-- <v-btn @click="consultar(item)" small
+                                    title="Consultar"
+                                    :loading="consulting==item.IdPaquete"
+                                >
+                                    <v-icon small>mdi-reload</v-icon>
+                                </v-btn> -->
+                            </v-btn-toggle>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
         </v-card-text>
 
-        <v-card-actions>
+        <!-- <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -180,7 +198,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
 
         <InfoPaquete ref="InfoPaquete" />
         <ObservacionesOc ref="ObservacionesOc" />
@@ -215,21 +233,21 @@ export default {
             }),
 
             headers: [
-                { text: 'NRO', value: 'IdPaquete', width: 60 },
+                { text: 'ID', value: 'IdPaquete', width: 60 },
                 { text: 'PERIODO', value: 'AnioMes', width: 100 },
                 { text: 'PAQUETE', value: 'Nombre' },
                 { text: 'ATENCIONES', value: 'CantATE', align: 'center'},
                 { text: 'OPCIONES', value: 'opciones', align: 'center', width: 150 },
                 { text: 'ESTADO', value: 'Estado', align: 'center' },
-                { text: 'F.ENVIO', value: 'FechaEnvio' },
-                { text: 'F.CONSULTA', value: 'FechaConsulta' },
+                { text: 'F. ENVIO', value: 'FechaEnvio' },
+                { text: 'F. CONSULTA', value: 'FechaConsulta' },
                 { text: 'PROCESO', value: 'PasoDescripcion' },
                 { text: 'RECEPCIONADO', value: 'AteCargadas' },
                 { text: 'CONSOLIDADO', value: 'AteConsolidadas' },
                 { text: 'PRODUCCION', value: 'AteProduccion' },
                 { text: 'OBSERVADOS', value: 'AteObservadas' },
                 { text: 'DUPLICADOS', value: 'AteDuplicadas' },
-                { text: 'F.REGISTRO', value: 'FechaRegistro' },
+                { text: 'F. REGISTRO', value: 'FechaRegistro' },
                 { text: 'INFO', value: 'Info', width: '100', align: 'center' },
 
                 { text: 'OC.Estado', value: 'oc_estado', align: 'left', width: '150' },

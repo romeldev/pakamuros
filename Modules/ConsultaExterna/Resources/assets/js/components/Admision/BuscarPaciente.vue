@@ -17,7 +17,7 @@
                             <v-icon>mdi-plus</v-icon>
                         </v-btn>
 
-                        <div style="width: 300px;">
+                        <!-- <div style="width: 300px;">
                             <v-text-field dense outlined rounded clearable
                                 class="ml-5"
                                 label="Buscar documento | Nombre"
@@ -26,7 +26,7 @@
                                 autofocus
                                 @keyup.enter="getData()"
                             ></v-text-field>
-                        </div>
+                        </div> -->
 
                         <v-spacer></v-spacer>
 
@@ -38,29 +38,64 @@
                     </v-col>
                 </v-row>
             </v-card-title>
+            <v-divider class="ma-0"></v-divider>
             <v-card-text class="pt-3">
-                <v-data-table dense
-                    :headers="headers"
-                    :items="items"
-                    :loading="loading"
-                    disable-sort
-                    disable-filtering
-                    disable-pagination
-                    hide-default-footer
-                    mobile-breakpoint="0"
-                >
-                    <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn @click="onSelect(item)" icon small title="Ver Admision">
-                            <v-icon>mdi-cursor-pointer</v-icon>
+                <v-row dense>
+                    <v-col cols="10" sm="6" md="6">
+                        <v-text-field dense outlined clearable
+                                label="N° Documento | Nombre"
+                                v-model="form.BuscarTexto"
+                                hide-details="auto"
+                                autofocus
+                                @keyup.enter="getData()"
+                            ></v-text-field>
+                    </v-col>
+                    <v-col cols="2" sm="2" md="2">
+                        <v-btn fab small class="primary ml-2" @click="getData()">
+                            <v-icon>mdi-magnify</v-icon>
                         </v-btn>
-                    </template>
-                    <template v-slot:[`item.FechaNacimiento`]="{ item }" >
-                        {{  item.FechaNacimiento? $moment(item.FechaNacimiento).format('DD/MM/YYYY'): null }}
-                    </template>
-                </v-data-table>
-
+                    </v-col>
+                    <v-col cols="12" sm="12" md="12" class="mb-2">
+                        <v-data-table dense
+                            :headers="headers"
+                            :items="items"
+                            :loading="loading"
+                            disable-sort
+                            disable-filtering
+                            disable-pagination
+                            hide-default-footer
+                            class="mt-2 elevation-2 rounded"
+                        >
+                            <template v-slot:[`item.actions`]="{ item }" >
+                                <v-btn @click="onSelect(item)" icon small title="Ver Admision">
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+                            <template v-slot:[`item.FechaNacimiento`]="{ item }" >
+                                {{  item.FechaNacimiento? $moment(item.FechaNacimiento).format('DD/MM/YYYY'): null }}
+                            </template>
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined
+                            v-model="itemsPerPage"
+                            :items="[10, 25, 50, 100]"
+                            label="Ítem por página"
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination
+                            v-model="page"
+                            :length="pageCount"
+                            total-visible="7"
+                            @input="getData(false)"
+                        ></v-pagination>
+                    </v-col>
+                </v-row>
             </v-card-text>
-            <v-card-actions>
+            <!-- <v-card-actions>
                 <div style="width: 120px;">
                     <v-select dense outlined
                         v-model="itemsPerPage"
@@ -76,7 +111,7 @@
                     total-visible="7"
                     @input="getData(false)"
                 ></v-pagination>
-            </v-card-actions>
+            </v-card-actions> -->
         </v-card>
     </v-dialog>
 </template>
@@ -110,9 +145,9 @@ export default {
 
             headers: [
                 { text: '', value: 'actions', width: '50px', align: 'center' },
-                { text: 'Documento', value: 'NroDocumento' },
-                { text: 'Nombre', value: 'ApellidosNombres' },
-                { text: 'Fecha Nacimiento', value: 'FechaNacimiento' },
+                { text: 'N° Documento', value: 'NroDocumento', align: 'center' },
+                { text: 'Nombre', value: 'ApellidosNombres', align: 'center' },
+                { text: 'Fecha Nacimiento', value: 'FechaNacimiento', align: 'center' },
             ],
         }
     },

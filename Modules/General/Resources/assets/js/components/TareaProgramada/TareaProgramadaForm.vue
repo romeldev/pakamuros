@@ -10,24 +10,24 @@
             <v-row>
                 <v-col cols="12">
                     <v-select dense hide-details="auto" label="Tarea Programada" v-model="form.Class" item-text="name"
-                        item-value="Class" :items="meta['commands']" :error-messages="form.errors.get('Class')"
+                        item-value="Class" :items="meta['commands']" :error-messages="form.errors.get('Class')" clearable
                         :clearable="!readonly" :readonly="readonly" outlined>
                     </v-select>
                 </v-col>
                 <v-col cols="12" md="6">
-                    <v-select dense hide-details="auto" label="Dia Ejecucion" v-model="form.DiaEjecucion"
+                    <v-select dense hide-details="auto" label="Dia Ejecucion" v-model="form.DiaEjecucion" clearable
                         type="date" :items="meta['days']"  :error-messages="form.errors.get('DiaEjecucion')" :clearable="!readonly"
                         :readonly="readonly" outlined>
                     </v-select>
                 </v-col>
                 <v-col cols="12" md="6">
                     <v-text-field dense hide-details="auto" label="Hora Ejecucion*" v-model="form.TiempoEjecucion"
-                        type="time" :error-messages="form.errors.get('TiempoEjecucion')" :clearable="!readonly"
+                        type="time" :error-messages="form.errors.get('TiempoEjecucion')" :clearable="!readonly" clearable
                         :readonly="readonly" outlined>
                     </v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense hide-details="auto" label="Mensaje" v-model="form.Output" rows="3"
+                    <v-textarea dense hide-details="auto" label="Mensaje" v-model="form.Output" rows="3" clearable
                         :error-messages="form.errors.get('Output')" :readonly="readonly" outlined>
                     </v-textarea>
                 </v-col>

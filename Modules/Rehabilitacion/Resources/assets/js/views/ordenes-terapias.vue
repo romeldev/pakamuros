@@ -10,12 +10,12 @@
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <v-row class="pa-3">
+        <v-card-text>
+            <v-row dense>
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="9" sm="8" md="6">
+                <v-col cols="10" sm="8" md="6">
                     <v-text-field dense outlined
-                        type="search"
+                        type="search" clearable
                         label="Buscar Filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
@@ -39,56 +39,76 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="3" md="2" sm="2" class="text-left">
+                <v-col cols="2" md="2" sm="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12" sm="12" md="12" class="mb-2">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        :loading="loading"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        class="elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.Fecha`]="{ item }" >
+                            {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                        </template>
+
+                        <template v-slot:[`item.Paciente`]="{ item }">
+                            {{ item.Paciente | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.Medico`]="{ item }">
+                            {{ item.Medico | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.EstadoText`]="{ item }" >
+                            <v-chip x-small v-if="item.EstadoText=='FINALIZADO'" color="success">{{ item.EstadoText }}</v-chip>
+                            <v-chip x-small v-else>{{ item.EstadoText }}</v-chip>
+                        </template>
+
+                        <template v-slot:[`item.EstadoCuenta`]="{ item }" >
+                            <v-chip x-small dark
+                                :color="item.EstadoCuentaColor"
+                            >{{item.EstadoCuenta}}</v-chip>
+                        </template>
+
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-btn x-small rounded outlined
+                                color="info"
+                                @click="$refs.TerapiaSessiones.open(item)"
+                            >
+                                Sesiones
+                            </v-btn>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="form.page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
                 </v-col>
             </v-row>
 
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                :loading="loading"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                mobile-breakpoint="0"
-            >
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
-                </template>
 
-                <template v-slot:[`item.Paciente`]="{ item }">
-                    {{ item.Paciente | capitalize }}
-                </template>
-
-                <template v-slot:[`item.Medico`]="{ item }">
-                    {{ item.Medico | capitalize }}
-                </template>
-
-                <template v-slot:[`item.EstadoText`]="{ item }" >
-                    <v-chip x-small v-if="item.EstadoText=='FINALIZADO'" color="success">{{ item.EstadoText }}</v-chip>
-                    <v-chip x-small v-else>{{ item.EstadoText }}</v-chip>
-                </template>
-
-                <template v-slot:[`item.EstadoCuenta`]="{ item }" >
-                    <v-chip x-small dark
-                        :color="item.EstadoCuentaColor"
-                    >{{item.EstadoCuenta}}</v-chip>
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn x-small rounded outlined
-                        color="info"
-                        @click="$refs.TerapiaSessiones.open(item)"
-                    >
-                        Sesiones
-                    </v-btn>
-                </template>
-            </v-data-table>
         </v-card-text>
 
-        <v-card-actions>
+        <!-- <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -104,7 +124,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
 
         <TerapiaSessiones ref="TerapiaSessiones" @submited="handleTerapiaSesiones" />
     </v-card>
@@ -121,7 +141,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file',
-            title: 'ORDENES - TERAPIAS',
+            title: 'ÓRDENES - TERAPIAS',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
@@ -141,15 +161,15 @@ export default {
             ],
 
             headers: [
-                { text: 'N° Orden', value: 'IdOrdenTerapia' },
-                { text: 'N° Cuenta', value: 'IdCuenta' },
-                { text: 'Fecha Registro', value: 'Fecha' },
-                { text: 'Terapia', value: 'Terapia' },
+                { text: 'N° Orden', value: 'IdOrdenTerapia', align: 'center' },
+                { text: 'N° Cuenta', value: 'IdCuenta', align: 'center' },
+                { text: 'Fecha Registro', value: 'Fecha', align: 'center' },
+                { text: 'Terapia', value: 'Terapia', align: 'center' },
                 { text: 'Progreso', value: 'Progreso', align: 'center' },
                 { text: 'Estado', value: 'EstadoText', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Médico', value: 'Medico' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             items: [],

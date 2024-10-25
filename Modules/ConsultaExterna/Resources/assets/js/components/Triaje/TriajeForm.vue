@@ -13,14 +13,15 @@
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <BuscarCuenta
-                    ref="BuscarCuenta"
-                    @searched="handleBuscarCuenta"
-                    @onClear="handleClearBuscarCuenta"
-                    v-if="action=='create' && !atencion.IdAtencion"
-                />
-
-                <v-row>
+                <v-row dense>
+                    <v-col>
+                        <BuscarCuenta
+                            ref="BuscarCuenta"
+                            @searched="handleBuscarCuenta"
+                            @onClear="handleClearBuscarCuenta"
+                            v-if="action=='create' && !atencion.IdAtencion"
+                        />
+                    </v-col>
                     <v-col cols="12">
                         <InfoAtencion :action="action" :paciente="paciente" :atencion="atencion" @click:clear="clearForm()" />
 
@@ -45,36 +46,32 @@
                         ></span>
 
                         <br>
-                    <div v-if="paciente.Sexo !== 'Masculino' ">
+                        <div v-if="paciente.Sexo !== 'Masculino' ">
 
-                        <div v-if="paciente.IdCondicionMaterna !== 2">
-                            <label class="grey--text">¿Es gestante? </label>
-                                <div class="form-check" >
-                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
-                                    <label class="form-check-label" for="flexRadioDefault1">
-                                    Si
-                                    </label>
-                                </div>
-                              <div class="form-check">
-                                <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
-                                <label class="form-check-label" for="flexRadioDefault2">
-                                  No
-                                </label>
-                              </div>
+                            <div v-if="paciente.IdCondicionMaterna !== 2">
+                                <label class="grey--text">¿Es gestante? </label>
+                                    <div class="form-check" >
+                                        <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
+                                        <label class="form-check-label" for="flexRadioDefault1">
+                                        Si
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
+                                        <label class="form-check-label" for="flexRadioDefault2">
+                                        No
+                                        </label>
+                                    </div>
+                            </div>
 
                         </div>
-
-                    </div>
-
-
-
 
                     </v-col>
 
                     <v-col cols="12" sm="7">
                         <v-row>
                             <!-- Presion -->
-                            <v-col cols="6" sm="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`"
@@ -85,7 +82,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Temperatura -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`Temp ${rangeStr(vnTemp)}`"
@@ -98,7 +95,7 @@
                             </v-col>
 
                             <!-- Pulso -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`Pulso ${rangeStr(vnPulso)}`"
@@ -109,7 +106,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecRespiratoria -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`F.R ${rangeStr(vnFR)}`"
@@ -120,7 +117,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecCardiaca -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`F.C ${rangeStr(vnFC)}`"
@@ -131,7 +128,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- SatO2 -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="tel"
                                     :label="`SATO2 ${rangeStr(vnSAT)}`"
@@ -143,7 +140,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Peso -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="tel"
                                     label="Peso"
@@ -155,7 +152,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Talla -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="tel"
                                     label="Talla"
@@ -167,7 +164,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Pab -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined clearable
                                     label="PAB"
                                     v-model="form.Pab"

@@ -20,7 +20,7 @@
                             <v-col cols="12" class="d-flex">
                                 <b>PACIENTE</b>
                                 <v-icon class="ml-2" small
-                                    title="Editar informacion del paciente"
+                                    title="Editar información del paciente"
                                     v-if="Paciente.ApellidosNombres"
                                     @click="openPacienteForm('edit', Paciente)" color="success"
                                 >mdi-pencil</v-icon>
@@ -37,35 +37,34 @@
 
                             </v-col>
                             <v-col cols="12">
-                                {{ Paciente.ApellidosNombres }}
-
-
+                                <strong>{{ Paciente.ApellidosNombres }}</strong>
                             </v-col>
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6" md="6">
                                 N° Historia: <br>
-                                {{ Paciente.NumeroHistoria }}
+                                <strong>{{ Paciente.NumeroHistoria }}</strong>
                             </v-col>
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6" md="6">
                                 N° Archivo: <br>
-                                {{ Paciente.NumeroArchivo }}
+                                <strong>{{ Paciente.NumeroArchivo }}</strong>
                             </v-col>
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6" md="6">
                                 Sexo: <br>
-                                {{ Paciente.TipoSexo }}
+                                <strong>{{ Paciente.TipoSexo }}</strong>
                             </v-col>
-                            <v-col cols="12" sm="6">
-                                F.Nacimiento: <br> <span style="white-space: nowrap;">
-                                {{ Paciente.FechaNacimiento? $moment(Paciente.FechaNacimiento).format('DD/MM/YYYY') : ''  }}
-                                ({{ calcularEdad(Paciente.FechaNacimiento) }})
-                            </span>
+                            <v-col cols="6" sm="6" md="6">
+                                F. Nacimiento: <br>
+                                <span style="white-space: nowrap;">
+                                <strong>{{ Paciente.FechaNacimiento? $moment(Paciente.FechaNacimiento).format('DD/MM/YYYY') : ''  }}
+                                    ({{ calcularEdad(Paciente.FechaNacimiento) }})</strong>
+                                </span>
                             </v-col>
-                            <v-col cols="12" sm="6">
-                                Tel:
-                                {{ Paciente.Telefono}}
+                            <v-col cols="6" sm="6" md="6">
+                                Teléfono:
+                                <strong>{{ Paciente.Telefono}}</strong>
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col cols="12" sm="4" class="d-flex justify-center align-center">
+                    <v-col cols="12" sm="4" md="4" class="d-flex justify-center align-center">
                         <v-card max-width="80" class="mx-auto" tile flat>
                             <img :src="`data:image/jpeg;base64,${Paciente.Imagen}`" width="100%" v-if="Paciente.Imagen" />
                             <img src="/img/avatar3.png" width="100%" v-else/>

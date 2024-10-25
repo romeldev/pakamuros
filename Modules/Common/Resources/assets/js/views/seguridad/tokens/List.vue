@@ -1,22 +1,26 @@
 <template>
     <v-card outlined>
-        <v-card-title class="d-flex py-2">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn @click="openForm" small icon class="ml-3" color="primary">
+            <b>{{ title }}</b>
+            <v-btn @click="openForm" small icon class="ml-1" color="primary">
                 <v-icon >mdi-plus</v-icon>
             </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <v-data-table dense :headers="headers"
-                :items="records" :loading="loading_submit"
-                loading-text="Cargando..." disable-sort
-                class="elevation-1">
-                <template v-slot:item.actions="{ item }">
-                    <v-icon small color="error" title="Eliminar" @click="deleteRecord(item)">mdi-delete</v-icon>
-                </template>
-            </v-data-table>
+        <v-card-text>
+            <v-row>
+                <v-col cols="12">
+                    <v-data-table dense :headers="headers"
+                        :items="records" :loading="loading_submit"
+                        loading-text="Cargando..." disable-sort
+                        class="elevation-1">
+                        <template v-slot:item.actions="{ item }">
+                            <v-icon small color="error" title="Eliminar" @click="deleteRecord(item)">mdi-delete</v-icon>
+                        </template>
+                    </v-data-table>
+                </v-col>
+            </v-row>
         </v-card-text>
         <Form ref="refForm" @refresh="getRecords"></Form>
     </v-card>
@@ -39,12 +43,12 @@ export default {
     created() {
         this.headers = [
             { text: "ID", value: "id", align: 'center' },
-            { text: "Nombre", value: "name" },
+            { text: "Nombre", value: "name", align: 'center' },
             { text: "Habilidades", value: "abilities", align: 'center' },
             { text: "Ultimo Uso", value: "last_used_at", align: 'center' },
             { text: "Creado", value: "created_at", align: 'center' },
             { text: "Actualizado", value: "updated_at", align: 'center' },
-            { text: "Usuario", value: "user" },
+            { text: "Usuario", value: "user", align: 'center' },
             { text: "Acciones", value: "actions", align: 'center' },
         ];
         this.getRecords();

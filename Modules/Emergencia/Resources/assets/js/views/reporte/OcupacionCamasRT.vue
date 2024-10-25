@@ -14,21 +14,26 @@
             </v-btn>
         </v-card-title>
         <v-card-text>
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                pagination.sync="pagination"
-                :loading="loading"
-                disable-filtering
-                disable-sort
-            >
-                <template v-slot:[`item.index`]="{ index }" >
-                    {{ index + 1 }}
-                </template>
-                <template v-slot:[`item.camas`]="{ item }" >
-                    {{ item.camas.length }}
-                </template>
-            </v-data-table>
+            <v-row>
+                <v-col cols="12">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        pagination.sync="pagination"
+                        :loading="loading"
+                        disable-filtering
+                        disable-sort
+                        class="elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.index`]="{ index }" >
+                            {{ index + 1 }}
+                        </template>
+                        <template v-slot:[`item.camas`]="{ item }" >
+                            {{ item.camas.length }}
+                        </template>
+                    </v-data-table>
+                </v-col>
+            </v-row>
         </v-card-text>
     </v-card>
 </template>

@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" max-width="50rem" persistent>
+    <v-dialog v-model="dialog" max-width="50rem" persistent >
         <v-card>
             <v-card-title class="justify-center warning-text">
                 REGULARIZAR CODIGOS SIGA DE BIENES E INSUMOS

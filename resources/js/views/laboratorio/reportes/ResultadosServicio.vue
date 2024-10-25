@@ -22,7 +22,8 @@
 
             <v-card-subtitle>
                 <!-- class="pa-3 ml-2 mr-2 mt-1" -->
-                <legend class="full-width">
+                <fieldset>
+                    <legend class="full-width">
                     <v-row dense no-gutters justify="space-between">
                         <v-col cols="auto">
                             <v-chip small label outlined>
@@ -116,6 +117,7 @@
                         <v-btn class="primary" small fab @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
                 </v-row>
+                </fieldset>
             </v-card-subtitle>
             <v-card-text>
                 <v-data-table :headers="headers" :items="items" :loading="form.busy" dense disable-sort

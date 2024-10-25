@@ -5,8 +5,8 @@
                     <b class="mt-1">Reportes de Caja Diario</b>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <v-row class="pa-3">
+        <v-card-text>
+            <v-row>
                 <v-tabs class="mb-0"
                   v-model="tab" dense
                   background-color="#0c3d5b"

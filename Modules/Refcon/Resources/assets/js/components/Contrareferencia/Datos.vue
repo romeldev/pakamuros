@@ -138,7 +138,7 @@
                                 :items="meta.calificacionesReferencia"
                                 label="Calificación de la Referencia"
                                 v-model="form.IdCalificacionReferencia"
-                                hide-details="auto" clearable
+                                hide-details="auto"
                                 :error="form.errors.has('IdCalificacionReferencia')"
                                 :error-messages="form.errors.get('IdCalificacionReferencia')"
                             ></v-select>

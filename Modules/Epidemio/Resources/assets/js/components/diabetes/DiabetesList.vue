@@ -15,9 +15,9 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="3" md="2" class="text-left">
+                    <!-- <v-col cols="3" md="2" class="text-left">
                         <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                    </v-col>
+                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>

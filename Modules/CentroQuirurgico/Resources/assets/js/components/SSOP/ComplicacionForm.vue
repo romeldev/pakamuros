@@ -23,7 +23,7 @@
 import { mapActions } from "vuex";
 export default {
     data: () => ({
-        title: "FORMULARIO COMPLICACIONES",
+        title: "COMPLICACIONES",
         dialog: false,
         apiUrl: "/cqx/sop/solicitud/complicacion",
         srv_id: null,

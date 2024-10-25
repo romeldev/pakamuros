@@ -32,7 +32,7 @@
                                             <v-col cols="12">
                                                 <v-autocomplete dense outlined
                                                     :items="meta.servicios"
-                                                    label="Servicio"
+                                                    label="Servicio" clearable
                                                     v-model="form.IdServicio"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdServicio')"
@@ -42,7 +42,7 @@
                                             <!-- Codigo -->
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
-                                                    label="Codigo"
+                                                    label="Codigo" clearable
                                                     v-model="form.Codigo"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Codigo')"
@@ -52,7 +52,7 @@
                                             <!-- Nombre -->
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
-                                                    label="Nombre"
+                                                    label="Nombre" clearable
                                                     v-model="form.Nombre"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Nombre')"
@@ -108,7 +108,7 @@
                                             <!-- CodigoServicioRenaes -->
                                             <v-col cols="12" sm="12" md="6">
                                                 <v-text-field dense outlined
-                                                    label="Codigo (RENAES)"
+                                                    label="Codigo (RENAES)" clearable
                                                     v-model="form.CodigoRenaes"
                                                     hide-details="auto"
                                                     :error="form.errors.has('CodigoRenaes')"
@@ -117,7 +117,7 @@
                                             </v-col>
                                             <!-- TiempoPromedioAtencion -->
                                             <v-col cols="12" sm="12" md="6">
-                                                <v-text-field dense outlined
+                                                <v-text-field dense outlined clearable
                                                     label="Tiempo promedio de atencion"
                                                     v-model="form.TiempoPromedioAtencion"
                                                     hide-details="auto"
@@ -226,7 +226,7 @@
                                             <!-- EdadMinima -->
                                             <v-col cols="6" sm="12" md="6">
                                                 <v-text-field dense outlined
-                                                    label="Edad mínima"
+                                                    label="Edad mínima" clearable
                                                     v-model="form.EdadMinima"
                                                     hide-details="auto"
                                                     :error="form.errors.has('EdadMinima')"
@@ -239,7 +239,7 @@
                                                 <v-text-field dense outlined
                                                     label="Edad máxima"
                                                     v-model="form.EdadMaxima"
-                                                    hide-details="auto"
+                                                    hide-details="auto" clearable
                                                     :error="form.errors.has('EdadMaxima')"
                                                     :error-messages="form.errors.get('EdadMaxima')"
                                                     :disabled="!this.form.IdTipoEdad"

@@ -1,12 +1,13 @@
 <template>
     <v-card>
-        <div class="row ma-1">
-            <div class="col-12">
-                <v-row class="pb-4 pt-1">
-                    <v-col cols="12" class="pb-0">
-                        <h4>Reporte: Relación de camas en hospitalización</h4>
-                        <v-divider class="mb-4"></v-divider>
-                        <fieldset class="pl-2 pb-2">
+        <v-card-title>
+            Relación de camas en hospitalización
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
+            <v-row dense>
+                <v-col>
+                    <fieldset class="pl-2 pb-2">
                             <legend class="w-auto">
                                 <v-chip outlined label small>Parámetros de búsqueda</v-chip>
                             </legend>
@@ -31,17 +32,16 @@
                                 </v-col>
 
                                 <v-col cols="12" sm="12" md="2">
-                                    <v-btn color="primary" block @click="generarReporte">
+                                    <v-btn color="primary" :block="$vuetify.breakpoint.smAndDown" @click="generarReporte">
                                         <v-icon>mdi-file-document</v-icon>Generar reporte
                                     </v-btn>
                                 </v-col>
                             </v-row>
 
-                        </fieldset>
-                    </v-col>
-                </v-row>
-            </div>
-        </div>
+                    </fieldset>
+                </v-col>
+            </v-row>
+        </v-card-text>
     </v-card>
 </template>
 

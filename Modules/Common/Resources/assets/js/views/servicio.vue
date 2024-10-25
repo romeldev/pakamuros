@@ -1,6 +1,6 @@
 <!--Seccion para gestionar los servicios asignados al hospital (en la tabla especilidasdes)-->
 <template>
-    <div class="pt-2 ma-2">
+    <div>
       <ResourceForm
               ref="ResourceForm"
               :IdEspecialidad="IdEspecialidad"

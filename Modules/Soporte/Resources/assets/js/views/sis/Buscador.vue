@@ -104,22 +104,22 @@
         <v-row>
             <v-col cols="12" sm="6" md="6">
                 <h5>Resultados (N° Doc)</h5>
-                <hr>
+                <!-- <hr> -->
                 <v-simple-table dense>
                     <template v-slot:default>
                         <thead>
                         <tr>
-                            <th class="text-left">
+                            <th class="text-center">
                                 CAMPO
                             </th>
-                            <th class="text-left">
+                            <th class="text-center">
                                 VALOR
                             </th>
                         </tr>
                         </thead>
                         <tbody v-if="resultadoAseguradoNroDoc.apePat === null">
                         <tr>
-                            <td class="tetx-center" colspan="2">Sin resultados.</td>
+                            <td class="text-center" colspan="2">Sin resultados.</td>
                         </tr>
                         </tbody>
 
@@ -159,15 +159,15 @@
             </v-col>
             <v-col cols="12" sm="6" md="6">
                 <h5>Resultados (N° Afiliación)</h5>
-                <hr>
+                <!-- <hr> -->
                 <v-simple-table dense>
                     <template v-slot:default>
                         <thead>
                         <tr>
-                            <th class="text-left">
+                            <th class="text-center">
                                 CAMPO
                             </th>
-                            <th class="text-left">
+                            <th class="text-center">
                                 VALOR
                             </th>
                         </tr>

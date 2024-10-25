@@ -1,14 +1,14 @@
 <template>
     <v-card>
-        <v-card-title>
-            <h4><v-icon class="mr-1">mdi-calendar-clock</v-icon>Corrección de reprogramación de citas</h4>
-        </v-card-title>
-        <v-divider class="ma-0 mb-4"></v-divider>
-
-            <div class="col-12">
-                <v-row>
+            <v-card-title>
+                <v-icon class="mr-1">mdi-calendar-clock</v-icon>
+                Corrección de reprogramación de citas
+            </v-card-title>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text>
+                <v-row dense>
                     <v-col cols="12" sm="12" md="7">
-                        <div class="row">
+                        <v-row dense>
                             <v-col cols="8" sm="9" md="9">
                                 <v-text-field v-model="nombres_medico"
                                     outlined dense label="Nombre del médico"
@@ -21,9 +21,6 @@
                                     <v-icon>mdi-account-search</v-icon>Médico
                                 </v-btn>
                             </v-col>
-                        </div>
-
-                        <div class="row">
                             <v-col cols="6" sm="4" md="4">
                                 <v-text-field v-model="nro_cuenta" type="number" clearable outlined dense label="Número de cuenta"></v-text-field>
                             </v-col>
@@ -31,9 +28,6 @@
                             <v-col cols="6" sm="8" md="8">
                                 <v-select label="Tipo de producto" v-model="tipo_producto" clearable outlined dense :items="tipos_productos" item-text="text" item-value="id"></v-select>
                             </v-col>
-                        </div>
-
-                        <div class="row">
                             <v-col cols="12" sm="6" md="4">
                                 <v-text-field v-model="fecha_cita" type="date" clearable outlined dense label="Fecha cita"></v-text-field>
                             </v-col>
@@ -45,15 +39,14 @@
                             <v-col cols="6" sm="3" md="4">
                                 <v-text-field v-model="hora_fin" type="time" clearable outlined dense label="Hora fin"></v-text-field>
                             </v-col>
-                        </div>
-
-                        <v-btn color="primary" class="btn btn-block" @click="enviar" :loading="loading">
-                            <span class="mdi mdi-tools"></span> Ejecutar corrección
-                        </v-btn>
-
-
+                            <v-col cols="12" sm="12" md=12>
+                                <v-btn color="primary" class="btn btn-block" @click="enviar" :loading="loading">
+                                    <span class="mdi mdi-tools"></span> Ejecutar corrección
+                                </v-btn>
+                            </v-col>
+                        </v-row>
                     </v-col>
-                    <v-col cols="12" sm="12" md="5" class="pb-0">
+                    <v-col cols="12" sm="12" md="5">
                         <div class="alert alert-info pb-0">
                             <ul>
                                 <li>
@@ -78,10 +71,7 @@
                         </div>
                     </v-col>
                 </v-row>
-            </div>
-
-
-
+            </v-card-text>
         <modal-medico
             :showModal.sync="dialogMedico"
             :return.sync="medico"

@@ -22,7 +22,7 @@
                 </template>
             </c-basic-filters>
         </v-card-title>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
                 <template slot="paciente_text" slot-scope="{ item }">
                     {{ item.paciente_text | capitalize}}
@@ -119,15 +119,15 @@ export default {
             this.filters.user_id = this.userId;
         }
         this.headers = [
-            { text: "N° Cuenta", value: "IdCuentaAtencion", },
+            { text: "N° Cuenta", value: "IdCuentaAtencion", width: "5", align: 'center'},
             { text: "Paciente", value: "paciente_text", },
             { text: "Consultorio Origen", value: "servicio_text", },
-            { text: "Tipo", value: "tipoSolicitud", },
+            { text: "Tipo", value: "tipoSolicitud", align: 'center'},
             { text: "Profesional de la Salud", value: "especialista_text", },
-            { text: "F. Cirugía", value: "fecha_estimada_qx", },
-            { text: "Reg.", value: "created_at", },
+            { text: "F. Cirugía", value: "fecha_estimada_qx", align: 'center'},
+            { text: "F. Registro", value: "created_at", align: 'center'},
             // { text: "Estado", value: "estado", },
-            { text: "", value: "actions", width: "5", },
+            { text: "Acciones", value: "actions", width: "5", align: 'center'},
         ];
     },
     methods: {

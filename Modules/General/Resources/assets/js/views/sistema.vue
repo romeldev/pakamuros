@@ -1,12 +1,12 @@
 <template>
     <v-card outlined>
-        <v-card-title class="d-flex py-2">
+        <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <v-row class="pa-3">
+        <v-card-text>
+            <v-row >
                 <v-col cols="12" sm="12" md="6">
                     <General :data-form="form.General" @update="updateGeneral"/>
                 </v-col>

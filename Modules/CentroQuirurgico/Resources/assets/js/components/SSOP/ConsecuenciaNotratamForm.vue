@@ -17,7 +17,7 @@
 import { mapActions } from "vuex";
 export default {
     data: () => ({
-        title: "FORMULARIO COMPLICACIONES",
+        title: "COMPLICACIONES N.T.",
         dialog: false,
         apiUrl: "/cqx/sop/solicitud/consecuencia-notratam",
         srv_id: null,

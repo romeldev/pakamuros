@@ -1,7 +1,8 @@
 <template>
-    <v-card outlined elevation="0">
-        <v-card-subtitle class="pa-3 ml-2 mr-2 mt-1">
-            <legend class="full-width">
+    <v-card>
+        <v-card-subtitle>
+            <fieldset>
+                <legend class="full-width">
                 <v-row dense no-gutters>
                     <v-col cols="auto">
                         <v-chip small label outlined>
@@ -17,19 +18,19 @@
 
                     </v-col>
                     <v-spacer></v-spacer>
-                    <v-col cols="auto" class="d-flex flex-column flex-sm-row">
-                        <v-btn color="orange lighten-2 mr-2 mb-1" small :block="$vuetify.breakpoint.smAndDown" :href="urlPowerBi" target="_blank" style="text-decoration: none;">
+                    <v-col class="text-right">
+                        <v-btn color="orange lighten-2" class="" small :block="$vuetify.breakpoint.xsOnly" :href="urlPowerBi" target="_blank" style="text-decoration: none;">
                             <img src="./img/powerbi_icon.svg" alt="Power BI" style="width: 24px; height: 24px;"/>
                             Power BI
                         </v-btn>
-                        <v-btn color="success" small :block="$vuetify.breakpoint.smAndDown" @click="exportExcel()">
+                        <v-btn color="#107D42" small dark :block="$vuetify.breakpoint.xsOnly" @click="exportExcel()">
                             <v-icon left> mdi-microsoft-excel </v-icon>Exportar
                         </v-btn>
                     </v-col>
                 </v-row>
             </legend>
 
-        <v-row v-if="isVisible" class="pt-3 pl-3 pr-3">
+        <v-row v-if="isVisible" dense>
             <v-col cols="6" sm="6" md="4">
                 <CBuscadorMedico  @selected="selected" />
             </v-col>
@@ -93,19 +94,34 @@
                     </v-btn>
             </v-col>
         </v-row>
+            </fieldset>
     </v-card-subtitle>
-    <v-card-text class="pa-0">
-        <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering dense
-            hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
-            <template v-slot:[`item.NOMBRE_MEDICO`]="{ item }">
-                {{ item.NOMBRE_MEDICO | capitalize }}
-            </template>
-            <template v-slot:[`item.FECHA_PROGR`]="{ item }">
-                {{ $moment(item.FECHA_PROGR).format('DD/MM/YYYY') }}
-            </template>
-        </v-data-table>
-        </v-card-text>
-        <v-card-actions>
+    <v-card-text>
+        <v-row>
+            <v-col cols="12" sm="12" md="12">
+                <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering dense
+                    hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded" >
+                    <template v-slot:[`item.NOMBRE_MEDICO`]="{ item }">
+                        {{ item.NOMBRE_MEDICO | capitalize }}
+                    </template>
+                    <template v-slot:[`item.FECHA_PROGR`]="{ item }">
+                        {{ $moment(item.FECHA_PROGR).format('DD/MM/YYYY') }}
+                    </template>
+                </v-data-table>
+            </v-col>
+            <v-col cols="12" sm="2" md="2">
+                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Ítems por página"
+                hide-details="auto" @change="getData()">
+                </v-select>
+            </v-col>
+            <v-col cols="12" sm="10" md="10">
+                <v-pagination v-model="page" :length="pageCount" total-visible="7"
+                @input="getData(false)">
+            </v-pagination>
+            </v-col>
+        </v-row>
+    </v-card-text>
+        <!-- <v-card-actions>
             <div style="width: 180px">
                 <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
                 hide-details="auto" @change="getData()">
@@ -114,7 +130,7 @@
             <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
                 @input="getData(false)">
             </v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 
   </template>

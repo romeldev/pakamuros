@@ -2,7 +2,7 @@
     <v-card>
         <v-card-title>
             <v-icon left>mdi-file</v-icon>
-                <h4>Reporte: Consumo por cuenta</h4>
+                Reporte: Consumo por cuenta
 
         </v-card-title>
         <v-divider class="ma-0"></v-divider>

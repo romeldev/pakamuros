@@ -10,20 +10,20 @@
                     <template v-if="filter">
                         <v-btn class="font-weight-bold font-custom control-label"
                             :color="seeMoreCmp ? 'error' : 'primary'" small text @click="clickSeeMore">
-                            <strong> {{ seeMoreCmp ? "[- Ocultar Filtros]" : "[+ Ver filtros]" }}
+                            <strong> {{ seeMoreCmp ? "- Filtros" : "+ Filtros" }}
                             </strong>
                         </v-btn>
                     </template>
-                    <!-- <template>
-                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
+                    <template>
+                        <!-- <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
                             :loading="loading">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
                         <v-btn v-if="clearable" color="error" @click="clickClean()" fab x-small title="LIMPIAR FILTROS"
                             :loading="loading" outlined>
                             <v-icon>mdi-broom</v-icon>
-                        </v-btn>
-                    </template> -->
+                        </v-btn>-->
+                    </template>
                 </v-col>
                 <template v-if="crud">
                     <slot name="crud">
@@ -50,6 +50,15 @@
                 </slot> -->
                 <slot name="body.append">
                 </slot>
+                <template>
+                    <v-col cols="2" sm="2" md="2">
+
+                        <v-btn color="primary" @click="$emit('click:search')" fab small title="BUSCAR"
+                            :loading="loading" >
+                            <v-icon>mdi-magnify</v-icon>
+                        </v-btn>
+                    </v-col>
+                </template>
             </v-row>
         </template>
         <slot name="footer.append">

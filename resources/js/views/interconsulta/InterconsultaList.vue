@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <v-card-title class="d-flex py-2">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
@@ -12,9 +12,10 @@
             </v-btn> -->
 
         </v-card-title>
-        <v-card-text class="pa-0">
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
 
-            <v-row class="ma-1">
+            <v-row dense>
 
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense outlined clearable
@@ -25,7 +26,7 @@
                         @change="getData()"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="9" sm="4">
+                <v-col cols="10" sm="4">
                     <v-text-field dense outlined clearable
                         type="date"
                         v-model="form.Fecha"
@@ -34,37 +35,56 @@
                         @change="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="3" sm="2" class="text-left">
+                <v-col cols="2" sm="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
+                <v-col cols="12" class="mb-2 mt-2">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        disable-filtering
+                        disable-pagination
+                        disable-sort
+                        hide-default-footer
+                        :loading="loading"
+                        class="elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.FechaSolicitud`]="{ item }" >
+                            {{ item.FechaSolicitud | moment('DD/MM/YYYY HH:mm A')}}
+                        </template>
+                        <template v-slot:[`item.EstadoItem`]="{ item }" >
+                            <v-chip x-small dark outlined
+                                :color="item.EstadoItem.color"
+                            >{{item.EstadoItem.text}}</v-chip>
+                        </template>
+
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-btn @click="goRespuesta(item)" x-small rounded class="info">
+                                Responder
+                            </v-btn>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
             </v-row>
-
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-filtering
-                disable-pagination
-                disable-sort
-                hide-default-footer
-                :loading="loading"
-            >
-                <template v-slot:[`item.FechaSolicitud`]="{ item }" >
-                    {{ item.FechaSolicitud | moment('DD/MM/YYYY HH:mm A')}}
-                </template>
-                <template v-slot:[`item.EstadoItem`]="{ item }" >
-                    <v-chip x-small dark outlined
-                        :color="item.EstadoItem.color"
-                    >{{item.EstadoItem.text}}</v-chip>
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn @click="goRespuesta(item)" x-small rounded class="info">
-                        Responder
-                    </v-btn>
-                </template>
-            </v-data-table>
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -80,7 +100,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 
@@ -103,7 +123,7 @@ export default {
                 { text: 'Especialidad Solicitada', value: 'EspecialidadSolicitada' },
                 { text: 'Motivo', value: 'MotivoInterconsulta' },
                 { text: 'Estado', value: 'EstadoItem' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],

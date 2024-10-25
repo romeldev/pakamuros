@@ -198,7 +198,7 @@
                     v-if="form.IdCuentas.length"
                     title="HISTORIA"
                 >
-                    <v-icon color="error">mdi-file-pdf-box</v-icon>
+                    <v-icon>mdi-file-pdf-box</v-icon>
                     HISTORIA
                 </v-btn>
                 &nbsp;RF: {{ form.IdResponsableFinal }}

@@ -1229,6 +1229,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _moduleCommon_components_GestionCama_GestionCama_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @moduleCommon/components/GestionCama/GestionCama.vue */ "./Modules/Common/Resources/assets/js/components/GestionCama/GestionCama.vue");
 /* harmony import */ var _Clock_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Clock.vue */ "./resources/js/layouts/Clock.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -1352,6 +1355,42 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       })["catch"](function (error) {
         console.log(error.config);
       });
+    },
+    onClear: function onClear() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this4.saving = true;
+              _context.next = 4;
+              return axios.get("/cache/clear");
+            case 4:
+              data = _context.sent;
+              _this4.$toast('info', 'Cache limpiado!');
+              _context.next = 12;
+              break;
+            case 8:
+              _context.prev = 8;
+              _context.t0 = _context["catch"](0);
+              console.error(_context.t0.message);
+              _this4.$toast('error', 'Error al limpiar cache');
+            case 12:
+              _context.prev = 12;
+              _this4.saving = false;
+              _this4.$router.replace({
+                query: null
+              });
+              window.location.href = window.location.href;
+              return _context.finish(12);
+            case 17:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 8, 12, 17]]);
+      }))();
     }
   }
 });
@@ -1800,15 +1839,20 @@ var render = function render() {
     }
   }, [_c("v-icon", [_vm._v("mdi-reload")])], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
-      icon: ""
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
     },
     on: {
       click: function click($event) {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pt-1"
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
   }, [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
@@ -1817,6 +1861,7 @@ var render = function render() {
   }, [_c("v-select", {
     attrs: {
       dense: "",
+      clearable: "",
       outlined: "",
       items: _vm.meta.tiposServicios,
       "item-value": "IdTipoServicio",
@@ -1869,12 +1914,13 @@ var render = function render() {
     attrs: {
       cols: "12",
       sm: "6",
-      md: "3"
+      md: "6"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
+      clearable: "",
       items: _vm.opcionesBuscar,
       label: "Buscar por",
       "hide-details": "auto"
@@ -1890,7 +1936,7 @@ var render = function render() {
     attrs: {
       cols: "12",
       sm: "6",
-      md: "3"
+      md: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -2541,6 +2587,7 @@ var render = function render() {
       dark: ""
     }
   }, [_c("navegation-drawer-left", {
+    staticClass: "custom-drawer",
     attrs: {
       drawer: _vm.drawer,
       clipped: _vm.clipped,
@@ -2846,15 +2893,14 @@ var render = function render() {
     attrs: {
       fab: "",
       dark: "",
-      outlined: "",
-      title: "Actualizar",
+      title: "Limpiar cache",
       small: "",
       color: "primary"
     },
     on: {
-      click: _vm.update
+      click: _vm.onClear
     }
-  }, [_c("v-icon", [_vm._v("mdi-refresh")])], 1), _vm._v(" "), _c("v-btn", {
+  }, [_c("v-icon", [_vm._v("mdi-broom")])], 1), _vm._v(" "), _c("v-btn", {
     attrs: {
       icon: ""
     },
@@ -2950,7 +2996,8 @@ var render = function render() {
       display: "flex",
       "flex-direction": "column",
       "align-items": "center",
-      "text-align": "center"
+      "text-align": "center",
+      "margin-top": "5px"
     }
   }, [_c("v-list-item-avatar", {
     staticStyle: {
@@ -2980,12 +3027,11 @@ var render = function render() {
       position: "relative",
       top: "-21px"
     }
-  }), _vm._v(" "), _c("v-list", [_c("v-list-item", {
-    staticClass: "menu-item",
+  }), _vm._v(" "), _c("v-list", {
     staticStyle: {
-      "margin-top": "-90px"
+      "margin-top": "-40px"
     }
-  }), _vm._v(" "), _vm._l(_vm._grupos, function (grupo, i) {
+  }, _vm._l(_vm._grupos, function (grupo, i) {
     return grupo.items.length > 0 && _vm.barGroup(grupo.clave) ? _c("v-list-group", {
       key: i,
       "class": {
@@ -3006,7 +3052,8 @@ var render = function render() {
         fn: function fn() {
           return [_c("VueIcon", {
             staticStyle: {
-              margin: "5px",
+              margin: "4px",
+              "margin-right": "-20px",
               color: "#fff"
             },
             attrs: {
@@ -3021,9 +3068,10 @@ var render = function render() {
           return [_c("v-list-item-content", [_c("v-list-item-title", {
             staticClass: "v-list-item-title",
             style: {
+              marginRight: "-10px",
               color: _vm.isActiveGroup(grupo) ? "#fff" : "#fff",
               fontFamily: "Roboto, sans-serif",
-              fontSize: "1rem" // Cyan claro cuando está activo, blanco cuando está inactivo
+              fontSize: "16px" // Cyan claro cuando está activo, blanco cuando está inactivo
             }
           }, [_vm._v("\n            " + _vm._s(grupo.title) + " ")])], 1)];
         },
@@ -3083,7 +3131,7 @@ var render = function render() {
         }
       }, [_vm._v("\n            " + _vm._s(item.title) + " ")])], 1)], 1);
     })], 2) : _vm._e();
-  })], 2)], 1);
+  }), 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -3121,8 +3169,6 @@ var render = function render() {
   }, [_c("v-list", [_c("v-list-item", [_c("v-list-item-title", [_vm._v("CONFIGURACION")])], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("ZoomPicker"), _vm._v(" "), _c("v-divider", {
-    staticClass: "ma-0"
-  }), _vm._v(" "), _c("ClearCache"), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("ModoTema"), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
@@ -3247,7 +3293,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\r\n.v-leave-active[data-v-533aa8e0] {\r\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0],\r\n.v-leave-to[data-v-533aa8e0]\r\n\r\n/* .fade-leave-active below version 2.1.8 */\r\n    {\r\n    opacity: 0;\n}\n#footer-wrapper *[data-v-533aa8e0] {\r\n    display: none;\n}\n#footer-wrapper:hover *[data-v-533aa8e0] {\r\n    display: block;\n}\n.footer[data-v-533aa8e0] {\r\n    position: fixed; /* Mantiene el footer fijo en la parte inferior */\r\n    bottom: 0; /* Ancla el footer al fondo */\r\n    left: 0; /* Alinea el footer con el borde izquierdo */\r\n    width: 100%; /* Asegura que el footer ocupe todo el ancho */\r\n    background-color: #f9f9f9; /* Color de fondo del footer */\r\n    border-top: 1px solid #ddd; /* Borde superior opcional */\r\n    z-index: 10; /* Asegura que el footer esté detrás del contenido principal y el menú */\r\n    padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */\r\n    padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */\r\n    height: 35px; /* Ajusta la altura para hacerlo más delgado */\r\n    line-height: 4px; /* Ajusta el alineamiento del texto dentro del footer */\n}\n.footer-image[data-v-533aa8e0] {\r\n    margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */\n}\r\n\r\n /*  .v-navigation-drawer {\r\n    z-index: 20;\r\n    position: absolute;\r\n\r\n}*/\r\n", ""]);
+exports.push([module.i, "\n\n/* .custom-drawer {\n    width: 280px !important;\n    background-color: #124A71;\n} */\n.v-enter-active[data-v-533aa8e0],\n.v-leave-active[data-v-533aa8e0] {\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0],\n.v-leave-to[data-v-533aa8e0]\n\n/* .fade-leave-active below version 2.1.8 */\n    {\n    opacity: 0;\n}\n#footer-wrapper *[data-v-533aa8e0] {\n    display: none;\n}\n#footer-wrapper:hover *[data-v-533aa8e0] {\n    display: block;\n}\n.footer[data-v-533aa8e0] {\n    position: fixed; /* Mantiene el footer fijo en la parte inferior */\n    bottom: 0; /* Ancla el footer al fondo */\n    left: 0; /* Alinea el footer con el borde izquierdo */\n    width: 100%; /* Asegura que el footer ocupe todo el ancho */\n    background-color: #f9f9f9; /* Color de fondo del footer */\n    border-top: 1px solid #ddd; /* Borde superior opcional */\n    z-index: 10; /* Asegura que el footer esté detrás del contenido principal y el menú */\n    padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */\n    padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */\n    height: 35px; /* Ajusta la altura para hacerlo más delgado */\n    line-height: 4px; /* Ajusta el alineamiento del texto dentro del footer */\n}\n.footer-image[data-v-533aa8e0] {\n    margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */\n}\n\n /*  .v-navigation-drawer {\n    z-index: 20;\n    position: absolute;\n\n}*/\n", ""]);
 
 // exports
 
@@ -3266,7 +3312,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\r\n/* Para la barra de desplazamiento completa */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar {\r\n  width: 1px !important;\r\n  /* Ancho de la barra de desplazamiento */\n}\r\n\r\n/* Para la pista de la barra de desplazamiento (fondo) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-track {\r\n  background: #0c3d5b;\r\n  /* Color de fondo de la pista */\r\n  border-radius: 5px;\n}\r\n\r\n/* Para la \"thumb\" de la barra de desplazamiento (la parte que se mueve) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb {\r\n  /*  background-color: #00ffff; */\r\n  background-color: #e9eded;\r\n  /* Color de la \"thumb\" */\r\n  border-radius: 5px;\r\n  border: 2px solid #124A71;\r\n  /* Añadir un borde para mejor contraste */\n}\r\n\r\n/* Opcional: Cambio de color al hacer hover */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb:hover {\r\n  background-color: #008b8b;\r\n  /* Cambia el color al pasar el cursor */\n}\r\n\r\n/* Opcional: Estilo del scroll en Firefox */\n.drawer[data-v-3a6d5138] {\r\n  scrollbar-width: thin;\r\n  scrollbar-color: #2c6297 #0c3d5b;\r\n  /* Color de la \"thumb\" y la pista */\n}\n.v-list-item[data-v-3a6d5138]:hover {\r\n  background-color: #0c3d5b;\r\n  /* Un color un poco más oscuro al pasar el cursor */\r\n  color: #00ffff;\r\n  /* Cambia el color del texto a negro */\n}\n.v-list-item:hover .v-list-item-title[data-v-3a6d5138] {\r\n  color: #00ffff !important;\r\n  /* Forzar el color negro al hacer hover */\n}\r\n\r\n/* Para los sub-ítems */\r\n/* Asegurar que los sub-ítems también respondan al hover */\n.v-list-item-group .v-list-item[data-v-3a6d5138]:hover {\r\n  background-color: #0c3d5b;\r\n  color: #000000 !important;\n}\n.v-list-item-group .v-list-item:hover .v-list-item-title[data-v-3a6d5138],\r\n.v-list-item-group .v-list-item:hover .v-list-item-subtitle[data-v-3a6d5138] {\r\n  color: #000000 !important;\n}\n.v-application .v-list-item.active-item .v-list-item-title[data-v-3a6d5138] {\r\n  color: #00ffff !important;\n}\n.v-application .v-list-item.inactive-item .v-list-item-title[data-v-3a6d5138] {\r\n  color: #fff !important;\r\n  color: #9e9e9e;\n}\n.v-application .primary--text[data-v-3a6d5138] {\r\n  color: #ffffff !important;\r\n  caret-color: #1976d2 !important;\n}\n.v-list-item-title[data-v-3a6d5138] {\r\n  white-space: normal;\r\n  /* Permite el ajuste del texto en varias líneas */\r\n  /*  word-break: break-word; */\r\n  overflow: visible;\r\n  /* Asegura que el contenido no esté oculto */\r\n  line-height: 1.5;\r\n  margin-left: 0px;\r\n  /* Asegúrate de que el contenido no tenga margen izquierdo adicional */\r\n  min-height: 0 5px;\r\n  font-family: \"Roboto\", sans-serif;\n}\n.v-list-item__icon[data-v-3a6d5138] {\r\n  color: #ffffff !important;\r\n  /* Esto forzará que todos los íconos sean blancos */\n}\n.theme--light.v-icon[data-v-3a6d5138] {\r\n  color: rgba(255, 255, 255, 0.7) !important;\n}\r\n", ""]);
+exports.push([module.i, "\n/* Para la barra de desplazamiento completa */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar {\n  width: 1px !important;\n  /* Ancho de la barra de desplazamiento */\n}\n\n/* Para la pista de la barra de desplazamiento (fondo) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-track {\n  background: #0c3d5b;\n  /* Color de fondo de la pista */\n  border-radius: 5px;\n}\n\n/* Para la \"thumb\" de la barra de desplazamiento (la parte que se mueve) */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb {\n  /*  background-color: #00ffff; */\n  background-color: #e9eded;\n  /* Color de la \"thumb\" */\n  border-radius: 5px;\n  border: 2px solid #124A71;\n  /* Añadir un borde para mejor contraste */\n}\n\n/* Opcional: Cambio de color al hacer hover */\n.drawer[data-v-3a6d5138]::-webkit-scrollbar-thumb:hover {\n  background-color: #008b8b;\n  /* Cambia el color al pasar el cursor */\n}\n\n/* Opcional: Estilo del scroll en Firefox */\n.drawer[data-v-3a6d5138] {\n  scrollbar-width: thin;\n  scrollbar-color: #2c6297 #0c3d5b;\n  /* Color de la \"thumb\" y la pista */\n}\n.v-list-item[data-v-3a6d5138]:hover {\n  background-color: #0c3d5b;\n  /* Un color un poco más oscuro al pasar el cursor */\n  color: #00ffff;\n  /* Cambia el color del texto a negro */\n}\n.v-list-item:hover .v-list-item-title[data-v-3a6d5138] {\n  color: #00ffff !important;\n  /* Forzar el color negro al hacer hover */\n}\n\n/* Para los sub-ítems */\n/* Asegurar que los sub-ítems también respondan al hover */\n.v-list-item-group .v-list-item[data-v-3a6d5138]:hover {\n  background-color: #0c3d5b;\n  color: #000000 !important;\n}\n.v-list-item-group .v-list-item:hover .v-list-item-title[data-v-3a6d5138],\n.v-list-item-group .v-list-item:hover .v-list-item-subtitle[data-v-3a6d5138] {\n  color: #000000 !important;\n}\n.v-application .v-list-item.active-item .v-list-item-title[data-v-3a6d5138] {\n  color: #00ffff !important;\n}\n.v-application .v-list-item.inactive-item .v-list-item-title[data-v-3a6d5138] {\n  color: #fff !important;\n  color: #9e9e9e;\n}\n.v-application .primary--text[data-v-3a6d5138] {\n  color: #ffffff !important;\n  caret-color: #1976d2 !important;\n}\n.v-list-item-title[data-v-3a6d5138] {\n  white-space: normal;\n  /* Permite el ajuste del texto en varias líneas */\n  /*  word-break: break-word; */\n  overflow: visible;\n  /* Asegura que el contenido no esté oculto */\n  line-height: 1.5;\n  margin-left: 0px;\n  /* Asegúrate de que el contenido no tenga margen izquierdo adicional */\n  min-height: 0 5px;\n  font-family: \"Roboto\", sans-serif;\n}\n.v-list-item__icon[data-v-3a6d5138] {\n  color: #ffffff !important;\n  /* Esto forzará que todos los íconos sean blancos */\n}\n.theme--light.v-icon[data-v-3a6d5138] {\n  color: rgba(255, 255, 255, 0.7) !important;\n}\n", ""]);
 
 // exports
 

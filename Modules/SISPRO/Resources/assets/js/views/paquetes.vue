@@ -1,6 +1,6 @@
 <template>
     <div>
-        <Paquetes class="ma-3" />
+        <Paquetes/>
     </div>
 </template>
 

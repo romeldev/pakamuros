@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="pa-3 ml-2 mr-2 mt-1">
-
-            <legend class="full-width">
-                <v-row dense no-gutters justify="space-between">
+        <v-card-subtitle>
+            <fieldset>
+                <legend>
+                <v-row dense>
                     <v-col cols="auto">
                         <v-chip small label outlined>
                             <v-icon left>{{ icon }}</v-icon>
@@ -28,7 +28,7 @@
             </legend>
 
 
-            <v-row v-if="isVisible" class="mt-2">
+            <v-row v-if="isVisible">
 
                 <v-col cols="12" sm="6" md="3">
                     <v-autocomplete dense outlined clearable
@@ -134,6 +134,7 @@
                     </v-btn>
                 </v-col>
             </v-row>
+            </fieldset>
         </v-card-subtitle>
         <v-card-text>
             <v-row>

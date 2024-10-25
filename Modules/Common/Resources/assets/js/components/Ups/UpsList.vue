@@ -1,87 +1,107 @@
 <template>
-    <v-card outlined class="ml-2 mr-2 mb-1 mt-1">
-        <v-card-title class="d-flex py-2">
+    <v-card outlined>
+        <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
                     <b class="mt-1">{{ title }}</b>
-                    <v-btn small icon color="primary" class="ml-3"
+                    <v-btn small icon color="primary" class="ml-1"
                         @click="clickCrud()">
                         <v-icon>mdi-plus</v-icon>
                     </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <!-- Para buscar -->
-            <v-row class="pa-3">
-                <v-col cols="12" md="4" sm="4">
+            <v-row dense>
+                <v-col cols="12" md="4" sm="5">
                     <v-text-field dense outlined
-                        type="search"
+                        type="search" clearable
                         label="Departamento"
                         v-model="form.NombreDepartamento"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="9" md="4" sm="4">
+                <v-col cols="10" md="4" sm="5">
                     <v-text-field dense outlined
                         type="search"
-                        label="Ups"
+                        label="UPS" clearable
                         v-model="form.NombreUps"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="3" md="2" sm="2" class="text-left">
-                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                <v-col cols="2" md="2" sm="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12" class="mb-2">
+                    <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+                        hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded">
+
+                        <template v-slot:[`item.NombreUps`]="{ item }">
+                            {{ item.NombreUps | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.actions`]="{ item }">
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small v-bind="attrs" v-on="on">
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list dense>
+                                    <v-list-item @click="clickCrud('show', item)">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item)">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item)">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+
+                        </template>
+
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
                 </v-col>
             </v-row>
-            <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0">
 
-                <template v-slot:[`item.NombreUps`]="{ item }">
-                    {{ item.NombreUps | capitalize }}
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item }">
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small v-bind="attrs" v-on="on">
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
-                        </template>
-                        <v-list dense>
-                            <v-list-item @click="clickCrud('show', item)">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
-
-                </template>
-
-            </v-data-table>
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
             <div style="width: 180px">
                 <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
                     hide-details="auto" @change="getData()"></v-select>
             </div>
             <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
                 @input="getData()"></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 <script>
@@ -99,8 +119,8 @@ export default {
             }),
 
             headers: [
-                { text: "Departamento", value: "NombreDepartamento" },
-                { text: "Ups", value: "NombreUps" },
+                { text: "Departamento", value: "NombreDepartamento", width: 160, align: "center" },
+                { text: "Ups", value: "NombreUps", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
 

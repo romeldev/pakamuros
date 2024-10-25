@@ -12,7 +12,7 @@
         <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="12">
                         <v-card outlined>
 
                             <v-card-subtitle class="d-flex py-2">
@@ -37,23 +37,23 @@
                             <v-card-text>
                                 <v-row no-gutters>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         ID: {{ form.IdPaquete }}
                                     </v-col>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         Periodo: {{ form.AnioMes }}
                                     </v-col>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         Fecha Registro: {{ form.FechaRegistro? $moment(form.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
                                     </v-col>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         Fecha Envio: {{ form.FechaEnvio? $moment(form.FechaEnvio).format('DD/MM/YYYY HH:mm'): '' }}
                                     </v-col>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         Fecha Consulta: {{ form.FechaConsulta? $moment(form.FechaConsulta).format('DD/MM/YYYY HH:mm'): '' }}
                                     </v-col>
                                 </v-row>

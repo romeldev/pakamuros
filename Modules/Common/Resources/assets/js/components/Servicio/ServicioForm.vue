@@ -15,7 +15,7 @@
                     <v-col cols="12" sm="12" md="12">
                         <v-autocomplete :loading="loadingMeta" :items="meta.tipoServicioOptions" label="Tipo de Servicio"
                             hide-details="auto" v-model="form.IdTipoServicio"
-                            :error="form.errors.has('IdTipoServicio')"
+                            :error="form.errors.has('IdTipoServicio')" clearable
                             :error-messages="form.errors.get('IdTipoServicio')"
                             dense outlined>
                         </v-autocomplete>
@@ -23,7 +23,7 @@
                     <v-col cols="6" sm="6" md="6">
                         <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions"
                             label="Departamento" hide-details="auto" v-model="form.IdDepartamento"
-                            :error="form.errors.has('IdDepartamento')"
+                            :error="form.errors.has('IdDepartamento')" clearable
                             :error-messages="form.errors.get('IdDepartamento')"
                             dense outlined>
                         </v-autocomplete>
@@ -31,7 +31,7 @@
                     <v-col cols="6" sm="6" md="6">
                         <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
                             hide-details="auto" v-model="form.IdUps"
-                            :error="form.errors.has('IdUps')"
+                            :error="form.errors.has('IdUps')" clearable
                             :error-messages="form.errors.get('IdUps')"
                             dense outlined>
                         </v-autocomplete>
@@ -39,7 +39,7 @@
                     <v-col cols="12" sm="12" md="12">
                         <v-autocomplete :loading="loadingMeta" :items="_servicioCatalogoOptions" label="Servicio"
                             hide-details="auto" v-model="form.IdServicioCatalogo"
-                            :error="form.errors.has('IdServicioCatalogo')"
+                            :error="form.errors.has('IdServicioCatalogo')" clearable
                             :error-messages="form.errors.get('IdServicioCatalogo')"
                             dense outlined>
                         </v-autocomplete>
@@ -48,7 +48,7 @@
                     <v-col cols="9" sm="9" md="9">
 
                         <v-text-field dense outlined type="text" :label="'Nombre de Servicio'" v-model="form.Nombre"
-                            hide-details="auto" :error="form.errors.has('Nombre')"
+                            hide-details="auto" :error="form.errors.has('Nombre')" clearable
                             :error-messages="form.errors.get('Nombre')"></v-text-field>
                     </v-col>
                     <v-col cols="3" sm="3" md="3">
@@ -64,7 +64,7 @@
                     <!-- Servicio Médico -->
                     <v-col cols="6" sm="6" md="6">
                         <v-select :loading="loadingMeta" :items="meta.servicioMedicoOptions" label="Servicio Médico"
-                            hide-details="auto" v-model="form.MedicoNoMedico"
+                            hide-details="auto" v-model="form.MedicoNoMedico" clearable
                             :error="form.errors.has('MedicoNoMedico')"
                             :error-messages="form.errors.get('MedicoNoMedico')"
                             dense outlined>
@@ -75,19 +75,19 @@
                     <v-col cols="6" sm="6" md="6">
                         <v-text-field dense outlined type="text" :label="'Tiempo Promedio de Atención'"
                             v-model="form.TiempoPromedioAtencion" hide-details="auto"
-                            :error="form.errors.has('TiempoPromedioAtencion')"
+                            :error="form.errors.has('TiempoPromedioAtencion')" clearable
                             :error-messages="form.errors.get('TiempoPromedioAtencion')"></v-text-field>
                     </v-col>
 
-                        <v-col cols="3" sm="3" md="2">
+                        <v-col cols="4" sm="3" md="2">
                             <v-text-field clearable dense outlined type="text" :label="'Id'" readonly v-model="form.EspecialidadCE.IdProductoConsulta"
                                 hide-details="auto" :error="form.errors.has('EspecialidadCE.IdProductoConsulta')"
                                 @input="handleIdProducto('C')"
                                 :error-messages="form.errors.get('EspecialidadCE.IdProductoConsulta')"></v-text-field>
                         </v-col>
-                        <v-col cols="7" sm="7" md="3">
+                        <v-col cols="6" sm="7" md="3">
                             <v-text-field dense outlined type="text" :label="'Codigo'" readonly v-model="form.EspecialidadCE.CodigoProductoConsulta"
-                                hide-details="auto" :error="form.errors.has('EspecialidadCE.CodigoProductoConsulta')"
+                                hide-details="auto" :error="form.errors.has('EspecialidadCE.CodigoProductoConsulta')" clearable
                                 :error-messages="form.errors.get('EspecialidadCE.CodigoProductoConsulta')"></v-text-field>
                         </v-col>
                         <v-col cols="2" sm="2" md="1">
@@ -98,19 +98,19 @@
                         </v-col>
                         <v-col cols="12" sm="12" md="6">
                             <v-text-field dense outlined type="text" :label="'Producto Consulta'" readonly v-model="form.EspecialidadCE.NombreProductoConsulta"
-                                hide-details="auto" :error="form.errors.has('EspecialidadCE.NombreProductoConsulta')"
+                                hide-details="auto" :error="form.errors.has('EspecialidadCE.NombreProductoConsulta')" clearable
                                 :error-messages="form.errors.get('EspecialidadCE.NombreProductoConsulta')"></v-text-field>
                         </v-col>
 
-                        <v-col cols="3" sm="3" md="2">
+                        <v-col cols="4" sm="3" md="2">
                             <v-text-field clearable dense outlined type="text" :label="'Id'" readonly v-model="form.EspecialidadCE.IdProductoInterconsulta"
                                 hide-details="auto" :error="form.errors.has('EspecialidadCE.IdProductoInterconsulta')"
                                 @input="handleIdProducto('I')"
                                 :error-messages="form.errors.get('EspecialidadCE.IdProductoInterconsulta')"></v-text-field>
                         </v-col>
-                        <v-col cols="7" sm="7" md="3">
+                        <v-col cols="6" sm="7" md="3">
                             <v-text-field dense outlined type="text" :label="'Codigo'" readonly v-model="form.EspecialidadCE.CodigoProductoInterconsulta"
-                                hide-details="auto" :error="form.errors.has('EspecialidadCE.CodigoProductoInterconsulta')"
+                                hide-details="auto" :error="form.errors.has('EspecialidadCE.CodigoProductoInterconsulta')" clearable
                                 :error-messages="form.errors.get('EspecialidadCE.CodigoProductoInterconsulta')"></v-text-field>
                         </v-col>
                         <v-col cols="2" sm="2" md="1">
@@ -120,7 +120,7 @@
                         </v-col>
                         <v-col cols="12" sm="12" md="6">
                             <v-text-field dense outlined type="text" :label="'Producto Interconsulta'" readonly v-model="form.EspecialidadCE.NombreProductoInterconsulta"
-                                hide-details="auto" :error="form.errors.has('EspecialidadCE.NombreProductoInterconsulta')"
+                                hide-details="auto" :error="form.errors.has('EspecialidadCE.NombreProductoInterconsulta')" clearable
                                 :error-messages="form.errors.get('EspecialidadCE.NombreProductoInterconsulta')"></v-text-field>
                         </v-col>
                 </v-row>

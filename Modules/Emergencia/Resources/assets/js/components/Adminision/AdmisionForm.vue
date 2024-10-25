@@ -10,10 +10,10 @@
                 <v-row>
                     <v-col cols="12" class="d-flex">
                         <v-icon left v-if="icon">{{icon}}</v-icon>
-                        {{ title }}
+                        {{ title }} &nbsp;
                         <v-chip color="success" outlined small
                             v-if="form.IdCuentaAtencion"
-                            class="ml-3 mt-1"
+                            class="mr-2 mt-1"
                         >
                             CTA: {{form.IdCuentaAtencion}}
                         </v-chip>
@@ -23,12 +23,22 @@
                             @loaded="handleBuscarTriaje"
                             :form="form"
                             :paciente.sync="paciente"
-                        />
+                            v-if="$vuetify.breakpoint.smAndUp"
+                        /><!-- Solo visible en pantallas medianas y superiores -->
 
                         <v-spacer></v-spacer>
                         <v-btn dark fab x-small color="error" @click="closeForm()">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
+                    </v-col>
+                    <!-- Mover BuscarTriaje a una nueva fila en pantallas móviles -->
+                    <v-col cols="12" v-if="$vuetify.breakpoint.xsOnly">
+                        <BuscarTriaje
+                        ref="BuscarTriaje"
+                        @loaded="handleBuscarTriaje"
+                        :form="form"
+                        :paciente.sync="paciente"
+                        />
                     </v-col>
                 </v-row>
             </v-card-title>
@@ -105,7 +115,7 @@
                                         ></v-autocomplete>
                                     </v-col>
                                     <!-- Edad -->
-                                    <v-col cols="12" sm="6">
+                                    <v-col cols="6" sm="6" md="6">
                                         <v-text-field dense outlined clearable
                                             label="Edad"
                                             v-model="form.Edad"
@@ -115,7 +125,7 @@
                                         ></v-text-field>
                                     </v-col>
                                     <!-- IdTipoEdad -->
-                                    <v-col cols="12" sm="6">
+                                    <v-col cols="6" sm="6" md="6">
                                         <v-select dense outlined
                                             :items="meta.edades"
                                             label="Tipo de edad"
@@ -270,7 +280,7 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- NroReferenciaOrigen -->
-                                            <v-col cols="12" sm="6">
+                                            <v-col cols="6" sm="12" md="6">
                                                 <v-text-field dense outlined clearable
                                                     label="Número"
                                                     v-model="form.NroReferenciaOrigen"
@@ -282,7 +292,7 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- FechaReferencia -->
-                                            <v-col cols="12" sm="6">
+                                            <v-col cols="6" sm="12" md="6">
                                                 <v-text-field dense outlined clearable
                                                     type="date"
                                                     label="Fecha"

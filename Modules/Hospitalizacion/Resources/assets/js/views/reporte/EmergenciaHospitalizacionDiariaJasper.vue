@@ -1,11 +1,11 @@
 <template>
     <v-card>
-            <v-card-title class="d-flex pl-4 mb-n2">
+            <v-card-title>
                 <!-- <v-icon left>mdi-file</v-icon> -->
-                <b class="mt-1">Ingresos por emergencia / hospitalización diarios</b>
+                <b>Ingresos por emergencia / hospitalización diarios</b>
                 <v-spacer></v-spacer>
             </v-card-title>
-            <v-divider class="pa-0 mb-2"></v-divider>
+            <v-divider class="ma-0"></v-divider>
             <v-card-text>
                     <v-row class="pa-1">
                     <v-col cols="12" class="pb-0">

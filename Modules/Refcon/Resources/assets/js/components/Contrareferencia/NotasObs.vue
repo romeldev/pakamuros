@@ -8,7 +8,7 @@
                 <v-col cols="12">
                     <v-textarea dense outlined
                         rows="3" clearable
-                        labhel="Descripción"
+                        label="Descripción"
                         v-model="form.NotasObs"
                         hide-details="auto"
                         :error="form.errors.has('NotasObs')"

@@ -8,101 +8,96 @@
         <v-btn dark fab x-small color="error" @click="close()">
                 <v-icon >mdi-close</v-icon>
             </v-btn>
-      </v-card-title>
-      <v-divider class="ma-0 mb-2"></v-divider>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text class="pt-3">
-        <v-row>
-          <v-col class="flex" cols="12" sm="12" md="4">
             <v-row>
-              <v-col>
-                <v-select :loading="loadingMeta" :items="meta.periodoOptions" label="Periodo Programación"
-                  hide-details="auto" v-model="form.IdPeriodoProgramacion" :disabled="habilitaSelectores" dense
-                  outlined @change="cambiaPeriodo()">
-                </v-select>
-              </v-col>
-              <v-col cols="12" sm="6" md="12">
-                <v-select :loading="loadingMeta" :items="meta.departamentoOptions" label="Departamento"
-                  hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined
-                  @change="() => {
-                        form.IdUps = null;
-                        form.IdEspecialidad = null;
-                    }">
-                </v-select>
-              </v-col>
-              <v-col cols="12" sm="6" md="12">
-                <v-select :loading="loadingMeta" :items="_upsDepartamentoHospitalOptions" label="UPS"
-                  hide-details="auto" v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined @change="() => {
-                        form.IdEspecialidad = null;
-                    }">
-                </v-select>
-              </v-col>
-              <v-col cols="12" sm="6" md="12">
-                <v-select :loading="loadingMeta" :items="_servicioOptions" label="Consultorio" hide-details="auto"
-                  v-model="form.IdEspecialidad" :disabled="habilitaSelectores" dense outlined @change="getData()">
-                </v-select>
-              </v-col>
-              <v-col cols="12" sm="12" md="12">
-                <v-select :loading="loadingMeta" :items="_medicoOptions" label="Profesional de la Salud" hide-details="auto"
-                  v-model="form.IdMedico" dense outlined clearable :disabled="!habilitaSelectores" @change="getData()">
-                </v-select>
-              </v-col>
-            </v-row>
+                <v-col cols="12" sm="12" md="4">
+                    <v-row>
+                        <v-col cols="12" sm="6" md="12">
+                            <v-select :loading="loadingMeta" :items="meta.periodoOptions" label="Periodo Programación" clearable
+                            hide-details="auto" v-model="form.IdPeriodoProgramacion" :disabled="habilitaSelectores" dense
+                            outlined @change="cambiaPeriodo()">
+                            </v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6" md="12">
+                            <v-select :loading="loadingMeta" :items="meta.departamentoOptions" label="Departamento" clearable
+                            hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined
+                            @change="() => {
+                                    form.IdUps = null;
+                                    form.IdEspecialidad = null;
+                                }">
+                            </v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6" md="12">
+                            <v-select :loading="loadingMeta" :items="_upsDepartamentoHospitalOptions" label="UPS" clearable
+                            hide-details="auto" v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined @change="() => {
+                                    form.IdEspecialidad = null;
+                                }">
+                            </v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6" md="12">
+                            <v-select :loading="loadingMeta" :items="_servicioOptions" label="Consultorio" hide-details="auto" clearable
+                            v-model="form.IdEspecialidad" :disabled="habilitaSelectores" dense outlined @change="getData()">
+                            </v-select>
+                        </v-col>
+                        <v-col cols="12" sm="12" md="12">
+                            <v-select :loading="loadingMeta" :items="_medicoOptions" label="Profesional de la Salud" hide-details="auto"
+                            v-model="form.IdMedico" dense outlined clearable :disabled="!habilitaSelectores" @change="getData()">
+                            </v-select>
+                        </v-col>
+                    </v-row>
+                </v-col>
+                <v-col cols="12" sm="12" md="8">
+                    <v-row>
+                        <v-col>
+                            <v-sheet height="720">
+                            <v-toolbar flat>
+                                <v-btn color="primary" @click="setToday">
+                                    Hoy
+                                </v-btn>
+                                <v-btn fab text small color="grey darken-2" @click="prev">
+                                    <v-icon small> mdi-chevron-left </v-icon>
+                                </v-btn>
+                                <v-btn fab text small color="grey darken-2" @click="next">
+                                    <v-icon small> mdi-chevron-right </v-icon>
+                                </v-btn>
+                                <v-toolbar-title v-if="$refs.calendar">
+                                    {{ $refs.calendar.title }}
+                                </v-toolbar-title>
+                                <v-spacer></v-spacer>
+                            </v-toolbar>
+                            <v-sheet>
+                                <v-row>
+                                    <v-col cols="12" sm="4" md="4">
+                                        <v-select v-model="type" :items="types"  dense  outlined hide-details  class="mr-2" label="Vista"></v-select>
 
-          </v-col>
-          <v-col class="flex" cols="12" sm="12" md="8">
-            <v-row>
-              <v-col>
-                <v-sheet height="720">
-                  <v-toolbar flat>
-                    <v-btn color="primary" @click="setToday">
-                      Hoy
-                    </v-btn>
-                    <v-btn fab text small color="grey darken-2" @click="prev">
-                      <v-icon small> mdi-chevron-left </v-icon>
-                    </v-btn>
-                    <v-btn fab text small color="grey darken-2" @click="next">
-                      <v-icon small> mdi-chevron-right </v-icon>
-                    </v-btn>
-                    <v-toolbar-title v-if="$refs.calendar">
-                      {{ $refs.calendar.title }}
-                    </v-toolbar-title>
-                    <v-spacer></v-spacer>
-                  </v-toolbar>
-                  <v-sheet  tile
-                      height="54"
-                      class="d-flex">
-                      <v-select v-model="type" :items="types"  dense  outlined hide-details  class="ma-2" label="Vista"></v-select>
-                      <v-select
-                          v-model="mode"
-                          :items="modes"
-                          dense
-                          outlined
-                          hide-details
-                          label="Presentación"
-                          class="ma-2"
-                        ></v-select>
-                        <v-select
-                          v-model="weekday"
-                          :items="weekdays"
-                          dense
-                          outlined
-                          hide-details
-                          label="Distribución de la semana"
-                          class="ma-2"
-                        ></v-select>
-                        <v-spacer></v-spacer>
-                  </v-sheet>
-                  <v-calendar class="mi-calendario" ref="calendar" :now="today" v-model="today" :events="events"
-                    :weekdays="weekday" color="primary" :type="type" :event-overlap-mode="mode"
-                    event-overlap-threshold="5" @click:date="OnClickDate" @click:event="OnEvent"
-                    @mousemove:event="OnMoveEvent">
-                  </v-calendar>
-                </v-sheet>
-              </v-col>
+                                    </v-col>
+                                    <v-col cols="12" sm="4" md="4">
+                                        <v-select v-model="mode" :items="modes" dense outlined hide-details label="Presentación" class="mr-2"></v-select>
+
+                                    </v-col>
+                                    <v-col cols="12" sm="4" md="4">
+                                        <v-select v-model="weekday" :items="weekdays" dense outlined hide-details label="Distribución de la semana"></v-select>
+                                    </v-col>
+                                </v-row>
+                                <v-spacer></v-spacer>
+                            </v-sheet>
+                                <v-row>
+                                    <v-col cols="12" sm="12" md="12">
+                                        <v-calendar class="mi-calendario" ref="calendar" :now="today" v-model="today" :events="events"
+                                            :weekdays="weekday" color="primary" :type="type" :event-overlap-mode="mode"
+                                            event-overlap-threshold="5" @click:date="OnClickDate" @click:event="OnEvent"
+                                            @mousemove:event="OnMoveEvent">
+                                        </v-calendar>
+                                    </v-col>
+                                </v-row>
+                            </v-sheet>
+                        </v-col>
+                    </v-row>
+                </v-col>
             </v-row>
-          </v-col>
-        </v-row>
-      </v-card-text>
+        </v-card-text>
       <v-card-actions>
       </v-card-actions>
     </v-card>

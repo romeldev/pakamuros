@@ -22,7 +22,7 @@
                 </template>
             </CBasicFilters>
         </v-card-title>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
                 <template slot="RazonSocial" slot-scope="{ item }">
                     {{ item.RazonSocial | capitalize}}

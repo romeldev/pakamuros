@@ -15,9 +15,9 @@
                 <v-icon >mdi-close</v-icon>
             </v-btn>
         </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-        <v-card-text class="pt-1">
-            <v-row>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text class="pt-2">
+            <v-row dense>
                     <v-col cols="12" sm="3" md="3">
                         <v-text-field outlined dense clearable
                             type="search"
@@ -27,7 +27,7 @@
                             @search="getData()"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="9" md="9">
+                    <v-col cols="10" sm="7" md="7">
                         <v-text-field outlined dense clearable
                             type="search"
                             label="Nombre"
@@ -37,29 +37,52 @@
                             autofocus
                         ></v-text-field>
                     </v-col>
-                </v-row>
-                    <v-data-table  dense
-                        :headers="headers"
-                        :items="items"
-                        :loading="loading"
-                        :search="search"
-                        disable-filtering
-                        disable-pagination
-                        disable-sort
-                        hide-default-footer
-                        mobile-breakpoint="0"
-                    >
-                        <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon title="Seleccionar"
-                                @click="onSelect(item)"
-                            >
-                                <v-icon>mdi-cursor-pointer</v-icon>
-                            </v-btn>
-                        </template>
+                    <v-col cols="2" md="2" sm="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12" sm="12" md="12" class="mb-2">
+                        <v-data-table  dense
+                            :headers="headers"
+                            :items="items"
+                            :loading="loading"
+                            :search="search"
+                            disable-filtering
+                            disable-pagination
+                            disable-sort
+                            hide-default-footer
+                            class="mt-2 elevation-2 rounded"
+                        >
+                            <template v-slot:[`item.actions`]="{ item }" >
+                                <v-btn icon title="Seleccionar"
+                                    @click="onSelect(item)"
+                                >
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
 
-                    </v-data-table>
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined
+                            v-model="itemsPerPage"
+                            :items="[10, 25, 50, 100]"
+                            label="Ítems por página"
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination
+                            v-model="page"
+                            :length="pageCount"
+                            total-visible="7"
+                            @input="getData(false)"
+                        ></v-pagination>
+                    </v-col>
+                </v-row>
+
             </v-card-text>
-            <v-card-actions>
+            <!-- <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -75,7 +98,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
         </v-card>
     </v-dialog>
 </template>
@@ -97,7 +120,7 @@ export default {
 
             headers: [
                 { text: '', value: 'actions', align: 'center', width: 60 },
-                { text: 'Código', value: 'IdDistrito',  },
+                { text: 'Código', value: 'IdDistrito', align: 'center', },
                 { text: 'Distrito', value: 'Nombre',  },
                 { text: 'Provincia', value: 'Provincia',  },
                 { text: 'Departamento', value: 'Departamento',  },

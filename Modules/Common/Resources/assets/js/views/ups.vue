@@ -1,6 +1,6 @@
 <!--    Sección para gestionar las UPS del establecimiento de salud asignadas-->
 <template>
-    <div class="pt-3">
+    <div>
       <ResourceForm
               ref="ResourceForm"
               :IdUpsDepartamentosHospital="IdUpsDepartamentosHospital"

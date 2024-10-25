@@ -26,7 +26,7 @@
               label="Tipo Horario"
               hide-details="auto"
               v-model="form.IdTipoHorario"
-              dense
+              dense clearable
               outlined
               @change="mostrarHorasReceso()"
             >
@@ -39,7 +39,7 @@
               label="Tipo Servicio"
               hide-details="auto"
               v-model="form.IdTipoServicio"
-              dense
+              dense clearable
               outlined
             >
             </v-select>
@@ -47,7 +47,7 @@
           <!-- Descripcion -->
           <v-col cols="8" md="8">
             <v-text-field
-              dense
+              dense clearable
               outlined
               type="text"
               :label="'Descripción'"
@@ -60,7 +60,7 @@
           <!-- Siglas -->
           <v-col cols="4" md="4">
             <v-text-field
-              dense
+              dense clearable
               outlined
               type="text"
               :label="'Siglas'"
@@ -73,7 +73,7 @@
           <!-- Hora Inicio -->
           <v-col cols="6" md="6">
             <v-text-field
-              dense
+              dense clearable
               outlined
               type="time"
               :label="'Hora Inicio'"
@@ -86,7 +86,7 @@
           <!-- Hora Fin -->
           <v-col cols="6" md="6">
             <v-text-field
-              dense
+              dense clearable
               outlined
               type="time"
               :label="'Hora Fin'"
@@ -101,7 +101,7 @@
         <!-- Hora Inicio Break -->
           <v-col cols="6" md="6">
             <v-text-field
-              dense
+              dense clearable
               outlined
               type="time"
               :label="'Hora Inicio Receso'"
@@ -114,7 +114,7 @@
           <!-- Hora Fin Break-->
           <v-col cols="6" md="6">
             <v-text-field
-              dense
+              dense clearable
               outlined
               type="time"
               :label="'Hora Fin Receso'"
@@ -134,7 +134,7 @@
               v-model="form.IdTipoTurnoRef"
               hide-details="auto"
               label="Tipo Turno"
-              dense
+              dense clearable
               outlined
             >
             </v-select>

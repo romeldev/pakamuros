@@ -49,11 +49,11 @@
             <v-row>
               <v-row>
                 <v-col cols="12" md="12">
-                  <v-text-field dense outlined type="text" :label="'Hora Inicio'" v-model="form.HoraInicio"
+                  <v-text-field dense outlined type="text" :label="'Hora Inicio'" v-model="form.HoraInicio" clearable
                     hide-details="auto" :error-messages="form.errors.get('HoraInicio')" :error="form.errors.has('HoraInicio')"></v-text-field>
                 </v-col>
                 <v-col class="d-flex" cols="12" md="12">
-                  <v-text-field dense outlined type="text" :label="'Hora Fin'" v-model="form.HoraFin" hide-details="auto"
+                  <v-text-field dense outlined type="text" :label="'Hora Fin'" v-model="form.HoraFin" hide-details="auto" clearable
                   :error-messages="form.errors.get('HoraFin')" :error="form.errors.has('HoraFin')" ></v-text-field>
                 </v-col>
               </v-row>
