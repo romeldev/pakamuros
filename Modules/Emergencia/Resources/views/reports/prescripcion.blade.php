@@ -18,21 +18,9 @@
 
         $sv = $evolucion->SignoVital;
 
-        $historia = $atencion->historiaEmergencia;
-
-        $ef = $evolucion->ExamenFisico;
-
-        $diagnosticos = $evolucion->EvolucionDiagnosticos;
-
-        $examenes = $evolucion->RecetasDetallesServ;
-
-        $medicamentos = $evolucion->RecetasDetallesFarm;
+        //$historia = $atencion->historiaEmergencia;
 
         $prescripciones = $evolucion->PrescripcionItems;
-
-        $interconsultas = $evolucion->Interconsultas;
-
-        $procedimientos = $evolucion->Procedimientos;
 
     @endphp
 
