@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Enfermeria\Models\EstadoAdministracion;
+use Modules\Enfermeria\Models\EstadoEjecucion;
 
 class CreateEnfKardexEstadosAdministracionTable extends Migration
 {
@@ -14,14 +14,14 @@ class CreateEnfKardexEstadosAdministracionTable extends Migration
      */
     public function up()
     {
-        Schema::create('EnfKardexEstadosAdministracion', function (Blueprint $table) {
+        Schema::create('EnfKardexEstadosEjecucion', function (Blueprint $table) {
             $table->id('IdEstado');
             $table->string('Descripcion');
             $table->string('Representacion');
             $table->string('Color');
         });
 
-        EstadoAdministracion::insert([
+        EstadoEjecucion::insert([
             ['Descripcion' => 'Cumplimiento', 'Representacion' => '/', 'Color' => 'success'],
             ['Descripcion' => 'Supensión', 'Representacion' => '//', 'Color' => 'warning'],
             ['Descripcion' => 'No cumplimiento', 'Representacion' => '0', 'Color' => 'error'],
@@ -35,6 +35,6 @@ class CreateEnfKardexEstadosAdministracionTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfKardexEstadosAdministracion');
+        Schema::dropIfExists('EnfKardexEstadosEjecucion');
     }
 }

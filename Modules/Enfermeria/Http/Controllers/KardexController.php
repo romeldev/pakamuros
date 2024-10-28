@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Modules\Enfermeria\Http\Requests\KardexMedicamentoRequest;
 use Modules\Enfermeria\Http\Resources\KardexResource;
 use Modules\Enfermeria\Http\Requests\KardexRequest;
 use Modules\Enfermeria\Http\Resources\KardexShowResource;
@@ -56,6 +57,20 @@ class KardexController extends Controller
             $kardex->saveData($request);
             DB::connection()->commit();
             return new KardexShowResource($kardex);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateMedicamentos(KardexMedicamentoRequest $request, Kardex $kardex)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $records = $kardex->saveMedicamentos($request);
+            DB::connection()->commit();
+            $records->sortBy('Insumo.Nombre');
+            return \Modules\Enfermeria\Http\Resources\KardexMedicamentoResource::collection($records);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);

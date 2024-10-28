@@ -150,6 +150,7 @@ tr:nth-child(even) {
 }
 
 tr:hover #selected {
+    cursor: pointer;
     background-color: #fdf7ec;
 }
 

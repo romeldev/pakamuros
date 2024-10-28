@@ -12,9 +12,9 @@
             <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12">
-                        <v-autocomplete dense outlined label="Solución" :items="soluciones" v-model="form.IdSolucion"
-                            hide-details="auto" :error="form.errors.has('IdSolucion')" item-value="IdSolucion"
-                            item-text="Solucion" :error-messages="form.errors.get('IdSolucion')" :readonly="form.busy">
+                        <v-autocomplete dense outlined label="Medicamento" :items="medicamentos" v-model="form.IdMedicamento"
+                            hide-details="auto" :error="form.errors.has('IdMedicamento')" item-value="IdMedicamento"
+                            item-text="Insumo" :error-messages="form.errors.get('IdMedicamento')" :readonly="form.busy">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12">
@@ -30,15 +30,10 @@
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12">
-                        <v-text-field dense outlined label="Fecha Hora Inicio" type="datetime-local"
-                            v-model="form.FechaHoraInicio" hide-details="auto"
-                            :error="form.errors.has('FechaHoraInicio')"
-                            :error-messages="form.errors.get('FechaHoraInicio')" />
-                    </v-col>
-                    <v-col cols="12">
-                        <v-text-field dense outlined label="Fecha Hora Fin" type="datetime-local"
-                            v-model="form.FechaHoraFin" hide-details="auto" :error="form.errors.has('FechaHoraFin')"
-                            :error-messages="form.errors.get('FechaHoraFin')" />
+                        <v-text-field dense outlined label="Fecha Hora Administración" type="datetime-local"
+                            v-model="form.FechaHoraAdministracion" hide-details="auto"
+                            :error="form.errors.has('FechaHoraAdministracion')"
+                            :error-messages="form.errors.get('FechaHoraAdministracion')" />
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -58,22 +53,21 @@ export default {
         title: 'ADMINISTRACIÓN',
         action: 'create',
         dialog: false,
-        apiUrl: '/enfermeria/kardex/seguimiento/solucion/administracion',
+        apiUrl: '/enfermeria/kardex/seguimiento/medicamento/administracion',
         meta: {},
         form: new Form({
-            IdSolucionAdministracion: null,
-            IdSolucion: null,
+            IdMedicamentoAdministracion: null,
+            IdMedicamento: null,
             IdSeguimiento: null,
             IdEstado: 1,
             IdTurno: null,
             FechaHoraRegistro: null,
-            FechaHoraInicio: moment().format('YYYY-MM-DDTHH:mm'),
-            FechaHoraFin: null,
+            FechaHoraAdministracion: moment().format('YYYY-MM-DDTHH:mm'),
         }),
     }),
     computed: {
         ...mapState({
-            soluciones: state => state.enfermeria.kardex.form.Soluciones || [],
+            medicamentos: state => state.enfermeria.kardex.form.Medicamentos || [],
         }),
     },
     created() {
@@ -109,12 +103,12 @@ export default {
                     this.$emit("event:success", this.action, data.data);
                 } else if (this.action === "delete") {
                     let { data } = await this.form.delete(
-                        `${this.apiUrl}/${this.form.IdSolucionAdministracion}`
+                        `${this.apiUrl}/${this.form.IdMedicamentoAdministracion}`
                     );
                     this.$emit("event:success", this.action, this.form.data());
                 } else if (this.action === "edit") {
                     let { data } = await this.form.put(
-                        `${this.apiUrl}/${this.form.IdSolucionAdministracion}`
+                        `${this.apiUrl}/${this.form.IdMedicamentoAdministracion}`
                     );
                     this.$emit("event:success", this.action, data.data);
                 }

@@ -14,6 +14,8 @@ class KardexSeguimientoResource extends JsonResource
      */
     public function toArray($request)
     {
+        $soluciones = $this->SolucionAdministraciones->sortByDesc('FechaHoraInicio');
+        $medicamentos = $this->MedicamentoAdministraciones->sortByDesc('FechaHoraAdministracion');
         return [
             'IdSeguimiento'                 => $this->IdSeguimiento,
             'IdKardex'                      => $this->IdKardex,
@@ -23,7 +25,8 @@ class KardexSeguimientoResource extends JsonResource
             'FechaApertura'                 => $this->FechaApertura,
             'FechaCierre'                   => $this->FechaCierre,
             'FechaRegistro'                 => $this->FechaRegistro,
-            'SolucionAdministraciones'      => KardexSolucionAdministracionResource::collection($this->SolucionAdministraciones),
+            'SolucionAdministraciones'      => KardexSolucionAdministracionResource::collection($soluciones),
+            'MedicamentoAdministraciones'   => KardexMedicamentoAdministracionResource::collection($medicamentos),
         ];
     }
 }

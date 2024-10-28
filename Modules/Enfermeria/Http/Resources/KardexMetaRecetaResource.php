@@ -15,24 +15,35 @@ class KardexMetaRecetaResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdReceta'  => $this->idReceta,
-            'Fecha'     => $this->FechaReceta->format('d-m-Y H:i:s'),
-            'IdCuenta'  => $this->idCuentaAtencion,
-            'Servicio'  => $this->Servicio->Nombre,
-            'Detalles'  => $this->Detalles->map(function ($detalle) {
+            'IdEvolucion' => $this->IdEvolucion,
+            'Fecha' => $this->Fecha->format('d-m-Y H:i:s'),
+            'IdCuenta' => $this->Atencion->IdCuentaAtencion,
+            'Servicio' => $this->Servicio->Nombre,
+            'Recetas' => $this->RecetasFarm->map(function ($receta) {
                 return [
-                    'IdProducto'            => $detalle->Item->IdProducto,
-                    'Codigo'                => $detalle->Item->Codigo,
-                    'Nombre'                => $detalle->Item->CodigoNombre,
-                    'Via'                   => $detalle->Via->Descripcion,
-                    'UnidadMedida'          => $detalle->UnidadMedida,
-                    'DosisUnitaria'         => $detalle->DosisUnitaria,
-                    'DuracionTratamiento'   => $detalle->DuracionTratamiento,
-                    'IdFrecuencia'          => $detalle->IdFrecuencia,
-                    'Observaciones'         => $detalle->observaciones,
-                    'Cantidad'              => $detalle->CantidadPedida,
-                    'Precio'                => $detalle->Precio,
-                    'Indicacion'            => $detalle->Indicacion2,
+                    'IdReceta'  => $receta->idReceta,
+                    'Fecha'     => $receta->FechaReceta->format('d-m-Y H:i:s'),
+                    'IdCuenta'  => $receta->idCuentaAtencion,
+                    'Servicio'  => $receta->Servicio->Nombre,
+                    'Detalles'  => $receta->Detalles->map(function ($detalle) {
+                        // dd($detalle->Frecuencia);
+                        return [
+                            'IdProducto'            => $detalle->Item->IdProducto,
+                            'Codigo'                => $detalle->Item->Codigo,
+                            'Nombre'                => $detalle->Item->CodigoNombre,
+                            'IdViaAdministracion'   => $detalle->IdViaAdministracion,
+                            'Via'                   => $detalle->Via->Descripcion,
+                            'UnidadMedida'          => $detalle->UnidadMedida,
+                            'DosisUnitaria'         => $detalle->DosisUnitaria,
+                            'DuracionTratamiento'   => $detalle->DuracionTratamiento,
+                            'IdFrecuencia'          => $detalle->IdFrecuencia,
+                            'Frecuencia'            => $detalle->FrecuenciaModel->Descripcion,
+                            'Observaciones'         => $detalle->Frecuencia,
+                            'Cantidad'              => $detalle->CantidadPedida,
+                            'Precio'                => $detalle->Precio,
+                            'Indicacion'            => $detalle->Indicacion2,
+                        ];
+                    }),
                 ];
             }),
         ];

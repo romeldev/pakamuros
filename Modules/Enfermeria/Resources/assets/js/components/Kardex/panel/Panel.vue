@@ -3,9 +3,15 @@
         <v-card-subtitle class="enfermeria white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
-                    <v-btn icon small class="mr-2" dark title="Volver" @click="back()">
-                        <v-icon>mdi-arrow-left-bold</v-icon>
-                    </v-btn>
+                    <v-tooltip bottom>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small class="mr-2" dark @click="back()" v-bind="attrs" v-on="on"
+                                :loading="navLoading">
+                                <v-icon>mdi-arrow-left-bold</v-icon>
+                            </v-btn>
+                        </template>
+                        <span>Volver</span>
+                    </v-tooltip>
 
                     <v-chip class="mr-3" small color="white" label title="cuenta">
                         <v-icon left>
@@ -103,7 +109,7 @@ export default {
         defaultRouteSeguimiento() {
             let IdSeguimiento = this.seguimientoActual.IdSeguimiento ?? 0;
             return {
-                name: `enfermeria.kardex.seguimiento.${IdSeguimiento? 'soluciones': 'blank'}`,
+                name: `enfermeria.kardex.seguimiento.${IdSeguimiento ? 'soluciones' : 'blank'}`,
                 params: {
                     IdSeguimiento: IdSeguimiento
                 },
@@ -125,6 +131,7 @@ export default {
             // getMaestras: "epidemio/diabetes/FETCH_MAESTRAS",
         }),
         back() {
+            this.navLoading = true;
             this.isNull(this.prevRoute?.name)
                 ? this.$router.push({ name: "enfermeria.atencion.kardex", params: { id: this.registro.IdAtencion } })
                 : this.$router.back();

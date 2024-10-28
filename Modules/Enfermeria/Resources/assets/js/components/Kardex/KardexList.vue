@@ -18,7 +18,7 @@
 
                 <template v-slot:[`item.actions`]="{ item, index }">
 
-                    <v-btn small icon color="enfermeria" @click="openRegistro(item)">
+                    <v-btn small icon color="enfermeria" @click="openRegistro(item)" :loading="loading">
                         <v-icon>mdi-play </v-icon>
                     </v-btn>
 
@@ -148,6 +148,7 @@ export default {
         },
 
         openRegistro(item) {
+            this.loading = true;
             this.$router.push({ name: 'enfermeria.kardex.resumen', params: { id: item.IdKardex } })
         },
     }

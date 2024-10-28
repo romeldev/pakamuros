@@ -69,7 +69,7 @@ export default {
     },
 
     methods: {
-        async open({ action = 'create', item = null }) {
+        async open(action = 'create', item = null) {
             this.form.clear()
             this.form.reset()
             this.dialog = true

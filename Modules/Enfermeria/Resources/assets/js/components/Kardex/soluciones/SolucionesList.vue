@@ -11,7 +11,7 @@
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="px-0 py-0">
-            <v-data-table dense :headers="headers" :items="soluciones" :item-class="setColorRow" disable-sort
+            <v-data-table dense :headers="headers" :items="soluciones" :item-style="setColorRow" disable-sort
                 disable-filtering disable-pagination hide-default-footer :loading="loading" :height="calHeight()"
                 @click:row="clickRow($event)">
                 <template v-slot:[`item.FechaRegistro`]="{ item }">
@@ -111,7 +111,7 @@ export default {
             this.$emit('click:row', this.IdSolucion);
         },
         setColorRow(item) {
-            return (item.IdSolucion === this.IdSolucion) ? 'text-primary' : '';
+            return (item.IdSolucion === this.IdSolucion) ? 'background-color: #fde9ef!important' : '';
         },
         calHeight() {
             let height = (window.innerHeight / 2) - 200;

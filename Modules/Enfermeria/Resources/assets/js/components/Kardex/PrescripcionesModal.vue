@@ -1,9 +1,9 @@
 <template>
-    <v-dialog v-model="dialog" width="30rem" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="60rem" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="form.busy">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
-                {{ title }}
+                {{ title }} (CUENTA N°{{ registro.Atencion.IdCuenta }})
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -11,36 +11,49 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-skeleton-loader v-if="form.busy" type="list-item-three-line" :loading="form.busy" />
-                <v-list v-else dense class="pa-0">
-                    <v-list-item-group active-class="primary lighten-4">
-                        <template v-for="(item, k) in items">
-                            <v-subheader :key="`sh-${k}`">
-                                <v-chip label outlined x-small>
-                                    <span>{{ item.IdCuenta }}</span>
-                                </v-chip>
-                                <span class="ml-2">{{ item.Servicio }}</span>
-                                <v-spacer />
-                                <span>{{ item.Fecha }}</span>
-                            </v-subheader>
-                            <v-divider :key="`divider-${k}`" class="ma-0"></v-divider>
-                            <v-list-item v-for="(row, i) in item.Prescripcion" :key="`card-${i}-${k}`" @click="clickItem(row)">
-                                <v-list-item-content>
-                                    <v-list-item-title>
-                                        <div class="text-wrap" width="30rem">
-                                            {{ row }}
-                                        </div>
-                                    </v-list-item-title>
-                                </v-list-item-content>
-                            </v-list-item>
+                <v-timeline v-else align-top dense>
+                    <v-timeline-item v-for="(item, key) in items" v-if="item.Prescripcion.length > 0" :key="key" large
+                        :color="registro.IdEvolucion === item.IdEvolucion ? 'purple lighten-3' : 'teal lighten-3'">
+                        <template v-slot:icon>
+                            <span>{{ item.IdEvolucion }}</span>
                         </template>
-                    </v-list-item-group>
-                </v-list>
+                        <v-expansion-panels>
+                            <v-expansion-panel>
+                                <v-expansion-panel-header>
+                                    <v-row class="pt-1">
+                                        <v-col cols="12" sm="3">
+                                            <strong>{{ item.Fecha }}</strong>
+                                        </v-col>
+                                        <v-col cols="12" sm="9">
+                                            <strong>N°({{ evolucion.IdEvolucion }})</strong>
+                                            {{ item.Servicio }}
+                                        </v-col>
+                                    </v-row>
+                                </v-expansion-panel-header>
+                                <v-expansion-panel-content>
+                                    <table class="table table-sm" style="font-size: .78rem" width="100%">
+                                        <tbody>
+                                            <tr class="text-center" style="background-color: #f1f1f1">
+                                                <th>PRESCRIPCIÓN</th>
+                                            </tr>
+                                            <tr v-for="(det, y) in item.Prescripcion" :key="y" style="font-size: .83rem"
+                                                @click="clickItem(det)">
+                                                <td>{{ det }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </v-expansion-panel-content>
+                            </v-expansion-panel>
+                        </v-expansion-panels>
+                    </v-timeline-item>
+                </v-timeline>
             </v-card-text>
         </v-card>
     </v-dialog>
 </template>
 
 <script>
+import { mapState } from "vuex";
 export default {
     data: () => ({
         icon: 'mdi-table',
@@ -51,6 +64,11 @@ export default {
             IdAtencion: null,
         }),
     }),
+    computed: {
+        ...mapState({
+            registro: state => state.enfermeria.kardex.form || {}
+        }),
+    },
     methods: {
         clear() {
             this.form.reset();
@@ -86,4 +104,9 @@ export default {
 }
 </script>
 
-<style></style>
+<style scoped>
+tr:hover {
+    cursor: pointer;
+    background-color: #fdf7ec;
+}
+</style>

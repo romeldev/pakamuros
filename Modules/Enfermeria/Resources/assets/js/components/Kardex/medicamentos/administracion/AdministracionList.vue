@@ -5,7 +5,7 @@
             <b class="mt-1">{{ titleCmp }}</b>
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3 info" x-small
-                @click="$emit('click:crud', 'create', { IdSolucion: IdSolucion, IdSeguimiento: IdSeguimiento })">
+                @click="$emit('click:crud', 'create', { IdMedicamento: IdMedicamento, IdSeguimiento: IdSeguimiento })">
                 <v-icon small left>mdi-plus</v-icon> NUEVO
             </v-btn>
         </v-card-subtitle>
@@ -49,17 +49,17 @@ export default {
         icon: 'mdi-table',
         apiUrl: '/enfermeria/kardex/seguimiento/solucion',
         IdSeguimiento: null,
-        IdSolucion: null,
+        IdMedicamento: null,
         form: new Form({
             TipoSolucion: null,
         }),
         headers: [
-            { text: 'ID', value: 'IdSolucionAdministracion', align: 'start' },
+            { text: 'ID', value: 'IdMedicamentoAdministracion', align: 'start' },
+            { text: 'Insumo', value: 'Insumo', align: 'start' },
             { text: 'Estado', value: 'Estado', align: 'start' },
             { text: 'Turno', value: 'Turno', align: 'start' },
+            { text: 'F.Administración', value: 'FechaHoraAdministracion', align: 'start' },
             { text: 'F.Registro', value: 'FechaHoraRegistro', align: 'start' },
-            { text: 'F.Inicio', value: 'FechaHoraInicio', align: 'start' },
-            { text: 'F.Fin', value: 'FechaHoraFin', align: 'start' },
             { text: '', value: 'actions', align: 'center' },
         ]
     }),
@@ -67,21 +67,21 @@ export default {
         ...mapState({
             data: state => state.enfermeria.kardex.form,
             seguimientos: state => state.enfermeria.kardex.form.Seguimientos || [],
-            soluciones: state => state.enfermeria.kardex.form.Soluciones || [],
+            medicamentos: state => state.enfermeria.kardex.form.Medicamentos || [],
         }),
         titleCmp() {
-            if (this.isNull(this.IdSolucion)) return 'ADMINISTRACIÓNES DE SOLUCIÓNES';
-            return `ADMINISTRACIÓNES DE SOLUCIÓN (${this.solucion.Solucion?.toUpperCase()})`;
+            if (this.isNull(this.IdMedicamento)) return 'ADMINISTRACIÓNES DE MEDICAMENTOS';
+            return `ADMINISTRACIÓNES DE MEDICAMENTO (${this.medicamento.Insumo?.toUpperCase()})`;
         },
         seguimiento() {
             return this.seguimientos.find(x => x.IdSeguimiento == this.IdSeguimiento) || {};
         },
-        solucion() {
-            return this.soluciones.find(x => x.IdSolucion == this.IdSolucion) || {};
+        medicamento() {
+            return this.medicamentos.find(x => x.IdMedicamento == this.IdMedicamento) || {};
         },
         administraciones() {
-            if (this.isNull(this.IdSolucion)) return this.seguimiento.SolucionAdministraciones;
-            return this.seguimiento.SolucionAdministraciones.filter(x => x.IdSolucion == this.IdSolucion);
+            if (this.isNull(this.IdMedicamento)) return this.seguimiento.MedicamentoAdministraciones;
+            return this.seguimiento.MedicamentoAdministraciones.filter(x => x.IdMedicamento == this.IdMedicamento);
         },
 
     },
@@ -94,23 +94,15 @@ export default {
         }
     },
     methods: {
-        async find(id) {
-            try {
-                let { data } = await this.form.get(`${this.apiUrl}/${id}`);
-                this.form.fillMatch(data);
-            } catch (error) {
-                this.$toast2("error", error);
-            }
-        },
         update(event, data) {
-            let index = this.administraciones.findIndex(x => x.IdSolucionAdministracion == data.IdSolucionAdministracion);
+            let index = this.seguimiento.MedicamentoAdministraciones.findIndex(x => x.IdMedicamentoAdministracion == data.IdMedicamentoAdministracion);
             if (event == 'create') {
-                this.administraciones.unshift(data);
+                this.seguimiento.MedicamentoAdministraciones.unshift(data);
             } else if (event == 'edit') {
-                this.administraciones[index] = data;
-                this.seguimiento.SolucionAdministraciones = JSON.parse(JSON.stringify(this.administraciones));
+                this.seguimiento.MedicamentoAdministraciones[index] = data;
+                this.seguimiento.MedicamentoAdministraciones = JSON.parse(JSON.stringify(this.seguimiento.MedicamentoAdministraciones));
             } else if (event == 'delete') {
-                this.administraciones.splice(index, 1);
+                this.seguimiento.MedicamentoAdministraciones.splice(index, 1);
             }
         },
         calHeight() {

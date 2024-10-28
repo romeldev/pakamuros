@@ -47,7 +47,7 @@ class KardexSolucionAdministracion extends ModelBase
 
     public function estado()
     {
-        return $this->belongsTo(EstadoAdministracion::class, 'IdEstado')->withDefault();
+        return $this->belongsTo(EstadoEjecucion::class, 'IdEstado')->withDefault();
     }
 
     public function saveData($data)

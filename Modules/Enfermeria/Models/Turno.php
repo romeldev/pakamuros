@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Cache;
 class Turno extends ModelBase {
 
     protected $table = 'EnfTurnos';
+    protected $primaryKey = 'Id';
 
     protected $fillable = [
         'Codigo',

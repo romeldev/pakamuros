@@ -103,14 +103,14 @@ export default {
             }
         },
         update(event, data) {
-            let index = this.administraciones.findIndex(x => x.IdSolucionAdministracion == data.IdSolucionAdministracion);
+            let index = this.seguimiento.SolucionAdministraciones.findIndex(x => x.IdSolucionAdministracion == data.IdSolucionAdministracion);
             if (event == 'create') {
-                this.administraciones.unshift(data);
+                this.seguimiento.SolucionAdministraciones.unshift(data);
             } else if (event == 'edit') {
-                this.administraciones[index] = data;
-                this.seguimiento.SolucionAdministraciones = JSON.parse(JSON.stringify(this.administraciones));
+                this.seguimiento.SolucionAdministraciones[index] = data;
+                this.seguimiento.SolucionAdministraciones = JSON.parse(JSON.stringify(this.seguimiento.SolucionAdministraciones));
             } else if (event == 'delete') {
-                this.administraciones.splice(index, 1);
+                this.seguimiento.SolucionAdministraciones.splice(index, 1);
             }
         },
         calHeight() {

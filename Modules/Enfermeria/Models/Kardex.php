@@ -111,6 +111,11 @@ class Kardex extends ModelBase
         return $this->hasMany(KardexSolucion::class, 'IdKardex');
     }
 
+    public function medicamentos()
+    {
+        return $this->hasMany(KardexMedicamento::class, 'IdKardex');
+    }
+
     public function getDiagnosticosEnfAttribute($value)
     {
         if (is_null($value)) return [''];
@@ -157,6 +162,24 @@ class Kardex extends ModelBase
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
         return $this;
+    }
+
+    public function saveMedicamentos($data)
+    {
+        //detalles
+        $medicamentos = collect($data['Medicamentos']);
+        //eliminados
+        $insumosActuales = $this->medicamentos->pluck('IdMedicamento');
+        $insumosEliminar = $insumosActuales->diff($medicamentos->pluck('IdMedicamento'));
+        KardexMedicamento::whereIn('IdMedicamento', $insumosEliminar)->delete();
+        //guardar o actualizar
+        $medicamentos = $medicamentos->map(function ($insumo) {
+            $item = isset($insumo['IdMedicamento']) ? KardexMedicamento::find($insumo['IdMedicamento']) : new KardexMedicamento();
+            $insumo['IdKardex'] = $this->IdKardex;
+            return $item->saveData($insumo);
+        });
+
+        return $medicamentos;
     }
 
     public function deleteData()

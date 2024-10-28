@@ -3,9 +3,9 @@
 namespace Modules\Enfermeria\Models;
 use App\Models\ModelBase;
 
-class EstadoAdministracion extends ModelBase
+class EstadoEjecucion extends ModelBase
 {
-    protected $table = "EnfKardexEstadosAdministracion";
+    protected $table = "EnfKardexEstadosEjecucion";
     protected $primaryKey = "IdEstado";
     public $timestamps = false;
 

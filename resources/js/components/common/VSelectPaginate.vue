@@ -7,11 +7,11 @@
                     :placeholder="placeholder" :label="label" :errors="errors" :outlined="outlined"
                     :readonly="readonly || !search" v-bind="attrs">
                     <template #append>
-                        <v-btn v-if="isNull(value)" @click="clickClear()" icon dark color="primary" :disabled="readonly"
+                        <v-btn v-if="isNull(value)" @click="clickClear()" icon small dark color="primary" :disabled="readonly"
                             tabindex="-1">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
-                        <v-btn v-else icon dark color="error" @click="clickClear()" :disabled="readonly" tabindex="-1">
+                        <v-btn v-else icon small dark color="error" @click="clickClear()" :disabled="readonly" tabindex="-1">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </template>
@@ -228,15 +228,6 @@ export default {
 </script>
 
 <style scoped>
-/* .rm-inputline>>> ::before,
-::after {
-    content: none !important;
-}
-
-.rm-inputline>>>.v-input__slot::after {
-    content: none !important;
-} */
-
 .scrollable-list {
     height: 300px;
     /* Ajusta esta altura según tus necesidades */

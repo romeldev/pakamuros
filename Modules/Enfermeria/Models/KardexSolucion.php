@@ -107,11 +107,10 @@ class KardexSolucion extends ModelBase
         $insumosEliminar = $insumosActuales->diff($insumos->pluck('IdSolucionInsumo'));
         KardexSolucionInsumo::whereIn('IdSolucionInsumo', $insumosEliminar)->delete();
         //guardar o actualizar
-        $insumos->each(function ($insumo) {
+        $insumos->map(function ($insumo) {
             $item = isset($insumo['IdSolucionInsumo']) ? KardexSolucionInsumo::find($insumo['IdSolucionInsumo']) : new KardexSolucionInsumo();
             $insumo['IdSolucion'] = $this->IdSolucion;
-            $item->saveData($insumo);
-            return $item;
+            return $item->saveData($insumo);
         });
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');

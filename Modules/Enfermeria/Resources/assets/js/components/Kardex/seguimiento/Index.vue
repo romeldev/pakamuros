@@ -1,13 +1,14 @@
 <template>
     <v-row dense>
-        <v-col cols="3">
+        <v-col v-show="drawer" cols="3">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>mdi-chart-line-variant</v-icon>
                     <span>SEGUIMIENTOS</span>
                     <v-spacer></v-spacer>
                     <v-btn rounded class="ml-3 info" x-small
-                        @click="$refs.ResourceForm.open({ item: { IdKardex: data.IdKardex } })" :disabled="readMode">
+                        @click="$refs.ResourceForm.open('create', { item: { IdKardex: data.IdKardex } })"
+                        :disabled="readMode">
                         <v-icon small left>mdi-plus</v-icon> NUEVO
                     </v-btn>
                     <ResourceForm ref="ResourceForm" @submited="updateItem($event)" />
@@ -20,7 +21,7 @@
                                 :to="{ name: `enfermeria.kardex.seguimiento.${buttonName || 'soluciones'}`, params: { IdSeguimiento: seguimiento.IdSeguimiento } }"
                                 style="text-decoration: none;">
                                 <v-list-item-action>
-                                    <v-btn icon @click="$refs.ResourceForm.open({ item: { IdKardex: data.IdKardex } })">
+                                    <v-btn icon @click="$refs.ResourceForm.open('edit', seguimiento)">
                                         <v-icon>mdi-cog</v-icon>
                                     </v-btn>
                                 </v-list-item-action>
@@ -44,9 +45,13 @@
                 </v-list>
             </v-card>
         </v-col>
-        <v-col cols="9">
+        <v-col :cols="drawer ? 9 : 12">
             <v-row dense>
                 <v-col cols="12">
+                    <v-btn fab small style="top: 0.7rem" elevation="0" left absolute @click="drawer = !drawer">
+                        <v-icon v-if="drawer">mdi-menu-open</v-icon>
+                        <v-icon v-else>mdi-menu-close</v-icon>
+                    </v-btn>
                     <v-bottom-navigation dense v-model="btnNav" color="primary">
                         <template v-for="(menu, key ) in menus">
                             <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
@@ -85,6 +90,7 @@ export default {
         readMode: { type: Boolean, default: false },
     },
     data: () => ({
+        drawer: true,
         selectedGroups: null,
         btnNav: null,
         menus: [

@@ -252,6 +252,15 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
+    private function metaKardexMedicamentos()
+    {
+        $meta['vias'] = RecetaVia::DisplaySelect();
+        $meta['dosis'] = RecetaDosis::DisplaySelect();
+        $meta['frecuencias'] = RecetaFrecuencia::DisplaySelect();
+        $meta['tipos'] = TipoSolucion::DisplaySelect();
+        return response()->json($meta);
+    }
+
     private function getMedicamento($request)
     {
         $validator = Validator::make($request->all(), [
@@ -288,6 +297,7 @@ class CommonController extends Controller
             ->orderBy('Fecha', 'desc')
             ->get()->transform(function ($item) {
                 return [
+                    'IdEvolucion' => $item->IdEvolucion,
                     'Fecha' => $item->Fecha->format('d-m-Y H:i:s'),
                     'Prescripcion' => $item->PrescripcionItems,
                     'IdCuenta' => $item->Atencion->IdCuentaAtencion,
@@ -304,19 +314,28 @@ class CommonController extends Controller
         $closure = function ($query) {
             return $query->where('TipoProducto', 0);
         };
-        $records = \App\SIGH\Models\Common\RecetaFarm::query()
-            ->whereHas('Detalles', function ($query) use ($closure) {
-                $query->whereHas('Item', $closure);
+        // $records = \App\SIGH\Models\Common\RecetaFarm::query()
+        $records = \App\SIGH\Models\Common\Evolucion::query()
+            ->whereHas('RecetasFarm', function ($query) use ($closure) {
+                $query->whereHas('Detalles', function ($query) use ($closure) {
+                    $query->whereHas('Item', $closure);
+                });
             })
             ->with([
                 'Servicio',
-                'Detalles' => function ($query) use ($closure) {
-                    $query->whereHas('Item', $closure)
-                        ->with(['Item', 'Via']);
+                'RecetasFarm' => function ($query) use ($closure) {
+                    $query->whereHas('Detalles', function ($query) use ($closure) {
+                        $query->whereHas('Item', $closure);
+                    })->with([
+                        'Detalles' => function ($query) use ($closure) {
+                            $query->whereHas('Item', $closure)
+                                ->with(['Item', 'Via','FrecuenciaModel']);
+                        }
+                    ]);
                 }
             ])
             ->where('IdAtencion', $request->IdAtencion)
-            ->orderBy('FechaReceta', 'desc')
+            ->orderBy('Fecha', 'desc')
             ->get();
 
         return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaRecetaResource::collection($records));
@@ -325,7 +344,7 @@ class CommonController extends Controller
     private function metaKardexSolucionAdministracion()
     {
         $meta['turnos'] = \Modules\Enfermeria\Models\Turno::DisplaySelect();
-        $meta['estados'] = \Modules\Enfermeria\Models\EstadoAdministracion::DisplaySelect();
+        $meta['estados'] = \Modules\Enfermeria\Models\EstadoEjecucion::DisplaySelect();
         return response()->json($meta);
     }
 }
