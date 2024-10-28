@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Evolucion</title>
+    <title>Tratamiento</title>
 
     {{-- importar hce.css --}}
     <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
@@ -17,8 +17,6 @@
         $triaje = $atencion->triajeIngreso;
 
         $sv = $evolucion->SignoVital;
-
-        //$historia = $atencion->historiaEmergencia;
 
         $prescripciones = $evolucion->PrescripcionItems;
 
@@ -119,7 +117,7 @@
     <br>
     {{-- TRATAMIENTO --}}
     <div>
-        <div class="text-bold mb-1">TERAPÉUTICA - INTERCONSULTAS - EVOLUCION</div>
+        <div class="text-bold mb-1">TRATAMIENTO</div>
         {{-- Indicaciones --}}
         <div style="margin-left: 10px;">
             <!--div class="text-bold">Indicaciones:</div-->

@@ -101,12 +101,13 @@ class BuscarV2Controller extends Controller
             'IdServicio' => 'required|integer',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);*/
-        
         $farmaciasConsultorio = Consultorio::find($request->IdServicio)->Farmacias;
-        $request['IdsFarmacia'] = $farmaciasConsultorio->pluck('idAlmacen');
+        $request['IdsFarmacia'] = $farmaciasConsultorio->pluck('idAlmacen'); // add stock farmacias en resource
         $IdFarmacia = $request->IdFarmacia; // no se esta usando
         $SaldoComparador = $request->hideStockZero === 'true' ? '>' : '>=';
 
+        // add check con stock
+        if($request->stockGeneral ==='true') $SaldoComparador = '>';
         // $IdFarmacias = [6, 8, 116, 155, 211];
         $IdFarmacias = Almacen::where('idTipoLocales', 'F')->get()->pluck('idAlmacen')->toArray();
 

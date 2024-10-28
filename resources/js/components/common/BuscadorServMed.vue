@@ -33,9 +33,19 @@
                 </v-card-title>
 
                 <v-card-text class="pa-0">
+                    <div class="pr-2 d-flex justify-end" v-if="searchBy == 'Producto'">
+                        <v-checkbox class="m-0 custom-checkbox"
+                            v-model="form.stockGeneral"
+                            label="Con Stock General"
+                            hide-details="auto"
+                            @change="getData()"
+                            >
+                        </v-checkbox>
+                    </div>
+                    
                     <v-data-table dense v-if="searchBy == 'Producto'" :headers="productoHeaders" :items="items"
                         :loading="loading" item-key="Codigo" @click:row="clickRow" disable-sort disable-filter
-                        disable-pagination hide-default-footer mobile-breakpoint="0" fixed-header height="300px">
+                        disable-pagination hide-default-footer mobile-breakpoint="0" fixed-header height="300px" class="data-table">
                         <template v-slot:[`item.SaldoCantidad`]="{ item }">
                             {{ item.SaldoCantidad | decimal(0) }}
                         </template>
@@ -114,6 +124,7 @@ export default {
 
         form: new Form({
             search: null,
+            stockGeneral: false,
         }),
 
         loading: false,
@@ -234,9 +245,8 @@ export default {
         async getData(resetPage = true) {
             if (this.canFetch == false) return this.canFetch = true
 
-
             if (resetPage) this.page = 1
-
+ 
             try {
                 this.loading = true
                 this.form.clear()
@@ -288,5 +298,11 @@ export default {
 
 .table-detail {
     padding: 0px !important;
+}
+.data-table >>> thead th {
+    background: #124A71 !important;
+}
+.custom-checkbox >>> .v-label {
+    margin-bottom: 0 !important;
 }
 </style>
