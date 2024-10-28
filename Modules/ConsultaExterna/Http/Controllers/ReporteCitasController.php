@@ -23,14 +23,63 @@ class ReporteCitasController extends Controller
 
    public function records(Request $request)
    {
-      $records = $this->getCitas($request);
+      // $records = $this->getCitas($request);
+      $records = $this->getCitas($request->all());
 
-      return response()->json($records->paginate($request->input('per_page', 15)));
+
+      // return response()->json($records->paginate($request->input('per_page', 15)));
+       return $records->paginate($request->per_page);
    }
 
-   public function getCitas(Request $request)
+   public function donwload(Request $request, $type)
    {
+       ini_set('pcre.backtrack_limit', "100000000");
+       set_time_limit(0);
+       $filters = $request->all();
+       $filters['type'] = $type;
+       $query =  $this->getRecords($filters);
+       // dd($query->toSql());
+       $fechaMenor = $request->fechaMenor;
+       $fechaMayor = $request->fechaMayor;
+       $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+
+       switch ($type) {
+           case 'pdf':
+               $records = $query->get();
+               $pdf = new MPDFClass(['margin_top' => 25, 'margin_bottom' => 20, 'margin_header' => 5, 'margin_footer' => 5, "orientation" => "landscape"]);
+               $pdf->loadHeaderView('pdf.hc.header');
+               $records = (collect($records))->groupBy(['Fecha', 'Servicio', 'Doctor']);
+               $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+               $pdf->loadView('pdf.hc.citasSolicitadas', compact('records'));
+               return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
+               break;
+           case 'pdf-admision':
+               $records = $query->get();
+               $pdf = new MPDFClass(['margin_top' => 25, 'margin_bottom' => 20, 'margin_header' => 5, 'margin_footer' => 5, "orientation" => "landscape"]);
+               $pdf->loadHeaderView('pdf.hc.header');
+               $records = (collect($records))->groupBy(['Fecha', 'Servicio', 'Doctor']);
+               $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+               $pdf->loadView('pdf.hc.citasSolicitadasAdmision', compact('records'));
+               return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
+               break;
+           case 'excel-callcenter':
+               $records = $query->get();
+               $idServicios = [60, 123, 194, 257, 265, 274, 1293, 1294, 1296, 1297, 1298, 1312, 1354, 1355, 1311, 1316, 1317, 1328, 240, 1295, 1299, 1300, 1301, 1313, 196, 1291, 168, 178, 187, 248, 264, 78, 195, 1356, 199, 132];
+               $records = $records->whereNotIn('IdServicio',  $idServicios);
+               return Excel::download(new CitasSolicitadasCallCenterExport(collect($records)), "CITAS-SOLICITADAS-CALLCENTER.xlsx");
+               break;
+           default:
+               $records = $query->get();
+               return Excel::download(new CitasSolicitadasExport(collect($records),$type), "CITAS-SOLICITADAS.xlsx");
+               break;
+       }
+   }
+
+   private function getCitas(array $request)
+   {
+
        $serviciosId = json_decode($request['serviciosId']);
+
        $medicoId = $request['medicoId'];
        $date_start = $request['date_start'];
        $date_end = $request['date_end'];
@@ -38,212 +87,176 @@ class ReporteCitasController extends Controller
        $time_start = $request['time_start'];
        $time_end = $request['time_end'];
        $especialidadId = $request['especialidadId'];
-   
-       // Definir las columnas que se van a seleccionar
        $columns = [
-           'p.NroHistoriaClinica',
-           'p.NroDocumento',
-           DB::raw("CONCAT(p.ApellidoPaterno, ' ', p.ApellidoMaterno, ' ', p.PrimerNombre, ' ', p.SegundoNombre) AS Paciente"),
-           DB::raw("CONVERT(date, A.FechaEgreso, 23) AS Fecha_Cita"),
-           'TE.Descripcion AS PROFESION_MEDICO',
-           DB::raw("CONCAT(e.ApellidoPaterno, ' ', e.ApellidoMaterno, ' ', e.Nombres) AS NOMBRE_MEDICO"),
-           DB::raw("CONVERT(date, A.FechaEgreso, 23) AS Fecha_Atencion"),
-           'es.Nombre AS ESPECIALIDAD',
-           's.Nombre AS CONSULTORIO'
+           DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
+           "c.HoraInicio",
+           "c.IdAtencion",
+           "at.IdCuentaAtencion",
+           "s.IdServicio",
+           "p.NroHistoriaClinica",
+           "p.ApellidoPaterno",
+           "p.ApellidoMaterno",
+           "p.PrimerNombre",
+           "p.SegundoNombre",
+           "p.NroDocumento",
+           DB::raw("CAST(at.Edad as varchar(3)) +' '+te.Descripcion  AS Edad"),
+           "p.Telefono",
+           "ff.Descripcion AS FuenteFinanciamiento",
+           "s.Nombre as Servicio",
+           "at_da.NroReferenciaOrigen as NroReferencia",
+           "estb.Nombre as Referencia",
+           DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
        ];
-   
-       // Construcción de la consulta
+
+       if (needle($request)->type == 'excel-tec-enfermeria') {
+           array_push($columns, DB::raw("STUFF((SELECT ' - (' + RTRIM([CodigoCIE10])+') '+[Descripcion]
+           FROM AtencionesDiagnosticos AS ATE_DIAG
+           INNER JOIN Diagnosticos DIAG ON ATE_DIAG.IdDiagnostico = DIAG.IdDiagnostico
+           WHERE ATE_DIAG.IdAtencion = c.IdAtencion
+           GROUP BY [CodigoCIE10],[Descripcion]
+             ORDER BY  [Descripcion]
+             FOR XML PATH(''),TYPE).value('(./text())[1]','VARCHAR(MAX)')
+           ,1,2,'') AS Diagnosticos"));
+       }
+
+       if (needle($request)->type == 'pdf-admision') {
+           $newCols = ['at_previa.FechaIngresoFmt', 'at_previa.ServicioIngreso','at_previa.IdAtencion as IdAtencionPrevia',
+           DB::raw("CASE WHEN mov_hc.IdAtencion IS NOT NULL THEN 'SI' ELSE 'NO' END AS Devuelto")];
+           $columns = array_merge($columns, $newCols);
+       }
+
        $query = DB::connection('sqlsrv_sigh')->table("Citas as c")
            ->select($columns)
-           ->join('Medicos as m', 'c.IdMedico', '=', 'm.IdMedico')
-           ->join('Empleados as e', 'm.IdEmpleado', '=', 'e.IdEmpleado')
-           ->join('Pacientes as p', 'p.IdPaciente', '=', 'c.IdPaciente')
-           ->join('ATENCIONES as A', 'c.IdAtencion', '=', 'A.IdAtencion')
-           ->join('dbo.TiposEmpleado as TE', 'e.IdTipoEmpleado', '=', 'TE.IdTipoEmpleado')
-           ->join('Especialidades as es', 'c.IdEspecialidad', '=', 'es.IdEspecialidad')
-           ->join('Servicios as s', 'c.IdServicio', '=', 's.IdServicio')
-           ->orderBy('A.FechaEgreso', 'asc');
-   
-       // Filtros por fecha
-       if (isset($date_start) && !$date_btw) {
-           $query->whereRaw("(CAST(A.FechaEgreso as date) >= '$date_start')");
+           ->join("Pacientes as p", "p.IdPaciente", "=", "c.IdPaciente")
+           ->join("Atenciones as at", "at.IdAtencion", "=", "c.IdAtencion")
+           ->join("FuentesFinanciamiento as ff", "ff.IdFuenteFinanciamiento", "=", "at.idFuenteFinanciamiento")
+           ->join("Servicios as s", "s.IdServicio", "=", "c.IdServicio")
+           ->leftJoin("Medicos as m", "m.IdMedico", "=", "c.IdMedico")
+           ->leftJoin("Empleados as e", "e.IdEmpleado", "=", "m.IdEmpleado")
+           ->leftJoin("TiposEdad as te", "at.IdTipoEdad", "=", "te.IdTipoEdad")
+           ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
+           ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
+           // ->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')")
+           ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio");
+
+           // dd($date_btw, $date_start, $date_end);
+       isset($date_start) && !$date_btw && $query->whereRaw("(CAST(c.Fecha as date) >= '$date_end')");
+       isset($date_end) && !$date_btw && $query->whereRaw("(CAST(c.Fecha as date) <= '$date_end')");
+       $date_btw && $query->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')");
+
+
+       if (needle($request)->type == 'pdf-admision') {
+           $query->leftJoin("SISJAEN.dbo.HGJ_ULTIMA_ATENCION_COMPLETADA_VIEW as at_previa", "at.IdPaciente", "=", "at_previa.IdPaciente");
+           $query->leftJoin('MovimientosHistoriaClinica AS mov_hc', function($join){
+               $join->on('mov_hc.IdAtencion', '=', 'at_previa.IdAtencion');
+               $join->where('mov_hc.IdMotivo', '=', 9);
+           });
        }
-       if (isset($date_end) && !$date_btw) {
-           $query->whereRaw("(CAST(A.FechaEgreso as date) <= '$date_end')");
-       }
-       if ($date_btw) {
-           $query->whereRaw("(CAST(A.FechaEgreso as date) BETWEEN '$date_start' AND '$date_end')");
-       }
-   
-       // Condicionales de búsqueda
-       if ($request->input('BuscarPor') == 'NroCuenta' && !empty($request->input('BuscarTexto'))) {
-           $query->where('A.IdCuentaAtencion', $request->input('BuscarTexto'));
-       }
-   
-       $query->when($request['BuscarPor'] == 'NumeroHistoria' && !empty($request['BuscarTexto']), function ($query) use ($request) {
+
+       // isset($serviciosId) && $query->whereIn("c.IdServicio", $serviciosId);
+       isset($serviciosId) && $query->where("c.IdServicio", $serviciosId);
+       isset($medicoId) && $query->where("c.IdMedico",  $medicoId);
+       isset($especialidadId) && $query->where("c.IdEspecialidad",  $especialidadId);
+       isset($time_start) && isset($time_end) && $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
+       // isset($request['hc']) && $query->where("p.NroHistoriaClinica",  $request['hc']);
+       // isset($request['idCuenta']) && $query->where("at.IdCuentaAtencion",  $request['idCuenta']);
+
+
+
+       $query->when($request['BuscarPor'] == 'NroCuenta' && !empty($request['BuscarTexto']), function($query) use ($request) {
+               $query->where('at.IdCuentaAtencion', $request['BuscarTexto']);
+       });
+       $query->when($request['BuscarPor'] == 'NumeroHistoria' && !empty($request['BuscarTexto']), function($query) use ($request) {
            $query->where('p.NroDocumento', $request['BuscarTexto']);
        });
    
-       $query->when($request['BuscarPor'] == 'NumeroArchivo' && !empty($request['BuscarTexto']), function ($query) use ($request) {
-           $query->where('p.NroHistoriaClinica', $request['BuscarTexto']);
+       $query->when($request['BuscarPor'] == 'NumeroArchivo' && !empty($request['BuscarTexto']), function($query) use ($request) {
+               $query->where('p.NroHistoriaClinica', $request['BuscarTexto']);
+       
        });
-   
-       $query->when($request['BuscarPor'] == 'ApellidosNombres' && !empty($request['BuscarTexto']), function ($query) use ($request) {
+       $query->when($request['BuscarPor'] == 'ApellidosNombres' && !empty($request['BuscarTexto']), function($query) use ($request) {
            $name = str_replace(' ', '', trim($request['BuscarTexto']));
-           $query->whereRaw("RTRIM(CONCAT(p.ApellidoPaterno, p.ApellidoMaterno, p.PrimerNombre, p.SegundoNombre)) like '%$name%'");
+               $query->whereRaw("RTRIM(CONCAT(p.ApellidoPaterno, p.ApellidoMaterno, p.PrimerNombre, p.SegundoNombre)) like '%$name%'");
+        
        });
-   
-       // Filtros adicionales
-       if (isset($serviciosId)) {
-           $query->where('c.IdServicio', $serviciosId);
-       }
-       if (isset($medicoId)) {
-           $query->where('c.IdMedico', $medicoId);
-       }
-       if (isset($especialidadId)) {
-           $query->where('c.IdEspecialidad', $especialidadId);
-       }
-       if (isset($time_start) && isset($time_end)) {
-           $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
-       }
-   
-       // Ejecutar la consulta y obtener los resultados
-      //  $citas = $query->get();
-   
+       
+       // isset($request['nro_documento']) && $query->where("p.NroDocumento",  $request['nro_documento']);
+       // dd($query->toSql());
+
        return $query;
-
-   }
-   
-
-   // public function reporteCitas(Request $request)
-   // {
-   //    $data =  $this->getCitas($request);
-   //    $porPagina = $request->itemsPerPage;
-   //    $totalResultados = count($data);
-   //    $paginaActual = $request->page; //request()->query('page', 1);
-   //    $indiceInicio = ($paginaActual - 1) * $porPagina;
-   //    $resultadosPaginados = array_slice($data, $indiceInicio, $porPagina);
-   //    $paginacion = new \Illuminate\Pagination\LengthAwarePaginator(
-   //       $resultadosPaginados, // Elementos de la página actual
-   //       $totalResultados,     // Número total de elementos
-   //       $porPagina,           // Elementos por página
-   //       $paginaActual,        // Página actual
-   //       ['path' => request()->url(), 'query' => request()->query()] // Opciones de URL
-   //    );
-   //    return $paginacion;
-   // }
-        public function reporteCitas(Request $request)
-       {
-            // Ejecutar la consulta y obtener los resultados como una colección
-            $data = $this->getCitas($request)->get()->toArray(); // Convertimos la colección a un arreglo
-
-            $porPagina = $request->itemsPerPage;
-            $totalResultados = count($data);
-            $paginaActual = $request->page; // request()->query('page', 1);
-            $indiceInicio = ($paginaActual - 1) * $porPagina;
-            $resultadosPaginados = array_slice($data, $indiceInicio, $porPagina);
-
-            $paginacion = new \Illuminate\Pagination\LengthAwarePaginator(
-               $resultadosPaginados, // Elementos de la página actual
-               $totalResultados,     // Número total de elementos
-               $porPagina,           // Elementos por página
-               $paginaActual,        // Página actual
-               ['path' => request()->url(), 'query' => request()->query()] // Opciones de URL
-            );
-
-            return response()->json($paginacion);
-       }
-   public function buscarServicios(Request $request)
-   {
-      // return  Especialidad::when($request->data, function($q,$value){
-      //                      $q->whereHas('empleado', function($q) use($value){
-      //                         $q->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]); 
-      //                      });
-      //                })
-      //                ->displaySelect();
-      return Especialidad::when($request->data, function ($q, $value) {
-         $q->where('Nombre', 'LIKE', "%$value%"); // Filtra por el nombre de la especialidad
-      })
-         ->select('Nombre') // Selecciona solo el campo de nombre de la especialidad
-         ->get(); // Obtiene los resultados
    }
    public function searchReport(Request $request)
-   {
-      // Establecer los parámetros para la consulta
-      $parametros = [];
-      $sql = "SELECT 
-        p.NroHistoriaClinica AS Nº_HC,
-        p.NroDocumento AS Nº_Archivo_Cli,
-        CONCAT(p.ApellidoPaterno, ' ', p.ApellidoMaterno, ' ', p.PrimerNombre, ' ', p.SegundoNombre, ' ', p.TercerNombre) AS Paciente,
-        CONVERT(date, A.FechaEgreso, 23) AS Fecha_Cita,
-        TE.Descripcion AS PROFESION_MEDICO,
-        CONCAT(e.ApellidoPaterno, ' ', e.ApellidoMaterno, ' ', e.Nombres) AS NOMBRE_MEDICO,
-        CONVERT(date, A.FechaEgreso, 23) AS Fecha_Atencion,
-        es.Nombre AS [ESPECIALIDAD],
-        s.Nombre AS [CONSULTORIO]
-        FROM CITAS c 
-        INNER JOIN Medicos m ON c.IdMedico = m.IdMedico
-        INNER JOIN Empleados e ON m.IdEmpleado = e.IdEmpleado
-        INNER JOIN Pacientes p ON p.IdPaciente = c.IdPaciente
-        INNER JOIN ATENCIONES A ON c.IdAtencion=A.IdAtencion
-        INNER JOIN dbo.TiposEmpleado TE ON e.IdTipoEmpleado = TE.IdTipoEmpleado
-        INNER JOIN Especialidades es ON c.IdEspecialidad = es.IdEspecialidad
-        INNER JOIN Servicios s ON c.IdServicio = s.IdServicio ";
+    {
+        $fechaMenor = $request->fechaMenor;
+        $fechaMayor = $request->fechaMayor;
+        $tiempoMenor = $request->tiempoMenor;
+        $tiempoMayor = $request->tiempoMayor;
+        $condition = "(CAST(c.Fecha as date) BETWEEN '$fechaMenor' AND '$fechaMayor')";
+        if ($tiempoMenor != 'null' & $tiempoMayor != 'null') {
+            $condition = $condition . " AND (c.HoraInicio BETWEEN '$tiempoMenor' AND '$tiempoMayor')";
+        }
+        $historias = DB::connection('sqlsrv_sigh')->table("Citas as c")
+            ->join("Pacientes as p", "p.IdPaciente", "=", "c.IdPaciente")
+            ->join("Atenciones as at", "at.IdAtencion", "=", "c.IdAtencion")
+            ->join("FuentesFinanciamiento as ff", "ff.IdFuenteFinanciamiento", "=", "at.idFuenteFinanciamiento")
+            ->join("Servicios as s", "s.IdServicio", "=", "c.IdServicio")
+            ->leftJoin("Medicos as m", "m.IdMedico", "=", "c.IdMedico")
+            ->leftJoin("Empleados as e", "e.IdEmpleado", "=", "m.IdEmpleado")
+            ->leftJoin("TiposEdad as te", "at.IdTipoEdad", "=", "te.IdTipoEdad")
+            ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
+            ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
+            ->select(
+                DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
+                "c.HoraInicio",
+                "c.IdAtencion",
+                "at.IdCuentaAtencion",
+                "s.IdServicio",
+                "p.NroHistoriaClinica",
+                "p.ApellidoPaterno",
+                "p.ApellidoMaterno",
+                "p.PrimerNombre",
+                "p.SegundoNombre",
+                "p.NroDocumento",
+                DB::raw("CAST(at.Edad as varchar(3)) +' '+te.Descripcion  AS Edad"),
+                "p.Telefono",
+                "ff.Descripcion AS FuenteFinanciamiento",
+                "s.Nombre as Servicio",
+                "estb.Nombre as Referencia",
+                DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
+            )
+            ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio")
+            ->whereRaw($condition)
+            ->get();
 
-      // Aplicar filtros según el request
-      if ($request->departamentoId) {
-         $sql .= "WHERE es.IdDepartamento = :IdDepartamento ";
-         $parametros['IdDepartamento'] = $request->departamentoId;
-      }
-      if ($request->pacienteId) {
-         $sql .= (strpos($sql, 'WHERE') === false ? 'WHERE' : 'AND') . " c.IdPaciente = :IdPaciente ";
-         $parametros['IdPaciente'] = $request->pacienteId;
-      }
-      if ($request->medicoId) {
-         $sql .= (strpos($sql, 'WHERE') === false ? 'WHERE' : 'AND') . " c.IdMedico = :IdMedico ";
-         $parametros['IdMedico'] = $request->medicoId;
-      }
-      if ($request->especialidadId) {
-         $sql .= (strpos($sql, 'WHERE') === false ? 'WHERE' : 'AND') . " es.IdEspecialidad = :IdEspecialidad ";
-         $parametros['IdEspecialidad'] = $request->especialidadId;
-      }
-      if ($request->serviciosId) {
-         $sql .= (strpos($sql, 'WHERE') === false ? 'WHERE' : 'AND') . " s.IdServicio = :IdServicio ";
-         $parametros['IdServicio'] = $request->serviciosId;
-      }
-      if ($request->fecha_desde || $request->fecha_hasta) {
-         if ($request->fecha_desde && $request->fecha_hasta) {
-            $sql .= (strpos($sql, 'WHERE') === false ? 'WHERE' : 'AND') . " CONVERT(date, A.FechaEgreso, 23) BETWEEN :desde AND :hasta ";
-            $parametros['desde'] = $request->fecha_desde;
-            $parametros['hasta'] = $request->fecha_hasta;
-         } elseif ($request->fecha_desde) {
-            $sql .= (strpos($sql, 'WHERE') === false ? 'WHERE' : 'AND') . " CONVERT(date, A.FechaEgreso, 23) >= :desde ";
-            $parametros['desde'] = $request->fecha_desde;
-         } else {
-            $sql .= (strpos($sql, 'WHERE') === false ? 'WHERE' : 'AND') . " CONVERT(date, A.FechaEgreso, 23) <= :hasta ";
-            $parametros['hasta'] = $request->fecha_hasta;
-         }
-      }
 
-      // Ejecutar la consulta
-      $historias = DB::connection('sqlsrv_sigh')->select($sql, $parametros);
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
 
-      $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        if ($request->formato === 'pdf') {
+            $pdf = new MPDFClass(
+                [
+                    'margin_top'   => 25,
+                    'margin_bottom' => 20,
+                    'margin_header'        => 5,
+                    'margin_footer'        => 5,
+                ]
+            );
+            $pdf->loadHeaderView('pdf.hc.header');
+            $records = (collect($historias))->groupBy(['Fecha', 'Servicio', 'Doctor']);
+            $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+            $pdf->loadView('pdf.hc.citasSolicitadas', compact('records'));
+            return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
+        } else if ($request->formato === 'excel') {
+            return Excel::download(new CitasSolicitadasExport(collect($historias)), "CITAS-SOLICITADAS.xlsx");
+        } else {
+            $idServicios = [60, 123, 194, 257, 265, 274, 1293, 1294, 1296, 1297, 1298, 1312, 1354, 1355, 1311, 1316, 1317, 1328, 240, 1295, 1299, 1300, 1301, 1313, 196, 1291, 168, 178, 187, 248, 264, 78, 195, 1356, 199, 132];
+            $historias = $historias->whereNotIn('IdServicio',  $idServicios);
+            return Excel::download(new CitasSolicitadasCallCenterExport(collect($historias)), "CITAS-SOLICITADAS-CALLCENTER.xlsx");
+        }
+    }
+    
 
-      // Generar el PDF
-      $pdf = new MPDFClass([
-         'margin_top'   => 25,
-         'margin_bottom' => 20,
-         'margin_header' => 5,
-         'margin_footer' => 5,
-      ]);
-      $pdf->loadHeaderView('consultaexterna::reports.header');
-      $records = collect($historias)->groupBy(['Fecha_Cita', 'ESPECIALIDAD', 'NOMBRE_MEDICO']);
-      $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-      $pdf->loadView('consultaexterna::reports.cita', compact('records'));
 
-      return $pdf->stream('Citas_Solicitadas_' . date('Y-m-d') . '.pdf');
-   }
+   
 
 
 }

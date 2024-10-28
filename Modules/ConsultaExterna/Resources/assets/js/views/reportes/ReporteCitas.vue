@@ -248,32 +248,36 @@ export default {
                 sortable: false,
                 value: "Paciente",
             },
-            // {
-            //     text: "Fecha Cita",
-            //     align: "center",
-            //     sortable: false,
-            //     value: "Fecha",
-            // },
-            // {
-            //     text: "Profesional de la Salud",
-            //     align: "center",
-            //     sortable: false,
-            //     value: "Doctor",
-            // },
-            // {
-            //     text: "Fecha Atención",
-            //     align: "center",
-            //     sortable: false,
-            //     value: "Fecha",
-            // },
-         
-         
-            // {
-            //     text: "Servicio",
-            //     align: "center",
-            //     sortable: false,
-            //     value: "Servicio",
-            // },
+            {
+                text: "Fecha Cita",
+                align: "center",
+                sortable: false,
+                value: "Fecha_Cita",
+            },
+            {
+                text: "Profesional de la Salud",
+                align: "center",
+                sortable: false,
+                value: "NOMBRE_MEDICO",
+            },
+            {
+                text: "Fecha Atención",
+                align: "center",
+                sortable: false,
+                value: "Fecha_Cita",
+            },
+            {
+                text: "Servicio",
+                align: "center",
+                sortable: false,
+                value: "ESPECIALIDAD",
+            },
+            {
+                text: "Consultorio",
+                align: "center",
+                sortable: false,
+                value: "CONSULTORIO",
+            },
         
          
             // {
@@ -504,11 +508,17 @@ export default {
         },
 
 
+        // clickDownload(type) {
+        //     let query = QueryString.stringify({
+        //         ...this.form.data(),
+        //     });
+        //     window.open(`/${this.apiReport}/${type}/?${query}`, "_blank");
+        // },
         clickDownload(type) {
             let query = QueryString.stringify({
                 ...this.form.data(),
             });
-            window.open(`/${this.apiReport}/${type}/?${query}`, "_blank");
+            window.open(`/externa/${type}/download?${query}`, "_blank");
         },
         handlePaciente(data) {
             this.form.hc = data.NroHistoriaClinica;
