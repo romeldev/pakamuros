@@ -436,7 +436,24 @@ export default {
             this.paciente = {}
         },
 
-        async onSubmit() {
+        async onSubmit(){
+
+            this.saving = true
+            await this.validarUnicoIngresoEnElDiaAlServicio()
+            if(this.validarUnicoIngreso.exist){
+                const message = `El Paciente ya tiene ingreso durante el día, N° Cuenta: ${this.validarUnicoIngreso.data.cuenta.IdCuentaAtencion}`
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: message,
+                    callback: () => {
+                        this.submit()
+                    },
+                });
+            }else  this.submit()
+            this.saving = false
+        },
+
+        async submit() {
             try {
                 this.saving = true
                 this.form.clear()
@@ -569,7 +586,24 @@ export default {
         getCodigoSIS($value){
             const doc = this.meta.documentosIdentidad.find(doc => doc.value == $value)
             return doc.codigoSis
-        }
+        },
+
+        async validarUnicoIngresoEnElDiaAlServicio(){
+            try {
+                const params = {
+                NroDocumento: this.form.NroDocumento,
+                IdDocIdentidad: this.form.IdDocIdentidad,   
+            }
+            const { data } = await axios.get(`/emergencia/admisiones/buscar/unico-ingreso`,{params})
+            this.validarUnicoIngreso = data
+                
+            } catch (error) {
+                this.$toast('error', error.message)
+                this.saving = false
+            } finally{
+            }
+            
+        },
     }
 }
 </script>

@@ -896,7 +896,7 @@ export default {
         },
 
         async onSubmit(){
-
+            this.saving = true
             await this.validarUnicoIngresoEnElDiaAlServicio()
             if(this.validarUnicoIngreso.exist){
                 const message = `El Paciente ya tiene ingreso durante el día, N° Cuenta: ${this.validarUnicoIngreso.data.cuenta.IdCuentaAtencion}`
@@ -908,6 +908,7 @@ export default {
                     },
                 });
             }else  this.submit()
+            this.saving = false
         },
 
         async submit() {
@@ -1001,6 +1002,7 @@ export default {
                 
             } catch (error) {
                 this.$toast('error', error.message)
+                this.saving = false
             } finally{
             }
             
