@@ -7,7 +7,7 @@
             <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
                 <v-icon left>mdi-chart-line</v-icon> Grafica
             </v-btn> -->
-            <v-btn class="ml-3" small icon color="primary"
+            <v-btn class="ml-1" small icon color="primary"
                 @click="clickCrud('create')"
                 v-if="!readMode"
                 :disabled="!itemsLoaded"

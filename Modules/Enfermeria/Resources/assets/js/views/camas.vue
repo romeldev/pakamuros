@@ -10,8 +10,19 @@
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
-            <v-row class="pa-0">
-                <v-col cols="12">
+            <v-row>
+                <v-col cols="12" sm="6" md="6">
+                    <div class="alert alert-info">
+                        Para realizar acciones sobre la GESTIÓN DE CAMAS, hacer click en el siguiente BOTÓN.
+                    </div>
+                </v-col>
+                <v-col cols="12" sm="6" md="2">
+                    <GestionCama ref="GestionCama"/>
+                    <v-btn dark @click="$refs.GestionCama.open()" :block="$vuetify.breakpoint.smAndDown" size="42" color="success" rounded title="Gestión de camas" v-if="$canItem('GestionCama', 'Consultar')">
+                        <v-icon color="white">mdi-bed</v-icon>&nbsp;Gestión de CAMAS
+                    </v-btn>
+                </v-col>
+                <!--<v-col cols="12">
                     <v-row>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
@@ -41,9 +52,6 @@
                         <v-col cols="12" sm="4">
                             <v-btn @click="getCamas()" :loading="loadingCamas" color="success">Actualizar</v-btn>
                         </v-col>
-                    </v-row>
-
-                    <v-row>
                         <v-col cols="12" sm="6" md="4" lg="3"
                             v-for="(cama, key) in camasPorServicio"
                             :key="key"
@@ -53,7 +61,7 @@
                             >
 
                                 <v-card-title class="white--text py-1 pr-1" dark>
-                                    <!-- <v-icon left dark>mdi-bed</v-icon> -->
+                                     <v-icon left dark>mdi-bed</v-icon>
                                     CAMA: {{ cama.Codigo }}
                                     <v-spacer></v-spacer>
                                     <v-btn icon dark
@@ -80,7 +88,7 @@
                     </v-row>
                 </v-col>
 
-                <RecibirTransferencia ref="RecibirTransferencia" @submited="handleRecibirTransferencia" />
+                <RecibirTransferencia ref="RecibirTransferencia" @submited="handleRecibirTransferencia" />-->
             </v-row>
         </v-card-text>
     </v-card>
@@ -89,10 +97,12 @@
 <script>
 
 import RecibirTransferencia from '../components/Cama/RecibirTransferencia.vue'
+import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue';
 
 export default {
     components: {
         RecibirTransferencia,
+        GestionCama,
     },
     data() {
         return {

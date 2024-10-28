@@ -4,7 +4,7 @@
         <navegation-drawer-left class="custom-drawer" :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
             :noAction.sync="noAction" ></navegation-drawer-left>
 
-        <v-app-bar :clipped-left="clipped" fixed app>
+        <v-app-bar :clipped-left="clipped" fixed app :class="{'drawer-open': drawer, 'drawer-closed': !drawer}">
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
             <v-btn icon @click="$router.push({ name: 'home.logs' })">
                 <v-icon>mdi-home</v-icon>
@@ -141,8 +141,8 @@
             </v-btn>
         </v-app-bar>
 
-        <v-main>
-            <div>
+        <v-main :class="{'drawer-open': drawer, 'drawer-closed': !drawer}" style="display: flex;">
+            <div >
                 <transition mode="out-in">
                     <router-view />
                 </transition>
@@ -348,10 +348,13 @@ export default {
 </script>
 <style scoped>
 
-/* .custom-drawer {
-    width: 280px !important;
-    background-color: #124A71;
-} */
+.drawer-open {
+    margin-left: 20px; /* Margen cuando la barra lateral está abierta */
+}
+
+.drawer-closed {
+    margin-left: 0; /* Sin margen cuando la barra lateral está cerrada */
+}
 .v-enter-active,
 .v-leave-active {
     transition: opacity 0.3s;

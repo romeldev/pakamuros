@@ -184,7 +184,7 @@
                         total-visible="7"
                         @input="getData(false)"
                     ></v-pagination>
-                        </v-col>
+                </v-col>
             </v-row>
 
         </v-card-text>

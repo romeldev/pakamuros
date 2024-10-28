@@ -4,17 +4,17 @@
             <CDataFilter v-model="form.seeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')">
                 <template #body.append>
-                    <v-col cols="12" md="4">
-                        <v-text-field label="Nombre|Codigo" v-model="form.Search" hide-details dense outlined clearable
+                    <v-col cols="6" md="4">
+                        <v-text-field label="Nombre | Código" v-model="form.Search" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="3">
+                    <v-col cols="6" md="3">
                         <v-select label="Área" v-model="form.IdArea" :items="meta.areas" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="3">
+                    <v-col cols="6" md="3">
                         <div class="ml-2 mt-2">
                             <VueSwitch v-model="form.EsPlantilla" labelTrue="PLANTILLAS" @change="getData()" />
                         </div>
@@ -22,11 +22,11 @@
                 </template>
                 <template #crud>
                     <v-col cols="auto">
-                        <v-btn color="primary" small outlined @click="$emit('click:crud', 'create', false)">
+                        <v-btn color="primary" small @click="$emit('click:crud', 'create', false)">
                             <v-icon left>mdi-plus</v-icon>
                             Nuevo Examen
                         </v-btn>
-                        <v-btn color="warning" small outlined @click="$emit('click:crud', 'create', true)">
+                        <v-btn color="warning" small @click="$emit('click:crud', 'create', true)">
                             <v-icon left>mdi-plus</v-icon>
                             Nuevo Plantilla
                         </v-btn>
@@ -82,18 +82,18 @@ export default {
             EsPlantilla: null,
         }),
         headers: [
-            { text: "Id", value: "IdExamenPlantilla" },
+            { text: "ID", value: "IdExamenPlantilla", align: 'center' },
             { text: "Nombre", value: "Descripcion" },
-            { text: "CodigoCPT", value: "Codigo" },
-            { text: "Estado", value: "Activo" },
-            { text: "Confidencial", value: "Confidencial" },
-            { text: "Area", value: "Area" },
-            { text: "Prioridad", value: "Prioridad" },
-            { text: "Automatico", value: "Automatico" },
-            { text: "CustomView", value: "CustomView" },
-            { text: "EsPlantilla", value: "EsPlantilla" },
-            { text: "N°Pruebas", value: "NroPruebas" },
-            { text: "Actions", value: "actions" },
+            { text: "Código CPT", value: "Codigo", align: 'center' },
+            { text: "Estado", value: "Activo", align: 'center' },
+            { text: "Confidencial", value: "Confidencial", align: 'center' },
+            { text: "Área", value: "Area", align: 'center' },
+            { text: "Prioridad", value: "Prioridad", align: 'center' },
+            { text: "Automatico", value: "Automatico", align: 'center' },
+            { text: "CustomView", value: "CustomView", align: 'center' },
+            { text: "Es Plantilla", value: "EsPlantilla", align: 'center' },
+            { text: "N° Pruebas", value: "NroPruebas", align: 'center' },
+            { text: "Acciones", value: "actions", align: 'center' },
         ]
     }),
     mounted() {

@@ -3,7 +3,7 @@
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <v-btn class="ml-3" small icon color="primary"
+            <v-btn class="ml-1" small icon color="primary"
                 @click="clickCrud('create')"
                 v-if="!readMode"
                 :disabled="!itemsLoaded"
@@ -11,7 +11,7 @@
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
         </v-card-title>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -20,6 +20,7 @@
                 disable-sort
                 hide-default-footer
                 :loading="loading"
+                class="elevation-1"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
