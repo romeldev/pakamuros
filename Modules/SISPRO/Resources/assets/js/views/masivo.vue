@@ -1,5 +1,5 @@
 <template>
-    <v-card class="mt-3 mx-3" outlined>
+    <v-card outlined>
 
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>

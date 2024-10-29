@@ -19,35 +19,35 @@
                         </v-btn>
                     </legend>
                     <v-row>
-                        <v-col cols="4" md="2">
+                        <v-col cols="6" md="4">
                             <v-text-field dense outlined type="date" label="Fecha" hide-details="auto"
                                 :max="form.FechaSolicitud" v-model="form.FechaSolicitud"
                                 :error-messages="form.errors.get('FechaSolicitud')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="4" md="2">
+                        <v-col cols="6" md="4">
                             <v-text-field dense outlined type="time" v-model="form.HoraSolicitud" label="Hora"
                                 hide-details="auto" :error-messages="form.errors.get('HoraSolicitud')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="4" md="2">
+                        <v-col cols="6" md="4">
                             <v-select v-model="form.TipoDonanteId" :items="meta.tipos_donante" dense outlined
                                 label="Tipo Donante" hide-details="auto" :error="form.errors.has('TipoDonanteId')"
                                 :error-messages="form.errors.get('TipoDonanteId')" :readonly="readonly"
                                 @change="clearPaciente()">
                             </v-select>
                         </v-col>
-                        <v-col cols="4" md="2">
+                        <v-col cols="6" md="3">
                             <v-text-field dense outlined disabled v-model="form.CodigoPostulante" label="Codigo Postulante"
                                 hide-details="auto" :error-messages="form.errors.get('CodigoPostulante')">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="4" md="2">
+                        <v-col cols="6" md="3">
                             <v-text-field dense outlined disabled v-model="form.CodigoDonante" label="Codigo Donante"
                                 hide-details="auto" :error-messages="form.errors.get('CodigoDonante')">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="12" md="6" v-if="req_paciente">
+                        <v-col cols="6" md="6" v-if="req_paciente">
                             <v-text-field dense outlined hide-details="auto" v-model="form.PacienteGalenhos"
                                 label="Paciente" append-icon="mdi-account-search-outline" clearable
                                 :error-messages="form.errors.get('IdPacienteGalenhos')" clear-icon="mdi-close-circle"

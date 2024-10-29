@@ -19,6 +19,7 @@
                 <v-icon >mdi-close</v-icon>
             </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- <v-col cols="12" md="4"> -->

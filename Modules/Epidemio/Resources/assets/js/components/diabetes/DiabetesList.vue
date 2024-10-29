@@ -1,6 +1,6 @@
 <template>
-    <v-card outlined class="ma-2" elevation="0">
-        <v-card-subtitle class="pa-0">
+    <v-card outlined>
+        <v-card-subtitle>
             <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
@@ -22,7 +22,7 @@
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template #EsControl="{ item }">

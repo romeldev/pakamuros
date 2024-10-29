@@ -11,41 +11,41 @@
                     <v-select label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso" :items="tiposCasos"
                         :error-messages="errors.get('IdTipoCaso')" :readonly="readonly || busy" dense outlined />
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field label="Tiempo enfermedad años" hide-details="auto" v-model="data.TiempoEnfAnios"
                         v-mask="'##'" :error-messages="errors.get('TiempoEnfAnios')" :readonly="readonly || busy" dense
                         outlined />
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field label="Tiempo enfermedad meses" hide-details="auto" v-model="data.TiempoEnfMeses"
                         v-mask="'##'" :error-messages="errors.get('TiempoEnfMeses')" :readonly="readonly || busy" dense
                         outlined />
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-select label="Tipo diabetes" hide-details="auto" v-model="data.IdTipoDiabetes"
                         :items="tiposDiabetes" @change="changeTipoDiabetes()"
                         :error-messages="errors.get('IdTipoDiabetes')" :readonly="readonly || busy" dense outlined />
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field label="Otro tipo diabetes" hide-details="auto" v-model="data.OtroTipoDiabetes"
                         :disabled="data.IdTipoDiabetes != 7" :error-messages="errors.get('OtroTipoDiabetes')"
                         :readonly="readonly || busy" dense outlined />
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field label="Peso corporal" type="number" hide-details="auto" v-model="data.Peso"
                         :error-messages="errors.get('Peso')" :readonly="readonly || busy" dense outlined suffix="Kg." />
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field label="Talla" type="number" hide-details="auto" v-model="data.Talla"
                         :error-messages="errors.get('Talla')" :readonly="readonly || busy" dense outlined
                         suffix="cm." />
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field label="Perímetro de cintura" hide-details="auto" v-model="data.PerimetroCintura"
                         :error-messages="errors.get('PerimetroCintura')" :readonly="readonly || busy" dense outlined
                         suffix="cm." />
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`" hide-details="auto"
                         v-model="data.Presion" :error-messages="errors.get('Presion')" :readonly="readonly || busy"
                         dense outlined />
@@ -60,19 +60,30 @@
                         v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" v-mask="'###'"
                         :readonly="readonly || busy" dense outlined />
                 </v-col>
+                <v-col cols="12" sm="10">
+                    <v-btn color="error" outlined @click="fetchCuenta" :loading="busy" :block="$vuetify.breakpoint.xsOnly">
+                        <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
+                        CONSULTAR DATOS DE CUENTA
+                    </v-btn>
+                </v-col>
+                <v-col cols="12" sm="2" align="right">
+                    <v-btn color="purple" dark @click="onSave" :block="$vuetify.breakpoint.xsOnly" :loading="busy" :disabled="readonly">
+                        Guardar
+                    </v-btn>
+                </v-col>
             </v-row>
 
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
             <v-btn color="error" outlined @click="fetchCuenta" :loading="busy">
                 <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
                 CONSULTAR DATOS DE CUENTA
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly">
+            <v-btn color="purple" @click="onSave" :loading="busy" :disabled="readonly">
                 Guardar
             </v-btn>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 

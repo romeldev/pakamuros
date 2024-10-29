@@ -9,19 +9,19 @@
                     </v-select>
                 </v-col>
                 <template v-if="form.PrecalificacionId == 3">
-                    <v-col cols="3">
+                    <v-col cols="6" sm="3">
                         <v-select dense outlined :loading="form.busy" v-model="form.PermanenciaId"
                             :items="meta.permanencias" label="PERMANENCIA" hide-details="auto" @change="clcFechaHabili()"
                             :error-messages="form.errors.get('PermanenciaId')" :readonly="readonly">
                         </v-select>
                     </v-col>
-                    <v-col cols="3">
+                    <v-col cols="6" sm="3">
                         <v-text-field dense outlined :loading="form.busy" v-model="form.Tiempo" label="TIEMPO" clearable
                             hide-details="auto" :error-messages="form.errors.get('Tiempo')" v-mask="'###'"
                             v-on:keyup="clcFechaHabili()" :readonly="readonly">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="6">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense outlined :loading="form.busy" v-model="form.FechaHabilitacion"
                             label="FECHA QUE PUEDE RETOMAR" clearable hide-details="auto"
                             :error-messages="form.errors.get('FechaHabilitacion')" type="date" :readonly="readonly">
