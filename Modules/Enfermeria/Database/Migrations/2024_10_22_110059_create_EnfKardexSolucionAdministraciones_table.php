@@ -19,7 +19,7 @@ class CreateEnfKardexSolucionAdministracionesTable extends Migration
             $table->foreignId('IdSolucion')->references('IdSolucion')->on('EnfKardexSoluciones');
             $table->foreignId('IdTurno')->references('Id')->on('enfTurnos');
             $table->foreignId('IdEstado')->references('IdEstado')->on('EnfKardexEstadosEjecucion');
-            $table->dateTime('FechaHoraAdministracion')->useCurrent();
+            $table->dateTime('FechaHoraEjecucion')->useCurrent();
             $table->dateTime('FechaHoraInicio')->nullable();
             $table->dateTime('FechaHoraFin')->nullable();
             $table->dateTime('FechaHoraRegistro')->useCurrent();

@@ -19,7 +19,7 @@ class CreateEnfKardexMedicamentoAdministracionTable extends Migration
             $table->foreignId('IdMedicamento')->references('IdMedicamento')->on('EnfKardexMedicamentos');
             $table->foreignId('IdTurno')->references('Id')->on('enfTurnos');
             $table->foreignId('IdEstado')->references('IdEstado')->on('EnfKardexEstadosEjecucion');
-            $table->dateTime('FechaHoraAdministracion')->useCurrent();
+            $table->dateTime('FechaHoraEjecucion')->useCurrent();
             $table->dateTime('FechaHoraRegistro')->useCurrent();
         });
     }

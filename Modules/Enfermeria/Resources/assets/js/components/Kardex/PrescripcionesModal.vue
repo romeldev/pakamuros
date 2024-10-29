@@ -25,7 +25,7 @@
                                             <strong>{{ item.Fecha }}</strong>
                                         </v-col>
                                         <v-col cols="12" sm="9">
-                                            <strong>N°({{ evolucion.IdEvolucion }})</strong>
+                                            <strong>N°({{ item.IdEvolucion }})</strong>
                                             {{ item.Servicio }}
                                         </v-col>
                                     </v-row>

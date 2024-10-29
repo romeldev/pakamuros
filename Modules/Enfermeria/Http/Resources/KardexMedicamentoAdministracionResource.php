@@ -25,7 +25,7 @@ class KardexMedicamentoAdministracionResource extends JsonResource
             'EstadoColor'                       => $this->Estado->Color,
             'Insumo'                            => $this->Insumo->CodigoNombre,
             'FechaHoraRegistro'                 => $this->FechaHoraRegistro->format('Y-m-d H:i:s'),
-            'FechaHoraAdministracion'           => $this->FechaHoraAdministracion->format('Y-m-d H:i:s'),
+            'FechaHoraEjecucion'           => $this->FechaHoraEjecucion->format('Y-m-d H:i:s'),
         ];
     }
 }

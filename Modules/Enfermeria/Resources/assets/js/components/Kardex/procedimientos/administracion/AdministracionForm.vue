@@ -31,9 +31,9 @@
                     </v-col>
                     <v-col cols="12">
                         <v-text-field dense outlined label="Fecha Hora Administración" type="datetime-local"
-                            v-model="form.FechaHoraAdministracion" hide-details="auto"
-                            :error="form.errors.has('FechaHoraAdministracion')"
-                            :error-messages="form.errors.get('FechaHoraAdministracion')" />
+                            v-model="form.FechaHoraEjecucion" hide-details="auto"
+                            :error="form.errors.has('FechaHoraEjecucion')"
+                            :error-messages="form.errors.get('FechaHoraEjecucion')" />
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -62,7 +62,7 @@ export default {
             IdEstado: 1,
             IdTurno: null,
             FechaHoraRegistro: null,
-            FechaHoraAdministracion: moment().format('YYYY-MM-DDTHH:mm'),
+            FechaHoraEjecucion: moment().format('YYYY-MM-DDTHH:mm'),
         }),
     }),
     computed: {

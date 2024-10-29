@@ -15,7 +15,7 @@ class KardexSeguimientoResource extends JsonResource
     public function toArray($request)
     {
         $soluciones = $this->SolucionAdministraciones->sortByDesc('FechaHoraInicio');
-        $medicamentos = $this->MedicamentoAdministraciones->sortByDesc('FechaHoraAdministracion');
+        $medicamentos = $this->MedicamentoAdministraciones->sortByDesc('FechaHoraEjecucion');
         return [
             'IdSeguimiento'                 => $this->IdSeguimiento,
             'IdKardex'                      => $this->IdKardex,

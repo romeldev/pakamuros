@@ -27,7 +27,7 @@ class KardexMedicamentoAdminRequest extends FormRequest
             'IdSeguimiento' => 'required|integer',
             'IdEstado' => 'required|integer',
             'IdTurno' => 'required|integer',
-            'FechaHoraAdministracion' => 'nullable|date',
+            'FechaHoraEjecucion' => 'nullable|date',
             'FechaHoraRegistro' => 'nullable|date',
         ];
     }

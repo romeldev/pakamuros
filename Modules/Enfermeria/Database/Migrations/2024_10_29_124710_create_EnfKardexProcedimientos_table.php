@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEnfKardexProcedimientoAdministracionTable extends Migration
+class CreateEnfKardexProcedimientosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,14 @@ class CreateEnfKardexProcedimientoAdministracionTable extends Migration
      */
     public function up()
     {
-        Schema::create('EnfKardexProcedimientoAdministracion', function (Blueprint $table) {
+        Schema::create('EnfKardexProcedimientos', function (Blueprint $table) {
             $table->id('IdProcedimientoAdministracion');
             $table->foreignId('IdSeguimiento')->references('IdSeguimiento')->on('EnfKardexSeguimientos');
+            $table->unsignedBigInteger('IdReceta')->nullable();
             $table->unsignedBigInteger('IdProcedimiento');
             $table->foreignId('IdTurno')->references('Id')->on('enfTurnos');
             $table->foreignId('IdEstado')->references('IdEstado')->on('EnfKardexEstadosEjecucion');
-            $table->dateTime('FechaHoraAdministracion')->useCurrent();
+            $table->dateTime('FechaHoraEjecucion')->useCurrent();
             $table->dateTime('FechaHoraRegistro')->useCurrent();
         });
     }
@@ -31,6 +32,6 @@ class CreateEnfKardexProcedimientoAdministracionTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfKardexProcedimientoAdministracion');
+        Schema::dropIfExists('EnfKardexProcedimientos');
     }
 }

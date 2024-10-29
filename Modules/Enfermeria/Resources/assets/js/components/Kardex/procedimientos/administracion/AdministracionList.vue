@@ -59,7 +59,7 @@ export default {
             { text: 'Insumo', value: 'Insumo', align: 'start' },
             { text: 'Estado', value: 'Estado', align: 'start' },
             { text: 'Turno', value: 'Turno', align: 'start' },
-            { text: 'F.Administración', value: 'FechaHoraAdministracion', align: 'start' },
+            { text: 'F.Administración', value: 'FechaHoraEjecucion', align: 'start' },
             { text: 'F.Registro', value: 'FechaHoraRegistro', align: 'start' },
             { text: '', value: 'actions', align: 'center' },
         ]

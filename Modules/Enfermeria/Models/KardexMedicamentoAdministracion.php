@@ -16,7 +16,7 @@ class KardexMedicamentoAdministracion extends ModelBase
         'IdSeguimiento',
         'IdTurno',
         'IdEstado',
-        "FechaHoraAdministracion",
+        "FechaHoraEjecucion",
         "FechaHoraRegistro",
     ];
 
@@ -25,7 +25,7 @@ class KardexMedicamentoAdministracion extends ModelBase
         'IdSeguimiento' => 'integer',
         'IdTurno' => 'integer',
         'IdEstado' => 'integer',
-        "FechaHoraAdministracion" => "datetime",
+        "FechaHoraEjecucion" => "datetime",
         "FechaHoraRegistro" => "datetime",
     ];
 
@@ -60,7 +60,7 @@ class KardexMedicamentoAdministracion extends ModelBase
         $this->IdSeguimiento = $data['IdSeguimiento'];
         $this->IdEstado = $data['IdEstado'];
         $this->IdTurno = $data['IdTurno'];
-        $this->FechaHoraAdministracion = $data['FechaHoraAdministracion'] ?? now();
+        $this->FechaHoraEjecucion = $data['FechaHoraEjecucion'] ?? now();
         $this->FechaHoraRegistro = $data['FechaHoraRegistro'] ?? now();
         $this->save();
 

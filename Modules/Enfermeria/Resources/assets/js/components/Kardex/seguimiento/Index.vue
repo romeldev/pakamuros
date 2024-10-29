@@ -7,8 +7,7 @@
                     <span>SEGUIMIENTOS</span>
                     <v-spacer></v-spacer>
                     <v-btn rounded class="ml-3 info" x-small
-                        @click="$refs.ResourceForm.open('create', { item: { IdKardex: data.IdKardex } })"
-                        :disabled="readMode">
+                        @click="$refs.ResourceForm.open('create', { IdKardex: data.IdKardex })" :disabled="readMode">
                         <v-icon small left>mdi-plus</v-icon> NUEVO
                     </v-btn>
                     <ResourceForm ref="ResourceForm" @submited="updateItem($event)" />
