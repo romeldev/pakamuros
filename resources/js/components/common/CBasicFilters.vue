@@ -12,13 +12,13 @@
                         <label class="control-label font-custom">
                             <!-- <strong>Filtros de busqueda </strong> -->
                         </label>
-                        <template v-if="see_more">
+                        <template v-if="!see_more">
                             <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
-                                    [+ Ver filtros]</strong></a>
+                                    [+ Filtros]</strong></a>
                         </template>
                         <template v-else>
                             <a class="control-label font-weight-bold font-custom" style="color: #ff2323;" @click="clickSeeMore"><strong>
-                                    [- Ocultar Filtros]</strong></a>
+                                    [- Filtros]</strong></a>
                         </template>
                     </div>
                 </div>
@@ -31,7 +31,7 @@
                     </slot>
                 </div>
             </div>
-            <div class="row mt-2" v-if="!see_more">
+            <div class="row mt-2" v-if="see_more">
                 <slot name="filters" :meta="meta"></slot>
                 <template v-if="dateFilters">
                     <slot name="datefilters">
@@ -75,6 +75,18 @@
                 </div>
             </div>
         </div>
+        <template v-if="pdf || excel ? donwload : false">
+            <div class="col-12">
+                <slot name="downloads">
+                    <template>
+                        <v-btn small dark color="error" v-if="pdf" @click.prevent="clickDownload('pdf')"
+                            :loading="loading_submit"><v-icon left> mdi-file-pdf-box </v-icon>Exportar</v-btn>
+                        <v-btn small dark color="#107D42" v-if="excel" @click.prevent="clickDownload('excel')"
+                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar</v-btn>
+                    </template>
+                </slot>
+            </div>
+        </template>
     </div>
 </template>
 
@@ -88,7 +100,7 @@ export default {
         pdf: { type: Boolean, default: true },
         create: { type: Boolean, default: false },
         resource: { type: String, required: true },
-        icon: { type: String, default: "mdi-ticket-percent" },
+        icon: { type: String, default: "mdi-label" },
     },
     data: () => ({
         see_more: false,

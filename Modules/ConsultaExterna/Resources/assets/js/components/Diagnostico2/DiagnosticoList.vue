@@ -73,10 +73,10 @@
                 </v-data-table>
 
 
-                
+
             </v-card-text>
 
-            
+
 
         </v-card>
 
@@ -115,10 +115,10 @@ export default {
                 { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
                 { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
                 { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' },
-                
+
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],*/
-            
+
 
             deleting: -1,
 
@@ -157,7 +157,7 @@ export default {
                 );
             }
             headers.push(
-                { text: '', value: 'actions', width: 100, align: 'center' }
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' }
             );
             return headers;
         }
@@ -190,7 +190,7 @@ export default {
         },
 
         updateItem({action, item}){
-            
+
             //console.log('action:'+action);
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)

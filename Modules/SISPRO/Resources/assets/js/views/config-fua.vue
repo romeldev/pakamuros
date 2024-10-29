@@ -1,6 +1,5 @@
 <template>
-    <v-card class="ma-3 pa-2" outlined
-    >
+    <v-card outlined>
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
@@ -22,7 +21,7 @@
                             <v-row>
                                 <v-col cols="12">
                                     <v-text-field dense outlined
-                                        type="number"
+                                        type="number" clearable
                                         label="Inicial"
                                         v-model="form.CorreWeb.Inicial"
                                         hide-details="auto"
@@ -33,7 +32,7 @@
                                 </v-col>
                                 <v-col cols="12">
                                     <v-text-field dense outlined
-                                        type="number"
+                                        type="number" clearable
                                         label="Final"
                                         v-model="form.CorreWeb.Final"
                                         hide-details="auto"
@@ -44,7 +43,7 @@
                                 </v-col>
                                 <v-col cols="12">
                                     <v-text-field dense outlined
-                                        type="number"
+                                        type="number" clearable
                                         label="Actual"
                                         v-model="form.CorreWeb.Actual"
                                         hide-details="auto"
@@ -67,7 +66,7 @@
                             <v-row>
                                 <v-col cols="12">
                                     <v-text-field dense outlined
-                                        label="Inicial"
+                                        label="Inicial" clearable
                                         v-model="form.CorreDesk.Inicial"
                                         hide-details="auto"
                                         :error="form.errors.has('CorreDesk.Inicial')"
@@ -77,7 +76,7 @@
                                 </v-col>
                                 <v-col cols="12">
                                     <v-text-field dense outlined
-                                        label="Final"
+                                        label="Final" clearable
                                         v-model="form.CorreDesk.Final"
                                         hide-details="auto"
                                         :error="form.errors.has('CorreDesk.Final')"
@@ -87,7 +86,7 @@
                                 </v-col>
                                 <v-col cols="12">
                                     <v-text-field dense outlined
-                                        label="Actual"
+                                        label="Actual" clearable
                                         v-model="form.CorreDesk.Actual"
                                         hide-details="auto"
                                         :error="form.errors.has('CorreDesk.Actual')"

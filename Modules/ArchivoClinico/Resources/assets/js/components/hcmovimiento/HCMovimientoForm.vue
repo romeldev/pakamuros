@@ -27,7 +27,6 @@
                     :items="meta.motivoMovimiento"
                     type="search"
                     label="Motivo"
-                    placeholder="Motivo"
                     v-model="form.IdMotivo"
                     hide-details
                     :error="form.errors.has('IdMotivo')"
@@ -47,8 +46,8 @@
                   <!-- <legend class="w-auto">
                       <label class="text-subtitle-2">Filtros</label>
                   </legend> -->
-                  <v-row class="mb-1">
-                      <v-col cols="9" sm="4" md="4">
+                  <v-row dense>
+                      <v-col cols="10" sm="4" md="4">
                           <v-text-field
                             ref="nroArchivo"
                             @keyup.enter="getDataCitasAsignadas()"
@@ -63,12 +62,11 @@
                           >
                           </v-text-field>
                       </v-col>
-                      <v-col v-if="form.IdMotivo == '7'" cols="9" sm="6" md="5">
+                      <v-col v-if="form.IdMotivo == '7'" cols="10" sm="6" md="5">
                         <v-text-field
                             v-if="form.IdMotivo == '7'"
                             v-model="origen"
                             label="Servicio Origen"
-                            placeholder="Servicio Origen"
                             dense clearable
                             readonly
                             outlined
@@ -76,23 +74,23 @@
                           </v-text-field>
 
                       </v-col>
-                      <v-col cols="3" sm="2" md="3">
-                        <v-btn fab small class="primary right" color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
+                      <v-col cols="2" sm="2" md="3">
+                        <v-btn fab small color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
                             <v-icon dark >
                                 mdi-magnify
                             </v-icon>
                         </v-btn>
                       </v-col>
-                  </v-row>
+                  <!-- </v-row> -->
                   <!-- Segunda Fila -->
-                  <v-row class="mb-1" v-if="filtroDestino">
-                      <v-col cols="12" sm="8">
+                  <!-- <v-row class="mb-1" v-if="filtroDestino"> -->
+                      <v-col cols="12" sm="6" v-if="filtroDestino">
                           <v-autocomplete dense outlined
                               clearable
                               :loading="loadingMeta"
                               :items="meta.servicios"
                               type="search"
-                              label="Servicio Destino"
+                              label="Consultorio Destino"
                               v-model="form.servicio_destino"
                               hide-details
                               :disabled="readonly"
@@ -102,7 +100,7 @@
                               @keyup.enter="getDataCitasAsignadas()"
                           ></v-autocomplete>
                       </v-col>
-                      <v-col cols="12" sm="4">
+                      <v-col cols="12" sm="6" v-if="filtroDestino">
                           <v-select dense outlined
                               clearable
                               :items="turnos"
@@ -115,10 +113,10 @@
                               :error-messages="form.errors.get('turno')"
                           ></v-select>
                       </v-col>
-                  </v-row>
+                  <!-- </v-row> -->
                   <!-- tercera fila-->
-                  <v-row v-if="filtroFecha">
-                    <v-col cols="6" sm="6">
+                  <!-- <v-row v-if="filtroFecha"> -->
+                    <v-col cols="6" sm="6" v-if="filtroFecha">
                         <v-select dense outlined
                             clearable
                             :items="operadorFiltro"
@@ -131,7 +129,7 @@
                             :error-messages="form.errors.get('operadorFiltro')"
                         ></v-select>
                     </v-col>
-                    <v-col cols="6" sm="6">
+                    <v-col cols="6" sm="6" v-if="filtroFecha">
                       <v-text-field dense outlined clearable
                         v-model="form.fecha"
                         label="Fecha"
@@ -141,7 +139,7 @@
 
                       </v-text-field>
                     </v-col>
-                    <v-col class="d-flex pb-0 pt-1 pr-0 text-right" cols="12" sm="6" v-if="form.operadorFiltro == 'entre'">
+                    <v-col cols="12" sm="6" v-if="form.operadorFiltro == 'entre'">
                       <v-text-field dense outlined clearable
                         v-model="form.fecha_hasta"
                         label="Hasta"
@@ -149,7 +147,7 @@
                         type="date">
                       </v-text-field>
                     </v-col>
-                  </v-row>
+                </v-row>
           </v-col>
         </v-row>
         <v-row>
@@ -165,7 +163,7 @@
               </v-tabs>
               <v-tabs-items v-model="tab" v-if="items.length>0">
                   <v-tab-item>
-                      <v-data-table disable-sort dense :headers="headers" :items="items"  density="compact"
+                      <v-data-table disable-sort dense :headers="headers" :items="items"  density="compact" class="mt-4 elevation-2 rounded"
                           v-if="action=='create'"
                       >
                         <template v-slot:item="{ item }">
@@ -199,7 +197,7 @@
                               {{ item.servicio.Nombre }}
                             </td>
                             <td>
-                              <v-text-field clearable hide-details="auto" dense
+                              <v-text-field clearable hide-details="auto" dense outlined
                                 v-model="item.observacionItem"
                               ></v-text-field>
                             </td>
@@ -207,7 +205,7 @@
                         </template>
                       </v-data-table>
                       <!-- tabla para editar y eliminar-->
-                      <v-data-table dense class="mt-4" :headers="headers" :items="items" disable-sort
+                      <v-data-table dense class="mt-4 elevation-2 rounded" :headers="headers" :items="items" disable-sort
                           no-data-text="No hay resultados disponibles"
                           v-if="action != 'create' "
                       >
@@ -252,7 +250,7 @@
                                               :empleado="empleadosRecepcion" />
                         </v-col>
                         <v-col  cols="12" md="12" class="pt-0">
-                            <v-text-field clearable
+                            <v-text-field clearable outlined
                               v-model="form.Observacion"
                               label="Oservación"
                             ></v-text-field>
@@ -318,7 +316,7 @@ export default {
       },
       apiResource: '/archivoclinico/movimiento-hc',
       icon: "mdi-folder-move",
-      title: "Registro - Movimiento Historia Clínica",
+      title: "Movimiento Historia Clínica",
       dialog: false,
       saving: false,
       loading: false,

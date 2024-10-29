@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="1000"
+        scrollable width="1200"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -26,9 +26,10 @@
                     disable-filtering
                     :loading="loading"
                     :height="$vuetify.breakpoint.smAndDown? null: '500px'"
-                    :fixed-header="!$vuetify.breakpoint.smAndDown"
-                    mobile-breakpoint="0"
+
                 >
+                <!-- :fixed-header="!$vuetify.breakpoint.smAndDown"
+                mobile-breakpoint="0" -->
                     <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                         {{ item.FechaHoraIngreso | moment("DD/MM/YYYY HH:mm") }}
                     </template>
@@ -60,9 +61,9 @@ export default {
                 { text: 'CUENTA', value: 'IdCuenta' },
                 { text: 'FECHA', value: 'FechaHoraIngreso' },
                 { text: 'MÉDICO', value: 'MedicoIngreso' },
-                { text: 'SERVICIO', value: 'ServicioIngreso', width: 100,},
+                { text: 'CONSULTORIO', value: 'ServicioIngreso', width: 100,},
                 { text: 'EDAD', value: 'Edad' },
-                { text: 'PRESION', value: 'Triaje.Presion' },
+                { text: 'PRESIÓN', value: 'Triaje.Presion' },
                 { text: 'TALLA', value: 'Triaje.Talla', width: 40, },
                 { text: 'TEMP', value: 'Triaje.Temp', width: 40, },
                 { text: 'PESO', value: 'Triaje.Peso', width: 40, },

@@ -22,7 +22,7 @@
           <!-- Periodo-->
           <v-col cols="12" md="12">
             <v-text-field
-              dense
+              dense clearable
               outlined
               type="month"
               :label="'Periodo'"

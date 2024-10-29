@@ -1,9 +1,9 @@
 <template>
     <v-card>
-        <v-card-title class="d-flex py-2">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
+            <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('ProgramacionCqx', 'Agregar')"
             >
@@ -12,7 +12,7 @@
 
             <v-spacer></v-spacer>
 
-            <v-btn class="success" small
+            <v-btn color="#107D42" dark small
                 @click="generarReporte()"
                 :loading="loadingReporte"
             >
@@ -20,9 +20,9 @@
             </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
+        <v-card-text>
 
-            <v-row class="pa-3">
+            <v-row dense>
                 <!-- FechaInicio -->
                 <v-col cols="6" sm="4" md="4">
                     <v-text-field dense outlined
@@ -63,7 +63,7 @@
                     ></v-select>
                 </v-col>
                 <!-- BuscarTexto -->
-                <v-col cols="9" sm="9" md="6">
+                <v-col cols="10" sm="10" md="6">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Buscar Filtro"
@@ -75,7 +75,7 @@
                         class="input-prepend"
                     >
                         <template #prepend>
-                            <div style="width: 150px;">
+                            <div style="width: 180px;">
                                 <v-select dense outlined
                                     :items="filtros" clearable
                                     label="Filtro"
@@ -90,82 +90,105 @@
                     </v-text-field>
                 </v-col>
                 <!-- Buscar -->
-                <v-col cols="3" sm="3" md="2" class="text-left">
+                <v-col cols="2" sm="2" md="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
-            </v-row>
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-filtering
-                disable-pagination
-                disable-sort
-                hide-default-footer
-                :loading="loading"
-            >
-                <template v-slot:[`item.FechaProg`]="{ item }" >
-                    {{  $moment(item.FechaProg).format('DD/MM/YYYY') }}
-                </template>
-                <template v-slot:[`item.Diagnosticos`]="{ item }" >
-                    <div v-html="diagnosticosText(item.Diagnosticos)"
-                        :title="item.Diagnosticos.map(x => `${x.Codigo}: ${x.Descripcion}`).join('\n')"
-                    ></div>
-                </template>
-                <template v-slot:[`item.Procedimientos`]="{ item }" >
-                    <div v-html="procedimientosText(item.Procedimientos)"
-                        :title="item.Procedimientos.map(x => `${x.Codigo}: ${x.Nombre}`).join('\n')"
-                    ></div>
-                </template>
+                <v-col cols="12" class="mt-2 mb-2">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        disable-filtering
+                        disable-pagination
+                        disable-sort
+                        hide-default-footer
+                        :loading="loading"
+                        class="elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.FechaProg`]="{ item }" >
+                            {{  $moment(item.FechaProg).format('DD/MM/YYYY') }}
+                        </template>
+                        <template v-slot:[`item.Diagnosticos`]="{ item }" >
+                            <div v-html="diagnosticosText(item.Diagnosticos)"
+                                :title="item.Diagnosticos.map(x => `${x.Codigo}: ${x.Descripcion}`).join('\n')"
+                            ></div>
+                        </template>
+                        <template v-slot:[`item.Procedimientos`]="{ item }" >
+                            <div v-html="procedimientosText(item.Procedimientos)"
+                                :title="item.Procedimientos.map(x => `${x.Codigo}: ${x.Nombre}`).join('\n')"
+                            ></div>
+                        </template>
 
-                <template v-slot:[`item.EsColegiatura`]="{ item }" >
-                    <v-icon small color="success" v-if="item.EsColegiatura">mdi-check</v-icon>
-                    <v-icon small color="error" v-else>mdi-close</v-icon>
-                </template>
-                <template v-slot:[`item.EsProgramado`]="{ item }" >
-                    <v-icon small color="success" v-if="item.EsProgramado">mdi-check</v-icon>
-                    <v-icon small color="error" v-else>mdi-close</v-icon>
-                </template>
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                                v-if="$canItem('ProgramacionCqx', 'Consultar') || $canItem('ProgramacionCqx', 'Modificar') || $canItem('ProgramacionCqx', 'Eliminar')"
-                            >
-                                <v-icon small>mdi-cog</v-icon>
+                        <template v-slot:[`item.EsColegiatura`]="{ item }" >
+                            <v-icon small color="success" v-if="item.EsColegiatura">mdi-check</v-icon>
+                            <v-icon small color="error" v-else>mdi-close</v-icon>
+                        </template>
+                        <template v-slot:[`item.EsProgramado`]="{ item }" >
+                            <v-icon small color="success" v-if="item.EsProgramado">mdi-check</v-icon>
+                            <v-icon small color="error" v-else>mdi-close</v-icon>
+                        </template>
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                        v-if="$canItem('ProgramacionCqx', 'Consultar') || $canItem('ProgramacionCqx', 'Modificar') || $canItem('ProgramacionCqx', 'Eliminar')"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list class="py-0" dense>
+                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('ProgramacionCqx', 'Consultar')">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('ProgramacionCqx', 'Modificar')">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('ProgramacionCqx', 'Eliminar')">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+
+                            <v-btn @click="goAtencion(item)" x-small rounded outlined
+                                color="info" title="Entrar en la atencion">
+                                Atención
                             </v-btn>
                         </template>
-                        <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('ProgramacionCqx', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('ProgramacionCqx', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('ProgramacionCqx', 'Eliminar')">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select
+                        dense
+                        outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
 
-                    <v-btn @click="goAtencion(item)" x-small rounded outlined
-                        color="info" title="Entrar en la atencion">
-                        Atención
-                    </v-btn>
-                </template>
-            </v-data-table>
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -181,7 +204,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 

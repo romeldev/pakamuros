@@ -32,7 +32,7 @@
                     <v-col cols="12" class="col-border-top">
                         <ExamenLaboratorio :form="form" :readonly="readonly" />
                     </v-col>
-                    <v-col cols="12" md="6" class="col-border-top">
+                    <v-col cols="12" md="12" class="col-border-top">
                         <Riesgo :form="form" :readonly="readonly" />
                     </v-col>
                     <v-col cols="12" md="12" class="col-border-top">

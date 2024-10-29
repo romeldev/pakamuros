@@ -14,6 +14,7 @@
                     <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- PACIENTE -->
@@ -70,7 +71,7 @@
                                                     :items="meta.tiposServicios"
                                                     label="Tipo de servicio"
                                                     v-model="form.IdTipoServicio"
-                                                    hide-details="auto"
+                                                    hide-details="auto" clearable
                                                     :error="form.errors.has('IdTipoServicio')"
                                                     :error-messages="form.errors.get('IdTipoServicio')"
                                                     disabled
@@ -82,7 +83,7 @@
                                                     :items="meta.origenesAtencion"
                                                     label="Origen de atención"
                                                     v-model="form.IdOrigenAtencion"
-                                                    hide-details="auto"
+                                                    hide-details="auto" clearable
                                                     :error="form.errors.has('IdOrigenAtencion')"
                                                     :error-messages="form.errors.get('IdOrigenAtencion')"
                                                 ></v-select>
@@ -91,7 +92,7 @@
                                             <v-col cols="12">
                                                 <v-select dense outlined
                                                     :items="meta.especialidades"
-                                                    label="Servicio"
+                                                    label="Servicio" clearable
                                                     v-model="form.IdEspecialidad"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdEspecialidad')"
@@ -103,7 +104,7 @@
                                             <v-col cols="12">
                                                 <v-select dense outlined
                                                     :items="meta.servicios"
-                                                    label="Consultorio"
+                                                    label="Consultorio" clearable
                                                     v-model="form.IdServicioIngreso"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdServicioIngreso')"
@@ -117,7 +118,7 @@
                                                     :items="meta.medicos"
                                                     label="Profesional de la salud"
                                                     v-model="form.IdMedicoIngreso"
-                                                    hide-details="auto"
+                                                    hide-details="auto" clearable
                                                     :error="form.errors.has('IdMedicoIngreso')"
                                                     :error-messages="form.errors.get('IdMedicoIngreso')"
                                                     disabled
@@ -126,7 +127,7 @@
                                             <!-- FechaIngreso -->
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
-                                                    type="date"
+                                                    type="date" clearable
                                                     label="Fecha"
                                                     v-model="form.FechaIngreso"
                                                     hide-details="auto"
@@ -136,9 +137,9 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- HoraInicio -->
-                                            <v-col cols="12" sm="6">
+                                            <v-col cols="6" sm="6" md="6">
                                                 <v-text-field dense outlined
-                                                    type="time"
+                                                    type="time" clearable
                                                     label="Hora Inicio"
                                                     v-model="form.HoraInicio"
                                                     hide-details="auto"
@@ -148,9 +149,9 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- HoraFin -->
-                                            <v-col cols="12" sm="6">
+                                            <v-col cols="6" sm="6" md="6">
                                                 <v-text-field dense outlined
-                                                    type="time"
+                                                    type="time" clearable
                                                     label="Hora Fin"
                                                     v-model="form.HoraFin"
                                                     hide-details="auto"
@@ -165,7 +166,7 @@
                                                     :items="_tiposConsulta"
                                                     label="Tipo de consulta"
                                                     v-model="form.IdProductoCita"
-                                                    hide-details="auto"
+                                                    hide-details="auto" clearable
                                                     :error="form.errors.has('IdProductoCita')"
                                                     :error-messages="form.errors.get('IdProductoCita')"
                                                 ></v-select>
@@ -220,12 +221,12 @@
                                     <v-card-text>
                                         <v-row>
                                             <!-- IdFuenteFinanciamiento -->
-                                            <v-col cols="6">
+                                            <v-col cols="12" sm="12" md="6">
                                                 <v-select dense outlined
                                                     :items="meta.fuentesFinanciamiento"
                                                     label="Fuente de financiamiento"
                                                     v-model="form.IdFuenteFinanciamiento"
-                                                    hide-details="auto"
+                                                    hide-details="auto" clearable
                                                     :error="form.errors.has('IdFuenteFinanciamiento')"
                                                     :error-messages="form.errors.get('IdFuenteFinanciamiento')"
                                                     @change="() => {
@@ -236,12 +237,12 @@
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdTipoFinanciamiento -->
-                                            <v-col cols="6">
+                                            <v-col cols="12" sm="12" md="6">
                                                 <v-select dense outlined
                                                     :items="_tiposFinanciamiento"
                                                     label="Tipo de financiamiento"
                                                     v-model="form.IdTipoFinanciamiento"
-                                                    hide-details="auto"
+                                                    hide-details="auto" clearable
                                                     :error="form.errors.has('IdTipoFinanciamiento')"
                                                     :error-messages="form.errors.get('IdTipoFinanciamiento')"
                                                 ></v-select>
@@ -345,7 +346,7 @@
                                             <v-col cols="12">
                                                 <v-select dense outlined
                                                     :items="meta.tiposReferencia"
-                                                    label="Tipo"
+                                                    label="Tipo" clearable
                                                     v-model="form.IdTipoReferenciaOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoReferenciaOrigen')"
@@ -365,7 +366,7 @@
                                                 <v-text-field dense outlined
                                                     label="Establecimiento"
                                                     v-model="form.EstablecimientoOrigen"
-                                                    hide-details="auto"
+                                                    hide-details="auto" clearable
                                                     :error="form.errors.has('IdEstablecimientoOrigen')"
                                                     :error-messages="form.errors.get('IdEstablecimientoOrigen')"
                                                     :append-icon="form.IdTipoReferenciaOrigen? ( !tieneIdReferencia? 'mdi-magnify': null): null"
@@ -375,12 +376,12 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- NroReferenciaOrigen -->
-                                            <v-col cols="12" sm="6">
+                                            <v-col cols="6" sm="6" md="6">
                                                 <v-text-field dense outlined
                                                     label="Número"
                                                     placeholder="00000-00000"
                                                     v-model="form.NroReferenciaOrigen"
-                                                    hide-details="auto"
+                                                    hide-details="auto" clearable
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
                                                     :disabled="!form.IdTipoReferenciaOrigen"
@@ -388,10 +389,10 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- FechaReferencia -->
-                                            <v-col cols="12" sm="6">
+                                            <v-col cols="6" sm="6" md="6">
                                                 <v-text-field dense outlined
                                                     type="date"
-                                                    label="Fecha"
+                                                    label="Fecha" clearable
                                                     v-model="form.FechaReferencia"
                                                     hide-details="auto"
                                                     :error="form.errors.has('FechaReferencia')"

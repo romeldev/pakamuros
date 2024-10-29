@@ -1,50 +1,50 @@
 <template>
     <v-card elevation="0">
-        <v-card-subtitle class="pa-3">
+        <v-card-subtitle>
             <CDataFilter v-model="form.seeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can('OrdenesPatologia', 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-text-field label="Apellidos y Nombres" v-model="form.ApellidosNombres" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-select label="Área" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-text-field label="Fecha Final" type="date" v-model="form.fechaFin" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-text-field label="N°Orden Med." v-model="form.IdReceta" hide-details dense outlined clearable
                             v-mask="'################'" @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-text-field label="N°Cuenta" v-model="form.Cuenta" hide-details dense outlined clearable
                             v-mask="'################'" @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-text-field label="Referencia" v-model="form.CodigoReferencia" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -53,7 +53,7 @@
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template slot="IdOrdenLaboratorio" slot-scope="{ item }">
@@ -105,55 +105,53 @@
                 <template #actions="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small :loading="form.busy">
-                                Acciones
-                                <v-icon right>
-                                    mdi-arrow-down-drop-circle-outline
-                                </v-icon></v-btn>
+                            <v-btn v-bind="attrs" v-on="on" icon small :loading="form.busy">
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="ingresarResultados(item)" v-if="puedeEditar">
                                 <v-list-item-title class="blue-grey--text">
-                                    <v-icon color="blue-grey" left>
+                                    <v-icon color="blue-grey" small left>
                                         mdi-beaker-plus-outline
                                     </v-icon>
                                     Ingresar Resultados</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="verReporte(item)">
                                 <v-list-item-title class="success--text">
-                                    <v-icon color="success" left> mdi-file-document </v-icon>
+                                    <v-icon color="success" small left> mdi-file-document </v-icon>
                                     Visualizar Reporte</v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.TipoReferencia == 'N° Boleta' && isNull(item.CodigoReferencia)"
                                 @click="addPay(item)">
                                 <v-list-item-title class="warning--text">
-                                    <v-icon color="warning" left> mdi-currency-usd </v-icon>
+                                    <v-icon color="warning" small left> mdi-currency-usd </v-icon>
                                     Asociar Pago</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="downloadInformePaciente(item)" v-if="puedeImprimir">
                                 <v-list-item-title class="red--text">
-                                    <v-icon color="red" left> mdi-file-document </v-icon>
+                                    <v-icon color="red" small left> mdi-file-document </v-icon>
                                     Reporte Imprimible</v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.CustomViews?.length > 0" @click="displayReportByCustomViews(item)">
                                 <v-list-item-title class="indigo--text">
-                                    <v-icon color="indigo" left> mdi-file-document </v-icon>
+                                    <v-icon color="indigo" small left> mdi-file-document </v-icon>
                                     Reporte por plantillas</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="displayReportByArea(item)">
                                 <v-list-item-title class="teal--text">
-                                    <v-icon color="teal" left> mdi-file-document </v-icon>
+                                    <v-icon color="teal" small left> mdi-file-document </v-icon>
                                     Reporte por area</v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="puedeEditar" @click="editarExamenes(item)">
                                 <v-list-item-title class="blue--text">
-                                    <v-icon color="blue" left> mdi-pencil-outline </v-icon>
+                                    <v-icon color="blue" small left> mdi-pencil-outline </v-icon>
                                     Editar exámenes</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="eliminar(item)" color="red" v-if="verificarPermiso(item) && puedeEliminar
                             ">
                                 <v-list-item-title class="red--text">
-                                    <v-icon color="red" left>mdi-trash-can-outline</v-icon>
+                                    <v-icon color="red" small left>mdi-trash-can-outline</v-icon>
                                     Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -187,7 +185,7 @@ export default {
         ModalAsociarPago,
     },
     data: () => ({
-        title: "ORDENES-LAB",
+        title: "ÓRDENES - LAB",
         icon: "gif-jeringuilla",
         apiUrl: "/lab/orden",
         showModalEditarExamenes: false,
@@ -216,19 +214,19 @@ export default {
             CodigoReferencia: null,
         }),
         headers: [
-            { text: "N°Orden/ Codigo", value: "IdOrdenLaboratorio", width: "4rem" },
-            { text: "N°Orden Med.", value: "IdReceta", width: "4rem" },
-            { text: "Estados", value: "Estado", width: "5rem", sortable: false },
-            { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
-            { text: "N°HC", value: "NroDocumento", sortable: false },
-            { text: "N°Archivo", value: "NroHistoriaClinica", sortable: false },
+            { text: "N° Orden/ Código", value: "IdOrdenLaboratorio", width: "4rem", align: 'center' },
+            { text: "N° O. Médica", value: "IdReceta", width: "4rem", align: 'center' },
+            { text: "Estado", value: "Estado", width: "5rem", sortable: false, align: 'center' },
+            { text: "N°Cuenta", value: "IdCuenta", width: "4rem", align: 'center' },
+            { text: "N°HC", value: "NroDocumento", sortable: false, align: 'center' },
+            { text: "N°Archivo", value: "NroHistoriaClinica", sortable: false, align: 'center' },
             { text: "Paciente", value: "ApellidosNombres", sortable: false },
-            { text: "Sexo/Edad", value: "Sexo", sortable: false },
-            { text: "Servicio", value: "DescripcionServicio", sortable: false },
-            { text: "Areas", value: "Areas", sortable: false },
+            { text: "Sexo/Edad", value: "Sexo", sortable: false, align: 'center' },
+            { text: "Servicio", value: "DescripcionServicio", sortable: false, align: 'center' },
+            { text: "Areas", value: "Areas", sortable: false, align: 'center' },
             //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante", sortable: false },
-            { text: "Fecha", value: "FechaCreacion", sortable: false },
-            { text: "Acciones", value: "actions", sortable: false },
+            { text: "Fecha", value: "FechaCreacion", sortable: false, align: 'center' },
+            { text: "Acciones", value: "actions", sortable: false, align: 'center' },
         ],
     }),
     computed: {

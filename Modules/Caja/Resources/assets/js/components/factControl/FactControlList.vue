@@ -13,9 +13,9 @@
                         <VCheckbox3 v-model="form.procesado" valueTrue="1" valueFalse="0" label="PROCESADO"
                             @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
-                    <v-col cols="3" sm="2" md="2" class="text-left">
+                    <!-- <v-col cols="3" sm="2" md="2" class="text-left">
                         <v-btn fab small class="primary" @click="$refs.dataTable.getRecords()"><v-icon>mdi-magnify</v-icon></v-btn>
-                    </v-col>
+                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
                 <v-spacer></v-spacer>
@@ -28,7 +28,7 @@
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form" showExpand
                 singleExpand>
                 <template #enviado="{ item }">

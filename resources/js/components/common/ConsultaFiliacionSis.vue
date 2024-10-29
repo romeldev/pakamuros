@@ -66,7 +66,7 @@
                                     :error-messages="form.errors.get('PorDocumento')"
                                 ></v-radio>
                                 <v-radio
-                                    label="Por Filiacion"
+                                    label="Por Filiación"
                                     value="PorFiliacion"
                                     :error="form.errors.has('PorFiliacion')"
                                     :error-messages="form.errors.get('PorFiliacion')"
@@ -80,7 +80,7 @@
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
                                 :items="meta.documentos"
-                                label="Doc.Identidad"
+                                label="Tipo Documento"
                                 v-model="form.TipoDocumento"
                                 hide-details="auto"
                                 :error="form.errors.has('TipoDocumento')"

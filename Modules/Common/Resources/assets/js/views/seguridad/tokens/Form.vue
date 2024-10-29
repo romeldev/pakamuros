@@ -1,5 +1,5 @@
 <template>
-    <CResourceForm dialogWidth="50rem" :title="title" :icon="icon" :loading="loading" :saving="saving"
+    <CResourceForm dialogWidth="40rem" :title="title" :icon="icon" :loading="loading" :saving="saving"
         :showReqMssg="false" :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit">
 
         <template #title.prepend>
@@ -9,11 +9,11 @@
         </template>
         <template v-slot:body>
             <v-row>
-                <v-col cols="12">
+                <v-col cols="12" sm="6" md="6">
                     <v-text-field v-model="form.name" label="Nombre" outlined dense clearable required hide-details="auto"
                         :error-messages="form.errors.get('name')"></v-text-field>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6" md="6">
                     <v-text-field v-model="form.abilities" label="Habilidades" outlined clearable dense hide-details="auto"
                         required></v-text-field>
                 </v-col>

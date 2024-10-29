@@ -30,8 +30,8 @@
                 disable-filtering
                 disable-pagination
                 hide-default-footer
-                mobile-breakpoint="0"
                 v-model="atenciones"
+                class="elevation-2 rounded"
                 item-key="IdAtencion"
                 :show-select="modo=='massive'"
             >

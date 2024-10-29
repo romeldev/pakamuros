@@ -29,7 +29,7 @@
                         <v-select dense outlined
                             :items="meta.periodos"
                             item-value="IdPeriodo"
-                            label="Periodo"
+                            label="Periodo" clearable
                             v-model="form.IdPeriodo"
                             hide-details="auto"
                             :error="form.errors.has('IdPeriodo')"
@@ -70,7 +70,7 @@
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             label="Correlativo"
-                            placeholder="00000"
+                            placeholder="00000" clearable
                             v-model="form.Correlativo"
                             hide-details="auto"
                             :error="form.errors.has('Correlativo')"
@@ -84,7 +84,7 @@
                     <v-col cols="12" v-if="form.PaqueteAuto">
                         <v-row>
                             <!-- Filtro Desde -->
-                            <v-col cols="5" sm="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="datetime-local"
                                     label="Desde"
@@ -96,7 +96,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Filtro Hasta -->
-                            <v-col cols="7" sm="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined clearable
                                     type="datetime-local"
                                     label="Hasta"
@@ -119,8 +119,6 @@
                                         :items="fuas"
                                         disable-sort
                                         disable-filtering
-                                        disable-pagination
-                                        hide-default-footer
                                         :loading="loadingFuas"
                                         item-key="IdFua"
                                         show-select
@@ -168,7 +166,7 @@
                     <!-- Nota -->
                     <v-col cols="12">
                         <v-textarea dense outlined  rows="1"
-                            label="Nota"
+                            label="Nota" clearable
                             v-model="form.Nota"
                             hide-details="auto"
                             :error="form.errors.has('Nota')"

@@ -88,16 +88,16 @@
                         <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details
                             outlined dense clearable />
                     </v-col>
-                    <v-col cols="3" sm="6" md="3">
+                    <!-- <v-col cols="3" sm="6" md="3">
                         <v-btn color="primary" fab small @click="getData()" :loading="loading_submit">
                             <v-icon> mdi-magnify </v-icon>
                         </v-btn>
-                    </v-col>
+                    </v-col> -->
                     </v-row>
                 </template>
             </CDataFilter>
         </v-card-title>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CSimpleDataTable @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters.data()"
                 :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
 
@@ -216,23 +216,23 @@ export default {
         this.fetchApertura();
         this.getMeta();
         this.headers = [
-            { text: "N° Serie", value: "NroSerie" },
-            { text: "N° Documento", value: "NroDocumento" },
-            { text: "Total", value: "Total" },
+            { text: "N° Serie", value: "NroSerie", align: 'center' },
+            { text: "N° Documento", value: "NroDocumento", align: 'center' },
+            { text: "Total", value: "Total", align: 'center' },
             { text: "Paciente", value: "RazonSocial" },
             { text: "Razón Social", value: "razon_social_receptor" },
-            { text: "Turno", value: "cajaTurno_text" },
-            { text: "Caja", value: "caja_text" },
+            { text: "Turno", value: "cajaTurno_text", align: 'center' },
+            { text: "Caja", value: "caja_text", align: 'center' },
             { text: "Cajero", value: "cajero_text" },
-            { text: "Forma Pago", value: "formaPago_text" },
+            { text: "Forma Pago", value: "formaPago_text", align: 'center' },
             // { text: "Paciente", value: "paciente_text" },
-            { text: "N° Archivo", value: "NroHistoriaClinica" },
-            { text: "N° Cuenta", value: "IdCuentaAtencion" },
-            { text: "Fecha Emisión", value: "FechaCobranza" },
-            { text: "Estado", value: "estadoComprobante_text" },
-            { text: "Tipo", value: "tipoOrden_text" },
-            { text: "Farmacia", value: "farmacia_text" },
-            { text: "Acciones", value: "actions" },
+            { text: "N° Archivo", value: "NroHistoriaClinica", align: 'center' },
+            { text: "N° Cuenta", value: "IdCuentaAtencion", align: 'center' },
+            { text: "Fecha Emisión", value: "FechaCobranza", align: 'center' },
+            { text: "Estado", value: "estadoComprobante_text", align: 'center' },
+            { text: "Tipo", value: "tipoOrden_text", align: 'center' },
+            { text: "Farmacia", value: "farmacia_text", align: 'center' },
+            { text: "Acciones", value: "actions", align: 'center' },
         ];
     },
     methods: {

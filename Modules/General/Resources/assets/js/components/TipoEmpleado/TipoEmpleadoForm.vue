@@ -21,7 +21,7 @@
                     <!-- Descripcion -->
                     <v-col cols="12">
                         <v-text-field dense outlined
-                            label="Descripción"
+                            label="Descripción" clearable
                             v-model="form.Descripcion"
                             hide-details="auto"
                             :error="form.errors.has('Descripcion')"
@@ -45,7 +45,7 @@
                     <v-col cols="12">
                         <v-text-field dense outlined
                             :items="meta.TipoEmpleadoHis"
-                            label="Codigo (HIS)"
+                            label="Codigo (HIS)" clearable
                             v-model="form.TipoEmpleadoHis"
                             hide-details="auto"
                             :error="form.errors.has('TipoEmpleadoHis')"

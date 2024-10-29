@@ -1,11 +1,16 @@
 <template>
     <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="fullscreen" :max-width="width">
         <v-card>
-            <v-fab-transition>
+            <v-card-title>
+                Imprimir Boleta Electrónica
+                <v-spacer></v-spacer>
+                <v-fab-transition>
                 <v-btn color="error" fab small dark top right absolute @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-fab-transition>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            </v-card-title>
             <v-card-text>
                 <Document v-if="url" ref="refDoc" fmtUrl printable :url="url"></Document>
             </v-card-text>

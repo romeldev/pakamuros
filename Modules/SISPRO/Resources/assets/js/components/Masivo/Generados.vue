@@ -17,7 +17,7 @@
                     disable-filtering
                     disable-pagination
                     hide-default-footer
-                    mobile-breakpoint="0"
+                    class="elevation-2 rounded"
                 >
                     <template v-slot:[`item.Fecha`]="{ item }" >
                         {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}

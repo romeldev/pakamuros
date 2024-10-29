@@ -23,7 +23,7 @@
                         <v-text-field dense outlined
                             label="Descripción"
                             v-model="form.Descripcion"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('Descripcion')"
                             :error-messages="form.errors.get('Descripcion')"
                             :loading="loadingMeta"

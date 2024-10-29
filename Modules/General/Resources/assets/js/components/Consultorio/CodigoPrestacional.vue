@@ -9,9 +9,9 @@
             <v-autocomplete dense outlined
                 class="pa-3"
                 :items="_serviciosSis"
-                placeholder="Buscar código"
+                label="Buscar código"
                 hide-details="auto"
-                return-object
+                return-object clearable
                 @change="addItem"
                 ref="buscadorCodigo"
             ></v-autocomplete>

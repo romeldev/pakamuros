@@ -28,15 +28,15 @@
                     <v-text-field dense outlined clearable readonly hide-details="auto" label="Edad" v-model="form.edad_text"
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
                 </div>
-                <div class="col-sm-4 col-4">
-                    <v-autocomplete dense outlined clearable hide-details="auto" label="Servicio Origen"
+                <div class="col-sm-4 col-8">
+                    <v-autocomplete dense outlined clearable hide-details="auto" label="Consultorio Origen"
                         :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="servicios"
                         :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </div>
 
-                <div class="col-sm-5 col-4">
-                    <v-autocomplete dense outlined clearable hide-details="auto" label="Servicio Destino"
+                <div class="col-sm-5 col-12">
+                    <v-autocomplete dense outlined clearable hide-details="auto" label="Consultorio Destino"
                         v-model="form.serv_dest_id" :items="serv_dest" :error="form.errors.has('serv_dest_id')"
                         :error-messages="form.errors.get('serv_dest_id')"></v-autocomplete>
                 </div>
@@ -79,13 +79,13 @@
             </div>
         </template>
         <template #actionsprependspacer>
-            <v-btn color="primary" @click="print" :disabled="!form.id" >
-                <v-icon>mdi-printer</v-icon>
-                <span>IMPRIMIR</span>
+            <v-btn color="primary" @click="print" :disabled="!form.id">
+                <v-icon small>mdi-printer</v-icon>
+                <span>Imprimir</span>
             </v-btn>
             <v-btn color="warning" @click="openSSOP" :disabled="!(form.id && !isNull(form.fecha_estimada_qx))" >
                 <img :src="$imgIcon('img-sala-de-operaciones')" width="16" height="16" />
-                <span>SOLICITUD SOP</span>
+                <span>Solicitud SOP</span>
             </v-btn>
             <SSOPForm @submited="submitedSSOP" ref="ssopFormRef" />
         </template>
@@ -99,7 +99,7 @@ export default {
     components: { SSOPForm },
     data: () => ({
         icon: "mdi-clipboard-list",
-        title: "SOLICITUD DE HOSPITALIZACIÓN",
+        title: "SOLICITUD HOSPITALIZACIÓN",
         dialog: false,
         dialogWidth: "60rem",
         metaService: "getMetaCRUDOrdenHosp", //si es null no hace request
@@ -135,9 +135,9 @@ export default {
             TipoEdad: null,
         }),
         RespHeaders: [
-            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
+            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem", align: 'center' },
             { text: "Nombre", value: "Descripcion", sortable: false },
-            { text: "Acciones", value: "actions", sortable: false, width: "5rem" },
+            { text: "Acciones", value: "actions", sortable: false, width: "5rem", align: 'center' },
         ],
     }),
     computed: {

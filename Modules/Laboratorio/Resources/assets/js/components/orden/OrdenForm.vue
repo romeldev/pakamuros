@@ -1,5 +1,5 @@
 <template>
-    <v-dialog persistent v-model="showDialog" max-width="1400px" scrollable>
+    <v-dialog persistent v-model="showDialog" max-width="1400px" scrollable :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
             <v-card-title class="title font-weight-regular justify-space-between">
                 <span>{{ currentTitle }}</span>
@@ -15,7 +15,7 @@
                                 <v-row justify="space-between">
                                     <v-col cols="auto" class="py-0">
                                         <div class="d-flex flex-row">
-                                            <div class="p-2">Es programa? *</div>
+                                            <div class="p-2">¿Es programa? *</div>
                                             <div class="p-2">
                                                 <input type="radio" id="one" value="true" v-model="form.EsPrograma" />
                                                 <label for="one">SI</label>
@@ -55,19 +55,19 @@
                                                 <fieldset>
                                                     <legend
                                                         style="display: flex !important; justify-content: space-around !important;">
-                                                        <div class="form-check form-check-inline">
+                                                        <div class="form-check form-check-inline mt-0">
                                                             <input type="radio" class="form-check-input"
                                                                 name="procedencia" id="cf_paciente" v-model="tab"
                                                                 value="1" />
                                                             <label class="form-check-label" for="cf_paciente">
-                                                                Paciente (Con N° de cuenta)
+                                                                <h5><strong>Paciente (Con N° de cuenta)</strong></h5>
                                                             </label>
                                                         </div>
                                                         <div class="form-check form-check-inline">
                                                             <input type="radio" class="form-check-input" id="cf_boleta"
                                                                 name="procedencia" v-model="tab" value="0" />
                                                             <label class="form-check-label" for="cf_boleta">
-                                                                Particular (Con Boleta)
+                                                                <h5><strong>Particular (Con Boleta)</strong></h5>
                                                             </label>
                                                         </div>
                                                     </legend>
@@ -113,9 +113,11 @@
                                                                     <div class="row">
                                                                         <div class="col-12">
                                                                             <v-btn-toggle multiple>
-                                                                                <v-text-field dense hide-details
+                                                                                <v-text-field dense hide-details clearable
                                                                                     outlined label="SERIE"
-                                                                                    v-model="boleta.serie"></v-text-field>
+                                                                                    v-model="boleta.serie">
+                                                                                </v-text-field>
+                                                                                 &nbsp; &nbsp;
                                                                                 <v-text-field dense hide-details
                                                                                     outlined label="CORRELATIVO"
                                                                                     v-model="boleta.nro_doc"
@@ -151,26 +153,22 @@
                                                     :items="medicos">
                                                 </v-autocomplete>
                                             </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
+                                            <div class="col-md-4">
                                                 <v-autocomplete :error-messages="form.errors.get('IdTomaMuestra')" dense
                                                     outlined label="Toma Muestra" hide-details="auto"
                                                     v-model="form.IdTomaMuestra" :items="personal">
                                                 </v-autocomplete>
                                             </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
+                                            <div class="col-md-4">
                                                 <v-autocomplete :error-messages="form.errors.get('IdProcedencia')" dense
                                                     outlined label="Especialidad" v-model="form.IdProcedencia"
                                                     :items="procedencias" item-value="IdDepartamento" item-text="Nombre"
                                                     clearable tabIndex="-3">
                                                 </v-autocomplete>
                                             </div>
-                                            <div class="col-md-6">
+                                            <div class="col-md-4">
                                                 <v-autocomplete :error-messages="form.errors.get('IdServicio')" dense
-                                                    outlined label="Servicio" tabIndex="-2" v-model="form.IdServicio"
+                                                    outlined label="Consultorio" tabIndex="-2" v-model="form.IdServicio"
                                                     :items="servicios" item-value="IdServicio" item-text="Nombre">
                                                 </v-autocomplete>
                                             </div>

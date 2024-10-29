@@ -25,7 +25,7 @@
                     <v-text-field
                       v-model="form.IdTipoFinanciamiento"
                       type="number"
-                      label="ID"
+                      label="ID" clearable
                       hide-details="auto"
                       :error="form.errors.has('IdTipoFinanciamiento')"
                       :error-messages="form.errors.get('IdTipoFinanciamiento')"
@@ -38,7 +38,7 @@
                   <v-col cols="8" sm="9" md="9">
                     <v-text-field
                       v-model="form.Descripcion"
-                      label="Descripción"
+                      label="Descripción" clearable
                       :error="form.errors.has('Descripcion')"
                       :error-messages="form.errors.get('Descripcion')"
                       hide-details="auto"
@@ -56,7 +56,6 @@
                       :items="meta.generaPago"
                       type="search"
                       label="Estado cuenta"
-                      placeholder="Estado cuenta"
                       v-model="form.GeneraPago"
                       hide-details
                       :disabled="readonly"
@@ -108,7 +107,6 @@
                       :items="meta.tipoConcepto"
                       type="search"
                       label="Tipo Concepto"
-                      placeholder="Tipo Concepto"
                       v-model="form.idTipoConcepto"
                       :error="form.errors.has('idTipoConcepto')"
                       :error-messages="form.errors.get('idTipoConcepto')"
@@ -130,7 +128,6 @@
                       :items="meta.tipoComprobante"
                       type="search"
                       label="Tipo Comprobante"
-                      placeholder="Tipo Comprobante"
                       v-model="form.idCajaTiposComprobante"
                       hide-details
                     ></v-select>

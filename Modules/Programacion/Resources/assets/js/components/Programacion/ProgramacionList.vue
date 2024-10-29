@@ -4,7 +4,7 @@
           <v-icon left>{{ icon }}</v-icon>
           <b class="mt-1">{{ title }}</b>
 
-          <v-btn small icon color="primary" class="ml-3"
+          <v-btn small icon color="primary" class="ml-1"
                         @click="clickCrud()">
                         <v-icon>mdi-plus</v-icon>
                     </v-btn>
@@ -19,83 +19,109 @@
                 </v-btn>-->
     </v-card-title>
     <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <!-- <v-row v-if="isVisible" class="pa-3"> -->
-      <v-row class="pa-3">
-        <v-col cols="6" md="3">
-          <v-select  label="Periodo" :items="meta.periodoOptions" v-model="form.IdPeriodoProgramacion"
-                        hide-details dense outlined clearable @change="getData()"></v-select>
-        </v-col>
-        <v-col cols="6" md="3">
-          <v-autocomplete label="Departamento" :items="meta.departamentoOptions" v-model="form.IdDepartamento"
-                        hide-details dense outlined clearable @change="getData()"></v-autocomplete>
-        </v-col>
-        <v-col cols="6" md="3">
-          <v-autocomplete label="UPS" :items="meta.upsDepartamentoHospitalOptions" v-model="form.IdUps"
-                        hide-details dense outlined clearable @change="getData()"></v-autocomplete>
-        </v-col>
-        <v-col cols="6" md="3">
-          <v-autocomplete label="Servicio" :items="meta.servicioOptions" v-model="form.IdEspecialidad"
-                        hide-details dense outlined clearable @change="getData()"></v-autocomplete>
-        </v-col>
-      </v-row>
-      <v-data-table dense
-        :headers="headers"
-        :items="items"
-        :loading="loading"
-        disable-sort
-        disable-filtering
-        hide-default-footer
-        :items-per-page="itemsPerPage"
-        mobile-breakpoint="0"
-      >
-        <template v-slot:[`item.DenominacionUps`]="{ item }">
-          {{ item.DenominacionUps | capitalize }}
-        </template>
+    <v-card-text>
+        <!-- <v-row v-if="isVisible"> -->
+        <v-row dense>
+            <v-col cols="6" sm="3" md="3">
+                <v-select  label="Periodo" :items="meta.periodoOptions" v-model="form.IdPeriodoProgramacion"
+                            hide-details dense outlined clearable @change="getData()">
+                </v-select>
+            </v-col>
+            <v-col cols="6" sm="3" md="3">
+                <v-autocomplete label="Departamento" :items="meta.departamentoOptions" v-model="form.IdDepartamento"
+                            hide-details dense outlined clearable @change="getData()">
+                </v-autocomplete>
+            </v-col>
+            <v-col cols="6" sm="3" md="3">
+                <v-autocomplete label="UPS" :items="meta.upsDepartamentoHospitalOptions" v-model="form.IdUps"
+                            hide-details dense outlined clearable @change="getData()">
+                </v-autocomplete>
+            </v-col>
+            <v-col cols="6" sm="3" md="3">
+                <v-autocomplete label="Servicio" :items="meta.servicioOptions" v-model="form.IdEspecialidad"
+                            hide-details dense outlined clearable @change="getData()">
+                </v-autocomplete>
+            </v-col>
+            <v-col cols="12" sm="12" md="12" class="mb-2">
+                <v-data-table dense
+                    :headers="headers"
+                    :items="items"
+                    :loading="loading"
+                    disable-sort
+                    disable-filtering
+                    hide-default-footer
+                    :items-per-page="itemsPerPage"
+                    class="mt-2 elevation-2 rounded"
+                >
+                    <template v-slot:[`item.DenominacionUps`]="{ item }">
+                    {{ item.DenominacionUps | capitalize }}
+                    </template>
 
-        <template v-slot:[`item.DenominacionServicio`]="{ item }">
-          {{ item.DenominacionServicio | capitalize }}
-        </template>
+                    <template v-slot:[`item.DenominacionServicio`]="{ item }">
+                    {{ item.DenominacionServicio | capitalize }}
+                    </template>
 
-        <template v-slot:[`item.actions`]="{ item }">
-          <v-menu offset-y>
-            <template v-slot:activator="{ on, attrs }">
-              <v-btn icon small v-bind="attrs" v-on="on">
-                <v-icon small>mdi-cog</v-icon>
-              </v-btn>
-            </template>
-            <v-list dense>
-              <v-list-item @click="clickCrud('show', item)">
-                <v-list-item-title>
-                            <v-icon small left>mdi-eye</v-icon>
-                                Ver
-                            </v-list-item-title>
-              </v-list-item>
-              <v-list-item @click="clickCrud('edit', item)">
-                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
-              </v-list-item>
-              <v-list-item @click="clickCrud('reprogramar', item)">
-                <v-list-item-title class="warning--text">
-                                    <v-icon small class="warning--text" left>mdi-arrow-u-left-top-bold</v-icon>
-                                    Reprogramar
-                                </v-list-item-title>
-              </v-list-item>
-              <v-list-item @click="clickCrud('delete', item)">
-                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
-              </v-list-item>
-            </v-list>
+                    <template v-slot:[`item.actions`]="{ item }">
+                        <v-menu offset-y>
+                            <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small v-bind="attrs" v-on="on">
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                            </template>
+                            <v-list dense>
+                            <v-list-item @click="clickCrud('show', item)">
+                                <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                                Ver
+                                            </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item)">
+                                <v-list-item-title class="success--text">
+                                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                                    Editar
+                                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('reprogramar', item)">
+                                <v-list-item-title class="warning--text">
+                                                    <v-icon small class="warning--text" left>mdi-arrow-u-left-top-bold</v-icon>
+                                                    Reprogramar
+                                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item)">
+                                <v-list-item-title class="error--text">
+                                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                                    Eliminar
+                                                </v-list-item-title>
+                            </v-list-item>
+                            </v-list>
 
-          </v-menu>
-        </template>
-      </v-data-table>
+                        </v-menu>
+                    </template>
+                </v-data-table>
+            </v-col>
+            <v-col cols="12" sm="2" md="2">
+                <v-select
+                    dense
+                    outlined
+                    v-model="itemsPerPage"
+                    :items="[10, 25, 50, 100]"
+                    label="Ítems por página"
+                    hide-details="auto"
+                    @change="getData()"
+                ></v-select>
+            </v-col>
+            <v-col cols="12" sm="10" md="10">
+                <v-pagination
+                    v-model="page"
+                    :length="pageCount"
+                    total-visible="7"
+                    @input="getData()"
+                ></v-pagination>
+            </v-col>
+        </v-row>
+
     </v-card-text>
-    <v-card-actions>
+    <!-- <v-card-actions>
       <div style="width: 180px">
         <v-select
           dense
@@ -114,7 +140,7 @@
         total-visible="10"
         @input="getData()"
       ></v-pagination>
-    </v-card-actions>
+    </v-card-actions> -->
 
   </v-card>
 
@@ -147,9 +173,9 @@ export default {
       },
       headers: [
         { text: "Periodo", value: "PeriodoProgramacion", align: "center" },
-        { text: "Departamento", value: "DenominacionDepartamento" },
-        { text: "UPS", value: "DenominacionUps" },
-        { text: "Consultorio", value: "DenominacionServicio" },
+        { text: "Departamento", value: "DenominacionDepartamento", align: "center" },
+        { text: "UPS", value: "DenominacionUps", align: "center" },
+        { text: "Consultorio", value: "DenominacionServicio", align: "center" },
         { text: "Programaciones", value: "Programaciones", align: "center" },
         { text: "Acciones", value: "actions", width: 100, align: "center" },
       ],

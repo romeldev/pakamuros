@@ -21,7 +21,7 @@
                     <!-- Codigo -->
                     <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
-                            label="Código"
+                            label="Código" clearable
                             v-model="form.Codigo"
                             hide-details="auto"
                             :error="form.errors.has('Codigo')"
@@ -33,7 +33,7 @@
                     <!-- Descripcion -->
                     <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
-                            label="Descripción"
+                            label="Descripción" clearable
                             v-model="form.Descripcion"
                             hide-details="auto"
                             :error="form.errors.has('Descripcion')"
@@ -46,7 +46,7 @@
                     <!-- loginPC -->
                     <v-col cols="12" sm="6" md="6">
                         <v-text-field dense outlined
-                            label="Login PC"
+                            label="Login PC" clearable
                             v-model="form.loginPC"
                             hide-details="auto"
                             :error="form.errors.has('loginPC')"
@@ -57,7 +57,7 @@
                     </v-col>
                     <!-- impresoraDefault -->
                     <v-col cols="12" sm="6" md="6">
-                        <v-text-field dense outlined
+                        <v-text-field dense outlined clearable
                             label="Impresora Default"
                             v-model="form.ImpresoraDefault"
                             hide-details="auto"
@@ -70,7 +70,7 @@
                     <!-- impresora2 -->
                     <v-col cols="12" sm="6" md="6">
                         <v-text-field dense outlined
-                            label="Impresora 02"
+                            label="Impresora 02" clearable
                             v-model="form.Impresora2"
                             hide-details="auto"
                             :error="form.errors.has('Impresora2')"
@@ -153,7 +153,7 @@ export default {
     data() {
         return {
             icon: 'mdi-codepen',
-            title: 'Caja - Caja',
+            title: 'Caja - AJUSTES',
             apiResource: '/common/cajacaja',
             dialog: false,
             saving: false,

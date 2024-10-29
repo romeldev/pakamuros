@@ -10,34 +10,56 @@
 
                 <v-card flat width="100%">
                     <v-card-title>
-                        <v-icon left v-if="icon">{{ icon }}</v-icon>
-                            {{ title }}
-                        <div style="width: 220px" class="ml-3">
-                            <v-text-field outlined dense rounded
-                                label="N° Cuenta" clearable
-                                v-model="formSearch.NumeroCuenta"
-                                hide-details="auto"
-                                :error="formSearch.errors.has(`NumeroCuenta`)"
-                                :error-messages="formSearch.errors.get(`NumeroCuenta`)"
-                                append-icon="mdi-magnify"
-                                :loading="searching"
-                                :disabled="searching || form.IdAtencion!=null"
-                            >
-                                <template #append>
-                                    <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
-                                    <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'">mdi-delete-empty-outline</v-icon>
-                                </template>
-                            </v-text-field>
-                        </div>
+                        <v-row>
+                            <v-col cols="12" class="d-flex">
+                                <v-icon left v-if="icon">{{ icon }}</v-icon>
+                                    {{ title }} &nbsp;
+                                <div style="width: 200px" v-if="$vuetify.breakpoint.smAndUp">
+                                    <v-text-field outlined dense rounded
+                                        label="N° Cuenta" clearable
+                                        v-model="formSearch.NumeroCuenta"
+                                        hide-details="auto"
+                                        :error="formSearch.errors.has(`NumeroCuenta`)"
+                                        :error-messages="formSearch.errors.get(`NumeroCuenta`)"
+                                        append-icon="mdi-magnify"
+                                        :loading="searching"
+                                        :disabled="searching || form.IdAtencion!=null"
 
-                        <v-chip v-if="form.IdSolicitud && form.Estado" class="ml-3" :color="form.Estado.Color" dark>
-                            {{ form.Estado.Descripcion }}
-                        </v-chip>
+                                    >
+                                        <template #append>
+                                            <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
+                                            <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'">mdi-delete-empty-outline</v-icon>
+                                        </template>
+                                    </v-text-field>
+                                </div>
 
-                        <v-spacer></v-spacer>
-                        <v-btn dark fab x-small color="error" @click="close()">
-                            <v-icon >mdi-close</v-icon>
-                        </v-btn>
+                                <v-chip v-if="form.IdSolicitud && form.Estado" class="ml-1" small :color="form.Estado.Color" dark>
+                                    {{ form.Estado.Descripcion }}
+                                </v-chip>
+
+                                <v-spacer></v-spacer>
+                                <v-btn dark fab x-small color="error" @click="close()">
+                                    <v-icon >mdi-close</v-icon>
+                                </v-btn>
+                            </v-col>
+                            <v-col cols="12" v-if="$vuetify.breakpoint.xsOnly">
+                                <v-text-field outlined dense rounded
+                                    label="N° Cuenta" clearable
+                                    v-model="formSearch.NumeroCuenta"
+                                    hide-details="auto"
+                                    :error="formSearch.errors.has(`NumeroCuenta`)"
+                                    :error-messages="formSearch.errors.get(`NumeroCuenta`)"
+                                    append-icon="mdi-magnify"
+                                    :loading="searching"
+                                    :disabled="searching || form.IdAtencion!=null"
+                                >
+                                    <template #append>
+                                        <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
+                                        <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'">mdi-delete-empty-outline</v-icon>
+                                    </template>
+                                </v-text-field>
+                            </v-col>
+                        </v-row>
                     </v-card-title>
                 </v-card>
 

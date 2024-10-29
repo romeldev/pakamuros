@@ -111,7 +111,7 @@ export default {
                 { text: 'Especialidad', value: 'EspecialidadSolicitada' },
                 { text: 'Motivo', value: 'MotivoInterconsulta' },
                 { text: 'Estado', value: 'EstadoItem' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },

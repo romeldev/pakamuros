@@ -14,10 +14,9 @@
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
-
-                <v-row>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-2">
+                <v-row dense>
                     <v-col cols="12">
                             <v-text-field dense outlined
                                 label="Buscar" clearable
@@ -25,21 +24,23 @@
                                 hide-details="auto"
                             ></v-text-field>
                     </v-col>
+                    <v-col cols="12">
+                        <v-data-table dense
+                            :headers="headers"
+                            :items="items"
+                            :loading="loading"
+                            :search.sync="search"
+                            disable-sort
+                            class="mt-2 elevation-2 rounded"
+                        >
+                            <template v-slot:[`item.select`]="{ item }" >
+                                <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+                        </v-data-table>
+                    </v-col>
                 </v-row>
-                <v-data-table dense
-                    :headers="headers"
-                    :items="items"
-                    :loading="loading"
-                    :search.sync="search"
-                    mobile-breakpoint="0"
-                    disable-sort
-                >
-                    <template v-slot:[`item.select`]="{ item }" >
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
             </v-card-text>
         </v-card>
     </v-dialog>

@@ -1,7 +1,7 @@
 <template>
     <v-card>
         <v-card-subtitle class="py-3">
-            <CDataFilter class="pa-2" iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
+            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
                 @click:search="$refs.dataTable.getRecords()" @click:clean="clearFilter()" filter clearable>
                 <template #body.append>
                     <v-col cols="6" sm="4" md="3">
@@ -28,19 +28,19 @@
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="9" sm="3" md="3">
+                    <v-col cols="10" sm="3" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="3" sm="2" md="2" class="text-left">
+                    <!-- <v-col cols="2" sm="2" md="2" class="text-left">
                         <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                    </v-col>
+                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery :filters="form">
 
                 <template slot="FechaIngreso" slot-scope="{ item }">

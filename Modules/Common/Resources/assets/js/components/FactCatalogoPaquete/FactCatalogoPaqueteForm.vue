@@ -8,7 +8,7 @@
             </span>
         </template>
         <template v-slot:body>
-            <v-card-text class="pt-3">
+            <v-card-text class="pt-1">
 
                         <v-row>
                             <!-- Codigo -->
@@ -36,11 +36,8 @@
                                     :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
-                        </v-row>
 
-                        <v-row>
-
-                            <v-col cols="10" md="10" sm="10"><!--v-if="isCreate" -->
+                            <v-col cols="10" md="10" sm="9"><!--v-if="isCreate" -->
                                 <v-autocomplete  dense outlined
                                     :clearable="isCreate"
                                     :items="meta.PuntoCarga"
@@ -64,9 +61,9 @@
                             </v-col>
 
                              <!-- Botón para abrir BienInsumo -->
-                            <v-col cols="2" md="2" sm="2" class="text-left" v-if="showFarmBtnI && form.IdPuntoCarga === 5"
+                            <v-col cols="2" md="2" sm="3" class="text-left" v-if="showFarmBtnI && form.IdPuntoCarga === 5"
                                 style="display: flex; align-items: center;">
-                                <v-btn color="primary" @click="openBuscarInsumo"
+                                <v-btn color="primary" @click="openBuscarInsumo" fab small
                                 :disabled="!form.IdPuntoCarga">
                                     <v-icon>mdi-magnify</v-icon>
                                 </v-btn>
@@ -78,7 +75,7 @@
 
                             <v-col cols="2" md="2" sm="2" class="text-left" v-if="showFarmBtn && [2, 3, 11, 20, 21, 22, 23, 2040].includes(form.IdPuntoCarga)"
                                 style="display: flex; align-items: center;">
-                                <v-btn color="primary" @click="openBuscarServicio"
+                                <v-btn color="primary" @click="openBuscarServicio" fab small
                                 :disabled="!form.IdPuntoCarga">
                                     <v-icon>mdi-magnify</v-icon>
                                 </v-btn>
@@ -87,43 +84,42 @@
                                 :closeAfterSelect="false" :serviciospuntocarga="form.serviciospuntocarga"
                                 :IdPuntoCarga="form.IdPuntoCarga"/>  <!--  -->
                             </v-col>
-                            <v-col cols="2" md="2" sm="2" class="text-right">
-                                <v-btn text :loading="form.busy" v-if="isShow" @click="generatePDF()"><v-icon color="error" large>mdi-file-pdf-box</v-icon></v-btn>
+                            <v-col cols="12" md="2" sm="2" class="text-right">
+                                <v-btn dark color="error" :block="$vuetify.breakpoint.xsOnly" :loading="form.busy" v-if="isShow" @click="generatePDF()"><v-icon>mdi-file-pdf-box</v-icon> Exportar</v-btn>
+                            </v-col>
+                            <!-- Detalles -->
+                            <v-col cols="12">
+                                <v-data-table dense
+                                    :items="form.Detalles"
+                                    :headers="headers"
+                                    disable-sort
+                                    disable-pagination
+                                    hide-default-footer
+                                    class="elevation-2 rounded"
+                                >
+                                    <template v-slot:[`item.Cantidad`]="{ item }">
+                                        <!-- Solo muestra el input si isCreate o isEdit es verdadero -->
+                                        <template v-if="isCreate || isEdit">
+                                            <input type="number" min="1" dense outlined
+                                                v-model="item.Cantidad"
+                                                @input="updateImporte(item)" style="width: 50px;"
+                                            >
+                                        </template>
+                                        <!-- Muestra un texto o un elemento de solo lectura si no está en modo creación o edición -->
+                                        <template v-else>
+                                            {{ item.Cantidad }}
+                                        </template>
+                                    </template>
+                                    <template v-slot:[`item.Importe`]="{ item }">
+                                        <span>{{ (item.Cantidad * item.Precio).toFixed(2) }}</span>
+                                    </template>
+
+                                    <template v-slot:[`item.Acciones`]="{ item }" >
+                                        <v-btn text small @click="removeDetalle(item)"><v-icon small color="error">mdi-delete</v-icon></v-btn>
+                                    </template>
+                                </v-data-table>
                             </v-col>
                         </v-row>
-                <v-row>
-                        <!-- Detalles -->
-                    <v-col cols="14">
-                        <v-data-table dense
-                            :items="form.Detalles"
-                            :headers="headers"
-                            disable-sort
-                            disable-pagination
-                            hide-default-footer
-                        >
-                            <template v-slot:[`item.Cantidad`]="{ item }">
-                                <!-- Solo muestra el input si isCreate o isEdit es verdadero -->
-                                <template v-if="isCreate || isEdit">
-                                    <input type="number" min="1" dense outlined
-                                        v-model="item.Cantidad"
-                                        @input="updateImporte(item)" style="width: 50px;"
-                                    >
-                                </template>
-                                <!-- Muestra un texto o un elemento de solo lectura si no está en modo creación o edición -->
-                                <template v-else>
-                                    {{ item.Cantidad }}
-                                </template>
-                            </template>
-                            <template v-slot:[`item.Importe`]="{ item }">
-                                <span>{{ (item.Cantidad * item.Precio).toFixed(2) }}</span>
-                            </template>
-
-                            <template v-slot:[`item.Acciones`]="{ item }" >
-                                <v-btn text small @click="removeDetalle(item)"><v-icon small color="error">mdi-delete</v-icon></v-btn>
-                            </template>
-                        </v-data-table>
-                    </v-col>
-                </v-row>
             </v-card-text>
         </template>
     </CDataForm>
@@ -197,7 +193,7 @@ export default {
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "4rem", align: 'center' },
                 { text: "Precio", value: "Precio", sortable: false, "width": "6rem", align: 'center' },
                 { text: "Importe", value: "Importe", sortable: false, "width": "6rem", align: 'center' },
-                { text: "", value: "Acciones", sortable: false, "width": "30px" }
+                { text: "Acciones", value: "Acciones", sortable: false, "width": "30px" }
             ],
         }
     },

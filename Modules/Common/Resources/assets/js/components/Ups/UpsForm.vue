@@ -25,7 +25,7 @@
               label="Departamento"
               hide-details="auto"
               v-model="form.IdDepartamentosHospital"
-              dense
+              dense clearable
               outlined
             >
             </v-autocomplete>
@@ -39,7 +39,7 @@
               label="Ups"
               hide-details="auto"
               v-model="form.IdUps"
-              dense
+              dense clearable
               outlined
             >
             </v-autocomplete>

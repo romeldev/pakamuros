@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="pa-3 ml-2 mr-2 mt-1">
-
-            <legend class="full-width">
-                <v-row dense no-gutters justify="space-between">
+        <v-card-subtitle>
+            <fieldset>
+                <legend>
+                <v-row dense>
                     <v-col cols="auto">
                         <v-chip small label outlined>
                             <v-icon left>{{ icon }}</v-icon>
@@ -28,7 +28,7 @@
             </legend>
 
 
-            <v-row v-if="isVisible" class="mt-2">
+            <v-row v-if="isVisible">
 
                 <v-col cols="12" sm="6" md="3">
                     <v-autocomplete dense outlined clearable
@@ -134,44 +134,50 @@
                     </v-btn>
                 </v-col>
             </v-row>
+            </fieldset>
         </v-card-subtitle>
-    <v-card-text class="pa-0">
-        <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering dense
-            hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-2">
+        <v-card-text>
+            <v-row>
+                <v-col cols="12" sm="12" md="12">
+                    <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering dense
+                        hide-default-footer :items-per-page="itemsPerPage" class="mt-2 elevation-2 rounded">
 
-            <template v-slot:[`item.ApellidosNombre`]="{ item }">
-                {{ item.ApellidosNombre | capitalize }}
-            </template>
-            <!--template v-slot:[`item.ServicioIngreso.Nombre`]="{ item }">
-                {{ item.ServicioIngreso.Nombre | capitalize }}
-            </template-->
-            <!--template v-slot:[`item.FechaIngreso`]="{ item }">
-                {{ $moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
-            </template>
-            <template v-slot:[`item.FechaEgreso`]="{ item }">
-                {{ $moment(item.FechaEgreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
-            </template-->
-            <template v-slot:[`item.CuentaDescripcion`]="{ item }" >
-                <v-chip x-small dark
-                    :color="item.CuentaColor"
-                >{{item.CuentaDescripcion}}</v-chip>
-            </template>
-        </v-data-table>
+                        <template v-slot:[`item.ApellidosNombre`]="{ item }">
+                            {{ item.ApellidosNombre | capitalize }}
+                        </template>
+                        <!--template v-slot:[`item.ServicioIngreso.Nombre`]="{ item }">
+                            {{ item.ServicioIngreso.Nombre | capitalize }}
+                        </template-->
+                        <!--template v-slot:[`item.FechaIngreso`]="{ item }">
+                            {{ $moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+                        </template>
+                        <template v-slot:[`item.FechaEgreso`]="{ item }">
+                            {{ $moment(item.FechaEgreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+                        </template-->
+                        <template v-slot:[`item.CuentaDescripcion`]="{ item }" >
+                            <v-chip x-small dark
+                                :color="item.CuentaColor"
+                            >{{item.CuentaDescripcion}}</v-chip>
+                        </template>
+                    </v-data-table>
+                </v-col>
+
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="ítems por pagina"
+                    hide-details="auto" @change="getData()">
+                    </v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination v-model="page" :length="pageCount" total-visible="7"
+                        @input="getData(false)">
+                    </v-pagination>
+                </v-col>
+            </v-row>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 180px">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="ítems por pagina"
-                hide-details="auto" @change="getData()">
-                </v-select>
-            </div>
-            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                @input="getData(false)">
-            </v-pagination>
-        </v-card-actions>
     </v-card>
-  </template>
+</template>
 
-  <script>
+<script>
 import CBuscadorPaciente from '../../../../../../../resources/js/components/common/CBuscadorPaciente.vue';
 
 

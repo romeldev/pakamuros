@@ -8,55 +8,55 @@
                         :readonly="readonly" :error-messages="form.errors.get('TomoPruebaId')">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.GrupoSanguineo" label="Grupo Sanguineo"
                         clearable hide-details="auto" :error-messages="form.errors.get('GrupoSanguineo')"
                         :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.FactorRh" label="Factor RH" clearable
                         hide-details="auto" :error-messages="form.errors.get('FactorRh')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.Titulacion" label="Titulacion" clearable
                         hide-details="auto" :error-messages="form.errors.get('Titulacion')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.Score" label="Score" clearable
                         hide-details="auto" :error-messages="form.errors.get('Score')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.Plaquetas" label="Plaquetas" clearable v-mask="'########'"
                         hide-details="auto" :error-messages="form.errors.get('Plaquetas')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-select dense outlined :loading="form.busy" v-model="form.Fenotipo" :items="meta.fenotipos"
                         label="Fenotipo" hide-details="auto" :error-messages="form.errors.get('Fenotipo')"
                         :readonly="readonly">
                     </v-select>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.Hemoglobina" label="Hemoglobina"
                         clearable hide-details="auto" :error-messages="form.errors.get('Hemoglobina')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.Hematocrito" label="Hematocrito"
                         clearable hide-details="auto" :error-messages="form.errors.get('Hematocrito')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="12" sm="6">
                     <v-select dense outlined :loading="form.busy" v-model="form.AccesVenosoId" :items="meta.accesos_venosos"
                         label="Acceso Venoso" hide-details="auto" :error-messages="form.errors.get('AccesVenosoId')"
                         :readonly="readonly">
                     </v-select>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-autocomplete :loading="form.busy" dense outlined v-model="form.ValidoPruebaId"
                         :items="meta.especialistas" label="Especialista Valida Prueba" hide-details="auto"
                         :readonly="readonly" :error-messages="form.errors.get('ValidoPruebaId')">

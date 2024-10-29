@@ -1,6 +1,6 @@
 <template>
     <v-card>
-        <v-card-subtitle class="pa-3">
+        <v-card-subtitle>
             <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can( permissions, 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
@@ -17,21 +17,21 @@
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="9" md="2">
+                    <v-col cols="10" md="2">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="3" md="2">
+                    <!-- <v-col cols="2" md="2">
                         <v-btn fab small class="primary right" @click="getData()">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
-                    </v-col>
+                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form" @dblclick:row="ticket">
                 <template #Estado="{ item }">

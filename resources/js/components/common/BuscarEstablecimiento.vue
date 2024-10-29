@@ -19,9 +19,9 @@
             <v-card-text>
                 <v-row class="pt-3">
                     <v-col cols="12">
-                        <v-row>
+                        <v-row dense>
                             <!-- Codigo -->
-                            <v-col cols="4">
+                            <v-col cols="6" sm="4" md="4">
                                 <v-text-field dense outlined
                                     label="Código" clearable
                                     v-model="form.Codigo"
@@ -32,7 +32,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Nombre -->
-                            <v-col cols="4">
+                            <v-col cols="6" sm="4" md="4">
                                 <v-text-field dense outlined
                                     label="Nombre" clearable
                                     v-model="form.Nombre"
@@ -43,20 +43,9 @@
                                     autofocus
                                 ></v-text-field>
                             </v-col>
-                            <!-- actions -->
-                            <v-col cols="4">
-                                <v-btn-toggle dense>
-                                    <v-btn dark color="primary" @click="getData()">
-                                        <v-icon>mdi-magnify</v-icon>
-                                    </v-btn>
 
-                                    <v-btn dark color="error" @click="clearForm()">
-                                        <v-icon>mdi-broom</v-icon>
-                                    </v-btn>
-                                </v-btn-toggle>
-                            </v-col>
                             <!-- IdDepartamento -->
-                            <v-col cols="4">
+                            <v-col cols="6" sm="4" md="4">
                                 <v-autocomplete dense outlined clearable
                                     :items="meta.departamentos"
                                     label="Departamento"
@@ -70,7 +59,7 @@
                             </v-col>
 
                             <!-- IdProvincia -->
-                            <v-col cols="4">
+                            <v-col cols="6" sm="4" md="4">
                                 <v-autocomplete dense outlined clearable
                                     :items="_provincias"
                                     label="Provincia"
@@ -83,7 +72,7 @@
                             </v-col>
 
                             <!-- IdDistrito -->
-                            <v-col cols="4">
+                            <v-col cols="6" sm="4" md="4">
                                 <v-autocomplete dense outlined clearable
                                     :items="distritos"
                                     label="Distrito"
@@ -94,28 +83,58 @@
                                     :loading="loadingDistritos"
                                 ></v-autocomplete>
                             </v-col>
+                            <!-- actions -->
+                            <v-col cols="6" sm="4" md="4">
+                                <v-btn-toggle dense>
+                                    <v-btn color="primary" dark @click="getData()">
+                                        <v-icon color="white">mdi-magnify</v-icon>
+                                    </v-btn>
+
+                                    <v-btn color="error" dark @click="clearForm()">
+                                        <v-icon color="white">mdi-broom</v-icon>
+                                    </v-btn>
+                                </v-btn-toggle>
+                            </v-col>
+                            <v-col cols="12" sm="12" md="12" class="mb-2">
+                                <v-data-table dense
+                                    :headers="headers"
+                                    :items="items"
+                                    disable-sort
+                                    disable-filtering
+                                    disable-pagination
+                                    hide-default-footer
+                                    :loading="loading"
+                                    class="mt-2 elevation-2 rounded"
+                                >
+                                    <template v-slot:[`item.select`]="{ item }" >
+                                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                                            <v-icon>mdi-cursor-pointer</v-icon>
+                                        </v-btn>
+                                    </template>
+                                </v-data-table>
+                            </v-col>
+                            <v-col cols="12" sm="2" md="2">
+                                <v-select dense outlined
+                                    v-model="itemsPerPage"
+                                    :items="[10, 25, 50, 100]"
+                                    label="Ítems por página"
+                                    hide-details="auto"
+                                    @change="getData()"
+                                ></v-select>
+                            </v-col>
+                            <v-col cols="12" sm="10" md="10">
+                                <v-pagination
+                                    v-model="page"
+                                    :length="pageCount"
+                                    total-visible="7"
+                                    @input="getData(false)"
+                                ></v-pagination>
+                            </v-col>
                         </v-row>
                     </v-col>
                 </v-row>
-
-                <v-data-table dense
-                    :headers="headers"
-                    :items="items"
-                    disable-sort
-                    disable-filtering
-                    disable-pagination
-                    hide-default-footer
-                    :loading="loading"
-                    mobile-breakpoint="0"
-                >
-                    <template v-slot:[`item.select`]="{ item }" >
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
             </v-card-text>
-            <v-card-actions>
+            <!-- <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -131,7 +150,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
         </v-card>
     </v-dialog>
 </template>
@@ -148,7 +167,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-build',
+            icon: 'mdi-magnify',
             title: 'Buscar Establecimiento',
             loading: false,
             dialog: false,
@@ -163,12 +182,12 @@ export default {
             }),
 
             headers: [
-                { value: 'select', text: '', width: 40 },
-                { value: 'Codigo', text: 'Código', width: 120 },
-                { value: 'Nombre', text: 'Nombre' },
-                { value: 'Distrito', text: 'Distrito' },
-                { value: 'Provincia', text: 'Provincia' },
-                { value: 'Departamento', text: 'Departamento' },
+                { value: 'select', text: '', width: 40, align: 'center' },
+                { value: 'Codigo', text: 'Código', width: 120, align: 'center' },
+                { value: 'Nombre', text: 'Nombre', align: 'center' },
+                { value: 'Distrito', text: 'Distrito', align: 'center' },
+                { value: 'Provincia', text: 'Provincia', align: 'center' },
+                { value: 'Departamento', text: 'Departamento', align: 'center' },
             ],
 
             items: [],

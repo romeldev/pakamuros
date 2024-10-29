@@ -2,8 +2,8 @@
 
         <v-dialog v-model="showModal" width="60rem">
             <v-card>
-                <v-card-title class="mb-1">
-                   <v-icon class="mr-1">mdi mdi-doctor</v-icon> Buscar médico
+                <v-card-title>
+                   <v-icon>mdi mdi-doctor</v-icon> Buscar médico
 
                     <v-spacer></v-spacer>
                     <v-btn dark fab x-small color="error" @click="close()">
@@ -11,12 +11,10 @@
                     </v-btn>
                 </v-card-title>
                 <v-divider class="ma-0 mb-2"></v-divider>
-                <v-card-text class="pt-3">
-
-                    <v-row>
+                <v-card-text>
+                    <v-row class="pt-3" dense>
                         <v-col cols="12" sm="4" md="4">
                             <v-select
-
                                 label="Tipo de búsqueda"
                                 v-model="tipoBusquedaSelectMedico"
                                 :items="tiposBusquedaMedico"
@@ -27,10 +25,10 @@
                                 outlined dense
                             ></v-select>
                         </v-col>
-                        <v-col cols="9" sm="6" md="6">
+                        <v-col cols="10" sm="6" md="6">
                             <v-text-field
                                 outlined dense
-                                label="Datos" clearable
+                                label="Buscar" clearable
                                 :rules="reglaNull"
                                 v-model="parametroBusqueda"
                                 v-on:keyup.enter="search()"
@@ -41,35 +39,53 @@
                                 <span class="fa fa-search"></span>
                             </v-btn>
                         </v-col> -->
-                        <v-col cols="3" sm="2" md="2">
+                        <v-col cols="2" sm="2" md="2">
                             <v-btn class="primary right" fab small @click="search()"><v-icon>mdi-magnify</v-icon></v-btn>
+                        </v-col>
+                        <v-col cols="12" sm="12" md="12" class="mb-2 mt-n5">
+                            <v-data-table dense
+                                :headers="headers"
+                                :items="items"
+                                :loading="loading"
+                                disable-sort
+                                loading-text="Consultando registros..."
+                                class="elevation-2 rounded"
+                                disable-pagination
+                                :hide-default-footer="true"
+                            >
+                                <template v-slot:item.actions="{ item }">
+                                    <v-btn icon
+                                        @click="addDiagnostic(item)"
+                                    >
+                                        <v-icon color="primary">mdi-plus</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-data-table>
+                        </v-col>
+                        <v-col cols="12" sm="2" md="2">
+                            <v-select dense outlined
+                                v-model="pageSize"
+                                :items="pageSizes"
+                                hide-details="auto"
+                                label="Ítems por página"
+                                @change="handlePageSizeChange"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="10" md="10">
+                            <v-pagination
+                                v-model="page"
+                                :length="totalPages"
+                                total-visible="7"
+                                next-icon="mdi-menu-right"
+                                prev-icon="mdi-menu-left"
+                                @input="handlePageChange"
+                            ></v-pagination>
                         </v-col>
                     </v-row>
 
 
-                    <v-data-table dense
-                        :headers="headers"
-                        :items="items"
-                        :loading="loading"
-                        disable-sort
-                        loading-text="Consultando registros..."
-                        class="elevation-0"
-                        disable-pagination
-                        :hide-default-footer="true"
-                    >
-                        <template v-slot:item.actions="{ item }">
-                            <v-btn
-                                color="primary"
-                                fab
-                                x-small
-                                dark
-                                @click="addDiagnostic(item)"
-                            >
-                                <v-icon>mdi-plus</v-icon>
-                            </v-btn>
-                        </template>
-                    </v-data-table>
-                    <v-row class="mt-3">
+
+                    <!-- <v-row class="mt-3">
                         <div style="width: 150px">
                             <v-select dense outlined
                                 v-model="pageSize"
@@ -91,7 +107,7 @@
                                 class="align-content-end"
                             ></v-pagination>
                         </v-col>
-                    </v-row>
+                    </v-row> -->
                 </v-card-text>
                 <!-- <v-card-actions>
                     <v-spacer></v-spacer>

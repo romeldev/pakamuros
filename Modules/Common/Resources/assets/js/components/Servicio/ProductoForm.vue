@@ -11,33 +11,47 @@
         </v-card-title>
         <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row class="mb-1">
-                    <v-col cols="12" md="12">
+                <v-row>
+                    <v-col cols="10" sm="10" md="10">
                         <v-text-field dense outlined type="text" :label="'Nombre'" v-model="form.Descripcion"
-                            hide-details="auto" :error="form.errors.has('Descripcion')"
+                            hide-details="auto" :error="form.errors.has('Descripcion')" clearable
                             :error-messages="form.errors.get('Descripcion')"
                             @change="getData()"></v-text-field>
                     </v-col>
+                    <v-col cols="2" sm="2" md="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+                            hide-default-footer :items-per-page="itemsPerPage" class="mt-n2 elevation-2 rounded">
+                            <template v-slot:[`item.actions`]="{ item }">
+                                <v-btn icon small @click="clickCrud(item)">
+                                    <v-icon samll>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Ítems por página"
+                            hide-details="auto" @change="getData()">
+                        </v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination v-model="page" :length="pageCount" total-visible="7"
+                            @input="getData(false)">
+                        </v-pagination>
+                    </v-col>
                 </v-row>
-
-                <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0">
-                <template v-slot:[`item.actions`]="{ item }">
-                    <v-btn icon small @click="clickCrud(item)">
-                        <v-icon samll>mdi-cursor-pointer</v-icon>
-                    </v-btn>
-                </template>
-
-            </v-data-table>
             </v-card-text>
-            <v-card-actions>
+            <!-- <v-card-actions>
                 <div style="width: 150px">
                 <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Items por página"
                     hide-details="auto" @change="getData()"></v-select>
                 </div>
                 <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
                     @input="getData(false)"></v-pagination>
-            </v-card-actions>
+            </v-card-actions> -->
         </v-card>
 
 
@@ -66,7 +80,7 @@ export default {
 
             headers: [
                 { text: "Seleccionar", value: "actions", width: 100, align: "center" },
-                { text: "Código", value: "Codigo" },
+                { text: "Código", value: "Codigo", align: "center" },
                 { text: "Nombre", value: "Nombre" },
             ],
 

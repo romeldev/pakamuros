@@ -6,14 +6,14 @@
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <template v-if="controlestadoabierto === 0">
-                <v-btn rounded class="ml-3" icon small color="primary" @click="clickCrud('create')" v-if="!readMode"
+                <v-btn rounded class="ml-1" icon small color="primary" @click="clickCrud('create')" v-if="!readMode"
                     :disabled="!itemsLoaded">
                     <v-icon>mdi-plus</v-icon>
                 </v-btn>
             </template>
         </v-card-title>
 
-        <v-card-text class="pa-0">
+        <v-card-text>
             <v-data-table dense :headers="headers" disable-sort :items="items" :loading="loading"
                 :items-per-page="5" density="compact" item-key="name"
                 class="elevation-1">
@@ -106,11 +106,11 @@ export default {
             controlestadoabierto: null,
             controlestadocerrado: null,
             headers: [
-                { text: 'Fecha Apertura', value: 'FechaApertura' },
-                { text: 'Responsable', value: 'IdResponsable' },
-                { text: 'Estado', value: 'Estado' },
-                { text: 'Fecha Cierre', value: 'FechaCierre' },
-                { text: 'Acciones', value: 'actions' },
+                { text: 'Fecha Apertura', value: 'FechaApertura', align: 'center' },
+                { text: 'Responsable', value: 'IdResponsable', align: 'center' },
+                { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Fecha Cierre', value: 'FechaCierre', align: 'center' },
+                { text: 'Acciones', value: 'actions', align: 'center' },
             ],
             items: [],
             itemsLoaded: false,

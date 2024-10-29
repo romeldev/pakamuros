@@ -1,36 +1,44 @@
 <template>
-    <v-card outlined elevation="0" class="m-2">
-      <v-card-title class="pb-1">
-        <v-row>
-            <v-col cols="12" class="d-flex">
-                
-                <v-icon left>{{ icon }}</v-icon>{{ title }}
-                <v-spacer></v-spacer>
-                <v-btn color="orange lighten-2 mr-2" small rounded :href="urlPowerBi" target="_blank" style="text-decoration: none;"> 
-                    <img src="./img/powerbi_icon.svg" alt="Power BI" style="width: 24px; height: 24px;"/> 
-                    Power BI
-                </v-btn>
-                <v-btn color="success" class="mr-2" small rounded @click="exportExcel()">
-                    <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
-                </v-btn>
-                <v-btn color="primary" small rounded @click="getData()">
-                    <v-icon left>mdi-magnify</v-icon>
-                    Buscar
-                </v-btn>
-            </v-col>
-        </v-row>
-        </v-card-title>
-        <v-card-text class="py-1 px-0">
-        <v-row class="m-1">
-            <v-col class="col-md-3 col-lg-3">
+    <v-card>
+        <v-card-subtitle>
+            <fieldset>
+                <legend class="full-width">
+                <v-row dense no-gutters>
+                    <v-col cols="auto">
+                        <v-chip small label outlined>
+                            <v-icon left>{{ icon }}</v-icon>
+                            {{ title }}
+                        </v-chip>
+                        <v-btn text class="font-weight-bold font-custom control-label"
+                            :color="isVisible ? 'error' : 'primary'"
+                            @click="toggleVisibility"
+                            dark>
+                            <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
+                        </v-btn>
+
+                    </v-col>
+                    <v-spacer></v-spacer>
+                    <v-col class="text-right">
+                        <v-btn color="orange lighten-2" class="" small :block="$vuetify.breakpoint.xsOnly" :href="urlPowerBi" target="_blank" style="text-decoration: none;">
+                            <img src="./img/powerbi_icon.svg" alt="Power BI" style="width: 24px; height: 24px;"/>
+                            Power BI
+                        </v-btn>
+                        <v-btn color="#107D42" small dark :block="$vuetify.breakpoint.xsOnly" @click="exportExcel()">
+                            <v-icon left> mdi-microsoft-excel </v-icon>Exportar
+                        </v-btn>
+                    </v-col>
+                </v-row>
+            </legend>
+
+        <v-row v-if="isVisible" dense>
+            <v-col cols="6" sm="6" md="4">
                 <CBuscadorMedico  @selected="selected" />
             </v-col>
-            <v-col class="col-md-3 col-lg-3">
+            <v-col cols="6" sm="6" md="4">
                 <v-autocomplete dense outlined clearable
                     :items="meta.departamentos"
                     :loading="loadingMeta"
                     label="Departamento Ingreso"
-                    placeholder="Departamento Ingreso"
                     v-model="form.departamentoId"
                     hide-details="auto"
                     class="input-prepend"
@@ -38,11 +46,10 @@
                 >
                 </v-autocomplete>
             </v-col>
-            <v-col class="col-md-2 col-lg-2">
+            <v-col cols="6" sm="6" md="4">
                 <v-autocomplete dense outlined clearable
                     :items="especialidades"
-                    label="Especialidad Ingreso"
-                    placeholder="Especialidad Ingreso"
+                    label="Servicio Ingreso"
                     v-model="form.especialidadId"
                     hide-details="auto"
                     class="input-prepend"
@@ -50,11 +57,10 @@
                 >
                 </v-autocomplete>
             </v-col>
-            <v-col class="col-md-2 col-lg-2">
+            <v-col cols="6" sm="6" md="4">
                 <v-autocomplete dense outlined clearable
                     :items="servicios"
-                    label="Servicio Ingreso"
-                    placeholder="Servicio Ingreso"
+                    label="Consultorio Ingreso"
                     v-model="form.servicioId"
                     hide-details="auto"
                     @change="getData()"
@@ -62,38 +68,60 @@
                     >
                 </v-autocomplete>
             </v-col>
-            <v-col class="col-md-2 col-lg-2">
-                <v-text-field v-model="form.fecha_desde" 
+            <v-col cols="5" sm="5" md="3">
+                <v-text-field v-model="form.fecha_desde"
                     type="date" clearable
-                    value-format="yyyy-MM-dd" 
-                    format="dd/MM/yyyy" 
-                    label="Fecha Inicio" 
+                    value-format="yyyy-MM-dd"
+                    format="dd/MM/yyyy"
+                    label="Fecha Inicio"
                     hide-details dense
                     @keyup.enter="getData()"
                     outlined></v-text-field>
             </v-col>
-            <v-col class="col-md-2 col-lg-2">
-                <v-text-field v-model="form.fecha_hasta" 
+            <v-col cols="5" sm="5" md="3">
+                <v-text-field v-model="form.fecha_hasta"
                     type="date" clearable
-                    value-format="yyyy-MM-dd" 
-                    format="dd/MM/yyyy" 
-                    label="Fecha Fin" 
+                    value-format="yyyy-MM-dd"
+                    format="dd/MM/yyyy"
+                    label="Fecha Fin"
                     hide-details dense
                     @keyup.enter="getData()"
                     outlined></v-text-field>
+            </v-col>
+            <v-col cols="2" sm="2" md="2">
+                <v-btn color="primary" small fab @click="getData()">
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
             </v-col>
         </v-row>
-        <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-            hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
-            <template v-slot:[`item.NOMBRE_MEDICO`]="{ item }">
-                {{ item.NOMBRE_MEDICO | capitalize }}
-            </template>
-            <template v-slot:[`item.FECHA_PROGR`]="{ item }">
-                {{ $moment(item.FECHA_PROGR).format('DD/MM/YYYY') }}
-            </template>
-        </v-data-table>
-        </v-card-text>
-        <v-card-actions>
+            </fieldset>
+    </v-card-subtitle>
+    <v-card-text>
+        <v-row>
+            <v-col cols="12" sm="12" md="12">
+                <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering dense
+                    hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded" >
+                    <template v-slot:[`item.NOMBRE_MEDICO`]="{ item }">
+                        {{ item.NOMBRE_MEDICO | capitalize }}
+                    </template>
+                    <template v-slot:[`item.FECHA_PROGR`]="{ item }">
+                        {{ $moment(item.FECHA_PROGR).format('DD/MM/YYYY') }}
+                    </template>
+                </v-data-table>
+            </v-col>
+            <v-col cols="12" sm="2" md="2">
+                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Ítems por página"
+                hide-details="auto" @change="getData()">
+                </v-select>
+            </v-col>
+            <v-col cols="12" sm="10" md="10">
+                <v-pagination v-model="page" :length="pageCount" total-visible="7"
+                @input="getData(false)">
+            </v-pagination>
+            </v-col>
+        </v-row>
+    </v-card-text>
+        <!-- <v-card-actions>
             <div style="width: 180px">
                 <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
                 hide-details="auto" @change="getData()">
@@ -102,11 +130,11 @@
             <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
                 @input="getData(false)">
             </v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
-    
+
   </template>
-  
+
   <script>
 import { capitalize } from 'lodash';
 import CBuscadorMedico from '../../../../../../../resources/js/components/common/CBuscadorMedico.vue';
@@ -120,6 +148,7 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
         urlPowerBi: "https://app.powerbi.com/view?r=eyJrIjoiMzhmODA4N2EtMmJlOS00N2ViLTgyOTctYzNmZjg4NTcxOTkyIiwidCI6ImQ1NjU3MDA4LTBlYzItNDA3MS04YjZmLTNjYjg0MDUzYjAwMiJ9&pageName=ReportSectionf6d8bfd6b565e694e799",
         headers: [],
         medicos: [],
+        isVisible: true,  //Controla la visibilidad
         form : new Form({
             medicoId: null,
             departamentoId: null,
@@ -144,18 +173,18 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
         pageOptions: [10, 25, 50, 100],
 
         headers: [
-            { text: "Profesión Médico", value: "PROFESION_MEDICO" },
-            { text: "Nombre Médico", value: "NOMBRE_MEDICO" },
-            { text: "Departamento", value: "Nombre" },
-            { text: "Especialidad", value: "ESPECIALIDAD" },
+            { text: "Profesional de la Salud", value: "PROFESION_MEDICO", align: 'center' },
+            { text: "Nombre", value: "NOMBRE_MEDICO" },
+            { text: "Departamento", value: "Nombre", align: 'center' },
+            { text: "Especialidad", value: "ESPECIALIDAD", align: 'center' },
             { text: "Consultorio", value: "CONSULTORIO" },
-            { text: "Fecha Prog.", value: "FECHA_PROGR" },
-            { text: "Turno", value: "TURNO" },
-            { text: "Total Cupos", value: "CUPOS_TOTAL" },
-            { text: "Cupos Asignados", value: "CUPOS_ASIGNADOS" },
-            { text: "Cupos Libres", value: "CUPOS_LIBRES" },
-            { text: "Cupos Adicionales", value: "CUPOS_ADICIONALES" },
-            
+            { text: "Fecha Prog.", value: "FECHA_PROGR", align: 'center' },
+            { text: "Turno", value: "TURNO", align: 'center' },
+            { text: "Total Cupos", value: "CUPOS_TOTAL", align: 'center' },
+            { text: "Cupos Asignados", value: "CUPOS_ASIGNADOS", align: 'center' },
+            { text: "Cupos Libres", value: "CUPOS_LIBRES", align: 'center' },
+            { text: "Cupos Adicionales", value: "CUPOS_ADICIONALES", align: 'center' },
+
         ]
 
     }),
@@ -165,6 +194,9 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
     },
     methods: {
 
+        toggleVisibility() {
+            this.isVisible = !this.isVisible; // Cambia la visibilidad
+        },
         selected(medicoId){
             this.form.medicoId = medicoId
             this.getData()
@@ -176,7 +208,7 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
             this.form.servicioId = null
             this.especialidades = this.meta.especialidades.filter(x => x.IdDepartamento == this.form.departamentoId)
             this.getData()
-            
+
         },
         especialidadChange(){
             this.form.servicioId = null
@@ -196,7 +228,7 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
                 const params = {service:"getMetaReporteProg"}
                 const {data} = await this.form.get('/programacion/common',{params})
                 this.meta = data;
-                
+
             } catch (error) {
                 this.$toast("error", error.message);
             }finally {
@@ -214,7 +246,7 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
                      }
                 })
                 this.items = data.data
-                this.totalItems = data.total;        
+                this.totalItems = data.total;
                 this.pageCount = data.last_page;
             } catch (error) {
                 this.$toast('error', error.message)
@@ -226,7 +258,6 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
     },
   };
   </script>
-  
+
   <style>
   </style>
-  

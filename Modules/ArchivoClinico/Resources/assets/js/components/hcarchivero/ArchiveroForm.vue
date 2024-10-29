@@ -16,15 +16,15 @@
             </v-btn>
       </v-card-title>
       <v-divider class="ma-0 mb-2"></v-divider>
-      <v-card-text class="pt-3" ref="form">
-        <v-row>
-          <v-col class="d-flex" cols="12" md="12">
+      <v-card-text ref="form">
+        <v-row >
+          <v-col cols="12" md="12">
             <fieldset class="border">
               <legend class="w-auto">
                   <label class="text-subtitle-2">Asiganción de Consultorios</label>
               </legend>
-              <v-row>
-                <v-col class="d-flex" cols="12" sm="12">
+              <v-row dense>
+                <v-col cols="12" sm="12">
                     <v-autocomplete dense clearable outlined
                         :items = "empleados"
                         v-model="form.IdEmpleado"
@@ -36,8 +36,6 @@
                         @change="selectEmpleado()"
                     ></v-autocomplete>
                 </v-col>
-            </v-row>
-            <v-row>
                 <v-col cols="9" sm="9">
                     <v-select dense clearable outlined
                     :items = "meta.tipoServicioOptions"
@@ -48,15 +46,13 @@
                     :disabled="form.check || action=='delete'"
                     ></v-select>
                 </v-col>
-                <v-col cols="2" sm="2">
+                <v-col cols="3" sm="2">
                     <v-checkbox dense
                     v-model="form.check"
                     label="Todos"
                     hide-details="auto"
                     ></v-checkbox>
                 </v-col>
-            </v-row>
-            <v-row>
               <v-col cols="9" sm="9">
                 <v-autocomplete dense clearable outlined
 
@@ -71,7 +67,7 @@
                     :disabled="form.check || action=='delete'"
                 ></v-autocomplete>
               </v-col>
-              <v-col cols="2" sm="2" class="align-content-center">
+              <v-col cols="3" sm="2" class="align-content-center">
                 <v-btn color="primary" dark dense fab x-small
                   @click="addServicio()"
                   :disabled="_servicios.length == 0 || action=='delete'">
@@ -83,32 +79,57 @@
           </v-col>
         </v-row>
         <template>
-          <v-text-field class="mt-4"
-            v-model="form.NombreServicio"
-            label="Búsqueda por Consultorio"
-            hide-details="auto"
-            dense clearable
-            outlined
-            append-icon="mdi-magnify"
-            @keyup.enter="getData()"
-          >
-          </v-text-field>
-          <v-data-table class="mt-2" :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-          hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" dense density="compact">
-            <template v-if="action !='delete'" v-slot:[`item.actions`]="{ item }">
-              <v-btn text x-small @click="deleteServicio(item.IdArchivero,item.IdServicio)">
-                <v-icon small color="red"> mdi-delete </v-icon>
-              </v-btn>
-            </template>
-          </v-data-table>
-          <v-card-actions  v-if="items.length>0">
+            <v-row>
+                <v-col cols="12">
+                    <v-text-field
+                        v-model="form.NombreServicio"
+                        label="Búsqueda por Consultorio"
+                        hide-details="auto"
+                        dense clearable
+                        outlined
+                        append-icon="mdi-magnify"
+                        @keyup.enter="getData()"
+                    >
+                    </v-text-field>
+                </v-col>
+                <v-col cols="12">
+                    <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+                        hide-default-footer :items-per-page="itemsPerPage" class="mt-n2 elevation-2 rounded" dense density="compact">
+                        <template v-if="action !='delete'" v-slot:[`item.actions`]="{ item }">
+                            <v-btn text x-small @click="deleteServicio(item.IdArchivero,item.IdServicio)">
+                                <v-icon small color="red"> mdi-delete </v-icon>
+                            </v-btn>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select
+                        dense
+                        outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
+          <!-- <v-card-actions  v-if="items.length>0">
               <div style="width: 180px">
                   <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
                       hide-details="auto" @change="getData()"></v-select>
               </div>
               <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
                   @input="getData(false)"></v-pagination>
-          </v-card-actions>
+          </v-card-actions> -->
         </template>
 
       </v-card-text>

@@ -7,8 +7,8 @@
 
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <v-row class="pa-3">
+        <v-card-text>
+            <v-row>
                     <v-col cols="6" sm="6" md="3" >
                         <v-text-field dense outlined
                             v-model="form.NroHistoria"
@@ -27,14 +27,14 @@
                             @keyup.enter="getData()"
                         />
                     </v-col>
-                    <v-col cols="9" sm="9" md="4" >
+                    <v-col cols="10" sm="9" md="4" >
                         <CBuscadorPaciente @selected="selected" @input="handleInput" ref="buscadorPaciente" clearable />
                     </v-col>
-                    <v-col cols="3" sm="2" md="2" class="text-left">
+                    <v-col cols="2" sm="2" md="2" class="text-left">
                         <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
             </v-row>
-            <v-row class="pa-3">
+            <v-row>
                 <v-col cols="12" sm="12" class="pt-0">
                     <v-card outlined :loading="loading">
                         <v-card-subtitle class="d-flex py-2">

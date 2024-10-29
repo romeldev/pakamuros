@@ -8,46 +8,46 @@
                         :error-messages="form.errors.get('EspecialistaId')">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.Peso" label="Peso (Kgrs)" clearable
                         hide-details="auto" :error-messages="form.errors.get('Peso')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.Talla" label="Talla (Mt.)" clearable
                         hide-details="auto" :error-messages="form.errors.get('Talla')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.PresionSistolica"
                         label="Pres. Art. Sisto.(mmHg)" clearable hide-details="auto"
                         :error-messages="form.errors.get('PresionSistolica')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.PresionDiastolica"
                         label="Pres. Art. Diasto.(mmHg)" clearable hide-details="auto"
                         :error-messages="form.errors.get('PresionDiastolica')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.Temperatura" label="Temperatura"
                         clearable hide-details="auto" :error-messages="form.errors.get('Temperatura')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.FrecCardiaca"
                         label="Frec. Card. (I/min)" clearable hide-details="auto"
                         :error-messages="form.errors.get('FrecCardiaca')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-select dense outlined :loading="form.busy" v-model="form.AccesVenosoId" :items="meta.accesos_venosos"
                         label="Acceso Venoso" hide-details="auto" :error-messages="form.errors.get('AccesVenosoId')"
                         :readonly="readonly">
                     </v-select>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="6" sm="3">
                     <v-select dense outlined :loading="form.busy" v-model="form.EstadoExamenFisicoId"
                         :items="meta.estados_examen" label="Estado Examen" hide-details="auto"
                         :error-messages="form.errors.get('EstadoExamenFisicoId')" :readonly="readonly">

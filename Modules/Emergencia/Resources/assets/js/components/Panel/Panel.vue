@@ -2,7 +2,7 @@
     <v-card flat tile>
         <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12" class="d-flex">
+                <v-col cols="12" sm="8" md="10" class="d-flex">
                     <span class="pt-1">
                         <v-chip class="mr-2"
                             color="white"
@@ -31,7 +31,8 @@
                     </span> -->
 
                     <v-spacer/>
-
+                </v-col>
+                <v-col cols="12" sm="4" md="2">
                     <v-btn
                         icon
                         class="mr-2"

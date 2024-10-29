@@ -1,20 +1,27 @@
 <template>
     <v-row justify="center">
-        <v-dialog v-model="showModal" persistent max-width="70vw">
+        <v-dialog v-model="showModal" persistent max-width="70rem">
             <v-card>
                 <v-card-title>
-                    Listado de atenciones
-                    <v-spacer/>
-                    <v-text-field
-                    v-model="searchText"
-                    label="Filtrar"
-                    ></v-text-field>
-                </v-card-title
-                >
-                <v-card-text class="pb-0">
+                    <v-icon left>mdi-account-search</v-icon>
+                    Listado de Atenciones
+
+                    <!-- <v-text-field dense outlined
+                        v-model="searchText"
+                        label="Buscar"
+                        >
+                    </v-text-field> -->
+                    <v-spacer></v-spacer>
+                    <v-btn dark fab x-small color="error" @click="close()">
+                        <v-icon >mdi-close</v-icon>
+                    </v-btn>
+                </v-card-title>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-2">
                     <v-data-table
                         :headers="headers"
                         :items="items"
+                        disable-sort dense
                         :loading="loading"
                         :search="searchText"
                         :items-per-page="5"
@@ -35,10 +42,10 @@
                         </template>
                     </v-data-table>
                 </v-card-text>
-                <v-card-actions>
+                <!-- <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
-                </v-card-actions>
+                </v-card-actions> -->
             </v-card>
         </v-dialog>
     </v-row>
@@ -74,7 +81,7 @@ export default {
             {text: "Servicio", value: "Servicio"},
             {text: "N° Ordenes", value: "NroOrdenes"},
             {text: "Médico", value: "Medico"},
-            {text: "", value: "actions"},
+            {text: "Acciones", value: "actions"},
         ];
     },
     methods: {

@@ -1,7 +1,7 @@
 <template>
     <v-card>
         <v-card-subtitle class="py-3">
-            <CDataFilter class="pa-2" iconTag="mdi-text-box-check-outline" textTag="Citas Asignadas"
+            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Citas Asignadas"
                 @click:search="$refs.dataTable.getRecords()" filter crud>
                 <template #crud>
                         <v-spacer></v-spacer>
@@ -22,7 +22,7 @@
                         </v-col>
                 </template>
                 <template #body.append>
-                    <v-row>
+                    <v-row dense>
                         <v-col cols="6" sm="6" md="3">
                             <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                             </PacienteField>
@@ -42,7 +42,7 @@
                                 outlined :items="meta['archiveros']">
                             </v-select>
                         </v-col>
-                        <v-col cols="6" sm="6" md="3">
+                        <v-col cols="12" sm="6" md="3">
                             <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos"
                                 v-model="form.digitos_id" clearable outlined multiple>
                                 <template #selection="{ item }">
@@ -65,24 +65,24 @@
                                 </template>
                             </v-select>
                         </v-col>
-                        <v-col cols="6" sm="6" md="3">
+                        <v-col cols="12" sm="6" md="3">
                             <v-text-field dense hide-details="auto" clearable type="date" label="Fecha Cita"
                                 v-model="form.fecha_cita" outlined>
                             </v-text-field>
                         </v-col>
-                        <v-col cols="9" sm="9" md="3">
+                        <v-col cols="10" sm="10" md="3">
                             <v-select dense hide-details="auto" clearable label="Turno" v-model="form.turno" outlined
                                 :items="meta['turnos']">
                             </v-select>
                         </v-col>
-                        <v-col cols="3" sm="3" md="2" class="text-left">
+                        <!-- <v-col cols="2" sm="2" md="2" class="text-left">
                             <v-btn fab small class="primary" @click="$refs.dataTable.getRecords()"><v-icon>mdi-magnify</v-icon></v-btn>
-                        </v-col>
+                        </v-col> -->
                     </v-row>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" sortBy="fecha_cita"
                 sort-desc>
 

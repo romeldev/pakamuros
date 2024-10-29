@@ -78,7 +78,6 @@
                 :items="items"
                 disable-sort
                 disable-filtering
-                mobile-breakpoint="0"
             >
                 <template v-slot:[`item.CodigoDx`]="{ item }">
                     <template v-if="item.CodigoDx">

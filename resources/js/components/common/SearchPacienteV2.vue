@@ -12,21 +12,27 @@
         <v-card-text class="pt-2">
             <v-row  dense>
 
-                <v-col cols="4" md="4">
+                <!-- <v-col cols="4" md="4">
                     <v-text-field label="ID" v-mask="'############'" v-model="form.idPaciente" dense hide-details="auto"
                         outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
-                </v-col>
-                <v-col cols="8" md="8">
-                    <v-text-field label="Apellidos y Nombres" v-model="form.fullName" dense hide-details="auto" outlined
-                        @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
-                </v-col>
-                <v-col cols="6" md="6">
+                </v-col> -->
+
+                <v-col cols="6" sm="6" md="3">
                     <v-text-field label="N° Historia Clínica" v-mask="'############'" v-model="form.documento" dense hide-details="auto"
                         outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
                 </v-col>
-                <v-col cols="6" md="6">
+                <v-col cols="6" sm="6" md="3">
                     <v-text-field label="N° Archivo" v-mask="'############'" v-model="form.hc" dense hide-details="auto" outlined
                         @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
+                </v-col>
+                <v-col cols="9" sm="9" md="4">
+                    <v-text-field label="Apellidos y Nombres" v-model="form.fullName" dense hide-details="auto" outlined
+                        @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
+                </v-col>
+                <v-col cols="3" sm="3" md="2">
+                    <v-btn color="primary" @click="$refs.dataTable.getRecords()" :loading="loading" fab small class="ml-2">
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
                 </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="10"

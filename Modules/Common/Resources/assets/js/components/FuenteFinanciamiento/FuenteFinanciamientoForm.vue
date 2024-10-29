@@ -22,7 +22,7 @@
                     <v-text-field
                     v-model="form.IdFuenteFinanciamiento"
                     type="number"
-                    label="ID"
+                    label="ID" clearable
                     hide-details="auto"
                     :error="form.errors.has('IdFuenteFinanciamiento')"
                     :error-messages="form.errors.get('IdFuenteFinanciamiento')"
@@ -41,7 +41,6 @@
                         @change="devuelveCodigoFinanciador($event)"
                         type="search"
                         label="Tipo Financiador"
-                        placeholder="Tipo Financiador"
                         v-model="form.idTipoFinanciador"
                         hide-details
                         :disabled="readonly"
@@ -52,7 +51,7 @@
                 <v-col cols="4" sm="4" md="4">
                     <v-text-field
                         v-model="form.codigo"
-                        label="Código"
+                        label="Código" clearable
                         :error="form.errors.has('codigo')"
                         :error-messages="msgAlert.ruc ? msgAlert.ruc : form.errors.get('codigo')"
                         hide-details="auto"
@@ -70,7 +69,7 @@
                     :error="form.errors.has('Descripcion')"
                     :error-messages="form.errors.get('Descripcion')"
                     hide-details="auto"
-                    dense
+                    dense clearable
                     outlined
                     :readonly="readonly"
                     >
@@ -81,7 +80,7 @@
                     clearable
                     :items="tipoConcepto"
                     type="search"
-                    label=" Tipo Concepto Farmacia(Form.ICI)"
+                    label="Tipo Concepto Farmacia (Form.ICI)"
                     v-model="form.idTipoConceptoFarmacia"
                     hide-details
                     :disabled="readonly"
@@ -119,7 +118,7 @@
                     <v-checkbox dense hide-details="auto"
                         :disabled="readonly"
                         v-model="form.EsUsadoEnCaja"
-                        label="Usado en CAJA(pacientes Externos)"
+                        label="Usado en CAJA (pacientes Externos)"
                     ></v-checkbox>
                 </v-col>
                 <v-col cols="6" sm="6" md="6">
@@ -129,7 +128,7 @@
                     :error="form.errors.has('CodigoFuenteFinanciamientoSEM')"
                     :error-messages="form.errors.get('CodigoFuenteFinanciamientoSEM')"
                     hide-details="auto"
-                    dense
+                    dense clearable
                     outlined
                     maxlength="1"
                     :readonly="readonly"
@@ -144,7 +143,7 @@
                     :error="form.errors.has('CodigoHIS')"
                     :error-messages="form.errors.get('CodigoHIS')"
                     hide-details="auto"
-                    dense
+                    dense clearable
                     outlined
                     maxlength="2"
                     :readonly="readonly"
@@ -158,8 +157,8 @@
                         <v-card-subtitle class="d-flex py-2">TARIFARIO</v-card-subtitle>
                         <v-divider class="my-0"></v-divider>
                         <v-card-text>
-                            <v-row>
-                                <v-col cols="9" sm="10" md="10">
+                            <v-row dense>
+                                <v-col cols="10" sm="10" md="10">
                                     <v-autocomplete dense outlined
                                         label="Tipo Financiamiento"
                                         clearable
@@ -170,35 +169,35 @@
                                         :error-messages=" msgAlert.tarifario ? msgAlert.tarifario : form.errors.get('idAreaTramitaSeguros')"
                                     ></v-autocomplete>
                                 </v-col >
-                                <v-col class="text-left" cols="3" sm="2" md="2">
+                                <v-col class="text-left" cols="2" sm="2" md="2">
                                     <v-btn
                                         @click="addTarifas()"
                                         :disabled="readonly"
-                                        text
+                                        text fab small
                                     >
                                     <v-icon color="primary">mdi-plus</v-icon>
                                     </v-btn>
                                 </v-col>
 
                                 <v-col class="mt-n6" width="90%" cols="12" sm="12" md="12">
-                                    <v-simple-table dense :loading="loading">
+                                    <v-simple-table dense :loading="loading" class="elevation-2 rounded">
                                         <template v-slot:default>
                                             <thead>
                                                 <tr>
-                                                    <th class="text-left">
+                                                    <th class="text-center">
                                                         ID
                                                     </th>
-                                                    <th class="text-left">
+                                                    <th class="text-center">
                                                         PRODUCTO / PLAN
                                                     </th>
-                                                    <th width="20px"></th>
+                                                    <th class="text-center" width="20px">Acciones</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr v-for="(t, index) in form.tarifas" :key="index">
-                                                <td>{{t.value}}</td>
-                                                <td>{{t.text }}</td>
-                                                <td><v-btn x-small
+                                                <td class="text-center">{{t.value}}</td>
+                                                <td class="text-center">{{t.text }}</td>
+                                                <td class="text-center"><v-btn x-small
                                                         @click="eliminarTarifa(t.value)"
                                                         :disabled="readonly"
                                                         text

@@ -1,9 +1,9 @@
 <template>
     <v-row dense>
-        <v-col cols="12" class="ma-0">
+        <v-col cols="12" sm="12" md="12">
             <v-data-table disable-sort dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
-                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0" elevation="0"
-                mobile-breakpoint="0" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true"
+                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="mt-2 mb-2 elevation-2 rounded" elevation="0"
+                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true"
                 :sort-by="sortBy" :show-expand="showExpand" :single-expand="singleExpand" :item-key="itemKey"
                 :sort-desc="sortDesc">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item, index }">
@@ -14,13 +14,13 @@
                 </template>
             </v-data-table>
         </v-col>
-        <v-col cols="1" class="ml-2">
-            <v-select  outlined v-model="pagination.per_page" :items="pagesOpts" class="rm-inputline" dense hide-details
-                :disabled="loading" style="width: 120px !important" label="Items por página"
+        <v-col cols="12" sm="2" md="2">
+            <v-select  outlined v-model="pagination.per_page" :items="pagesOpts" dense hide-details
+                :disabled="loading" label="Items por página"
                 @change="handlePageSizeChange"></v-select>
         </v-col>
-        <v-col cols="9">
-            <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="10"
+        <v-col cols="12" sm="10" md="10">
+            <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="7"
                 :disabled="loading" @input="handlePageChange" dense>
             </v-pagination>
         </v-col>

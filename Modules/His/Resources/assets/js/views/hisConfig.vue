@@ -1,93 +1,105 @@
 <template>
-    <v-card :loading="loading" elevation="0" class="m-2">
-      <v-card-title class="pb-1">
+    <v-card :loading="loading" >
+        <v-card-subtitle>
+        <fieldset>
+            <legend>
+                <v-row>
+                    <v-col>
+                        <v-chip small label outlined>
+                            <v-icon left>{{ icon }}</v-icon>
+                            Hisear Atenciones
+                        </v-chip>
+                        <v-btn text class="font-weight-bold font-custom control-label"
+                            :color="isVisible ? 'error' : 'primary'"
+                            @click="toggleVisibility"
+                            dark>
+                            <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
+                        </v-btn>
+                    </v-col>
+                </v-row>
+            </legend>
+            <v-row v-if="isVisible">
+                <!-- IdMedico -->
+                <v-col cols="12" sm="5" md="4">
+                    <v-autocomplete
+                    outlined
+                    dense clearable
+                    :items="meta.medicos"
+                    v-model="form.IdMedico"
+                    label="Profesional de la Salud"
+                    hide-details="auto"
+                    :error="form.errors.has('IdMedico')"
+                    :error-messages="form.errors.get('IdMedico')"
+                    :loading="loadingMeta"
+                    ></v-autocomplete>
+                </v-col>
+                <!-- IdServicio -->
+                <v-col cols="12" sm="4" md="4">
+                    <v-autocomplete
+                    outlined
+                    dense clearable
+                    :items="meta.servicios"
+                    v-model="form.IdServicio"
+                    label="Consultorio CE"
+                    hide-details="auto"
+                    :error="form.errors.has('IdServicio')"
+                    :error-messages="form.errors.get('IdServicio')"
+                    :loading="loadingMeta"
+                    ></v-autocomplete>
+                </v-col>
+                <!-- Turno -->
+                <v-col cols="12" sm="3" md="4">
+                    <v-select
+                    outlined
+                    dense clearable
+                    :items="turnos"
+                    v-model="form.Turno"
+                    label="Turno"
+                    hide-details="auto"
+                    :error="form.errors.has('Turno')"
+                    :error-messages="form.errors.get('Turno')"
+                    @change="changeTurno()"
+                    ></v-select>
+                </v-col>
+                <!-- Fecha -->
+                <v-col cols="12" sm="5" md="4">
+                    <v-text-field
+                    outlined
+                    dense clearable
+                    type="datetime-local"
+                    v-model="form.FechaInicio"
+                    label="Fecha Inicio"
+                    hide-details="auto"
+                    :error="form.errors.has('FechaInicio')"
+                    :error-messages="form.errors.get('FechaInicio')"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="10" sm="5" md="4">
+                    <v-text-field
+                    outlined
+                    dense clearable
+                    type="datetime-local"
+                    v-model="form.FechaFin"
+                    label="Fecha Fin"
+                    hide-details="auto"
+                    :error="form.errors.has('FechaFin')"
+                    :error-messages="form.errors.get('FechaFin')"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="2" sm="2" md="2">
+                        <v-btn color="primary" small fab @click="getData()">
+                                <v-icon>mdi-magnify</v-icon>
+                            </v-btn>
+                    </v-col>
+            </v-row>
+        </fieldset>
+    </v-card-subtitle>
+    <v-card-text>
         <v-row>
-            <v-col cols="12" class="d-flex">
-                
-                <v-icon left>{{ icon }}</v-icon>Hisear Atenciones
-                <v-spacer></v-spacer>
-                <v-btn color="primary" small rounded @click="getData()">
-                    <v-icon left>mdi-magnify</v-icon>
-                    Listar
-                </v-btn>
-            </v-col>
-        </v-row>
-        </v-card-title>
 
-      <v-card-text>
-        <v-row class="mt-1">
-          <!-- IdMedico -->
-          <v-col class="col-md-3 col-lg-3">
-            <v-autocomplete
-              outlined
-              dense
-              :items="meta.medicos"
-              v-model="form.IdMedico"
-              label="Médico"
-              hide-details="auto"
-              :error="form.errors.has('IdMedico')"
-              :error-messages="form.errors.get('IdMedico')"
-              :loading="loadingMeta"
-            ></v-autocomplete>
-          </v-col>
-          <!-- IdServicio -->
-          <v-col class="col-md-3 col-lg-3">
-            <v-autocomplete
-              outlined
-              dense
-              :items="meta.servicios"
-              v-model="form.IdServicio"
-              label="Servicio CE"
-              hide-details="auto"
-              :error="form.errors.has('IdServicio')"
-              :error-messages="form.errors.get('IdServicio')"
-              :loading="loadingMeta"
-            ></v-autocomplete>
-          </v-col>
-          <!-- Turno -->
-          <v-col class="col-md-2 col-lg-2">
-            <v-select
-              outlined
-              dense
-              :items="turnos"
-              v-model="form.Turno"
-              label="Turno"
-              hide-details="auto"
-              :error="form.errors.has('Turno')"
-              :error-messages="form.errors.get('Turno')"
-              @change="changeTurno()"
-            ></v-select>
-          </v-col>
-          <!-- Fecha -->
-          <v-col cols="12" class="col-md-2 col-lg-2">
-            <v-text-field
-              outlined
-              dense
-              type="datetime-local"
-              v-model="form.FechaInicio"
-              label="Fecha"
-              hide-details="auto"
-              :error="form.errors.has('FechaInicio')"
-              :error-messages="form.errors.get('FechaInicio')"
-            ></v-text-field>
-          </v-col>
-          <v-col cols="12" class="col-md-2 col-lg-2">
-            <v-text-field
-              outlined
-              dense
-              type="datetime-local"
-              v-model="form.FechaFin"
-              label="Inicio"
-              hide-details="auto"
-              :error="form.errors.has('FechaFin')"
-              :error-messages="form.errors.get('FechaFin')"
-            ></v-text-field>
-          </v-col>
-        </v-row>
-        <v-row>
           <!--  -->
           <v-col cols="12">
-            <table style="width: 100%;margin-bottom: 10px;" border="1" v-for="(item, index) in items" :key="index">
+            <table style="width: 100%;" border="1" v-for="(item, index) in items" :key="index">
               <thead v-if="index == 0">
                 <tr class="head">
                     <td rowspan="2" class="text-center" style="width: 1000px;">
@@ -95,7 +107,7 @@
                     </td>
                     <td colspan="3" class="text-center" style="width: 60px;"> TIPO DE DX </td>
                     <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
-                    <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
+                    <td rowspan="2" class="text-center" style="width: 60px;">CÓDIGO CIE/CPT</td>
                     <td colspan="2" rowspan="2" class="text-center" style="width: 60px;"></td>
                 </tr>
                 <tr class="head">
@@ -110,16 +122,16 @@
               </thead>
               <tbody>
                 <tr>
-                    <td class="text-left pl-1 p-color">APELLIDOS Y NOMBRE : 
-                      <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong> | 
+                    <td class="text-left pl-1 p-color">APELLIDOS Y NOMBRE :
+                      <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong> |
                       <v-chip x-small color="teal" text-color="white">
                         {{ item.IdAtencion }}
-                      </v-chip>  
+                      </v-chip>
                       {{ $moment(item.FechaIngreso).format('DD/MM/YYYY') }}
                     </td>
-                    <td colspan="9" class="text-left"> (*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento/*, "YYYY-MM-DD"*/).format('DD/MM/YYYY') }} 
-                      <v-btn small icon @click="updateAtencion(item.IdAtencion)">
-                        <v-icon small>
+                    <td colspan="9" class="text-left"> (*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento/*, "YYYY-MM-DD"*/).format('DD/MM/YYYY') }}
+                      <v-btn small icon @click="updateAtencion(item.IdAtencion)" title="Actualizar">
+                        <v-icon color="primary" small>
                           mdi-sync
                         </v-icon>
                       </v-btn>
@@ -144,28 +156,31 @@
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
                   <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
                   <td class="text-center" style="width: 30px;">
-                      <v-btn v-if="indexDet != 0" small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
+                      <v-btn v-if="indexDet != 0" small icon @click="handleAccion('SUBIR', item.IdAtencion, det)" title="Subir">
                         <v-icon small>
                           mdi mdi-chevron-up-circle
                         </v-icon>
                       </v-btn>
                   </td>
                   <td class="text-center" style="width: 30px;">
-                    <v-btn small icon @click="handleAccion('ELIMINAR', item.IdAtencion, det)">
-                        <v-icon small>
+                    <v-btn small icon @click="handleAccion('ELIMINAR', item.IdAtencion, det)" title="Eliminar">
+                        <v-icon color="error" small>
                           mdi mdi-delete
                         </v-icon>
                       </v-btn>
                   </td>
                 </tr>
-              </tbody> 
+              </tbody>
             </table>
-            <v-btn v-if="items.length>0" color="primary" small rounded @click="confirmar()">
+
+          </v-col>
+          <v-col class="text-right">
+            <v-btn v-if="items.length>0" color="primary" @click="confirmar()">
                 Registrar
             </v-btn>
           </v-col>
         </v-row>
-        
+
       </v-card-text>
       <v-overlay :value="isSending" relative>
         <div>
@@ -174,7 +189,7 @@
         </div>
       </v-overlay>
     </v-card>
-    
+
 </template>
 
 <script>
@@ -183,6 +198,8 @@ export default {
   data() {
     return {
       icon: "mdi-clipboard-account",
+      isVisible: true,  //Controla la visibilidad
+
       filtros: [
         { text: "Fecha Atención", value: "FechaAtencion" },
         { text: "Fecha Cita", value: "FechaCita" },
@@ -230,6 +247,9 @@ export default {
 
   methods: {
 
+    toggleVisibility() {
+      this.isVisible = !this.isVisible; // Cambia la visibilidad
+    },
     async updateAtencion(idAtencion){
       await this.getDataAtencion(idAtencion);
     },
@@ -238,7 +258,7 @@ export default {
       clearTimeout(this.timeoutId);
       this.timeoutId = setTimeout(() => {
         this.updateDescripcion(event.target.value, idAtencion, detalle)
-      }, 500); 
+      }, 500);
     },
 
     updateDescripcion(newDescripcion,idAtencion, detalle){
@@ -304,7 +324,7 @@ export default {
           this.isSending = false
           this.generaReporte();
         } else this.$toast("info", 'Las atenciones no le pertenecen')
-        
+
       }catch (error) {
         this.$toast("error", error.message)
       } finally {

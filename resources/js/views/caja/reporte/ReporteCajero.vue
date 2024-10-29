@@ -1,7 +1,7 @@
 <template>
     <v-card>
         <v-card-text >
-            <v-row class="pa-3">
+            <v-row>
                 <v-col cols="12">
                     <form @submit.prevent="buscarReportes">
                     <v-row class="mt-2" dense>
@@ -25,26 +25,26 @@
                         <table class="table table-hover table-striped table-sm">
                             <thead style="background-color: #0c3d5b; color: white;">
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Caja</th>
-                                    <th>Usuario</th>
-                                    <th>F. Apertura</th>
-                                    <th>F. Cierre</th>
-                                    <th>-</th>
+                                    <th class="text-center">ID</th>
+                                    <th class="text-center">Caja</th>
+                                    <th class="text-center">Usuario</th>
+                                    <th class="text-center">F. Apertura</th>
+                                    <th class="text-center">F. Cierre</th>
+                                    <th class="text-center">-</th>
                                 </tr>
                             </thead>
 
                             <tbody>
                                 <tr v-if="reportes === null">
-                                    <th colspan="7">Sin resultados para búsqueda.</th>
+                                    <th colspan="7" class="text-center">Sin resultados para búsqueda.</th>
                                 </tr>
                                 <tr v-else v-for="(reporte, i) in reportes" :key="i">
-                                    <td>{{ reporte.id }}</td>
-                                    <td>{{ reporte.caja }}</td>
-                                    <td>{{ reporte.usuario }}</td>
-                                    <td>{{ reporte.faper }}</td>
-                                    <td>{{ reporte.fcierre }}</td>
-                                    <td>
+                                    <td class="text-center">{{ reporte.id }}</td>
+                                    <td class="text-center">{{ reporte.caja }}</td>
+                                    <td class="text-center">{{ reporte.usuario }}</td>
+                                    <td class="text-center">{{ reporte.faper }}</td>
+                                    <td class="text-center">{{ reporte.fcierre }}</td>
+                                    <td class="text-center">
                                         <a class="btn btn-primary btn-sm text-white"
                                             :href="`/caja/reporte_diario_cajero/${reporte.id}/a4`" target="_blank"><i
                                                 class="fa fa-file-pdf error"></i></a>

@@ -20,7 +20,7 @@
             <v-row>
                 <v-col cols="12" sm="12" md="12">
                     <v-text-field
-                    dense
+                    dense clearable
                     outlined
                     type="text"
                     label="Descripción"

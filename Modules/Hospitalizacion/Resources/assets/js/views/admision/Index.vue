@@ -1,6 +1,6 @@
 <template>
     <v-card>
-        <v-card-title class="ma-1">
+        <v-card-title>
             <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
                 :excel="false" @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
                 @crudClicked="$refs.seleccionformref.openForm($event)">
@@ -49,8 +49,8 @@
                 </template>
             </c-basic-filters>
         </v-card-title>
-        <v-card-text class="pa-0">
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
+        <v-card-text>
+            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload" dense
                 ref="seleccionfiltersref">
                 <template slot="PacienteFullName" slot-scope="{ item }">
                     <div>{{ item.PacienteFullName | capitalize }}</div>
@@ -83,11 +83,10 @@
                     </v-btn>
                     <v-menu bottom offset-y v-else>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
-                                Estancias
-                                <v-icon right>
-                                    mdi-arrow-down-drop-circle-outline
-                                </v-icon></v-btn>
+                            <v-btn v-bind="attrs" v-on="on" icon small>
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+
                         </template>
                         <v-list dense>
                             <v-list-item v-for="(estancia, index) in item.estancias" :key="index"
@@ -152,73 +151,73 @@ export default {
         this.headers = [
             {
                 text: "N° Cuenta",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "IdCuentaAtencion",
             },
             {
                 text: "Paciente",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "PacienteFullName",
             },
             {
-                text: "N° Historia Clínica",
-                align: "start",
+                text: "N° H. Clínica",
+                align: "center",
                 sortable: false,
                 value: "hc",
             },
             {
                 text: "Fecha Ingreso",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "FechaIngreso",
             },
             {
                 text: "Servicio Ingreso",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "ServicioIngreso",
             },
             {
                 text: "Fecha Egreso",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "FechaEgreso",
             },
             {
                 text: "Alta",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "tipoAlta",
             },
             {
                 text: "Tipo Financiamiento",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "FuenteFinanciamiento",
             },
             {
                 text: "Estado Cuenta",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "Estado",
             },
             {
                 text: "Adm.Reg.",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "empleado_text",
             },
             {
                 text: "Fecha Registro",
-                align: "start",
+                align: "center",
                 sortable: false,
                 value: "FechaCreacion",
             },
             {
-                text: "",
-                align: "start",
+                text: "Acciones",
+                align: "center",
                 sortable: false,
                 value: "actions",
                 width: "5",

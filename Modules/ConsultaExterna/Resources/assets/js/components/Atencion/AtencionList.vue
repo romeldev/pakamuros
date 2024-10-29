@@ -10,8 +10,8 @@
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <v-row class="pa-3">
+        <v-card-text>
+            <v-row dense>
 
                 <!-- Orden
                 <v-col cols="12" sm="3" md="2">
@@ -23,19 +23,8 @@
                         :error-messages="form.errors.get('Orden')"
                         @change="getData()"
                     ></v-select>
-                </v-col>
-                IdServicio -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-autocomplete dense outlined clearable
-                        :items="serviciosCE"
-                        label="Consultorio"
-                        v-model="form.IdServicio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        @change="getData()"
-                    ></v-autocomplete>
-                </v-col>
+                </v-col>-->
+
 
                 <!-- BuscarTexto / BuscarPor -->
                 <v-col cols="12" sm="6" md="4">
@@ -64,8 +53,20 @@
                         </template>
                     </v-text-field>
                 </v-col>
+                <!-- IdServicio  -->
+                <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete dense outlined clearable
+                        :items="serviciosCE"
+                        label="Consultorio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
                 <!-- Fecha -->
-                <v-col cols="9" sm="6" md="2">
+                <v-col cols="10" sm="6" md="3">
                     <v-text-field dense clearable outlined
                         type="date"
                         label="Fecha"
@@ -76,81 +77,99 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="3" sm="2" md="2">
+                <v-col cols="2" sm="2" md="2">
                     <v-btn class="primary right" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
-            </v-row>
-
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                :loading="loading"
-
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                mobile-breakpoint="0"
-            >
-                <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
-                    {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
-                </template>
-                <template v-slot:[`item.Paciente`]="{ item }" >
-                    {{ item.Paciente | capitalize }}
-                </template>
-
-                <template v-slot:[`item.ServicioIngreso`]="{ item }" >
-                    {{ item.ServicioIngreso | capitalize }}
-                </template>
-
-                <template v-slot:[`item.MedicoIngreso`]="{ item }" >
-                    {{ item.MedicoIngreso | capitalize }}
-                </template>
-
-                <template v-slot:[`item.EstadoCuenta`]="{ item }" >
-                    <v-chip x-small dark
-                        :color="item.EstadoCuentaColor"
-                    >{{item.EstadoCuenta}}</v-chip>
-                </template>
-
-                <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-chip x-small dark
-                        :color="item.EstadoColor"
-                    >{{item.Estado}}</v-chip>
-                </template>
-                <template v-slot:[`item.TieneAlta`]="{ item }" >
-                    <v-icon v-if="item.TieneAlta" color="success" small>mdi-check-bold</v-icon>
-                </template>
-
-                <template v-slot:[`item.FechaTriaje`]="{ item }" >
-                    <div v-if="servicioRequiereTriaje(item.IdServicioIngreso)">
-                        <v-icon v-if="item.FechaTriaje" color="pink lighten-2" small
-                            :title="item.FechaTriaje | moment('DD/MM/YYYY HH:mm')"
-                        >mdi-stethoscope</v-icon>
-                        <v-icon v-else color="grey" small
-                            title="Requiere triaje"
-                        >mdi-stethoscope</v-icon>
-                    </div>
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn icon
-                        color="info"
-                        title="Ir a consulta"
-                        @click="goToConsulta(item)"
-                        :loading="itemPlaying===item.IdAtencion"
-                        :disabled="itemPlaying!==null"
-
-                        v-if="item.IdEstado!==0"
+                <v-col cols="12" sm="12" md="12" class="mb-2">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        :loading="loading"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        class="elevation-2 rounded"
                     >
-                        <!-- Atencion -->
-                        <v-icon>mdi-arrow-right-bold-circle</v-icon>
-                    </v-btn>
+                        <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
+                            {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
+                        </template>
+                        <template v-slot:[`item.Paciente`]="{ item }" >
+                            {{ item.Paciente | capitalize }}
+                        </template>
 
-                </template>
-            </v-data-table>
+                        <template v-slot:[`item.ServicioIngreso`]="{ item }" >
+                            {{ item.ServicioIngreso | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.MedicoIngreso`]="{ item }" >
+                            {{ item.MedicoIngreso | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.EstadoCuenta`]="{ item }" >
+                            <v-chip x-small dark
+                                :color="item.EstadoCuentaColor"
+                            >{{item.EstadoCuenta}}</v-chip>
+                        </template>
+
+                        <template v-slot:[`item.Estado`]="{ item }" >
+                            <v-chip x-small dark
+                                :color="item.EstadoColor"
+                            >{{item.Estado}}</v-chip>
+                        </template>
+                        <template v-slot:[`item.TieneAlta`]="{ item }" >
+                            <v-icon v-if="item.TieneAlta" color="success" small>mdi-check-bold</v-icon>
+                        </template>
+
+                        <template v-slot:[`item.FechaTriaje`]="{ item }" >
+                            <div v-if="servicioRequiereTriaje(item.IdServicioIngreso)">
+                                <v-icon v-if="item.FechaTriaje" color="pink lighten-2" small
+                                    :title="item.FechaTriaje | moment('DD/MM/YYYY HH:mm')"
+                                >mdi-stethoscope</v-icon>
+                                <v-icon v-else color="grey" small
+                                    title="Requiere triaje"
+                                >mdi-stethoscope</v-icon>
+                            </div>
+                        </template>
+
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-btn icon
+                                color="info"
+                                title="Ir a consulta"
+                                @click="goToConsulta(item)"
+                                :loading="itemPlaying===item.IdAtencion"
+                                :disabled="itemPlaying!==null"
+
+                                v-if="item.IdEstado!==0"
+                            >
+                                <!-- Atencion -->
+                                <v-icon>mdi-arrow-right-bold-circle</v-icon>
+                            </v-btn>
+
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="6"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
         </v-card-text>
 
-        <v-card-actions>
+        <!-- <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -166,7 +185,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 

@@ -1,11 +1,11 @@
 <template>
     <div class="row">
         <div class="col-sm-12 col-md-4">
-            <v-select dense :outlined="outlined" v-model="filter.type" :items="tiposBusquedasPac" hide-details="auto"
+            <v-select dense :outlined="outlined" v-model="filter.type" :items="tiposBusquedasPac" hide-details="auto" outlined
                 label="TIPO FILTRO"></v-select>
         </div>
         <div class="col-sm-12 col-md-8">
-            <v-text-field dense :outlined="outlined" v-model="filter.parameter" label="PACIENTE" hide-details="auto"
+            <v-text-field dense :outlined="outlined" v-model="filter.parameter" label="PACIENTE" hide-details="auto" outlined
                 :error="error" :error-messages="errorMessages" append-icon="mdi-account-search-outline" clearable
                 clear-icon="mdi-close-circle" @click:append="buscarInterfaz" @click:clear="limpiarVista"
                 v-on:keyup.enter="buscarInterfaz" @change="form.isUpdated = true"></v-text-field>

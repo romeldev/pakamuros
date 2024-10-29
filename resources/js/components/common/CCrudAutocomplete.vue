@@ -8,7 +8,7 @@
         <template #label v-if="!hideCrud">
             <slot name="label">
                 <span>{{ label }}</span>
-                <v-btn class="font-weight-bold font-custom control-label" color="primary" x-small text fab
+                <v-btn class="font-weight-bold font-custom control-label" color="primary" x-small dark fab
                     @click="$emit('click:crud')" tabindex="-1">
                     <v-icon small>mdi-plus</v-icon>
                 </v-btn>

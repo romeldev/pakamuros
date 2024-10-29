@@ -92,7 +92,7 @@
                                 :error-messages="form.errors.get('Laboratorio.Urea')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="6" md="6">
+                        <v-col cols="12" md="6">
                             <v-text-field dense outlined rows="1" label="Creatinina"
                                 v-model="form.Laboratorio.Creatinina.Resultado"
                                 :hint="form.Laboratorio.Creatinina.FechaCreacion" persistent-hint hide-details="auto"

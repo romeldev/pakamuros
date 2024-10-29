@@ -22,7 +22,7 @@
             <!-- Codigo -->
             <v-col cols="12" sm="4" md="4">
               <v-text-field
-                dense
+                dense clearable
                 outlined
                 type="text"
                 :label="'Codigo'"
@@ -35,7 +35,7 @@
             <!-- Nombre -->
             <v-col cols="12" sm="8" md="8">
               <v-text-field
-                dense
+                dense clearable
                 outlined
                 type="text"
                 :label="'Nombre'"
@@ -49,7 +49,7 @@
 
             <v-col cols="12" sm="12" md="12">
               <v-text-field
-                dense
+                dense clearable
                 outlined
                 type="text"
                 :label="'Dirección'"
@@ -70,7 +70,7 @@
                             :error="form.errors.has('IdDepartamento')"
                             :error-messages="form.errors.get('IdDepartamento')"
                             label="Departamentos"
-                            dense
+                            dense clearable
                             outlined
                             @change="fndepartamento"
                           >
@@ -89,7 +89,7 @@
                               label="Provincias"
                               item-text="Nombre"
                               item-value="IdProvincia"
-                              dense
+                              dense clearable
                               outlined
                               @change="fnprovincia"
                             >
@@ -107,13 +107,13 @@
                             label="Distritos"
                             item-text="Nombre"
                             item-value="IdDistrito"
-                            dense
+                            dense clearable
                             outlined
                           >
                           </v-select>
             </v-col>
 
-            <v-col cols="2" sm="2" md="2">
+            <v-col cols="3" sm="3" md="2">
               <v-checkbox dense
                   class="custom-checkbox"
                   label="Habilitar"
@@ -124,7 +124,7 @@
               ></v-checkbox>
           </v-col>
 
-            <v-col cols="12" sm="12" md="12">
+            <v-col cols="9" sm="9" md="10">
               <v-select
                 :loading="loadingMeta"
                 :items="meta.tipoEstablecimiento"
@@ -133,7 +133,7 @@
                 :error="form.errors.has('IdTipo')"
                 :error-messages="form.errors.get('IdTipo')"
                 label="Tipo Establecimiento"
-                dense
+                dense clearable
                 outlined
               >
               </v-select>
@@ -149,7 +149,7 @@
                 :error="form.errors.has('IdTipoSubsector')"
                 :error-messages="form.errors.get('IdTipoSubsector')"
                 label="Tipo Subsector"
-                dense
+                dense clearable
                 outlined
               >
               </v-select>
@@ -163,7 +163,7 @@
                 :error="form.errors.has('Tipo')"
                 :error-messages="form.errors.get('Tipo')"
                 label="Tipo"
-                dense
+                dense clearable
                 outlined
               >
               </v-select>

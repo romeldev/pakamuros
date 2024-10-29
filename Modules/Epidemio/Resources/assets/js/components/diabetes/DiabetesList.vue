@@ -1,6 +1,6 @@
 <template>
-    <v-card outlined class="ma-2" elevation="0">
-        <v-card-subtitle class="pa-0">
+    <v-card outlined>
+        <v-card-subtitle>
             <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
@@ -15,14 +15,14 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="3" md="2" class="text-left">
+                    <!-- <v-col cols="3" md="2" class="text-left">
                         <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                    </v-col>
+                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template #EsControl="{ item }">

@@ -11,7 +11,7 @@ export default {
         //     // icon: "mdi-checkbox-blank-circle-outline",
         //     // icon: "mdi-check-bold",
         //     title: "Admisión a Admision",
-        //     to: { name: "emer.admisiones" },
+        //     to: { name: "emer.admisiones " },
         //     clave: "AdmisionConsultorioEmerg",
         // },
         {
@@ -49,13 +49,13 @@ export default {
         //     clave: "RecetasE",
         // },
 
-        {
-            icon: "mdi-bed",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Camas",
-            to: { name: "hospitalizacion.camas" },
-            clave: "CamasHospitalizacion",
-        },
+        // {
+        //     icon: "mdi-bed",
+        //     // icon: "mdi-checkbox-blank-circle-outline",
+        //     // icon: "mdi-check-bold",
+        //     title: "Configuración Camas",
+        //     to: { name: "hospitalizacion.camas" },
+        //     clave: "CamasHospitalizacion",
+        // },
     ],
 };

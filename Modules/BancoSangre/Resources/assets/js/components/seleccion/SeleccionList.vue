@@ -1,6 +1,6 @@
 <template>
     <v-card>
-        <v-card-subtitle class="pa-3">
+        <v-card-subtitle>
             <CDataFilter v-model="form.see_more" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can('bs.seleccion', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
@@ -13,26 +13,26 @@
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="4" md="2">
+                    <v-col cols="5" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="4" md="2">
+                    <v-col cols="5" md="2">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="3" md="2">
+                    <!-- <v-col cols="3" md="2">
                         <v-btn class="primary right" @click="getData()">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
-                    </v-col>
+                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
 
@@ -124,17 +124,17 @@ export default {
             see_more: false,
         }),
         headers: [
-            { text: "Fecha Solicitud", sortable: false, value: "fechaSolicitud" },
-            { text: "Código Postulante", sortable: false, value: "codigoPostulante" },
-            { text: "Código Donante", sortable: false, value: "codigoDonante" },
-            { text: "N° Documento", sortable: false, value: "nroDocumento" },
+            { text: "Fecha Solicitud", sortable: false, value: "fechaSolicitud", align: 'center' },
+            { text: "Código Postulante", sortable: false, value: "codigoPostulante", align: 'center' },
+            { text: "Código Donante", sortable: false, value: "codigoDonante", align: 'center' },
+            { text: "N° Documento", sortable: false, value: "nroDocumento", align: 'center' },
             { text: "Postulante", sortable: false, value: "postulante" },
-            { text: "Edad Años", sortable: false, value: "edad_postulante_anos", },
-            { text: "Tipo Donante", sortable: false, value: "tipodonante_text", },
-            { text: "Diferido", sortable: false, value: "motivo_diferido", },
-            { text: "Exámen Fisico", sortable: false, value: "estadoexamenfisico", },
-            { text: "Precalificación", sortable: false, value: "precalificacion", },
-            { text: "Acciones", sortable: false, value: "actions", width: "2rem"},
+            { text: "Edad Años", sortable: false, value: "edad_postulante_anos", align: 'center'},
+            { text: "Tipo Donante", sortable: false, value: "tipodonante_text", align: 'center'},
+            { text: "Diferido", sortable: false, value: "motivo_diferido", align: 'center'},
+            { text: "Exámen Fisico", sortable: false, value: "estadoexamenfisico", align: 'center'},
+            { text: "Precalificación", sortable: false, value: "precalificacion", align: 'center'},
+            { text: "Acciones", sortable: false, value: "actions", width: "2rem", align: 'center'},
         ]
     }),
     created() {

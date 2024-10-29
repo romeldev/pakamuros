@@ -2,17 +2,22 @@
     <v-row justify="center">
         <v-dialog v-model="showModal" persistent max-width="850px">
             <v-card>
-                <v-card-title>
-                    <h6>Buscar paciente</h6>
-                </v-card-title>
-                <v-card-text class="pb-0">
+                <v-card-title><v-icon left>mdi-account-search</v-icon>
+                    <h4>Buscar paciente</h4>
 
-                    <v-row>
-                        <v-col cols="5" class="py-0">
+                    <v-spacer></v-spacer>
+                    <v-btn dark fab x-small color="error" @click="close()">
+                        <v-icon >mdi-close</v-icon>
+                    </v-btn>
+                </v-card-title>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-2">
+
+                    <v-row dense>
+                        <v-col cols="12" sm="5" md="5">
                             <v-select
-                                dense
-                                filled
-                                label="Tip. Busq. Paciente"
+                                dense outlined
+                                label="Tipo Búsqueda"
                                 v-model="tipBusSelecPac"
                                 :items="tiposBusquedasPac"
                                 item-value="id"
@@ -22,48 +27,50 @@
                                 class="pr-4"
                             ></v-select>
                         </v-col>
-                        <v-col cols="5" class="py-0">
+                        <v-col cols="9" sm="5" md="5">
                             <v-text-field
                                 ref="paciente_input_buscar"
                                 :error-messages="errors.IdPaciente"
                                 :rules="reglaNull"
+                                label="Buscar" dense outlined
                                 v-model="paramBusPac"
                                 v-on:keyup.enter="search()"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="2">
-                            <v-btn color="primary" block dark class="align-content-end" @click="search()">
-                                <span class="fa fa-search"></span>
+                        <v-col cols="3" sm="2" md="2">
+                            <v-btn color="primary" fab small class="align-content-end" @click="search()">
+                                <v-icon>mdi-magnify</v-icon>
                             </v-btn>
                         </v-col>
-                    </v-row>
 
-
-                    <v-data-table
-                        :headers="headers"
-                        :items="items"
-                        :loading="loading"
-                        loading-text="Consultando pacientes..."
-                        class="elevation-1"
-                        disable-pagination
-                        :hide-default-footer="true"
-                    >
-                        <template v-slot:item.actions="{ item }">
-                            <v-btn
-                                color="primary"
-                                fab
-                                x-small
-                                dark
-                                @click="addDiagnostic(item)"
+                        <v-col cols="12" sm="12" md="12" class="mt-n5">
+                            <v-data-table dense
+                                :headers="headers"
+                                :items="items"
+                                disable-sort
+                                :loading="loading"
+                                loading-text="Consultando pacientes..."
+                                class="mt-2 mb-1 elevation-2 rounded"
+                                disable-pagination
+                                :hide-default-footer="true"
                             >
-                                <v-icon>mdi-plus</v-icon>
-                            </v-btn>
-                        </template>
-                    </v-data-table
-                    >
-                    <v-row>
-                        <v-col cols="4" sm="3">
-                            <v-select
+                                <template v-slot:item.actions="{ item }">
+                                    <v-btn
+                                        color="primary"
+                                        fab
+                                        x-small
+                                        dark
+                                        @click="addDiagnostic(item)"
+                                    >
+                                        <v-icon>mdi-plus</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-data-table
+                            >
+                        </v-col>
+
+                        <v-col cols="12" sm="2" md="2">
+                            <v-select outlined dense
                                 v-model="pageSize"
                                 :items="pageSizes"
                                 label="Elementos por página"
@@ -71,9 +78,9 @@
                             ></v-select>
                         </v-col>
 
-                        <v-col cols="12" sm="9">
+                        <v-col cols="12" sm="10" md="10">
                             <v-pagination
-                                v-model="page"
+                                v-model="page" dense
                                 :length="totalPages"
                                 total-visible="7"
                                 next-icon="mdi-menu-right"
@@ -84,10 +91,10 @@
                         </v-col>
                     </v-row>
                 </v-card-text>
-                <v-card-actions>
+                <!-- <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
-                </v-card-actions>
+                </v-card-actions> -->
             </v-card>
         </v-dialog>
     </v-row>

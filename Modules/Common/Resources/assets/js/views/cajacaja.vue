@@ -1,5 +1,5 @@
 <template>
-    <CajaCaja class="pa-3" />
+    <CajaCaja />
 </template>
 
 <script>

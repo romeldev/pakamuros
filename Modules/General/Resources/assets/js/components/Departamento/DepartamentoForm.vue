@@ -20,7 +20,7 @@
             <v-row>
                 <v-col cols="4" sm="3" md="3">
                     <v-text-field
-                    dense
+                    dense clearable
                     outlined
                     type="number"
                     label="ID"
@@ -34,7 +34,7 @@
                 </v-col>
                 <v-col cols="8" sm="9" md="9">
                     <v-text-field
-                    dense
+                    dense clearable
                     outlined
                     type="text"
                     label="Descripción"
