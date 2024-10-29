@@ -31,7 +31,14 @@ export default {
             to: { name: "general.catalogo-servicios" },
             clave: "Servicios",
         },
-
+        {
+            icon: "mdi-bed",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Configuración Camas",
+            to: { name: "hospitalizacion.camas" },
+            clave: "CamasHospitalizacion",
+        },
         // General
         {
             icon: "mdi-table",
@@ -200,7 +207,7 @@ export default {
         },
         {
             icon: "mdi-codepen",
-            title: "Caja Caja",
+            title: "Caja Ajustes",
             to: { name: "common.cajacaja" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },

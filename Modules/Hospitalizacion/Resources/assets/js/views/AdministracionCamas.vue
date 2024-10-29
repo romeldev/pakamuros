@@ -3,7 +3,7 @@
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
                     <b class="mt-1">{{ title }}</b>
-                    <v-btn small icon color="primary" class="ml-3"
+                    <v-btn small icon color="primary" class="ml-1"
                         @click="registrar()"
                         v-if="can('CamasHospitalizacion', 'Agregar')"
                     >
@@ -47,7 +47,7 @@ export default {
     data: () => ({
         // Interfaz
         cargando: false,
-        title: 'Administración de CAMAS',
+        title: 'Configuración de CAMAS',
         icon: 'mdi-bed',
         // Propiedades compartidas
         tipoComportamiento: 'static',

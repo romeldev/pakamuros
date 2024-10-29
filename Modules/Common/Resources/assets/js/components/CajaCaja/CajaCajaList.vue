@@ -127,7 +127,7 @@ export default {
     data() {
         return {
             icon: 'mdi-codepen',
-            title: 'CAJA - CAJA',
+            title: 'CAJA AJUSTES',
             apiResource: '/common/cajacaja',
             loading: false,
 

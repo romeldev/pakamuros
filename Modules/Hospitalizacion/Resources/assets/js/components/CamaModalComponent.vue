@@ -237,7 +237,7 @@ export default {
         // Base URI
         baseURI: "/api/hospitalizacion/camas",
         icon: 'mdi-bed',
-        title: 'Administración de Camas',
+        title: 'Configuración de Camas',
         // Listas
         tipoServicioLista: [],
         servicioPropietarioLista: [],

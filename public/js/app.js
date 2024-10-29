@@ -92271,7 +92271,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-codepen',
-      title: 'Caja - Caja',
+      title: 'Caja - AJUSTES',
       apiResource: '/common/cajacaja',
       dialog: false,
       saving: false,
@@ -92461,7 +92461,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-codepen',
-      title: 'CAJA - CAJA',
+      title: 'CAJA AJUSTES',
       apiResource: '/common/cajacaja',
       loading: false,
       headers: [{
@@ -164967,7 +164967,7 @@ __webpack_require__.r(__webpack_exports__);
       // Base URI
       baseURI: "/api/hospitalizacion/camas",
       icon: 'mdi-bed',
-      title: 'Administración de Camas',
+      title: 'Configuración de Camas',
       // Listas
       tipoServicioLista: [],
       servicioPropietarioLista: [],
@@ -165894,7 +165894,7 @@ __webpack_require__.r(__webpack_exports__);
     return {
       // Interfaz
       cargando: false,
-      title: 'Administración de CAMAS',
+      title: 'Configuración de CAMAS',
       icon: 'mdi-bed',
       // Propiedades compartidas
       tipoComportamiento: 'static',
@@ -171103,76 +171103,76 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   mounted: function mounted() {
     this.headers = [{
       text: "N° Cuenta",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "id_atencion"
     }, {
-      text: "Tip.Ref.",
-      align: "start",
+      text: "Tipo Ref.",
+      align: "center",
       sortable: false,
       value: "TipoReferencia"
     }, {
-      text: "Estado.Impre.",
-      align: "start",
+      text: "Estado",
+      align: "center",
       sortable: false,
       value: "EstadoImpresion"
     }, {
-      text: "NroDoc.",
-      align: "start",
+      text: "N° Documento",
+      align: "center",
       sortable: false,
       value: "NroDocumento"
     }, {
       text: "H.C.",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "NroHistoriaClinica"
     }, {
-      text: "ApellidosNombres",
+      text: "Apellidos Nombres",
       align: "start",
       sortable: false,
       value: "ApellidosNombres"
     }, {
       text: "Sexo",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "Sexo"
     }, {
       text: "Edad",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "Edad"
     }, {
-      text: "F.C.Orden",
-      align: "start",
+      text: "F.C. Orden",
+      align: "center",
       sortable: false,
       value: "OlFechaCreacion"
     }, {
-      text: "F.C.Examen",
-      align: "start",
+      text: "F.C. Examen",
+      align: "center",
       sortable: false,
       value: "ExFechaCreacion"
     }, {
-      text: "TipoSeguro",
-      align: "start",
+      text: "Tipo Seguro",
+      align: "center",
       sortable: false,
       value: "TipoSeguro"
     }, {
       text: "Procedencia",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "DescripcionProcedencia"
     }, {
-      text: "TIP.SERVICIO",
-      align: "start",
+      text: "Tipo Servicio",
+      align: "center",
       sortable: false,
       value: "TIPO_SERVICIO"
     }, {
-      text: "Servicio",
-      align: "start",
+      text: "Consultorio",
+      align: "center",
       sortable: false,
       value: "DescripcionServicio"
     }, {
-      text: "Medico",
+      text: "P. de la Salud",
       align: "start",
       sortable: false,
       value: "DescripcionMedicoTratante"
@@ -171183,7 +171183,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       value: "examen"
     }, {
       text: "Area",
-      align: "start",
+      align: "center",
       sortable: false,
       value: "area_lab"
     }];
@@ -327324,7 +327324,7 @@ var render = function render() {
   }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", {
     staticClass: "mt-1"
   }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _vm.can("CamasHospitalizacion", "Agregar") ? _c("v-btn", {
-    staticClass: "ml-3",
+    staticClass: "ml-1",
     attrs: {
       small: "",
       icon: "",
@@ -334294,7 +334294,7 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("v-card", {
     attrs: {
-      elevation: "0"
+      outlined: ""
     }
   }, [_c("v-card-title", [_c("CDataFilter", {
     attrs: {
@@ -334328,7 +334328,6 @@ var render = function render() {
                 attrs: {
                   color: "#107D42",
                   small: "",
-                  fab: "",
                   dark: "",
                   loading: _vm.filters.busy
                 },
@@ -334337,7 +334336,7 @@ var render = function render() {
                     return _vm.print("excel");
                   }
                 }
-              }, "v-btn", attrs, false), on), [_c("v-icon", [_vm._v("mdi-microsoft-excel")])], 1)];
+              }, "v-btn", attrs, false), on), [_c("v-icon", [_vm._v("mdi-microsoft-excel")]), _vm._v("Exportar\n                            ")], 1)];
             }
           }])
         }, [_vm._v(" "), _c("span", [_vm._v("EXPORTAR EXCEL")])])], 1)];
@@ -633035,7 +633034,7 @@ __webpack_require__.r(__webpack_exports__);
       name: "emer.pacientes"
     },
     clave: "PacienteEmerg"
-  },
+  }
   // {
   //     icon: "mdi-file-document-outline",
   //     title: "Órdenes médicas",
@@ -633043,16 +633042,15 @@ __webpack_require__.r(__webpack_exports__);
   //     clave: "RecetasE",
   // },
 
-  {
-    icon: "mdi-bed",
-    // icon: "mdi-checkbox-blank-circle-outline",
-    // icon: "mdi-check-bold",
-    title: "Camas",
-    to: {
-      name: "hospitalizacion.camas"
-    },
-    clave: "CamasHospitalizacion"
-  }]
+  // {
+  //     icon: "mdi-bed",
+  //     // icon: "mdi-checkbox-blank-circle-outline",
+  //     // icon: "mdi-check-bold",
+  //     title: "Configuración Camas",
+  //     to: { name: "hospitalizacion.camas" },
+  //     clave: "CamasHospitalizacion",
+  // },
+  ]
 });
 
 /***/ }),
@@ -633690,6 +633688,15 @@ __webpack_require__.r(__webpack_exports__);
       name: "general.catalogo-servicios"
     },
     clave: "Servicios"
+  }, {
+    icon: "mdi-bed",
+    // icon: "mdi-checkbox-blank-circle-outline",
+    // icon: "mdi-check-bold",
+    title: "Configuración Camas",
+    to: {
+      name: "hospitalizacion.camas"
+    },
+    clave: "CamasHospitalizacion"
   },
   // General
   {
@@ -633883,7 +633890,7 @@ __webpack_require__.r(__webpack_exports__);
     clave: "Especialidades"
   }, {
     icon: "mdi-codepen",
-    title: "Caja Caja",
+    title: "Caja Ajustes",
     to: {
       name: "common.cajacaja"
     },
