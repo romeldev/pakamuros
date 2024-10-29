@@ -32,7 +32,7 @@ class BalanceHidrico extends ModelBase {
     protected $casts = [
         'IdAtencion' => 'integer',
         'Peso' => 'numeric',
-        //'Sc' => 'numeric',
+        'Sc' => 'numeric',
         'IdEstanciaHospitalaria' => 'integer',
         'IdUsuarioApertura' => 'integer',
         'IdUsuarioCierre' => 'integer',
@@ -72,7 +72,7 @@ class BalanceHidrico extends ModelBase {
 
     public static function calcularSc($peso){
 
-        return (($peso * 4) + 7)/($peso + 90);
+        return round((($peso * 4) + 7)/($peso + 90),2);
     }
 
     public function getParametroSumAttribute()
@@ -85,7 +85,6 @@ class BalanceHidrico extends ModelBase {
 
     public function saveData($request)
     {   
-
         $this->IdAtencion = $request->IdAtencion;
         $this->Peso = $request->Peso;
         if(!$this->IdBalanceHidrico){
@@ -95,8 +94,6 @@ class BalanceHidrico extends ModelBase {
             
             if($this->Atencion->Paciente->EsPediatrico) $this->Sc = self::calcularSc($this->Peso);
         }
-        
-        ;
         $this->save();
         return $this;
     }

@@ -1,5 +1,5 @@
 @php
-    $detalle = $balanceHidrico->ParametroSum;
+    $detalle = $bHidrico->ParametroSum;
 
     $parametro = function($idParametro, $turno = null) use ($detalle) {
         return $detalle->filter(function($item) use ($idParametro, $turno) {
@@ -56,11 +56,6 @@
 
         return $suma;
     };
-
-    /*function colorTurno($codigo){
-        $turno = $turnos->find($turno => $turno->Codigo == $codigo);
-        return $turno->Color;
-    }*/
 
 @endphp
 <tbody>
