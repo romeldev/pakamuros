@@ -83923,13 +83923,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.getMeta();
     this.headers = [{
       text: "N° Serie",
-      value: "NroSerie"
+      value: "NroSerie",
+      align: 'center'
     }, {
       text: "N° Documento",
-      value: "NroDocumento"
+      value: "NroDocumento",
+      align: 'center'
     }, {
       text: "Total",
-      value: "Total"
+      value: "Total",
+      align: 'center'
     }, {
       text: "Paciente",
       value: "RazonSocial"
@@ -83938,39 +83941,49 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       value: "razon_social_receptor"
     }, {
       text: "Turno",
-      value: "cajaTurno_text"
+      value: "cajaTurno_text",
+      align: 'center'
     }, {
       text: "Caja",
-      value: "caja_text"
+      value: "caja_text",
+      align: 'center'
     }, {
       text: "Cajero",
       value: "cajero_text"
     }, {
       text: "Forma Pago",
-      value: "formaPago_text"
+      value: "formaPago_text",
+      align: 'center'
     },
     // { text: "Paciente", value: "paciente_text" },
     {
       text: "N° Archivo",
-      value: "NroHistoriaClinica"
+      value: "NroHistoriaClinica",
+      align: 'center'
     }, {
       text: "N° Cuenta",
-      value: "IdCuentaAtencion"
+      value: "IdCuentaAtencion",
+      align: 'center'
     }, {
       text: "Fecha Emisión",
-      value: "FechaCobranza"
+      value: "FechaCobranza",
+      align: 'center'
     }, {
       text: "Estado",
-      value: "estadoComprobante_text"
+      value: "estadoComprobante_text",
+      align: 'center'
     }, {
       text: "Tipo",
-      value: "tipoOrden_text"
+      value: "tipoOrden_text",
+      align: 'center'
     }, {
       text: "Farmacia",
-      value: "farmacia_text"
+      value: "farmacia_text",
+      align: 'center'
     }, {
       text: "Acciones",
-      value: "actions"
+      value: "actions",
+      align: 'center'
     }];
   },
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_4__["mapActions"])({
@@ -223165,7 +223178,7 @@ var render = function render() {
       },
       expression: "showModal"
     }
-  }, [_c("v-card", [_c("v-fab-transition", [_c("v-btn", {
+  }, [_c("v-card", [_c("v-card-title", [_vm._v("\n            Imprimir Boleta Electrónica\n            "), _c("v-spacer"), _vm._v(" "), _c("v-fab-transition", [_c("v-btn", {
     attrs: {
       color: "error",
       fab: "",
@@ -223180,7 +223193,9 @@ var render = function render() {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_vm.url ? _c("Document", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  })], 1), _vm._v(" "), _c("v-card-text", [_vm.url ? _c("Document", {
     ref: "refDoc",
     attrs: {
       fmtUrl: "",
@@ -223223,9 +223238,7 @@ var render = function render() {
       },
       expression: "showModal"
     }
-  }, [_c("v-card", [_c("v-card-title", {
-    staticClass: "text-h5"
-  }, [_vm._v("\n            SERVICIOS\n            "), _c("div", {
+  }, [_c("v-card", [_c("v-card-title", [_c("h4", [_vm._v("SERVICIOS")]), _vm._v(" "), _c("div", {
     staticClass: "ml-2",
     attrs: {
       width: "8rem"
@@ -223271,27 +223284,21 @@ var render = function render() {
       "click:accept": _vm.handleConsultaFiliacion
     }
   })], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    staticStyle: {
-      right: "1px",
-      top: "1px"
-    },
     attrs: {
-      elevation: "0",
-      "x-small": "",
+      dark: "",
       fab: "",
-      absolute: "",
-      right: "",
+      "x-small": "",
       color: "error",
       title: "Cerrar"
     },
     on: {
       click: _vm.close
     }
-  }, [_c("v-icon", {
-    attrs: {
-      color: "white"
-    }
-  }, [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
+  }, [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
       md: "6"
@@ -405981,7 +405988,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.v-btn--fab.v-size--small.v-btn--absolute.v-btn--top[data-v-96b8c30c] {\r\n    top: 0px;\r\n    right: 0px;\n}\r\n", ""]);
+exports.push([module.i, "\n.v-btn--fab.v-size--small.v-btn--absolute.v-btn--top[data-v-96b8c30c] {\n    top: 0px;\n    right: 0px;\n}\n", ""]);
 
 // exports
 
@@ -406000,7 +406007,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.rm-inputline[data-v-43556e76] ::before,[data-v-43556e76]::after {\r\n    content: none !important;\n}\n.rm-inputline[data-v-43556e76] .v-input__slot::after {\r\n    content: none !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.rm-inputline[data-v-43556e76] ::before,[data-v-43556e76]::after {\n    content: none !important;\n}\n.rm-inputline[data-v-43556e76] .v-input__slot::after {\n    content: none !important;\n}\n", ""]);
 
 // exports
 
