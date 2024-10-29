@@ -356772,9 +356772,6 @@ var render = function render() {
       fn: function fn(_ref3) {
         var item = _ref3.item;
         return [_c("CDataActionsDial", {
-          attrs: {
-            hiddeWatch: ""
-          },
           on: {
             click: function click($event) {
               return _vm.triggerEvent($event, item);
@@ -356785,7 +356782,7 @@ var render = function render() {
             fn: function fn() {
               return [_c("v-btn", {
                 attrs: {
-                  disabled: _vm.hiddeWatch && _vm.can("C"),
+                  disabled: _vm.can("C"),
                   fab: "",
                   "x-small": "",
                   color: "primary",
