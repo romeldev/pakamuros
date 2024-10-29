@@ -268124,14 +268124,7 @@ var render = function render() {
       "items-per-page": _vm.itemsPerPage,
       "mobile-breakpoint": "0",
       density: "compact"
-    },
-    scopedSlots: _vm._u([{
-      key: "item.Paciente",
-      fn: function fn(_ref) {
-        var item = _ref.item;
-        return [_vm._v("\n                " + _vm._s(item.Paciente + " " + item.ApellidoMaterno + " " + item.PrimerNombre) + "\n            ")];
-      }
-    }], null, true)
+    }
   })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
     staticStyle: {
       width: "180px"

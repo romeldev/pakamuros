@@ -100,7 +100,7 @@ class ReporteCitasController extends Controller
            's.Nombre AS CONSULTORIO'
        ];
    
-       // Construcción de la consulta
+       // Construcción de la consulta8
        $query = DB::connection('sqlsrv_sigh')->table("Citas as c")
            ->select($columns)
            ->join('Medicos as m', 'c.IdMedico', '=', 'm.IdMedico')

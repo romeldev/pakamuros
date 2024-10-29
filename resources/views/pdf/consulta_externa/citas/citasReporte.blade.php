@@ -24,46 +24,48 @@
                 @foreach ($doctors as $doctor => $citations)
                  <table class="full-width mt-10 mb-10">
                      <tr>
-                         <td width="60%" class="border-bottom">
+                        <td width="60%" class="title-general text-center">
+                            <strong>REPORTE DE CITAS </strong>
+                        </td>
+                         {{-- <td width="60%" class="border-bottom">
                              <strong>CONSULTORIO: </strong>{{ $service }}
                          </td>
                          <td width="40%" class="border-bottom">
                              <strong>PROFESIONAL DE LA SALUD: </strong>{{ $doctor }}
-                         </td>
+                         </td> --}}
                      </tr>
                  </table>
                     <table class="full-width examen pb-2 border-box table-breaker">
                         <thead class="border-box">
                             <tr class="border-box">
-                                <th class="border-box" width="7%">H.Inicio</th>
-                                <th class="border-box" width="7%">N° H.C.</th>
+                                {{-- <th class="border-box" width="7%">H.Inicio</th> --}}
+                                <th class="border-box" width="7%">N° Historia Clínica</th>
+                                <th class="border-box" width="7%">N° Archivo</th>
                                 <th class="border-box" width="25%">Apell. y Nomb.</th>
-                                <th style="font-weight: bold;" width="7%">DNI/CE.</th>
-                                <th style="font-weight: bold;" width="5%">EDAD</th>
-                                <th class="border-box" width="8%">Teléfono</th>
-                                <th class="border-box" width="8%">F.Finan.</th>
-                                <th class="border-box" width="8%">N° Cuenta</th>
-                                <th class="border-box" width="5%">N°Referen.</th>
-                                <th class="border-box" width="20%">Referencia</th>
+                                <th class="border-box" width="8%">Fecha Cita</th>
+                                <th class="border-box" width="25%">Profesional de la Salud</th>
+                                <th class="border-box" width="8%">Fecha Atención</th>
+                                <th class="border-box" width="20%">Servicio</th>
+                                <th class="border-box" width="20%">Consultorio</th>
                             </tr>
                         </thead>
                         <tbody class="border-box">
                             @foreach ($citations as $hc)
                                 <tr class="border-box">
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->HoraInicio }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->NroHistoriaClinica }}</td>
-                                    <td class="border-box" style="font-size: 10px;">
-                                        {{ $hc->ApellidoPaterno . ' ' . $hc->ApellidoMaterno . ' ' . $hc->PrimerNombre . ' ' . $hc->SegundoNombre }}
-                                    </td>
+                                    {{-- <td class="border-box" style="font-size: 10px;">{{ $hc->HoraInicio }}</td> --}}
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->NroDocumento }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Edad }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Telefono }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->FuenteFinanciamiento }}
+                                    <td class="border-box" style="font-size: 10px;">{{ $hc->NroHistoriaClinica }}</td>
+                                    <td class="border-box" style="font-size: 10px;"> {{$hc->Paciente}}
+                                        {{-- {{ $hc->ApellidoPaterno . ' ' . $hc->ApellidoMaterno . ' ' . $hc->PrimerNombre . ' ' . $hc->SegundoNombre }} --}}
                                     </td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->IdCuentaAtencion }}
+                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Fecha_Atencion }}</td>
+                                    <td class="border-box" style="font-size: 10px;"> {{$hc->NOMBRE_MEDICO}}
+                                        {{-- {{ $hc->ApellidoPaterno . ' ' . $hc->ApellidoMaterno . ' ' . $hc->Nombres}} --}}
                                     </td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->NroReferencia }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Referencia }}</td>
+                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Fecha_Atencion }}</td>
+                                    <td class="border-box" style="font-size: 10px;">{{ $hc->ESPECIALIDAD }}</td>
+                                    <td class="border-box" style="font-size: 10px;">{{ $hc->CONSULTORIO }}</td>
+
                                 </tr>
                             @endforeach
                         </tbody>

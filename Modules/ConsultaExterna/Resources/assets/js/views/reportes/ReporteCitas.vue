@@ -97,9 +97,9 @@
             <v-data-table :headers="headers" :items="records" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
-                <template v-slot:[`item.Paciente`]="{ item }">
+                <!-- <template v-slot:[`item.Paciente`]="{ item }">
                     {{ item.Paciente + ' ' + item.ApellidoMaterno + ' ' + item.PrimerNombre }}
-                </template>
+                </template> -->
             </v-data-table>
         </v-card-text>
         <v-card-actions>
@@ -247,6 +247,7 @@ export default {
                 align: "center",
                 sortable: false,
                 value: "Paciente",
+               
             },
             {
                 text: "Fecha Cita",
