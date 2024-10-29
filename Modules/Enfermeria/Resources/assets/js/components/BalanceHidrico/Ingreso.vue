@@ -658,9 +658,6 @@ export default {
             }
         },
 
-        cancel() {
-        },
-
         poblarDatos(data) {
             data.forEach(item => {
                 this.$set(this.form[item.Codigo], item.Turno, parseFloat(item.Total));

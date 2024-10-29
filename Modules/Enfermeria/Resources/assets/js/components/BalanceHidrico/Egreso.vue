@@ -664,9 +664,6 @@ export default {
             }
         },
 
-        cancel() {
-        },
-
         poblarDatos(data) {
 
             data.forEach(item => {
