@@ -19,6 +19,8 @@ class KardexSeguimiento extends ModelBase {
         'Dieta',
         'FechaApertura',
         'FechaCierre',
+        'FechaHoraValidacion',
+        'IdEmpleadoResponsable',
     ];
 
     protected $casts = [
@@ -28,6 +30,8 @@ class KardexSeguimiento extends ModelBase {
         'FechaApertura' => 'datetime',
         'FechaCierre' => 'datetime',
         'FechaRegistro' => 'datetime',
+        'FechaHoraValidacion' => 'datetime',
+        'IdEmpleadoResponsable' => 'integer',
     ];
 
     public function kardex()

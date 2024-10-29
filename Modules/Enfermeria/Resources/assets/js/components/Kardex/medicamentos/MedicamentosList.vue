@@ -152,7 +152,7 @@ export default {
             this.$emit('click:row', this.IdMedicamento);
         },
         setColorRow(item) {
-            return (item.IdMedicamento === this.IdMedicamento) ? 'background-color: #fde9ef!important' : '';
+            return (item.IdMedicamento === this.IdMedicamento) ? 'background-color: #fde9ef!important;cursor: pointer;' : 'cursor: pointer';
         },
         calHeight() {
             let height = (window.innerHeight / 2) - 200;
@@ -254,6 +254,11 @@ export default {
 </script>
 
 <style scoped>
+tr:hover {
+    cursor: pointer !important;
+    background-color: #fdf7ec;
+}
+
 .rm-inputline {
     background-color: #fde9ef;
 }

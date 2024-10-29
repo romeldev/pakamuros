@@ -111,7 +111,7 @@ export default {
             this.$emit('click:row', this.IdSolucion);
         },
         setColorRow(item) {
-            return (item.IdSolucion === this.IdSolucion) ? 'background-color: #fde9ef!important' : '';
+            return (item.IdSolucion === this.IdSolucion) ? 'background-color: #fde9ef!important;cursor: pointer' : 'cursor: pointer';
         },
         calHeight() {
             let height = (window.innerHeight / 2) - 200;
@@ -121,5 +121,9 @@ export default {
 
 }
 </script>
-
-<style></style>
+<style scoped>
+tr:hover {
+    cursor: pointer;
+    background-color: #fdf7ec;
+}
+</style>
