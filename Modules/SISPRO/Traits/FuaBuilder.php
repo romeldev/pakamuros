@@ -337,12 +337,14 @@ trait FuaBuilder
     public function calCodigoPres()
     {
         if ($this->Atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
-            // dd($this->ServicioIngreso->CodigoPrestacional->toArray());
-            return $this->Atencion->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
+            // dd($this->ServicioIngreso->CodigoPrestacional->toArray());            
+            //return $this->Atencion->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
+            return $this->Atencion->ServicioIngreso->CodigoPrestacionalFua;
         }
 
         if ($this->Atencion->IdTipoServicio == TipoServicio::EMERGENCIA) {
-            return $this->Atencion->ServicioEgreso->CodigoPrestacional->FuaCodigoPrestacion;
+            //return $this->Atencion->ServicioEgreso->CodigoPrestacional->FuaCodigoPrestacion;
+            return $this->Atencion->ServicioIngreso->CodigoPrestacionalFua;
         }
 
         if ($this->Atencion->IdTipoServicio == TipoServicio::HOSPITALIZACION) {

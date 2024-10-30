@@ -238,13 +238,13 @@
                             ></v-text-field>
                         </v-col>
                         <v-col  cols="12" md="4" >
-                          <CBuscadorEmpleado @selected="selected"
+                          <BuscadorEmpleado @selected="selected"
                                               label="Responsable de Transporte"
                                               opcional="T"
                                               :empleado="empleadosTransporte" />
                         </v-col>
                         <v-col  cols="12" md="4" >
-                          <CBuscadorEmpleado @selected="selected"
+                          <BuscadorEmpleado @selected="selected"
                                               label="Responsable de Recepción"
                                               opcional="R"
                                               :empleado="empleadosRecepcion" />
@@ -297,8 +297,13 @@
 <script>
 import CBuscadorEmpleado from '../../../../../../../resources/js/components/common/CBuscadorEmpleado.vue';
 import { mapActions } from "vuex";
+import BuscadorEmpleado from "./BuscadorEmpleado.vue";
 
 export default {
+  components:{
+    BuscadorEmpleado
+  },
+
   data() {
     return {
       ApiFilter : { // url de acuerdo al IdMotivo

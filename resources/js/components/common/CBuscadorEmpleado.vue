@@ -23,7 +23,7 @@ export default {
     props:{
         label: { type: String, default: '' },
         opcional: { type: String, default: '' },
-        empleado: { type: Array, default: []}
+        empleado: { type: Array, default: []},
     },
 
     data() {
@@ -33,25 +33,6 @@ export default {
             loading: false,
         }
     },
-
-    mounted(){
-        this.empleados = this.empleado;
-        this.empleadoId = this.empleado.length > 0 ? this.empleado[0].value : null;
-    },
-
-    computed:{
-        empledosUpdate(){
-            return this.empleado
-        }
-    },
-
-    watch: {
-        empledosUpdate(newData) {
-            this.empleados = newData;
-            this.empleadoId = newData.length > 0 ? newData[0].value : null;
-        }
-    },
-
 
     methods: {
 
@@ -68,7 +49,7 @@ export default {
                     this.loading = false
                 }
             }
-  
+
         },
 
         empleadoChange(){
@@ -76,8 +57,26 @@ export default {
                 this.empleados = []
             }
             this.$emit('selected',this.empleadoId, this.opcional)
-            
+
         },
+
+        async findById(IdEmpleado){
+            try {
+                    this.loading = true
+                    const params = {
+                        data: IdEmpleado,
+                        type: 'ID'
+                    };
+                    const {data} = await axios.get('/buscar/empleado',{params})
+                    this.empleados = data
+                    this.empleadoId = data[0].value
+
+            } catch (error) {
+                    this.$toast("error", error.message);
+            } finally {
+                    this.loading = false
+            }
+        }
 
     }
 }

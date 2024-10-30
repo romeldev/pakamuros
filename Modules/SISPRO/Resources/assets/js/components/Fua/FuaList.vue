@@ -3,10 +3,7 @@
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-1"
-                @click="clickCrud()"
-                v-if="$canItem('Fuas', 'Agregar')"
-            >
+            <v-btn small icon color="primary" class="ml-1" @click="clickCrud()" v-if="$canItem('Fuas', 'Agregar')">
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
             <v-spacer></v-spacer>
@@ -15,68 +12,37 @@
             </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text >
+        <v-card-text>
             <v-row dense>
                 <!-- Desde -->
                 <v-col cols="6" sm="4" md="4">
-                    <v-text-field dense outlined clearable
-                        type="date"
-                        label="Desde"
-                        v-model="form.FechaInicio"
-                        hide-details="auto"
-                        :error="form.errors.has('FechaInicio')"
-                        :error-messages="form.errors.get('FechaInicio')"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
+                    <v-text-field dense outlined clearable type="date" label="Desde" v-model="form.FechaInicio"
+                        hide-details="auto" :error="form.errors.has('FechaInicio')"
+                        :error-messages="form.errors.get('FechaInicio')" @keyup.enter="getData()"></v-text-field>
                 </v-col>
                 <!-- IdServicio -->
                 <v-col cols="6" sm="4" md="4">
-                    <v-text-field dense outlined clearable
-                        type="date"
-                        label="Hasta"
-                        v-model="form.FechaFin"
-                        hide-details="auto"
-                        :error="form.errors.has('FechaFin')"
-                        :error-messages="form.errors.get('FechaFin')"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
+                    <v-text-field dense outlined clearable type="date" label="Hasta" v-model="form.FechaFin"
+                        hide-details="auto" :error="form.errors.has('FechaFin')"
+                        :error-messages="form.errors.get('FechaFin')" @keyup.enter="getData()"></v-text-field>
                 </v-col>
 
                 <!-- Estado -->
                 <v-col cols="12" sm="4" md="4">
-                    <v-select dense outlined multiple
-                        :items="fuaEstados"
-                        label="Estado"
-                        v-model="form.Estado"
-                        hide-details="auto"
-                        :error="form.errors.has('Estado')"
-                        :error-messages="form.errors.get('Estado')"
-                        @keyup.enter="getData()"
-                    ></v-select>
+                    <v-select dense outlined multiple :items="meta.fuaEstados" label="Estado" v-model="form.Estado"
+                        hide-details="auto" :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')" @keyup.enter="getData()"></v-select>
                 </v-col>
 
                 <v-col cols="12" sm="6" md="6">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Buscar filtro"
-                        v-model="form.BuscarTexto"
-                        hide-details="auto"
-                        :error="form.errors.has('BuscarTexto')"
-                        :error-messages="form.errors.get('BuscarTexto')"
-                        @keyup.enter="getData()"
-                        class="input-prepend"
-                    >
+                    <v-text-field dense outlined type="search" placeholder="Buscar filtro" v-model="form.BuscarTexto"
+                        hide-details="auto" :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')" @keyup.enter="getData()" class="input-prepend">
                         <template #prepend>
                             <div style="width: 150px;">
-                                <v-select dense outlined
-                                    :items="filtros"
-                                    placeholder="Filtro"
-                                    v-model="form.BuscarPor"
-                                    hide-details="auto"
-                                    :error="form.errors.has('BuscarPor')"
-                                    :error-messages="form.errors.get('BuscarPor')"
-                                    @search="getData()"
-                                ></v-select>
+                                <v-select dense outlined :items="filtros" placeholder="Filtro" v-model="form.BuscarPor"
+                                    hide-details="auto" :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')" @search="getData()"></v-select>
                             </div>
                         </template>
                     </v-text-field>
@@ -85,131 +51,108 @@
 
                 <!-- FormatoManual -->
                 <v-col cols="6" sm="4" md="2">
-                    <v-checkbox dense outlined
-                        true-value="1"
-                        false-value="0"
-                        label="Formato Manual"
-                        v-model="form.FormatoManual"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-checkbox>
+                    <v-checkbox dense outlined true-value="1" false-value="0" label="Formato Manual"
+                        v-model="form.FormatoManual" hide-details="auto" @change="getData()"></v-checkbox>
                 </v-col>
                 <v-col cols="2" md="2" sm="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
-                <v-col cols="12" class="mb-2 mt-2">
-                    <v-data-table dense
-                        :headers="headers"
-                        :items="items"
-                        disable-sort
-                        disable-filtering
-                        disable-pagination
-                        hide-default-footer
-                        :loading="loading"
-                        class="elevation-2 rounded"
-                    >
-                        <template v-slot:[`item.FechaAtencion`]="{ item }" >
-                            {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
-                        </template>
-                        <template v-slot:[`item.FechaRegistro`]="{ item }" >
-                            {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
-                        </template>
-
-                        <template v-slot:[`item.Estado`]="{ item }" >
-                            <v-chip x-small dark
-                                :color="item.Estado.Color"
-                            >{{item.Estado.Descripcion}}</v-chip>
-                        </template>
-
-                        <template v-slot:[`item.actions`]="{ item, index }" >
-                            <v-menu offset-y>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small
-                                        v-bind="attrs"
-                                        v-on="on"
-                                        :loading="synchronizing.includes(item.IdFua)"
-                                    >
-                                        <v-icon samll color="primary">mdi-update</v-icon>
-                                    </v-btn>
-                                </template>
-                                <v-list dense class="py-0">
-                                    <v-list-item @click="onSyncFua(item.IdFua, 'diagnosticos')">
-                                        <v-list-item-title>
-                                            Diágnosticos
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="onSyncFua(item.IdFua, 'farmacia')">
-                                        <v-list-item-title>
-                                            Farmacia
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="onSyncFua(item.IdFua, 'procedimientos')">
-                                        <v-list-item-title>
-                                            Procedimientos
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
-
-                            <v-menu offset-y v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small
-                                        v-bind="attrs"
-                                        v-on="on"
-                                    >
-                                        <v-icon small>mdi-cog</v-icon>
-                                    </v-btn>
-                                </template>
-                                <v-list dense>
-                                    <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
-                                        <v-list-item-title class="warning--text">
-                                            <v-icon small class="warning--text" left>mdi-file</v-icon>
-                                            Reporte
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Fuas', 'Consultar')">
-                                        <v-list-item-title>
-                                            <v-icon small left>mdi-eye</v-icon>
-                                            Ver
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Fuas', 'Modificar')">
-                                        <v-list-item-title class="success--text">
-                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                            Editar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Fuas', 'Eliminar')">
-                                        <v-list-item-title class="error--text">
-                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                            Eliminar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
-
-                        </template>
-                    </v-data-table>
+                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
+                    <v-select dense outlined clearable :items="meta.mServicios" label="Servicio"
+                        v-model="form.IdServicio" hide-details="auto" :error="form.errors.has('ServicioId')"
+                        :error-messages="form.errors.get('ServicioId')" @change="getData()"></v-select>
                 </v-col>
-                <v-col cols="12" sm="2" md="2">
-                    <v-select dense outlined
-                        v-model="itemsPerPage"
-                        :items="[10, 25, 50, 100]"
-                        label="Ítems por página"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="10" md="10">
-                    <v-pagination
-                        v-model="page"
-                        :length="pageCount"
-                        total-visible="7"
-                        @input="getData(false)"
-                    ></v-pagination>
+
+                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
+                    <CBuscadorEmpleado @selected="selected" :label="'Digitador'" />
                 </v-col>
 
             </v-row>
+            <v-data-table dense :headers="headers" :items="items" disable-sort disable-filtering disable-pagination
+                hide-default-footer :loading="loading">
+                <template v-slot:[`item.FechaAtencion`]="{ item }">
+                    {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+                <template v-slot:[`item.FechaRegistro`]="{ item }">
+                    {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template v-slot:[`item.Estado`]="{ item }">
+                    <v-chip x-small dark :color="item.Estado.Color">{{ item.Estado.Descripcion }}</v-chip>
+                </template>
+
+                <template v-slot:[`item.actions`]="{ item, index }">
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small v-bind="attrs" v-on="on" :loading="synchronizing.includes(item.IdFua)">
+                                <v-icon samll color="primary">mdi-update</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense class="py-0">
+                            <v-list-item @click="onSyncFua(item.IdFua, 'diagnosticos')">
+                                <v-list-item-title>
+                                    Diágnosticos
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="onSyncFua(item.IdFua, 'farmacia')">
+                                <v-list-item-title>
+                                    Farmacia
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="onSyncFua(item.IdFua, 'procedimientos')">
+                                <v-list-item-title>
+                                    Procedimientos
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+
+                    <v-menu offset-y
+                        v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small v-bind="attrs" v-on="on">
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense>
+                            <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
+                                <v-list-item-title class="warning--text">
+                                    <v-icon small class="warning--text" left>mdi-file</v-icon>
+                                    Reporte
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('show', item, index)" v-if="$canItem('Fuas', 'Consultar')">
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index)" v-if="$canItem('Fuas', 'Modificar')">
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index)" v-if="$canItem('Fuas', 'Eliminar')">
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+
+                </template>
+            </v-data-table>
+            <v-col cols="12" sm="2" md="2">
+                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Ítems por página"
+                    hide-details="auto" @change="getData()"></v-select>
+            </v-col>
+            <v-col cols="12" sm="10" md="10">
+                <v-pagination v-model="page" :length="pageCount" total-visible="7"
+                    @input="getData(false)"></v-pagination>
+            </v-col>
+
 
         </v-card-text>
         <!-- <v-card-actions>
@@ -258,6 +201,8 @@ export default {
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 Estado: null,
                 FormatoManual: 0,
+                IdServicio: null,
+                IdDigitador: null
             }),
 
             headers: [
@@ -293,23 +238,31 @@ export default {
                 { text: 'ID', value: 'IdFua' },
             ],
 
-            fuaEstados: [
+            /*fuaEstados: [
                 { text: 'ABIERTO', value: 1 },
                 { text: 'CERRADO', value: 2 },
                 { text: 'EMPAQUETADO', value: 3 },
                 { text: 'ENVIADO', value: 4 },
                 { text: 'OBSERVADO', value: 5 },
-            ],
+            ],*/
+
+            loadingMeta: false,
+            meta: {
+                mServicios: [],
+                fuaEstados: [],
+            }
+
         }
     },
 
     mounted() {
 
 
-        if(this.$route.query.IdCuenta) {
+        if (this.$route.query.IdCuenta) {
             this.form.IdCuenta = this.$route.query.IdCuenta
         }
         this.getData()
+        this.getMeta()
     },
 
     methods: {
@@ -318,27 +271,27 @@ export default {
             // const url = 'https://drive.google.com/file/d/1raqowscK4SmUAWBuYQrMdL2TSUQfgM9X/view'
             const url = 'https://drive.google.com/file/d/1raqowscK4SmUAWBuYQrMdL2TSUQfgM9X/preview'
 
-            this.$refs.IframeVideo.open({ url: url, title: 'Actualizar despacho de farmacia'});
+            this.$refs.IframeVideo.open({ url: url, title: 'Actualizar despacho de farmacia' });
         },
 
-        clickCrud(action='create', item=null, index=null) {
+        clickCrud(action = 'create', item = null, index = null) {
             this.$emit('click:crud', { action, item, index })
         },
 
-        updateItem({ action, item }){
-            if(action=='create'){
+        updateItem({ action, item }) {
+            if (action == 'create') {
                 this.items.unshift(item)
-            } else if(action=='delete'){
+            } else if (action == 'delete') {
                 const index = this.items.findIndex(x => x.IdFua == item.IdFua)
                 this.items.splice(index, 1)
-            } else if(action=='edit'){
+            } else if (action == 'edit') {
                 const index = this.items.findIndex(x => x.IdFua == item.IdFua)
                 this.items.splice(index, 1, item)
             }
         },
 
-        async getData(resetPage=true) {
-            if(resetPage) this.page = 1
+        async getData(resetPage = true) {
+            if (resetPage) this.page = 1
             try {
                 this.loading = true
                 const params = {
@@ -346,9 +299,9 @@ export default {
                     itemsPerPage: this.itemsPerPage,
                     page: this.page,
                 }
-                const {data} = await this.form.get(`${this.apiResource}`, {params})
+                const { data } = await this.form.get(`${this.apiResource}`, { params })
                 this.items = data.data
-                this.pageCount = data.data.length==0? 0: data.meta.last_page
+                this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page
                 this.loading = true
             } catch (error) {
                 console.log(error)
@@ -362,27 +315,27 @@ export default {
             try {
                 this.synchronizing.push(IdFua)
                 const params = { Context }
-                const {data} = await this.form.get(`${this.apiResource}/${IdFua}/sync`, {params})
+                const { data } = await this.form.get(`${this.apiResource}/${IdFua}/sync`, { params })
 
 
-                if(Context=='farmacia'){
-                    if(data.success) {
+                if (Context == 'farmacia') {
+                    if (data.success) {
                         this.$toast('success', 'Medicamentos sincronizados correctamente')
                     } else {
                         this.$toast('error', 'Error al sincronizar medicamentos')
                     }
                 }
 
-                if(Context=='procedimientos'){
-                    if(data.success) {
+                if (Context == 'procedimientos') {
+                    if (data.success) {
                         this.$toast('success', 'Procedimientos sincronizados correctamente')
                     } else {
                         this.$toast('error', 'Error al sincronizar procedimientos')
                     }
                 }
 
-                if(Context=='diagnosticos'){
-                    if(data.success) {
+                if (Context == 'diagnosticos') {
+                    if (data.success) {
                         this.$toast('success', 'Diagnósticos sincronizados correctamente')
                     } else {
                         this.$toast('error', 'Error al sincronizar diagnósticos')
@@ -399,14 +352,33 @@ export default {
         },
 
         generaReporte(item) {
-            window.open(`/sis/fuas/${item.IdFua}/pdf`,'_blank');
+            window.open(`/sis/fuas/${item.IdFua}/pdf`, '_blank');
         },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = { service: "getMetaFuaList" };
+                const { data } = await this.form.get("/sis/common", { params });
+                this.meta = data;
+                this.loadedMeta = true;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
+
+        selected(IdEmpleado) {
+            this.form.IdDigitador = IdEmpleado
+            this.getData()
+        }
     }
 }
 </script>
 
 <style scoped>
-    .input-prepend >>> .v-input__prepend-outer {
-        margin-top: 0px !important;
-    }
+.input-prepend>>>.v-input__prepend-outer {
+    margin-top: 0px !important;
+}
 </style>
