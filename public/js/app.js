@@ -221363,11 +221363,7 @@ var render = function render() {
       left: ""
     }
   }, [_vm._v("mdi-timeline")]), _vm._v(" Historial\n                    ")], 1)], 1) : _vm.tab === 1 ? _c("v-card-text", [_vm._v("\n                    Contenido de Pestaña 2\n                ")]) : _c("v-card-text", [_vm._v("\n                    Contenido de Pestaña 3\n                ")])], 1)], 1), _vm._v(" "), _c("VisorHistory", {
-    ref: "visorHistory",
-    attrs: {
-      IdEvolucion: _vm.IdEvolucion,
-      evoluciones: _vm.evoluciones
-    }
+    ref: "visorHistory"
   })], 1)], 1);
 };
 var staticRenderFns = [];

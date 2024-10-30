@@ -38,7 +38,7 @@
                     </v-card-text>
                 </v-tab-item>
             </v-tabs-items>
-            <VisorHistory :IdEvolucion="IdEvolucion" :evoluciones="evoluciones" ref="visorHistory" />
+            <VisorHistory  ref="visorHistory" />
 
         </v-card>
     </v-dialog>
