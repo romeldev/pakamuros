@@ -1,11 +1,5 @@
 <template>
-    <v-dialog
-        v-model="dialog"
-        scrollable
-        width="900"
-        persistent
-        :fullscreen="$vuetify.breakpoint.smAndDown"
-    >
+    <v-dialog v-model="dialog" scrollable width="900" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
@@ -28,47 +22,13 @@
             <v-tabs-items v-model="tab">
                 <v-tab-item>
                     <v-card-text v-if="tab === 0">
-                        Contenido de Pestaña 1
-                        <v-col cols="12" md="6">
-                            <v-card outlined>
-                                <v-card-subtitle class="d-flex py-2">
-                                    <v-icon left>mdi-history</v-icon>
-                                    HISTORIAL
-                                </v-card-subtitle>
-                                <v-divider class="ma-0"></v-divider>
-                                <v-card-text class="pa-0">
-                                    <v-timeline align-top dense>
-                                        <v-timeline-item
-                                            v-for="(evolucion, key) in evoluciones" :key="key"
-                                            :color="evolucion.IdEvolucion==form.IdEvolucion? 'purple lighten-3': 'teal lighten-3'"
-                                            small
-                                        >
-                                            <v-row class="pt-1">
-                                                <v-col cols="12" sm="3">
-                                                    <strong>
-                                                        {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}
-                                                    </strong>
-                                                </v-col>
-                                                <v-col cols="12" sm="9">
-                                                    <strong>{{ evolucion.Medico }}</strong>
-                                                    <v-chip small dark
-                                                        color="purple lighten-3"
-                                                        v-if="evolucion.IdEvolucion==IdEvolucion"
-                                                    >actual</v-chip>
-                                                    <ol>
-                                                        <li
-                                                            v-for="(item, key) in evolucion.Prescripcion" :key="key"
-                                                            v-html="item.text"
-                                                        ></li>
-                                                    </ol>
-                                                </v-col>
-                                            </v-row>
-                                        </v-timeline-item>
-                                    </v-timeline>
-                                </v-card-text>
-                            </v-card>
-                        </v-col>
-                     
+                   
+                        <v-btn rounded class="ml-3 info" x-small @click="$refs.visorHistory.open()"
+                            >
+                            <!--v-if="existeHistorial"-->
+                            <v-icon small left>mdi-timeline</v-icon> Historial
+                        </v-btn>
+
                     </v-card-text>
                     <v-card-text v-else-if="tab === 1">
                         Contenido de Pestaña 2
@@ -78,6 +38,8 @@
                     </v-card-text>
                 </v-tab-item>
             </v-tabs-items>
+            <VisorHistory :IdEvolucion="IdEvolucion" :evoluciones="evoluciones" ref="visorHistory" />
+
         </v-card>
     </v-dialog>
 </template>
@@ -85,17 +47,22 @@
 
 <script>
 import { mapState } from 'vuex'
+import VisorHistory from './VisorHistory.vue'
 
 export default {
     data() {
         return {
             icon: 'mdi-history',
-            title: 'HISTORIAL ',
+            title: 'VISOR DE HISTORIAS CLÍNICAS ',
             apiResource: '/externa/atenciones',
             loading: false,
             dialog: false,
             tab: 0, // Inicia en la primera pestaña
             tabs: ['Resumen', 'Atenciones', 'Pestaña 3'],
+
+            components: {
+                VisorHistory
+            },
 
             headers: [
                 { text: '', value: 'actions', width: 60, align: 'center' },
