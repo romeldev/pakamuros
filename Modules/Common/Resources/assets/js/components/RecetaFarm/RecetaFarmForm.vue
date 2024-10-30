@@ -32,6 +32,7 @@
                     class="mt-2 ml-4"
                     v-model="form.RecetaInterna"
                     label="Receta Interna"
+                    :disabled="readonly"
                 ></v-switch>
                 
                 <v-spacer></v-spacer>

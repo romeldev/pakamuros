@@ -33,6 +33,7 @@
                         <v-list-item-title>
                             {{`${item.Codigo} - ${item.Fecha}` }}
                             <v-badge
+                                class="mr-3"
                                 overlap
                                 color="green"
                                 :content="item.Count.Medicamento"
@@ -42,7 +43,7 @@
                             <v-chip
                                 v-if="item.RecetaInterna"
                                 x-small
-                                class="m-0 ml-3"
+                                class="m-0"
                                 color="orange"
                                 outlined
                                 >
