@@ -448,6 +448,8 @@ export default {
             this.citas = []
         }
     }
+
+    // comentario cita cupos
 }
 </script>
 
