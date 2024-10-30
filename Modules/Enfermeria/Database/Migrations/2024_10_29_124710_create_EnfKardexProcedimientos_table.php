@@ -14,10 +14,11 @@ class CreateEnfKardexProcedimientosTable extends Migration
     public function up()
     {
         Schema::create('EnfKardexProcedimientos', function (Blueprint $table) {
-            $table->id('IdProcedimientoAdministracion');
+            $table->id('IdProcedimiento');
             $table->foreignId('IdSeguimiento')->references('IdSeguimiento')->on('EnfKardexSeguimientos');
             $table->unsignedBigInteger('IdReceta')->nullable();
-            $table->unsignedBigInteger('IdProcedimiento');
+            $table->unsignedBigInteger('IdPuntoCarga')->nullable();
+            $table->unsignedBigInteger('IdProducto');
             $table->foreignId('IdTurno')->references('Id')->on('enfTurnos');
             $table->foreignId('IdEstado')->references('IdEstado')->on('EnfKardexEstadosEjecucion');
             $table->dateTime('FechaHoraEjecucion')->useCurrent();

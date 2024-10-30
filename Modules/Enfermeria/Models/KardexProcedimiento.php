@@ -7,13 +7,15 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 
 class KardexProcedimiento extends ModelBase
 {
-    protected $table = "EnfKardexMedicamentoAdministracion";
-    protected $primaryKey = "IdMedicamentoAdministracion";
+    protected $table = "EnfKardexProcedimientos";
+    protected $primaryKey = "IdProcedimiento";
     public $timestamps = false;
 
     protected $fillable = [
-        'IdMedicamento',
         'IdSeguimiento',
+        'IdReceta',
+        'IdPuntoCarga',
+        'IdProducto',
         'IdTurno',
         'IdEstado',
         "FechaHoraEjecucion",
@@ -21,18 +23,15 @@ class KardexProcedimiento extends ModelBase
     ];
 
     protected $casts = [
-        'IdMedicamento' => 'integer',
         'IdSeguimiento' => 'integer',
+        'IdReceta' => 'integer',
+        'IdPuntoCarga' => 'integer',
+        'IdProducto' => 'integer',
         'IdTurno' => 'integer',
         'IdEstado' => 'integer',
         "FechaHoraEjecucion" => "datetime",
         "FechaHoraRegistro" => "datetime",
     ];
-
-    public function medicamento()
-    {
-        return $this->belongsTo(KardexMedicamento::class, 'IdMedicamento')->withDefault();
-    }
 
     public function insumo(){
         return $this->hasOneThrough(CatalogoBienInsumo::class, KardexMedicamento::class, 'IdMedicamento', 'IdProducto', 'IdMedicamento', 'IdInsumo');
