@@ -423,7 +423,7 @@
                                                 <v-radio-group class="mt-2 custom-label"
                                                     outlined 
                                                     hide-details="auto"
-                                                    v-model="form.IntraExtraMural"
+                                                    v-model="form.IntraExtraMural" 
                                                     column
                                                     :error="form.errors.has('IntraExtraMural')"
                                                     :error-messages="form.errors.get('IntraExtraMural')"
@@ -1433,6 +1433,7 @@ export default {
         OrdenExterna(){
             if(this.form.OrdenExterna) this.form.IdRecetaV = ''
         }
+        // comentario prueba
     }
 }
 </script>
