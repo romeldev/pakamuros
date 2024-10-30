@@ -33,11 +33,19 @@
 
                     <v-spacer></v-spacer>
 
+                    <Visor ref="Visor" />
+                    <v-btn class="mr-2" rounded small @click="$refs.Visor.open()" depressed>
+                        <v-icon left>mdi-eye</v-icon>
+                        Visor
+                    </v-btn>
+                  
+
                     <Historial ref="Historial" />
-                    <v-btn rounded small @click="$refs.Historial.open()" depressed>
+                    <v-btn class="mr-2" rounded small @click="$refs.Historial.open()" depressed>
                         <v-icon left>mdi-history</v-icon>
                         Historial
                     </v-btn>
+                  
                 </v-col>
             </v-row>
         </v-card-subtitle>
@@ -86,12 +94,14 @@ import { mapState } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import TriajeCe from './TriajeCe.vue'
 import Historial from './../Consulta/Historial.vue'
+import Visor from './../Consulta/Visor.vue'
 
 export default {
     components: {
         InfoLine,
         TriajeCe,
         Historial,
+        Visor,
     },
     data() {
         return {
