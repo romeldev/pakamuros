@@ -1,7 +1,7 @@
 
 
 <template>
-    <EstadoComprobante/>
+    <EstadoComprobante class="ma-3" />
 </template>
 
 <script>

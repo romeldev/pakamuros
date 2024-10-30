@@ -170,17 +170,17 @@ class SolicitadoController extends Controller
         $query->when($request['BuscarPor'] == 'NumeroHistoria' && !empty($request['BuscarTexto']), function($query) use ($request) {
             $query->where('p.NroDocumento', $request['BuscarTexto']);
         });
-
+    
         $query->when($request['BuscarPor'] == 'NumeroArchivo' && !empty($request['BuscarTexto']), function($query) use ($request) {
                 $query->where('p.NroHistoriaClinica', $request['BuscarTexto']);
-
+        
         });
         $query->when($request['BuscarPor'] == 'ApellidosNombres' && !empty($request['BuscarTexto']), function($query) use ($request) {
             $name = str_replace(' ', '', trim($request['BuscarTexto']));
                 $query->whereRaw("RTRIM(CONCAT(p.ApellidoPaterno, p.ApellidoMaterno, p.PrimerNombre, p.SegundoNombre)) like '%$name%'");
-
+         
         });
-
+        
         // isset($request['nro_documento']) && $query->where("p.NroDocumento",  $request['nro_documento']);
         // dd($query->toSql());
 

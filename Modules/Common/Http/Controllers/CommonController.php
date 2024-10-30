@@ -961,6 +961,7 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
+    
     public function getMetaSelectFormDepartamentos($request)
     {
         // $data['tipoSubsectorOptions'] = Subsector::displaySelect();

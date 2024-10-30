@@ -11,7 +11,7 @@
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()" tabindex="-1">
-                    <v-icon color="red">mdi-close</v-icon>
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-1">

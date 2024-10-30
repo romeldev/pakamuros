@@ -33,9 +33,10 @@
                             </span>
                         </v-card>
                     </v-timeline-item>
-                    <v-timeline-item v-if="form.updated" fill-dot icon="mdi-check-underline-circle-outline">
+                    <v-timeline-item v-if="form.updated" color="success" fill-dot
+                        icon="mdi-check-decagram-outline">
                         <v-card flat>
-                            <h4 :class="`headline font-weight-light primary--text`">
+                            <h4 :class="`headline font-weight-light success--text`">
                                 Actualización completada
                             </h4>
                             <span>La actualización se ha completado con éxito</span>
@@ -65,10 +66,15 @@ export default {
     },
     methods: {
         async start() {
-            // this.initContent()
-            // this.content.status = true
-            // this.content.step = 'updating'
-            // await this.getBranch()
+            let { isConfirmed } = await Swal.fire({
+                title: "¿Está seguro de querer actualizar el sistema?",
+                text: "Esta acción no se puede revertir",
+                icon: 'question',
+                showDenyButton: true,
+                confirmButtonText: "SI, ACTUALIZAR!",
+                denyButtonText: "CANCELAR",
+            });
+            if (!isConfirmed) return;
             this.form.clear()
             this.form.reset();
             this.getBranch();

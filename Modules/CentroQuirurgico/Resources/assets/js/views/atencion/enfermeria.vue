@@ -14,10 +14,10 @@
                     </v-btn>
                     <v-btn-toggle v-else dense>
                         <v-btn @click="openChequeoPreSop('delete')">
-                            <v-icon color="error">mdi-delete</v-icon>
+                            <v-icon>mdi-delete-empty-outline</v-icon>
                         </v-btn>
                         <v-btn @click="openChequeoPreSop('edit')">
-                            <v-icon color="success">mdi-pencil</v-icon>
+                            <v-icon>mdi-pencil</v-icon>
                         </v-btn>
                     </v-btn-toggle>
                 </v-card-title>
@@ -38,10 +38,10 @@
                     </v-btn>
                     <v-btn-toggle v-else dense>
                         <v-btn @click="openCirugiaSegura('delete')">
-                            <v-icon color="error">mdi-delete</v-icon>
+                            <v-icon>mdi-delete-empty-outline</v-icon>
                         </v-btn>
                         <v-btn @click="openCirugiaSegura('edit')">
-                            <v-icon color="success">mdi-pencil</v-icon>
+                            <v-icon>mdi-pencil</v-icon>
                         </v-btn>
                     </v-btn-toggle>
                 </v-card-title>

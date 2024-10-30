@@ -41,9 +41,6 @@ Route::prefix('emergencia')->group(function() {
     Route::post('/admisiones/{atencion}/cerrar-cuenta', 'AdmisionController@cerrarCuenta');
     Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
 
-
-    Route::get('/admisiones/buscar/unico-ingreso', 'AdmisionController@validarUnicoIngreso');
-
     Route::get('/atenciones', 'AtencionController@index');
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');

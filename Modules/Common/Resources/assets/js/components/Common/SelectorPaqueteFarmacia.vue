@@ -11,17 +11,16 @@
                     {{ title }} - {{puntosCarga.text}}
 
                     <v-spacer></v-spacer>
-                    <v-btn dark fab x-small color="error" @click="close()">
-                        <v-icon >mdi-close</v-icon>
+                    <v-btn icon @click="close()">
+                        <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
-                <v-divider class="ma-0 mb-2"></v-divider>
-                <v-card-text class="pt-3">
+                <v-card-text class="pa-0">
 
                     <v-row no-gutters>
                         <v-col cols="12" sm="6" class="px-3">
-                            <v-text-field dense rounded outlined
-                                label="Buscar" clearable
+                            <v-text-field dense filled rounded
+                                placeholder="Buscar"
                                 v-model="search"
                                 append-icon="mdi-magnify"
                                 @keyup.enter="getData()"
@@ -33,7 +32,7 @@
                                 :items="diagnosticos"
                                 item-value="IdAtencionDiagnostico"
                                 item-text="Diagnostico"
-                                label="Diagnóstico"
+                                placeholder="Diagnóstico"
                                 v-model="diagnostico"
                                 @keyup.enter="getData()"
                                 hide-details="auto"
@@ -41,8 +40,8 @@
                             ></v-select>
                         </v-col>
 
-                        <v-col cols="12" class="mt-2">
-                            <v-data-table dense
+                        <v-col cols="12">
+                            <v-data-table
                                 :headers="headers"
                                 :items="items"
                                 disable-filtering
@@ -138,8 +137,8 @@ export default {
             action: null,
 
             headers: [
-                { text: 'CÓDIGO', value: 'Codigo', },
-                { text: 'DESCRIPCIÓN', value: 'Descripcion' },
+                { text: 'CODIGO', value: 'Codigo', },
+                { text: 'DESCRIPCION', value: 'Descripcion' },
                 { text: 'TOTAL', value: 'Total', align: 'right'  },
                 { text: '', value: 'actions', width: '50', align: 'center'  }
             ],

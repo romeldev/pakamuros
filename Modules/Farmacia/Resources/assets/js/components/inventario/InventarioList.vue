@@ -60,14 +60,14 @@
                         <v-list-item-title>Ver</v-list-item-title>
                     </v-list-item>
                     <v-list-item @click="clickCrud('edit', item )">
-                        <v-list-item-title>Actualizar</v-list-item-title>
+                        <v-list-item-title>Editar</v-list-item-title>
                     </v-list-item>
                     <v-list-item @click="clickCrud('delete', item )">
                         <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                     </v-list-item>
                 </v-list> -->
 
-
+                
            </CDataTable>
         </v-card-text>
     </v-card>
@@ -95,7 +95,7 @@ export default {
             // movNumero: null,
             // documentoNumero: null,
             // idCuenta: null,
-
+          
         }),
         meta: [],
         headers: [
@@ -142,7 +142,7 @@ export default {
         clickCrud(action='create', item=null){
             console.log('prueba1',item)
             this.$emit('click:crud',{action, item})
-
+            
         },
         clearForm() {
             this.form.reset();
@@ -196,7 +196,7 @@ export default {
                    itemsPerPage: this.itemsPerPage,
                     page: this.page,
                 }
-               const {data} = await axios.get(`${this.apiUrl}`, {params})
+               const {data} = await axios.get(`${this.apiUrl}`, {params}) 
                 this.items = data.data
                 console.log('holaGetD',this.items)
                this.pageCount = data.data.length==0? 0: data.meta.last_page
@@ -213,12 +213,12 @@ export default {
             } else if(action=='delete'){
                 const foundIndex = this.items.findIndex(x => x.idInventario == item.idInventario)
                 this.items.splice(foundIndex, 1)
-
+                
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.idInventario == item.idInventario)
                 this.items.splice(foundIndex, 1, item)
                 console.log('hola'+foundIndex)
-
+                
             }else{
                 this.getData()
             }

@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card class="ma-3" outlined>
         <v-card-title>
             <v-icon left>mdi-database</v-icon>
             {{ title }}
@@ -9,38 +9,33 @@
             </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text>
-            <v-row>
-                <v-col cols="12">
-                    <v-data-table dense
-                        :headers="headers"
-                        :items="items"
-                        disable-filtering
-                        disable-sort
-                        class="elevation-2 rounded"
+        <v-card-text class="pa-0">
+            <v-data-table
+                :headers="headers"
+                :items="items"
+                disable-filtering
+                disable-sort
+            >
+                <template v-slot:[`item.FechaSincronizacion`]="{ item }" >
+                    {{ item.FechaSincronizacion }}
+
+                    <v-icon small color="info"
+                        @click="openShowInfo(item)"
+                        v-if="item.FechaSincronizacion"
+                    >mdi-information-outline</v-icon>
+                </template>
+
+                <template v-slot:[`item.actions`]="{ item }" >
+                    <v-btn icon small @click="onSync(item)" :loading="synchronizing.includes(item.IdSyncCatalogo)"
+                        :color="needUpdate(item)? 'green': 'grey'"
+                        :disabled="!$canItem('SyncCatalogos', 'Modificar')"
                     >
-                        <template v-slot:[`item.FechaSincronizacion`]="{ item }" >
-                            {{ item.FechaSincronizacion }}
-
-                            <v-icon small color="info"
-                                @click="openShowInfo(item)"
-                                v-if="item.FechaSincronizacion"
-                            >mdi-information-outline</v-icon>
-                        </template>
-
-                        <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon small @click="onSync(item)" :loading="synchronizing.includes(item.IdSyncCatalogo)"
-                                :color="needUpdate(item)? 'primary': 'grey'"
-                                :disabled="!$canItem('SyncCatalogos', 'Modificar')"
-                            >
-                                <v-icon>
-                                    {{ needUpdate(item)? 'mdi-refresh-circle': 'mdi-refresh' }}
-                                </v-icon>
-                            </v-btn>
-                        </template>
-                    </v-data-table>
-                </v-col>
-            </v-row>
+                        <v-icon>
+                            {{ needUpdate(item)? 'mdi-refresh-circle': 'mdi-refresh' }}
+                        </v-icon>
+                    </v-btn>
+                </template>
+            </v-data-table>
         </v-card-text>
 
         <v-dialog
@@ -51,17 +46,16 @@
         >
             <v-card>
                 <v-card-title>
-                    <!-- <span class="text-uppercase"> -->
-                        <!-- INFO ::  <v-icon left>mdi-database</v-icon>-->
-                        <b style="text-transform: uppercase;">CATÁLOGO - {{ info.data.Nombre  }}</b>
-                    <!-- </span> -->
+                    <span class="text-uppercase">
+                        INFO :: CATALOGO - {{ info.data.Nombre  }}
+                    </span>
                     <v-spacer></v-spacer>
-                    <v-btn dark fab x-small color="error" @click="closeShowInfo()">
+                    <v-btn icon @click="closeShowInfo()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
                 <v-divider class="ma-0"></v-divider>
-                <v-card-text class="pt-2">
+                <v-card-text>
                     <pre>{{ info.data }}</pre>
                 </v-card-text>
             </v-card>
@@ -75,16 +69,16 @@ export default {
     data() {
         return {
             icon: 'mdi-database',
-            title: 'SYNC - CATÁLOGOS',
+            title: 'SYNC - CATALOGOS',
             catalogos: [],
             loading: false,
 
             headers: [
                 { text: 'ID', value: 'IdSyncCatalogo', width: 80 },
                 { text: 'Nombre', value: 'Nombre' },
-                { text: 'F. Consulta', value: 'FechaConsulta', width: 180, align: 'center' },
-                { text: 'F. Actualización', value: 'FechaActualizacion', width: 180, align: 'center' },
-                { text: 'F. Sincronizacion', value: 'FechaSincronizacion', width: 180, align: 'center' },
+                { text: 'F.Consulta', value: 'FechaConsulta', width: 180, align: 'center' },
+                { text: 'F.Actualización', value: 'FechaActualizacion', width: 180, align: 'center' },
+                { text: 'F.Sincronizacion', value: 'FechaSincronizacion', width: 180, align: 'center' },
                 { text: 'Sync', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -141,7 +135,7 @@ export default {
             } finally {
                 this.loading = false
             }
-
+            
         },
         async onSync(item) {
             try {
@@ -156,7 +150,7 @@ export default {
                 }else {
                     this.$toast('error', `Error al sincronizar el catalogo <b>${item.Nombre}<b>`)
                 }
-
+                
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', `Error al sincronizar el catalogo ${item.Nombre}`)

@@ -61,7 +61,7 @@
                 </slot>
                 <template>
                     <v-col cols="12"  md="4">
-
+                 
                         <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
                             :loading="loading" >
                             <v-icon>mdi-magnify</v-icon>
@@ -78,6 +78,7 @@
 
     </fieldset>
 </template>
+
 <script>
 export default {
     props: {

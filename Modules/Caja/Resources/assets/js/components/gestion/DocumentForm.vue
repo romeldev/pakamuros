@@ -2,8 +2,8 @@
     <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="$vuetify.breakpoint.smAndDown"
         :max-width="width">
         <v-card>
-            <v-card-title>
-                <h4>SERVICIOS</h4>
+            <v-card-title class="text-h5">
+                SERVICIOS
                 <div width="8rem" class="ml-2">
                     <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuentaAtencion"
                         @click:clear="clearAll()" @keydown:enter="searchCuenta()" @handleItem="handlerNroCuenta"
@@ -16,12 +16,12 @@
                         show-open-btn />
                 </div>
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close" title="Cerrar">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn elevation="0" x-small fab absolute right @click="close" color="error" title="Cerrar"
+                    style="right: 1px;top: 1px;">
+                    <v-icon color="white">mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
+            <v-card-text>
                 <v-row>
                     <v-col cols="12" md="6">
                         <v-row>

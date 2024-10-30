@@ -12,7 +12,7 @@
         $telefono =  $getValue('TELEFONO');
         $logoHospital = logoHospital('base64');
 
- @endphp
+ @endphp  
 
 <body>
     <header>

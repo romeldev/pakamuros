@@ -10,56 +10,33 @@
 
                 <v-card flat width="100%">
                     <v-card-title>
-                        <v-row>
-                            <v-col cols="12" class="d-flex">
-                                <v-icon left v-if="icon">{{ icon }}</v-icon>
-                                    {{ title }} &nbsp;
-                                <div style="width: 200px" v-if="$vuetify.breakpoint.smAndUp">
-                                    <v-text-field outlined dense rounded
-                                        label="N° Cuenta" clearable
-                                        v-model="formSearch.NumeroCuenta"
-                                        hide-details="auto"
-                                        :error="formSearch.errors.has(`NumeroCuenta`)"
-                                        :error-messages="formSearch.errors.get(`NumeroCuenta`)"
-                                        append-icon="mdi-magnify"
-                                        :loading="searching"
-                                        :disabled="searching || form.IdAtencion!=null"
+                        {{  title  }}
+                        <div style="width: 180px" class="ml-3">
+                            <v-text-field outlined dense rounded
+                                placeholder="N° Cuenta"
+                                v-model="formSearch.NumeroCuenta"
+                                hide-details="auto"
+                                :error="formSearch.errors.has(`NumeroCuenta`)"
+                                :error-messages="formSearch.errors.get(`NumeroCuenta`)"
+                                append-icon="mdi-magnify"
+                                :loading="searching"
+                                :disabled="searching || form.IdAtencion!=null"
+                            >
+                                <template #append>
+                                    <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
+                                    <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'">mdi-delete-empty-outline</v-icon>
+                                </template>
+                            </v-text-field>
+                        </div>
 
-                                    >
-                                        <template #append>
-                                            <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
-                                            <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'">mdi-delete-empty-outline</v-icon>
-                                        </template>
-                                    </v-text-field>
-                                </div>
+                        <v-chip v-if="form.IdSolicitud && form.Estado" class="ml-3" :color="form.Estado.Color" dark>
+                            {{ form.Estado.Descripcion }}
+                        </v-chip>
 
-                                <v-chip v-if="form.IdSolicitud && form.Estado" class="ml-1" small :color="form.Estado.Color" dark>
-                                    {{ form.Estado.Descripcion }}
-                                </v-chip>
-
-                                <v-spacer></v-spacer>
-                                <v-btn dark fab x-small color="error" @click="close()">
-                                    <v-icon >mdi-close</v-icon>
-                                </v-btn>
-                            </v-col>
-                            <v-col cols="12" v-if="$vuetify.breakpoint.xsOnly">
-                                <v-text-field outlined dense rounded
-                                    label="N° Cuenta" clearable
-                                    v-model="formSearch.NumeroCuenta"
-                                    hide-details="auto"
-                                    :error="formSearch.errors.has(`NumeroCuenta`)"
-                                    :error-messages="formSearch.errors.get(`NumeroCuenta`)"
-                                    append-icon="mdi-magnify"
-                                    :loading="searching"
-                                    :disabled="searching || form.IdAtencion!=null"
-                                >
-                                    <template #append>
-                                        <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
-                                        <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'">mdi-delete-empty-outline</v-icon>
-                                    </template>
-                                </v-text-field>
-                            </v-col>
-                        </v-row>
+                        <v-spacer></v-spacer>
+                        <v-btn @click="close()" icon>
+                            <v-icon>mdi-close</v-icon>
+                        </v-btn>
                     </v-card-title>
                 </v-card>
 
@@ -153,7 +130,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Crear
+                    Guardar
                 </v-btn>
                 <v-btn color="success"
                     v-if="action=='edit' && this.form.IdSolicitud"
@@ -161,7 +138,7 @@
                     :loading="saving"
                     :disabled="(saving || sending) || !!form.Enviado"
                 >
-                    Actualizar
+                    Modificar
                 </v-btn>
                 <v-btn color="error"
                     v-if="action=='delete' && this.form.IdSolicitud"
@@ -201,8 +178,8 @@ export default {
     data() {
         return {
             tab: 'tab-datos',
-            icon: 'mdi-arrow-top-right-bottom-left-bold',
-            title: 'Contrareferencia',
+            icon: 'mdi-table',
+            title: 'CONTRAREFERENCIA',
             apiResource: '/refcon/contrareferencias',
             dialog: false,
             saving: false,
@@ -291,7 +268,7 @@ export default {
                 Diagnosticos: [],
 
                 Tratamientos: [],
-
+            
                 Estado: null,
                 Enviado: null,
                 IdDocumento: null,
@@ -392,8 +369,8 @@ export default {
 
 
         hasErrors(tab) {
-
-
+            
+            
             if(tab=='paciente') {
                 const errors = this.form.errors
                 let props = Object.keys(this.form.Paciente).map( prop => `Paciente.${prop}`)
@@ -516,7 +493,7 @@ export default {
                 this.searchingReferencia = false
             }
         },
-
+        
         async open({action, item=null}) {
             this.dialog = true
             this.action = action

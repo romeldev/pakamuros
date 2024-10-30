@@ -9,16 +9,15 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- Fecha -->
                     <v-col cols="12">
-                        <v-text-field dense outlined clearable
+                        <v-text-field dense outlined
                             type="datetime-local"
                             label="Fecha"
                             v-model="form.Fecha"
@@ -29,7 +28,7 @@
                     </v-col>
                     <!-- IdMedico -->
                     <v-col cols="12">
-                        <v-text-field dense outlined clearable
+                        <v-text-field dense outlined
                             :label="`Medico ${this.form.IdMedico || ''}`"
                             :value="form.Medico"
                             hide-details="auto"
@@ -49,7 +48,7 @@
             </v-card-text>
 
             <v-card-actions>
-                <v-btn color="primary" block @click="onSubmit()" :loading="saving">
+                <v-btn color="primary" @click="onSubmit()" :loading="saving" block text>
                     <v-icon left>mdi-content-save</v-icon>
                     Registrar
                 </v-btn>

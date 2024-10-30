@@ -1,43 +1,33 @@
 <template>
-    <v-card elevation="0" :max-width="maxWidth" :fullscreen="$vuetify.breakpoint.smAndDown">
-        <v-card-title>
-            Buscar N° de Orden Médica
-            <v-spacer></v-spacer>
-            <v-fab-transition>
-                <v-btn dark fab x-small color="error" tabindex="-1" @click="closeEvent()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-fab-transition>
-        </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-        <v-card-text class="pt-3">
+    <v-card elevation="0" :max-width="maxWidth">
+        <v-card-text>
             <v-row dense>
-                <v-col cols="12" md="4">
+                <v-col cols="6" md="3">
                     <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()">
                     </PacienteField>
                 </v-col>
-                <v-col cols="12" md="4">
-                    <v-text-field label="N° Cuenta" v-mask="'############'" hide-details="auto" dense outlined clearable
+                <v-col cols="6" md="3">
+                    <v-text-field label="#CUENTA" v-mask="'############'" hide-details="auto" dense outlined clearable
                         v-model="form.IdCuenta" @keydown.enter="getRecords()" @change="getRecords()">
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" md="4">
-                    <v-autocomplete :items="medicos" label="Profesional de la Salud" hide-details="auto" dense outlined clearable
+                <v-col cols="6" md="3">
+                    <v-autocomplete :items="medicos" label="MEDICO" hide-details="auto" dense outlined clearable
                         v-model="form.IdMedico" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="12" md="4">
-                    <v-autocomplete :items="servicios" label="Consultorio" hide-details="auto" dense outlined clearable
+                <v-col cols="6" md="3">
+                    <v-autocomplete :items="servicios" label="SERVICIO" hide-details="auto" dense outlined clearable
                         v-model="form.IdServicio" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="6" md="4">
-                    <v-text-field label="Fecha Inicial" type="date" v-model="form.FechaInicio" hide-details dense outlined
+                <v-col cols="6" md="3">
+                    <v-text-field label="FECHA INICIAL" type="date" v-model="form.FechaInicio" hide-details dense outlined
                         clearable @change="getRecords()" @keydown.enter="getRecords()">
                     </v-text-field>
                 </v-col>
-                <v-col cols="6" md="4">
-                    <v-text-field label="Fecha Final" type="date" v-model="form.FechaFin" hide-details dense outlined
+                <v-col cols="6" md="3">
+                    <v-text-field label="FECHA FINAL" type="date" v-model="form.FechaFin" hide-details dense outlined
                         clearable @change="getRecords()" @keydown.enter="getRecords()">
                     </v-text-field>
                 </v-col>
@@ -45,19 +35,16 @@
                     <v-checkbox v-model="form.Vigente" label="Vigente" class="fix-check-lbl"
                         @change="getRecords()"></v-checkbox>
                 </v-col>
-                <v-col cols="6" md="4">
-                    <v-autocomplete :items="tiposFinanciamiento" label="Tipo Financiamiento" hide-details="auto" dense outlined
+                <v-col cols="6" md="3">
+                    <v-autocomplete :items="tiposFinanciamiento" label="Tipo Financ." hide-details="auto" dense outlined
                         clearable v-model="form.IdFTipoF" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="10" md="3">
+                <v-col cols="6" md="3">
                     <v-autocomplete :items="recetaEstados" label="Estado" hide-details="auto" dense outlined clearable
                         v-model="form.IdEstado" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="2" sm="2" md="2" class="text-left">
-                            <v-btn class="primary" fab small @click="getRecords()"><v-icon>mdi-magnify</v-icon></v-btn>
-                    </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="4"
                         @dblclick:row="selected($event)">
@@ -90,6 +77,12 @@
                     </CDataTable>
                 </v-col>
             </v-row>
+            <v-fab-transition>
+                <v-btn color="error" fab small dark top right absolute tabindex="-1"
+                    style="margin-top: 20px; margin-right: -10px" @click="closeEvent()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-fab-transition>
         </v-card-text>
     </v-card>
 </template>
@@ -122,14 +115,14 @@ export default {
             PuntosCarga: [],
         }),
         headers: [
-            { text: "N° Receta", value: "IdReceta", align: 'center' },
-            { text: "N° Cuenta", value: "IdCuenta", align: 'center' },
-            { text: "F. Emisión", value: "Fecha", align: 'center' },
-            { text: "F. Finac.", value: "FuenteFinanciamiento", align: 'center' },
+            { text: "#Receta", value: "IdReceta" },
+            { text: "#Cuenta", value: "IdCuenta" },
+            { text: "F.Emisión", value: "Fecha" },
+            { text: "F.F", value: "FuenteFinanciamiento" },
             { text: "Paciente", value: "Paciente" },
-            { text: "Medico", value: "IdMedico", align: 'center' },
-            { text: "Servicio", value: "Servicio", align: 'center' },
-            { text: "Estado", value: "Estado", align: 'center' },
+            { text: "Medico", value: "IdMedico" },
+            { text: "Servicio", value: "Servicio" },
+            { text: "Estado", value: "Estado" },
             // { text: "", value: "actions", sortable: false, width: "2rem" },
         ],
     }),

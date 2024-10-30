@@ -18,6 +18,7 @@ use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Http\Resources\EmpleadoReniecResource;
+use Modules\Common\Http\Resources\EmpleadoResource as ResourcesEmpleadoResource;
 
 class EmpleadoController extends Controller
 {
@@ -111,7 +112,7 @@ class EmpleadoController extends Controller
 
         if($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = Identidad::buscar($request->IdTipoDocumento, $request->NroDocumento, false);
+        $data = Identidad::buscar($request->IdTipoDocumento, $request->NroDocumento);
         if($data['data']){
             $data['data'] = EmpleadoReniecResource::make($data['data']);
         }

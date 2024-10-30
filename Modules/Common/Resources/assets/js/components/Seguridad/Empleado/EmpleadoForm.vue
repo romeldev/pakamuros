@@ -5,12 +5,10 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
-
             </v-card-title>
-            <v-divider class="ma-0"></v-divider>
             <v-card-text>
                 <v-row class="mt-1">
 
@@ -30,7 +28,7 @@
                                     <v-col cols="12" sm="6">
                                         <v-select dense outlined
                                             :items="meta.tiposDocumentos"
-                                            label="Tipo documento" clearable
+                                            label="Tipo documento"
                                             v-model="form.IdTipoDocumento"
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoDocumento')"
@@ -41,7 +39,7 @@
                                     <!-- NroDocumento -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
-                                            label="N° Documento" clearable
+                                            label="N° Documento"
                                             v-model="form.NroDocumento"
                                             hide-details="auto"
                                             :error="form.errors.has('NroDocumento')"
@@ -55,7 +53,7 @@
                                     <!-- DNI -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
-                                            label="DNI" clearable
+                                            label="DNI"
                                             v-model="form.Dni"
                                             hide-details="auto"
                                             :error="form.errors.has('Dni')"
@@ -76,7 +74,7 @@
                                      <!-- Nombres -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
-                                            label="Nombres" clearable
+                                            label="Nombres"
                                             v-model="form.Nombres"
                                             hide-details="auto"
                                             :error="form.errors.has('Nombres')"
@@ -87,7 +85,7 @@
                                     <!-- ApellidoPaterno -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
-                                            label="Apellido paterno" clearable
+                                            label="Apellido paterno"
                                             v-model="form.ApellidoPaterno"
                                             hide-details="auto"
                                             :error="form.errors.has('ApellidoPaterno')"
@@ -98,7 +96,7 @@
                                     <!-- ApellidoMaterno -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
-                                            label="Apellido materno" clearable
+                                            label="Apellido materno"
                                             v-model="form.ApellidoMaterno"
                                             hide-details="auto"
                                             :error="form.errors.has('ApellidoMaterno')"
@@ -111,12 +109,12 @@
                         </v-row>
                     </v-col>
 
-
+                    
 
                     <!-- Telefono -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Teléfono" clearable
+                            label="Telefono"
                             v-model="form.Telefono"
                             hide-details="auto"
                             :error="form.errors.has('Telefono')"
@@ -127,7 +125,7 @@
                     <!-- Correo -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Correo" clearable
+                            label="Correo"
                             v-model="form.Correo"
                             hide-details="auto"
                             :error="form.errors.has('Correo')"
@@ -136,10 +134,10 @@
                         ></v-text-field>
                     </v-col>
                     <!-- FechaNacimiento -->
-                    <v-col cols="6" sm="4">
+                    <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            type="date" clearable
-                            label="F. Nacimiento"
+                            type="date"
+                            label="F.Nacimiento"
                             v-model="form.FechaNacimiento"
                             hide-details="auto"
                             :error="form.errors.has('FechaNacimiento')"
@@ -148,10 +146,10 @@
                         ></v-text-field>
                     </v-col>
                     <!-- IdTipoSexo -->
-                    <v-col cols="6" sm="4">
+                    <v-col cols="12" sm="4">
                         <v-autocomplete dense outlined
                             :items="meta.tiposSexo"
-                            label="Sexo" clearable
+                            label="Sexo"
                             v-model="form.IdTipoSexo"
                             hide-details="auto"
                             :error="form.errors.has('IdTipoSexo')"
@@ -163,7 +161,7 @@
                     <v-col cols="12" sm="4">
                         <v-autocomplete dense outlined
                             :items="meta.tiposEmpleados"
-                            label="Tipo empleado" clearable
+                            label="Tipo empleado"
                             v-model="form.IdTipoEmpleado"
                             hide-details="auto"
                             :error="form.errors.has('IdTipoEmpleado')"
@@ -173,9 +171,9 @@
                     </v-col>
                     <!-- IdCondicionTrabajo -->
                     <v-col cols="12" sm="4">
-                        <v-select dense outlined clearable
+                        <v-select dense outlined
                             :items="meta.condicionesTrabajo"
-                            label="Condición trabajo"
+                            label="Condicion trabajo"
                             v-model="form.IdCondicionTrabajo"
                             hide-details="auto"
                             :error="form.errors.has('IdCondicionTrabajo')"
@@ -185,7 +183,7 @@
                     </v-col>
                     <!-- IdTipoDestacado -->
                     <v-col cols="12" sm="4">
-                        <v-select dense outlined clearable
+                        <v-select dense outlined
                             :items="meta.tiposDestacados"
                             label="Tipo destacado"
                             v-model="form.IdTipoDestacado"
@@ -198,7 +196,7 @@
                     <!-- Usuario -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Usuario" clearable
+                            label="Usuario"
                             v-model="form.Usuario"
                             hide-details="auto"
                             :error="form.errors.has('Usuario')"
@@ -209,7 +207,7 @@
                     <!-- Password -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Contraseña" clearable
+                            label="Contraseña"
                             v-model="form.Password"
                             hide-details="auto"
                             :error="form.errors.has('Password')"
@@ -222,13 +220,13 @@
                         <v-card flat>
                             <v-tabs v-model="tab"
                                 fixed-tabs
-                                background-color="#0c3d5b"
+                                background-color="grey darken-1"
                                 dark
                             >
                                 <v-tab>Roles</v-tab>
                                 <v-tab>Cargos</v-tab>
-                                <v-tab>Lugares T.</v-tab>
-                                <v-tab>Prof. de la Salud</v-tab>
+                                <v-tab>Lugares.T</v-tab>
+                                <v-tab>Prof.Salud</v-tab>
                             </v-tabs>
 
                             <v-tabs-items v-model="tab">
@@ -287,21 +285,21 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='create'"
-                >Crear</v-btn>
+                >Agregar</v-btn>
 
                 <v-btn color="success"
                     @click="onSubmit()"
                     :loading="saving"
                     :disabled="loading"
                     v-if="action=='edit'"
-                >Actualizar</v-btn>
+                >Modificar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"
                     :loading="saving"
                     :disabled="loading"
                     v-if="action=='delete'"
-                >Eliminar</v-btn>
+                >Anular</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -371,7 +369,7 @@ export default {
                     IdColegioHis: null,
                     Egresado: null,
                     Especialidades: [],
-                    IdEspecialidad: null,
+                    // IdEspecialidad: [], (new)
                 },
 
                 Firma: null,
@@ -511,7 +509,7 @@ export default {
                 const {data} = await this.form.get(`${this.apiResource}/${id}`)
                 let item = data.data
                 if( item.FechaNacimiento ) item.FechaNacimiento = this.$moment(item.FechaNacimiento).format('YYYY-MM-DD')
-                this.form.fill(item)     
+                this.form.fill(item)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

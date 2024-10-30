@@ -187,14 +187,8 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/cajacaja','CajaCajaController')
     ->parameters(['cajacaja' => 'cajaCaja']);
 
-    // Route::apiResource('/numerodocumento','NumeroDocumentoController')
-    // ->parameters(['numerodocumento' => 'nroDocumento']);
-
-    Route::apiResource('/numerodocumento', 'NumeroDocumentoController');
-
-    Route::put('/numerodocumento/{idCaja}/{idTipoComprobante}', 'NumeroDocumentoController@update');
-    Route::delete('/numerodocumento/{idCaja}/{idTipoComprobante}', 'NumeroDocumentoController@destroy');
-
+    Route::apiResource('/numerodocumento','NumeroDocumentoController')
+    ->parameters(['numerodocumento' => 'nroDocumento']);
 
     // Nuevos modulos 9deagosto
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')

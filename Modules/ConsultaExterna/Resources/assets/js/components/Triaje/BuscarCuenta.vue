@@ -1,11 +1,11 @@
 <template>
     <v-card flat tile>
         <v-card-text>
-            <v-row dense>
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field rounded dense
-                        type="tel" outlined
-                        label="Cuenta" clearable
+            <v-row>
+                <v-col cols="6" md="4">
+                    <v-text-field solo rounded dense
+                        type="tel"
+                        label="CUENTA"
                         v-model="form.IdCuenta"
                         hide-details="auto"
                         :error="form.errors.has('IdCuenta')"
@@ -15,7 +15,7 @@
                         @keyup.enter="buscarAtencion()"
                         :loading="loadingAtencion"
                         :disabled="loadingAtencion"
-                        autofocus class="elevation-2"
+                        autofocus
                     ></v-text-field>
                 </v-col>
                 <!-- <v-col cols="6" md="4">

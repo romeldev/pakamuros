@@ -91,12 +91,49 @@
                     </v-col>
                     <!-- <v-spacer></v-spacer> -->
                 </template>
+                <!-- <template #footer.append>
+                    <v-row class="mt-2" dense>
+                        <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit">
+                            <v-icon left>
+                                mdi-file-document </v-icon>Exportar PDF</v-btn>
+                        <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" :loading="loading_submit">
+                            <v-icon
+                                left>
+                                mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
+                        <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit">
+                            <v-icon
+                                left>
+                                mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
+                        <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"
+                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel 
+                            </v-icon>Exportar Excel (TEC.
+                            ENFERMERIA)
+                        </v-btn>
+               <v-btn color="primary" @click.prevent="clickDownload('excel-callcenter')"
+                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel (CALL
+                            CENTER)</v-btn>
+                        <v-btn color="primary" class="ml-2" title="Información respecto a formato CALL CENTER"
+                            @click.stop="dialogInformationCallCenter = true">
+                            <v-icon>mdi-information</v-icon>
+                        </v-btn> 
+                    </v-row>
+                </template> -->
                 <template #footer.append>
                     <div class="d-flex">
                         <v-btn color="error" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit"
                             class="mr-2">
                             <v-icon left>
                                 mdi-file-document </v-icon>Exportar PDF</v-btn>
+                         <!-- <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" dark small  :loading="loading_submit"
+                            class="mr-2">
+                            <v-icon left>
+                                mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
+                    <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"
+                            class="mr-2">
+                            <v-icon left>
+                                mdi-microsoft-excel </v-icon>Exportar Excel</v-btn> -->
+
+
                                 <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
                     :loading="loading_submit"   class="mr-2">
                     <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
@@ -154,7 +191,6 @@
         </v-dialog>
     </v-card>
 </template>
-
 
 <script>
 import { mapState } from "vuex";
@@ -585,7 +621,7 @@ export default {
         //         .get(`${url}${this.getQueryParameters()}`)
         //         .then(({ data }) => {
         //             this.records = data.data;
-        //             this.totalItems = data.total;
+        //             this.totalItems = data.total;        
         //             this.pageCount = data.last_page;
         //         }).catch((error) => {
         //             this.$store.dispatch('SHOW_ERROR', error)

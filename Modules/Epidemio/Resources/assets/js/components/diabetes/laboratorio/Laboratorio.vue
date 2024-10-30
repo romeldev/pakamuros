@@ -62,28 +62,17 @@
                                 v-model="data.CreatininaSerica" :error-messages="errors.get('CreatininaSerica')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
-                        <v-col cols="12">
-                            <v-select label="Estado del caso al momento de la consulta" hide-details="auto"
-                                v-model="data.IdEstadoCaso" :items="estadosCasos" :error-messages="errors.get('IdEstadoCaso')"
-                                :readonly="readonly || busy" dense outlined />
-                        </v-col>
                     </v-row>
                 </v-col>
-                <v-col cols="12" sm="10">
-                    <v-btn color="error" outlined @click="fetchCuenta" :loading="busy" :block="$vuetify.breakpoint.xsOnly">
-                        <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
-                        CONSULTAR DATOS DE CUENTA
-                    </v-btn>
-                </v-col>
-                <v-col cols="12" sm="2" align="right">
-                    <v-btn color="purple" dark @click="onSave" :block="$vuetify.breakpoint.xsOnly" :loading="busy" :disabled="readonly">
-                        Guardar
-                    </v-btn>
+                <v-col cols="12">
+                    <v-select label="Estado del caso al momento de la consulta" hide-details="auto"
+                        v-model="data.IdEstadoCaso" :items="estadosCasos" :error-messages="errors.get('IdEstadoCaso')"
+                        :readonly="readonly || busy" dense outlined />
                 </v-col>
             </v-row>
 
         </v-card-text>
-        <!-- <v-card-actions>
+        <v-card-actions>
             <v-btn color="error" outlined @click="fetchCuenta" :loading="busy">
                 <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
                 CONSULTAR DATOS DE CUENTA
@@ -92,7 +81,7 @@
             <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly">
                 Guardar
             </v-btn>
-        </v-card-actions> -->
+        </v-card-actions>
     </v-card>
 </template>
 

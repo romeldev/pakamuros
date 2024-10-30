@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
-        <v-card-title>
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-1"
+            <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
                 v-if="$canItem('TiposEmpleado', 'Agregar')"
             >
@@ -13,95 +13,63 @@
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text>
+        <v-card-text class="pa-0">
 
-            <v-row dense>
-                <v-col cols="10" sm="10" md="6">
+            <v-row class="pa-3">
+                <v-col cols="12" sm="4">
                     <v-text-field dense outlined
-                        label="Descripción" clearable
+                        label="Descripcion"
                         v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="2" sm="2" md="2" class="text-left">
-                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
-                <v-col cols="12" class="mb-2 mt-2">
-                    <v-data-table dense
-                        :headers="headers"
-                        :items="items"
-                        disable-filtering
-                        disable-pagination
-                        disable-sort
-                        hide-default-footer
-                        class="elevation-2 rounded"
-                        :loading="loading"
-                    >
-                        <template v-slot:[`item.EsColegiatura`]="{ item }" >
-                            <v-icon small color="success" v-if="item.EsColegiatura">mdi-check</v-icon>
-                            <v-icon small color="error" v-else>mdi-close</v-icon>
-                        </template>
-                        <template v-slot:[`item.EsProgramado`]="{ item }" >
-                            <v-icon small color="success" v-if="item.EsProgramado">mdi-check</v-icon>
-                            <v-icon small color="error" v-else>mdi-close</v-icon>
-                        </template>
-
-                        <template v-slot:[`item.actions`]="{ item, index }" >
-                            <v-menu offset-y>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small
-                                        v-bind="attrs"
-                                        v-on="on"
-                                        v-if="$canItem('TiposEmpleado', 'Consultar') || $canItem('TiposEmpleado', 'Modificar') || $canItem('TiposEmpleado', 'Eliminar')"
-                                    >
-                                        <v-icon small>mdi-cog</v-icon>
-                                    </v-btn>
-                                </template>
-                                <v-list class="py-0" dense>
-                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('TiposEmpleado', 'Consultar')">
-                                        <v-list-item-title>
-                                            <v-icon small left>mdi-eye</v-icon>
-                                            Ver
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('TiposEmpleado', 'Modificar')">
-                                        <v-list-item-title class="success--text">
-                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                            Editar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('TiposEmpleado', 'Eliminar')">
-                                        <v-list-item-title class="error--text">
-                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                            Eliminar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
-                        </template>
-                    </v-data-table>
-                </v-col>
-                <v-col cols="12" sm="2" md="2">
-                    <v-select dense outlined
-                        v-model="itemsPerPage"
-                        :items="[10, 25, 50, 100]"
-                        label="Ítems por página"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="10" md="10">
-                    <v-pagination
-                        v-model="page"
-                        :length="pageCount"
-                        total-visible="7"
-                        @input="getData(false)"
-                    ></v-pagination>
-                </v-col>
             </v-row>
+            <v-data-table dense
+                :headers="headers"
+                :items="items"
+                disable-filtering
+                disable-pagination
+                disable-sort
+                hide-default-footer
+                :loading="loading"
+            >
+                <template v-slot:[`item.EsColegiatura`]="{ item }" >
+                    <v-icon small color="success" v-if="item.EsColegiatura">mdi-check</v-icon>
+                    <v-icon small color="error" v-else>mdi-close</v-icon>
+                </template>
+                <template v-slot:[`item.EsProgramado`]="{ item }" >
+                    <v-icon small color="success" v-if="item.EsProgramado">mdi-check</v-icon>
+                    <v-icon small color="error" v-else>mdi-close</v-icon>
+                </template>
+
+                <template v-slot:[`item.actions`]="{ item, index }" >
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                                v-if="$canItem('TiposEmpleado', 'Consultar') || $canItem('TiposEmpleado', 'Modificar') || $canItem('TiposEmpleado', 'Eliminar')"
+                            >
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list class="py-0" dense>
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('TiposEmpleado', 'Consultar')">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('TiposEmpleado', 'Modificar')">
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('TiposEmpleado', 'Eliminar')">
+                                <v-list-item-title>Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+                </template>
+            </v-data-table>
         </v-card-text>
-        <!-- <v-card-actions>
+        <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -117,7 +85,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions> -->
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -125,19 +93,19 @@
 export default {
     data() {
         return {
-            icon: 'mdi-account-group',
+            icon: 'mdi-table',
             title: 'TIPOS DE EMPLEADOS',
             apiResource: '/common/tipos-empleados',
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'IdTipoEmpleado', width: 80, align: 'center' },
-                { text: 'Descripción', value: 'Descripcion' },
-                { text: 'Código SIS', value: 'TipoEmpleadoSis', align: 'center' },
-                { text: 'Código HIS', value: 'TipoEmpleadoHis', align: 'center' },
-                { text: 'Colegiatura', value: 'EsColegiatura', align: 'center' },
-                { text: 'Programador', value: 'EsProgramado', align: 'center' },
-                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+                { text: 'ID', value: 'IdTipoEmpleado' },
+                { text: 'Descripcion', value: 'Descripcion' },
+                { text: 'Código SIS', value: 'TipoEmpleadoSis' },
+                { text: 'Código HIS', value: 'TipoEmpleadoHis' },
+                { text: 'Colegiatura', value: 'EsColegiatura' },
+                { text: 'Programador', value: 'EsProgramado' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -145,7 +113,7 @@ export default {
             }),
 
             items: [],
-            itemsPerPage: 10,
+            itemsPerPage: 50,
             pageCount: 0,
             page: 1,
         }

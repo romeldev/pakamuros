@@ -76,16 +76,6 @@ class FuaController extends Controller
                 $query->where('NroHistoriaClinica', request()->BuscarTexto);
             });
         })
-        ->when($request->IdServicio, function($query){
-            $query->whereHas('Servicio', function($query){
-                $query->where('IdServicio', request()->IdServicio);
-            });
-
-        })
-        ->when($request->IdDigitador, function($query){
-                $query->where('IdDigitador', request()->IdDigitador);
-
-        })
         ->orderBy('FechaAtencion', 'desc')
         ->paginate($request->itemsPerPage?? 10)
         ;

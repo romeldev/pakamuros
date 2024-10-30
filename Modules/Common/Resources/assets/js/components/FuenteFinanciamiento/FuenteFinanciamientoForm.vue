@@ -1,220 +1,231 @@
 <template>
   <v-dialog
     v-model="dialog"
-    width="800"
+    width="700"
     scrollable
-    persistent
+    persistent    
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
-        <v-card-title>
-            <v-icon left v-if="icon">{{ icon }}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
-        </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-        <v-card-text class="pt-3" ref="form">
-            <v-row>
-                <v-col cols="4" sm="4" md="4">
-                    <v-text-field
-                    v-model="form.IdFuenteFinanciamiento"
-                    type="number"
-                    label="ID" clearable
+      <v-card-title>
+        <v-icon left v-if="icon">{{ icon }}</v-icon>
+        {{ title }}
+
+        <v-spacer></v-spacer>
+        <v-btn icon @click="close()">
+          <v-icon>mdi-close</v-icon>
+        </v-btn>
+      </v-card-title>
+      <v-card-text class="pt-3" ref="form">        
+        <v-row>
+          <v-col class="d-flex" cols="12" md="12">        
+            <v-text-field
+              v-model="form.IdFuenteFinanciamiento"
+              type="number"
+              label="ID"
+              hide-details="auto"
+              :error="form.errors.has('IdFuenteFinanciamiento')"
+              :error-messages="form.errors.get('IdFuenteFinanciamiento')"
+              dense
+              :readonly="action !='create'"
+              outlined 
+            >
+            </v-text-field>
+          </v-col>
+        </v-row>
+        <v-col cols="12" class="pa-0 py-2">
+              <v-row>
+                <v-col class="d-flex" cols="12" md="7"> 
+                  <v-select dense outlined
+                    clearable
+                    :items="tipoFinanciador"
+                    @change="devuelveCodigoFinanciador($event)"
+                    type="search"
+                    label="Tipo Financiador"
+                    placeholder="Tipo Financiador"
+                    v-model="form.idTipoFinanciador"
+                    hide-details
+                    :disabled="readonly"
+                    :error="form.errors.has('idTipoFinanciador')"
+                    :error-messages="form.errors.get('idTipoFinanciador')"
+                  ></v-select>          
+                </v-col>
+                <v-col class="d-flex" cols="12" md="5">        
+                  <v-text-field
+                    v-model="form.codigo"
+                    label="Código"
+                    :error="form.errors.has('codigo')"
+                    :error-messages="msgAlert.ruc ? msgAlert.ruc : form.errors.get('codigo')"
                     hide-details="auto"
-                    :error="form.errors.has('IdFuenteFinanciamiento')"
-                    :error-messages="form.errors.get('IdFuenteFinanciamiento')"
                     dense
-                    :readonly="action !='create'"
-                    outlined
-                    >
-                    </v-text-field>
+                    outlined 
+                    :readonly="readonlyCodigo"
+                  >
+                  </v-text-field>
                 </v-col>
-
-
-                <v-col cols="8" sm="8" md="8">
-                    <v-select dense outlined
+              </v-row>
+        </v-col>
+        <v-row>
+          <v-col class="d-flex pb-0" cols="12" md="12">   
+            <v-text-field
+              v-model="form.Descripcion"
+              label="Fuente Financiamiento/IAFA"
+              :error="form.errors.has('Descripcion')"
+              :error-messages="form.errors.get('Descripcion')"
+              hide-details="auto"
+              dense
+              outlined 
+              :readonly="readonly"
+            >
+            </v-text-field>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col class="d-flex pb-0" cols="12" md="6">   
+            <v-select dense outlined
+              clearable
+              :items="tipoConcepto"
+              type="search"
+              label=" Tipo Concepto Farmacia(Form.ICI)"
+              v-model="form.idTipoConceptoFarmacia"
+              hide-details
+              :disabled="readonly"
+              :error="form.errors.has('idTipoConceptoFarmacia')"
+              :error-messages="form.errors.get('idTipoConceptoFarmacia')"
+            ></v-select>    
+          </v-col >
+          <v-col class="d-flex pb-0" cols="12" md="6">
+            <v-select dense outlined
+              clearable
+              :items="meta.utilizadoEn"
+              type="search"
+              label="Utilizado En"
+              v-model="form.UtilizadoEn"
+              hide-details
+              :disabled="readonly"
+              :error="form.errors.has('UtilizadoEn')"
+              :error-messages="form.errors.get('UtilizadoEn')"
+            ></v-select> 
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col class="d-flex pb-0" cols="12" md="8">   
+            <v-select dense outlined
+              clearable
+              :items="meta.areaTramitaSeguro"
+              type="search"
+              label="Area Tramita Seguro (Reembolso)"
+              v-model="form.idAreaTramitaSeguros"
+              hide-details
+              :disabled="readonly"
+              :error="form.errors.has('idAreaTramitaSeguros')"
+              :error-messages="form.errors.get('idAreaTramitaSeguros')"
+            ></v-select>    
+          </v-col >
+          <v-col class="d-flex pb-0" cols="12" md="4">
+            <v-text-field
+              v-model="form.CodigoFuenteFinanciamientoSEM"
+              label="Código Sistema SEM"
+              :error="form.errors.has('CodigoFuenteFinanciamientoSEM')"
+              :error-messages="form.errors.get('CodigoFuenteFinanciamientoSEM')"
+              hide-details="auto"
+              dense
+              outlined
+              maxlength="1"
+              :readonly="readonly"
+            >
+            </v-text-field>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col class="d-flex pb-0" cols="12" md="6">
+            <v-checkbox 
+                :disabled="readonly"
+                v-model="form.EsUsadoEnCaja"
+                label="Usado en CAJA(pacientes Externos)"
+              ></v-checkbox>
+          </v-col>
+          <v-col class="d-flex pb-0" cols="12" md="6">   
+            <v-text-field
+              v-model="form.CodigoHIS"
+              label="Código Sistema His"
+              :error="form.errors.has('CodigoHIS')"
+              :error-messages="form.errors.get('CodigoHIS')"
+              hide-details="auto"
+              dense
+              outlined 
+              maxlength="2"
+              :readonly="readonly"
+            >
+            </v-text-field>
+          </v-col >
+        </v-row>
+        <!-- TARIFARIO  -->
+        <v-col cols="12" class="px-0 py-1">
+          <v-card outlined>
+            <v-card-subtitle class="d-flex py-2">TARIFARIO</v-card-subtitle>
+            <v-divider class="my-0"></v-divider>
+            <v-card-text>
+              <v-row>
+                <v-col class="d-flex pb-0"  cols="12" md="9">
+                  <v-autocomplete dense outlined
+                        label="Tipo Financiamiento"
                         clearable
-                        :items="tipoFinanciador"
-                        @change="devuelveCodigoFinanciador($event)"
-                        type="search"
-                        label="Tipo Financiador"
-                        v-model="form.idTipoFinanciador"
-                        hide-details
+                        :items="meta.tipoFinanciamiento"
+                        v-model="tarifa"
                         :disabled="readonly"
-                        :error="form.errors.has('idTipoFinanciador')"
-                        :error-messages="form.errors.get('idTipoFinanciador')"
-                    ></v-select>
-                </v-col>
-                <v-col cols="4" sm="4" md="4">
-                    <v-text-field
-                        v-model="form.codigo"
-                        label="Código" clearable
-                        :error="form.errors.has('codigo')"
-                        :error-messages="msgAlert.ruc ? msgAlert.ruc : form.errors.get('codigo')"
-                        hide-details="auto"
-                        dense
-                        outlined
-                        :readonly="readonlyCodigo"
-                    >
-                    </v-text-field>
-                </v-col>
-
-                <v-col cols="8" sm="8" md="8">
-                    <v-text-field
-                    v-model="form.Descripcion"
-                    label="Fuente Financiamiento/IAFA"
-                    :error="form.errors.has('Descripcion')"
-                    :error-messages="form.errors.get('Descripcion')"
-                    hide-details="auto"
-                    dense clearable
-                    outlined
-                    :readonly="readonly"
-                    >
-                    </v-text-field>
-                </v-col>
-                <v-col cols="12" sm="6" md="6">
-                    <v-select dense outlined
-                    clearable
-                    :items="tipoConcepto"
-                    type="search"
-                    label="Tipo Concepto Farmacia (Form.ICI)"
-                    v-model="form.idTipoConceptoFarmacia"
-                    hide-details
-                    :disabled="readonly"
-                    :error="form.errors.has('idTipoConceptoFarmacia')"
-                    :error-messages="form.errors.get('idTipoConceptoFarmacia')"
-                    ></v-select>
+                        :error="form.errors.has('idAreaTramitaSeguros')"
+                        :error-messages=" msgAlert.tarifario ? msgAlert.tarifario : form.errors.get('idAreaTramitaSeguros')"
+                    ></v-autocomplete>   
                 </v-col >
-                <v-col cols="12" sm="6" md="6">
-                    <v-select dense outlined
-                    clearable
-                    :items="meta.utilizadoEn"
-                    type="search"
-                    label="Utilizado En"
-                    v-model="form.UtilizadoEn"
-                    hide-details
+                <v-col class="d-flex pb-0" cols="12" md="3">
+                  <v-btn small
+                    @click="addTarifas()"
                     :disabled="readonly"
-                    :error="form.errors.has('UtilizadoEn')"
-                    :error-messages="form.errors.get('UtilizadoEn')"
-                    ></v-select>
+                    color="indigo"
+                    dark
+                  >
+                  + Agregar 
+                  </v-btn>
                 </v-col>
-                <v-col cols="12" sm="6" md="6">
-                    <v-select dense outlined
-                    clearable
-                    :items="meta.areaTramitaSeguro"
-                    type="search"
-                    label="Area Tramita Seguro (Reembolso)"
-                    v-model="form.idAreaTramitaSeguros"
-                    hide-details
-                    :disabled="readonly"
-                    :error="form.errors.has('idAreaTramitaSeguros')"
-                    :error-messages="form.errors.get('idAreaTramitaSeguros')"
-                    ></v-select>
-                </v-col >
-                <v-col cols="12" sm="6" md="6">
-                    <v-checkbox dense hide-details="auto"
-                        :disabled="readonly"
-                        v-model="form.EsUsadoEnCaja"
-                        label="Usado en CAJA (pacientes Externos)"
-                    ></v-checkbox>
+              </v-row>
+              <v-row>
+                <v-col class="d-flex pt-0" cols="12" md="12">
+                  <v-simple-table dense :loading="loading">
+                    <template v-slot:default>
+                      <thead>
+                        <tr>
+                          <th class="text-left">
+                            ID
+                          </th>
+                          <th class="text-left">
+                            PRODUCTO / PLAN
+                          </th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="(t, index) in form.tarifas" :key="index">
+                          <td>{{t.value}}</td>
+                          <td>{{t.text }}</td>
+                          <td><v-btn small
+                                @click="eliminarTarifa(t.value)"
+                                :disabled="readonly"
+                                color="red"
+                                dark
+                              >
+                              X
+                              </v-btn>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </template>
+                  </v-simple-table>
                 </v-col>
-                <v-col cols="6" sm="6" md="6">
-                    <v-text-field
-                    v-model="form.CodigoFuenteFinanciamientoSEM"
-                    label="Código Sistema SEM"
-                    :error="form.errors.has('CodigoFuenteFinanciamientoSEM')"
-                    :error-messages="form.errors.get('CodigoFuenteFinanciamientoSEM')"
-                    hide-details="auto"
-                    dense clearable
-                    outlined
-                    maxlength="1"
-                    :readonly="readonly"
-                    >
-                    </v-text-field>
-                </v-col>
-
-                <v-col cols="6" sm="6" md="6">
-                    <v-text-field
-                    v-model="form.CodigoHIS"
-                    label="Código Sistema His"
-                    :error="form.errors.has('CodigoHIS')"
-                    :error-messages="form.errors.get('CodigoHIS')"
-                    hide-details="auto"
-                    dense clearable
-                    outlined
-                    maxlength="2"
-                    :readonly="readonly"
-                    >
-                    </v-text-field>
-                </v-col >
-
-                <!-- TARIFARIO  -->
-                <v-col cols="12" sm="12" md="12">
-                    <v-card outlined>
-                        <v-card-subtitle class="d-flex py-2">TARIFARIO</v-card-subtitle>
-                        <v-divider class="my-0"></v-divider>
-                        <v-card-text>
-                            <v-row dense>
-                                <v-col cols="10" sm="10" md="10">
-                                    <v-autocomplete dense outlined
-                                        label="Tipo Financiamiento"
-                                        clearable
-                                        :items="meta.tipoFinanciamiento"
-                                        v-model="tarifa"
-                                        :disabled="readonly"
-                                        :error="form.errors.has('idAreaTramitaSeguros')"
-                                        :error-messages=" msgAlert.tarifario ? msgAlert.tarifario : form.errors.get('idAreaTramitaSeguros')"
-                                    ></v-autocomplete>
-                                </v-col >
-                                <v-col class="text-left" cols="2" sm="2" md="2">
-                                    <v-btn
-                                        @click="addTarifas()"
-                                        :disabled="readonly"
-                                        text fab small
-                                    >
-                                    <v-icon color="primary">mdi-plus</v-icon>
-                                    </v-btn>
-                                </v-col>
-
-                                <v-col class="mt-n6" width="90%" cols="12" sm="12" md="12">
-                                    <v-simple-table dense :loading="loading" class="elevation-2 rounded">
-                                        <template v-slot:default>
-                                            <thead>
-                                                <tr>
-                                                    <th class="text-center">
-                                                        ID
-                                                    </th>
-                                                    <th class="text-center">
-                                                        PRODUCTO / PLAN
-                                                    </th>
-                                                    <th class="text-center" width="20px">Acciones</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr v-for="(t, index) in form.tarifas" :key="index">
-                                                <td class="text-center">{{t.value}}</td>
-                                                <td class="text-center">{{t.text }}</td>
-                                                <td class="text-center"><v-btn x-small
-                                                        @click="eliminarTarifa(t.value)"
-                                                        :disabled="readonly"
-                                                        text
-                                                    >
-                                                    <v-icon small color="error">mdi-delete</v-icon>
-                                                    </v-btn>
-                                                </td>
-                                                </tr>
-                                            </tbody>
-                                        </template>
-                                    </v-simple-table>
-                                </v-col>
-                            </v-row>
-                        </v-card-text>
-                    </v-card>
-                </v-col>
-            </v-row>
+              </v-row>
+            </v-card-text>
+          </v-card>
+        </v-col>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -224,7 +235,7 @@
           v-if="action == 'create'"
           :loading="saving"
           :disabled="loadingForm"
-          >Crear</v-btn
+          >Guardar</v-btn
         >
         <v-btn
           color="success"
@@ -253,8 +264,8 @@ export default {
   data() {
     return {
       apiResource: '/common/fuente-financiamiento',
-      icon: "mdi-cash-multiple",
-      title: "Fuente Financiamiento",
+      icon: "mdi-clipboard-check",
+      title: "Registro - Fuente Financiamiento",
       dialog: false,
       saving: false,
       loading: false,
@@ -488,14 +499,11 @@ export default {
     },
 
   },
-
-
+  
+  
 
 };
 </script>
 
 <style>
-    .custom-checkbox>>>label {
-        margin-bottom: 0 !important;
-    }
 </style>

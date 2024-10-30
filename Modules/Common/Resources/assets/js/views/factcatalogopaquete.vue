@@ -1,5 +1,5 @@
 <template>
-    <FactCatalogoPaquete/>
+    <FactCatalogoPaquete class="pa-3" />
 </template>
 
 <script>

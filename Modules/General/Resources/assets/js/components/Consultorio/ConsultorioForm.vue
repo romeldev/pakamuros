@@ -10,12 +10,12 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
+            <!-- <v-divider class="ma-0"></v-divider> -->
+            <v-card-text class="pt-1">
                 <v-row>
                     <v-col cols="12" sm="6">
                         <v-row>
@@ -32,7 +32,7 @@
                                             <v-col cols="12">
                                                 <v-autocomplete dense outlined
                                                     :items="meta.servicios"
-                                                    label="Servicio" clearable
+                                                    label="Servicio"
                                                     v-model="form.IdServicio"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdServicio')"
@@ -42,7 +42,7 @@
                                             <!-- Codigo -->
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
-                                                    label="Codigo" clearable
+                                                    label="Codigo"
                                                     v-model="form.Codigo"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Codigo')"
@@ -52,7 +52,7 @@
                                             <!-- Nombre -->
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
-                                                    label="Nombre" clearable
+                                                    label="Nombre"
                                                     v-model="form.Nombre"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Nombre')"
@@ -60,7 +60,7 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- UsaFua -->
-                                            <v-col cols="6" sm="6">
+                                            <v-col cols="12" sm="6">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="UsaFua"
@@ -72,7 +72,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- Activo -->
-                                            <v-col cols="6" sm="6">
+                                            <v-col cols="12" sm="6">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="Activo"
@@ -83,7 +83,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- EsPuntoCarga -->
-                                            <v-col cols="6" sm="6">
+                                            <v-col cols="12" sm="6">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="Es punto de carga"
@@ -94,7 +94,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- Color -->
-                                            <v-col cols="6" sm="6">
+                                            <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     type="color"
                                                     label="Color"
@@ -106,9 +106,9 @@
                                             </v-col>
 
                                             <!-- CodigoServicioRenaes -->
-                                            <v-col cols="12" sm="12" md="6">
+                                            <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
-                                                    label="Codigo (RENAES)" clearable
+                                                    label="Codigo (RENAES)"
                                                     v-model="form.CodigoRenaes"
                                                     hide-details="auto"
                                                     :error="form.errors.has('CodigoRenaes')"
@@ -116,8 +116,8 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- TiempoPromedioAtencion -->
-                                            <v-col cols="12" sm="12" md="6">
-                                                <v-text-field dense outlined clearable
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
                                                     label="Tiempo promedio de atencion"
                                                     v-model="form.TiempoPromedioAtencion"
                                                     hide-details="auto"
@@ -201,7 +201,7 @@
                                     <v-card-text>
                                         <v-row>
                                             <!-- IdTipoSexo -->
-                                            <v-col cols="6" sm="12" md="6">
+                                            <v-col cols="12" sm="6">
                                                 <v-select dense outlined clearable
                                                     :items="meta.sexos"
                                                     label="Sexo"
@@ -212,7 +212,7 @@
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdTipoSexo -->
-                                            <v-col cols="6" sm="12" md="6">
+                                            <v-col cols="12" sm="6">
                                                 <v-select dense outlined clearable
                                                     :items="meta.edades"
                                                     label="Tipo de edad"
@@ -224,9 +224,9 @@
                                                 ></v-select>
                                             </v-col>
                                             <!-- EdadMinima -->
-                                            <v-col cols="6" sm="12" md="6">
+                                            <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
-                                                    label="Edad mínima" clearable
+                                                    label="Edad mínima"
                                                     v-model="form.EdadMinima"
                                                     hide-details="auto"
                                                     :error="form.errors.has('EdadMinima')"
@@ -235,11 +235,11 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- EdadMaxima -->
-                                            <v-col cols="6" sm="12" md="6">
+                                            <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Edad máxima"
                                                     v-model="form.EdadMaxima"
-                                                    hide-details="auto" clearable
+                                                    hide-details="auto"
                                                     :error="form.errors.has('EdadMaxima')"
                                                     :error-messages="form.errors.get('EdadMaxima')"
                                                     :disabled="!this.form.IdTipoEdad"
@@ -340,7 +340,7 @@
                                                     v-model="form.SincronizaLab"
                                                     hide-details="auto"
                                                     :error="form.errors.has('SincronizaLab')"
-                                                    :error-messages="form.errors.get('SincronizaLab')"
+                                                    :error-messages="form.errors.get('SincronizaLab')"                                                    
                                                 ></v-checkbox>
                                             </v-col>
                                             <v-col cols="12" class="py-0">
@@ -350,7 +350,7 @@
                                                     v-model="form.GeneraOrden"
                                                     hide-details="auto"
                                                     :error="form.errors.has('GeneraOrden')"
-                                                    :error-messages="form.errors.get('GeneraOrden')"
+                                                    :error-messages="form.errors.get('GeneraOrden')"                                                    
                                                 ></v-checkbox>
                                             </v-col>
                                             <v-col cols="12" class="py-0">
@@ -360,7 +360,7 @@
                                                     v-model="form.HisProgramas"
                                                     hide-details="auto"
                                                     :error="form.errors.has('HisProgramas')"
-                                                    :error-messages="form.errors.get('HisProgramas')"
+                                                    :error-messages="form.errors.get('HisProgramas')"                                                    
                                                 ></v-checkbox>
                                             </v-col>
                                         </v-row>
@@ -381,21 +381,21 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
-                <v-btn color="primary"
+                <v-btn text color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Crear
+                    Agregar
                 </v-btn>
-                <v-btn color="success"
+                <v-btn text color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Actualizar
+                    Modificar
                 </v-btn>
-                <v-btn color="error"
+                <v-btn text color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -416,7 +416,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-store-cog-outline',
+            icon: 'mdi-table',
             title: 'CONSULTORIO',
             apiResource: '/common/consultorios',
             dialog: false,
@@ -485,7 +485,7 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             if(action!=='create'){
-                const itemTmp = JSON.parse(JSON.stringify(item));
+                const itemTmp = JSON.parse(JSON.stringify(item));                
                 this.form.fill(itemTmp)
             }
         },

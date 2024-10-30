@@ -8,7 +8,8 @@
       <v-row dense>
         <v-col cols="12">
           <v-select
-            dense outlined clearable
+            dense
+            outlined
             label="Nivel de Riesgo"
             hide-details="auto"
             :items="meta['planesAnestesicos']"

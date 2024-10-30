@@ -29,8 +29,7 @@ class Rol extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdRol,
-                'text'  => $item->Nombre,
-                'disabled' => !$item->Estado
+                'text'  => $item->Nombre
             ];
         });
     }

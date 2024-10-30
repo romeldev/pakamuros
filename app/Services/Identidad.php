@@ -13,13 +13,11 @@ class Identidad extends Model
 {
     // 43707693: persona con tres nombres
 
-    public static function buscar($IdDocIdentidad, $NroDocumento, $busquedaLocal=true)
-    {   
-        if($busquedaLocal){
-            $data = self::buscarLocal($IdDocIdentidad, $NroDocumento);
-            if($data['success']) return $data;
-        }
-        
+    public static function buscar($IdDocIdentidad, $NroDocumento)
+    {
+        $data = self::buscarLocal($IdDocIdentidad, $NroDocumento);
+        if($data['success']) return $data;
+
         if($IdDocIdentidad==DocIdentidad::DNI) { //SOLO DNI
             return  self::buscarReniec($NroDocumento);
         }

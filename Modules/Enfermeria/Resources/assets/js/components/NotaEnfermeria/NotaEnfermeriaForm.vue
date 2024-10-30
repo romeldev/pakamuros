@@ -5,23 +5,22 @@
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <!--     @change="validofechaApertura()"  -->
                 <!-- @change="validohora()" -->
                 <!-- :min="today" :max="today" -->
                 <v-row>
                     <v-col cols="12" sm="6">
-                        <v-text-field label="Fecha" dense outlined type="date" v-model="form.FechaApertura"
+                        <v-text-field label="Fecha" type="date" v-model="form.FechaApertura"
                         style="background-color: white; margin-right: 20px;"   :disabled="action !='create'">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <v-text-field label="Hora" dense outlined type="time" v-model="form.HoraApertura"
+                        <v-text-field label="Hora" type="time" v-model="form.HoraApertura" 
                             style="background-color: white;" :disabled="action !='create'"  >
                         </v-text-field>
                     </v-col>
@@ -96,8 +95,8 @@ export default {
 
             // current: this.getCurrentTime(), // Variable para almacenar la hora actual
 
-
-
+            
+            
 
             form: new Form({
                 FechaApertura: this.getTodayDate(),
@@ -170,7 +169,7 @@ export default {
     //     const seconds = String(now.getSeconds()).padStart(2, '0');
     //     return `${hours}:${minutes}:${seconds}`;
     // },
-
+     
         getData() {
             this.$refs.dataTable.getRecords();
         },
@@ -219,26 +218,26 @@ export default {
                            let horaActual = this.obtenghoraactual();
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
-
+              
                 // this.HoraCierre = item.HoraCierre
             }
-
+        
 
             await this.getMeta()
 
-
+           
             if (action === 'create') {
                 this.idnota = item.IdNota
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdSignoVital = item.IdSignoVital
                 this.FechaApertura = item.FechaApertura
                 // this.HoraApertura = item.HoraApertura
-                this.title = 'APERTURA'
+                this.title = 'APERTURA - NOTA DE ENFERMERIA'
             }
             // if(!this.loadedMeta) await this.getMeta()
 
             else if (action === 'cerrarnota') {
-                this.title = 'CIERRE'
+                this.title = 'CIERRE - NOTA DE ENFERMERIA'
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
                 // this.HoraCierre = item.HoraCierre
@@ -246,7 +245,7 @@ export default {
             else {
                 //action eliminar
                 this.idnota = item.IdNota
-                this.title = 'ELIMINAR'
+                this.title = 'ELIMINAR - NOTA DE ENFERMERIA'
                 console.log("fecha", this.convertirFecha(item.FechaApertura))
                 this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
                 if (item) {
@@ -296,7 +295,7 @@ export default {
                         // Imprimir la respuesta completa en la consola
 
                      //   const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
-                     //   const fechaUltima = moment(response.data.FechaCierre);
+                     //   const fechaUltima = moment(response.data.FechaCierre); 
                       //  const fechaActual = moment();  // Captura la fecha y hora actual del sistema
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
                     const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
@@ -319,12 +318,12 @@ export default {
                             this.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');
                             return; // Detiene la ejecución para evitar el registro
                         }
-
-
-
+                                        
+                    
+                
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
-
+     
                     // Verifica si IdMedico está presente
                     if (!this.form.IdMedico) {
                         this.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
@@ -424,7 +423,7 @@ export default {
             let horaActual = horas + ':' + minutos;
             return horaActual;
         },
-
+ 
 
         validohora() {
             let horaval = this.form.HoraApertura; //obtengo lo que escribo de la hora
@@ -453,7 +452,7 @@ export default {
                     this.$toast('error', 'Error al obtener los meta datos');
                 }
                 // this.loadedMeta = true;
-
+ 
             } catch (error) {
                 console.error(error.message);
                 this.$toast('error', 'Error al obtener los meta datos');
@@ -518,10 +517,10 @@ export default {
     /* Angle of the tip */
 }
 
-/* .v-btn .v-icon {
-    /* margin-right: 10px; */
-    /* Adjust spacing as needed
-} */
+.v-btn .v-icon {
+    margin-right: 10px;
+    /* Adjust spacing as needed */
+}
 .message-content {
     color: #4B4B4B; /* Gris plomo */
 }

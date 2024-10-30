@@ -10,23 +10,23 @@
                             <slot name="title"></slot>
                         </v-chip>
                         <label class="control-label font-custom">
-                            <!-- <strong>Filtros de busqueda </strong> -->
+                            <strong>Filtros de busqueda </strong>
                         </label>
                         <template v-if="!see_more">
                             <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
-                                    [+ Filtros]</strong></a>
+                                    [+ Ver más]</strong></a>
                         </template>
                         <template v-else>
-                            <a class="control-label font-weight-bold font-custom" style="color: #ff2323;" @click="clickSeeMore"><strong>
-                                    [- Filtros]</strong></a>
+                            <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
+                                    [- Ver menos]</strong></a>
                         </template>
                     </div>
                 </div>
                 <div class="col-md-4 py-1 text-right" v-if="create">
                     <slot name="optButtons">
                         <v-btn small color="primary" @click="$emit('crudClicked', { action: 'create' })">
-                            <v-icon left>mdi-plus</v-icon>
-                                Nuevo
+                            <v-icon left> mdi-plus-thick </v-icon>
+                            AGREGAR
                         </v-btn>
                     </slot>
                 </div>
@@ -36,41 +36,42 @@
                 <template v-if="dateFilters">
                     <slot name="datefilters">
                         <div class="col-md-3 col-lg-2">
-                            <v-select v-model="form.period" :items="periods" @change="changePeriod" label="Periodo" clearable
+                            <v-select v-model="form.period" :items="periods" @change="changePeriod" label="Periodo"
                                 hide-details dense outlined></v-select>
                         </div>
                         <template v-if="form.period === 'month' || form.period === 'between_months'">
                             <div class="col-md-4 col-lg-2">
                                 <v-text-field v-model="form.month_start" type="month" @change="changeDisabledMonths"
-                                    value-format="yyyy-MM" format="MM/yyyy" label="Mes de" hide-details dense clearable
+                                    value-format="yyyy-MM" format="MM/yyyy" label="Mes de" hide-details dense
                                     outlined></v-text-field>
                             </div>
                         </template>
                         <template v-if="form.period === 'between_months'">
                             <div class="col-md-4 col-lg-2">
-                                <v-text-field v-model="form.month_end" type="month" value-format="yyyy-MM" format="MM/yyyy" clearable
+                                <v-text-field v-model="form.month_end" type="month" value-format="yyyy-MM" format="MM/yyyy"
                                     label="Mes al" hide-details dense outlined></v-text-field>
                             </div>
                         </template>
                         <template v-if="form.period === 'date' || form.period === 'between_dates'">
                             <div class="col-md-4 col-lg-2">
                                 <v-text-field v-model="form.date_start" type="date" @change="changeDisabledDates"
-                                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense clearable
+                                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
                                     outlined></v-text-field>
                             </div>
                         </template>
                         <template v-if="form.period === 'between_dates'">
                             <div class="col-md-4 col-lg-2">
                                 <v-text-field v-model="form.date_end" type="date" :picker-options="pickerOptionsDates"
-                                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense clearable
+                                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
                                     outlined></v-text-field>
                             </div>
                         </template>
                     </slot>
                 </template>
                 <div class="col-md-4 col-lg-2">
-                    <v-btn color="primary" fab small @click.prevent="$emit('clicked')" :loading="loading_submit">
-                        <v-icon> mdi-magnify </v-icon>
+                    <v-btn color="primary" @click.prevent="$emit('clicked')" :loading="loading_submit" outlined>
+                        <v-icon left> mdi-magnify </v-icon>
+                        Buscar
                     </v-btn>
                 </div>
             </div>
@@ -79,10 +80,10 @@
             <div class="col-12">
                 <slot name="downloads">
                     <template>
-                        <v-btn small dark color="error" v-if="pdf" @click.prevent="clickDownload('pdf')"
-                            :loading="loading_submit"><v-icon left> mdi-file-pdf-box </v-icon>Exportar</v-btn>
-                        <v-btn small dark color="#107D42" v-if="excel" @click.prevent="clickDownload('excel')"
-                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar</v-btn>
+                        <v-btn color="error" v-if="pdf" @click.prevent="clickDownload('pdf')"
+                            :loading="loading_submit"><v-icon left> mdi-file-document </v-icon>Exportar PDF</v-btn>
+                        <v-btn color="success" v-if="excel" @click.prevent="clickDownload('excel')"
+                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
                     </template>
                 </slot>
             </div>

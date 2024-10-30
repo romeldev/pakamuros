@@ -1,10 +1,10 @@
 <template>
-    <v-card>
+    <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC S/N CUENTA"
                 @click:search="$refs.dataTable.getRecords()" filter>
                 <template #body.append>
-                    <v-col md="4">
+                    <v-col md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()" clearable>
                         </PacienteField>
                     </v-col>
@@ -41,8 +41,8 @@ export default {
         }),
         headers: [
             { text: 'Archivo', value: 'name' },
-            { text: 'F. Actualización', value: 'date', 'width': '15rem', align: 'center' },
-            { text: 'Acciones', value: 'actions', sortable: false, "width": "5rem", align: 'center' },
+            { text: 'F.Actualización', value: 'date', 'width': '15rem' },
+            { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),
     methods: {

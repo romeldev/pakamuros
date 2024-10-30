@@ -1,5 +1,5 @@
 <template>
-    <v-data-table dense :headers="respHeaders" :items="itemsWithIndex" loading-text="Cargando..." class="elevation-2 rounded"
+    <v-data-table dense :headers="respHeaders" :items="itemsWithIndex" loading-text="Cargando..."
         :show-select="showSelect" :item-key="itemKey" :single-select="singleSelect" v-model="selectedComp"
         :items-per-page="perPage" :footer-props="{ 'items-per-page-options': [perPage], }">
         <template v-slot:top>
@@ -12,7 +12,7 @@
                 </template>
                 <template v-else>
                     <v-btn icon @click="removeItem(item.idx_xyz)" small :disabled="readonly">
-                        <v-icon small color="error">mdi-delete</v-icon>
+                        <v-icon color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </slot>

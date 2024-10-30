@@ -1,15 +1,15 @@
 <template>
-    <v-card>
+    <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="3">
+                    <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </v-col>
-                    <v-col cols="12" md="3">
+                    <v-col cols="12" md="2">
                         <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
                             v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
@@ -18,16 +18,11 @@
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="9" md="2">
+                    <v-col cols="12" md="2">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <!-- <v-col cols="3" md="2">
-                        <v-btn fab small class="primary right" @click="getData()">
-                            <v-icon>mdi-magnify</v-icon>
-                        </v-btn>
-                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -59,7 +54,7 @@ import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
         title: "OTROS RIESGOS QUIRÚRGICOS",
-        icon: "mdi-medication-outline",
+        icon: "mdi-account-heart-outline",
         permissions: "CqxRQOtros",
         apiUrl: "/cqx/rq/otro",
         form: new Form({
@@ -70,16 +65,16 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: 'N° Cuenta', value: 'IdCuenta', align: 'center' },
+            { text: 'N° Cuenta', value: 'IdCuenta' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
-            { text: 'Especialidad QX', value: 'EspecialidadQX' },
-            { text: 'Diagnóstico', value: 'Diagnostico' },
+            { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+            { text: 'EspecialidadQX', value: 'EspecialidadQX' },
+            { text: 'Diagnostico', value: 'Diagnostico' },
             { text: 'Procedimiento', value: 'Procedimiento' },
-            { text: 'Tipo Riesgo', value: 'TipoRiesgo', align: 'center' },
-            { text: 'Estado', value: 'Estado', align: 'center' },
-            { text: 'Fecha', value: 'FechaCreacion', align: 'center' },
-            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem", align: 'center' },
+            { text: 'TipoRiesgo', value: 'TipoRiesgo' },
+            { text: 'Estado', value: 'Estado' },
+            { text: 'Fecha', value: 'FechaCreacion' },
+            { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),
     computed: {

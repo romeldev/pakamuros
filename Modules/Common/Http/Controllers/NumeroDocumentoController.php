@@ -29,6 +29,7 @@ class NumeroDocumentoController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $nroDocumento = (new NumeroDocumento())->saveData($request);
+            // return new NumeroDocumentoResource($nroDocumento);
             DB::connection('sigh')->commit();
             return new NumeroDocumentoResource($nroDocumento);
         } catch (\Exception $e) {
@@ -37,56 +38,31 @@ class NumeroDocumentoController extends Controller
         }
     }
 
-    public function update(NumeroDocumentoRequest $request, $idCaja, $idTipoComprobante)
+    public function update(NumeroDocumentoRequest $request, NumeroDocumento $nroDocumento)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $nroDocumento = NumeroDocumento::where('IdCaja', $idCaja)
-                                           ->where('IdTipoComprobante', $idTipoComprobante)
-                                           ->firstOrFail();
-
             $nroDocumento->saveData($request);
-
+            // return new NumeroDocumentoResource($nroDocumento);
             DB::connection('sigh')->commit();
             return new NumeroDocumentoResource($nroDocumento);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['error' => 'Error al actualizar el registro: ' . $e->getMessage()], 500);
+            return response()->json($e->getMessage(), 500);
         }
     }
-
-
-
 
     public function show(NumeroDocumento $nroDocumento)
     {
         return new NumeroDocumentoResource($nroDocumento);
     }
 
-    // public function destroy(NumeroDocumento $nroDocumento)
-    // {
-    //     DB::connection('sigh')->beginTransaction();
-    //     try {
-    //         $deleted = $nroDocumento->deleteData();
-    //         // return response()->json(['deleted' => $deleted]);
-    //         DB::connection('sigh')->commit();
-    //         return response()->json(['deleted' => $deleted]);
-    //     } catch (\Exception $e) {
-    //         DB::connection('sigh')->rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
-    public function destroy($IdCaja, $IdTipoComprobante)
+    public function destroy(NumeroDocumento $nroDocumento)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            // Busca el documento utilizando IdCaja y IdTipoComprobante
-            $nroDocumento = NumeroDocumento::where('IdCaja', $IdCaja)
-                ->where('IdTipoComprobante', $IdTipoComprobante)
-                ->firstOrFail(); // Lanza un 404 si no se encuentra
-
-            $deleted = $nroDocumento->deleteData(); // Asegúrate de que este método esté definido en tu modelo
-
+            $deleted = $nroDocumento->deleteData();
+            // return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {

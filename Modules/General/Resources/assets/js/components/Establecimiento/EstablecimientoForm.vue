@@ -12,30 +12,18 @@
           {{ title }}
 
           <v-spacer></v-spacer>
-          <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
+          <v-btn icon @click="close()">
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
         </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-        <v-card-text class="pt-3">
+        <v-card-text>
+          <br />
+
           <v-row>
-            <!-- Codigo -->
-            <v-col cols="12" sm="4" md="4">
-              <v-text-field
-                dense clearable
-                outlined
-                type="text"
-                :label="'Codigo'"
-                v-model="form.Codigo"
-                hide-details="auto"
-                :error="form.errors.has('Codigo')"
-                :error-messages="form.errors.get('Codigo')"
-              ></v-text-field>
-            </v-col>
             <!-- Nombre -->
-            <v-col cols="12" sm="8" md="8">
+            <v-col cols="12" md="8">
               <v-text-field
-                dense clearable
+                dense
                 outlined
                 type="text"
                 :label="'Nombre'"
@@ -46,10 +34,22 @@
 
               ></v-text-field>
             </v-col>
-
-            <v-col cols="12" sm="12" md="12">
+            <!-- Codigo -->
+            <v-col cols="12" md="4">
               <v-text-field
-                dense clearable
+                dense
+                outlined
+                type="text"
+                :label="'Codigo'"
+                v-model="form.Codigo"
+                hide-details="auto"
+                :error="form.errors.has('Codigo')"
+                :error-messages="form.errors.get('Codigo')"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="4">
+              <v-text-field
+                dense
                 outlined
                 type="text"
                 :label="'Dirección'"
@@ -60,8 +60,17 @@
               ></v-text-field>
             </v-col>
 
-            <v-col cols="12" sm="12" md="12">
-
+            <v-col cols="12">
+              <v-card outlined>
+                  <v-card-subtitle class="d-flex py-2">
+                      ELIJA EL DEPARTAMENTO
+                  </v-card-subtitle>
+                  <v-divider class="my-0"></v-divider>
+                  <v-card-text>
+                      <v-row>
+                       <!-- DEPARTAMENTO -->
+                       <v-row>
+                        <v-col  cols="12" md="6">
                           <v-select
                             :loading="loadingMeta"
                             :items="meta.departamentos"
@@ -70,15 +79,30 @@
                             :error="form.errors.has('IdDepartamento')"
                             :error-messages="form.errors.get('IdDepartamento')"
                             label="Departamentos"
-                            dense clearable
+                            dense
                             outlined
                             @change="fndepartamento"
                           >
                           </v-select>
-            </v-col>
+                        </v-col>
+                      </v-row>
 
-            <v-col cols="12" sm="6" md="6">
+                      </v-row>
+                  </v-card-text>
+              </v-card>
+          </v-col>
 
+          <v-col cols="12">
+            <v-card outlined>
+                <v-card-subtitle class="d-flex py-2">
+                    ELIJA LA PROVINCIA
+                </v-card-subtitle>
+                <v-divider class="my-0"></v-divider>
+                <v-card-text>
+                    <v-row>
+                         <!-- PROVINCIAS -->
+                         <v-row>
+                          <v-col cols="12" md="6">
                             <v-select
                               :loading="loadingMeta"
                               :items="meta.provincias"
@@ -89,14 +113,28 @@
                               label="Provincias"
                               item-text="Nombre"
                               item-value="IdProvincia"
-                              dense clearable
+                              dense
                               outlined
                               @change="fnprovincia"
                             >
                             </v-select>
-            </v-col>
-            <v-col cols="12" sm="6" md="6">
-
+                          </v-col>
+                        </v-row>
+                    </v-row>
+                </v-card-text>
+            </v-card>
+        </v-col>
+        <v-col cols="12">
+          <v-card outlined>
+              <v-card-subtitle class="d-flex py-2">
+                  ELIJA EL DISTRITO
+              </v-card-subtitle>
+              <v-divider class="my-0"></v-divider>
+              <v-card-text>
+                  <v-row>
+                       <!-- DISTRITOS -->
+                       <v-row>
+                        <v-col  cols="12" md="6">
                           <v-select
                             :loading="loadingMeta"
                             :items="meta.distritos"
@@ -107,16 +145,34 @@
                             label="Distritos"
                             item-text="Nombre"
                             item-value="IdDistrito"
-                            dense clearable
+                            dense
                             outlined
                           >
                           </v-select>
-            </v-col>
+                        </v-col>
+                      </v-row>
+                  </v-row>
+              </v-card-text>
+          </v-card>
+      </v-col>
 
-            <v-col cols="3" sm="3" md="2">
+            <!-- <v-col cols="12" md="4">
+              <v-text-field
+                dense
+                outlined
+                type="text"
+                :label="'Estado'"
+                v-model="form.Estado"
+                hide-details="auto"
+                :error="form.errors.has('Estado')"
+                :error-messages="form.errors.get('Estado')"
+              ></v-text-field>
+            </v-col> -->
+
+            <v-col cols="12" sm="6">
               <v-checkbox dense
                   class="custom-checkbox"
-                  label="Habilitar"
+                  label="HABILITAR"
                   v-model="form.Estado"
                   hide-details="auto"
                   :error="form.errors.has('Estado')"
@@ -124,7 +180,11 @@
               ></v-checkbox>
           </v-col>
 
-            <v-col cols="9" sm="9" md="10">
+          </v-row>
+          <v-row>
+          </v-row>
+          <v-row>
+            <v-col class="d-flex" cols="12" md="12">
               <v-select
                 :loading="loadingMeta"
                 :items="meta.tipoEstablecimiento"
@@ -133,14 +193,16 @@
                 :error="form.errors.has('IdTipo')"
                 :error-messages="form.errors.get('IdTipo')"
                 label="Tipo Establecimiento"
-                dense clearable
+                dense
                 outlined
               >
               </v-select>
             </v-col>
+          </v-row>
 
           <!--Tipo Subsector -->
-            <v-col cols="12" sm="8" md="8">
+           <v-row>
+            <v-col class="d-flex" cols="12" md="12">
               <v-select
                 :loading="loadingMeta"
                 :items="meta.tipoSubsectorOptions"
@@ -149,12 +211,15 @@
                 :error="form.errors.has('IdTipoSubsector')"
                 :error-messages="form.errors.get('IdTipoSubsector')"
                 label="Tipo Subsector"
-                dense clearable
+                dense
                 outlined
               >
               </v-select>
             </v-col>
-            <v-col cols="12" sm="4" md="4">
+          </v-row>
+
+          <v-row>
+            <v-col class="d-flex" cols="12" md="12">
               <v-select
                 :loading="loadingMeta"
                 :items="['MINSA', 'OTROS']"
@@ -163,12 +228,15 @@
                 :error="form.errors.has('Tipo')"
                 :error-messages="form.errors.get('Tipo')"
                 label="Tipo"
-                dense clearable
+                dense
                 outlined
               >
               </v-select>
             </v-col>
-            </v-row>
+          </v-row>
+
+
+
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -178,7 +246,7 @@
             v-if="action == 'create'"
             :loading="saving"
             :disabled="loadingForm"
-            >Crear</v-btn
+            >Guardar</v-btn
           >
           <v-btn
             color="success"
@@ -207,7 +275,7 @@
   export default {
     data() {
       return {
-        icon: "mdi-hospital-building",
+        icon: "mdi-clipboard-check",
         title: "Gestión - Establecimientos",
         dialog: false,
         saving: false,

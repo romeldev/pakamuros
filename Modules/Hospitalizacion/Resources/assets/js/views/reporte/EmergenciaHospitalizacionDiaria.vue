@@ -1,7 +1,7 @@
 <template>
-  <v-card elevation="0" outlined>
+  <v-card elevation="0">
     <v-card-title>
-      <c-basic-filters
+      <c-basic-filters iconTag="gif-cita" textTag="INGRESOS"
         :form.sync="filters"
         :resource="apiResource"
         :donwload.sync="donwload"
@@ -11,7 +11,7 @@
       >
         <template v-slot:title> INGRESOS </template>
         <template slot="filters" slot-scope="{ meta }">
-          <v-col cols="12" sm="4" md="3">
+          <div class="col-md-4 col-lg-2">
             <v-autocomplete
               label="Admisionista"
               v-model="filters.admisionista_id"
@@ -21,8 +21,8 @@
               outlined
               clearable
             ></v-autocomplete>
-          </v-col>
-          <v-col cols="6" sm="4" md="3">
+          </div>
+          <div class="col-md-4 col-lg-2">
             <v-autocomplete
               label="Tipo Financiamiento"
               v-model="filters.fuente_finan_id"
@@ -32,8 +32,8 @@
               outlined
               clearable
             ></v-autocomplete>
-          </v-col>
-          <v-col cols="6" sm="4" md="3">
+          </div>
+          <div class="col-md-4 col-lg-2">
             <v-autocomplete
               label="Tipo Servicio"
               v-model="filters.tipo_servicio_id"
@@ -43,9 +43,19 @@
               outlined
               clearable
             ></v-autocomplete>
-          </v-col>
-
-          <v-col cols="12" sm="4" md="3">
+          </div>
+          <div class="col-md-4 col-lg-2">
+            <v-autocomplete
+              label="Tipo Alta"
+              v-model="filters.tipo_alta_id"
+              :items="meta.tipos_alta"
+              hide-details
+              dense
+              outlined
+              clearable
+            ></v-autocomplete>
+          </div>
+          <div class="col-md-4 col-lg-4">
             <v-text-field
               label="Paciente"
               v-model="paciente.ApellidosNombres"
@@ -60,41 +70,30 @@
               @click:clear="clearPaciente"
               v-on:keyup.enter="$refs.don_mdl_don.openModal()"
             ></v-text-field>
-          </v-col>
-          <v-col cols="6" sm="4" md="3">
-            <v-autocomplete
-              label="Tipo Alta"
-              v-model="filters.tipo_alta_id"
-              :items="meta.tipos_alta"
-              hide-details
-              dense
-              outlined
-              clearable
-            ></v-autocomplete>
-          </v-col>
+          </div>
         </template>
         <template v-slot:datefilters>
-          <v-col cols="6" sm="4" md="3">
+          <div class="col-md-2 col-lg-2">
             <v-select
               hide-details
-              dense clearable
+              dense
               outlined
               :items="tipos_periodos"
               v-model="filters.tipo_periodo"
               label="Buscar en Periodo por"
             ></v-select>
-          </v-col>
-          <v-col cols="6" sm="4" md="3">
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               hide-details
-              dense clearable
+              dense
               outlined
               type="date"
               v-model="filters.date_start"
               label="Fecha Inicio"
             ></v-text-field>
-          </v-col>
-          <v-col cols="6" sm="4" md="3">
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               hide-details
               dense
@@ -104,18 +103,18 @@
               clearable
               label="Hora inicio"
             ></v-text-field>
-          </v-col>
-          <v-col cols="5" sm="4" md="3">
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               hide-details
-              dense clearable
+              dense
               outlined
               type="date"
               v-model="filters.date_end"
               label="Fecha Fin"
             ></v-text-field>
-          </v-col>
-          <v-col cols="5" sm="4" md="3">
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               hide-details
               dense
@@ -125,16 +124,11 @@
               v-model="filters.time_end"
               label="Hora fin"
             ></v-text-field>
-          </v-col>
-          <!-- <v-col cols="2" sm="4" md="3">
-                <v-btn color="primary" fab small @click.prevent="$emit('clicked')" :loading="loading_submit">
-                    <v-icon> mdi-magnify </v-icon>
-                </v-btn>
-            </v-col> -->
+          </div>
         </template>
       </c-basic-filters>
     </v-card-title>
-    <v-card-text>
+    <v-card-text class="py-1">
       <c-simple-data-table
         :apiResource="apiResource"
         :headers="headers"
@@ -231,82 +225,82 @@ export default {
     this.headers = [
       {
         text: "N° Cuenta",
-        align: "center",
+        align: "start",
         sortable: false,
         value: "IdAtencion",
       },
       {
         text: "Paciente",
-        align: "center",
+        align: "start",
         sortable: false,
         value: "PacienteFullName",
       },
       {
-        text: "N° H. Clínica",
-        align: "center",
+        text: "H.C.",
+        align: "start",
         sortable: false,
         value: "hc",
       },
       {
-        text: "Lugar Origen",
-        align: "center",
+        text: "Origen",
+        align: "start",
         sortable: false,
         value: "origenText",
       },
       {
-        text: "Fecha Ingreso",
-        align: "center",
+        text: "F. Ingreso",
+        align: "start",
         sortable: false,
         value: "FechaIngreso",
       },
       {
-        text: "Consultorio Ingreso",
-        align: "center",
+        text: "S. Ingreso",
+        align: "start",
         sortable: false,
         value: "ServicioIngreso",
       },
       {
-        text: "P. de la Salud Ingreso",
-        align: "center",
+        text: "MedicoIngreso",
+        align: "start",
         sortable: false,
         value: "MedicoIngresoText",
       },
       {
-        text: "Fecha Egreso",
-        align: "center",
+        text: "F. Egreso",
+        align: "start",
         sortable: false,
         value: "FechaEgreso",
       },
       {
         text: "Alta",
-        align: "center",
+        align: "start",
         sortable: false,
         value: "tipoAlta",
       },
       {
         text: "Plan",
-        align: "center",
+        align: "start",
         sortable: false,
         value: "FuenteFinanciamiento",
       },
       {
         text: "Estado Cuenta",
-        align: "center",
+        align: "start",
         sortable: false,
         value: "Estado",
       },
       {
-        text: "Admisionista",
-        align: "center",
+        text: "Adm.Reg.",
+        align: "start",
         sortable: false,
         value: "empleado_text",
       },
-    //   {
-    //     text: "Reg.",
-    //     align: "center",
-    //     sortable: false,
-    //     value: "FechaCreacion",
-    //   },
+      {
+        text: "Reg.",
+        align: "start",
+        sortable: false,
+        value: "FechaCreacion",
+      },
     ];
   },
   methods: {

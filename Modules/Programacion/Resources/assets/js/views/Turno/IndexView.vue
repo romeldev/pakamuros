@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="pt-3">
     <ResourceForm
             ref="ResourceForm"
             :IdTurno="IdTurno"
@@ -9,7 +9,7 @@
     <ResourceList
             ref="ResourceList"
             :IdTurno="IdTurno"
-            @click:crud="$refs.ResourceForm.open($event)"
+            @click:crud="$refs.ResourceForm.open($event)"         
         />
   </div>
 </template>

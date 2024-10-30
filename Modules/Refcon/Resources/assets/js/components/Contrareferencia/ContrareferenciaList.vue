@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
-        <v-card-title>
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-1"
+            <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
                 v-if="$canItem('Contrareferencias', 'Agregar')"
             >
@@ -13,12 +13,13 @@
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text>
-            <v-row dense>
-                <v-col cols="12" sm="6" md="5">
+        <v-card-text class="pa-0">
+
+            <v-row class="pa-3">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
-                        type="search" clearable
-                        label="Buscar filtro"
+                        type="search"
+                        placeholder="Buscar filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -30,7 +31,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    label="Buscar"
+                                    placeholder="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -41,12 +42,12 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="10" sm="4" md="3">
+                <v-col cols="12" sm="6" md="4">
                     <v-select dense outlined clearable
                         :items="meta.estados"
                         item-value="IdEstado"
                         item-text="Descripcion"
-                        label="Estado"
+                        placeholder="Estado"
                         v-model="form.IdEstado"
                         hide-details="auto"
                         :error="form.errors.has('IdEstado')"
@@ -70,97 +71,64 @@
                         </template>
                     </v-select>
                 </v-col>
-                <v-col cols="2" md="2" sm="2" class="text-left">
-                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
-                <v-col cols="12" md="12" sm="12" class="mb-2">
-                    <v-data-table dense
-                        :headers="headers"
-                        :items="items"
-                        disable-filtering
-                        disable-pagination
-                        disable-sort
-                        hide-default-footer
-                        :loading="loading"
-                        class="elevation-2 rounded"
-                    >
-                        <template v-slot:[`item.Estado`]="{ item }" >
-                            <v-chip x-small :color="item.Estado.Color" dark>{{ item.Estado.Descripcion }}</v-chip>
-                        </template>
-
-                        <template v-slot:[`item.actions`]="{ item, index }" >
-
-                            <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
-                                :loading="sending.includes(item.IdSolicitud)"
-                                v-if="item.Estado.IdEstado==1"
-                                title="Enviar"
-                            >
-                                <v-icon small>mdi-send</v-icon>
-                            </v-btn>
-
-                            <v-btn @click="$showDoc(item.IdDocumento)" color="error" dark icon small
-                                v-if="item.IdDocumento"
-                                title="Hoja de contrareferencia"
-                            >
-                                <v-icon>mdi-file-pdf-box</v-icon>
-                            </v-btn>
-
-                            <v-menu offset-y>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small
-                                        v-bind="attrs"
-                                        v-on="on"
-                                        v-if="$canItem('Contrareferencias', 'Consultar') || $canItem('Contrareferencias', 'Modificar') || $canItem('Contrareferencias', 'Eliminar')"
-                                    >
-                                        <v-icon small>mdi-cog</v-icon>
-                                    </v-btn>
-                                </template>
-                                <v-list class="py-0" dense>
-                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Contrareferencias', 'Consultar')">
-                                        <v-list-item-title>
-                                            <v-icon small left>mdi-eye</v-icon>
-                                            Ver
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Contrareferencias', 'Modificar')">
-                                        <v-list-item-title class="success--text">
-                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                            Editar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
-                                    <!-- <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar')"> -->
-                                        <v-list-item-title class="error--text">
-                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                            Eliminar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
-                        </template>
-                    </v-data-table>
-                </v-col>
-                <v-col cols="12" sm="2" md="2">
-                    <v-select dense outlined
-                        v-model="itemsPerPage"
-                        :items="[10, 25, 50, 100]"
-                        label="Ítems por página"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="10" md="10">
-                    <v-pagination
-                        v-model="page"
-                        :length="pageCount"
-                        total-visible="7"
-                        @input="getData(false)"
-                    ></v-pagination>
-                </v-col>
             </v-row>
+            <v-data-table dense
+                :headers="headers"
+                :items="items"
+                disable-filtering
+                disable-pagination
+                disable-sort
+                hide-default-footer
+                :loading="loading"
+            >
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small :color="item.Estado.Color" dark>{{ item.Estado.Descripcion }}</v-chip>
+                </template>
 
+                <template v-slot:[`item.actions`]="{ item, index }" >
+
+                    <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
+                        :loading="sending.includes(item.IdSolicitud)"
+                        v-if="item.Estado.IdEstado==1"
+                        title="Enviar"
+                    >
+                        <v-icon small>mdi-send</v-icon>
+                    </v-btn>
+
+                    <v-btn @click="$showDoc(item.IdDocumento)" color="#B51308" dark icon small
+                        v-if="item.IdDocumento"
+                        title="Hoja de contrareferencia"
+                    >
+                        <v-icon>mdi-file-pdf-box</v-icon>
+                    </v-btn>
+
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                                v-if="$canItem('Contrareferencias', 'Consultar') || $canItem('Contrareferencias', 'Modificar') || $canItem('Contrareferencias', 'Eliminar')"
+                            >
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list class="py-0" dense>
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Contrareferencias', 'Consultar')">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Contrareferencias', 'Modificar')">
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
+                            <!-- <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar')"> -->
+                                <v-list-item-title>Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+                </template>
+            </v-data-table>
         </v-card-text>
-        <!-- <v-card-actions>
+        <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -176,7 +144,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions> -->
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -184,25 +152,25 @@
 export default {
     data() {
         return {
-            icon: 'mdi-arrow-top-right-bottom-left-bold',
-            title: 'Contrareferencias',
+            icon: 'mdi-table',
+            title: 'CONTRAREFERENCIAS',
             apiResource: '/refcon/contrareferencias',
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'IdSolicitud', align: 'center'  },
-                { text: 'N° Contraref', value: 'NroContrareferencia', align: 'center'  },
-                { text: 'F. Registro', value: 'Registro', align: 'center'  },
-                { text: 'F. Envío', value: 'Enviado', align: 'center'  },
+                { text: 'ID', value: 'IdSolicitud' },
+                { text: 'N°', value: 'NroContrareferencia' },
+                { text: 'Registro', value: 'Registro' },
+                { text: 'Enviado', value: 'Enviado' },
                 { text: 'Estab. Destino', value: 'EstabDestino' },
-                { text: 'Servicio Destino', value: 'ServicioDestino', align: 'center'  },
+                { text: 'Servicio Destino', value: 'ServicioDestino' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Edad', value: 'Edad', align: 'center'  },
+                { text: 'Edad', value: 'Edad' },
                 { text: 'Responsable', value: 'Responsable' },
-                { text: 'Condición', value: 'Condicion', align: 'center'  },
-                { text: 'Calificación', value: 'Calificacion', align: 'center'  },
-                { text: 'Estado', value: 'Estado', align: 'center'  },
-                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+                { text: 'Condición', value: 'Condicion' },
+                { text: 'Calificación', value: 'Calificacion' },
+                { text: 'Estado', value: 'Estado' },
+                { text: '', value: 'actions', width: 160, align: 'right' },
             ],
 
             form: new Form({

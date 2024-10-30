@@ -74,6 +74,9 @@ class Atencion extends ModelSIGH
 
     const TC_CONTINUADOR = 3;
 
+    const INTRA_MURAL = "I";
+    const EXTRA_MURAL = "E";
+
     protected $fillable = [
         'IdCuentaAtencion',
         'IdPaciente',
@@ -118,6 +121,9 @@ class Atencion extends ModelSIGH
 
         // (new)
         'IdFua',
+
+        'IntraExtraMural',
+        'Interconsulta'
     ];
 
     protected $casts = [
@@ -164,6 +170,8 @@ class Atencion extends ModelSIGH
         'AlturaUterina' => 'float',
         'CondicionMaterna' => 'integer',
         'OrdenExterna' => 'boolean',
+
+        'Interconsulta' => 'boolean',
     ];
 
     protected $appends = [
@@ -1066,8 +1074,6 @@ class Atencion extends ModelSIGH
         $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
         $this->FechaEgreso = $fechaHoraEgreso->format('Y-m-d');
         $this->HoraEgreso = $fechaHoraEgreso->format('H:i');
-        $this->IdMedicoEgreso = $this->IdMedicoIngreso;
-        $this->IdServicioEgreso = $this->IdServicioIngreso;
         $this->IdDestinoAtencion = $request->IdDestinoAtencion;
         $this->save();
 
@@ -1122,8 +1128,6 @@ class Atencion extends ModelSIGH
     {
         $this->FechaEgreso = null;
         $this->HoraEgreso = null;
-        $this->IdMedicoEgreso = null;
-        $this->IdServicioEgreso = null;
         $this->IdDestinoAtencion = null;
         $this->save();
 

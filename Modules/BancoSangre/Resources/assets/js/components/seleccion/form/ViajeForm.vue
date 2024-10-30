@@ -6,14 +6,9 @@
             </template>
             <v-card>
                 <v-card-title>
-                    <h4>REGISTRO DE VIAJE</h4>
-                    <v-spacer></v-spacer>
-                    <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
-                </v-btn>
+                    <h6>REGISTRO DE VIAJE</h6>
                 </v-card-title>
-                <v-divider class="ma-0 mb-2"></v-divider>
-                <v-card-text class="pt-3">
+                <v-card-text class="pb-0">
                     <v-form ref="form">
                         <div class="row">
                             <div class="col-sm-6">
@@ -41,8 +36,8 @@
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
-                    <!-- <v-btn color="danger" text @click="close()"> Cerrar</v-btn> -->
-                    <v-btn color="primary" dark @click="add()"> Agregar</v-btn>
+                    <v-btn color="danger" text @click="close()"> Cerrar</v-btn>
+                    <v-btn color="primary" text @click="add()"> Agregar</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>

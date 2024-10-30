@@ -3,7 +3,7 @@
     v-model="dialog"
     width="1200"
     scrollable
-    persistent
+    persistent    
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
@@ -12,12 +12,11 @@
         {{ title }}
 
         <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
+        <v-btn icon @click="close()">
+          <v-icon>mdi-close</v-icon>
+        </v-btn>
       </v-card-title>
-      <v-divider class="ma-0 mb-2"></v-divider>
-      <v-card-text class="pt-3" ref="form">
+      <v-card-text class="pt-3" ref="form">        
         <v-row :loading="loading">
           <table style="width: 100%;margin: 10px;" border="1" v-if="item" >
               <thead>
@@ -42,7 +41,7 @@
                 <tr>
                     <td class="text-left pl-1 p-color">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente }}</strong></td>
                     <td colspan="8" class="text-left">
-                      (*)FECHA DE NACIMIENTO: {{ $moment(item.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }}
+                      (*)FECHA DE NACIMIENTO: {{ $moment(item.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
                     </td>
                 </tr>
                 <tr v-for="(det, indexDet) in item.Detalles" :key="indexDet" class="hover-row">
@@ -57,7 +56,7 @@
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
                   <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
                 </tr>
-              </tbody>
+              </tbody> 
             </table>
         </v-row>
       </v-card-text>
@@ -105,7 +104,7 @@ export default {
       this.dialog = true;
       this.action = action;
       await this.getHisAtencion(item.IdAtencion);
-
+      
     },
 
     async getHisAtencion(idAtencion){
@@ -126,10 +125,10 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
-
-    },
+      
+    }, 
     mounted() {
-    },
+    }, 
 
     async onSubmit() {
       try {
@@ -146,7 +145,7 @@ export default {
 
           this.closeForm();
         } else this.$toast("info", "La atención no le pertenece");
-
+        
       } catch (error) {
         if (error.response && error.response.status != 422) {
           this.$toast("error", error.message);
@@ -160,7 +159,7 @@ export default {
       this.action = null
       this.item = null
       this.dialog = false
-    },
+    },   
 
   },
 };

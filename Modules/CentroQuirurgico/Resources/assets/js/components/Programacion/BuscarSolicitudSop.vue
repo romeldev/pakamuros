@@ -7,22 +7,21 @@
     >
         <v-card>
             <v-card-title>
-                <v-icon>{{ icon }}</v-icon>
+                <v-icon v-if="icon" left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
+                <v-btn @click="close()" icon tabindex="-1">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row class="mb-2">
+                <v-row>
                     <!-- IdTipoServicio -->
                     <v-col cols="12" sm="4">
                         <v-select dense outlined
                             clearable
                             :items="_tiposServicios"
-                            label="Tipo de Consultorio"
+                            label="Tipo de servicio"
                             v-model="form.IdTipoServicio"
                             hide-details="auto"
                             :error="form.errors.has('IdTipoServicio')"
@@ -38,7 +37,7 @@
                         <v-autocomplete dense outlined
                             clearable
                             :items="_servicios"
-                            label="Consultorio"
+                            label="Servicio"
                             v-model="form.IdServicio"
                             hide-details="auto"
                             :error="form.errors.has('IdServicio')"
@@ -46,36 +45,8 @@
                             @change="getData()"
                         ></v-autocomplete>
                     </v-col>
-
-                    <!-- BuscarTexto -->
-                    <v-col cols="12" sm="12" md="6">
-                        <v-text-field dense outlined
-                            type="search" clearable
-                            label="Buscar Filtro"
-                            v-model="form.BuscarTexto"
-                            hide-details="auto"
-                            :error="form.errors.has('BuscarTexto')"
-                            :error-messages="form.errors.get('BuscarTexto')"
-                            @keyup.enter="getData()"
-                            class="input-prepend"
-                        >
-                            <template #prepend>
-                                <div style="width: 150px;">
-                                    <v-select dense outlined
-                                        :items="filtros"
-                                        label="Filtro" clearable
-                                        v-model="form.BuscarPor"
-                                        hide-details="auto"
-                                        :error="form.errors.has('BuscarPor')"
-                                        :error-messages="form.errors.get('BuscarPor')"
-                                        @search="getData()"
-                                    ></v-select>
-                                </div>
-                            </template>
-                        </v-text-field>
-                    </v-col>
                     <!-- Fecha -->
-                    <v-col cols="9" sm="9" md="3">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field dense outlined
                             clearable
                             type="date"
@@ -87,10 +58,37 @@
                             @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
+                    <!-- BuscarTexto -->
+                    <v-col cols="12" sm="6" md="6">
+                        <v-text-field dense outlined
+                            type="search"
+                            placeholder="Buscar Filtro"
+                            v-model="form.BuscarTexto"
+                            hide-details="auto"
+                            :error="form.errors.has('BuscarTexto')"
+                            :error-messages="form.errors.get('BuscarTexto')"
+                            @keyup.enter="getData()"
+                            class="input-prepend"
+                        >
+                            <template #prepend>
+                                <div style="width: 150px;">
+                                    <v-select dense outlined
+                                        :items="filtros"
+                                        placeholder="Filtro"
+                                        v-model="form.BuscarPor"
+                                        hide-details="auto"
+                                        :error="form.errors.has('BuscarPor')"
+                                        :error-messages="form.errors.get('BuscarPor')"
+                                        @search="getData()"
+                                    ></v-select>
+                                </div>
+                            </template>
+                        </v-text-field>
+                    </v-col>
                     <!-- Buscar -->
-                    <v-col cols="3" sm="3" md="3">
-                        <v-btn fab small class="primary" @click="getData()">
-                            <v-icon>mdi-magnify</v-icon>
+                    <v-col cols="12" sm="6" md="3">
+                        <v-btn class="info" @click="getData()">
+                            BUSCAR
                         </v-btn>
                     </v-col>
                 </v-row>
@@ -144,7 +142,7 @@ import { mapState } from 'vuex'
 export default {
     data() {
         return {
-            icon: 'mdi-magnify',
+            icon: 'mdi-build',
             title: 'Buscar - Solicitud SOP',
             apiResource: '/cqx/programaciones/buscar/solicitudes-sop',
             loading: false,
@@ -160,13 +158,13 @@ export default {
 
             headers: [
                 { value: 'select', text: '', width: 40 },
-                { text: 'N° Cuenta', value: 'Atencion.IdCuenta' },
+                { text: 'Cuenta', value: 'Atencion.IdCuenta' },
                 { text: 'N° Historia', value: 'Paciente.NumeroHistoria' },
-                { text: 'N° Archivo', value: 'Paciente.NumeroArchivo', width: 80 },
+                { text: 'N° Archivo', value: 'Paciente.NumeroArchivo' },
                 { text: 'Paciente', value: 'Paciente.ApellidosNombres' },
-                { text: 'Consultorio Origen', value: 'ServicioOrigen' },
+                { text: 'Servicio Origen', value: 'ServicioOrigen' },
                 { text: 'Cirujano', value: 'Cirujano' },
-                { text: 'F. Estimada', value: 'FechaEstimadaQx' },
+                { text: 'F.Estimada', value: 'FechaEstimadaQx' },
             ],
 
             items: [],

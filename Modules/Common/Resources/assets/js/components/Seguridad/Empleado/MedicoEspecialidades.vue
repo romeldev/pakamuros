@@ -5,7 +5,7 @@
                 <v-col cols="12" sm="6" v-show="!readonly">
                     <v-autocomplete dense outlined
                         class="custom-autocomplete"
-                        ref="autocomplete" clearable
+                        ref="autocomplete"
                         :items="departamentos"
                         item-value="IdDepartamento"
                         item-text="Nombre"
@@ -20,7 +20,7 @@
                 <v-col cols="12" sm="6" v-show="!readonly">
                     <v-autocomplete dense outlined
                         class="custom-autocomplete"
-                        ref="autocomplete2" clearable
+                        ref="autocomplete2"
                         :items="especialidades"
                         item-value="IdEspecialidad"
                         item-text="Nombre"
@@ -45,8 +45,8 @@
                         height="150"
                     >
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn fab x-small text @click="removeItem(item)" v-if="!readonly">
-                                <v-icon color="error">mdi-delete</v-icon>
+                            <v-btn small icon @click="removeItem(item)" v-if="!readonly">
+                                <v-icon small>mdi-close</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>

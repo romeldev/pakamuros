@@ -31,7 +31,7 @@
                         <v-col cols="12">
                             <v-autocomplete dense outlined clearable
                                 :items="serviciosPorTipo"
-                                label="Consultorio"
+                                label="Servicio"
                                 v-model="form.IdServicio"
                                 hide-details="auto"
                                 :error="form.errors.has('IdServicio')"
@@ -40,7 +40,7 @@
                         </v-col>
 
                         <v-col cols="12" class="mt-2">
-                            <v-select dense outlined clearable
+                            <v-select dense outlined
                                 :items="filters"
                                 label="Buscar por"
                                 v-model="form.SearchBy"
@@ -51,13 +51,12 @@
                         </v-col>
 
                         <v-col cols="12" class="mt-2">
-                            <v-text-field dense outlined clearable
+                            <v-text-field dense outlined
                                 class="select-prepend"
                                 type="search"
                                 autofocus
                                 ref="search"
-                                label="Buscar"
-                                append-icon="mdi-account-search-outline"
+                                placeholder="Buscar"
                                 v-model="form.SearchText"
                                 @keydown.stop="onKeyDown"
                                 @keyup.enter="getData()"

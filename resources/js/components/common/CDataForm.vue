@@ -3,10 +3,10 @@
         :fullscreen="fullscreen || $vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <slot name="title">
-                <v-card-title class="pb-0 mb-2">
+                <v-card-title class="pb-0">
                     <slot name="title.prepend">
-                        <span>
-                            <v-icon left> {{ icon }} </v-icon> <span style="font-size: 22px; color: black;">{{ title }}</span>
+                        <span class="headline">
+                            <v-icon left> {{ icon }} </v-icon> {{ title }}
                         </span>
                     </slot>
                     <v-spacer></v-spacer>
@@ -36,12 +36,12 @@
             <v-card-actions>
                 <v-spacer></v-spacer>
                 <slot name="actions">
-                    <v-btn @click="$emit('click:submit', 'create')" color="primary" v-if="action === 'create'"
+                    <v-btn text @click="$emit('click:submit', 'create')" color="primary" v-if="action === 'create'"
                         :disabled="saving" :loading="saving">Crear</v-btn>
-                    <v-btn @click="$emit('click:submit', 'delete')" color="error" v-if="action === 'delete'"
+                    <v-btn text @click="$emit('click:submit', 'delete')" color="error" v-if="action === 'delete'"
                         :disabled="saving" :loading="saving">Eliminar</v-btn>
-                    <v-btn @click="$emit('click:submit', 'edit')" color="success" v-if="action === 'edit'"
-                        :disabled="saving" :loading="saving">Actualizar</v-btn>
+                    <v-btn text @click="$emit('click:submit', 'edit')" color="success" v-if="action === 'edit'"
+                        :disabled="saving" :loading="saving">Editar</v-btn>
                 </slot>
             </v-card-actions>
         </v-card>
