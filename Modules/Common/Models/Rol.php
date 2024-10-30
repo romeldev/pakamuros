@@ -15,6 +15,11 @@ class Rol extends ModelSIGH {
 
     protected $fillable = [
         'Nombre',
+        'Estado',
+    ];
+
+    protected $casts = [
+        'Estado' => 'boolean',
     ];
 
     protected $appends  = [];
@@ -24,7 +29,8 @@ class Rol extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdRol,
-                'text'  => $item->Nombre
+                'text'  => $item->Nombre,
+                'disabled' => !$item->Estado
             ];
         });
     }
@@ -60,6 +66,7 @@ class Rol extends ModelSIGH {
     public function saveData($request)
     {
         $this->Nombre = $request->Nombre;
+        $this->Estado = $request->Estado;
         $this->save();
 
         $this->saveModulos($request->Modulos);

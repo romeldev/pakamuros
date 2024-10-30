@@ -863,6 +863,9 @@ export default {
                 Procedimientos: [],
                 Diagnosticos: [],
 
+                IntraExtraMural: 'I',
+                Interconsulta: null,
+
 
             }),
 

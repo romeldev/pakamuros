@@ -130,11 +130,11 @@ class CommonController extends Controller
                     'productos' => $productos,
                 ];
             });
-        
+
         $data['empleados'] = Empleado::DisplaySelect();
-        
+
         $data['subClasificacionDx'] = SubClasificacionDx::DisplaySelect();
-        
+
 
         return response()->json(['data' => $data]);
     }
@@ -341,19 +341,80 @@ class CommonController extends Controller
         return $data;
     }
 
-    public function getGestanteMeta($request){
+    public function getGestanteMeta($request)
+    {
         $data['condicionMaterna'] = CondicionMaterna::DisplaySelect();
 
         return $data;
     }
 
-    public function getMetaCuposOcupados($request){
+    public function getMetaCuposOcupados($request)
+    {
         $data['especialidades'] = Especialidad::DisplaySelect();
         return $data;
     }
 
-    public function getMetaLabList(){
-        $meta['hisLab']       = HisLab::where('Estado','1')->displaySelect();
+    public function getMetaLabList()
+    {
+        $meta['hisLab']       = HisLab::where('Estado', '1')->displaySelect();
         return response()->json($meta);
+    }
+
+    public function getMetaCitaReporte($request)
+    {
+        // Obtener las especialidades que tienen servicios con IdTipoServicio = 1 y idEstado = 1
+        $data['especialidades'] = Especialidad::whereHas('servicios', function ($query) {
+            $query->where('IdTipoServicio2', 1)
+                ->where('Estado', 1);
+        })
+            ->with('programacionesMedicas')
+            ->orderBy('Nombre', 'ASC')
+            ->get(['IdEspecialidad', 'Nombre'])
+            ->transform(function ($especialidad) {
+                return [
+                    'value' => $especialidad->IdEspecialidad,
+                    'text' => $especialidad->Nombre,
+                    // Obtener IdMedicos directamente sin programaciones
+                    'IdMedicos' => array_values($especialidad->programacionesMedicas->pluck('IdMedico')->unique()->toArray()),
+                ];
+            });
+
+        // Obtener los servicios que tienen IdTipoServicio = 1 y idEstado = 1
+        $data['servicios'] = Servicio::with('Programaciones')
+            ->where('IdTipoServicio', 1)
+            ->where('idEstado', 1) // Agregamos el filtro por idEstado
+            ->orderBy('Nombre', 'ASC')
+            ->get(['IdServicio', 'IdEspecialidad', 'Nombre'])
+            ->transform(function ($servicio) {
+                return [
+                    'IdServicio' => $servicio->IdServicio,
+                    'IdEspecialidad' => $servicio->IdEspecialidad,
+                    'Nombre' => $servicio->Nombre,
+                    // Obtener IdMedicos directamente sin programaciones
+                    'IdMedicos' => array_values($servicio->Programaciones->pluck('IdMedico')->unique()->toArray()),
+                ];
+            });
+
+        // Obtener todos los médicos sin filtrar por programaciones
+        $data['medicos'] = Medico::with(['Empleado', 'Servicios'])
+            ->get()
+            ->transform(function ($medico) {
+                return [
+                    'IdMedico' => $medico->IdMedico,
+                    'IdEmpleado' => $medico->IdEmpleado,
+                    'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
+                    // Obtener IdServicios directamente
+                    'IdServicios' => array_values($medico->servicios->pluck('IdServicio')->unique()->toArray()),
+                ];
+            });
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function getMetaReporteCitas($request){
+        // $data['departamentos'] = DepartamentoHospital::displaySelect();
+        $data['especialidades']= Especialidad::displaySelect();
+        $data['servicios']= \Modules\Programacion\Models\Consultorio::DisplaySelectPc();
+        return response()->json($data);
     }
 }
