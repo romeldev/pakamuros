@@ -15,16 +15,16 @@
                             </strong>
                         </v-btn>
                     </template>
-                    <!-- <template>
-                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
+                     <template>
+                           <!-- <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
                             :loading="loading">
                             <v-icon>mdi-magnify</v-icon>
-                        </v-btn>
+                        </v-btn> -->
                         <v-btn v-if="clearable" color="error" @click="clickClean()" fab x-small title="LIMPIAR FILTROS"
                             :loading="loading" outlined>
                             <v-icon>mdi-broom</v-icon>
                         </v-btn>
-                    </template> -->
+                    </template>
 
                 </v-col>
 

@@ -148,6 +148,7 @@ class MovimientoController extends Controller
     {
         $nroHc = isset($request['nroHistoria']) && !empty($request['nroHistoria']) ? explode(",", $request['nroHistoria']) : null;
         $IdAtencion = $request['IdAtencion'];
+        
         $observaciones = $request['observaciones'];
         $sinRetorno = $request['sinRetorno'];
         $vencidos = $request['vencidos'];
@@ -163,6 +164,8 @@ class MovimientoController extends Controller
         
         $query = MovimientoHistoriaClinica::with(['paciente', 'origen', 'destino', 'motivo', 'empleadoArchivo','atencion'])
             ->orderByDesc('FechaMovimiento');
+
+       
         
             $query->when($request['BuscarPor'] == 'NroCuenta' && !empty($request['BuscarTexto']), function($query) use ($request) {
                 $query->whereHas('atencion', function($query) use ($request) {

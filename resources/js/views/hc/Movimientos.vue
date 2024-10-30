@@ -1,21 +1,16 @@
 <template>
   <v-card elevation="0">
     <v-card-title>
-      
-      <c-basic-filters iconTag="gif-cita" textTag="MOVIMIENTOS DE HC"
-        :form.sync="filters"
-        :resource="apiResource"
-        :donwload="donwload"
-        :pdf='false'
-        @clicked="$refs.seleccionfiltersref.getRecordsByFilter(true)"
-        @crudClicked="$refs.seleccionformref.openForm($event)"
+      <CbasicFilterNuevo iconTag="gif-cita" textTag="MOVIMIENTOS DE HC" @click:search="getData()" 
+      :form.sync="filters"
+      :resource="apiResource"
+      :donwload="donwload"
+      :pdf='false'
+      @clicked="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+      @crudClicked="$refs.seleccionformref.openForm($event)"
       >
-        <!-- <template v-slot:title> MOVIMIENTOS DE HC </template> -->
-        
        <template slot="filters" slot-scope="{ meta }">
-
-        
-        <!-- <div class="col-md-3 col-lg-3" style="display: flex; justify-content: space-between; align-items: center; "> -->
+        <!-- <template #body.append > -->
           <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 7px;" >
            <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
@@ -27,14 +22,12 @@
            <input   type="checkbox" v-model="filters.sinRetorno" />
            SIN/DEVOLUCIÓN
          </div>
-        
-       
        <!-- </div> -->
         <div class="col-md-7 col-lg-7">
         </div>
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
-              :items="meta.departamentos"
+              :items="departamentos"
               outlined
               dense
               hide-details
@@ -42,16 +35,15 @@
               label="Departamento"
                @keypress="onlyLetters"
               v-model="filters.departamentoId"
-               @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+               @keyup.enter="$refs.seleccionfiltersref.getRecordsByFilter(true)"
                 class="search-field-spacing"
             >
             </v-autocomplete>
           </div>
-
           <div class="col-md-3 col-lg-3">
           <!-- <v-col cols="12" md="2"> -->
             <v-autocomplete
-              :items="meta.serviciosDestino"
+              :items="serviciosDestino"
               dense
               outlined
               hide-details
@@ -65,10 +57,9 @@
             </v-autocomplete>
         <!-- </v-col> -->
       </div>
-
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
-              :items="meta.empleados"
+              :items="empleados"
               outlined
               dense
               hide-details
@@ -80,7 +71,6 @@
                 class="search-field-spacing"
               v-model="empleadosSelected"
             >
-
             </v-autocomplete>
           </div>
           <div class="col-md-3 col-lg-3">
@@ -95,37 +85,8 @@
                 class="search-field-spacing"
             ></v-text-field>
           </div>
-
-            
-             <!-- <v-col cols="12" sm="6" md="4">
-              <v-text-field 
-              dense outlined
-              clearable
-              type="search"
-              placeholder="Buscar filtro"
-              v-model="filters.BuscarTexto"
-              hide-details="auto"
-              :error="form.errors.has('BuscarTexto')"
-              :error-messages="form.errors.get('BuscarTexto')"
-              @search="$refs.seleccionfiltersref.getRecordsByFilter(true)"
-              >
-                  <template #prepend>     
-                          <v-select 
-                          dense outlined
-                              :items="filtros"
-                              placeholder="Filtro"
-                              v-model="filters.BuscarPor"
-                              hide-details="auto"
-                              :error="form.errors.has('BuscarPor')"
-                              :error-messages="form.errors.get('BuscarPor')"
-                          ></v-select>
-                  
-                  </template>
-              </v-text-field>
-          </v-col> -->
-          <!-- <v-col cols="12" sm="6" md="6"> -->
             <div class="col-md-3 col-lg-3">
-            <v-text-field dense outlined  
+              <v-text-field dense outlined  
                 type="search"
                 clearable
                 placeholder="Buscar filtro"
@@ -150,14 +111,19 @@
                 </template>
             </v-text-field>
           </div>
-        <!-- </v-col> -->
         </template>
-     
-
-      </c-basic-filters>
+        <template #footer.append>
+          <div class="d-flex">
+           
+        <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
+          :loading="loading_submit"   class="mr-2">
+          <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
+        </v-btn>
+          </div>
+      </template>
+      </CbasicFilterNuevo>
     </v-card-title>
     <v-card-text class="py-1">
-      
       <c-simple-data-table
         :apiResource="apiResource"
         :headers="headers"
@@ -169,7 +135,6 @@
         <template slot="fechaSolicitud" slot-scope="{ item }">
           <div>{{ item.fechaSolicitud }} {{ item.horaSolicitud }}</div>
         </template>
-        
         <template slot="devuelto" slot-scope="{ item }">
           <v-chip small label>
             <v-icon v-if="item.vencido" color="error"
@@ -241,6 +206,8 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
+
 export default {
   name: "hcMovimientos",
   data: () => ({
@@ -248,6 +215,7 @@ export default {
     apiResource: "hc/movimientos",
     headers: [],
     loading: false,
+    loading_submit: false,
     filters: {
       period: "between_months",
       date_start: Moment().startOf("month").format("YYYY-MM-DD"),
@@ -279,14 +247,51 @@ export default {
             
     form: new Form({
                 IdCuenta: null,
+                // BuscarPor: 'NroCuenta',
+                // BuscarTexto: null,
+                Fecha: null,
+                period: "between_months",
+                date_start: Moment().startOf("month").format("YYYY-MM-DD"),
+                date_end: Moment().format("YYYY-MM-DD"),
+                month_start: Moment().format("YYYY-MM"),
+                month_end: Moment().format("YYYY-MM"),
+                empleadosId: null,
+                ServDestId: null,
+                departamentoId: null,
+                nroHistoria: null,
+                IdAtencion:null,
+                observaciones: null,
+                apePaterno: null,
+                apeMaterno: null,
+                sinRetorno: null,
+                todos: false,
+                vencidos: false,
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
-                Fecha: null,
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
             }),
+            records: [],
+            serviciosDestino: [],
+            departamentos: [],
+            empleados:  [],
+            loadingMedicos: false,
+            page: 1,
+            pageCount: 0,
+            itemsPerPage: 10,
+            pageOptions: [10, 25, 50, 100],
+            loading: false,
   }),
 
   computed: {
+    // ...mapState({
+    //         // medicos: state => state.repo.maestras.medicos,
+    //         // especialidades: state => state.repo.maestras.especialidades,
+    //         // servicios: state => state.repo.maestras.servicios,
+    //         serviciosDestino: state => state.repo.maestras.serviciosDestino,
+    //         departamentos: state => state.repo.maestras.departamentos,
+    //         empleados: state => state.repo.maestras.empleados,
+
+    //     }),
     empleadosSelected: {
       get() {
         return JSON.parse(this.filters.empleadosId);
@@ -313,8 +318,9 @@ export default {
     },
   },
   mounted() {
-    this.loadImcompleteItems();
-    this.getData(); 
+    // this.loadImcompleteItems();
+    // this.getData(); 
+    this.getMetaCita();
     this.headers = [
       // {
       //   text: "Id Movimiento",
@@ -408,9 +414,12 @@ export default {
       event.preventDefault(); // Evita que se ingrese cualquier otro carácter
     }
   },
- 
-  
-                
+  async changeDepartamento() {
+          
+            departamentos =  []
+      
+        },
+   
     loadFiltro(){
             this.itemsPerPage = this.$route.query.ItemsPerPage? parseInt(this.$route.query.ItemsPerPage): 25
             this.page = this.$route.query.Page? parseInt(this.$route.query.Page): 1
@@ -426,68 +435,65 @@ export default {
             }
 
         },
-
-  
     generateDoc(id) {
       window.open(`/${this.apiResource}/print/${id}`, "_blank");
     },
-    // async getData(resetPage=true) {
-    //         if(resetPage) this.page = 1
-    //         try {
-    //             this.loading = true
-    //             const params = {
-    //                 ...this.filters,
-    //                 page: this.page,
-    //                 itemsPerPage: this.itemsPerPage,
-    //             }
-
-    //             Object.keys(params).forEach(key => {
-    //                 if (params[key] === null) {
-    //                     params[key] = ''; // Cambia 'null' para que sea explícito en la solicitud
-    //                 }
-    //             });
-    //             const {data} = await this.form.get('/hc/movimientos/records', {params})
-    //             this.items = data.data
-    //             this.totalItems = data.meta.total
-
-    //             this.items = data.data
-    //             this.pageCount = data.meta.last_page
-    //         } catch (error) {
-    //             this.$toast('error', error.message)
-    //         } finally {
-    //             this.loading = false
-    //         }
-    //     },
-    async getData(resetPage = true) {
-    if (resetPage) this.page = 1;
+  
+    async getMetaCita() {
     try {
-        this.loading = true;
-
         const params = {
-            ...this.filters,
-            page: this.page,
-            itemsPerPage: this.itemsPerPage,
+            service: 'filter',
+            periodo: this.form.Periodo, // Asegúrate de que 'Periodo' sea un valor correcto
         };
 
-        // Convertimos null a cadenas vacías para que se incluyan en la URL
-        Object.keys(params).forEach(key => {
-            if (params[key] === null || params[key] === '') {
-                params[key] = ''; // Asegura que el parámetro se envía aunque esté vacío
-            }
-        });
+        // Llamada al endpoint de `filters` en tu controlador
+        const { data } = await this.form.get('/hc/movimientos/filter', { params });
 
-        // Ahora realizamos la llamada con todos los parámetros presentes
-        const { data } = await this.form.get('/hc/movimientos/records', { params });
+        // Asigna los datos recibidos del backend a las propiedades del componente
+        this.departamentos = data.departamentos;
+        this.empleados = data.empleados;
+        this.serviciosDestino = data.serviciosDestino;
 
-        this.items = data.data;
-        this.totalItems = data.meta.total;
-        this.pageCount = data.meta.last_page;
     } catch (error) {
-        this.$toast('error', error.message);
-    } finally {
-        this.loading = false;
+        console.error('Error:', error.message);
+        this.$toast('error', 'No se pudo cargar meta de citas');
     }
 },
+
+    getData(resetPage = true) {
+            // Reinicia la página a 1 si es necesario
+            if (resetPage) this.page = 1;
+
+            // Indica que se está cargando la información
+            this.loading = true;
+
+            // Construir la URL base con los parámetros
+            let url = `/${this.apiResource}/records?${this.getQueryParameters()}`;
+
+            // Agregar los parámetros de búsqueda
+            if (this.form.BuscarPor && this.form.BuscarTexto) {
+                url += `&BuscarPor=${this.form.BuscarPor}&BuscarTexto=${this.form.BuscarTexto}`;
+            }
+
+            // Hacer la solicitud al servidor
+            return new Form()
+                .get(url)
+                .then(({ data }) => {
+                    // Actualizar los registros y la paginación
+                    this.records = data.data;
+                    this.totalItems = data.total;
+                    this.pageCount = data.last_page;
+                })
+                .catch((error) => {
+                    // Mostrar errores usando Vuex
+                    this.$store.dispatch('SHOW_ERROR', error);
+                })
+                .finally(() => {
+                    // Finaliza la carga
+                    this.loading_submit = false;
+                    this.loading = false;
+                });
+        },
   
     loadImcompleteItems() {
       axios

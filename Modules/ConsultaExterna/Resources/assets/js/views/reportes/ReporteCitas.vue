@@ -1,178 +1,200 @@
 <template>
-    <v-card outlined elevation="0" class="m-2">
-        <v-card-title class="pb-1">
-            <v-row>
-                <v-col cols="12" class="d-flex">
+    <v-card elevation="0">
+        <v-card-title>
+            <CDataFilter iconTag="gif-cita" textTag="REPORTE DE CITAS" @click:search="getData()" filter enableDownload>
+                <template #body.append>
+                  
+                    <!-- <div class="col-md-3 col-lg-3"> -->
+                    <v-col cols="12" md="4">
+                        <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
+                            v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
+                            :error-messages="form.errors.get('BuscarTexto')" @keyup.enter="getData()">
+                            <!--  @search="getData()" -->
+                            <template #prepend>
 
-                    <v-icon left>{{ icon }}</v-icon>{{ title }}
-                    <v-spacer></v-spacer>
-                    <!-- <v-btn color="orange lighten-2 mr-2" small rounded :href="urlPowerBi" target="_blank" style="text-decoration: none;"> 
-                    <img src="./img/powerbi_icon.svg" alt="Power BI" style="width: 24px; height: 24px;"/> 
-                    Power BI
-                </v-btn> -->
-                    <!-- <v-btn color="success" class="mr-2" small rounded @click="exportExcel()">
+                                <v-select dense outlined
+                                    style="min-width: 200px; height: 40px; margin-bottom: 16px; transform: translateY(-8px);"
+                                    :items="filtros" placeholder="Filtro" v-model="form.BuscarPor" hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')" :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"></v-select>
+
+                            </template>
+                        </v-text-field>
+                    </v-col>
+                    <!-- </div> -->
+                    <v-col cols="12" md="2" >
+                        <v-autocomplete outlined dense :items="especialidades" label="Servicios"
+                            v-model="form.especialidadId" hide-details="auto" clearable
+                            :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"
+                            :error-message="form.errors.get('IdEspecialidad')"  @keypress="onlyLetters"></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
+                            item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.medicoId"
+                            hide-details="auto" clearable :error="form.errors.has('IdMedico')"
+                            :error-message="form.errors.get('IdMedico')" @change="changeMedico()" @keypress="onlyLetters">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="4">
+                        <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
+                            item-text="Nombre" label="Consultorios" v-model="form.serviciosId" hide-details="auto"
+                            :error="form.errors.has('IdServicio')" clearable
+                            :error-message="form.errors.get('IdServicio')"></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
+                            label="Fecha Inicio" @change="getData()" @keydown.enter="getData()"
+                            clearable></v-text-field>
+                    </v-col>
+                    <!-- <v-col cols="12" md="2">
+                        <v-text-field hide-details dense outlined type="time" v-model="form.time_start"
+                            label="Hora inicio" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
+                    </v-col> -->
+                    <v-col cols="12" md="2">
+                        <v-text-field hide-details dense outlined type="date" v-model="form.date_end" label="Fecha Fin"
+                            @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
+                    </v-col>
+                    <!-- <v-col cols="12" md="2">
+                        <v-text-field hide-details dense outlined type="time" v-model="form.time_end" label="Hora fin"
+                            @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
+                    </v-col> -->
+                    <!-- <v-spacer></v-spacer> -->
+                </template>
+      
+                <template #footer.append>
+                    <div class="d-flex">
+                        <v-btn color="error" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit"
+                            class="mr-2">
+                            <v-icon left>
+                                mdi-file-document </v-icon>Exportar PDF</v-btn>
+                         <!-- <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" dark small  :loading="loading_submit"
+                            class="mr-2">
+                            <v-icon left>
+                                mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
+                    <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"
+                            class="mr-2">
+                            <v-icon left>
+                                mdi-microsoft-excel </v-icon>Exportar Excel</v-btn> -->
+
+
+                                <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
+                    :loading="loading_submit"   class="mr-2">
                     <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
-                </v-btn> -->
-                    <!-- <v-btn color="primary" small rounded @click="getData()">
-                        <v-icon left>mdi-magnify</v-icon>
-                        Buscar
-                    </v-btn> -->
-                    <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit"><v-icon left>
-                        mdi-file-document </v-icon>Exportar PDF</v-btn>
-                </v-col>
-            </v-row>
+                  </v-btn>
+
+                        <!-- <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"
+                            :loading="loading_submit" dark small ><v-icon left> mdi-microsoft-excel
+                            </v-icon left>Exportar Excel (TEC.
+                            ENFERMERIA)
+                        </v-btn> -->
+                    </div>
+
+                </template>
+
+            </CDataFilter>
         </v-card-title>
-        <v-card-text class="py-1 px-0">
-            <v-row class="m-1">
-                <v-col class="col-md-2 col-lg-2">
-                    <CBuscadorPaciente @selected="selected" />
-                </v-col>
-                <v-col class="col-md-2 col-lg-2">
-                    <CBuscadorMedico @selected="selectedMedico" />
-                </v-col>
-                <!-- <v-col class="col-md-3 col-lg-3">
-                <v-autocomplete dense outlined clearable
-                    :items="meta.departamentos"
-                    :loading="loadingMeta"
-                    label="Departamento Ingreso"
-                    placeholder="Departamento Ingreso"
-                    v-model="form.departamentoId"
-                    hide-details="auto"
-                    class="input-prepend"
-                    @change="departamentoChange()"
-                >
-                </v-autocomplete>
-            </v-col> -->
-                <!-- <v-col class="col-md-2 col-lg-2">
-                <v-autocomplete dense outlined clearable
-                    :items="especialidades"
-                    item-text="NombreEspecialidad" 
-                    item-value="IdEspecialidad" 
-                    label="Especialidad Ingreso"
-                    placeholder="Especialidad Ingreso"
-                    v-model="form.especialidadId"
-                    hide-details="auto"
-                    class="input-prepend"
-                    @change="especialidadChange()"
-                >
-                </v-autocomplete>
-            </v-col> -->
-            <v-col cols="12" md="2">
-                <v-autocomplete dense hide-details v-model="form.especialidadId" label="Servicios" outlined
-                    :items="especialidades" clearable @change="getData()" @keydown.enter="getData()" prepend-inner-icon="mdi-hospital-box">
-                </v-autocomplete>
-            </v-col>
-            <!-- <v-col class="col-md-2 col-lg-2">
-                <v-autocomplete dense outlined clearable label="Especialidades" :items="especialidades" placeholder="Especialidades"
-                    v-model="form.especialidadId" hide-details="auto" class="input-prepend" @keyup="buscarServicio($event)"
-                    @change="especialidadChange()" prepend-inner-icon="mdi-stethoscope">
-                </v-autocomplete>
-            </v-col> -->
-            <v-col cols="12" md="2">
-                <v-autocomplete dense hide-details v-model="form.serviciosId" label="Consultorios" outlined
-                    :items="servicios" clearable @change="getData()" @keydown.enter="getData()" prepend-inner-icon="mdi-hospital-building">
-                </v-autocomplete>
-            </v-col>
-                <!-- <v-col class="col-md-2 col-lg-2">
-                    <v-autocomplete dense outlined clearable :items="servicios" label="Consultorios"
-                        placeholder="Servicio Ingreso" v-model="form.servicioId" hide-details="auto" @change="getData()"
-                        class="input-prepend" prepend-inner-icon="mdi-hospital-building">
-                    </v-autocomplete>
-                </v-col> -->
-                <v-col class="col-md-2 col-lg-2">
-                    <v-text-field v-model="form.fecha_desde" type="date" clearable value-format="yyyy-MM-dd"
-                        format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense @keyup.enter="getData()"
-                        outlined></v-text-field>
-                </v-col>
-                <v-col class="col-md-2 col-lg-2">
-                    <v-text-field v-model="form.fecha_hasta" type="date" clearable value-format="yyyy-MM-dd"
-                        format="dd/MM/yyyy" label="Fecha Fin" hide-details dense @keyup.enter="getData()"
-                        outlined></v-text-field>
-                </v-col>
-            </v-row>
-            <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
-                <template v-slot:[`item.NOMBRE_MEDICO`]="{ item }">
-                    {{ item.NOMBRE_MEDICO | capitalize }}
-                </template>
-                <template v-slot:[`item.FECHA_PROGR`]="{ item }">
-                    {{ $moment(item.FECHA_PROGR).format('DD/MM/YYYY') }}
-                </template>
+        <v-card-text class="py-1">
+            <v-data-table :headers="headers" :items="records" :loading="loading" disable-sort disable-filtering
+                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
+
+                <!-- <template v-slot:[`item.Paciente`]="{ item }">
+                    {{ item.Paciente + ' ' + item.ApellidoMaterno + ' ' + item.PrimerNombre }}
+                </template> -->
             </v-data-table>
         </v-card-text>
         <v-card-actions>
             <div style="width: 180px">
                 <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
-                    hide-details="auto" @change="getData()">
-                </v-select>
+                    hide-details="auto" @change="getData()"></v-select>
             </div>
-            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10" @input="getData(false)">
-            </v-pagination>
+            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
+                @input="getData(false)"></v-pagination>
         </v-card-actions>
+        <v-dialog v-model="dialogInformationCallCenter" max-width="500">
+            <v-card>
+                <v-card-title class="text-h5">
+                    Reporte: Excel (Call Center)
+                </v-card-title>
+
+                <v-card-text>
+                    Este reporte muestra la información en un orden específico acorde
+                    requerimientos de Call Center. Así mismo, no muestra información de
+                    los siguientes servicios:
+
+                    <v-data-table dense :headers="informationCallCenterHeaders" :items="informationCallCenterData"
+                        :items-per-page="5"></v-data-table>
+                </v-card-text>
+
+                <v-card-actions>
+                    <v-btn color="primary" text @click="dialogInformationCallCenter = false">
+                        Cerrar
+                    </v-btn>
+                </v-card-actions>
+            </v-card>
+        </v-dialog>
     </v-card>
-
 </template>
-  
-  <script>
-import { mapState } from "vuex";
-import { capitalize } from 'lodash';
-// import CBuscadorMedico from '../../../../../../../resources/js/components/common/CBuscadorMedico.vue';
 
-  export default {
+<script>
+import { mapState } from "vuex";
+export default {
+    name: "hcMovimientos",
     data: () => ({
-        icon: "mdi-clipboard-account",
-        title: "Reporte de Citas",
-        loading: false,
-        // apiReport: "/programacion/prog-medica",
+        dialogInformationCallCenter: false,
+        informationCallCenterHeaders: [],
+        informationCallCenterData: [],
+        donwload: false,
+        loading_submit: false,
+        // apiResource: "hc/solicitadas",
         apiReport: "/externa/report-citas",
-        // urlPowerBi: "https://app.powerbi.com/view?r=eyJrIjoiMzhmODA4N2EtMmJlOS00N2ViLTgyOTctYzNmZjg4NTcxOTkyIiwidCI6ImQ1NjU3MDA4LTBlYzItNDA3MS04YjZmLTNjYjg0MDUzYjAwMiJ9&pageName=ReportSectionf6d8bfd6b565e694e799",
         headers: [],
-        medicos: [],
-        // especialidades: [],
-        especialidadId: null,
-        form : new Form({
+
+        filtros: [
+            { text: 'N° Cuenta', value: 'NroCuenta' },
+            { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+            { text: 'N° Archivo', value: 'NumeroArchivo' },
+            { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+
+        ],
+        form: new Form({
+            date_start: Moment().format("YYYY-MM-DD"),
+            date_end: Moment().format("YYYY-MM-DD"),
+            time_start: null,
+            time_end: null,
+            serviciosId: null,
             medicoId: null,
-            pacienteId: null,
-            departamentoId: null,
+            nro_documento: null,
+            hc: null,
+            idCuenta: null,
+            medicoId: null,
             especialidadId: null,
             servicioId: null,
-            serviciosId: null,
-            fecha_desde : Moment().subtract(1, 'months').format("YYYY-MM-DD"),//Moment().format("YYYY-MM-DD"),
-            fecha_hasta: Moment().format("YYYY-MM-DD"),
+            IdMedico: null,
+            IdEspecialidad: null,
+            IdServicio: null,
+            BuscarTexto: null,
+            BuscarPor: 'NroCuenta',
+            NroDocumento: null,
+           // BuscarPor: null,
         }),
-        meta: {
+        records: [],
 
-            departamentos : [],
-            // especialidades: [],
-            // servicios: [],
-        },
-        loadingMeta: false,
-        // especialidades: [],
-        // servicios: [],
-        items: [],
+        especialidades: [],
+        programaciones: [],
+        programacionesByServicio: [],
+        servicios: [],
+        medicos: [],
+
+        loadingMedicos: false,
         page: 1,
         pageCount: 0,
         itemsPerPage: 10,
         pageOptions: [10, 25, 50, 100],
-
-        headers: [
-            { text: "Nº Historia Clínica", value: "Nº_HC" },
-            { text: "Nº Archivo", value: "Nº_Archivo_Cli" },
-            { text: "Paciente", value: "Paciente" },
-            { text: "Fecha Cita", value: "Fecha_Cita" },
-            { text: "Profesión Médico", value: "PROFESION_MEDICO" },
-            { text: "Nombre Médico", value: "NOMBRE_MEDICO" },
-            { text: "Fecha Atención", value: "Fecha_Cita" },
-            { text: "Servicio", value: "ESPECIALIDAD" },
-            { text: "Consultorio", value: "CONSULTORIO" },
-            
-        ]
+        loading: false,
 
     }),
-
-    mounted() {
-        this.getMeta();
-        this.getData();
+    created() {
+        this.getData()
     },
     computed: {
         ...mapState({
@@ -180,136 +202,415 @@ import { capitalize } from 'lodash';
             especialidades: state => state.repo.maestras.especialidades,
             servicios: state => state.repo.maestras.servicios,
         }),
-        // serviciosSelected: {
-        //     get() {
-        //         return JSON.parse(this.form.serviciosId);
-        //     },
-        //     set(val) {
-        //         if (val.length > 0) {
-        //             this.form.serviciosId = JSON.stringify(val);
-        //         } else {
-        //             this.form.serviciosId = null;
-        //         }
-        //     },
-        // },
+        serviciosSelected: {
+            get() {
+                return JSON.parse(this.form.serviciosId);
+            },
+            set(val) {
+                if (val.length > 0) {
+                    this.form.serviciosId = JSON.stringify(val);
+                } else {
+                    this.form.serviciosId = null;
+                }
+            },
+        },
 
-        // _servicios(){
-        //     return this.form.especialidadId ? this.servicios.filter(item => item.IdEspecialidad == this.form.especialidadId) : this.servicios
-        // }
+        _servicios() {
+            return this.form.especialidadId ? this.servicios.filter(item => item.IdEspecialidad == this.form.especialidadId) : this.servicios
+        }
     },
-    methods: {
+    mounted() {
+        this.getMetaCita();
+        this.getData();
+        this.headers = [
+          
+            // {
+            //     text: "Hora Inicio.",
+            //     align: "center",
+            //     sortable: false,
+            //     value: "HoraInicio",
+            // },
+            {
+                text: "N° Historia Clínica",
+                align: "center",
+                sortable: false,
+                value: "NroDocumento",
+            },
+            {
+                text: "N° Archivo",
+                align: "center",
+                sortable: false,
+                value: "NroHistoriaClinica",
+            },
+            {
+                text: "Paciente",
+                align: "center",
+                sortable: false,
+                value: "Paciente",
+               
+            },
+            {
+                text: "Fecha Cita",
+                align: "center",
+                sortable: false,
+                value: "Fecha_Cita",
+            },
+            {
+                text: "Profesional de la Salud",
+                align: "center",
+                sortable: false,
+                value: "NOMBRE_MEDICO",
+            },
+            {
+                text: "Fecha Atención",
+                align: "center",
+                sortable: false,
+                value: "Fecha_Cita",
+            },
+            {
+                text: "Servicio",
+                align: "center",
+                sortable: false,
+                value: "ESPECIALIDAD",
+            },
+            {
+                text: "Consultorio",
+                align: "center",
+                sortable: false,
+                value: "CONSULTORIO",
+            },
+        
+         
+            // {
+            //     text: "N° Cuenta",
+            //     align: "center",
+            //     sortable: false,
+            //     value: "IdCuentaAtencion",
+            // },
+       
+          
+          
+       
+        ];
+        this.informationCallCenterHeaders = [
+            { text: "ID#", value: "IdServicio" },
+            { text: "DESCRIPCIÓN", value: "Nombre" },
+        ];
 
-        // selected(pacienteId, medicoId) {
-        //     this.form.pacienteId = pacienteId;
-        //     this.form.medicoId = medicoId;  // Asegúrate de que `medicoId` esté disponible o lo pases como argumento
-        //     this.getData();
+        this.informationCallCenterData = [
+            // {"IdServicio": 25,   "Nombre":	"ECOGRAFÍA GINECO OBSTÉTRICA"},
+            // {"IdServicio": 41,   "Nombre":	"ALTO RIESGO OBSTÉTRICO"},
+            { IdServicio: 60, Nombre: "CRECIMIENTO Y DESARROLLO - CRED" },
+            { IdServicio: 78, Nombre: "INMUNIZACIONES" },
+            // {"IdServicio": 95,   "Nombre":	"ECOGRAFÍA OBSTÉTRICA"},
+            { IdServicio: 123, Nombre: "CRED2" },
+            { IdServicio: 132, Nombre: "MEDICINA GRAL I (PROGRAMAS)" },
+            { IdServicio: 168, Nombre: "OBSTETRICIA PROCED" },
+            { IdServicio: 178, Nombre: "SOP CX MAYOR GINECO OBSTETRICIA" },
+            { IdServicio: 187, Nombre: "SOP CX MENOR GINECO OBSTETRICIA" },
+            { IdServicio: 194, Nombre: "CRED" },
+            { IdServicio: 195, Nombre: "INMUNIZACIONES" },
+            { IdServicio: 196, Nombre: "TBC" },
+            // {"IdServicio": 197,  "Nombre":	"VIH TARGA"},
+            { IdServicio: 199, Nombre: "ZOONOSIS METAXENICA" },
+            { IdServicio: 240, Nombre: "ADULTO MAYOR 1" },
+            { IdServicio: 248, Nombre: "TOPICO DE GINECO-OBSTETRICO" },
+            { IdServicio: 257, Nombre: "CRED2" },
+            { IdServicio: 264, Nombre: "OBSTETRICIA II" },
+            { IdServicio: 265, Nombre: "CONTROL CRED" },
+            { IdServicio: 274, Nombre: "CONTROL CRED 1" },
+            { IdServicio: 1291, Nombre: "NEUMOLOGÍA - TBC" },
+            { IdServicio: 1293, Nombre: "MEDICINAL GENERAL 3 - CRED" },
+            { IdServicio: 1294, Nombre: "PSICOLOGIA (CRED) VIRT" },
+            { IdServicio: 1295, Nombre: "PSICOLOGIA (ADULTO MAYOR)" },
+            { IdServicio: 1296, Nombre: "ODONTOLOGIA 4 (CRED)" },
+            { IdServicio: 1297, Nombre: "ODONTOLOGIA 5 (CRED)" },
+            { IdServicio: 1298, Nombre: "ODONTOLOGIA 6 (CRED)" },
+            { IdServicio: 1299, Nombre: "ODONTOLOGIA 7 (ADULTO MAYOR)" },
+            { IdServicio: 1300, Nombre: "ODONTOLOGIA 8 (ADULTO MAYOR)" },
+            { IdServicio: 1301, Nombre: "ODONTOLOGIA 9 (ADULTO MAYOR)" },
+            { IdServicio: 1311, Nombre: "TAMIZAJE SALUD MENTAL 1" },
+            { IdServicio: 1312, Nombre: "TAMIZAJE SRQ Y VIOLENCIA (CRED) 1" },
+            { IdServicio: 1313, Nombre: "TAMIZAJE SRQ Y VIOLENCIA (ADULTO MAYOR) 1" },
+            { IdServicio: 1316, Nombre: "TAMIZAJE SALUD MENTAL 2" },
+            { IdServicio: 1317, Nombre: "TAMIZAJE SALUD MENTAL 3" },
+            // {"IdServicio": 1326, "Nombre":	"VIH TARGA 2"},
+            { IdServicio: 1328, Nombre: "SALUD OCUPACIONAL 1 VIRT" },
+            { IdServicio: 1354, Nombre: "CRED 3 (VIRTUAL)" },
+            { IdServicio: 1355, Nombre: "CRED 4 (VIRTUAL)" },
+            { IdServicio: 1356, Nombre: "INMUNIZACIONES 2 VIRTUAL" },
+            // {"IdServicio": 1361, "Nombre":	"INFECTOLOGIA - VIH"},
+        ];
+    },
+    // mounted() {
+    //     this.getMetaCita()
+    // },
+    computed: {
+        programacionesComp() {
+            if (!this.form.Fecha) return this.programaciones;
+            return this.programaciones.filter(x => x.Fecha == this.form.Fecha)
+        },
+        consultorioComp() {
+            let consultorios = this.servicios;
+            if (this.form.IdMedico) {
+                consultorios = this.servicios.filter(srv => Object.values(srv.IdMedicos).includes(this.form.IdMedico));
+            }
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                consultorios = consultorios.filter(srv => especialidad.value == srv.IdEspecialidad)
+            }
+            if (this.form.Fecha) {
+                let idsFecha = this.programacionesComp.map(x => x.IdServicio);
+                idsFecha = [...new Set(idsFecha)];
+                consultorios = consultorios.filter(srv => idsFecha.includes(srv.IdServicio))
+            }
+            return consultorios;
+        },
+        medicosComp() {
+            let medicos = this.medicos;
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
+            }
+            if ((this.form.IdServicio || this.form.Fecha) && this.programacionesByServicio.length > 0) {
+                if (this.form.IdServicio) {
+                    let programaciones = this.programacionesByServicio.filter(x => x.IdServicio == this.form.IdServicio)
+                    const idMedicos = [...new Set(programaciones.map(item => item.IdMedico))];
+                    medicos = medicos.filter(medico => idMedicos.includes(medico.IdMedico))
+                }
+                // if(this.form.Fecha) {
+                //     let idsFecha = this.programacionesByServicio.filter(x => x.Fecha == this.form.Fecha).map(x => x.IdMedico)
+                //     idsFecha = [...new Set(idsFecha)];
+                //     medicos =  medicos.filter(medico => idsFecha.includes(medico.IdMedico));
+                // }
+
+            }
+
+            return medicos
+        },
+
+        programacionesFiltradas() {
+            let temp = this.programaciones.filter((x) => (
+                (this.form.IdMedico ? x.IdMedico == this.form.IdMedico : this.medicosComp.map(x => x.IdMedico).includes(x.IdMedico))
+                && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)
+            ));
+            if (this.form.Fecha) {
+                return temp.filter(x => x.Fecha == this.form.Fecha)
+            }
+            return temp;
+        },
+
+        programacionesFiltradasWithoutFecha() {
+            let medicos = this.medicos;
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
+            }
+            let temp = this.programaciones.filter((x) => (
+                (this.form.IdMedico ? x.IdMedico == this.form.IdMedico : medicos.map(x => x.IdMedico).includes(x.IdMedico))
+                && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)
+            ));
+            return temp;
+        },
+
+        fechasProgramadas() {
+            return this.programacionesFiltradasWithoutFecha.map(x => this.$moment(x.Fecha).format('YYYY-MM-DD'))
+        },
+
+        programacion() {
+            if (!this.form.IdProgramacion) return null;
+            return this.programacionesFiltradas.find(x => x.IdProgramacion == this.form.IdProgramacion)
+        },
+
+    },
+
+    methods: {
+        onlyLetters(event) {
+            const char = String.fromCharCode(event.keyCode);
+            const pattern = /^[A-Za-z\s]+$/; // Permite solo letras y espacios
+            if (!pattern.test(char)) {
+            event.preventDefault(); // Evita que se ingrese cualquier otro carácter
+            }
+        },
+
+        loadFiltro() {
+            this.itemsPerPage = this.$route.query.ItemsPerPage ? parseInt(this.$route.query.ItemsPerPage) : 25
+            this.page = this.$route.query.Page ? parseInt(this.$route.query.Page) : 1
+            this.form.BuscarPor = this.$route.query.BuscarPor || 'NroCuenta'
+            this.form.BuscarTexto = this.$route.query.BuscarTexto || null
+            this.form.IdServicio = this.$route.query.IdServicio ? parseInt(this.$route.query.IdServicio) : null
+
+            this.form.Orden = this.$route.query.Orden ?? 'DESC'
+            if (this.$route.query.Fecha === undefined) {
+                this.form.Fecha = this.$moment().format('YYYY-MM-DD')
+            } else {
+                this.form.Fecha = this.$route.query.Fecha || null
+            }
+
+        },
+        changePeriodo() {
+            this.programaciones = []
+            this.servicios = []
+            this.medicos = []
+            this.form.IdEspecialidad = null
+            this.programacionesByServicio = []
+            //this.changeEspecialidad()
+            this.changeMedico()
+            this.getMetaCita()
+        },
+        async changeEspecialidad() {
+            this.form.IdMedico = null
+            this.programaciones = []
+            this.programacionesByServicio = []
+            await this.changeMedico()
+            if (!this.form.IdEspecialidad) return;
+            await this.getProgramaciones()
+            this.programacionesByServicio = this.programaciones
+        },
+        // async changeEspecialidad() {
+        //     this.form.IdMedico = null; // Reiniciar el médico seleccionado
+
+        //     // Llamar a changeMedico para manejar la lógica de selección de médico
+        //     await this.changeMedico();
+
+        //     // Verificar si hay una especialidad seleccionada
+        //     if (!this.form.IdEspecialidad) return;
+
+        //     // Aquí puedes incluir cualquier lógica adicional que necesites
+        //     // relacionada con la especialidad seleccionada
+        // },
+        async changeMedico() {
+            //this.form.IdServicio = null
+            if (!this.form.IdMedico) {
+                this.form.IdServicio = null
+                // this.form.IdProgramacion = null
+            }
+            await this.changeConsultorio()
+            if (!this.form.IdMedico && this.programacionesByServicio.length != 0) {
+                this.programaciones = this.programacionesByServicio;
+            }
+            if (!this.form.IdMedico) return;
+            if (this.programacionesByServicio.length === 0) {
+                await this.getProgramaciones()
+            } else {
+                this.programaciones = this.programacionesByServicio.filter(x => x.IdMedico == this.form.IdMedico)
+            }
+        },
+        async changeConsultorio() {
+            this.form.IdProgramacion = null
+            await this.changeProgramacion();
+            if (!this.form.IdServicio) return;
+        },
+        async changeProgramacion() {
+            this.$refs.CitaCupos.clear()
+            if (!this.form.IdProgramacion) return;
+            // this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
+            await this.handleCita()
+        },
+
+
+        // clickDownload(type) {
+        //     let query = QueryString.stringify({
+        //         ...this.form.data(),
+        //     });
+        //     window.open(`/${this.apiReport}/${type}/?${query}`, "_blank");
         // },
         clickDownload(type) {
             let query = QueryString.stringify({
                 ...this.form.data(),
             });
-            // window.open(`/externa/atenciones/reporte/his?${params}`, "_blank");
-
-            // window.open(`/${this.apiResource}/${type}/?${query}`, "_blank");
-            // window.open(`/externa/reporte-citas?${query}`, '_blank')
-            window.open(`/externa/reporte-citas/${type}/?${query}`, "_blank");
-
-
+            window.open(`/externa/${type}/download?${query}`, "_blank");
         },
-        selected(pacienteId) {
-            this.form.pacienteId = pacienteId;
-            this.getData();  // Llama a la función de búsqueda con el nuevo pacienteId
+        handlePaciente(data) {
+            this.form.hc = data.NroHistoriaClinica;
+            this.form.nro_documento = data.NroDocumento;
         },
-
-        selectedMedico(medicoId) {
-            this.form.medicoId = medicoId;
-            this.getData();  // Llama a la función de búsqueda con el nuevo medicoId
+        clearPaciente() {
+            this.form.nro_documento = null;
+            this.form.hc = null;
         },
-
-
-        departamentoChange(){
-            this.servicios = []
-            this.form.especialidadId = null
-            this.form.servicioId = null
-            this.especialidades = this.meta.especialidades.filter(x => x.IdDepartamento == this.form.departamentoId)
-            this.getData()
-            
-        },
-        // especialidadChange(){
-        //     this.form.servicioId = null
-        //     this.servicios = this.meta.servicios.filter(x => x.IdEspecialidad == this.form.especialidadId)
-        //     this.getData()
+        // async getMetaCita() {
+        //     try {
+        //         const params = {
+        //             service: 'getMetaCita',
+        //             periodo: this.form.Periodo,
+        //         }
+        //         const { data } = await this.form.get('/externa/common', { params })
+        //         this.medicos = data.data.medicos.sort((a, b) => a.ApellidosNombres.localeCompare(b.ApellidosNombres))
+        //         this.servicios = data.data.servicios
+        //         this.especialidades = data.data.especialidades
+        //     } catch (error) {
+        //         console.error(error.message)
+        //         this.$toast('error', 'No se pudo cargar meta de citas')
+        //     }
         // },
-        especialidadChange(){
-            if (!this.especialidadId) {
-                this.especialidades = []
-            }
-            this.$emit('selected',this.especialidadId)
-            
-        },
-        async buscarServicio(event){
-            const dato = event.target.value
-            if (dato.length >= 3) {
-                this.loading = true
-                try {
-                const {data} = await axios.post('/externa/buscar-servicio',{
-                    data : event.target.value
-                });
-                this.especialidades = data
-                } catch (error) {
-                    this.$toast("error", error.message);
-                } finally {
-                    this.loading = false
+        async getMetaCita() {
+            try {
+                const params = {
+                    service: 'getMetaCitaReporte',
+                    periodo: this.form.Periodo,
                 }
-            }
-            
-        },
-        exportExcel(){
-
-            let query = QueryString.stringify({
-                ...this.form.data(),
-            });
-            window.open(`/programacion/prog-medica/excel?${query}`, '_blank')
-        },
-        async getMeta(){
-            try {
-                this.loadingMeta = true;
-                const params = {service:"getMetaReporteCitas"}
-                const {data} = await this.form.get('/externa/common',{params})
-                this.meta = data;
-                console.log('Datos meta:', this.meta); // Verifica la estructura de los datos meta
-
-                
+                const { data } = await this.form.get('/externa/common', { params })
+                this.medicos = data.data.medicos.sort((a, b) => a.ApellidosNombres.localeCompare(b.ApellidosNombres))
+                this.servicios = data.data.servicios
+                this.especialidades = data.data.especialidades
             } catch (error) {
-                this.$toast("error", error.message);
-            }finally {
-                this.loadingMeta = false;
+                console.error(error.message)
+                this.$toast('error', 'No se pudo cargar meta de citas')
             }
         },
-        async getData(resetPage=true) {
-            if(resetPage) this.page = 1
+        //getMetaCitaReporte
+
+        // getData(resetPage=true) {
+        //     if(resetPage) this.page = 1
+        //     this.loading = true;
+        //     let url = `/${this.apiResource}/records?`;
+        //     return new Form()
+        //         .get(`${url}${this.getQueryParameters()}`)
+        //         .then(({ data }) => {
+        //             this.records = data.data;
+        //             this.totalItems = data.total;        
+        //             this.pageCount = data.last_page;
+        //         }).catch((error) => {
+        //             this.$store.dispatch('SHOW_ERROR', error)
+        //         }).finally(() => {
+        //             this.loading_submit = false;
+        //             this.loading = false;
+        //         });
+
+        // },
+        async getData(resetPage = true) {
+            if (resetPage) this.page = 1;
             try {
-                this.loading = true
-                const {data} = await this.form.get(this.apiReport, {
-                    params: {...this.form.data(),
+                this.loading = true;
+                const { data } = await this.form.get(this.apiReport, {
+                    params: {
+                        ...this.form.data(),
                         page: this.page,
                         itemsPerPage: this.itemsPerPage,
-                     }
-                })
-                this.items = data.data
-                this.totalItems = data.total;        
+                    }
+                });
+
+                console.log(data);  // Verifica la estructura de los datos
+                this.records = data.data;  // Asegúrate de que 'data.data' sea realmente un array
+                this.totalItems = data.total;
                 this.pageCount = data.last_page;
+
             } catch (error) {
-                this.$toast('error', error.message)
+                this.$toast('error', error.message);
             } finally {
-                this.loading = false
+                this.loading = false;
             }
         },
 
+
+        getQueryParameters() {
+            return QueryString.stringify({
+                page: this.page,
+                per_page: this.itemsPerPage,
+                ...this.form.data(),
+            });
+        },
     },
-  };
-  </script>
-  
-  <style>
-  </style>
-  
+};
+</script>
