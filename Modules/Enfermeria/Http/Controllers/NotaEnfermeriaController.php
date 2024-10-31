@@ -143,7 +143,7 @@ class NotaEnfermeriaController extends Controller
         if ($NotaEnfermeria->Estado == 1) {
             return response()->json(['success' => false, 'message' => "Esta nota ya ha sido cerrada y no se puede editar."]);
         }
-
+   
         // Concatenar fecha y hora de cierre
         $fechacierre = $fecha . ' ' . $hora;
 
@@ -166,6 +166,7 @@ class NotaEnfermeriaController extends Controller
     public function eliminarnota(NotaEnfermeria $NotaEnfermeria, $id)
     {
         DB::table('EnfNotas')->where('IdNota', $id)->delete();
+        
 
         return response()->json(['success' => true, 'message' => "Nota eliminada correctamente"]);
     }

@@ -135187,6 +135187,17 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     //     console.log("hola fecha");
     //     return moment(fecha).format('DD/MM/YYYY HH:mm');
     // },
+    reabrirItem: function reabrirItem(item) {
+      item.Estado = 'Abierto';
+      // Actualizar el contador de estados
+      this.controlestadoabierto++;
+      this.controlestadocerrado--;
+
+      // Si no hay items en estado "Cerrado", ocultar el botón "Crear"
+      if (this.controlestadocerrado === 0) {
+        this.mostrarBotonCrear = false;
+      }
+    },
     formatFecha: function formatFecha(fecha) {
       if (!fecha) {
         return ''; // Retorna una cadena vacía si la fecha es null o undefined
@@ -290929,13 +290940,13 @@ var render = function render() {
       key: "item.FechaApertura",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n           \n                 " + _vm._s(_vm.formatFecha(item.FechaApertura)) + "\n            ")];
+        return [_vm._v("\n\n                " + _vm._s(_vm.formatFecha(item.FechaApertura)) + "\n            ")];
       }
     }, {
       key: "item.FechaCierre",
       fn: function fn(_ref2) {
         var item = _ref2.item;
-        return [_vm._v("\n           \n                " + _vm._s(_vm.formatFecha(item.FechaCierre)) + "\n           ")];
+        return [_vm._v("\n\n                " + _vm._s(_vm.formatFecha(item.FechaCierre)) + "\n            ")];
       }
     }, {
       key: "item.actions",
@@ -291011,7 +291022,17 @@ var render = function render() {
             left: "",
             color: "blue"
           }
-        }, [_vm._v("mdi mdi-printer theme--light")]), _vm._v("\n                                    Imprimir\n                                ")], 1)], 1)]], 2)], 1)];
+        }, [_vm._v("mdi mdi-printer theme--light")]), _vm._v("\n                                    Imprimir\n                                ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.reabrirItem(item);
+            }
+          }
+        }, [_c("v-list-item-icon", [_c("v-icon", {
+          attrs: {
+            color: "primary"
+          }
+        }, [_vm._v("mdi-reload")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reabrir")])], 1)]], 2)], 1)];
       }
     }], null, true)
   })], 1)], 1);
