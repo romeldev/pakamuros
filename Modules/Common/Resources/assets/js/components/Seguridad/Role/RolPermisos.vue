@@ -6,7 +6,7 @@
                     <v-autocomplete dense outlined
                         class="custom-autocomplete"
                         ref="autocomplete"
-                        :items="items"
+                        :items="items" clearable
                         item-value="IdPermiso"
                         item-text="Descripcion"
                         label="Buscar"
@@ -26,12 +26,11 @@
                         disable-filtering
                         disable-pagination
                         disable-sort
-                        fixed-header
                         height="300"
                     >
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn small icon @click="removeItem(item)" v-if="!readonly">
-                                <v-icon small>mdi-close</v-icon>
+                            <v-btn small icon color="red" @click="removeItem(item)" v-if="!readonly">
+                                <v-icon small>mdi-delete</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>
@@ -57,7 +56,7 @@ export default {
 
             headers: [
                 { text: 'Descripción', value: 'Descripcion' },
-                { text: 'Módulo', value: 'Modulo' },
+                { text: 'Módulo', value: 'Modulo', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center'}
             ]
         }
