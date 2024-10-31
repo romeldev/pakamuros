@@ -172503,20 +172503,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       headers: [{
         text: 'Nombre',
         value: 'Nombre',
-        "width": "50%"
+        "width": "30%"
       }, {
         text: 'Etiquetas',
         value: 'Etiquetas',
-        "width": "40%"
+        "width": "55%",
+        align: 'center'
       }, {
-        text: 'F.Registro',
+        text: 'F. Registro',
         value: 'FechaCreacion',
-        "width": "9%"
+        "width": "14%",
+        align: 'center'
       }, {
-        text: '',
+        text: 'Acciones',
         value: 'actions',
         sortable: false,
-        "width": "1%"
+        "width": "1%",
+        align: 'center'
       }]
     };
   },
@@ -181771,7 +181774,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       tab: 0,
       icon: 'mdi-tag',
-      title: 'CATALOGO DE PRECIOS',
+      title: 'CATÁLOGO DE PRECIOS',
       apiResource: '/reporte/catpre',
       dialog: false,
       loading: false,
@@ -181881,7 +181884,7 @@ __webpack_require__.r(__webpack_exports__);
     return {
       title: 'Reporte de Varios',
       items: [{
-        title: 'CATALOGO DE PRECIOS',
+        title: 'CATÁLOGO DE PRECIOS',
         image: '/build/img/sismed.png',
         action: 'openFormCatPre'
       }
@@ -187727,10 +187730,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   created: function created() {
     this.headers = [{
       text: "N°",
-      value: "index"
+      value: "index",
+      align: 'center'
     }, {
       text: "Id",
-      value: "IdImpresora"
+      value: "IdImpresora",
+      align: 'center'
     }, {
       text: "Nombre",
       value: "Nombre",
@@ -187742,23 +187747,28 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }, {
       text: "Shared",
       value: "shared",
-      sortable: true
+      sortable: true,
+      align: 'center'
     }, {
       text: "Driver",
       value: "driver",
-      sortable: true
+      sortable: true,
+      align: 'center'
     }, {
       text: "Port",
       value: "port",
-      sortable: true
+      sortable: true,
+      align: 'center'
     }, {
       text: "Estado",
       value: "online_status",
-      sortable: true
+      sortable: true,
+      align: 'center'
     }, {
-      text: "",
+      text: "Acciones",
       value: "actions",
-      width: "8rem"
+      width: "4rem",
+      align: 'center'
     }];
   },
   methods: {
@@ -188367,8 +188377,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: 'mdi-table',
-      title: 'CATALOGO MEDICAMENTOS E INSUMOS',
+      icon: 'mdi-pill',
+      title: 'Catálogo Medicamentos e Insumos',
       loading: false,
       pageCount: 0,
       itemsPerPage: 10,
@@ -188378,7 +188388,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         page: 1
       }),
       filtros: [{
-        text: 'Codigo',
+        text: 'Código',
         value: 'Codigo'
       }, {
         text: 'Nombre',
@@ -188387,11 +188397,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       headers: [{
         text: 'ID',
         value: 'IdProducto',
-        width: 100
+        width: 100,
+        align: 'center'
       }, {
-        text: 'Codigo',
+        text: 'Código',
         value: 'Codigo',
-        width: 100
+        width: 100,
+        align: 'center'
       }, {
         text: 'Nombre',
         value: 'Nombre'
@@ -188401,7 +188413,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       // { text: 'Presentacion', value: 'Presentacion' },
       // { text: 'FormaFarmaceutica', value: 'FormaFarmaceutica' },
       {
-        text: 'ES INSUMO',
+        text: 'Insumo',
         value: 'TipoProducto',
         width: 100,
         align: 'center'
@@ -188653,10 +188665,10 @@ __webpack_require__.r(__webpack_exports__);
     // Combo
     this.tiposBusquedaMedico = [{
       id: "coleagiatura",
-      nombre: "N° colegiatura"
+      nombre: "N° Colegiatura"
     }, {
       id: "nombres",
-      nombre: "Apellidos y nombres"
+      nombre: "Apellidos y Nombres"
     }];
 
     // Opcion seleccionada del combo
@@ -188666,8 +188678,8 @@ __webpack_require__.r(__webpack_exports__);
     },
     // Tabla
     this.headers = [{
-      text: "Id",
-      align: "start",
+      text: "ID",
+      align: "center",
       sortable: false,
       value: "id"
     }, {
@@ -188675,17 +188687,20 @@ __webpack_require__.r(__webpack_exports__);
       value: "nombres"
     }, {
       text: "N° Documento",
-      value: "nro_documento"
+      value: "nro_documento",
+      align: 'center'
     }, {
       text: "Colegio",
       value: "des_colegio"
     }, {
       text: "Colegiatura",
-      value: "colegiatura"
+      value: "colegiatura",
+      align: 'center'
     }, {
-      text: "",
+      text: "Acciones",
       value: "actions",
-      sortable: false
+      sortable: false,
+      align: 'center'
     }];
     this.footerProps = {
       'disable-items-per-page': true
@@ -188997,13 +189012,13 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Buscador_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Buscador.vue */ "./Modules/Soporte/Resources/assets/js/views/sis/Buscador.vue");
-/* harmony import */ var _Mantenimiento__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Mantenimiento */ "./Modules/Soporte/Resources/assets/js/views/sis/Mantenimiento.vue");
+/* harmony import */ var _Mantenimiento_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Mantenimiento.vue */ "./Modules/Soporte/Resources/assets/js/views/sis/Mantenimiento.vue");
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     BuscadorComponent: _Buscador_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
-    MantenimientoComponent: _Mantenimiento__WEBPACK_IMPORTED_MODULE_1__["default"]
+    MantenimientoComponent: _Mantenimiento_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   }
 });
 
@@ -334044,25 +334059,27 @@ var render = function render() {
       },
       expression: "showModal"
     }
-  }, [_c("v-card", [_c("v-card-title", [_vm._v("CARGAR NUEVO ARCHIVO\n            "), _c("v-fab-transition", [_c("v-btn", {
-    staticStyle: {
-      "margin-top": "30px"
-    },
+  }, [_c("v-card", [_c("v-card-title", [_c("v-icon", {
     attrs: {
-      color: "error",
-      fab: "",
-      small: "",
+      left: ""
+    }
+  }, [_vm._v("mdi-file-upload")]), _vm._v("\n            CARGAR NUEVO ARCHIVO\n            "), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
       dark: "",
-      top: "",
-      right: "",
-      absolute: ""
+      fab: "",
+      "x-small": "",
+      color: "error"
     },
     on: {
       click: function click($event) {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
+  }, [_c("v-row", {
     attrs: {
       dense: ""
     }
@@ -334101,7 +334118,7 @@ var render = function render() {
       dense: "",
       "hide-details": "auto",
       readonly: !_vm.form.File,
-      label: "NOMBRE DE ARCHIVO QUE SE MOSTRARA",
+      label: "NOMBRE DE ARCHIVO QUE SE MOSTRARÁ",
       outlined: "",
       "error-messages": _vm.form.errors.get("FileName")
     },
@@ -334272,36 +334289,7 @@ var render = function render() {
         return [_c("v-col", {
           attrs: {
             cols: "12",
-            md: "4"
-          }
-        }, [_c("v-text-field", {
-          attrs: {
-            label: "Nombre",
-            "hide-details": "",
-            dense: "",
-            outlined: "",
-            clearable: ""
-          },
-          on: {
-            change: function change($event) {
-              return _vm.getData();
-            },
-            keydown: function keydown($event) {
-              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-              return _vm.getData();
-            }
-          },
-          model: {
-            value: _vm.form.Nombre,
-            callback: function callback($$v) {
-              _vm.$set(_vm.form, "Nombre", $$v);
-            },
-            expression: "form.Nombre"
-          }
-        })], 1), _vm._v(" "), _c("v-col", {
-          attrs: {
-            cols: "12",
-            md: "8"
+            md: "6"
           }
         }, [_c("v-autocomplete", {
           attrs: {
@@ -334357,6 +334345,35 @@ var render = function render() {
               _vm.$set(_vm.form, "EtiquetasIds", $$v);
             },
             expression: "form.EtiquetasIds"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "10",
+            md: "4"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Nombre",
+            "hide-details": "",
+            dense: "",
+            outlined: "",
+            clearable: ""
+          },
+          on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.Nombre,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "Nombre", $$v);
+            },
+            expression: "form.Nombre"
           }
         })], 1), _vm._v(" "), _c("v-spacer")];
       },
@@ -347212,14 +347229,19 @@ var render = function render() {
     }
   }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
-      icon: ""
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
     },
     on: {
       click: function click($event) {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", {
     staticClass: "mt-1"
   }, [_c("v-col", {
     attrs: {
@@ -347230,7 +347252,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       type: "month",
-      label: "Periodo de calculo",
+      label: "Periodo de cálculo",
       "hide-details": "auto",
       error: _vm.form.errors.has("PeriodoCalculo"),
       "error-messages": _vm.form.errors.get("PeriodoCalculo")
@@ -355855,7 +355877,9 @@ var render = function render() {
       fn: function fn() {
         return [_c("v-col", {
           attrs: {
-            md: "2"
+            cols: "6",
+            sm: "4",
+            md: "4"
           }
         }, [_c("VCheckbox3", {
           attrs: {
@@ -355878,8 +355902,9 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "3"
+            cols: "6",
+            sm: "4",
+            md: "4"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -355907,8 +355932,9 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "6",
+            sm: "4",
+            md: "4"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -355936,8 +355962,9 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "6",
+            sm: "3",
+            md: "3"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -355965,8 +355992,9 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "5",
+            sm: "3",
+            md: "3"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -355994,8 +356022,9 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "5",
+            sm: "3",
+            md: "3"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -356209,7 +356238,7 @@ var render = function render() {
     attrs: {
       flat: ""
     }
-  }, [_c("v-card-title", [_vm._v("\n        CORRIGE IDSIASIS NO ENCONTRADO\n    ")]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+  }, [_c("v-card-title", [_vm._v("\n        CORRIGE ID SIASIS NO ENCONTRADO\n    ")]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "auto"
     }
@@ -356331,42 +356360,30 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-card", {
-    staticClass: "mt-2",
-    attrs: {
-      outlined: ""
-    }
-  }, [_c("v-card-title", [_c("v-icon", {
+  return _c("v-card", [_c("v-card-title", [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n        "), _c("v-btn", {
-    staticClass: "ml-3",
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n        "), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", {
     attrs: {
-      icon: "",
-      color: "primary"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.clearFiltro();
-      }
+      dense: ""
     }
-  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pa-0"
-  }, [_c("v-row", {
-    staticClass: "pa-3 mb-3"
   }, [_c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "6"
+      cols: "10",
+      sm: "10",
+      md: "6"
     }
   }, [_c("v-text-field", {
     staticClass: "input-prepend",
     attrs: {
       dense: "",
       outlined: "",
+      clearable: "",
       type: "search",
-      placeholder: "Buscar...",
+      label: "Buscar",
       "hide-details": "auto",
       error: _vm.form.errors.has("BuscarTexto"),
       "error-messages": _vm.form.errors.get("BuscarTexto")
@@ -356388,7 +356405,7 @@ var render = function render() {
             dense: "",
             outlined: "",
             items: _vm.filtros,
-            placeholder: "Filtro",
+            label: "Filtro",
             "hide-details": "auto",
             error: _vm.form.errors.has("BuscarPor"),
             "error-messages": _vm.form.errors.get("BuscarPor")
@@ -356416,25 +356433,52 @@ var render = function render() {
       },
       expression: "form.BuscarTexto"
     }
-  })], 1)], 1), _vm._v(" "), _c("v-data-table", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
+      cols: "2",
+      sm: "2",
+      md: "2"
+    }
+  }, [_c("v-btn", {
+    staticClass: "primary right",
+    attrs: {
+      fab: "",
+      small: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.getData();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "mb-2",
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-data-table", {
+    staticClass: "mt-2 elevation-2 rounded",
+    attrs: {
+      dense: "",
       headers: _vm.headers,
       items: _vm.items,
       loading: _vm.loading,
       "disable-sort": "",
       "disable-filtering": "",
       "disable-pagination": "",
-      "hide-default-footer": "",
-      "mobile-breakpoint": "0"
+      "hide-default-footer": ""
     },
     scopedSlots: _vm._u([{
       key: "item.TipoProducto",
       fn: function fn(_ref) {
         var item = _ref.item;
         return [_c("v-switch", {
+          staticClass: "mt-0",
           attrs: {
             dense: "",
             inset: "",
+            small: "",
             "true-value": "1",
             "false-value": "0",
             "hide-details": "auto",
@@ -356456,16 +356500,18 @@ var render = function render() {
         })];
       }
     }], null, true)
-  })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
-    staticStyle: {
-      width: "120px"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       items: [10, 25, 50, 100],
-      label: "Item por pagina",
+      label: "Ítems por página",
       "hide-details": "auto"
     },
     on: {
@@ -356480,8 +356526,13 @@ var render = function render() {
       },
       expression: "itemsPerPage"
     }
-  })], 1), _vm._v(" "), _c("v-pagination", {
-    staticClass: "mx-auto",
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
+  }, [_c("v-pagination", {
     attrs: {
       length: _vm.pageCount,
       "total-visible": "7"
@@ -356498,7 +356549,7 @@ var render = function render() {
       },
       expression: "form.page"
     }
-  })], 1)], 1);
+  })], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -356520,26 +356571,36 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
-  }, [_c("v-row", [_c("v-col", {
-    staticClass: "pb-0",
+  return _c("v-card", [_c("v-card-title", [_c("v-icon", {
+    staticClass: "mr-1"
+  }, [_vm._v("mdi-calendar-clock")]), _vm._v("\n            Corrección de reprogramación de citas\n        ")], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", {
     attrs: {
-      cols: "8"
+      dense: ""
     }
-  }, [_c("h4", [_vm._v("Corrección de reprogramación de citas")]), _vm._v(" "), _c("hr", {
-    staticClass: "mb-1 pb-1"
-  }), _vm._v(" "), _c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col"
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "7"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
   }, [_c("v-text-field", {
     attrs: {
-      label: "Apellido y nombres del médico",
+      outlined: "",
+      dense: "",
+      label: "Profesional de la Salud",
+      clearable: "",
       disabled: ""
     },
     model: {
@@ -356549,8 +356610,12 @@ var render = function render() {
       },
       expression: "nombres_medico"
     }
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
   }, [_c("v-btn", {
     attrs: {
       color: "primary",
@@ -356561,13 +356626,18 @@ var render = function render() {
         _vm.dialogMedico = true;
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-account-search")]), _vm._v(" Buscar médico\n                            ")], 1)], 1)]), _vm._v(" "), _c("div", {
-    staticClass: "row mt-0 pt-0"
-  }, [_c("div", {
-    staticClass: "col"
+  }, [_c("v-icon", [_vm._v("mdi-account-search")]), _vm._v("Profesional de la Salud\n                            ")], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      sm: "4",
+      md: "4"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "number",
+      clearable: "",
+      outlined: "",
+      dense: "",
       label: "Número de cuenta"
     },
     model: {
@@ -356577,11 +356647,18 @@ var render = function render() {
       },
       expression: "nro_cuenta"
     }
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      sm: "8",
+      md: "8"
+    }
   }, [_c("v-select", {
     attrs: {
       label: "Tipo de producto",
+      clearable: "",
+      outlined: "",
+      dense: "",
       items: _vm.tipos_productos,
       "item-text": "text",
       "item-value": "id"
@@ -356593,13 +356670,18 @@ var render = function render() {
       },
       expression: "tipo_producto"
     }
-  })], 1)]), _vm._v(" "), _c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "4"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "date",
+      clearable: "",
+      outlined: "",
+      dense: "",
       label: "Fecha cita"
     },
     model: {
@@ -356609,11 +356691,18 @@ var render = function render() {
       },
       expression: "fecha_cita"
     }
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      sm: "3",
+      md: "4"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "time",
+      clearable: "",
+      outlined: "",
+      dense: "",
       label: "Hora inicio"
     },
     model: {
@@ -356623,11 +356712,18 @@ var render = function render() {
       },
       expression: "hora_inicio"
     }
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      sm: "3",
+      md: "4"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "time",
+      clearable: "",
+      outlined: "",
+      dense: "",
       label: "Hora fin"
     },
     model: {
@@ -356637,7 +356733,13 @@ var render = function render() {
       },
       expression: "hora_fin"
     }
-  })], 1)]), _vm._v(" "), _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-btn", {
     staticClass: "btn btn-block",
     attrs: {
       color: "primary",
@@ -356648,14 +356750,15 @@ var render = function render() {
     }
   }, [_c("span", {
     staticClass: "mdi mdi-tools"
-  }), _vm._v(" Ejecutar corrección\n                    ")])], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "pb-0",
+  }), _vm._v(" Ejecutar corrección\n                            ")])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "4"
+      cols: "12",
+      sm: "12",
+      md: "5"
     }
   }, [_c("div", {
     staticClass: "alert alert-info pb-0"
-  }, [_c("ul", [_c("li", [_c("strong", [_vm._v("Requisito:")]), _vm._v(" Se haya realizado la reprogramación de la cita por el personal admisionista.\n                            ")]), _vm._v(" "), _c("li", [_vm._v("Tipos de inconsistencias que corrige:\n                                "), _c("ol", [_c("li", [_vm._v("Cita se muestra pero no se puede imprimir el ticket de cuenta.")]), _vm._v(" "), _c("li", [_vm._v("Cita no se muestra en la programación de citas.")])])]), _vm._v(" "), _c("li", [_c("strong", [_vm._v("Pasos:")]), _vm._v(" "), _c("ol", [_c("li", [_vm._v("Admisión realice la reprogramación de la cita.")]), _vm._v(" "), _c("li", [_vm._v("Se conozca los datos del médico, número de cuenta, fecha de cita, hora de inicio y hora de fin de la cita correcta. (tras la reprogramación)")]), _vm._v(" "), _c("li", [_vm._v("Si no se conoce el tipo de producto puede indicarse CONSULTA.")]), _vm._v(" "), _c("li", [_vm._v("Realizar la corrección de reprogramación de cita.")])])])])])])], 1)], 1)]), _vm._v(" "), _c("modal-medico", {
+  }, [_c("ul", [_c("li", [_c("strong", [_vm._v("Requisito:")]), _vm._v(" Se haya realizado la reprogramación de la cita por el personal admisionista.\n                            ")]), _vm._v(" "), _c("li", [_vm._v("Tipos de inconsistencias que corrige:\n                                "), _c("ol", [_c("li", [_vm._v("Cita se muestra pero no se puede imprimir el ticket de cuenta.")]), _vm._v(" "), _c("li", [_vm._v("Cita no se muestra en la programación de citas.")])])]), _vm._v(" "), _c("li", [_c("strong", [_vm._v("Pasos:")]), _vm._v(" "), _c("ol", [_c("li", [_vm._v("Admisión realice la reprogramación de la cita.")]), _vm._v(" "), _c("li", [_vm._v("Se conozca los datos del médico, número de cuenta, fecha de cita, hora de inicio y hora de fin de la cita correcta. (tras la reprogramación)")]), _vm._v(" "), _c("li", [_vm._v("Si no se conoce el tipo de producto puede indicarse CONSULTA.")]), _vm._v(" "), _c("li", [_vm._v("Realizar la corrección de reprogramación de cita.")])])])])])])], 1)], 1), _vm._v(" "), _c("modal-medico", {
     attrs: {
       showModal: _vm.dialogMedico,
       "return": _vm.medico
@@ -356693,14 +356796,12 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-row", {
+  return _c("v-dialog", {
     attrs: {
-      justify: "center"
-    }
-  }, [_c("v-dialog", {
-    attrs: {
+      width: "60rem",
+      scrollable: "",
       persistent: "",
-      "max-width": "850px"
+      fullscreen: _vm.$vuetify.breakpoint.smAndDown
     },
     model: {
       value: _vm.showModal,
@@ -356709,24 +356810,41 @@ var render = function render() {
       },
       expression: "showModal"
     }
-  }, [_c("v-card", [_c("v-card-title", [_c("h6", [_vm._v("Buscar médico")])]), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pb-0"
-  }, [_c("v-row", [_c("v-col", {
-    staticClass: "py-0",
+  }, [_c("v-card", [_c("v-card-title", [_c("v-icon", [_vm._v("mdi mdi-doctor")]), _vm._v(" Buscar Profesional de la Salud\n\n                "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
-      cols: "5"
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    staticClass: "pt-3",
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-select", {
-    staticClass: "pr-4",
     attrs: {
-      dense: "",
-      filled: "",
       label: "Tipo de búsqueda",
       items: _vm.tiposBusquedaMedico,
       "item-value": "id",
       "item-text": "nombre",
       "persistent-hint": "",
-      "return-object": ""
+      "return-object": "",
+      outlined: "",
+      dense: ""
     },
     model: {
       value: _vm.tipoBusquedaSelectMedico,
@@ -356736,12 +356854,17 @@ var render = function render() {
       expression: "tipoBusquedaSelectMedico"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "py-0",
     attrs: {
-      cols: "5"
+      cols: "10",
+      sm: "6",
+      md: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
+      outlined: "",
+      dense: "",
+      label: "Buscar",
+      clearable: "",
       rules: _vm.reglaNull
     },
     on: {
@@ -356759,28 +356882,36 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "2",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-btn", {
-    staticClass: "align-content-end",
+    staticClass: "primary right",
     attrs: {
-      color: "primary",
-      block: "",
-      dark: ""
+      fab: "",
+      small: ""
     },
     on: {
       click: function click($event) {
         return _vm.search();
       }
     }
-  }, [_c("span", {
-    staticClass: "fa fa-search"
-  })])], 1)], 1), _vm._v(" "), _c("v-data-table", {
-    staticClass: "elevation-1",
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "mb-2 mt-n5",
     attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-data-table", {
+    staticClass: "elevation-2 rounded",
+    attrs: {
+      dense: "",
       headers: _vm.headers,
       items: _vm.items,
       loading: _vm.loading,
+      "disable-sort": "",
       "loading-text": "Consultando registros...",
       "disable-pagination": "",
       "hide-default-footer": true
@@ -356791,28 +356922,33 @@ var render = function render() {
         var item = _ref.item;
         return [_c("v-btn", {
           attrs: {
-            color: "primary",
-            fab: "",
-            "x-small": "",
-            dark: ""
+            icon: ""
           },
           on: {
             click: function click($event) {
               return _vm.addDiagnostic(item);
             }
           }
-        }, [_c("v-icon", [_vm._v("mdi-plus")])], 1)];
+        }, [_c("v-icon", {
+          attrs: {
+            color: "primary"
+          }
+        }, [_vm._v("mdi-plus")])], 1)];
       }
     }])
-  }), _vm._v(" "), _c("v-row", [_c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "4",
-      sm: "3"
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
+      dense: "",
+      outlined: "",
       items: _vm.pageSizes,
-      label: "Elementos por página"
+      "hide-details": "auto",
+      label: "Ítems por página"
     },
     on: {
       change: _vm.handlePageSizeChange
@@ -356827,10 +356963,10 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "9"
+      sm: "10",
+      md: "10"
     }
   }, [_c("v-pagination", {
-    staticClass: "align-content-end",
     attrs: {
       length: _vm.totalPages,
       "total-visible": "7",
@@ -356847,17 +356983,7 @@ var render = function render() {
       },
       expression: "page"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "blue darken-1",
-      text: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.close();
-      }
-    }
-  }, [_vm._v(" Cerrar")])], 1)], 1)], 1)], 1);
+  })], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -356887,7 +357013,9 @@ var render = function render() {
     staticClass: "align-items-end"
   }, [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-radio-group", {
     attrs: {
@@ -356900,19 +357028,33 @@ var render = function render() {
       },
       expression: "rbSeleccion"
     }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
   }, [_c("v-radio", {
     attrs: {
       label: "Buscar por DNI / Carnet de extranjería",
       value: "radio-nrodocumento"
     }
-  }), _vm._v(" "), _c("v-radio", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-radio", {
     attrs: {
       label: "Buscar por afiliación",
       value: "radio-afiliacion"
     }
-  })], 1)], 1), _vm._v(" "), _c("v-col", {
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "12",
+      sm: "6",
+      md: "6"
     }
   }, [_c("v-form", {
     attrs: {
@@ -356926,7 +357068,7 @@ var render = function render() {
       }
     }
   }, [_c("v-alert", {
-    staticClass: "mb-12",
+    staticClass: "mb-11",
     attrs: {
       prominent: "",
       text: "",
@@ -356936,9 +357078,11 @@ var render = function render() {
     attrs: {
       "item-text": "value",
       "item-value": "id",
+      clearable: "",
       items: _vm.tiposDocumento,
       label: "Tipo de documento",
-      solo: ""
+      outlined: "",
+      dense: ""
     },
     model: {
       value: _vm.tipoDocumentoSelected,
@@ -356950,9 +357094,10 @@ var render = function render() {
   }), _vm._v(" "), _c("v-text-field", {
     attrs: {
       type: "number",
+      clearable: "",
       label: "Número de documento",
-      placeholder: "Número de documento",
-      solo: ""
+      outlined: "",
+      dense: ""
     },
     model: {
       value: _vm.nroDocumento,
@@ -356962,16 +357107,21 @@ var render = function render() {
       expression: "nroDocumento"
     }
   }), _vm._v(" "), _c("v-btn", {
+    staticClass: "text-center",
     attrs: {
+      block: "",
       type: "submit",
       form: "form-buscarPorNroDocumento",
-      block: "",
       color: "primary",
       loading: _vm.loadingButtons.formNroDocumento
     }
-  }, [_vm._v("\n                    Buscar por N° Documento Identidad\n                ")])], 1)], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                    N° Documento"), _c("v-icon", {
+    staticClass: "ml-1"
+  }, [_vm._v("mdi-magnify")])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "12",
+      sm: "6",
+      md: "6"
     }
   }, [_c("v-form", {
     attrs: {
@@ -356988,9 +357138,11 @@ var render = function render() {
     attrs: {
       "item-text": "value",
       "item-value": "id",
+      clearable: "",
       items: _vm.codigoTablas,
       label: "Aseguramiento",
-      solo: ""
+      outlined: "",
+      dense: ""
     },
     model: {
       value: _vm.codigoTablaSelected,
@@ -357001,9 +357153,10 @@ var render = function render() {
     }
   }), _vm._v(" "), _c("v-text-field", {
     attrs: {
+      clearable: "",
       label: "Código DISA",
-      placeholder: "Código DISA",
-      solo: ""
+      outlined: "",
+      dense: ""
     },
     model: {
       value: _vm.disa,
@@ -357014,9 +357167,10 @@ var render = function render() {
     }
   }), _vm._v(" "), _c("v-text-field", {
     attrs: {
+      clearable: "",
       label: "Tipo de formato",
-      placeholder: "Tipo de formato",
-      solo: ""
+      outlined: "",
+      dense: ""
     },
     model: {
       value: _vm.tipoFormato,
@@ -357028,9 +357182,10 @@ var render = function render() {
   }), _vm._v(" "), _c("v-text-field", {
     attrs: {
       type: "number",
+      clearable: "",
       label: "Número de contrato",
-      placeholder: "Número de contrato",
-      solo: ""
+      outlined: "",
+      dense: ""
     },
     model: {
       value: _vm.nroContrato,
@@ -357042,9 +357197,10 @@ var render = function render() {
   }), _vm._v(" "), _c("v-text-field", {
     attrs: {
       type: "number",
+      clearable: "",
       label: "Correlativo",
-      placeholder: "Correlativo",
-      solo: ""
+      outlined: "",
+      dense: ""
     },
     model: {
       value: _vm.correlativo,
@@ -357054,40 +357210,49 @@ var render = function render() {
       expression: "correlativo"
     }
   }), _vm._v(" "), _c("v-btn", {
+    staticClass: "text-center",
     attrs: {
+      block: "",
       type: "submit",
       form: "form-buscarPorNroContrato",
-      block: "",
       color: "primary",
       loading: _vm.loadingButtons.formNroContrato
     }
-  }, [_vm._v("\n                    Buscar por N° Afiliación\n                ")])], 1)], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                    N° Afiliación"), _c("v-icon", {
+    staticClass: "ml-1"
+  }, [_vm._v("mdi-magnify")])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
   }, [_c("v-btn", {
     attrs: {
       block: "",
-      color: "grey lighten-2"
+      color: "error"
     },
     on: {
       click: function click($event) {
         return _vm.limpiarTodo();
       }
     }
-  }, [_vm._v("\n                Limpiar todo\n            ")])], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+  }, [_c("v-icon", [_vm._v("mdi-broom")]), _vm._v(" Limpiar todo\n            ")], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "12",
+      sm: "6",
+      md: "6"
     }
-  }, [_c("h5", [_vm._v("Resultados de búsqueda (N° Doc)")]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("v-simple-table", {
+  }, [_c("h5", [_vm._v("Resultados (N° Doc)")]), _vm._v(" "), _c("v-simple-table", {
+    attrs: {
+      dense: ""
+    },
     scopedSlots: _vm._u([{
       key: "default",
       fn: function fn() {
         return [_c("thead", [_c("tr", [_c("th", {
-          staticClass: "text-left"
+          staticClass: "text-center"
         }, [_vm._v("\n                            CAMPO\n                        ")]), _vm._v(" "), _c("th", {
-          staticClass: "text-left"
-        }, [_vm._v("\n                            VALOR\n                        ")])])]), _vm._v(" "), _vm.resultadoAseguradoNroDoc.apePat === null ? _c("tbody", [_c("tr", [_c("th", {
+          staticClass: "text-center"
+        }, [_vm._v("\n                            VALOR\n                        ")])])]), _vm._v(" "), _vm.resultadoAseguradoNroDoc.apePat === null ? _c("tbody", [_c("tr", [_c("td", {
+          staticClass: "text-center",
           attrs: {
             colspan: "2"
           }
@@ -357097,17 +357262,23 @@ var render = function render() {
     }])
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "12",
+      sm: "6",
+      md: "6"
     }
-  }, [_c("h5", [_vm._v("Resultados de búsqueda (N° Afiliación)")]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("v-simple-table", {
+  }, [_c("h5", [_vm._v("Resultados (N° Afiliación)")]), _vm._v(" "), _c("v-simple-table", {
+    attrs: {
+      dense: ""
+    },
     scopedSlots: _vm._u([{
       key: "default",
       fn: function fn() {
         return [_c("thead", [_c("tr", [_c("th", {
-          staticClass: "text-left"
+          staticClass: "text-center"
         }, [_vm._v("\n                            CAMPO\n                        ")]), _vm._v(" "), _c("th", {
-          staticClass: "text-left"
-        }, [_vm._v("\n                            VALOR\n                        ")])])]), _vm._v(" "), _vm.resultadoAseguradoFiliacion.Paterno === null ? _c("tbody", [_c("tr", [_c("th", {
+          staticClass: "text-center"
+        }, [_vm._v("\n                            VALOR\n                        ")])])]), _vm._v(" "), _vm.resultadoAseguradoFiliacion.Paterno === null ? _c("tbody", [_c("tr", [_c("td", {
+          staticClass: "text-center",
           attrs: {
             colspan: "2"
           }
@@ -357137,13 +357308,20 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
-  }, [_c("h3", [_vm._v("Mantenimiento de asegurados (SIS)")]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("v-tabs", [_c("v-tab", [_vm._v("BÚSQUEDA")]), _vm._v(" "), _c("v-tab", [_vm._v("MANTENIMIENTO")]), _vm._v(" "), _c("v-tab-item", [_c("buscador-component")], 1), _vm._v(" "), _c("v-tab-item", [_c("mantenimiento-component")], 1)], 1)], 1)])]);
+  return _c("v-card", [_c("v-card-title", [_c("v-icon", [_vm._v("mdi-file-document-edit")]), _vm._v("\n            Mantenimiento de asegurados (SIS)\n        ")], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "elevation-0 mt-n2"
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    staticClass: "elevation-0",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-tabs", [_c("v-tab", [_vm._v("BÚSQUEDA")]), _vm._v(" "), _c("v-tab", [_vm._v("MANTENIMIENTO")]), _vm._v(" "), _c("v-tab-item", [_c("buscador-component")], 1), _vm._v(" "), _c("v-tab-item", [_c("mantenimiento-component")], 1)], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -357171,7 +357349,9 @@ var render = function render() {
     }
   }, [_c("v-row", [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-alert", {
     attrs: {
@@ -357179,19 +357359,32 @@ var render = function render() {
       text: "",
       type: "info"
     }
-  }, [_vm._v("\n                El mantenimiento de asegurados es una acción que tiene como objetivo actualizar la información de los seguros\n                asociados a los diferentes pacientes. Dada la cantidad de pacientes asegurados, esta acción tomará un tiempo importante.\n                A continuación puede comenzar el mantenimiento. Si se cierra el sitio web, puede hacer clic en el botón continuar el mantenimiento previo para reanudar.\n            ")]), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v("\n                El mantenimiento de asegurados es una acción que tiene como objetivo actualizar la información de los seguros\n                asociados a los diferentes pacientes. Dada la cantidad de pacientes asegurados, esta acción tomará un tiempo importante.\n                A continuación puede comenzar el mantenimiento. Si se cierra el sitio web, puede hacer clic en el botón continuar el mantenimiento previo para reanudar.\n            ")])], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      loading: _vm.loadingButton
+      cols: "12",
+      sm: "12",
+      md: "6"
+    }
+  }, [_c("v-btn", {
+    attrs: {
+      loading: _vm.loadingButton,
+      block: ""
     },
     on: {
       click: function click($event) {
         return _vm.manteniance();
       }
     }
-  }, [_vm._v("\n                Ejecutar acción de mantenimiento\n            ")]), _vm._v(" "), _c("v-btn", {
-    staticClass: "float-right",
+  }, [_vm._v("\n                Ejecutar acción de mantenimiento\n            ")])], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "6"
+    }
+  }, [_c("v-btn", {
     attrs: {
       loading: _vm.loadingButton,
+      block: "",
       color: "warning"
     },
     on: {
@@ -357201,13 +357394,32 @@ var render = function render() {
     }
   }, [_vm._v("\n                Continuar mantenimiento previo\n            ")])], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12 mt-2"
     }
-  }, [_c("h5", [_vm._v("RESULTADOS")]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("v-simple-table", {
+  }, [_c("h5", [_vm._v("RESULTADOS")]), _vm._v(" "), _c("v-simple-table", {
+    attrs: {
+      dense: ""
+    },
     scopedSlots: _vm._u([{
       key: "default",
       fn: function fn() {
-        return [_c("thead", [_c("tr", [_c("th", [_vm._v("IDSIASIS")]), _vm._v(" "), _c("th", [_vm._v("PENDIENTE")]), _vm._v(" "), _c("th", [_vm._v("TOTAL")]), _vm._v(" "), _c("th", [_vm._v("MENSAJE")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("td", [_vm._v(_vm._s(_vm.idSiasisCurrent))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.pendingCount))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalCount))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.result))])])])];
+        return [_c("thead", [_c("tr", [_c("th", {
+          staticClass: "text-center"
+        }, [_vm._v("ID SIASIS")]), _vm._v(" "), _c("th", {
+          staticClass: "text-center"
+        }, [_vm._v("PENDIENTE")]), _vm._v(" "), _c("th", {
+          staticClass: "text-center"
+        }, [_vm._v("TOTAL")]), _vm._v(" "), _c("th", {
+          staticClass: "text-center"
+        }, [_vm._v("MENSAJE")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("td", {
+          staticClass: "text-center"
+        }, [_vm._v(_vm._s(_vm.idSiasisCurrent))]), _vm._v(" "), _c("td", {
+          staticClass: "text-center"
+        }, [_vm._v(_vm._s(_vm.pendingCount))]), _vm._v(" "), _c("td", {
+          staticClass: "text-center"
+        }, [_vm._v(_vm._s(_vm.totalCount))]), _vm._v(" "), _c("td", {
+          staticClass: "text-center"
+        }, [_vm._v(_vm._s(_vm.result))])])])];
       },
       proxy: true
     }])
@@ -362883,7 +363095,7 @@ var render = function render() {
             "x-small": "",
             text: "",
             disabled: _vm.disabled,
-            title: "ACCIONES"
+            title: "Acciones"
           },
           model: {
             value: _vm.fab,
@@ -362910,7 +363122,7 @@ var render = function render() {
           fab: "",
           "x-small": "",
           color: "primary",
-          title: "VISUALIZAR"
+          title: "Ver"
         },
         on: {
           click: function click($event) {
@@ -362922,8 +363134,8 @@ var render = function render() {
       attrs: {
         fab: "",
         "x-small": "",
-        color: "warning",
-        title: "EDITAR"
+        color: "success",
+        title: "Editar"
       },
       on: {
         click: function click($event) {
@@ -362936,7 +363148,7 @@ var render = function render() {
           fab: "",
           "x-small": "",
           color: "error",
-          title: "ELIMINAR"
+          title: "Eliminar"
         },
         on: {
           click: function click($event) {
@@ -363044,14 +363256,15 @@ var render = function render() {
     }
   }, [_vm._t("body.append"), _vm._v(" "), [_c("v-col", {
     attrs: {
-      cols: "12",
-      md: "4"
+      cols: "2",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-btn", {
     attrs: {
       color: "primary",
       fab: "",
-      "x-small": "",
+      small: "",
       title: "BUSCAR",
       loading: _vm.loading
     },
@@ -363210,18 +363423,19 @@ var render = function render() {
     }
   }, [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-data-table", {
-    staticClass: "elevation-0",
+    staticClass: "mt-2 mb-2 elevation-2 rounded",
     attrs: {
       dense: "",
+      "disable-sort": "",
       headers: _vm.headerComputed,
       items: _vm.records,
       loading: _vm.loading,
       "loading-text": "Cargando...",
-      elevation: "0",
-      "mobile-breakpoint": "0",
       height: _vm.height ? _vm.height : "auto",
       "disable-pagination": "",
       "hide-default-footer": true,
@@ -363268,19 +363482,18 @@ var render = function render() {
     }], null, true)
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
-    staticClass: "rm-inputline",
-    staticStyle: {
-      width: "8rem !important"
-    },
     attrs: {
+      outlined: "",
       items: _vm.pagesOpts,
       dense: "",
       "hide-details": "",
       disabled: _vm.loading,
-      label: "Items/Pagina"
+      label: "Items por página"
     },
     on: {
       change: _vm.handlePageSizeChange
@@ -363294,12 +363507,14 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "10"
+      cols: "12",
+      sm: "10",
+      md: "10"
     }
   }, [_c("v-pagination", {
     attrs: {
       length: _vm.pagination.last_page,
-      "total-visible": 5,
+      "total-visible": 7,
       disabled: _vm.loading,
       dense: ""
     },
@@ -372357,20 +372572,22 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("v-row", [_c("v-col", {
+  return _c("v-card", [_c("v-card-title", [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-folder-arrow-up-down")]), _vm._v("\n        Migración de tarifario\n    ")], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     staticClass: "pb-0",
     attrs: {
       cols: "12"
     }
-  }, [_c("h4", [_vm._v("Migración de tarifario")]), _vm._v(" "), _c("hr", {
-    staticClass: "mb-1 pb-1"
-  }), _vm._v(" "), _c("div", {
+  }, [_c("div", {
     staticClass: "alert alert-info pb-0"
-  }, [_vm._v("\n                La opción migración de tarifario te permitirá actualizar los precios y migrar nuevos productos al\n                tarifario.\n                "), _c("ul", [_c("li", [_vm._v("Cuando se trata únicamente de actualizar precios, se debe consignar que producto/plan se\n                        desea actualizar.\n                    ")]), _vm._v(" "), _c("li", [_vm._v("\n                        Cuando se trata de un nuevo producto, por defecto el sistema asume que es precio particular.\n                        En ese sentido,\n                        debe indicar a qué planes es replicado el precio. Los planes que no son replicados asumirán\n                        precio cero.\n                        "), _c("br"), _vm._v(" "), _c("strong", [_vm._v("Nota: ")]), _vm._v("Se recomienda marcar precio es cero cuando se trata de nuevos\n                        productos.\n                    ")])])]), _vm._v(" "), Object.keys(_vm.errors).length > 0 ? _c("div", {
+  }, [_vm._v("\n                    La opción migración de tarifario te permitirá actualizar los precios y migrar nuevos productos al\n                    tarifario.\n                    "), _c("ul", [_c("li", [_vm._v("Cuando se trata únicamente de actualizar precios, se debe consignar que producto/plan se\n                            desea actualizar.\n                        ")]), _vm._v(" "), _c("li", [_vm._v("\n                            Cuando se trata de un nuevo producto, por defecto el sistema asume que es precio particular.\n                            En ese sentido,\n                            debe indicar a qué planes es replicado el precio. Los planes que no son replicados asumirán\n                            precio cero.\n                            "), _c("br"), _vm._v(" "), _c("strong", [_vm._v("Nota: ")]), _vm._v("Se recomienda marcar precio es cero cuando se trata de nuevos\n                            productos.\n                        ")])])]), _vm._v(" "), Object.keys(_vm.errors).length > 0 ? _c("div", {
     staticClass: "alert alert-danger pb-0"
-  }, [_vm._v("\n                Los siguientes errores han sido identificados:\n                "), _c("ul", _vm._l(_vm.errors, function (error) {
+  }, [_vm._v("\n                    Los siguientes errores han sido identificados:\n                    "), _c("ul", _vm._l(_vm.errors, function (error) {
     return _c("div", [_c("li", [_vm._v(_vm._s(error[0]))])]);
   }), 0)]) : _vm._e()])], 1), _vm._v(" "), _c("div", {
     staticClass: "row"
@@ -372421,7 +372638,7 @@ var render = function render() {
     attrs: {
       "for": "chkCrearRegistro"
     }
-  }, [_vm._v("\n                    Crear nuevos ítems si no son identificados por código\n                ")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                        Crear nuevos ítems si no son identificados por código\n                    ")])]), _vm._v(" "), _c("div", {
     staticClass: "form-check"
   }, [_c("input", {
     directives: [{
@@ -372462,7 +372679,7 @@ var render = function render() {
     attrs: {
       "for": "chkReemplazarDescripcion"
     }
-  }, [_vm._v("\n                    Reemplazar descripciones (ítems identificados por código)\n                ")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                        Reemplazar descripciones (ítems identificados por código)\n                    ")])]), _vm._v(" "), _c("div", {
     staticClass: "form-check"
   }, [_c("input", {
     directives: [{
@@ -372503,8 +372720,8 @@ var render = function render() {
     attrs: {
       "for": "chkActualizarCodigoMinsa"
     }
-  }, [_vm._v("\n                    Actualizar código MINSA\n                ")])]), _vm._v(" "), _c("h5", {
-    staticClass: "mt-2"
+  }, [_vm._v("\n                        Actualizar código MINSA\n                    ")])]), _vm._v(" "), _c("h5", {
+    staticClass: "mt-4"
   }, [_vm._v("PRODUCTO / PLAN")]), _vm._v(" "), _c("hr", {
     staticClass: "mt-0"
   }), _vm._v(" "), _c("div", {
@@ -372548,7 +372765,7 @@ var render = function render() {
     attrs: {
       "for": "chkPrecioCero"
     }
-  }, [_vm._v("\n                    Permitir que se use sin precio, si el valor de precio = 0\n                ")])]), _vm._v(" "), _c("p", [_vm._v("Seleccione productos planes a crear / reemplazar precios:")]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                        Permitir que se use sin precio, si el valor de precio = 0\n                    ")])]), _vm._v(" "), _c("p", [_vm._v("Seleccione productos planes a crear / reemplazar precios:")]), _vm._v(" "), _c("div", {
     staticClass: "form-check"
   }, [_c("input", {
     directives: [{
@@ -372589,7 +372806,7 @@ var render = function render() {
     attrs: {
       "for": "chkSeleccionarTodoPrecio"
     }
-  }, [_vm._v("\n                    " + _vm._s(_vm.labelSeleccionarTodoPrecio) + "\n                ")])]), _vm._v(" "), _vm._l(_vm.tiposFinanciamientoShow, function (item, i) {
+  }, [_vm._v("\n                        " + _vm._s(_vm.labelSeleccionarTodoPrecio) + "\n                    ")])]), _vm._v(" "), _vm._l(_vm.tiposFinanciamientoShow, function (item, i) {
     return _c("div", {
       key: i,
       staticClass: "form-check"
@@ -372633,20 +372850,20 @@ var render = function render() {
       attrs: {
         "for": item.IdTipoFinanciamiento
       }
-    }, [_vm._v("\n                    " + _vm._s(item.IdTipoFinanciamiento) + " = " + _vm._s(item.Descripcion) + "\n                ")])]);
+    }, [_vm._v("\n                        " + _vm._s(item.IdTipoFinanciamiento) + " = " + _vm._s(item.Descripcion) + "\n                    ")])]);
   })], 2), _vm._v(" "), _c("div", {
     staticClass: "col-12 col-md-6"
   }, [_c("h5", {
     staticClass: "mt-2"
   }, [_vm._v("SUBIR ARCHIVO")]), _vm._v(" "), _c("div", {
     staticClass: "form-group"
-  }, [_vm._m(0), _vm._v(" "), _c("label", {
-    attrs: {
-      "for": "txtArchivo"
-    }
-  }, [_vm._v("Subir archivo tarifario: ")]), _vm._v(" "), _c("input", {
+  }, [_c("div", {
+    staticClass: "alert alert-info pb-0"
+  }, [_c("ul", [_c("li", [_vm._v("La cabecera del archivo debe tener 3 columnas obligatorias, en mayúscula y sin tildes:")]), _vm._v(" "), _c("ul", [_c("li", [_vm._v("Código")]), _vm._v(" "), _c("li", [_vm._v("Descripción")]), _vm._v(" "), _c("li", [_vm._v("Precio")]), _vm._v(" "), _c("li", [_vm._v("Código MINSA")])]), _vm._v(" "), _c("li", [_vm._v("Asegúrese que todas las celdas incluyan datos.")]), _vm._v(" "), _c("li", [_vm._v("La columna precio no debe contener letras.")]), _vm._v(" "), _c("li", [_vm._v("El archivo Excel a subir solo debe contener una hoja de cálculo.")])])]), _vm._v(" "), _c("div", {
+    staticClass: "custom-file"
+  }, [_c("input", {
     ref: "txtArchivo",
-    staticClass: "form-control",
+    staticClass: "custom-file-label",
     attrs: {
       accept: ".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel",
       type: "file",
@@ -372658,20 +372875,19 @@ var render = function render() {
         return _vm.handleFileUpload();
       }
     }
-  })]), _vm._v(" "), _c("button", {
+  }), _vm._v(" "), _c("label", {
+    staticClass: "custom-file-label text-center",
+    attrs: {
+      "for": "txtArchivo"
+    }
+  }, [_c("v-icon", [_vm._v("mdi-file-arrow-up-down")]), _c("strong", [_vm._v("Subir archivo tarifario")])], 1)])]), _vm._v(" "), _c("button", {
     staticClass: "btn btn-primary btn-block",
     on: {
       click: _vm.migrar
     }
-  }, [_vm._v("COMENZAR MIGRACIÓN")])])])], 1);
+  }, [_vm._v("COMENZAR MIGRACIÓN")])])])], 1)], 1);
 };
-var staticRenderFns = [function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "alert alert-info pb-0"
-  }, [_c("ul", [_c("li", [_vm._v("La cabecera del archivo debe tener 3 columnas obligatorias, en mayúscula y sin tildes:")]), _vm._v(" "), _c("ul", [_c("li", [_vm._v("Código")]), _vm._v(" "), _c("li", [_vm._v("Descripción")]), _vm._v(" "), _c("li", [_vm._v("Precio")]), _vm._v(" "), _c("li", [_vm._v("Código MINSA")])]), _vm._v(" "), _c("li", [_vm._v("Asegúrese que todas las celdas incluyan datos.")]), _vm._v(" "), _c("li", [_vm._v("La columna precio no debe contener letras.")]), _vm._v(" "), _c("li", [_vm._v("El archivo Excel a subir solo debe contener una hoja de cálculo.")])])]);
-}];
+var staticRenderFns = [];
 render._withStripped = true;
 
 
@@ -408470,7 +408686,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.fix-check-lbl[data-v-29effee2] label {\r\n    margin-bottom: 0px !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.fix-check-lbl[data-v-29effee2] label {\n    margin-bottom: 0px !important;\n}\n", ""]);
 
 // exports
 
@@ -409040,7 +409256,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.scroller {\r\n    max-height: 500px;\r\n    overflow-y: auto;\n}\r\n", ""]);
+exports.push([module.i, "\n.scroller {\n    max-height: 500px;\n    overflow-y: auto;\n}\n", ""]);
 
 // exports
 
@@ -409059,7 +409275,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\n.v-alert table tbody tr td[data-v-2a9cf12e]:first-child {\r\n    font-weight: bold !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.v-alert table tbody tr td[data-v-2a9cf12e]:first-child {\n    font-weight: bold !important;\n}\n", ""]);
 
 // exports
 
@@ -409420,7 +409636,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.rm-inputline[data-v-4e73aaac] ::before,[data-v-4e73aaac]::after {\r\n    content: none !important;\n}\n.rm-inputline[data-v-4e73aaac] .v-input__slot::after {\r\n    content: none !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.rm-inputline[data-v-4e73aaac] ::before,[data-v-4e73aaac]::after {\n    content: none !important;\n}\n.rm-inputline[data-v-4e73aaac] .v-input__slot::after {\n    content: none !important;\n}\n", ""]);
 
 // exports
 

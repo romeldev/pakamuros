@@ -60,9 +60,9 @@
                 <slot name="body.append">
                 </slot>
                 <template>
-                    <v-col cols="12"  md="4">
-                 
-                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
+                    <v-col cols="2" sm="2" md="2">
+
+                        <v-btn color="primary" @click="$emit('click:search')" fab small title="BUSCAR"
                             :loading="loading" >
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>

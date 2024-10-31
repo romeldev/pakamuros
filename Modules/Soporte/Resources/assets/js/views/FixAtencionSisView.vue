@@ -1,7 +1,7 @@
 <template>
     <v-card flat>
         <v-card-title>
-            CORRIGE IDSIASIS NO ENCONTRADO
+            CORRIGE ID SIASIS NO ENCONTRADO
         </v-card-title>
         <v-card-text>
             <v-row>
