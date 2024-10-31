@@ -148,4 +148,13 @@ class Impresora extends ModelBase
             throw new \Exception("Error status: {$res->status()}");
         }
     }
+
+    public static function reconnect($data){
+        $res = Http::post(config('printserver.url').'/print/reconnect', $data);
+        if($res->ok() && $res->status()==200){
+            return $res->json();
+        }else {
+            throw new \Exception("Error status: {$res->status()}");
+        }
+    }
 }
