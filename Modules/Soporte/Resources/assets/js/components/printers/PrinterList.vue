@@ -11,7 +11,7 @@
                         </v-btn>
                         <v-tooltip bottom>
                             <template v-slot:activator="{ on, attrs }">
-                                <v-btn color="warning" v-bind="attrs" v-on="on" small fab dark @click="$refs.printerForm.openForm()"
+                                <v-btn color="warning" v-bind="attrs" v-on="on" small fab dark @click="$refs.printerFixForm.openForm()"
                                     :loading="form.busy">
                                     <v-icon>mdi-printer-pos-wrench</v-icon>
                                 </v-btn>
