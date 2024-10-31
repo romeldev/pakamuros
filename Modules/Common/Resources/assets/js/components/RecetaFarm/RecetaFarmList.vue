@@ -18,7 +18,7 @@
                 @click="$refs.recetaHistory.open()"
                 v-if="existeHistorial"
             >
-                <v-icon small left>mdi-timeline</v-icon> Historial
+                <v-icon small left>mdi-timeline</v-icon> Historiall
             </v-btn>
         </v-card-subtitle>
 
