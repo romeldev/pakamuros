@@ -1,20 +1,20 @@
 <template>
-    <v-card width="500" class="mx-auto mt-5" outlined>
+    <v-card>
       <v-card-title>
-        Imprime Formato HIS
-        <v-spacer></v-spacer>
-      </v-card-title>
-
+            <v-icon left>mdi-file</v-icon>
+            <b>Imprime Formato HIS</b>
+            <v-spacer></v-spacer>
+        </v-card-title>
+      <v-divider class="ma-0"></v-divider>
       <v-card-text>
-        <v-row class="mt-1">
+        <v-row>
           <!-- IdMedico -->
-          <v-col cols="12">
+          <v-col cols="12" sm="6" md="5">
             <v-autocomplete
-              outlined
-              dense
+              outlined dense clearble
               :items="meta.medicos"
               v-model="form.IdMedico"
-              label="Médico"
+              label="Profesional de la Salud"
               hide-details="auto"
               :error="form.errors.has('IdMedico')"
               :error-messages="form.errors.get('IdMedico')"
@@ -22,13 +22,12 @@
             ></v-autocomplete>
           </v-col>
           <!-- IdServicio -->
-          <v-col cols="12">
+          <v-col cols="12" sm="6" md="5">
             <v-autocomplete
-              outlined
-              dense
+              outlined dense clearble
               :items="meta.servicios"
               v-model="form.IdServicio"
-              label="Servicio CE"
+              label="Consultorio CE"
               hide-details="auto"
               :error="form.errors.has('IdServicio')"
               :error-messages="form.errors.get('IdServicio')"
@@ -36,10 +35,9 @@
             ></v-autocomplete>
           </v-col>
           <!-- Turno -->
-          <v-col cols="12">
+          <v-col cols="5" sm="6" md="2">
             <v-select
-              outlined
-              dense
+              outlined dense clearble
               :items="turnos"
               v-model="form.Turno"
               label="Turno"
@@ -50,25 +48,23 @@
             ></v-select>
           </v-col>
           <!-- Fecha -->
-          <v-col cols="12" md="6">
+          <v-col cols="7" sm="6" md="4">
             <v-text-field
-              outlined
-              dense
+              outlined dense clearble
               type="datetime-local"
               v-model="form.FechaInicio"
-              label="Fecha"
+              label="Fecha Inicio"
               hide-details="auto"
               :error="form.errors.has('FechaInicio')"
               :error-messages="form.errors.get('FechaInicio')"
             ></v-text-field>
           </v-col>
-          <v-col cols="12" md="6">
+          <v-col cols="7" sm="6" md="4">
             <v-text-field
-              outlined
-              dense
+              outlined dense clearble
               type="datetime-local"
               v-model="form.FechaFin"
-              label="Inicio"
+              label="Fecha Fin"
               hide-details="auto"
               :error="form.errors.has('FechaFin')"
               :error-messages="form.errors.get('FechaFin')"
@@ -86,18 +82,23 @@
                         v-model="form.ordenes">
             </v-checkbox>
           </v-col-->
-          <v-col cols="12" md="6" class="py-0">
-            <v-checkbox label="Agregar Triaje"
+          <v-col cols="5" sm="6" md="4">
+            <v-checkbox label="Triaje" dense
                     hide-details="auto"
                     v-model="form.triaje">
             </v-checkbox>
           </v-col>
+          <v-col cols="12" sm="12" md="12" class="d-flex justify-end">
+            <v-btn class="primary" :block="$vuetify.breakpoint.smAndDown" @click="generateReport()">
+                <v-icon>mdi-file</v-icon>Reporte
+            </v-btn>
+          </v-col>
         </v-row>
       </v-card-text>
-    
+
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn class="primary" @click="generateReport()">GENERAR</v-btn>
+
       </v-card-actions>
     </v-card>
 </template>
