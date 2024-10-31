@@ -10,16 +10,23 @@
                             <img v-else :src="$imgIcon(icon)" width="24" height="24" />
                             <slot name="title"></slot>
                         </v-chip>
-                        <label class="control-label font-custom">
+                        <!-- <label class="control-label font-custom">
                             <strong>Filtros de busqueda </strong>
-                        </label>
+                        </label> -->
+                        <!-- <v-btn text small class="font-weight-bold font-custom control-label"
+                            :color="isVisible ? 'error' : 'primary'"
+                            @click="toggleVisibility"
+                            dark>
+
+                            <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
+                        </v-btn> -->
                         <template v-if="!see_more">
-                            <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
-                                    [+ Ver más]</strong></a>
+                            <v-btn text small color="primary" class="font-weight-bold font-custom control-label" @click="clickSeeMore"><strong>
+                                    + Filtros</strong></v-btn>
                         </template>
                         <template v-else>
-                            <a class="control-label font-weight-bold text-info font-custom" @click="clickSeeMore"><strong>
-                                    [- Ver menos]</strong></a>
+                            <v-btn text small color="error" class="font-weight-bold font-custom control-label" @click="clickSeeMore"><strong>
+                                    - Filtros</strong></v-btn>
                         </template>
                     </div>
                 </div>
@@ -27,10 +34,22 @@
                     <slot name="optButtons">
                         <v-btn small color="primary" @click="$emit('crudClicked', { action: 'create' })">
                             <v-icon left> mdi-plus-thick </v-icon>
-                            AGREGAR
+                            Nuevo
                         </v-btn>
                     </slot>
                 </div>
+                <template v-if="pdf || excel ? donwload : false">
+                    <div class="col-md-2 col-3 col-sm-2 text-right">
+                        <slot name="downloads">
+                            <template>
+                                <v-btn small dark color="error" v-if="pdf" @click.prevent="clickDownload('pdf')"
+                                    :loading="loading_submit"><v-icon left> mdi-file-pdf-box </v-icon>Exportar</v-btn>
+                                <v-btn small color="#107D42" dark v-if="excel" @click.prevent="clickDownload('excel')"
+                                    :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar</v-btn>
+                            </template>
+                        </slot>
+                    </div>
+                </template>
             </div>
             <div class="row mt-2" v-if="see_more">
                 <slot name="filters" :meta="meta"></slot>
@@ -69,26 +88,13 @@
                         </template>
                     </slot>
                 </template>
-                <div class="col-md-4 col-lg-2">
-                    <v-btn color="primary" @click.prevent="$emit('clicked')" :loading="loading_submit" outlined>
-                        <v-icon left> mdi-magnify </v-icon>
-                        Buscar
+                <div class="col-md-2 col-2 col-lg-2">
+                    <v-btn color="primary" fab small @click.prevent="$emit('clicked')" :loading="loading_submit">
+                        <v-icon> mdi-magnify </v-icon>
                     </v-btn>
                 </div>
             </div>
         </div>
-        <template v-if="pdf || excel ? donwload : false">
-            <div class="col-12">
-                <slot name="downloads">
-                    <template>
-                        <v-btn color="error" v-if="pdf" @click.prevent="clickDownload('pdf')"
-                            :loading="loading_submit"><v-icon left> mdi-file-document </v-icon>Exportar PDF</v-btn>
-                        <v-btn color="success" v-if="excel" @click.prevent="clickDownload('excel')"
-                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
-                    </template>
-                </slot>
-            </div>
-        </template>
     </div>
 </template>
 

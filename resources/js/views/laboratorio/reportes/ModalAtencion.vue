@@ -1,20 +1,28 @@
 <template>
     <v-row justify="center">
-        <v-dialog v-model="showModal" persistent max-width="70vw">
+        <v-dialog v-model="showModal" persistent max-width="70rem">
             <v-card>
-                <v-card-title>
-                    Listado de atenciones
-                    <v-spacer/>
-                    <v-text-field
-                    v-model="searchText"
-                    label="Filtrar"
-                    ></v-text-field>
-                </v-card-title
-                >
-                <v-card-text class="pb-0">
+                <v-card-title class="d-flex align-center">
+                    <v-icon left>mdi-account-search</v-icon>
+                    Listado de Atenciones &nbsp;&nbsp;
+
+                    <v-text-field outlined clearable dense
+                        v-model="searchText"
+                        label="Buscar" class="mb-n6"
+                        >
+                        <!-- style="height: 50px;" -->
+                    </v-text-field>
+                    <v-spacer></v-spacer>
+                    <v-btn dark fab x-small color="error" @click="close()">
+                        <v-icon >mdi-close</v-icon>
+                    </v-btn>
+                </v-card-title>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-2">
                     <v-data-table
                         :headers="headers"
                         :items="items"
+                        disable-sort dense
                         :loading="loading"
                         :search="searchText"
                         :items-per-page="5"
@@ -35,10 +43,10 @@
                         </template>
                     </v-data-table>
                 </v-card-text>
-                <v-card-actions>
+                <!-- <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
-                </v-card-actions>
+                </v-card-actions> -->
             </v-card>
         </v-dialog>
     </v-row>
@@ -64,17 +72,17 @@ export default {
         this.headers = [
             {
                 text: "Cuenta",
-                align: "start",
+                align: "center",
                 value: "IdCuentaAtencion",
             },
-            {text: "Edad", value: "Edad"},
-            {text: "F. Ingreso", value: "FechaIngreso"},
-            {text: "F. Egreso", value: "FechaEgreso"},
-            {text: "Plan", value: "FuenteFinanciamiento"},
-            {text: "Servicio", value: "Servicio"},
-            {text: "N° Ordenes", value: "NroOrdenes"},
-            {text: "Médico", value: "Medico"},
-            {text: "", value: "actions"},
+            {text: "Edad", value: "Edad", align: 'center'},
+            {text: "F. Ingreso", value: "FechaIngreso", align: 'center'},
+            {text: "F. Egreso", value: "FechaEgreso", align: 'center'},
+            {text: "Plan", value: "FuenteFinanciamiento", align: 'center'},
+            {text: "Consultorio", value: "Servicio"},
+            {text: "N° Ordenes", value: "NroOrdenes", align: 'center'},
+            {text: "P. de la Salud", value: "Medico"},
+            {text: "Acciones", value: "actions", align: 'center'},
         ];
     },
     methods: {
