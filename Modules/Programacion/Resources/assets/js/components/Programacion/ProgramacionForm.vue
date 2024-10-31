@@ -1,15 +1,16 @@
 <template>
   <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
     <v-card :loading="loading">
-      <v-card-title>
+        <v-card-title>
         <v-icon left v-if="icon">{{ icon }}</v-icon>
         {{ title }}
 
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
-          <v-icon>mdi-close</v-icon>
-        </v-btn>
+        <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
       </v-card-title>
+      <v-divider class="ma-0 mb-2"></v-divider>
       <v-card-text class="pt-3">
         <v-row>
           <v-col class="d-flex" cols="12" md="12">
@@ -18,8 +19,6 @@
               :error-messages="form.errors.get('IdMedico')">
             </v-autocomplete>
           </v-col>
-        </v-row>
-        <v-row>
           <v-col class="d-flex" cols="6" md="6">
             <v-autocomplete :loading="loading" :items="_turnoOptions" label="Turnos" hide-details="auto"
               v-model="form.IdTurno" dense outlined clearable :error="form.errors.has('IdTurno')"
@@ -32,9 +31,7 @@
               :error-messages="form.errors.get('IdServicio')" @change="AsignaTiempoPromedio">
             </v-select>
           </v-col>
-        </v-row>
-        <v-row>
-          <v-col cols="6" md="6">
+          <v-col cols="12" sm="6" md="6">
             <v-row>
               <v-col cols="12" sm="12">
                 <v-date-picker v-model="dates" :readonly="isReadonly" multiple v-show="isMultiple">
@@ -44,18 +41,16 @@
               </v-col>
             </v-row>
           </v-col>
-          <v-col cols="6" md="6">
+          <v-col cols="12" sm="6" md="6">
             <v-row>
-              <v-row>
-                <v-col cols="12" md="12">
+                <v-col cols="6" sm="12" md="6">
                   <v-text-field dense outlined type="text" :label="'Hora Inicio'" v-model="form.HoraInicio"
                     hide-details="auto" :error-messages="form.errors.get('HoraInicio')" :error="form.errors.has('HoraInicio')"></v-text-field>
                 </v-col>
-                <v-col class="d-flex" cols="12" md="12">
+                <v-col class="d-flex" cols="6" sm="12" md="6">
                   <v-text-field dense outlined type="text" :label="'Hora Fin'" v-model="form.HoraFin" hide-details="auto"
                   :error-messages="form.errors.get('HoraFin')" :error="form.errors.has('HoraFin')" ></v-text-field>
                 </v-col>
-              </v-row>
             </v-row>
 
           </v-col>
@@ -119,7 +114,7 @@ export default {
       isReadonly: false,
       isReprog: false,
       isMultiple: true,
-      action: null,      
+      action: null,
       apiTurnos: "/programacion/turnos",
       apiServicios: "/programacion/servicios",
       apiMedicos: "/programacion/medico",
@@ -151,7 +146,7 @@ export default {
         // Modifica el formato del médico para incluir DatoMedico
         return {
           value: medico.IdMedico,
-          text: medico.DatoMedico // Asegúrate de que la propiedad DatoMedico sea correcta        
+          text: medico.DatoMedico // Asegúrate de que la propiedad DatoMedico sea correcta
         };
       });
     },
@@ -225,8 +220,8 @@ export default {
             case 22: this.form.IdTipoServicio = 3; break;
           }
 
-          try {         
-            
+          try {
+
             this.saving = true;
             this.form.clear();
             const method =
@@ -418,7 +413,7 @@ export default {
     AsignaTiempoPromedio() {
       // const consultorioSeleccionado = this.servicios.find((consultorio) => consultorio.IdServicio == this.form.IdServicio);
       const consultorioSeleccionado = this.meta.consultorioOptions.find((consultorio) => consultorio.value == this.form.IdServicio);
-      if (consultorioSeleccionado) {       
+      if (consultorioSeleccionado) {
         this.form.TiempoPromedioAtencion = consultorioSeleccionado.TiempoPromedioAtencion;
         this.form.IdTipoServicio=consultorioSeleccionado.IdTipoServicio;
       } else {
@@ -431,7 +426,7 @@ export default {
       // Parsear las cadenas de hora a objetos de fecha
       const fechaInicio = new Date(`01/01/2000 ${this.form.HoraInicio}`);
       const fechaFin = new Date(`01/01/2000 ${this.form.HoraFin}`);
-      var multiplo = false;      
+      var multiplo = false;
       // Obtener la diferencia en minutos
       const minutosDiferencia = Math.abs((fechaFin - fechaInicio) / (60 * 1000));
       /*if (this.form.TiempoPromedioAtencion <= 60) {
@@ -548,7 +543,7 @@ export default {
 
       return true
     }
-    
+
 
   },
 };

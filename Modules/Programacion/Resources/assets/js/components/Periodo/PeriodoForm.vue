@@ -6,23 +6,23 @@
     persistent
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
-    <v-card :loading="loading">
+  <v-card :loading="loading">
       <v-card-title>
         <v-icon left v-if="icon">{{ icon }}</v-icon>
         {{ title }}
 
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
-          <v-icon>mdi-close</v-icon>
-        </v-btn>
+        <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
       </v-card-title>
-      <v-card-text>
-        <br />
+      <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3">
         <v-row>
           <!-- Periodo-->
-          <v-col cols="12" md="8">
+          <v-col cols="12" md="12">
             <v-text-field
-              dense
+              dense clearable
               outlined
               type="month"
               :label="'Periodo'"
@@ -42,7 +42,7 @@
           v-if="action == 'create'"
           :loading="saving"
           :disabled="loadingForm"
-          >Guardar</v-btn
+          >Crear</v-btn
         >
         <v-btn
           color="success"
