@@ -95,7 +95,7 @@ export default {
             icon: 'mdi-scale-balance',
             title: 'Balance Hídrico',
             loading: false,
-            apiResource: `/enfermeria/balance-hidrico`,
+            apiResource: `/enfermeria/bHidrico`,
 
             headers: [
                 { text: 'ID', value: 'IdBalanceHidrico' },
@@ -157,7 +157,7 @@ export default {
         },
 
         generaHoja(item){
-            const url = `/enfermeria/balance-hidrico/${item.IdBalanceHidrico}/hoja-balance`
+            const url = `${this.apiResource}/${item.IdBalanceHidrico}/hoja-balance`
             window.open(url, '_blank');
         }
     }

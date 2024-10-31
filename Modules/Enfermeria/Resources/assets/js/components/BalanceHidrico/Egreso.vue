@@ -369,6 +369,7 @@
                     <td style="font-size: 11px;" rowspan="5" class="vertical-text text-center bg-grey">PERDIDAS<br>INSENSIBLES</td>
                     <td>Basales
                         <v-switch v-model="basales"
+                            :disabled="action !='edit'"
                             v-if="paciente.EsAdulto || paciente.EsPediatrico"  
                             hide-details="auto" 
                             class="inline-switch" 
@@ -643,7 +644,7 @@ export default {
         async saveValor(valor,index,IdParametro){
             try {
                 this.saving = true
-                const { data } = await axios.post("/enfermeria/balance-hidrico/detalle", {
+                const { data } = await axios.post("/enfermeria/bHDetalle", {
                     IdAtencion: this.atencion.IdAtencion,
                     Valor : valor,
                     Turno: index,
@@ -661,9 +662,6 @@ export default {
             } finally {
                 this.saving = false
             }
-        },
-
-        cancel() {
         },
 
         poblarDatos(data) {
@@ -684,7 +682,7 @@ export default {
                     IdBalanceHidrico: this.balance.IdBalanceHidrico,
                     Turno: Turno
                 }
-                const {data} = await axios.get("/enfermeria/balance-hidrico/historial",{params})
+                const {data} = await axios.get("/enfermeria/parametroBh/historial-turno",{params})
                 this.$emit('historial', data.data)
                 
             } catch (error) {
@@ -703,13 +701,13 @@ export default {
 
         async handleBasales(IdParametro){
             if(this.basales){
-                await this.detalleParametroDelete(IdParametro, this.balance.IdBalanceHidrico, 'E')
+                await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'E')
 
-            }else await this.detalleParametroDelete(IdParametro, this.balance.IdBalanceHidrico, 'E', 'delete')
+            }else await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'E', 'delete')
             
         },
 
-        async detalleParametroDelete(IdParametro, IdBalanceHidrico, tipo, action='create'){
+        async detalleParametroAction(IdParametro, IdBalanceHidrico, tipo, action='create'){
             try {
                 const params = {
                     IdParametro: IdParametro,
@@ -719,7 +717,7 @@ export default {
                     Sc: this.balance.Sc,
                 }
                 let ruta = action == 'create' ? 'save' : 'delete';
-                const {data} = await axios.get("/enfermeria/balance-hidrico/detalle-parametro-"+ruta,{params})
+                const {data} = await axios.get("/enfermeria/parametroBh/"+ruta,{params})
                 this.$emit('update:detalle', data.data, tipo)
                 this.dialog = false
                 this.$toast('success', action == 'create' ? 'Valor registrado' : 'Registro eliminado')

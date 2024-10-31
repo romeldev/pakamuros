@@ -19,7 +19,7 @@ class BalanceHidricoDestroyRequest extends FormRequest
      */
     public function rules()
     {   
-        $this->balance = $this->route('balanceHidrico');
+        $this->balance = $this->route('bHidrico');
         $rules = [];
 
         if($this->balance->FechaCierre){

@@ -8,6 +8,7 @@
                 <BuscadorServMed class="ml-3"
                     :TienePaquetes="true"
                     :IdFarmacia="IdFarmacia"
+                    :IdServicio="IdServicio"
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
@@ -20,6 +21,7 @@
                     ref="SelectorPaqueteFarmacia"
                     :IdPuntoCarga="5"
                     :IdFarmacia="8"
+                    :IdServicio="IdServicio"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     :diagnosticos="diagnosticos"
                     @click:select="handleSelectPack"
@@ -30,6 +32,7 @@
                     class="mt-2 ml-4"
                     v-model="form.RecetaInterna"
                     label="Receta Interna"
+                    :disabled="readonly"
                 ></v-switch>
                 
                 <v-spacer></v-spacer>
@@ -326,6 +329,7 @@ export default {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdFarmacia: { type: Number },
+        IdServicio: { type: Number },
     },
 
     data() {

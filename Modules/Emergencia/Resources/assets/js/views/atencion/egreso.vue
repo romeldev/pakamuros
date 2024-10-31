@@ -185,13 +185,14 @@
                 INFORME
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly">DAR DE ALTA</v-btn>
-            <v-btn class="error" :loading="saving" @click="onDelete()" v-else>REVERTIR ALTA</v-btn>
+            <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly">{{ btn }}</v-btn>
+            <v-btn class="error" :loading="saving" @click="onDelete()" v-else>{{ btn }}</v-btn>
         </v-card-actions>
     </v-card>
 </template>
 
 <script>
+import { readonly } from 'vue';
 import { mapState } from 'vuex';
 
 export default {
@@ -251,6 +252,15 @@ export default {
         readonly() {
             return !!this.alta?.Fecha
         },
+
+        btn(){
+            if(!this.readonly){
+                return this.form.IdTipo == 6 ? 'TRANSFERIR' : 'DAR DE ALTA'
+            }else {
+                return this.form.IdTipo == 6 ? 'REVERTIR TRANSFERENCIA' : 'REVERTIR ALTA'
+            }
+            
+        }
     },
 
     watch: {

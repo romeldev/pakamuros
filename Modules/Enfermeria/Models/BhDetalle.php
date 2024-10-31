@@ -90,7 +90,6 @@ class BhDetalle extends ModelBase {
 
         if( $request->IdParametro == BalanceHidricoParametro::OXIDACION){
             $valor = ($peso * 5) / 4;
-            //dd(count($turnos));
             foreach ($turnos as $turno) {
 
                 BhDetalle::create([

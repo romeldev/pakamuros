@@ -49,7 +49,7 @@
                         ></v-text-field>
                         <error-message class="ml-2" :message="this.form.errors.get('message')"></error-message>
                     </v-col>
-                    <v-col cols="5" class="pt-0" v-if="paciente.EsPediatrico" >
+                    <v-col cols="4" class="pt-0" v-if="paciente.EsPediatrico" >
                         <v-text-field dense outlined
                             type="number"
                             label="Superficie Corporal"
@@ -61,9 +61,8 @@
                         ></v-text-field>
                     </v-col>
                     
-                    <v-col cols="2" class="pt-0">
+                    <v-col cols="3" class="pt-0">
                         <v-btn
-                            small
                             color="primary"
                             @click="aperturarBalance()"
                             :loading="saving"
@@ -106,13 +105,7 @@
                     <v-col class="text-center" v-if="info">
                         <strong>Balance: </strong> <span v-if="totalBalance >= 0">+</span>{{ totalBalance }}
                     </v-col>
-                </template>
-                <!--v-col cols="12" class="py-0" v-if="this.form.errors.has('message')">
-                    <v-alert text color="warning" class="mb-0 p-1">
-                        {{ this.form.errors.get('message') }}
-                    </v-alert>
-                </v-col-->
-                
+                </template>                
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
@@ -260,7 +253,7 @@ export default {
                 const params = {
                     IdBalanceHidrico: this.balance.IdBalanceHidrico, 
                 }
-                const {data} = await this.form.get('/enfermeria/balance-hidrico/detalle', {params})
+                const {data} = await this.form.get('/enfermeria/bHDetalle', {params})
                 this.detalleIngreso = data.Ingreso
                 this.detalleEgreso  = data.Egreso
 
@@ -287,7 +280,7 @@ export default {
                 this.form.clear()
 
                 if (this.action == 'delete') {
-                    const {data} = await this.form.delete(`/enfermeria/balance-hidrico/${this.balance.IdBalanceHidrico}`)
+                    const {data} = await this.form.delete(`/enfermeria/bHidrico/${this.balance.IdBalanceHidrico}`)
                     this.$toast("info", "Balance eliminado");
                     this.$emit("submited", {
                         action: this.action,
@@ -310,9 +303,10 @@ export default {
             try {
                 this.saving = true
                 this.form.IdAtencion = this.IdAtencion
-                const { data } = await this.form.post("/enfermeria/balance-hidrico",)
+                const { data } = await this.form.post("/enfermeria/bHidrico")              
                 this.balance = data.data
-                this.form.Sc = data.data.Sc.toFixed(2)
+                this.form.Sc = data.data.Sc//?.toFixed(2)
+                
                 this.$emit("submited", {
                     action: 'create',
                     item: data.data,
@@ -346,7 +340,7 @@ export default {
             try {
                 this.saving = true
                 this.form.IdBalanceHidrico = this.balance.IdBalanceHidrico
-                const { data } = await this.form.post("/enfermeria/balance-hidrico/cerrar",)
+                const { data } = await this.form.post(`/enfermeria/bHidrico/${this.balance.IdBalanceHidrico}/cerrar`,)
                 this.balance = data.data
                 this.$emit("submited", {
                     action: 'edit',

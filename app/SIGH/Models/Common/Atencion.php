@@ -927,6 +927,17 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionAlServicio', 'IdTipoCondicionPaciente');
     }
 
+    public function emerHosp(): HasOne
+    {   
+        if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
+        }
+        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
+        }
+        
+    }
+
     public function getTieneAltaAttribute()
     {
         return !!$this->FechaEgreso;

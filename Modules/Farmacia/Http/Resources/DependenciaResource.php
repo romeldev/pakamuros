@@ -31,6 +31,7 @@ class DependenciaResource extends JsonResource
             'RegenerarHora' => $this->regenerarHora,
             'RegenerarEstado' => $this->regenerarEstado,
             'RegenerarEstadoText' => optional($this->EstadoRegeneracionObj)['text'],
+            'EsFarmacia' => $this->esFarmacia,
         ];
     }
 }

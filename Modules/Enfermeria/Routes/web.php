@@ -80,19 +80,19 @@ Route::prefix('enfermeria')->group(function() {
     ]);
 
     // Balance Hidrico
-    Route::prefix('balance-hidrico')->group(function () {
-        Route::get('/', 'BalanceHidricoController@index');
-        Route::post('/', 'BalanceHidricoController@save');
-        Route::post('cerrar', 'BalanceHidricoController@cerrarBalance');
-        Route::post('detalle', 'BalanceHidricoController@saveDetalle');
-        Route::get('detalle', 'BalanceHidricoController@detalle');
-        Route::get('detalle-delete', 'BalanceHidricoController@detalleDelete');
-        Route::get('historial', 'BalanceHidricoController@historial');
-        Route::delete('{balanceHidrico}', 'BalanceHidricoController@destroy');
-        Route::get('{balanceHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
-        Route::get('detalle-parametro-delete', 'BalanceHidricoController@detalleParametroDelete');
-        Route::get('detalle-parametro-save', 'BalanceHidricoController@detalleParametroSave');
-    });
+    Route::apiResource('bHidrico', 'BalanceHidricoController')->parameters([
+        'bHidrico' => 'bHidrico'
+    ]);
+    Route::get('bHidrico/{bHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
+    Route::post('bHidrico/{bHidrico}/cerrar', 'BalanceHidricoController@cerrarBalance');
+
+    // Balance Hidrico Detalle
+    Route::apiResource('bHDetalle', 'BalanceHidricoDetalleController')->parameters([
+        'bHDetalle' => 'bHDetalle'
+    ]);
+    Route::get('parametroBh/historial-turno', 'BalanceHidricoDetalleController@historial');
+    Route::get('parametroBh/delete', 'BalanceHidricoDetalleController@detalleParametroDelete');
+    Route::get('parametroBh/save', 'BalanceHidricoDetalleController@detalleParametroSave');
    
     //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
 

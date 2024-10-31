@@ -226,7 +226,7 @@
                 <td class="cell" colspan="6">N° DE SEGURO</td>
             </tr>
             <tr>
-                <td class="cell" colspan="6">{{ $ups }}</td>
+                <td class="cell" colspan="6">{{ $estancia->Servicio->Especialidad->Ups->Denominacion }}</td>
                 <td class="cell" colspan="3">{{ $estancia->Servicio->Especialidad->Piso ?? ''}}</td>
                 <td class="cell" colspan="6">{{ $estancia->Servicio->Nombre ?? ''}}</td>
                 <td class="cell" colspan="3">{{ $estancia->Cama->Codigo ?? ''}}</td>
