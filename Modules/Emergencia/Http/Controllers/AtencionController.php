@@ -317,6 +317,7 @@ class AtencionController extends Controller
             'Interconsultas.MedicoSolicitado.Empleado',
             'Interconsultas.TipoInterconsulta',
             'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
+            'EmerHosp',
 
            
         ]);
