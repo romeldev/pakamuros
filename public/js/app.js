@@ -84307,12 +84307,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }),
       headers: [{
         text: "Código CPT",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "CodigoCPT"
       }, {
         text: "Código",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "Codigo"
       }, {
@@ -84322,17 +84322,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: "Nombre"
       }, {
         text: "Cantidad",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "Cantidad"
       }, {
         text: "Serie",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "NroSerie"
       }, {
         text: "Correlativo",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "NroDocumento"
       }, {
@@ -84341,13 +84341,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         sortable: false,
         value: "RazonSocial"
       }, {
-        text: "N° DocIden",
-        align: "start",
+        text: "N° Documento",
+        align: "center",
         sortable: false,
         value: "RUC"
       }, {
         text: "Fecha Cobranza",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "FechaCobranza"
       }, {
@@ -84357,7 +84357,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: "Paciente"
       }, {
         text: "Caja",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "Caja"
       }]
@@ -116831,6 +116831,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       icon: "mdi-file-document",
       title: "ORDENES MÉDICAS - CE",
       apiResource: "/ce/atencion/ordenes-medicas/records",
+      isVisible: true,
+      //Controla la visibilidad
+
       form: new Form({
         IdMedico: null,
         BuscarPor: 'NroHistoria',
@@ -116844,40 +116847,51 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }),
       headers: [{
         text: "N° Cuenta",
-        value: "IdCuentaAtencion"
+        value: "IdCuentaAtencion",
+        align: "center"
       }, {
         text: "N° Archivo",
-        value: "NumeroArchivo"
+        value: "NumeroArchivo",
+        align: "center"
       }, {
         text: "N° Historia",
-        value: "NumeroHistoria"
+        value: "NumeroHistoria",
+        align: "center"
       }, {
         text: "Paciente",
-        value: "Paciente"
+        value: "Paciente",
+        align: "center"
       }, {
-        text: "ServicioIngreso",
-        value: "ServicioIngreso"
+        text: "Consultorio Ingreso",
+        value: "ServicioIngreso",
+        align: "center"
       }, {
-        text: "MedicoIngreso",
-        value: "MedicoIngreso"
+        text: "Médico Ingreso",
+        value: "MedicoIngreso",
+        align: "center"
       }, {
-        text: "FechaConsulta",
-        value: "FechaIngreso"
+        text: "Fecha Consulta",
+        value: "FechaIngreso",
+        align: "center"
       }, {
         text: "Interconsultas",
-        value: "Interconsultas"
+        value: "Interconsultas",
+        align: "center"
       }, {
         text: "Solicitudes",
-        value: "Recetas"
+        value: "Recetas",
+        align: "center"
       }, {
         text: "Destino",
-        value: "DestinoAtencion"
+        value: "DestinoAtencion",
+        align: "center"
       }, {
         text: "Observacion",
-        value: "Observaciones"
+        value: "Observaciones",
+        align: "center"
       }, {
-        text: "",
-        align: "end",
+        text: "Acciones",
+        align: "center",
         value: "actions",
         "with": "50px"
       }],
@@ -116918,6 +116932,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   })),
   methods: {
+    toggleVisibility: function toggleVisibility() {
+      this.isVisible = !this.isVisible; // Cambia la visibilidad
+    },
     getData: function getData() {
       var _arguments = arguments,
         _this = this;
@@ -117663,7 +117680,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   //         .get(`${url}${this.getQueryParameters()}`)
   //         .then(({ data }) => {
   //             this.records = data.data;
-  //             this.totalItems = data.total;        
+  //             this.totalItems = data.total;
   //             this.pageCount = data.last_page;
   //         }).catch((error) => {
   //             this.$store.dispatch('SHOW_ERROR', error)
@@ -175679,6 +175696,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       urlPowerBi: "https://app.powerbi.com/view?r=eyJrIjoiMzhmODA4N2EtMmJlOS00N2ViLTgyOTctYzNmZjg4NTcxOTkyIiwidCI6ImQ1NjU3MDA4LTBlYzItNDA3MS04YjZmLTNjYjg0MDUzYjAwMiJ9&pageName=ReportSectionf6d8bfd6b565e694e799",
       headers: [],
       medicos: [],
+      isVisible: true,
+      //Controla la visibilidad
       form: new Form({
         medicoId: null,
         departamentoId: null,
@@ -175702,38 +175721,47 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       itemsPerPage: 10,
       pageOptions: [10, 25, 50, 100]
     }, "headers", [{
-      text: "Profesión Médico",
-      value: "PROFESION_MEDICO"
+      text: "Profesional de la Salud",
+      value: "PROFESION_MEDICO",
+      align: 'center'
     }, {
-      text: "Nombre Médico",
+      text: "Nombre",
       value: "NOMBRE_MEDICO"
     }, {
       text: "Departamento",
-      value: "Nombre"
+      value: "Nombre",
+      align: 'center'
     }, {
       text: "Especialidad",
-      value: "ESPECIALIDAD"
+      value: "ESPECIALIDAD",
+      align: 'center'
     }, {
       text: "Consultorio",
       value: "CONSULTORIO"
     }, {
       text: "Fecha Prog.",
-      value: "FECHA_PROGR"
+      value: "FECHA_PROGR",
+      align: 'center'
     }, {
       text: "Turno",
-      value: "TURNO"
+      value: "TURNO",
+      align: 'center'
     }, {
       text: "Total Cupos",
-      value: "CUPOS_TOTAL"
+      value: "CUPOS_TOTAL",
+      align: 'center'
     }, {
       text: "Cupos Asignados",
-      value: "CUPOS_ASIGNADOS"
+      value: "CUPOS_ASIGNADOS",
+      align: 'center'
     }, {
       text: "Cupos Libres",
-      value: "CUPOS_LIBRES"
+      value: "CUPOS_LIBRES",
+      align: 'center'
     }, {
       text: "Cupos Adicionales",
-      value: "CUPOS_ADICIONALES"
+      value: "CUPOS_ADICIONALES",
+      align: 'center'
     }]);
   },
   mounted: function mounted() {
@@ -175741,6 +175769,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.getData();
   },
   methods: {
+    toggleVisibility: function toggleVisibility() {
+      this.isVisible = !this.isVisible; // Cambia la visibilidad
+    },
     selected: function selected(medicoId) {
       this.form.medicoId = medicoId;
       this.getData();
@@ -196713,7 +196744,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       loading_submit: false,
       records: [],
       pagination: {
-        per_page: 15
+        per_page: 10
       }
     };
   },
@@ -203756,13 +203787,13 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ReporteCaja_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ReporteCaja.vue */ "./resources/js/views/caja/reporte/ReporteCaja.vue");
-/* harmony import */ var _ReporteCajero__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ReporteCajero */ "./resources/js/views/caja/reporte/ReporteCajero.vue");
+/* harmony import */ var _ReporteCajero_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ReporteCajero.vue */ "./resources/js/views/caja/reporte/ReporteCajero.vue");
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     ReporteCaja: _ReporteCaja_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
-    ReporteCajero: _ReporteCajero__WEBPACK_IMPORTED_MODULE_1__["default"]
+    ReporteCajero: _ReporteCajero_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   created: function created() {
     this.$store.dispatch("can", "GestionCaja");
@@ -204176,7 +204207,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   mounted: function mounted() {
     // this.loadImcompleteItems();
-    // this.getData(); 
+    // this.getData();
     this.getMetaCita();
     this.headers = [
     // {
@@ -204511,7 +204542,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       sortable: false,
       value: "Doctor"
     }, {
-      text: "Servicio",
+      text: "Comsultorio",
       align: "center",
       sortable: false,
       value: "Servicio"
@@ -205022,7 +205053,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   //         .get(`${url}${this.getQueryParameters()}`)
   //         .then(({ data }) => {
   //             this.records = data.data;
-  //             this.totalItems = data.total;        
+  //             this.totalItems = data.total;
   //             this.pageCount = data.last_page;
   //         }).catch((error) => {
   //             this.$store.dispatch('SHOW_ERROR', error)
@@ -228126,7 +228157,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v("mdi-microsoft-excel")]), _vm._v("\n                        EXPORTAR EXCEL\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+        }, [_vm._v("mdi-microsoft-excel")]), _vm._v("\n                        EXPORTAR\n                    ")], 1), _vm._v(" "), _c("v-btn", {
           attrs: {
             color: "error",
             dark: "",
@@ -228142,7 +228173,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v("mdi-microsoft-excel")]), _vm._v("\n                        EXPORTAR PDF\n                    ")], 1)], 1)];
+        }, [_vm._v("di-file-pdf-box")]), _vm._v("\n                        EXPORTAR\n                    ")], 1)], 1)];
       },
       proxy: true
     }, {
@@ -228150,6 +228181,8 @@ var render = function render() {
       fn: function fn() {
         return [_c("v-col", {
           attrs: {
+            cols: "6",
+            sm: "6",
             md: "2"
           }
         }, [_c("v-select", {
@@ -228170,6 +228203,8 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
+            cols: "6",
+            sm: "6",
             md: "2"
           }
         }, [_c("v-select", {
@@ -228191,7 +228226,8 @@ var render = function render() {
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
             cols: "12",
-            md: "2"
+            sm: "5",
+            md: "3"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -228220,8 +228256,9 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "10",
+            sm: "5",
+            md: "3"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -268111,23 +268148,166 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-card", {
-    staticClass: "ma-3",
+  return _c("v-card", [_c("v-card-subtitle", [_c("fieldset", [_c("legend", {
+    staticClass: "full-width"
+  }, [_c("v-row", [_c("v-col", {
     attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-chip", {
+    attrs: {
+      small: "",
+      label: "",
       outlined: ""
     }
-  }, [_c("v-card-title", [_c("v-icon", {
+  }, [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n\n        "), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pa-0"
-  }, [_c("v-row", {
-    staticClass: "pa-3 mb-3"
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+    staticClass: "font-weight-bold font-custom control-label",
+    attrs: {
+      small: "",
+      text: "",
+      color: _vm.isVisible ? "error" : "primary",
+      dark: ""
+    },
+    on: {
+      click: _vm.toggleVisibility
+    }
+  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1), _vm._v(" "), _c("v-spacer")], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", {
+    attrs: {
+      dense: ""
+    }
   }, [_c("v-col", {
     attrs: {
       cols: "12",
-      sm: "3"
+      sm: "12",
+      md: "5"
+    }
+  }, [_c("v-text-field", {
+    staticClass: "input-prepend",
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "search",
+      clearable: "",
+      label: "Buscar",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("BuscarTexto"),
+      "error-messages": _vm.form.errors.get("BuscarTexto")
+    },
+    on: {
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.getData();
+      }
+    },
+    scopedSlots: _vm._u([{
+      key: "prepend",
+      fn: function fn() {
+        return [_c("div", {
+          staticStyle: {
+            width: "150px"
+          }
+        }, [_c("v-select", {
+          attrs: {
+            dense: "",
+            outlined: "",
+            items: _vm.filtros,
+            label: "Filtro",
+            "hide-details": "auto",
+            error: _vm.form.errors.has("BuscarPor"),
+            "error-messages": _vm.form.errors.get("BuscarPor")
+          },
+          on: {
+            search: function search($event) {
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.BuscarPor,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "BuscarPor", $$v);
+            },
+            expression: "form.BuscarPor"
+          }
+        })], 1)];
+      },
+      proxy: true
+    }], null, false, 374496908),
+    model: {
+      value: _vm.form.BuscarTexto,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "BuscarTexto", $$v);
+      },
+      expression: "form.BuscarTexto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "8",
+      sm: "9",
+      md: "5"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.medicos,
+      label: "Profesional de la Salud",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdMedico"),
+      "error-messages": _vm.form.errors.get("IdMedico")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.IdMedico,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdMedico", $$v);
+      },
+      expression: "form.IdMedico"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "4",
+      sm: "3",
+      md: "2"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      clearable: "",
+      outlined: "",
+      "true-value": "1",
+      "false-value": "0",
+      label: "Con Orden",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("SoloConOrdenes"),
+      "error-messages": _vm.form.errors.get("SoloConOrdenes")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.SoloConOrdenes,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "SoloConOrdenes", $$v);
+      },
+      expression: "form.SoloConOrdenes"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -268155,8 +268335,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "3"
+      cols: "6",
+      sm: "6",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -268184,127 +268365,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-autocomplete", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      clearable: "",
-      items: _vm.medicos,
-      label: "Médico",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdMedico"),
-      "error-messages": _vm.form.errors.get("IdMedico")
-    },
-    on: {
-      change: function change($event) {
-        return _vm.getData();
-      }
-    },
-    model: {
-      value: _vm.form.IdMedico,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdMedico", $$v);
-      },
-      expression: "form.IdMedico"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    staticClass: "input-prepend",
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "search",
-      placeholder: "Buscar Filtro",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("BuscarTexto"),
-      "error-messages": _vm.form.errors.get("BuscarTexto")
-    },
-    on: {
-      keyup: function keyup($event) {
-        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-        return _vm.getData();
-      }
-    },
-    scopedSlots: _vm._u([{
-      key: "prepend",
-      fn: function fn() {
-        return [_c("div", {
-          staticStyle: {
-            width: "150px"
-          }
-        }, [_c("v-select", {
-          attrs: {
-            dense: "",
-            outlined: "",
-            items: _vm.filtros,
-            placeholder: "Filtro",
-            "hide-details": "auto",
-            error: _vm.form.errors.has("BuscarPor"),
-            "error-messages": _vm.form.errors.get("BuscarPor")
-          },
-          on: {
-            search: function search($event) {
-              return _vm.getData();
-            }
-          },
-          model: {
-            value: _vm.form.BuscarPor,
-            callback: function callback($$v) {
-              _vm.$set(_vm.form, "BuscarPor", $$v);
-            },
-            expression: "form.BuscarPor"
-          }
-        })], 1)];
-      },
-      proxy: true
-    }]),
-    model: {
-      value: _vm.form.BuscarTexto,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "BuscarTexto", $$v);
-      },
-      expression: "form.BuscarTexto"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "3"
-    }
-  }, [_c("v-checkbox", {
-    attrs: {
-      dense: "",
-      clearable: "",
-      outlined: "",
-      "true-value": "1",
-      "false-value": "0",
-      label: "Solo con ordenes",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("SoloConOrdenes"),
-      "error-messages": _vm.form.errors.get("SoloConOrdenes")
-    },
-    on: {
-      change: function change($event) {
-        return _vm.getData();
-      }
-    },
-    model: {
-      value: _vm.form.SoloConOrdenes,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "SoloConOrdenes", $$v);
-      },
-      expression: "form.SoloConOrdenes"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "3"
+      cols: "10",
+      sm: "6",
+      md: "3"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -268331,12 +268394,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "3"
+      cols: "2",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-btn", {
-    staticClass: "info",
+    staticClass: "primary",
     attrs: {
+      fab: "",
+      small: "",
       loading: _vm.loading
     },
     on: {
@@ -268344,11 +268410,12 @@ var render = function render() {
         return _vm.getData();
       }
     }
-  }, [_c("v-icon", {
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1) : _vm._e()], 1)]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
-      left: ""
+      cols: "12"
     }
-  }, [_vm._v("mdi-magnify")]), _vm._v("\n                    Buscar\n                ")], 1)], 1)], 1), _vm._v(" "), _c("v-data-table", {
+  }, [_c("v-data-table", {
+    staticClass: "elevation-2 rounded",
     attrs: {
       dense: "",
       headers: _vm.headers,
@@ -268357,8 +268424,7 @@ var render = function render() {
       "disable-sort": "",
       "disable-filtering": "",
       "disable-pagination": "",
-      "hide-default-footer": "",
-      "mobile-breakpoint": "0"
+      "hide-default-footer": ""
     },
     scopedSlots: _vm._u([{
       key: "item.Interconsultas",
@@ -268374,7 +268440,7 @@ var render = function render() {
               outlined: "",
               small: ""
             }
-          }, [_vm._v("\n                    " + _vm._s(interconsulta) + "\n                ")]);
+          }, [_vm._v("\n                            " + _vm._s(interconsulta) + "\n                        ")]);
         });
       }
     }, {
@@ -268392,19 +268458,21 @@ var render = function render() {
               return _vm.openCuenta(item);
             }
           }
-        }, [_c("v-icon", [_vm._v(" mdi-arrow-right-drop-circle ")])], 1)];
+        }, [_c("v-icon", [_vm._v(" mdi-arrow-right-bold-circle ")])], 1)];
       }
     }], null, true)
-  })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
-    staticStyle: {
-      width: "120px"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       items: [10, 25, 50, 100],
-      label: "Item por pagina",
+      label: "Ítems por página",
       "hide-details": "auto"
     },
     on: {
@@ -268419,8 +268487,13 @@ var render = function render() {
       },
       expression: "itemsPerPage"
     }
-  })], 1), _vm._v(" "), _c("v-pagination", {
-    staticClass: "mx-auto",
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
+  }, [_c("v-pagination", {
     attrs: {
       length: _vm.pageCount,
       "total-visible": "7"
@@ -268437,7 +268510,7 @@ var render = function render() {
       },
       expression: "page"
     }
-  })], 1)], 1);
+  })], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -268481,6 +268554,7 @@ var render = function render() {
         return [_c("v-col", {
           attrs: {
             cols: "12",
+            sm: "6",
             md: "4"
           }
         }, [_c("v-text-field", {
@@ -268489,7 +268563,7 @@ var render = function render() {
             outlined: "",
             clearable: "",
             type: "search",
-            placeholder: "Buscar filtro",
+            label: "Buscar filtro",
             "hide-details": "auto",
             error: _vm.form.errors.has("BuscarTexto"),
             "error-messages": _vm.form.errors.get("BuscarTexto")
@@ -268505,16 +268579,14 @@ var render = function render() {
             fn: function fn() {
               return [_c("v-select", {
                 staticStyle: {
-                  "min-width": "200px",
-                  height: "40px",
-                  "margin-bottom": "16px",
+                  "min-width": "160px",
                   transform: "translateY(-8px)"
                 },
                 attrs: {
                   dense: "",
                   outlined: "",
                   items: _vm.filtros,
-                  placeholder: "Filtro",
+                  label: "Filtro",
                   "hide-details": "auto",
                   error: _vm.form.errors.has("BuscarPor"),
                   "error-messages": _vm.form.errors.get("BuscarPor")
@@ -268545,7 +268617,8 @@ var render = function render() {
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
             cols: "12",
-            md: "2"
+            sm: "6",
+            md: "4"
           }
         }, [_c("v-autocomplete", {
           attrs: {
@@ -268574,7 +268647,8 @@ var render = function render() {
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
             cols: "12",
-            md: "2"
+            sm: "6",
+            md: "4"
           }
         }, [_c("v-autocomplete", {
           attrs: {
@@ -268605,6 +268679,7 @@ var render = function render() {
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
             cols: "12",
+            sm: "6",
             md: "4"
           }
         }, [_c("v-autocomplete", {
@@ -268630,7 +268705,8 @@ var render = function render() {
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
             cols: "12",
-            md: "2"
+            sm: "5",
+            md: "3"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -268659,8 +268735,9 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "10",
+            sm: "5",
+            md: "3"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -268713,7 +268790,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v("\n                            mdi-file-document ")]), _vm._v("Exportar PDF")], 1), _vm._v(" "), _c("v-btn", {
+        }, [_vm._v("mdi-file-pdf-box ")]), _vm._v("Exportar\n                    ")], 1), _vm._v(" "), _c("v-btn", {
           staticClass: "mr-2",
           attrs: {
             color: "#107D42",
@@ -268731,13 +268808,18 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n              ")], 1)], 1)];
+        }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar\n                    ")], 1)], 1)];
       },
       proxy: true
     }])
   })], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "py-1"
+  }, [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
   }, [_c("v-data-table", {
+    staticClass: "elevation-2 rounded",
     attrs: {
       headers: _vm.headers,
       items: _vm.records,
@@ -268746,19 +268828,21 @@ var render = function render() {
       "disable-filtering": "",
       "hide-default-footer": "",
       "items-per-page": _vm.itemsPerPage,
-      "mobile-breakpoint": "0",
+      dense: "",
       density: "compact"
     }
-  })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
-    staticStyle: {
-      width: "180px"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       items: [10, 25, 50, 100],
-      label: "Registros por pagina",
+      label: "Ítems por página",
       "hide-details": "auto"
     },
     on: {
@@ -268773,11 +268857,17 @@ var render = function render() {
       },
       expression: "itemsPerPage"
     }
-  })], 1), _vm._v(" "), _c("v-pagination", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
+  }, [_c("v-pagination", {
     staticClass: "mx-auto",
     attrs: {
       length: _vm.pageCount,
-      "total-visible": "10"
+      "total-visible": "6"
     },
     on: {
       input: function input($event) {
@@ -268791,7 +268881,7 @@ var render = function render() {
       },
       expression: "page"
     }
-  })], 1), _vm._v(" "), _c("v-dialog", {
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-dialog", {
     attrs: {
       "max-width": "500"
     },
@@ -268844,21 +268934,31 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
-    staticClass: "mx-auto mt-5",
+    staticClass: "elevation-2",
     attrs: {
-      width: "500",
       outlined: ""
     }
-  }, [_c("v-card-title", [_vm._v("\n    Imprime Formato HIS\n    "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
-    staticClass: "mt-1"
+  }, [_c("v-card-title", [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-file")]), _vm._v("\n    Imprime Formato HIS - CE\n    "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
   }, [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "12",
+      md: "6"
     }
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.meta.medicos,
       label: "Médico",
       "hide-details": "auto",
@@ -268875,12 +268975,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "6",
+      sm: "6",
+      md: "6"
     }
   }, [_c("v-autocomplete", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.meta.servicios,
       label: "Servicio CE",
       "hide-details": "auto",
@@ -268897,12 +269000,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "6",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       items: _vm.turnos,
       label: "Turno",
       "hide-details": "auto",
@@ -268924,14 +269030,16 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      md: "6"
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       type: "datetime-local",
-      label: "Fecha",
+      label: "Fecha Inicio",
       "hide-details": "auto",
       error: _vm.form.errors.has("FechaInicio"),
       "error-messages": _vm.form.errors.get("FechaInicio")
@@ -268946,14 +269054,16 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      md: "6"
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       outlined: "",
       dense: "",
+      clearable: "",
       type: "datetime-local",
-      label: "Inicio",
+      label: "Fecha Fin",
       "hide-details": "auto",
       error: _vm.form.errors.has("FechaFin"),
       "error-messages": _vm.form.errors.get("FechaFin")
@@ -268966,14 +269076,16 @@ var render = function render() {
       expression: "form.FechaFin"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "py-0",
+    staticClass: "d-flex justify-center",
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "6",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
     attrs: {
-      label: "Agregar Procedimientos",
+      label: "Procedimientos",
       "hide-details": "auto"
     },
     model: {
@@ -268984,14 +269096,16 @@ var render = function render() {
       expression: "form.procedimientos"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "py-0",
+    staticClass: "d-flex justify-center",
     attrs: {
-      cols: "12",
-      md: "6"
+      cols: "6",
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
     attrs: {
-      label: "Agregar Órdenes Médicas",
+      label: "Órdenes Médicas",
       "hide-details": "auto"
     },
     model: {
@@ -269002,14 +269116,16 @@ var render = function render() {
       expression: "form.ordenes"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "py-0",
+    staticClass: "d-flex justify-center",
     attrs: {
       cols: "12",
-      md: "6"
+      sm: "4",
+      md: "4"
     }
   }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
     attrs: {
-      label: "Agregar Triaje",
+      label: "Triaje",
       "hide-details": "auto"
     },
     model: {
@@ -269019,14 +269135,28 @@ var render = function render() {
       },
       expression: "form.triaje"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "d-flex justify-end",
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
     staticClass: "primary",
+    attrs: {
+      block: _vm.$vuetify.breakpoint.smAndDown
+    },
     on: {
       click: function click($event) {
         return _vm.generateReport();
       }
     }
-  }, [_vm._v("GENERAR")])], 1)], 1);
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-file")]), _vm._v("Reporte")], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -339716,31 +339846,48 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-card", {
-    staticClass: "m-2",
+  return _c("v-card", [_c("v-card-subtitle", [_c("fieldset", [_c("legend", {
+    staticClass: "full-width"
+  }, [_c("v-row", {
     attrs: {
-      outlined: "",
-      elevation: "0"
+      dense: "",
+      "no-gutters": ""
     }
-  }, [_c("v-card-title", {
-    staticClass: "pb-1"
-  }, [_c("v-row", [_c("v-col", {
-    staticClass: "d-flex",
+  }, [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "auto"
+    }
+  }, [_c("v-chip", {
+    attrs: {
+      small: "",
+      label: "",
+      outlined: ""
     }
   }, [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(_vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+    staticClass: "font-weight-bold font-custom control-label",
+    attrs: {
+      small: "",
+      text: "",
+      color: _vm.isVisible ? "error" : "primary",
+      dark: ""
+    },
+    on: {
+      click: _vm.toggleVisibility
+    }
+  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-col", {
+    staticClass: "text-right"
+  }, [_c("v-btn", {
     staticStyle: {
       "text-decoration": "none"
     },
     attrs: {
-      color: "orange lighten-2 mr-2",
+      color: "orange lighten-2",
       small: "",
-      rounded: "",
+      block: _vm.$vuetify.breakpoint.xsOnly,
       href: _vm.urlPowerBi,
       target: "_blank"
     }
@@ -339753,12 +339900,12 @@ var render = function render() {
       src: __webpack_require__(/*! ./img/powerbi_icon.svg */ "./Modules/Programacion/Resources/assets/js/components/Reporte/img/powerbi_icon.svg"),
       alt: "Power BI"
     }
-  }), _vm._v(" \n                Power BI\n            ")]), _vm._v(" "), _c("v-btn", {
-    staticClass: "mr-2",
+  }), _vm._v("\n                        Power BI\n                    ")]), _vm._v(" "), _c("v-btn", {
     attrs: {
-      color: "success",
+      color: "#107D42",
       small: "",
-      rounded: ""
+      dark: "",
+      block: _vm.$vuetify.breakpoint.xsOnly
     },
     on: {
       click: function click($event) {
@@ -339769,33 +339916,26 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n            ")], 1), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar\n                    ")], 1)], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", {
     attrs: {
-      color: "primary",
-      small: "",
-      rounded: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.getData();
-      }
+      dense: ""
     }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-magnify")]), _vm._v("\n                Buscar\n            ")], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "py-1 px-0"
-  }, [_c("v-row", {
-    staticClass: "m-1"
   }, [_c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "4"
+    }
   }, [_c("CBuscadorMedico", {
     on: {
       selected: _vm.selected
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-3 col-lg-3"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "4"
+    }
   }, [_c("v-autocomplete", {
     staticClass: "input-prepend",
     attrs: {
@@ -339805,7 +339945,6 @@ var render = function render() {
       items: _vm.meta.departamentos,
       loading: _vm.loadingMeta,
       label: "Departamento Ingreso",
-      placeholder: "Departamento Ingreso",
       "hide-details": "auto"
     },
     on: {
@@ -339821,7 +339960,11 @@ var render = function render() {
       expression: "form.departamentoId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "4"
+    }
   }, [_c("v-autocomplete", {
     staticClass: "input-prepend",
     attrs: {
@@ -339829,8 +339972,7 @@ var render = function render() {
       outlined: "",
       clearable: "",
       items: _vm.especialidades,
-      label: "Especialidad Ingreso",
-      placeholder: "Especialidad Ingreso",
+      label: "Servicio Ingreso",
       "hide-details": "auto"
     },
     on: {
@@ -339846,7 +339988,11 @@ var render = function render() {
       expression: "form.especialidadId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "6",
+      sm: "6",
+      md: "4"
+    }
   }, [_c("v-autocomplete", {
     staticClass: "input-prepend",
     attrs: {
@@ -339854,8 +340000,7 @@ var render = function render() {
       outlined: "",
       clearable: "",
       items: _vm.servicios,
-      label: "Servicio Ingreso",
-      placeholder: "Servicio Ingreso",
+      label: "Consultorio Ingreso",
       "hide-details": "auto"
     },
     on: {
@@ -339871,7 +340016,11 @@ var render = function render() {
       expression: "form.servicioId"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "5",
+      sm: "5",
+      md: "3"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "date",
@@ -339897,7 +340046,11 @@ var render = function render() {
       expression: "form.fecha_desde"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "col-md-2 col-lg-2"
+    attrs: {
+      cols: "5",
+      sm: "5",
+      md: "3"
+    }
   }, [_c("v-text-field", {
     attrs: {
       type: "date",
@@ -339922,42 +340075,66 @@ var render = function render() {
       },
       expression: "form.fecha_hasta"
     }
-  })], 1)], 1), _vm._v(" "), _c("v-data-table", {
-    staticClass: "mt-3",
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2",
+      sm: "2",
+      md: "2"
+    }
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary",
+      small: "",
+      fab: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.getData();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1)], 1)], 1) : _vm._e()], 1)]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-data-table", {
+    staticClass: "elevation-2 rounded",
     attrs: {
       headers: _vm.headers,
       items: _vm.items,
       loading: _vm.loading,
       "disable-sort": "",
       "disable-filtering": "",
+      dense: "",
       "hide-default-footer": "",
-      "items-per-page": _vm.itemsPerPage,
-      "mobile-breakpoint": "0",
-      density: "compact"
+      "items-per-page": _vm.itemsPerPage
     },
     scopedSlots: _vm._u([{
       key: "item.NOMBRE_MEDICO",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n            " + _vm._s(_vm._f("capitalize")(item.NOMBRE_MEDICO)) + "\n        ")];
+        return [_vm._v("\n                    " + _vm._s(_vm._f("capitalize")(item.NOMBRE_MEDICO)) + "\n                ")];
       }
     }, {
       key: "item.FECHA_PROGR",
       fn: function fn(_ref2) {
         var item = _ref2.item;
-        return [_vm._v("\n            " + _vm._s(_vm.$moment(item.FECHA_PROGR).format("DD/MM/YYYY")) + "\n        ")];
+        return [_vm._v("\n                    " + _vm._s(_vm.$moment(item.FECHA_PROGR).format("DD/MM/YYYY")) + "\n                ")];
       }
     }], null, true)
-  })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
-    staticStyle: {
-      width: "180px"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       items: [10, 25, 50, 100],
-      label: "Registros por pagina",
+      label: "Ítems por página",
       "hide-details": "auto"
     },
     on: {
@@ -339972,11 +340149,16 @@ var render = function render() {
       },
       expression: "itemsPerPage"
     }
-  })], 1), _vm._v(" "), _c("v-pagination", {
-    staticClass: "mx-auto",
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
+  }, [_c("v-pagination", {
     attrs: {
       length: _vm.pageCount,
-      "total-visible": "10"
+      "total-visible": "7"
     },
     on: {
       input: function input($event) {
@@ -339990,7 +340172,7 @@ var render = function render() {
       },
       expression: "page"
     }
-  })], 1)], 1);
+  })], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -365677,12 +365859,14 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
+  return _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
   }, [_c("v-data-table", {
-    staticClass: "elevation-1",
+    staticClass: "elevation-2 rounded",
     attrs: {
       dense: "",
       headers: _vm.headerComputed,
@@ -365712,22 +365896,23 @@ var render = function render() {
         }
       };
     })], null, true)
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col-md-2"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
+    }
   }, [_c("v-select", {
-    staticStyle: {
-      width: "8rem !important"
-    },
     attrs: {
       items: [{
-        text: 6,
-        value: 6
+        text: 5,
+        value: 5
       }, {
-        text: 9,
-        value: 9
+        text: 10,
+        value: 10
       }, {
-        text: 15,
-        value: 15
+        text: 20,
+        value: 20
       }, {
         text: "Todos",
         value: -1
@@ -365736,7 +365921,7 @@ var render = function render() {
       dense: "",
       "hide-details": "",
       disabled: _vm.loading_submit,
-      label: "Items por pagina"
+      label: "Items por página"
     },
     on: {
       change: _vm.handlePageSizeChange
@@ -365748,8 +365933,12 @@ var render = function render() {
       },
       expression: "pagination.per_page"
     }
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col-md-10"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
   }, [_c("v-pagination", {
     attrs: {
       disabled: _vm.loading_submit,
@@ -365767,7 +365956,7 @@ var render = function render() {
       },
       expression: "pagination.current_page"
     }
-  })], 1)]);
+  })], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -366066,7 +366255,7 @@ var render = function render() {
     on: {
       click: _vm.clickSeeMore
     }
-  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.see_more ? "+ Ver filtros" : "- Ocultar") + "\n                ")])])]], 2), _vm._v(" "), [_vm._t("downloads", function () {
+  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.see_more ? "+ Filtros" : "- Filtros") + "\n                ")])])]], 2), _vm._v(" "), [_vm._t("downloads", function () {
     return [[_vm.pdf ? _c("v-btn", {
       attrs: {
         color: "error",
@@ -366082,7 +366271,7 @@ var render = function render() {
       attrs: {
         left: ""
       }
-    }, [_vm._v(" mdi-file-document ")]), _vm._v("Exportar PDF\n                ")], 1) : _vm._e(), _vm._v(" "), _vm.excel ? _c("v-btn", {
+    }, [_vm._v(" mdi-file-pdf-box ")]), _vm._v("Exportar\n                ")], 1) : _vm._e(), _vm._v(" "), _vm.excel ? _c("v-btn", {
       attrs: {
         color: "#107D42",
         dark: "",
@@ -366099,14 +366288,18 @@ var render = function render() {
       attrs: {
         left: ""
       }
-    }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n                ")], 1) : _vm._e()]];
+    }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar\n                ")], 1) : _vm._e()]];
   })]], 2)], 1), _vm._v(" "), !_vm.see_more ? _c("div", {
     staticClass: "row"
   }, [_vm._t("filters", null, {
     meta: _vm.meta
   }), _vm._v(" "), _vm.dateFilters ? [_vm._t("datefilters", function () {
-    return [_c("div", {
-      staticClass: "col-md-3 col-lg-2"
+    return [_c("v-col", {
+      attrs: {
+        cols: "12",
+        sm: "5",
+        md: "4"
+      }
     }, [_c("v-select", {
       attrs: {
         items: _vm.periods,
@@ -366127,9 +366320,9 @@ var render = function render() {
       }
     })], 1), _vm._v(" "), _vm.form.period === "month" || _vm.form.period === "between_months" ? [_c("v-col", {
       attrs: {
-        cols: "12",
+        cols: "10",
         md: "4",
-        lg: "2"
+        sm: "5"
       }
     }, [_c("v-text-field", {
       attrs: {
@@ -366157,9 +366350,9 @@ var render = function render() {
       }
     })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_months" ? [_c("v-col", {
       attrs: {
-        cols: "12",
+        cols: "10",
         md: "4",
-        lg: "2"
+        sm: "6"
       }
     }, [_c("v-text-field", {
       attrs: {
@@ -366180,9 +366373,9 @@ var render = function render() {
       }
     })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "date" || _vm.form.period === "between_dates" ? [_c("v-col", {
       attrs: {
-        cols: "12",
+        cols: "10",
         md: "4",
-        lg: "2"
+        sm: "5"
       }
     }, [_c("v-text-field", {
       attrs: {
@@ -366210,9 +366403,9 @@ var render = function render() {
       }
     })], 1)] : _vm._e(), _vm._v(" "), _vm.form.period === "between_dates" ? [_c("v-col", {
       attrs: {
-        cols: "12",
+        cols: "10",
         md: "4",
-        lg: "2"
+        sm: "6"
       }
     }, [_c("v-text-field", {
       attrs: {
@@ -366235,15 +366428,15 @@ var render = function render() {
     })], 1)] : _vm._e()];
   })] : _vm._e(), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "4",
-      lg: "2"
+      cols: "2",
+      md: "2",
+      sm: "2"
     }
   }, [_c("v-btn", {
     attrs: {
       color: "primary",
       fab: "",
-      "x-small": "",
+      small: "",
       title: "BUSCAR",
       loading: _vm.loading_submit
     },
@@ -372990,13 +373183,32 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
-  }, [_c("h3", [_vm._v("Reportes de caja")]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("v-tabs", [_c("v-tab", [_vm._v("REPORTE POR CAJERO")]), _vm._v(" "), _c("v-tab", [_vm._v("REPORTE POR CAJA")]), _vm._v(" "), _c("v-tab-item", [_c("reporte-cajero")], 1), _vm._v(" "), _c("v-tab-item", [_c("reporte-caja")], 1)], 1)], 1)])]);
+  return _c("v-card", [_c("v-card-title", {
+    staticClass: "d-flex py-3"
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-text-box-search")]), _vm._v(" "), _c("b", {
+    staticClass: "mt-1"
+  }, [_vm._v("Reportes de Caja Diario")])], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-tabs", {
+    staticClass: "mb-0",
+    attrs: {
+      dense: "",
+      "background-color": "#0c3d5b",
+      dark: "",
+      "align-tabs": "center"
+    },
+    model: {
+      value: _vm.tab,
+      callback: function callback($$v) {
+        _vm.tab = $$v;
+      },
+      expression: "tab"
+    }
+  }, [_c("v-tab", [_vm._v("REPORTE POR CAJERO")]), _vm._v(" "), _c("v-tab", [_vm._v("REPORTE POR CAJA")]), _vm._v(" "), _c("v-tab-item", [_c("reporte-cajero")], 1), _vm._v(" "), _c("v-tab-item", [_c("reporte-caja")], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -373018,13 +373230,11 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
-  }, [_c("h3", [_vm._v("Reporte diario por caja")]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("form", {
+  return _c("v-card", [_c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("form", {
     on: {
       submit: function submit($event) {
         $event.preventDefault();
@@ -373038,13 +373248,15 @@ var render = function render() {
     }
   }, [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
       type: "date",
-      label: "SELECCIONES FECHA DE APERTURA DE CAJA",
+      label: "Fecha de Apertura de Caja",
       dense: "",
+      clearable: "",
       "hidden-details": "",
       outlined: ""
     },
@@ -373057,17 +373269,19 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6"
     }
   }, [_c("v-autocomplete", {
     attrs: {
       items: _vm.cajas,
-      label: "SELECCIONE CAJA",
+      label: "Seelccione Caja",
       "item-text": "Descripcion",
       "item-value": "IdCaja",
       dense: "",
       "hidden-details": "",
-      outlined: ""
+      outlined: "",
+      clearable: ""
     },
     model: {
       value: _vm.cajaSelected,
@@ -373081,22 +373295,52 @@ var render = function render() {
     attrs: {
       type: "submit"
     }
-  }, [_vm._v("\n                    Generar reporte\n                ")])], 1)])]), _vm._v(" "), _c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
+  }, [_vm._v("\n                        Generar reporte\n                    ")])], 1)]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
   }, [_c("h5", [_vm._v("Resultados de búsqueda")]), _vm._v(" "), _c("div", {
     staticClass: "table-responsive"
   }, [_c("table", {
     staticClass: "table table-hover table-striped table-sm"
-  }, [_vm._m(0), _vm._v(" "), _c("tbody", [_vm.reportes === null ? _c("tr", [_c("th", {
+  }, [_c("thead", {
+    staticStyle: {
+      "background-color": "#0c3d5b",
+      color: "white"
+    }
+  }, [_c("tr", [_c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("ID")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("Caja")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("Usuario")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("F. Apertura")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("F. Cierre")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("-")])])]), _vm._v(" "), _c("tbody", [_vm.reportes === null ? _c("tr", [_c("th", {
+    staticClass: "text-center",
     attrs: {
       colspan: "6"
     }
   }, [_vm._v("Sin resultados para búsqueda.")])]) : _vm._l(_vm.reportes, function (reporte, i) {
     return _c("tr", {
       key: i
-    }, [_c("td", [_vm._v(_vm._s(reporte.id))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(reporte.caja))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(reporte.usuario))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(reporte.faper))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(reporte.fcierre))]), _vm._v(" "), _c("td", [_c("a", {
+    }, [_c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.id))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.caja))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.usuario))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.faper))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.fcierre))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_c("a", {
       staticClass: "btn btn-primary btn-sm text-white",
       attrs: {
         href: "/caja/reporte_diario_caja/".concat(_vm.cajaSelected, "/").concat(_vm.txtFecha),
@@ -373105,13 +373349,9 @@ var render = function render() {
     }, [_c("i", {
       staticClass: "fa fa-file-pdf error"
     })])])]);
-  })], 2)])])])])]);
+  })], 2)])])])], 1)], 1)], 1);
 };
-var staticRenderFns = [function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("thead", [_c("tr", [_c("th", [_vm._v("ID")]), _vm._v(" "), _c("th", [_vm._v("CAJA")]), _vm._v(" "), _c("th", [_vm._v("USUARIO")]), _vm._v(" "), _c("th", [_vm._v("F. APERTURA")]), _vm._v(" "), _c("th", [_vm._v("F. CIERRE")]), _vm._v(" "), _c("th", [_vm._v("-")])])]);
-}];
+var staticRenderFns = [];
 render._withStripped = true;
 
 
@@ -373131,13 +373371,11 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", {
-    staticClass: "container"
-  }, [_c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
-  }, [_c("h3", [_vm._v("Reporte diario de por cajero")]), _vm._v(" "), _c("hr"), _vm._v(" "), _c("form", {
+  return _c("v-card", [_c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("form", {
     on: {
       submit: function submit($event) {
         $event.preventDefault();
@@ -373151,13 +373389,15 @@ var render = function render() {
     }
   }, [_c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
       type: "date",
-      label: "SELECCIONES FECHA DE APERTURA DE CAJA",
+      label: "Fecha de Apertura de Caja",
       dense: "",
+      clearable: "",
       "hidden-details": "",
       outlined: ""
     },
@@ -373170,13 +373410,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6"
     }
   }, [_c("v-autocomplete", {
     attrs: {
       items: _vm.cajeros,
-      label: "SELECCIONE CAJERO",
+      label: "Seleccione Cajero",
       dense: "",
+      clearable: "",
       "hidden-details": "",
       outlined: ""
     },
@@ -373192,22 +373434,56 @@ var render = function render() {
     attrs: {
       type: "submit"
     }
-  }, [_vm._v("\n                    Buscar cajas aperturadas\n                ")])], 1)])]), _vm._v(" "), _c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
+  }, [_c("v-icon", {
+    attrs: {
+      color: "white"
+    }
+  }, [_vm._v("mdi-magnify")]), _vm._v(" Buscar cajas aperturadas\n                ")], 1)], 1)]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
   }, [_c("h5", [_vm._v("Resultados de búsqueda")]), _vm._v(" "), _c("div", {
     staticClass: "table-responsive"
   }, [_c("table", {
     staticClass: "table table-hover table-striped table-sm"
-  }, [_vm._m(0), _vm._v(" "), _c("tbody", [_vm.reportes === null ? _c("tr", [_c("th", {
+  }, [_c("thead", {
+    staticStyle: {
+      "background-color": "#0c3d5b",
+      color: "white"
+    }
+  }, [_c("tr", [_c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("ID")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("Caja")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("Usuario")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("F. Apertura")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("F. Cierre")]), _vm._v(" "), _c("th", {
+    staticClass: "text-center"
+  }, [_vm._v("-")])])]), _vm._v(" "), _c("tbody", [_vm.reportes === null ? _c("tr", [_c("th", {
+    staticClass: "text-center",
     attrs: {
       colspan: "7"
     }
   }, [_vm._v("Sin resultados para búsqueda.")])]) : _vm._l(_vm.reportes, function (reporte, i) {
     return _c("tr", {
       key: i
-    }, [_c("td", [_vm._v(_vm._s(reporte.id))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(reporte.caja))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(reporte.usuario))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(reporte.faper))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(reporte.fcierre))]), _vm._v(" "), _c("td", [_c("a", {
+    }, [_c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.id))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.caja))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.usuario))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.faper))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_vm._v(_vm._s(reporte.fcierre))]), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    }, [_c("a", {
       staticClass: "btn btn-primary btn-sm text-white",
       attrs: {
         href: "/caja/reporte_diario_cajero/".concat(reporte.id, "/a4"),
@@ -373224,13 +373500,9 @@ var render = function render() {
     }, [_c("i", {
       staticClass: "fas fa-receipt"
     })])])]);
-  })], 2)])])])])]);
+  })], 2)])])])], 1)], 1)], 1);
 };
-var staticRenderFns = [function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("thead", [_c("tr", [_c("th", [_vm._v("ID")]), _vm._v(" "), _c("th", [_vm._v("CAJA")]), _vm._v(" "), _c("th", [_vm._v("USUARIO")]), _vm._v(" "), _c("th", [_vm._v("F. APERTURA")]), _vm._v(" "), _c("th", [_vm._v("F. CIERRE")]), _vm._v(" "), _c("th", [_vm._v("-")])])]);
-}];
+var staticRenderFns = [];
 render._withStripped = true;
 
 
@@ -373648,12 +373920,14 @@ var render = function render() {
       key: "filters",
       fn: function fn(_ref) {
         var meta = _ref.meta;
-        return [_c("div", {
-          staticClass: "col-md-1 col-lg-1",
+        return [_c("v-col", {
           staticStyle: {
-            "font-size": "13px",
-            "white-space": "nowrap",
-            "margin-left": "7px"
+            "font-size": "14px"
+          },
+          attrs: {
+            cols: "4",
+            sm: "4",
+            md: "2"
           }
         }, [_c("input", {
           directives: [{
@@ -373686,12 +373960,14 @@ var render = function render() {
               }
             }
           }
-        }), _vm._v(" TODOS\n        ")]), _vm._v(" "), _c("div", {
-          staticClass: "col-md-1 col-lg-1",
+        }), _vm._v(" TODOS\n        ")]), _vm._v(" "), _c("v-col", {
           staticStyle: {
-            "font-size": "13px",
-            "white-space": "nowrap",
-            "margin-left": "7px"
+            "font-size": "14px"
+          },
+          attrs: {
+            cols: "4",
+            sm: "4",
+            md: "2"
           }
         }, [_c("input", {
           directives: [{
@@ -373724,12 +374000,14 @@ var render = function render() {
               }
             }
           }
-        }), _vm._v("\n         VENCIDOS\n       ")]), _vm._v(" "), _c("div", {
-          staticClass: "col-md-1 col-lg-1",
+        }), _vm._v("\n         VENCIDOS\n        ")]), _vm._v(" "), _c("v-col", {
           staticStyle: {
-            "font-size": "13px",
-            "white-space": "nowrap",
-            "margin-left": "7px"
+            "font-size": "14px"
+          },
+          attrs: {
+            cols: "4",
+            sm: "4",
+            md: "8"
           }
         }, [_c("input", {
           directives: [{
@@ -373762,10 +374040,12 @@ var render = function render() {
               }
             }
           }
-        }), _vm._v("\n         SIN/DEVOLUCIÓN\n       ")]), _vm._v(" "), _c("div", {
-          staticClass: "col-md-7 col-lg-7"
-        }), _vm._v(" "), _c("div", {
-          staticClass: "col-md-3 col-lg-3"
+        }), _vm._v("\n         SIN/DEVOLUCIÓN\n       ")]), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            sm: "6",
+            md: "4"
+          }
         }, [_c("v-autocomplete", {
           staticClass: "search-field-spacing",
           attrs: {
@@ -373790,33 +374070,12 @@ var render = function render() {
             },
             expression: "filters.departamentoId"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-3 col-lg-3"
-        }, [_c("v-autocomplete", {
-          staticClass: "search-field-spacing",
+        })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            items: _vm.serviciosDestino,
-            dense: "",
-            outlined: "",
-            "hide-details": "",
-            clearable: "",
-            label: "Servicios Destino",
-            multiple: ""
-          },
-          on: {
-            change: function change($event) {
-              return _vm.$refs.seleccionfiltersref.getRecordsByFilter(true);
-            }
-          },
-          model: {
-            value: _vm.servDestSelected,
-            callback: function callback($$v) {
-              _vm.servDestSelected = $$v;
-            },
-            expression: "servDestSelected"
+            cols: "12",
+            sm: "6",
+            md: "4"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-3 col-lg-3"
         }, [_c("v-autocomplete", {
           staticClass: "search-field-spacing",
           attrs: {
@@ -373841,8 +374100,41 @@ var render = function render() {
             },
             expression: "empleadosSelected"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-3 col-lg-3"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            sm: "12",
+            md: "4"
+          }
+        }, [_c("v-autocomplete", {
+          staticClass: "search-field-spacing",
+          attrs: {
+            items: _vm.serviciosDestino,
+            dense: "",
+            outlined: "",
+            "hide-details": "",
+            clearable: "",
+            label: "Consultorio Destino",
+            multiple: ""
+          },
+          on: {
+            change: function change($event) {
+              return _vm.$refs.seleccionfiltersref.getRecordsByFilter(true);
+            }
+          },
+          model: {
+            value: _vm.servDestSelected,
+            callback: function callback($$v) {
+              _vm.servDestSelected = $$v;
+            },
+            expression: "servDestSelected"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            sm: "4",
+            md: "4"
+          }
         }, [_c("v-text-field", {
           staticClass: "search-field-spacing",
           attrs: {
@@ -373865,8 +374157,12 @@ var render = function render() {
             },
             expression: "filters.observaciones"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-3 col-lg-3"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            sm: "8",
+            md: "4"
+          }
         }, [_c("v-text-field", {
           staticClass: "input-prepend",
           attrs: {
@@ -373874,7 +374170,7 @@ var render = function render() {
             outlined: "",
             type: "search",
             clearable: "",
-            placeholder: "Buscar filtro",
+            label: "Buscar filtro",
             "hide-details": "auto",
             error: _vm.form.errors.has("BuscarTexto"),
             "error-messages": _vm.form.errors.get("BuscarTexto")
@@ -373944,7 +374240,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n      ")], 1)], 1)];
+        }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n              ")], 1)], 1)];
       },
       proxy: true
     }])
@@ -374147,9 +374443,7 @@ var render = function render() {
             fn: function fn() {
               return [_c("v-select", {
                 staticStyle: {
-                  "min-width": "200px",
-                  height: "40px",
-                  "margin-bottom": "16px",
+                  "min-width": "150px",
                   transform: "translateY(-8px)"
                 },
                 attrs: {
@@ -374186,8 +374480,8 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "6",
+            md: "4"
           }
         }, [_c("v-autocomplete", {
           attrs: {
@@ -374219,8 +374513,8 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "6",
+            md: "4"
           }
         }, [_c("v-autocomplete", {
           attrs: {
@@ -374285,8 +374579,8 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "6",
+            md: "4"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -374315,8 +374609,8 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "6",
+            md: "4"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -374345,8 +374639,8 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "6",
+            md: "4"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -374375,8 +374669,8 @@ var render = function render() {
           }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "12",
-            md: "2"
+            cols: "4",
+            md: "4"
           }
         }, [_c("v-text-field", {
           attrs: {
@@ -374429,7 +374723,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v("\n                            mdi-file-document ")]), _vm._v("Exportar PDF")], 1), _vm._v(" "), _c("v-btn", {
+        }, [_vm._v("mdi-file-pdf-box ")]), _vm._v("Exportar PDF\n                    ")], 1), _vm._v(" "), _c("v-btn", {
           staticClass: "mr-2",
           attrs: {
             color: "#107D42",
@@ -374447,7 +374741,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n              ")], 1), _vm._v(" "), _c("v-btn", {
+        }, [_vm._v(" mdi-microsoft-excel ")]), _vm._v("Exportar Excel\n                    ")], 1), _vm._v(" "), _vm.$vuetify.breakpoint.mdAndUp ? _c("v-btn", {
           attrs: {
             color: "warning",
             loading: _vm.loading_submit,
@@ -374464,41 +374758,65 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v(" mdi-microsoft-excel\n                        ")]), _vm._v("Exportar Excel (TEC.\n                        ENFERMERIA)\n                    ")], 1)], 1)];
+        }, [_vm._v("mdi-microsoft-excel")]), _vm._v("Exportar Excel (TEC. ENFERMERIA)\n                    ")], 1) : _vm._e()], 1), _vm._v(" "), _vm.$vuetify.breakpoint.smAndDown ? _c("div", {
+          staticClass: "d-flex justify-center mt-2"
+        }, [_c("v-btn", {
+          attrs: {
+            color: "warning",
+            loading: _vm.loading_submit,
+            dark: "",
+            small: ""
+          },
+          on: {
+            click: function click($event) {
+              $event.preventDefault();
+              return _vm.clickDownload("excel-tec-enfermeria");
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            left: ""
+          }
+        }, [_vm._v("mdi-microsoft-excel")]), _vm._v("Exportar Excel (TEC. ENFERMERIA)\n                    ")], 1)], 1) : _vm._e()];
       },
       proxy: true
     }])
-  })], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "py-1"
+  })], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
   }, [_c("v-data-table", {
+    staticClass: "elevation-2 rounded",
     attrs: {
       headers: _vm.headers,
       items: _vm.records,
       loading: _vm.loading,
       "disable-sort": "",
       "disable-filtering": "",
+      dense: "",
       "hide-default-footer": "",
       "items-per-page": _vm.itemsPerPage,
-      "mobile-breakpoint": "0",
       density: "compact"
     },
     scopedSlots: _vm._u([{
       key: "item.ApellidoPaterno",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n                " + _vm._s(item.ApellidoPaterno + " " + item.ApellidoMaterno + " " + item.PrimerNombre) + "\n            ")];
+        return [_vm._v("\n                        " + _vm._s(item.ApellidoPaterno + " " + item.ApellidoMaterno + " " + item.PrimerNombre) + "\n                    ")];
       }
     }], null, true)
-  })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {
-    staticStyle: {
-      width: "180px"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2",
+      md: "2"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       items: [10, 25, 50, 100],
-      label: "Registros por pagina",
+      label: "Ítems por página",
       "hide-details": "auto"
     },
     on: {
@@ -374513,11 +374831,16 @@ var render = function render() {
       },
       expression: "itemsPerPage"
     }
-  })], 1), _vm._v(" "), _c("v-pagination", {
-    staticClass: "mx-auto",
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
+  }, [_c("v-pagination", {
     attrs: {
       length: _vm.pageCount,
-      "total-visible": "10"
+      "total-visible": "6"
     },
     on: {
       input: function input($event) {
@@ -374531,7 +374854,7 @@ var render = function render() {
       },
       expression: "page"
     }
-  })], 1), _vm._v(" "), _c("v-dialog", {
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-dialog", {
     attrs: {
       "max-width": "500"
     },
@@ -410462,7 +410785,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.font-custom {\r\n    font-size: 15px !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.font-custom {\n    font-size: 15px !important;\n}\n", ""]);
 
 // exports
 
@@ -410785,7 +411108,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.input-prepend[data-v-59434dee] .v-input__prepend-outer {\n    margin-top: 0px !important;\n}\n.small-checkbox-label[data-v-59434dee] {\n  font-size: 2rem; /* Cambia el tamaño según sea necesario */\n  margin-left: 5px; /* Espacio entre checkbox y texto */\n}\n.search-field-spacing[data-v-59434dee] {\n  margin-bottom: 16px; /* O ajusta según tus necesidades */\n}\n\n", ""]);
+exports.push([module.i, "\n.input-prepend[data-v-59434dee] .v-input__prepend-outer {\n    margin-top: 0px !important;\n}\n.small-checkbox-label[data-v-59434dee] {\n  font-size: 2rem; /* Cambia el tamaño según sea necesario */\n  margin-left: 5px; /* Espacio entre checkbox y texto */\n}\n/* .search-field-spacing {\n  margin-bottom: 16px; /* O ajusta según tus necesidades\n} */\n\n", ""]);
 
 // exports
 

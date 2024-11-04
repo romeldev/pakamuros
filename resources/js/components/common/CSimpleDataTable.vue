@@ -1,28 +1,28 @@
 <template>
-    <div class="row">
-        <div class="col-12">
+    <v-row>
+        <v-col cols="12" sm="12" md="12" >
             <v-data-table dense :headers="headerComputed" :items="records" :loading="loading_submit"
                 loading-text="Cargando..." @click:row="$emit('click:row', $event)" @dblclick:row="dblclick"
-                class="elevation-1" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true">
+                class="elevation-2 rounded" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item }">
                     <slot :name="head.value" :item="item">{{ item[head.value] }}</slot>
                 </template>
             </v-data-table>
-        </div>
-        <div class="col-md-2">
+        </v-col>
+        <v-col cols="12" sm="2" md="2">
             <v-select v-model="pagination.per_page" :items="[
-                { text: 6, value: 6 },
-                { text: 9, value: 9 },
-                { text: 15, value: 15 },
+                { text: 5, value: 5 },
+                { text: 10, value: 10 },
+                { text: 20, value: 20 },
                 { text: 'Todos', value: -1 },
-            ]" outlined dense hide-details :disabled="loading_submit" style="width: 8rem !important"
-                label="Items por pagina" @change="handlePageSizeChange"></v-select>
-        </div>
-        <div class="col-md-10">
+            ]" outlined dense hide-details :disabled="loading_submit"
+                label="Items por página" @change="handlePageSizeChange"></v-select>
+        </v-col>
+        <v-col cols="12" sm="10" md="10">
             <v-pagination :disabled="loading_submit" @current-change="getRecords" @input="handlePageChange"
                 v-model="pagination.current_page" :length="pagination.last_page" total-visible="7"></v-pagination>
-        </div>
-    </div>
+        </v-col>
+    </v-row>
 </template>
 <style>
 .font-custom {
@@ -52,7 +52,7 @@ export default {
         return {
             loading_submit: false,
             records: [],
-            pagination: { per_page: 15 },
+            pagination: { per_page: 10 },
         };
     },
     computed: {
