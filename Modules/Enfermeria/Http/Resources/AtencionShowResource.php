@@ -114,7 +114,7 @@ class AtencionShowResource extends JsonResource
             ],
 
             'EmerHosp' => $emerHosp ? [
-                'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
+                $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
                 //'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
                 //'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
             ] : null
