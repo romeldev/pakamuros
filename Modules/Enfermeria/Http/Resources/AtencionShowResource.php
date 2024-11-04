@@ -113,11 +113,11 @@ class AtencionShowResource extends JsonResource
                 'IdEstancia' => $this->EstanciaActual->IdEstanciaHospitalaria,
             ],
 
-            'EmerHosp' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']) ?? null /*$emerHosp ? [
+            'EmerHosp' => $emerHosp ? [
                 'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
-                'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
-                'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
-            ] : null*/
+                //'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
+                //'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+            ] : null
         ];
     }
 }
