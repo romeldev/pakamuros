@@ -155,7 +155,8 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
