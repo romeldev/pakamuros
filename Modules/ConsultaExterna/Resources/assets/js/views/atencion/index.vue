@@ -1,5 +1,5 @@
 <template>
-    <Panel />
+    <Panel class="mt-2" />
 </template>
 
 <script>

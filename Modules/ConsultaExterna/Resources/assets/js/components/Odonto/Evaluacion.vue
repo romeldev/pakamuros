@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-row dense no-gutters class="m-2">
-            <v-col cols="12" sm="12" md="6">
+            <v-col cols="6">
                 <v-row dense justify="space-between">
                     <v-col cols="12">
                         <v-row dense no-gutters>
@@ -32,25 +32,25 @@
                     </v-col>
                 </v-row>
             </v-col>
-            <v-col cols="12" sm="12" md="6">
+            <v-col cols="6">
                 <v-row dense>
                     <v-col cols="2">
-                        <v-text-field dense outlined label="Cariados" v-model="form.Cariados" hide-details="auto" clearable
+                        <v-text-field dense outlined label="Cariados" v-model="form.Cariados" hide-details="auto"
                             :error-messages="form.errors.get('Cariados')" :readonly="readonly">
                         </v-text-field>
                     </v-col>
                     <v-col cols="2">
-                        <v-text-field dense outlined label="Perdidos" v-model="form.Perdidos" hide-details="auto" clearable
+                        <v-text-field dense outlined label="Perdidos" v-model="form.Perdidos" hide-details="auto"
                             :error-messages="form.errors.get('Perdidos')" :readonly="readonly">
                         </v-text-field>
                     </v-col>
                     <v-col cols="2">
-                        <v-text-field dense outlined label="Por extraer" v-model="form.Extraer" hide-details="auto" clearable
+                        <v-text-field dense outlined label="Por extraer" v-model="form.Extraer" hide-details="auto"
                             :error-messages="form.errors.get('Extraer')" :readonly="readonly">
                         </v-text-field>
                     </v-col>
                     <v-col cols="2">
-                        <v-text-field dense outlined label="Obturados" v-model="form.Obturados" hide-details="auto" clearable
+                        <v-text-field dense outlined label="Obturados" v-model="form.Obturados" hide-details="auto"
                             :error-messages="form.errors.get('Obturados')" :readonly="readonly">
                         </v-text-field>
                     </v-col>
@@ -60,37 +60,37 @@
                         </v-text-field>
                     </v-col> -->
                     <v-col cols="4">
-                        <v-select label="Tipo Oclusión" hide-details="auto" dense outlined :readonly="readonly" clearable
+                        <v-select label="Tipo Oclusión" hide-details="auto" dense outlined :readonly="readonly"
                             v-model="form.OclusionId" :items="meta['oclusiones'] || []" :loading="form.busy"
                             :error-messages="form.errors.get('OclusionId')">
                         </v-select>
                     </v-col>
                     <v-col cols="6">
-                        <v-select label="Experiencia de caries" hide-details="auto" dense outlined :readonly="readonly" clearable
+                        <v-select label="Experiencia de caries" hide-details="auto" dense outlined :readonly="readonly"
                             v-model="form.ExpCariesId" :items="meta['experienciasCaries'] || []" :loading="form.busy"
                             :error-messages="form.errors.get('ExpCariesId')">
                         </v-select>
                     </v-col>
                     <v-col cols="6">
-                        <v-select label="Consumo de azúcares" hide-details="auto" dense outlined clearable
+                        <v-select label="Consumo de azúcares" hide-details="auto" dense outlined
                             v-model="form.ConsAzucarId" :readonly="readonly" :items="meta['consumosAzucar'] || []"
                             :loading="form.busy" :error-messages="form.errors.get('ConsAzucarId')">
                         </v-select>
                     </v-col>
                     <v-col cols="6">
-                        <v-select label="Estado de Higiene(IHO-s)" hide-details="auto" dense outlined clearable
+                        <v-select label="Estado de Higiene(IHO-s)" hide-details="auto" dense outlined
                             :readonly="readonly" v-model="form.EstadoHigieneId" :items="meta['estadosHigiene'] || []"
                             :loading="form.busy" :error-messages="form.errors.get('EstadoHigieneId')">
                         </v-select>
                     </v-col>
                     <v-col cols="6">
-                        <v-select label="Riesgo de Caries" hide-details="auto" dense outlined clearable
+                        <v-select label="Riesgo de Caries" hide-details="auto" dense outlined
                             v-model="form.NivelRiesgoId" :readonly="readonly" :items="meta['riesgosCaries'] || []"
                             :loading="form.busy" :error-messages="form.errors.get('NivelRiesgoId')">
                         </v-select>
                     </v-col>
                     <v-col cols="12">
-                        <v-textarea dense outlined label="Observaciones" v-model="form.Observaciones" clearable
+                        <v-textarea dense outlined label="Observaciones" v-model="form.Observaciones"
                             hide-details="auto" :error-messages="form.errors.get('Observaciones')" :readonly="readonly"
                             rows="2">
                         </v-textarea>

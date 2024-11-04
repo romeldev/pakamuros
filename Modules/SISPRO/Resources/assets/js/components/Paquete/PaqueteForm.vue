@@ -2,18 +2,17 @@
     <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon left v-if="icon">{{ icon }}</v-icon>
+                <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- PaqueteAuto -->
-                    <v-col cols="3" sm="2">
+                    <v-col cols="12" sm="2">
                         <v-switch dense outlined inset
                             class="mt-0"
                             label="Auto"
@@ -25,11 +24,11 @@
                     </v-col>
 
                     <!-- IdPeriodo -->
-                    <v-col cols="9" sm="4">
+                    <v-col cols="12" sm="4">
                         <v-select dense outlined
                             :items="meta.periodos"
                             item-value="IdPeriodo"
-                            label="Periodo" clearable
+                            label="Periodo"
                             v-model="form.IdPeriodo"
                             hide-details="auto"
                             :error="form.errors.has('IdPeriodo')"
@@ -70,7 +69,7 @@
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             label="Correlativo"
-                            placeholder="00000" clearable
+                            placeholder="00000"
                             v-model="form.Correlativo"
                             hide-details="auto"
                             :error="form.errors.has('Correlativo')"
@@ -85,7 +84,7 @@
                         <v-row>
                             <!-- Filtro Desde -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined clearable
+                                <v-text-field dense outlined
                                     type="datetime-local"
                                     label="Desde"
                                     v-model="filtro.FechaInicio"
@@ -97,7 +96,7 @@
                             </v-col>
                             <!-- Filtro Hasta -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense outlined clearable
+                                <v-text-field dense outlined
                                     type="datetime-local"
                                     label="Hasta"
                                     v-model="filtro.FechaFin"
@@ -105,12 +104,12 @@
                                     :error="filtro.errors.has('FechaFin')"
                                     :error-messages="filtro.errors.get('FechaFin')"
                                     @keyup.enter="getFuas()"
-
+        
                                     append-outer-icon="mdi-magnify"
                                     @click:append-outer="getFuas()"
                                 ></v-text-field>
                             </v-col>
-
+        
                             <!-- Fuas -->
                             <v-col cols="12">
                                 <v-card outlined>
@@ -119,6 +118,8 @@
                                         :items="fuas"
                                         disable-sort
                                         disable-filtering
+                                        disable-pagination
+                                        hide-default-footer
                                         :loading="loadingFuas"
                                         item-key="IdFua"
                                         show-select
@@ -127,7 +128,7 @@
                                         <template v-slot:[`item.FechaAtencion`]="{ item }" >
                                             {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
                                         </template>
-
+        
                                         <template v-slot:[`item.Estado`]="{ item }" >
                                             <v-chip x-small dark
                                                 :color="`#${item.Estado.Color}`"
@@ -135,7 +136,7 @@
                                         </template>
                                         <template v-slot:[`item.actions`]="{ item }" >
                                             <v-btn small icon @click="$refs.FuaForm.open({ action: 'show', item })">
-                                                <v-icon color="success">mdi-eye</v-icon>
+                                                <v-icon>mdi-eye</v-icon>
                                             </v-btn>
                                         </template>
                                     </v-data-table>
@@ -146,10 +147,10 @@
                                 ></error-message>
                             </v-col>
 
-
+                            
                         </v-row>
                     </v-col>
-
+                    
                     <!-- FuasManuales -->
                     <v-col cols="12" v-else>
                         <v-textarea dense outlined
@@ -160,13 +161,13 @@
                             :error="form.errors.has('FuasManuales')"
                             :error-messages="form.errors.get('FuasManuales')"
                         ></v-textarea>
-
+                     
                     </v-col>
 
                     <!-- Nota -->
                     <v-col cols="12">
                         <v-textarea dense outlined  rows="1"
-                            label="Nota" clearable
+                            label="Nota"
                             v-model="form.Nota"
                             hide-details="auto"
                             :error="form.errors.has('Nota')"
@@ -201,7 +202,7 @@
                     :loading="saving"
                     v-if="action === 'create'"
                     :disabled="loading"
-                >Crear</v-btn>
+                >Guardar</v-btn>
             </v-card-actions>
         </v-card>
 
@@ -264,7 +265,7 @@ export default {
                 { text: 'SERVICIO', value: 'Servicio' },
                 { text: 'PERIODO', value: 'Periodo' },
                 { text: 'ESTADO', value: 'Estado' },
-                { text: 'OPCIONES', value: 'actions', align: 'center' },
+                { text: 'OPCIONES', value: 'actions' },
             ],
         }
     },
@@ -299,7 +300,7 @@ export default {
             if(this.CodigoEstablecimiento && this.form.Anio && this.form.Mes){
 
                 //completar con ceros a la izquierda a "CodigoEstablecimiento" hasta tener 8 digitos
-                const codigoEstablecimiento = this.CodigoEstablecimiento.padStart(8, '0')
+                const codigoEstablecimiento = this.CodigoEstablecimiento.padStart(8, '0') 
 
 
                 return `${codigoEstablecimiento}-${this.form.Anio}-${this.form.Mes}`

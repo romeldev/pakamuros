@@ -5,20 +5,19 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="12" md="6">
+                    <v-col cols="12" sm="6">
                         <v-row>
                             <!-- Fecha -->
-                            <v-col cols="12" sm="6" md="12">
+                            <v-col cols="12">
                                 <v-text-field dense outlined
                                     type="datetime-local"
-                                    label="Fecha" clearable
+                                    label="Fecha"
                                     v-model="form.Fecha"
                                     hide-details="auto"
                                     :error="form.errors.has('Fecha')"
@@ -27,8 +26,8 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- IdTerapia -->
-                            <v-col cols="12" sm="6" md="12">
-                                <v-select dense outlined clearable
+                            <v-col cols="12">
+                                <v-select dense outlined
                                     :items="meta.terapias"
                                     item-value="IdTerapia"
                                     item-text="Descripcion"
@@ -42,9 +41,9 @@
                                 ></v-select>
                             </v-col>
                             <!-- Frecuencia -->
-                            <v-col cols="6" md="12">
+                            <v-col cols="12">
                                 <v-text-field dense outlined
-                                    label="Frecuencia" clearable
+                                    label="Frecuencia"
                                     v-model="form.Frecuencia"
                                     hide-details="auto"
                                     :error="form.errors.has('Frecuencia')"
@@ -52,28 +51,28 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Cantidad -->
-                            <v-col cols="6" md="12">
+                            <v-col cols="12">
                                 <v-text-field dense outlined
                                     label="Número de sesiones"
                                     v-model="form.Cantidad"
-                                    hide-details="auto" clearable
+                                    hide-details="auto"
                                     :error="form.errors.has('Cantidad')"
                                     :error-messages="form.errors.get('Cantidad')"
                                 ></v-text-field>
                             </v-col>
                             <!-- Indicaciones -->
-                            <v-col cols="12" md="12">
+                            <v-col cols="12">
                                 <v-textarea dense outlined rows="3"
                                     label="Indicaciones"
                                     v-model="form.Indicaciones"
-                                    hide-details="auto" clearable
+                                    hide-details="auto"
                                     :error="form.errors.has('Indicaciones')"
                                     :error-messages="form.errors.get('Indicaciones')"
                                 ></v-textarea>
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col cols="12" sm="12" md="6">
+                    <v-col cols="12" sm="6">
                         <v-row>
                             <!-- Procedimientos -->
                             <v-col cols="12">
@@ -92,11 +91,11 @@
                                 >
                                     <template v-slot:top>
                                         <v-toolbar flat>
-                                            <v-autocomplete dense outlined rounded clearable
+                                            <v-autocomplete dense outlined rounded 
                                                 :items="meta.procedimientos.filter(x => x.IdTerapia==form.IdTerapia)"
                                                 item-value="IdProcedimiento"
                                                 item-text="Descripcion"
-                                                label="Buscar procedimientos"
+                                                placeholder="Buscar procedimientos"
                                                 hide-details="auto"
                                                 return-object
                                                 @change="onAddProcedimiento"
@@ -107,7 +106,7 @@
                                     <template v-slot:expanded-item="{ headers, item }">
                                         <td :colspan="headers.length" class="px-1">
                                             <v-textarea dense rows="2"
-                                                label="Indicaciones" clearable
+                                                placeholder="Indicaciones"
                                                 v-model="item.Indicaciones"
                                                 hide-details="auto"
                                             ></v-textarea>
@@ -115,7 +114,7 @@
                                     </template>
                                     <template v-slot:[`item.action`]="{ item, index }" >
                                         <v-btn small icon @click="onRemoveProcedimiento(item, index)">
-                                            <v-icon small color="error">mdi-delete</v-icon>
+                                            <v-icon color="error">mdi-close</v-icon>
                                         </v-btn>
                                     </template>
                                 </v-data-table>
@@ -123,7 +122,7 @@
                         </v-row>
                     </v-col>
                 </v-row>
-
+                
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
@@ -131,7 +130,7 @@
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
-                >Crear</v-btn>
+                >Guardar</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
@@ -190,9 +189,9 @@ export default {
             loadedMeda: false,
 
             procHeaders: [
-                { text: 'Código', value: 'Codigo' },
+                { text: 'Codigo', value: 'Codigo' },
                 { text: 'Procedimiento', value: 'Descripcion' },
-                { text: 'Acciones', value: 'action' },
+                { text: '', value: 'action' },
             ],
             expanded: [],
             singleExpand: false,

@@ -1,6 +1,6 @@
 <template>
     <div>
-        <RegistrosFua />
+        <RegistrosFua class="ma-3" />
     </div>
 </template>
 
@@ -16,4 +16,4 @@ export default {
 
 <style>
 
-</style>
+</style>ñ

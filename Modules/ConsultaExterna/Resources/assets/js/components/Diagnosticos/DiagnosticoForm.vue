@@ -12,7 +12,7 @@
 
         <!-- IdSubClasificacionDx -->
         <v-col cols="12">
-            <v-select dense outlined clearable
+            <v-select dense outlined
                 :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)"
                 label="Tipo"
                 v-model="form.IdSubClasificacionDx"

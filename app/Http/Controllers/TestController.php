@@ -10,6 +10,7 @@ use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Modules\Common\Models\AuditoriaReniec;
 use Modules\Emergencia\Models\EvolucionActual;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
@@ -29,16 +30,20 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // obtener la ip publica
-        $this->getPublicIp();
-
-
-
-        dd('test....');
-        // crear solicitar token pkc
-        $tokenHandler = new TokenHandler();
-        $accessToken = $tokenHandler->getAccessToken();
-        dd('accessToken', $accessToken);
+        $payload=[ 
+            "idApp"=>"Pakamuros",
+            "usuario"=> trim(auth()->user()->DNI), 
+            "ipUsuario"=> deviceName(), 
+            "urlAplicativo"=>'$UrlLocal', 
+            "moduloAplicativo"=> '$ModuloLocal', 
+            "tipoDocumentoConsulta"=> "DNI", 
+            "numeroDocumentoConsulta"=> '$NroDocumento', 
+            "fechaHoraConsulta"=> now()->format('d-m-Y H:i:s.v'), 
+            "respuestaConsulta"=> '$codigo_error',
+            "observaciones"=> '$resp_error'
+        ];
+        //AuditoriaReniec::Agregar('PAKAMUROS SOFT -',trim(auth()->user()->DNI),deviceName(),'$UrlLocal','$ModuloLocal','DNI','$NroDocumento','$codigo_error','$resp_error',$payload);
+    
     }
 
     public function getPublicIp()

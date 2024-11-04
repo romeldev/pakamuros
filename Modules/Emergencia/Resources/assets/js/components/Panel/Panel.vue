@@ -2,24 +2,19 @@
     <v-card flat tile>
         <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12" sm="8" md="10" class="d-flex">
+                <v-col cols="12" class="d-flex">
+
+                     <v-chip class="mr-3"
+                        color="white"
+                        label
+                        title="cuenta"
+                    >
+                        <v-icon left>mdi-cash</v-icon>
+                        {{atencion.IdCuenta}}
+                    </v-chip>
+
                     <span class="pt-1">
-                        <v-chip class="mr-2"
-                            color="white"
-                            label small
-                            title="cuenta"
-                        >
-                            <v-icon left>mdi-cash</v-icon>
-                            {{atencion.IdCuenta}}
-                        </v-chip>
-
-
-                        <strong>{{ menu.text }}</strong>
-                        <InfoLine
-                            :atencion="atencion"
-                            :paciente="paciente"
-                            :estanciaActual="estanciaActual"
-                        />
+                        <b>{{ menu.text }}</b>
                     </span>
 
 
@@ -31,12 +26,11 @@
                     </span> -->
 
                     <v-spacer/>
-                </v-col>
-                <v-col cols="12" sm="4" md="2">
+
                     <v-btn
                         icon
                         class="mr-2"
-                        title="Ir a la atención de enfermería"
+                        title="Ir a la atención de enfermería" 
                         @click="goAtencionEnf()"
                     >
                         <v-avatar size="32">
@@ -65,13 +59,13 @@
                         </v-btn>
                     </template>
                 </v-col>
-                <!-- <v-col cols="12" md="6">
+                <v-col cols="12" md="6">
                     <InfoLine
                         :atencion="atencion"
                         :paciente="paciente"
                         :estanciaActual="estanciaActual"
                     />
-                </v-col> -->
+                </v-col>
             </v-row>
         </v-card-subtitle>
         <v-card-text class="pt-3 px-0">

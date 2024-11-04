@@ -1,5 +1,5 @@
 <template>
-    <Referencias ref="Referencias"/>
+    <Referencias ref="Referencias" class="pa-3"/>
 </template>
 
 <script>

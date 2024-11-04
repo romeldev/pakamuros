@@ -3,7 +3,7 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3"
+            <v-btn small color="primary" class="ml-3" 
                 icon
                 @click="clickCrud('create', null, null)"
                 v-if="!readMode /*&& Diagnosticos.length == 0*/"
@@ -49,7 +49,7 @@
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
-                                <v-list-item-title>Actualizar</v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
                                 <v-list-item-icon>

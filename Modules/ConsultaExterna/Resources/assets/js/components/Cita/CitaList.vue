@@ -1,32 +1,32 @@
 <template>
     <table width="100%">
         <tr>
-            <!-- <th class="border-bottom border-right">N°</th> -->
-            <th class="border-bottom text-center">HI</th>
-            <th class="border-bottom text-center">HF</th>
-            <th class="border-bottom">Paciente</th>
+            <th class="border-bottom border-right">N°</th>
+            <th class="border-bottom">HI</th>
+            <th class="border-bottom">HF</th>
+            <th class="border-bottom">PACIENTE</th>
             <!--th class="border-bottom">N°ARCHIVO</th-->
-            <th class="border-bottom text-center">N° Cuenta</th>
-            <th class="border-bottom text-center">FF</th>
-            <th class="border-bottom text-center">F. Solicitud</th>
-            <th class="border-bottom text-center">Usuario</th>
-            <th class="border-bottom text-center" title="Hoja de filiación">Filiación</th>
+            <th class="border-bottom">N°CUENTA</th>
+            <th class="border-bottom">FF</th>
+            <th class="border-bottom">F.SOLICITUD</th>
+            <th class="border-bottom">USUARIO</th>
+            <th class="border-bottom text-center" title="Hoja de filiación">FIL</th>
         </tr>
         <tr v-for="(cita, index) in citas" v-if="cita.IdCita" :key="cita.IdCita" :class="{'matched': cita.IdCuenta == Cuenta}">
-            <!-- <td class="border-bottom border-right">{{ index + 1 }}</td> -->
-            <td class="border-bottom text-center">{{ cita.HoraInicio }}</td>
-            <td class="border-bottom text-center">{{ cita.HoraFin }}</td>
+            <td class="border-bottom border-right">{{ index + 1 }}</td>
+            <td class="border-bottom">{{ cita.HoraInicio }}</td>
+            <td class="border-bottom">{{ cita.HoraFin }}</td>
             <td class="border-bottom">{{ cita.ApellidosNombres }}</td>
             <!--td class="border-bottom">{{ cita.NroHistoria }}</td-->
-            <td class="border-bottom text-center">{{ cita.IdCuenta }}</td>
-            <td class="border-bottom text-center">{{ cita.TipoFinanciamiento }}</td>
-            <td class="border-bottom text-center">
+            <td class="border-bottom">{{ cita.IdCuenta }}</td>
+            <td class="border-bottom">{{ cita.TipoFinanciamiento }}</td>
+            <td class="border-bottom">
                 {{ $moment(cita.FechaSolicitud).format('DD-MM-YYYY') + ' ' + cita.HoraSolicitud }}
             </td>
-            <td class="border-bottom text-center">{{ cita.UsuarioCrea }}</td>
+            <td class="border-bottom">{{ cita.UsuarioCrea }}</td>
             <td class="border-bottom text-center">
                 <v-btn @click="goHojaFiliacion(cita.IdPaciente)" icon small title="Hoja de filiación">
-                    <v-icon color="red">mdi-file-pdf-box</v-icon>
+                    <v-icon small>mdi-file-pdf-box</v-icon>
                 </v-btn>
             </td>
         </tr>

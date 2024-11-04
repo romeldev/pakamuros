@@ -1,24 +1,23 @@
 <template>
-    <v-card>
+    <v-card outlined class="mt-2">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <!-- <v-btn icon class="ml-3" :loading="loading">
                 <v-icon @click="getData()">mdi-magnify</v-icon>
             </v-btn> -->
-            <!-- <v-btn color="info" small @click="consultaSIS()" class="mr-3"> Consulta SIS</v-btn> -->
-            <v-btn small icon color="primary" class="ml-1" @click="clickCrud('create', null, null)">
-                <v-icon>mdi-plus</v-icon>
-            </v-btn>
-
             <v-spacer></v-spacer>
+            <!-- <v-btn color="info" small @click="consultaSIS()" class="mr-3"> Consulta SIS</v-btn> -->
+            <v-btn color="primary" small @click="clickCrud('create', null, null)" rounded>
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
         </v-card-title>
 
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text>
-            <v-row dense>
+        <v-card-text class="pa-0">
+            <v-row class="pa-3 mb-3">
                 <!-- TipoFecha -->
-                <v-col cols="6" sm="4" md="3">
+                <v-col cols="12" sm="6" md="2">
                     <v-select dense outlined
                         :items="['Ingreso', 'Egreso']"
                         label="Tipo Fecha"
@@ -30,7 +29,7 @@
                     ></v-select>
                 </v-col>
                 <!-- Fecha -->
-                <v-col cols="6" sm="4" md="3">
+                <v-col cols="12" sm="6" md="2">
                     <v-text-field dense outlined clearable
                         type="date"
                         label="Fecha"
@@ -42,24 +41,11 @@
                     ></v-text-field>
                 </v-col>
 
-                <!-- IdServicio -->
-                <v-col cols="12" sm="4" md="6">
-                    <v-autocomplete dense outlined clearable
-                        :items="serviciosEmergencia"
-                        label="Consultorio"
-                        v-model="form.IdServicio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        @change="getData()"
-                    ></v-autocomplete>
-                </v-col>
-
                 <!-- NroCuenta -->
-                <v-col cols="10" sm="10" md="6">
-                    <v-text-field dense outlined clearable
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined
                         type="search"
-                        label="Buscar filtro"
+                        placeholder="Buscar filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -71,7 +57,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    label="Filtro"
+                                    placeholder="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -82,161 +68,128 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="2" sm="2" md="2" small class="text-left">
-                    <v-btn class="primary" small fab @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
-                <v-col cols="12" sm="12" md="12" class="mb-2">
-                    <v-data-table dense
-                        :headers="headers"
-                        :items="items"
-                        :loading="loading"
-                        disable-sort
-                        disable-filtering
-                        disable-pagination
-                        hide-default-footer
-                        class="mt-2 elevation-2 rounded"
-                    >
 
-                        <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
-                            {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
-                        </template>
-
-                        <template v-slot:[`item.Paciente`]="{ item }" >
-                            {{ item.Paciente | capitalize }}
-                        </template>
-
-                        <template v-slot:[`item.ServicioActual`]="{ item }" >
-                            {{ item.ServicioActual | capitalize }}
-                        </template>
-
-                        <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
-                            <v-icon color="green" v-if="item.LlegoAlServicio" small>mdi-check</v-icon>
-                        </template>
-
-                        <template v-slot:[`item.EstadoCuenta`]="{ item }" >
-                            <v-chip x-small dark
-                                :color="item.EstadoCuentaColor"
-                            >{{item.EstadoCuenta}}</v-chip>
-                        </template>
-
-                        <template v-slot:[`item.Estado`]="{ item }" >
-                            <v-chip x-small dark
-                                :color="item.EstadoColor"
-                            >{{item.Estado}}</v-chip>
-                        </template>
-
-                        <template v-slot:[`item.Filiacion`]="{ item }" >
-                            <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Hoja de Filiación">
-                                <v-icon color="error">mdi-file-pdf-box</v-icon>
-                            </v-btn>
-                        </template>
-
-                        <template v-slot:[`item.actions`]="{ item, index }" >
-                            <v-menu offset-y>
-                            <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small
-                                        v-bind="attrs"
-                                        v-on="on"
-                                    >
-                                        <v-icon small>mdi-cog</v-icon>
-                                    </v-btn>
-                                </template>
-                            <v-list dense>
-                                <v-list-item @click="clickCrud('edit', item, index )" icon small title="Editar Admisión">
-                                    <v-list-item-title class="success--text">
-                                        <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                        Editar
-                                    </v-list-item-title>
-                                </v-list-item>
-                                <!-- <v-list-item @click="printInvoice(item)" icon small title="Ticket Admisión">
-                                    <v-list-item-title class="error--text">
-                                            <v-icon small class="error--text" left>mdi-file</v-icon>
-                                            Ticket Admisión
-                                        </v-list-item-title>
-                                </v-list-item>
-                                <v-list-item @click="printHistoria(item)" icon small title="H.C. Emergencia">
-                                    <v-list-item-title class="purple--text">
-                                            <v-icon small class="purple--text" left>mdi-file-account</v-icon>
-                                            H.C. Emergencia
-                                        </v-list-item-title>
-                                </v-list-item> -->
-
-
-                                <v-list-item
-                                    v-if="item.Estancias.length < 2"
-                                    icon
-                                    @click="printPulsera(item.IdAtencion)"
-                                    small
-                                >
-                                <v-list-item-title>
-                                            <v-icon small left>mdi-watch</v-icon>
-                                            Brazalete
-                                        </v-list-item-title>
-                                </v-list-item>
-                                <v-menu bottom offset-y v-else>
-                                    <template v-slot:activator="{ on, attrs }">
-                                        <v-list-item icon
-                                            class="ma-0"
-                                            v-bind="attrs"
-                                            v-on="on"
-                                            color="primary"
-                                            small
-                                        >
-                                            <v-list-item-title class="primary--text">
-                                                <v-icon small class="primary--text" left>mdi-watch</v-icon>
-                                                Brazalete
-                                            </v-list-item-title>
-                                        </v-list-item>
-                                    </template>
-                                    <v-list dense>
-                                    <v-list-item
-                                        v-for="(estancia, index) in item.Estancias"
-                                        :key="index"
-                                        @click="printPulsera(item.IdAtencion, estancia.IdEstancia)"
-                                    >
-                                        <v-list-item-title class="success--text">
-                                        <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                        {{ estancia.Servicio }}
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    </v-list>
-                                </v-menu>
-
-                                <!-- Fua -->
-                                <v-btn icon small title="Fua"
-                                    @click="printFua(item)"
-                                    v-if="EmerImprimeFua && item.IdTipoFinanciamiento==2"
-                                    :color="item.IdFua ? 'info' : null"
-                                >
-                                    <v-icon small>mdi-table</v-icon>
-                                </v-btn>
-                            </v-list>
-                        </v-menu>
-                        </template>
-
-                    </v-data-table>
-                </v-col>
-                <v-col cols="12" sm="2" md="2">
-                    <v-select dense outlined
-                        v-model="itemsPerPage"
-                        :items="[10, 25, 50, 100]"
-                        label="Ítems por página"
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-autocomplete dense outlined clearable
+                        :items="serviciosEmergencia"
+                        label="Servicio"
+                        v-model="form.IdServicio"
                         hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
                         @change="getData()"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="10" md="10">
-                    <v-pagination
-                        v-model="form.page"
-                        :length="pageCount"
-                        total-visible="7"
-                        @input="getData(false)"
-                    ></v-pagination>
+                        append-outer-icon="mdi-magnify"
+                        @click:append-outer="getData()"
+                    ></v-autocomplete>
                 </v-col>
             </v-row>
+
+            <v-data-table
+                :headers="headers"
+                :items="items"
+                :loading="loading"
+                disable-sort
+                disable-filtering
+                disable-pagination
+                hide-default-footer
+                mobile-breakpoint="0"
+            >
+
+                <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
+                    {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template v-slot:[`item.Paciente`]="{ item }" >
+                    {{ item.Paciente | capitalize }}
+                </template>
+
+                <template v-slot:[`item.ServicioActual`]="{ item }" >
+                    {{ item.ServicioActual | capitalize }}
+                </template>
+
+                <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
+                    <v-icon color="green" v-if="item.LlegoAlServicio" small>mdi-check</v-icon>
+                </template>
+
+                <template v-slot:[`item.EstadoCuenta`]="{ item }" >
+                    <v-chip x-small dark
+                        :color="item.EstadoCuentaColor"
+                    >{{item.EstadoCuenta}}</v-chip>
+                </template>
+
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small dark
+                        :color="item.EstadoColor"
+                    >{{item.Estado}}</v-chip>
+                </template>
+
+                <template v-slot:[`item.Filiacion`]="{ item }" >
+                    <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Hoja de Filiación">
+                        <v-icon small>mdi-file-pdf-box</v-icon>
+                    </v-btn>
+                </template>
+
+                <template v-slot:[`item.actions`]="{ item, index }" >
+                    <v-btn @click="clickCrud('edit', item, index )" icon small title="Ver Admision">
+                        <v-icon small>mdi-eye</v-icon>
+                    </v-btn>
+                    <v-btn @click="printInvoice(item)" icon small title="Ticket Admision">
+                        <v-icon small>mdi-receipt</v-icon>
+                    </v-btn>
+                    <v-btn @click="printHistoria(item)" icon small title="HC.Emergencia">
+                        <v-icon small>mdi-file</v-icon>
+                    </v-btn>
+
+
+                    <v-btn
+                        v-if="item.Estancias.length < 2"
+                        icon
+                        @click="printPulsera(item.IdAtencion)"
+                        small
+                    >
+                        <v-icon small>mdi-watch</v-icon>
+                    </v-btn>
+                    <v-menu bottom offset-y v-else>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon
+                                class="ma-0"
+                                v-bind="attrs"
+                                v-on="on"
+                                color="primary"
+                                small
+                            >
+                                <v-icon small>mdi-watch</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense>
+                        <v-list-item
+                            v-for="(estancia, index) in item.Estancias"
+                            :key="index"
+                            @click="printPulsera(item.IdAtencion, estancia.IdEstancia)"
+                        >
+                            <v-list-item-title class="success--text">
+                            <v-icon left x-small color="success"> mdi-printer </v-icon>
+                            {{ estancia.Servicio }}
+                            </v-list-item-title>
+                        </v-list-item>
+                        </v-list>
+                    </v-menu>
+
+                    <!-- Fua -->
+                    <v-btn icon small title="Fua"
+                        @click="printFua(item)"
+                        v-if="EmerImprimeFua && item.IdTipoFinanciamiento==2"
+                        :color="item.IdFua ? 'info' : null"
+                    >
+                        <v-icon small>mdi-table</v-icon>
+                    </v-btn>
+
+                </template>
+            </v-data-table>
         </v-card-text>
 
-        <!-- <v-card-actions>
+        <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -252,7 +205,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions> -->
+        </v-card-actions>
         <BrazaleteDoc ref="don_mdl_rep_vw" />
 
         <FuaForm ref="FuaForm" />
@@ -273,7 +226,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ADMISIÓN DE EMERGENCIA',
+            title: 'ADMISION DE EMERGENCIA',
             loading: false,
             apiResource: 'hospitalizacion/admision',
 
@@ -297,19 +250,19 @@ export default {
             ],
 
             headers: [
-                { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
-                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
+                { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Historia Clínica', value: 'NumeroHistoria', align: 'center' },
-                { text: 'N° Archivo', value: 'NumeroArchivo', align: 'center' },
-                { text: 'Consultorio Actual', value: 'ServicioActual' },
-                { text: 'Llegó al Servicio', value: 'LlegoAlServicio', align: 'center' },
-                { text: 'Financiamiento', value: 'Plan', align: 'center' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'Servicio Actual', value: 'ServicioActual' },
+                { text: 'Llego AS', value: 'LlegoAlServicio' },
+                { text: 'Financ.', value: 'Plan' },
                 { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 // { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Usuario', value: 'UsuarioCrea' },
-                { text: 'Filiación', value: 'Filiacion', align: 'center' },
-                { text: 'Acciones', value: 'actions', width: 70, align: 'center' },
+                { text: 'Filiacion', value: 'Filiacion' },
+                { text: '', value: 'actions', width: 140, align: 'center' },
             ],
 
             items: [],
@@ -434,7 +387,7 @@ export default {
             }else{
                 this.form.Fecha = this.$route.query.Fecha || null
             }
-
+            
             this.getData(false)
         },
 
@@ -470,7 +423,7 @@ export default {
             }
         },
 
-
+        
         printFua(atencion) {
             if(atencion.IdFua) {
                 this.$refs.FuaForm.open({

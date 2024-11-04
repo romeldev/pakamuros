@@ -1,49 +1,49 @@
 <template>
-    <v-dialog v-model="showModal" persistent width="50rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="showModal" persistent max-width="50rem">
         <v-card>
             <v-card-title>
-            <v-icon left v-if="icon">{{ icon }}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
-        </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
-                <v-row>
+                <h6>BUSCAR BIEN EN CATALOGO SIGA</h6>
+                <v-spacer></v-spacer>
+                <v-btn @click="close()" icon class="error--text">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pb-0">
+                <v-row dense>
                     <v-col cols="12" md="6">
-                        <v-autocomplete outlined dense hide-details clearable label="Grupo Bien" :loading="form.busy"
+                        <v-autocomplete outlined dense hide-details clearable label="GRUPO BIEN" :loading="form.busy"
                             @change="getClases()" v-on:keyup.enter="getRecords()" v-model="form.Grupo"
                             :items="entriesGrupos">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="6">
-                        <v-autocomplete outlined dense hide-details clearable @change="getFamilias()" label="Clase Bien"
+                        <v-autocomplete outlined dense hide-details clearable @change="getFamilias()" label="CLASE BIEN"
                             :loading="form.busy" v-on:keyup.enter="getRecords()" v-model="form.Clase"
                             :items="entriesClases">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="6">
-                        <v-autocomplete outlined dense hide-details clearable label="Familia Bien" :loading="form.busy"
+                        <v-autocomplete outlined dense hide-details clearable label="FAMILIA BIEN" :loading="form.busy"
                             v-on:keyup.enter="getRecords()" v-model="form.Familia" :items="entriesFamilias">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="5" md="6">
-                        <v-text-field outlined dense hide-details clearable label="Código Bien" :loading="form.busy"
+                    <v-col cols="12" md="6">
+                        <v-text-field outlined dense hide-details clearable label="CÓDIGO DEL BIEN" :loading="form.busy"
                             v-on:keyup.enter="getRecords()" v-model="form.Codigo">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="7" md="12">
-                        <v-text-field outlined dense hide-details clearable label="Nombre Bien" :loading="form.busy"
+                    <v-col cols="12">
+                        <v-text-field outlined dense hide-details clearable label="NOMBRE DEL BIEN" :loading="form.busy"
                             v-on:keyup.enter="getRecords()" v-model="form.Nombre">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" class="text-center">
-                        <v-btn block color="primary" @click="getRecords()":loading="form.busy"><v-icon>mdi-magnify</v-icon>Buscar</v-btn>
+                    <v-col cols="12" class="py-1 px-1 text-center">
+                        <v-btn block color="primary" @click="getRecords()" outlined :loading="form.busy">BUSCAR</v-btn>
                     </v-col>
+                </v-row>
+                <v-row>
                     <v-col cols="12">
-                        <v-data-table dense disable-sort :headers="headers" :items="records" :loading="form.busy"
+                        <v-data-table :headers="headers" :items="records" :loading="form.busy" dense
                             loading-text="Consultando items..." class="elevation-1" disable-pagination
                             :hide-default-footer="true">
                             <template v-slot:item.codigo="{ item }">
@@ -59,11 +59,15 @@
                             </template>
                         </v-data-table>
                     </v-col>
+                </v-row>
+                <v-row>
                     <v-col cols="12">
+                        <div style="width='20rem;'">
                             <v-pagination :disabled="form.busy" @current-change="getRecords(false)"
                                 @input="handlePageChange" v-model="pagination.current_page"
                                 :length="pagination.last_page" total-visible="7">
                             </v-pagination>
+                        </div>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -76,8 +80,6 @@ export default {
     data: () => ({
         showModal: false,
         page: 1,
-        icon: 'mdi-alpha-s-box',
-        title: 'Buscar Bien Catálogo SIGA',
         totalPages: 0,
         form: new Form({
             Grupo: null,
@@ -95,10 +97,10 @@ export default {
         entriesFamilias: [],
         entriesItems: [],
         headers: [
-            { text: "Códgo", value: "Codigo", sortable: "false", align: 'center' },
-            { text: "Nombre", value: "Nombre", sortable: "false" },
-            { text: "U. Medida", value: "UnidadMedidaText", width: 100, align: 'center' },
-            { text: "Acciones", value: "actions", sortable: false, align: 'center' },
+            { text: "CODIGO", value: "Codigo", sortable: "false" },
+            { text: "NOMBRE ITEM", value: "Nombre", sortable: "false" },
+            { text: "UNI. MEDID.", value: "UnidadMedidaText" },
+            { text: "", value: "actions", sortable: false },
         ],
         footerProps: {
             "disable-items-per-page": true,

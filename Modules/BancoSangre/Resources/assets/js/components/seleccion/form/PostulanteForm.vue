@@ -2,11 +2,11 @@
     <v-card>
         <v-card-text>
             <v-row dense>
-                <v-col cols="12" md="8">
+                <v-col cols="7" md="8">
                     <v-row dense>
                         <v-col cols="6" md="3">
                             <v-select dense outlined :loading="form.busy" :items="meta.tipos_doc" hide-details="auto"
-                                v-model="form.IdDocIdentidad" label="Tipo Documento"
+                                v-model="form.IdDocIdentidad" label="Tip. Doc"
                                 :error-messages="form.errors.get('IdDocIdentidad')">
                             </v-select>
                         </v-col>
@@ -119,7 +119,7 @@
                         </v-col> -->
                     </v-row>
                 </v-col>
-                <v-col cols="12" md="4">
+                <v-col cols="5" md="4">
                     <CSlimDataTable v-if="historico.length > 0" :respHeaders="historicoHeaders" :items="historico">
                         <template #top>
                             <strong class="ml-5">HISTORICO POSTULANTE</strong>

@@ -6,8 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Receta</title>
 
-    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
-    {!! cssInLine('css/oficio.css') !!}
+    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
     <style>
         .firma {
             min-width: 220px;

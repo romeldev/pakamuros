@@ -2,27 +2,27 @@
 
 
     <v-card outlined>
-        <v-card-title class="d-flex py-2">
+        <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
+            <v-spacer></v-spacer>
             <template v-if="controlestadoabierto === 0">
-                <v-btn rounded class="ml-1" icon small color="primary" @click="clickCrud('create')" v-if="!readMode"
+                <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')" v-if="!readMode"
                     :disabled="!itemsLoaded">
-                    <v-icon>mdi-plus</v-icon>
+                    <v-icon small left>mdi-plus</v-icon> Nuevo
                 </v-btn>
             </template>
-        </v-card-title>
+        </v-card-subtitle>
 
-        <v-card-text>
-            <v-data-table dense :headers="headers" disable-sort :items="items" :loading="loading"
-                :items-per-page="5" density="compact" item-key="name"
+        <v-card-text class="pa-0">
+            <v-data-table :headers="headers" :items="items" :items-per-page="5" density="compact" item-key="name"
                 class="elevation-1">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
-
+               
                      {{ formatFecha(item.FechaApertura)  }}
                 </template>
                 <template v-slot:[`item.FechaCierre`]="{ item }">
-
+               
                     {{ formatFecha(item.FechaCierre)  }}
                </template>
 
@@ -42,37 +42,37 @@
                                     <v-list-item-title>Ver</v-list-item-title>
                                 </v-list-item> -->
                                 <v-list-item @click="generaVistaPrevia(item)">
-                                    <v-list-item-title class="purple--text">
-                                        <v-icon small class="purple--text" left>mdi-file-pdf-box</v-icon>
+                                    <v-list-item-title>
+                                        <v-icon left color="success">mdi-eye theme--light</v-icon>
                                         Vista Previa
                                     </v-list-item-title>
                                 </v-list-item>
 
                                 <v-list-item @click="clickCrud('edit', item, index)">
-                                    <v-list-item-title class="success--text">
-                                        <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                        Editar
-                                    </v-list-item-title>
+                                    <v-list-item-icon>
+                                        <v-icon>mdi-pencil</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Editar</v-list-item-title>
                                 </v-list-item>
 
                                 <v-list-item @click="clickCrud('delete', item, index)">
-                                    <v-list-item-title class="error--text">
-                                        <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                        Eliminar
-                                    </v-list-item-title>
+                                    <v-list-item-icon>
+                                        <v-icon color="error">mdi-delete</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Eliminar</v-list-item-title>
                                 </v-list-item>
 
                             </template>
                             <template v-else>
                                 <v-list-item @click="clickCrud('show', item, index)">
-                                    <v-list-item-title>
-                                        <v-icon small left>mdi-eye</v-icon>
-                                        Ver
-                                    </v-list-item-title>
+                                    <v-list-item-icon>
+                                        <v-icon>mdi-eye</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Ver</v-list-item-title>
                                 </v-list-item>
                                 <v-list-item @click="generaReporte(item)">
-                                    <v-list-item-title class="primary--text">
-                                        <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    <v-list-item-title>
+                                        <v-icon left>mdi mdi-printer theme--light</v-icon>
                                         Imprimir
                                     </v-list-item-title>
                                 </v-list-item>
@@ -106,11 +106,11 @@ export default {
             controlestadoabierto: null,
             controlestadocerrado: null,
             headers: [
-                { text: 'Fecha Apertura', value: 'FechaApertura', align: 'center' },
-                { text: 'Responsable', value: 'IdResponsable', align: 'center' },
-                { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Fecha Cierre', value: 'FechaCierre', align: 'center' },
-                { text: 'Acciones', value: 'actions', align: 'center' },
+                { text: 'Fecha Apertura', value: 'FechaApertura' },
+                { text: 'Responsable', value: 'IdResponsable' },
+                { text: 'Estado', value: 'Estado' },
+                { text: 'Fecha Cierre', value: 'FechaCierre' },
+                { text: '', value: 'actions' },
             ],
             items: [],
             itemsLoaded: false,
@@ -201,7 +201,7 @@ export default {
             if (action == 'create') {
                 //this.items.unshift(item)
                 this.getData()
-
+              
             } else if (action == 'delete') {
                 // const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
                 // this.items.splice(foundIndex, 1)

@@ -5,7 +5,7 @@
             disable-filtering hide-default-footer>
             <template #item.action="{ item, index }">
                 <v-btn icon small title="Eliminar" @click="removeTable(item, index)">
-                    <v-icon small color="error">mdi-delete</v-icon>
+                    <v-icon small color="error">mdi-close</v-icon>
                 </v-btn>
             </template>
             <template #item.Permanencia="{ item, index }">
@@ -27,10 +27,10 @@ export default {
     },
     data: () => ({
         viajesHeader: [
-            { value: "Lugar", text: "Lugar", align: 'center' },
-            { value: "Permanencia", text: "Permanencia", align: 'center' },
-            { value: "FechaViaje", text: "Fecha", align: 'center' },
-            { value: "action", text: "Acciones", width: "1rem", align: 'center' },
+            { value: "Lugar", text: "Lugar" },
+            { value: "Permanencia", text: "Permanencia" },
+            { value: "FechaViaje", text: "Fecha" },
+            { value: "action", text: "", width: "1rem" },
         ],
     }),
     computed: {

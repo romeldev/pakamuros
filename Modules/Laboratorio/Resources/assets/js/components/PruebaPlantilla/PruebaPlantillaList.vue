@@ -5,12 +5,12 @@
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="5" md="4">
-                        <v-text-field label="Nombre | Código" v-model="form.Search" hide-details dense outlined clearable
+                    <v-col cols="12" md="4">
+                        <v-text-field label="Nombre|Codigo" v-model="form.Search" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="5" md="3">
+                    <v-col cols="12" md="3">
                         <v-autocomplete label="Examén" v-model="form.IdExamenPlantilla" :items="meta.examenes" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()" />
                     </v-col>
@@ -75,19 +75,19 @@ export default {
             IdExamenPlantilla: null,
         }),
         headers: [
-            { text: "ID", value: "IdPruebaPlantilla", align: 'center' },
-            { text: "CodigoCPMS", value: "CodigoInterno", align: 'center' },
+            { text: "Id", value: "IdPruebaPlantilla" },
+            { text: "CodigoCPMS", value: "CodigoInterno" },
             { text: "Descripción", value: "Descripcion" },
-            { text: "Medida", value: "Medida", align: 'center' },
-            { text: "Tipo de referencial", value: "TipoValorReferencial", align: 'center' },
-            { text: "Valor referencial", value: "MinimoValorReferencial", align: 'center' },
-            { text: "Tipo Campo", value: "TipoCampoText", align: 'center' },
-            { text: "Datos seleccionables", value: "DatosCombo", align: 'center' },
-            { text: "Método", value: "Metodo", align: 'center' },
-            { text: "EnUso", value: "EnUso", align: 'center' },
-            { text: "Estado", value: "Estado", align: 'center' },
-            { text: "ExamenesPlantillas", value: "ExamenesPlantillas", align: 'center' },
-            { text: "Acciones", value: "actions", align: 'center' },
+            { text: "Medida", value: "Medida" },
+            { text: "Tipo de referencial", value: "TipoValorReferencial" },
+            { text: "Valor referencial", value: "MinimoValorReferencial" },
+            { text: "Tipo Campo", value: "TipoCampoText" },
+            { text: "Datos seleccionables", value: "DatosCombo" },
+            { text: "Método", value: "Metodo" },
+            { text: "EnUso", value: "EnUso" },
+            { text: "Estado", value: "Estado" },
+            { text: "ExamenesPlantillas", value: "ExamenesPlantillas" },
+            { text: "Actions", value: "actions" },
         ]
     }),
     mounted() {

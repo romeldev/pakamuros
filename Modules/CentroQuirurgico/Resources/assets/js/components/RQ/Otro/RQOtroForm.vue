@@ -1,10 +1,10 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent max-width="80rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable persistent max-width="90rem" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
             <v-card-title>
-                <span>
+                <span class="headline">
                     <v-icon left> {{ icon }} </v-icon> {{ title }}
-                </span>&nbsp;&nbsp;
+                </span>
                 <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuenta"
                     @handleItem="handleCuenta" :readonly="readonly || !isCreate" apiUrl="/cqx/common"
                     service="getAtenciones" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
@@ -32,7 +32,7 @@
                     <v-col cols="12" class="col-border-top">
                         <ExamenLaboratorio :form="form" :readonly="readonly" />
                     </v-col>
-                    <v-col cols="12" md="12" class="col-border-top">
+                    <v-col cols="12" md="6" class="col-border-top">
                         <Riesgo :form="form" :readonly="readonly" />
                     </v-col>
                     <v-col cols="12" md="12" class="col-border-top">
@@ -71,7 +71,7 @@ export default {
         Indicaciones,
     },
     data: () => ({
-        title: "OTRO RIESGO QUIRÚRGICO",
+        title: "FORMULARIO OTRO RIESGO QUIRÚRGICO",
         dialog: false,
         action: "create",
         apiUrl: "/cqx/rq/otro",
@@ -142,7 +142,7 @@ export default {
             return this.action === "create";
         },
         icon() {
-            return this.action === "create" ? "mdi-medication-outline" : "mdi-medication-outline";
+            return this.action === "create" ? "mdi-file-plus" : "mdi-pencil";
         },
         text_btn() {
             switch (this.action) {

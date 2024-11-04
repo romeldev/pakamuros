@@ -121,7 +121,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-needle',
+            icon: 'mdi-table',
             title: 'PROCEDIMIENTOS',
 
             headers: [
@@ -136,7 +136,7 @@ export default {
                 { text: 'TP', value: 'IdTipoPersonal', align: 'center' },
                 { text: 'E', value: 'IdEspecialidad', align: 'center' },
                 // { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
-                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
+                { text: '', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },

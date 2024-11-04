@@ -1,7 +1,7 @@
 <template>
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
-            <v-text-field hide-details="auto" dense outlined label="N° Orden Médica" v-mask="'############'" v-model="valueCmp"
+            <v-text-field hide-details="auto" dense outlined label="N°Orden Med." v-mask="'############'" v-model="valueCmp"
                 :loading="loading" :background-color="backgroundColor" :readonly="readonly" :error-messages="errorMessages"
                 :disabled="disabled || disabledSearchedCmp" @change="$emit('change')"
                 @keydown.enter="$emit('keydown:enter')">

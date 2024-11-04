@@ -50,7 +50,7 @@
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly">
-                                <v-list-item-title>Actualizar</v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readonly">
                                 <v-list-item-title>Eliminar</v-list-item-title>
@@ -83,7 +83,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file',
-            title: 'SOLICITUDES DE OTROS PROCEDIMIENTOS (No se agregan al FUA de la atención actual)',
+            title: 'SOLICITUDES DE OTROS PROCEDIMIENTOS (No se agregan al FUA de la atención actual)',                   
             loading: false,
             apiResource: '/common/solicitudes-procedimientos',
 

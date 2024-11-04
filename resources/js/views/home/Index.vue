@@ -10,9 +10,9 @@
       <v-tab-item>
           <log-sgh></log-sgh>
       </v-tab-item>
-
+      
       <!-- <v-tab-item>
-          <log-sgp></log-sgp>
+          <log-sgp></log-sgp>      
         </v-tab-item> -->
 
     </v-tabs-items>

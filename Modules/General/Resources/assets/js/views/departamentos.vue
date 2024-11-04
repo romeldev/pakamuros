@@ -1,5 +1,5 @@
 <template>
-    <Departamentos />
+    <Departamentos class="pa-3" />
 </template>
 
 <script>

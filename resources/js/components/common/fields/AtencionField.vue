@@ -11,7 +11,7 @@
                             mdi-account-search-outline
                         </v-icon>
                     </v-btn>
-                    <v-btn v-if="clearable && isNotNull(value)" :disabled="disabled || readonly" icon small fab
+                    <v-btn v-if="clearable && isNotNull(value)" :disabled="disabled || readonly" icon small
                         color="primary" @click="clear()">
                         <v-icon>
                             mdi-close

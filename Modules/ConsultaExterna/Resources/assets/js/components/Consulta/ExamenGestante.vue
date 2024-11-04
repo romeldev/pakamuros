@@ -6,23 +6,28 @@
         </v-card-subtitle>
         <!-- <v-divider class="ma-0"></v-divider> -->
         <v-card-text>
+            <v-row>
+                <v-col cols="12" sm="6">
                     <v-row>
-                        <v-col cols="12" sm="6" md="6">
-                            <v-autocomplete dense outlined label="Condición Materna" :items="meta.condicionMaterna" clearable
+                        <v-col cols="12">
+                            <v-autocomplete dense outlined label="Condición Materna" :items="meta.condicionMaterna"
                                 v-model="form.Gestante.IdCondicionMaterna" hide-details="auto" @change="onChangeCondicionMaterna"
                                 :error-messages="form.errors.get('Gestante.IdCondicionMaterna')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
-                        <v-col cols="12" sm="6" md="6">
-                            <v-text-field dense outlined label="Altura Uterina" :disabled="disabled" clearable
+                        <v-col cols="12">
+                            <v-text-field dense outlined label="Altura Uterina" :disabled="disabled"
                                 v-model="form.Gestante.AlturaUterina" hide-details="auto"
                                 :error-messages="form.errors.get('Gestante.AlturaUterina')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
-
-                        <v-col cols="6" sm="12" md="6">
+                    </v-row>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-row>
+                        <v-col cols="6">
                             <v-text-field dense outlined label="Fecha Ultima Menstruación"
-                                v-model="form.Gestante.FechaUltimaMenstruacion" hide-details="auto" type="date" clearable
+                                v-model="form.Gestante.FechaUltimaMenstruacion" hide-details="auto" type="date"
                                 :disabled="disabled" :error-messages="form.errors.get('Gestante.FechaUltimaMenstruacion')"
                                 :readonly="readonly">
                                 <template #append>
@@ -31,38 +36,41 @@
                                 </template>
                             </v-text-field>
                         </v-col>
-                        <v-col cols="6" sm="12" md="6">
+                        <v-col cols="6">
                             <v-text-field dense outlined label="Fecha Probable Parto"
-                                v-model="form.Gestante.FechaProbableParto" hide-details="auto" type="date" clearable
+                                v-model="form.Gestante.FechaProbableParto" hide-details="auto" type="date"
                                 :disabled="disabled" :error-messages="form.errors.get('Gestante.FechaProbableParto')"
                                 :readonly="readonly">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="12" sm="12" md="12" v-if="form.Gestante.IdCondicionMaterna == 2">
-                            <v-text-field dense outlined label="Fecha Parto" v-model="form.Gestante.FechaParto" clearable
+                        <v-col cols="12" v-if="form.Gestante.IdCondicionMaterna == 2">
+                            <v-text-field dense outlined label="Fecha Parto" v-model="form.Gestante.FechaParto"
                                 hide-details="auto" type="date" :disabled="disabled"
                                 :error-messages="form.errors.get('Gestante.FechaParto')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
 
-
-
-                                <v-col cols="6" sm="6" md="6">
-                                    <v-text-field dense outlined label="Edad Gestancional Semanas" :readonly="readonly" clearable
+                        <v-col cols="12">
+                            <v-row dense>
+                                <v-col cols="12" md="6">
+                                    <v-text-field dense outlined label="Edad Gestancional Semanas" :readonly="readonly"
                                         v-model="form.Gestante.EdadGestacionalSemanas" :disabled="disabled"
                                         hide-details="auto" v-mask="'####'"
                                         :error-messages="form.errors.get('Gestante.EdadGestacionalSemanas')">
                                     </v-text-field>
                                 </v-col>
-                                <v-col cols="6" sm="6" md="6">
-                                    <v-text-field dense outlined label="Edad Gestancional Dias" :readonly="readonly" clearable
+                                <v-col cols="12" md="6">
+                                    <v-text-field dense outlined label="Edad Gestancional Dias" :readonly="readonly"
                                         v-model="form.Gestante.EdadGestacionalDias" :disabled="disabled"
                                         hide-details="auto" v-mask="'####'"
                                         :error-messages="form.errors.get('Gestante.EdadGestacionalDias')">
                                     </v-text-field>
                                 </v-col>
-
+                            </v-row>
+                        </v-col>
                     </v-row>
+                </v-col>
+            </v-row>
         </v-card-text>
     </v-card>
 </template>

@@ -42,36 +42,21 @@
                                     <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list dense>
+                        <v-list>
                             <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="item.Estado==1 && !readonly">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="item.Estado==1 && !readonly">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generateTickent(item)">
-                                <v-list-item-title class="purple--text">
-                                    <v-icon small class="purple--text" left>mdi-file</v-icon>
-                                    Ticket
-                                </v-list-item-title>
+                                <v-list-item-title>Ticket</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generateReport(item)" v-if="item.Estado==2">
-                                <v-list-item-title class="cyan--text">
-                                    <v-icon small class="cyan--text" left>mdi-pdf</v-icon>
-                                    Reporte
-                                </v-list-item-title>
+                                <v-list-item-title>Reporte</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -111,7 +96,7 @@ export default {
                 { text: 'Especialidad', value: 'EspecialidadSolicitada' },
                 { text: 'Motivo', value: 'MotivoInterconsulta' },
                 { text: 'Estado', value: 'EstadoItem' },
-                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
+                { text: '', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },

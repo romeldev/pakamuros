@@ -1,7 +1,7 @@
 
 
 <template>
-    <TipoComprobante/>
+    <TipoComprobante class="ma-3" />
 </template>
 
 <script>

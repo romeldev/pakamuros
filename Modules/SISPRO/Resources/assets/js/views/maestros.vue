@@ -1,5 +1,5 @@
 <template>
-    <v-row >
+    <v-row class="ma-3">
         <v-col cols="12" sm="4" md="3" lg="2" v-for="(maestro, i) in maestros" :key="i">
             <v-card outlined @click="maestros">
                 <v-card-title>

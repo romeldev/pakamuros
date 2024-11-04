@@ -118,7 +118,7 @@
         </v-col>
 
         <!-- Datos del asegurado -->
-        <v-col cols="12" md="8" sm="12">
+        <v-col cols="12" md="8">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Datos del Asegurado / Usuario</b>
@@ -258,7 +258,7 @@
         </v-col>
 
         <!-- Afiliación del seguro -->
-        <v-col cols="12" md="4" sm="6">
+        <v-col cols="12" sm="4">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Afiliación del seguro</b>
@@ -272,7 +272,7 @@
         </v-col>
 
         <!-- Datos de la atencion -->
-        <v-col cols="12" md="4" sm="6">
+        <v-col cols="12" sm="4">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Datos de la atencion</b>
@@ -331,7 +331,7 @@
         </v-col>
 
         <!-- Concepto Prestacional -->
-        <v-col cols="12" md="4" sm="6">
+        <v-col cols="12" sm="4">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Concepto Prestacional ({{ form.CodigoPrestacion }})</b>
@@ -380,7 +380,7 @@
             </v-card>
         </v-col>
         <!-- Hospitalización -->
-        <v-col cols="12" md="4" sm="6">
+        <v-col cols="12" sm="4">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Hospitalización</b>
@@ -434,7 +434,7 @@
                 </v-card-subtitle>
                 <v-card-text>
                     <v-row>
-                        <v-col cols="12" md="7" sm="12">
+                        <v-col cols="12" md="7" sm="6">
                             <v-text-field dense outlined
                                 label="Se Refiere/Contrarefiere A"
                                 v-model="form.DestinoRef"
@@ -453,7 +453,7 @@
                                 @click:append="openBuscarEstablecimiento()"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" md="2" sm="6">
+                        <v-col cols="12" md="2" sm="3">
                             <v-text-field dense outlined
                                 label="N° Ref/Contraref"
                                 v-model="form.DestinoRefNumero"
@@ -465,7 +465,7 @@
                             ></v-text-field>
                         </v-col>
 
-                        <v-col cols="12" md="3" sm="6">
+                        <v-col cols="12" md="3" sm="3">
                             <v-select dense outlined
                                 :items="meta.destinosAsegurado"
                                 label="Destino del asegurado"
@@ -551,7 +551,7 @@ export default {
                 this.form.NumeroDocumento = null
             }
         },
-
+        
         openBuscarEstablecimiento() {
             this.$refs.BuscarEstablecimiento.openForm()
         },

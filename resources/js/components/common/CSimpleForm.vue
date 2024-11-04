@@ -6,24 +6,18 @@
     :max-width="width"
   >
     <v-card>
-      <v-card-title>
-        <v-icon left>{{ icon }}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-        <v-btn dark fab x-small color="error" @click="$emit('click:close')">
-            <v-icon >mdi-close</v-icon>
-          </v-btn>
-      </v-card-title>
-      <v-divider class="ma-0 mb-2"></v-divider>
-      <v-card-text class="pt-3">
+      <v-card-title class="text-h5">{{ title }}</v-card-title>
+      <v-card-text>
         <slot name="body"></slot>
       </v-card-text>
       <v-card-actions>
         <slot name="actions">
           <v-spacer></v-spacer>
-
+          <v-btn color="error" text @click="$emit('click:close')">
+            CERRAR
+          </v-btn>
           <v-btn color="primary" @click="$emit('click:save')">
-            Crear
+            GUARDAR
           </v-btn>
         </slot>
       </v-card-actions>
@@ -35,7 +29,6 @@
 export default {
   props: {
     title: { type: String, default: "" },
-    icon: { type: String, default: "" },
     width: { type: String, default: "30rem" },
     height: { type: String, default: "32rem" },
     fullscreen: { type: Boolean, default: false },

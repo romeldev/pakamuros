@@ -1,16 +1,16 @@
 <template>
-    <CDataForm dialogWidth="40rem" :title="title" :icon="icon" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+    <CDataForm dialogWidth="40rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
         <template v-slot:body>
             <v-row>
                 <v-col cols="12">
-                    <v-autocomplete dense hide-details="auto" label="Usuario" v-model="form.empleado_id" clearable
+                    <v-autocomplete dense hide-details="auto" label="Usuario" v-model="form.empleado_id"
                         :items="meta['usuarios']" :error-messages="form.errors.get('empleado_id')" :clearable="!readonly"
                         :readonly="readonly" outlined>
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos" v-model="form.digitos_id" clearable
+                    <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos" v-model="form.digitos_id"
                         :error-messages="form.errors.get('digitos_id')" :clearable="!readonly" :readonly="readonly" outlined
                         multiple>
                         <template #selection="{ item }">
@@ -34,7 +34,7 @@
                     </v-select>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense hide-details="auto" label="Observaciones" v-model="form.observaciones" clearable
+                    <v-textarea dense hide-details="auto" label="Observaciones" v-model="form.observaciones"
                         :error-messages="form.errors.get('observaciones')" :clearable="!readonly" :readonly="readonly"
                         outlined>
                     </v-textarea>
@@ -56,8 +56,7 @@
 import { mapActions, mapState } from "vuex";
 export default {
     data: () => ({
-        title: "Asignación de HC",
-        icon: "mdi-text-box-check-outline",
+        title: "ARCHIVERO",
         dialog: false,
         action: "create",
         apiUrl: "/archivoclinico/archivero",

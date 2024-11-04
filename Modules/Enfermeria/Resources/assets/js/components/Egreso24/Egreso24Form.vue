@@ -5,16 +5,15 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
+            <v-card-text>
                 <v-row>
                     <v-col cols="12">
                         <v-text-field dense outlined
-                            type="datetime-local" clearable
+                            type="datetime-local"
                             v-model="form.FechaRegistro"
                             hide-details="auto"
                             :error="form.errors.has('FechaRegistro')"
@@ -37,7 +36,7 @@
                                         <th class="center" width="150">VALOR</th>
                                     </tr>
                                 </thead>
-
+    
                                 <tbody>
                                     <tr v-for="(detalle, key) in form.Detalles" :key="key">
                                         <td>
@@ -67,14 +66,14 @@
                                         </td>
                                     </tr>
                                 </tbody>
-
+    
                                 <tfoot>
                                     <tr>
                                         <th>TOTAL</th>
                                         <th>{{_total}}</th>
                                     </tr>
                                 </tfoot>
-
+            
                             </table>
                         </v-card>
 
@@ -88,7 +87,7 @@
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
-                >Crear</v-btn>
+                >Guardar</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"

@@ -3,7 +3,7 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12" sm="6" v-show="!readonly">
-                    <v-autocomplete dense outlined clearable
+                    <v-autocomplete dense outlined
                         class="custom-autocomplete"
                         ref="autocomplete"
                         :items="items"
@@ -34,9 +34,9 @@
                     <v-btn small icon color="info" @click="addItem()">
                         <v-icon small>mdi-plus</v-icon>
                     </v-btn>
-                    <!-- <v-btn small icon color="red" @click="resetItemForm()">
+                    <v-btn small icon color="red" @click="resetItemForm()">
                         <v-icon small>mdi-close</v-icon>
-                    </v-btn> -->
+                    </v-btn>
                 </v-col>
                 <v-col cols="12">
                     <v-data-table dense
@@ -78,8 +78,8 @@
                             ></v-checkbox>
                         </template>
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon small color="error" @click="removeItem(item)" v-if="!readonly">
-                                <v-icon small>mdi-delete</v-icon>
+                            <v-btn icon small @click="removeItem(item)" v-if="!readonly">
+                                <v-icon small>mdi-close</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>
