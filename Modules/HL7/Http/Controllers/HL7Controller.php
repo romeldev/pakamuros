@@ -5,12 +5,12 @@ namespace Modules\HL7\Http\Controllers;
 use Illuminate\Support\Facades\Validator;
 use Aranyasen\HL7\Message;
 use Modules\HL7\Models\ADT;
-use Modules\HL7\Models\Hl7Interface;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\HL7\Http\Resources\HL7Resource;
 use Modules\HL7\Models\Hl7Message;
 use Modules\HL7\Models\ORM;
+use Modules\Common\Models\Parametro;
 
 class HL7Controller extends Controller
 {
@@ -58,7 +58,7 @@ class HL7Controller extends Controller
         $IdItem = $request->IdItem;
         $IdReceta = $request->IdReceta;
         $IdHL7Type = $request->IdHL7Type;
-        $orm = ORM::build($request->IdCuenta, $IdReceta, $IdItem, $IdHL7Type, 'O01', false);
+        $orm = ORM::build($request->IdCuenta, $IdReceta, $IdItem, $IdHL7Type);
         return response()->json(HL7Resource::make($orm));
     }
 

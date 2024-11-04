@@ -3,15 +3,15 @@
 namespace Modules\HL7\Models;
 
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Paciente;
 use Aranyasen\HL7\Message;
+use Modules\Common\Models\Parametro;
 
 class ORM extends Hl7Message
 {
 
-    public static function build(int $idCuenta, int $idReceta, int $idItem, $hl7Type, $event = 'O01', bool $regenerar = false, $address = '192.168.13.11:50072'): Hl7Message
+    public static function build(int $idCuenta, int $idReceta, int $idItem, $hl7Type, $event = 'O01', bool $regenerar = false): Hl7Message
     {
-
+        $address = Parametro::findKey('Novarad.ORMHost');
         $orm = ORM::whereRecetaItem($idReceta, $idItem)->Activo()->first();
         if ($orm && !$regenerar) return $orm;
         if ($orm && $regenerar) {

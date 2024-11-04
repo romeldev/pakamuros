@@ -3,14 +3,15 @@
 namespace Modules\HL7\Models;
 
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Paciente;
 use Aranyasen\HL7\Message;
+use Modules\Common\Models\Parametro;
 
 class ADT extends Hl7Message
 {
 
-    public static function build($idCuenta, $event = 'A01', bool $regenerar = false, $address = '192.168.13.11:50071'): Hl7Message
+    public static function build($idCuenta, $event = 'A01', bool $regenerar = false): Hl7Message
     {
+        $address = Parametro::findKey('Novarad.ADTHost');
         $adt = ADT::where('IdCuenta', $idCuenta)->Activo()->first();
         if ($adt && !$regenerar) return $adt;
         if ($adt && $regenerar) {
