@@ -28,7 +28,7 @@
 
                 <!-- BuscarTexto / BuscarPor -->
                 <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense outlined type="search" placeholder="Buscar filtro" v-model="form.BuscarTexto"
+                    <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro" v-model="form.BuscarTexto"
                         hide-details="auto" :error="form.errors.has('BuscarTexto')"
                         :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
                         <template #prepend>
@@ -39,6 +39,19 @@
                             </div>
                         </template>
                     </v-text-field>
+                </v-col>
+                <v-col cols="12" sm="6" md="4">
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="SOLO SIN ALTA"
+                        v-model="form.SoloSinEgreso"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloSinEgreso')"
+                        :error-messages="form.errors.get('SoloSinEgreso')"
+                        @change="getData()"
+                    ></v-switch>
                 </v-col>
             </v-row>
 
@@ -150,11 +163,12 @@ export default {
             apiResource: '/enfermeria/atenciones',
 
             form: new Form({
-                Fecha: this.$moment().format('YYYY-MM-DD'),
-                // Fecha: null,
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+                Fecha: null,
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,
+                SoloSinEgreso: '1',
                 page: 1,
             }),
 

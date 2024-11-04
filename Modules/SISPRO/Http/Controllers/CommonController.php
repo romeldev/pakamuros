@@ -119,4 +119,10 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    public function getMetaFuaList(){
+        $data['mServicios'] = Servicio::displaySelect();
+        $data['fuaEstados'] = EstadoFua::displaySelect();
+        return response()->json($data);
+    }
+
 }
