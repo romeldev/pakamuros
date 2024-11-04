@@ -63,9 +63,29 @@ class NotaEnfermeriaController extends Controller
         return new NotaEnfermeriaResource($notaEnefermeria);
     }
 
-    public function obtenerultimafecha_apertura(NotaEnfermeria $notaEnefermeria)
+    // public function obtenerultimafecha_apertura(NotaEnfermeria $notaEnefermeria)
+    // {
+    //     // dd($notaEnefermeria->all());
+    //     $notaDiag = NotaEnfermeria::orderBy('FechaCierre', 'desc')->first();
+    //     return response()->json($notaDiag);
+    // }
+    public function obtenerultimafecha_apertura($idAtencion)
     {
-        $notaDiag = NotaEnfermeria::orderBy('FechaCierre', 'desc')->first();
+        // Verifica si se pasó el IdAtencion
+        if (is_null($idAtencion)) {
+            return response()->json(['error' => 'IdAtencion no está definido.'], 400);
+        }
+
+        // Realiza la consulta
+        $notaDiag = NotaEnfermeria::where('IdAtencion', $idAtencion)
+            ->orderBy('FechaCierre', 'desc')
+            ->first();
+
+        // Verifica si se encontraron resultados
+        if (!$notaDiag) {
+            return response()->json(['message' => 'No se encontraron notas de enfermería para esta atención.'], 404);
+        }
+
         return response()->json($notaDiag);
     }
 
