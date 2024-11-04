@@ -12,6 +12,7 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Evolucion;
 use Illuminate\Support\Facades\Validator;
 use Modules\Enfermeria\Models\SignoVital;
+use App\SIGH\Models\Common\AtencionEmerHosp;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 
 class NotaEnfermeria extends ModelBase
@@ -92,6 +93,16 @@ class NotaEnfermeria extends ModelBase
     public function notasDiagnosticos()
     {
         return $this->hasMany(NotaDiagnostico::class, 'IdNota', 'IdNota');
+    }
+
+    public function emerHosp()
+    {   
+        if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
+        }
+        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
+        }
     }
 
     public function saveData($request)
