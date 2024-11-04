@@ -122484,10 +122484,10 @@ __webpack_require__.r(__webpack_exports__);
       var diff = fechaEgreso.diff(this.$moment(fecha));
       var diff2 = 0;
       if (hosp) {
-        var _this$emerHosp;
-        fechaHoraEgreso = (_this$emerHosp = this.emerHosp) === null || _this$emerHosp === void 0 ? void 0 : _this$emerHosp.FechaHoraEgreso;
+        var _this$emerHosp$Atenci;
+        fechaHoraEgreso = (_this$emerHosp$Atenci = this.emerHosp.Atencion) === null || _this$emerHosp$Atenci === void 0 ? void 0 : _this$emerHosp$Atenci.FechaHoraEgreso;
         fechaEgreso = fechaHoraEgreso ? this.$moment(fechaHoraEgreso) : this.$moment();
-        diff2 = fechaEgreso.diff(this.$moment(this.emerHosp.FechaHoraIngreso));
+        diff2 = fechaEgreso.diff(this.$moment(this.emerHosp.Atencion.FechaHoraIngreso));
       }
       diff = diff + diff2;
       var countdown = '';
@@ -127520,6 +127520,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_Evolucion_EvolucionNueva_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./../../components/Evolucion/EvolucionNueva.vue */ "./Modules/Emergencia/Resources/assets/js/components/Evolucion/EvolucionNueva.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -127596,19 +127602,49 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     navigationIdEvolucion: function navigationIdEvolucion(state) {
       return state.config.navigationIdEvolucion;
+    },
+    //emerhospi: state => state.emergencia.atencion.atencion.EmerHosp,
+    estanciasEmerH: function estanciasEmerH(state) {
+      var _state$emergencia$ate;
+      return (_state$emergencia$ate = state.emergencia.atencion.atencion.EmerHosp) === null || _state$emergencia$ate === void 0 ? void 0 : _state$emergencia$ate.Estancias;
+    },
+    evolucionesEmerH: function evolucionesEmerH(state) {
+      var _state$emergencia$ate2;
+      return (_state$emergencia$ate2 = state.emergencia.atencion.atencion.EmerHosp) === null || _state$emergencia$ate2 === void 0 ? void 0 : _state$emergencia$ate2.Evoluciones;
     }
   })), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
     evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO'
   })), {}, {
     items: function items() {
       var _this2 = this;
+      if (this.estanciasEmerH) {
+        var _this$estancias;
+        (_this$estancias = this.estancias).push.apply(_this$estancias, _toConsumableArray(this.estanciasEmerH));
+        this.estancias.sort(function (a, b) {
+          return b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia;
+        });
+      }
+      if (this.evolucionesEmerH) {
+        var _this$evoluciones;
+        (_this$evoluciones = this.evoluciones).push.apply(_this$evoluciones, _toConsumableArray(this.evolucionesEmerH));
+        this.evoluciones.sort(function (a, b) {
+          return b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion;
+        });
+      }
       return this.estancias.map(function (estancia) {
         return _objectSpread(_objectSpread({}, estancia), {}, {
           evoluciones: _this2.evoluciones.filter(function (x) {
-            return x.SecuenciaEstancia == estancia.Secuencia;
+            return x.SecuenciaEstancia == estancia.Secuencia && x.IdAtencion == estancia.IdAtencion;
           })
         });
       });
+
+      /*return this.estancias.map(estancia => {
+          return {
+              ...estancia,
+              evoluciones: this.evoluciones.filter(x => x.SecuenciaEstancia == estancia.Secuencia)
+          }
+      })*/
     },
     hasEvoluciones: function hasEvoluciones() {
       return this.evoluciones.length > 0;
@@ -135134,7 +135170,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     onSubmit: function onSubmit() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var method, url, response, fechaFormulario, fechaUltima, fechaActual, _yield$_this3$form$su, data, _response;
+        var method, url, idAtencion, response, fechaFormulario, fechaUltima, fechaActual, _yield$_this3$form$su, data, _response;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
@@ -135142,38 +135178,28 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.saving = true;
               _this3.form.clear();
               method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdNota); // console.log('method',method);
-              // console.log("hola",this.action)
-              // console.log("url",url)
-              // return
+              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdNota);
               if (!(_this3.action == 'create')) {
-                _context3.next = 26;
+                _context3.next = 27;
                 break;
               }
-              _context3.next = 8;
-              return axios.get('/enfermeria/obtenerultimafecha_apertura');
-            case 8:
+              // Realizar la petición GET
+              // const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
+              idAtencion = _this3.form.IdAtencion; // Asegúrate de tener el IdAtencion en tu formulario
+              _context3.next = 9;
+              return axios.get("/enfermeria/obtenerultimafecha_apertura/".concat(idAtencion));
+            case 9:
               response = _context3.sent;
-              // Imprimir la respuesta completa en la consola
-              //   const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
-              //   const fechaUltima = moment(response.data.FechaCierre); 
-              //  const fechaActual = moment();  // Captura la fecha y hora actual del sistema
               fechaFormulario = moment__WEBPACK_IMPORTED_MODULE_1___default()(_this3.form.FechaApertura + ' ' + _this3.form.HoraApertura);
               fechaUltima = response.data.FechaCierre ? moment__WEBPACK_IMPORTED_MODULE_1___default()(response.data.FechaCierre) : null;
               fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()(); // Captura la fecha y hora actual del sistema
-              // if (fechaFormulario.isAfter(fechaUltima) && fechaFormulario.isBefore(fechaActual)) {
-              //     // La fecha del formulario es mayor o igual, proceder con el registro
-              //     const { data } = await this.form.submit(method, url);
-              //     this.$toast('success', 'Nota del paciente registrada!');
-              //     this.$emit('submited', { action: this.action, item: data.data, index: this.index });
-              //     this.close(); // Cierra el modal o componente
               if (!((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual))) {
-                _context3.next = 22;
+                _context3.next = 23;
                 break;
               }
-              _context3.next = 15;
+              _context3.next = 16;
               return _this3.form.submit(method, url);
-            case 15:
+            case 16:
               _yield$_this3$form$su = _context3.sent;
               data = _yield$_this3$form$su.data;
               _this3.$toast('success', 'Nota del paciente registrada!');
@@ -135183,35 +135209,35 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 index: _this3.index
               });
               _this3.close(); // Cierra el modal o componente
-              _context3.next = 24;
+              _context3.next = 25;
               break;
-            case 22:
+            case 23:
               // La fecha del formulario es menor, mostrar mensaje de error
               _this3.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');
               return _context3.abrupt("return");
-            case 24:
-              _context3.next = 62;
+            case 25:
+              _context3.next = 63;
               break;
-            case 26:
+            case 27:
               if (!(_this3.action == 'cerrarnota')) {
-                _context3.next = 49;
+                _context3.next = 50;
                 break;
               }
               console.log('-===->', _this3.form);
 
               // Verifica si IdMedico está presente
               if (_this3.form.IdMedico) {
-                _context3.next = 31;
+                _context3.next = 32;
                 break;
               }
               _this3.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
               return _context3.abrupt("return");
-            case 31:
+            case 32:
               _this3.saving = true;
-              _context3.prev = 32;
-              _context3.next = 35;
+              _context3.prev = 33;
+              _context3.next = 36;
               return axios.get("/enfermeria/notas-enfermeria/cerrar-nota/".concat(_this3.idnota, "/").concat(_this3.form.FechaApertura, "/").concat(_this3.form.HoraApertura, "/").concat(_this3.form.IdMedico));
-            case 35:
+            case 36:
               _response = _context3.sent;
               _this3.$toast('success', _response.data.message);
               _this3.$emit('submited', {
@@ -135221,26 +135247,26 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               });
               // Solo cierra el formulario si la llamada a la API es exitosa
               _this3.close();
-              _context3.next = 44;
+              _context3.next = 45;
               break;
-            case 41:
-              _context3.prev = 41;
-              _context3.t0 = _context3["catch"](32);
+            case 42:
+              _context3.prev = 42;
+              _context3.t0 = _context3["catch"](33);
               _this3.$toast('error', _context3.t0.message);
-            case 44:
-              _context3.prev = 44;
+            case 45:
+              _context3.prev = 45;
               _this3.saving = false;
-              return _context3.finish(44);
-            case 47:
-              _context3.next = 62;
+              return _context3.finish(45);
+            case 48:
+              _context3.next = 63;
               break;
-            case 49:
+            case 50:
               if (!(_this3.action == 'delete')) {
-                _context3.next = 62;
+                _context3.next = 63;
                 break;
               }
-              _context3.prev = 50;
-              _context3.next = 53;
+              _context3.prev = 51;
+              _context3.next = 54;
               return axios.get("/enfermeria/notas-enfermeria/eliminar-nota/".concat(_this3.idnota)).then(function (response) {
                 _this3.$toast('success', response.data.message);
                 _this3.$emit('submited', {
@@ -135249,34 +135275,34 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   index: _this3.index
                 });
               });
-            case 53:
+            case 54:
               _this3.close();
-              _context3.next = 59;
+              _context3.next = 60;
               break;
-            case 56:
-              _context3.prev = 56;
-              _context3.t1 = _context3["catch"](50);
+            case 57:
+              _context3.prev = 57;
+              _context3.t1 = _context3["catch"](51);
               _this3.$toast('error', _context3.t1.message);
-            case 59:
-              _context3.prev = 59;
+            case 60:
+              _context3.prev = 60;
               _this3.saving = false;
-              return _context3.finish(59);
-            case 62:
-              _context3.next = 67;
+              return _context3.finish(60);
+            case 63:
+              _context3.next = 68;
               break;
-            case 64:
-              _context3.prev = 64;
+            case 65:
+              _context3.prev = 65;
               _context3.t2 = _context3["catch"](0);
               _this3.$toast('error', _context3.t2.message);
-            case 67:
-              _context3.prev = 67;
+            case 68:
+              _context3.prev = 68;
               _this3.saving = false;
-              return _context3.finish(67);
-            case 70:
+              return _context3.finish(68);
+            case 71:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 64, 67, 70], [32, 41, 44, 47], [50, 56, 59, 62]]);
+        }, _callee3, null, [[0, 65, 68, 71], [33, 42, 45, 48], [51, 57, 60, 63]]);
       }))();
     },
     // validofecha() {
@@ -282092,9 +282118,9 @@ var render = function render() {
     }
   }, [_vm._l(_vm.items, function (estancia) {
     return [_c("v-subheader", {
-      key: "sh-".concat(estancia.Secuencia)
+      key: "sh-".concat(estancia.IdEstancia, "-").concat(estancia.Secuencia)
     }, [_vm._v(_vm._s(estancia.Servicio))]), _vm._v(" "), _c("v-divider", {
-      key: "divider-".concat(estancia.Secuencia),
+      key: "divider-".concat(estancia.IdEstancia, "-").concat(estancia.Secuencia),
       staticClass: "ma-0"
     }), _vm._v(" "), _vm._l(estancia.evoluciones, function (evolucion) {
       return [_c("v-card", {

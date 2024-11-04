@@ -285,28 +285,17 @@ export default {
                 this.form.clear()
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
-                // console.log('method',method);
-                // console.log("hola",this.action)
-                // console.log("url",url)
-                // return
+             
                 if (this.action == 'create') {
                 // Realizar la petición GET
-                        const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
-                        // Imprimir la respuesta completa en la consola
+                 // const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
+                    const idAtencion = this.form.IdAtencion; // Asegúrate de tener el IdAtencion en tu formulario
+                    const response = await axios.get(`/enfermeria/obtenerultimafecha_apertura/${idAtencion}`);
 
-                     //   const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
-                     //   const fechaUltima = moment(response.data.FechaCierre); 
-                      //  const fechaActual = moment();  // Captura la fecha y hora actual del sistema
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
                     const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
                     const fechaActual = moment();  // Captura la fecha y hora actual del sistema
 
-                        // if (fechaFormulario.isAfter(fechaUltima) && fechaFormulario.isBefore(fechaActual)) {
-                        //     // La fecha del formulario es mayor o igual, proceder con el registro
-                        //     const { data } = await this.form.submit(method, url);
-                        //     this.$toast('success', 'Nota del paciente registrada!');
-                        //     this.$emit('submited', { action: this.action, item: data.data, index: this.index });
-                        //     this.close(); // Cierra el modal o componente
                     if ((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual)) {
                         // La fecha del formulario es mayor o igual, proceder con el registro
                         const { data } = await this.form.submit(method, url);
