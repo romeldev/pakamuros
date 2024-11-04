@@ -17,7 +17,8 @@ class BalanceHidricoController extends Controller
     public function index(Request $request)
     {
         $data = BalanceHidrico::with(['Atencion'])
-                                ->where('IdAtencion',$request->IdAtencion)
+                                ->whereIn('IdAtencion', [$request->IdAtencion, $request->IdEmerHosp])
+                                ->orderBy('FechaApertura', 'desc')
                                 ->paginate($request->itemsPerPage);
 
         return BalanceHidricoResource::collection($data);

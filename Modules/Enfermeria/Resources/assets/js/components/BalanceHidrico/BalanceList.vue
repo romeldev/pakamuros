@@ -99,12 +99,11 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdBalanceHidrico' },
-                //{ text: 'Upss', value: '' },
-                { text: 'Estancia', value: 'Estancia' },
                 { text: 'Usuario Apertura', value: 'UsuarioApertura' },
                 { text: 'Usuario Cierre', value: 'UsuarioCierre' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
-                { text: 'Fecha Cierre', value: 'FechaCierre' },,
+                { text: 'Fecha Cierre', value: 'FechaCierre' },
+                { text: 'Estancia', value: 'Estancia' },
                 { text: '', value: 'actions' },
             ],
 
@@ -130,7 +129,8 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
