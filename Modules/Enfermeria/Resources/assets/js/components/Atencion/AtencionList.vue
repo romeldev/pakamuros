@@ -41,7 +41,7 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="4">
-                    <v-switch dense inset 
+                    <v-switch dense inset
                         class="mt-1"
                         true-value="1"
                         false-value="0"

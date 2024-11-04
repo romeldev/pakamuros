@@ -30,7 +30,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="save" :loaging="form.busy">RECONNECTAR</v-btn>
+                <v-btn color="primary" @click="save" :loading="form.busy">RECONNECTAR</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -64,7 +64,7 @@ export default {
                 this.$emit('event:success', data);
                 this.close();
             } catch (error) {
-                console.log(error);
+                this.$toast2('error', error);
             }
         }
     }

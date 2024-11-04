@@ -226,5 +226,5 @@ class ReporteCitasController extends Controller
             return Excel::download(new CitasSolicitadasCallCenterExport(collect($historias)), "CITAS-SOLICITADAS-CALLCENTER.xlsx");
         }
     }
-    
+
 }

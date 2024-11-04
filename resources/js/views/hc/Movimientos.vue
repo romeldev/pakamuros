@@ -121,6 +121,7 @@
       </CbasicFilterNuevo>
     </v-card-title>
     <v-card-text class="py-1">
+
       <c-simple-data-table
         :apiResource="apiResource"
         :headers="headers"
@@ -132,6 +133,7 @@
         <template slot="fechaSolicitud" slot-scope="{ item }">
           <div>{{ item.fechaSolicitud }} {{ item.horaSolicitud }}</div>
         </template>
+
         <template slot="devuelto" slot-scope="{ item }">
           <v-chip small label>
             <v-icon v-if="item.vencido" color="error"
