@@ -30,8 +30,8 @@
                         active-class="primary lighten-4"
                     >
                         <template v-for="estancia in items">
-                            <v-subheader :key="`sh-${estancia.Secuencia}`">{{ estancia.Servicio }}</v-subheader>
-                            <v-divider :key="`divider-${estancia.Secuencia}`" class="ma-0"></v-divider>
+                            <v-subheader :key="`sh-${estancia.IdEstancia}-${estancia.Secuencia}`">{{ estancia.Servicio }}</v-subheader>
+                            <v-divider :key="`divider-${estancia.IdEstancia}-${estancia.Secuencia}`" class="ma-0"></v-divider>
 
                             <template v-for="evolucion in estancia.evoluciones">
                                 <v-card :key="`card-${evolucion.IdEvolucion}`" :loading="navigationLoading && navigationIdEvolucion==evolucion.IdEvolucion" tile flat>
@@ -138,7 +138,6 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
-        
     },
 
     computed: {
@@ -154,6 +153,9 @@ export default {
 
             navigationLoading: state => state.config.navigationLoading,
             navigationIdEvolucion: state => state.config.navigationIdEvolucion,
+            //emerhospi: state => state.emergencia.atencion.atencion.EmerHosp,
+            estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
+            evolucionesEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Evoluciones
         }),
 
         ...mapGetters({
@@ -161,12 +163,27 @@ export default {
         }),
 
         items() {
+            if(this.estanciasEmerH){
+                this.estancias.push(...this.estanciasEmerH)
+                this.estancias.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
+            } 
+            if(this.evolucionesEmerH){
+                this.evoluciones.push(...this.evolucionesEmerH)
+                this.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion);
+            } 
             return this.estancias.map(estancia => {
+                return {
+                    ...estancia,
+                    evoluciones: this.evoluciones.filter(x => x.SecuenciaEstancia == estancia.Secuencia && x.IdAtencion == estancia.IdAtencion)
+                }
+            })
+
+            /*return this.estancias.map(estancia => {
                 return {
                     ...estancia,
                     evoluciones: this.evoluciones.filter(x => x.SecuenciaEstancia == estancia.Secuencia)
                 }
-            })
+            })*/
         },
 
         hasEvoluciones() {

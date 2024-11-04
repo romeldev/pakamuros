@@ -101,9 +101,9 @@ export default {
             let diff2 = 0
 
             if(hosp){              
-                fechaHoraEgreso = this.emerHosp?.FechaHoraEgreso;
+                fechaHoraEgreso = this.emerHosp.Atencion?.FechaHoraEgreso;
                 fechaEgreso = fechaHoraEgreso ? this.$moment(fechaHoraEgreso) :  this.$moment()
-                diff2 = fechaEgreso.diff(this.$moment(this.emerHosp.FechaHoraIngreso));
+                diff2 = fechaEgreso.diff(this.$moment(this.emerHosp.Atencion.FechaHoraIngreso));
             }
 
             diff = diff + diff2

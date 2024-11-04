@@ -36,7 +36,7 @@
         $servicio = $receta->Servicio;
     }
 
-    if($atencion->IdTipoServicio == 2){ // emergencia
+    if(in_array($atencion->IdTipoServicio,[2,3])){ // emergencia y hospi
         $servicio = $receta->Evolucion->Servicio;
     }
     $logoHospital = logoHospital('base64');
