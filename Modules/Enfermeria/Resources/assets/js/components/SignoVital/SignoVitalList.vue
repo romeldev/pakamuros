@@ -101,8 +101,8 @@ export default {
                 { text: 'Peso', value: 'Peso' },
                 { text: 'Talla', value: 'Talla' },
                 { text: 'Pab', value: 'Pab' },
-                { text: 'Usuario', value: 'Usuario' },
                 { text: 'Servicio', value: 'Servicio' },
+                { text: 'Usuario', value: 'Usuario' },
                 // { text: 'Evolucion', value: 'IdEvolucion' },
                 { text: '', value: 'actions' },
             ],
@@ -155,7 +155,8 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data

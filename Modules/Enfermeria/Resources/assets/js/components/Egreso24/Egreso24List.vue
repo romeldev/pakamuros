@@ -109,6 +109,7 @@ export default {
                 { text: 'Drenaje', value: 'DRE01' },
                 { text: 'Otros #1', value: 'OE01' },
                 { text: 'Otros #2', value: 'OE02' },
+                { text: 'Servicio', value: 'Servicio' },
                 { text: 'Responsable', value: 'Responsable' },
                 { text: '', value: 'actions' },
             ],
@@ -144,7 +145,8 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const {data} = await axios.get(this.apiResource, {params})
                 this.items = data.data

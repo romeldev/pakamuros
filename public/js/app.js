@@ -129618,11 +129618,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       headers: [{
         text: 'ID',
         value: 'IdBalanceHidrico'
-      },
-      //{ text: 'Upss', value: '' },
-      {
-        text: 'Estancia',
-        value: 'Estancia'
       }, {
         text: 'Usuario Apertura',
         value: 'UsuarioApertura'
@@ -129635,7 +129630,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: 'Fecha Cierre',
         value: 'FechaCierre'
-      },, {
+      }, {
+        text: 'Estancia',
+        value: 'Estancia'
+      }, {
         text: '',
         value: 'actions'
       }],
@@ -129659,14 +129657,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     getData: function getData() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var params, _yield$_this$form$get, data;
+        var _this$Atencion$EmerHo, params, _yield$_this$form$get, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
               _this.loading = true;
               params = {
-                IdAtencion: _this.IdAtencion
+                IdAtencion: _this.IdAtencion,
+                IdEmerHosp: (_this$Atencion$EmerHo = _this.Atencion.EmerHosp) === null || _this$Atencion$EmerHo === void 0 ? void 0 : _this$Atencion$EmerHo.Atencion.IdAtencion
               };
               _context.next = 5;
               return _this.form.get(_this.apiResource, {
@@ -130993,6 +130992,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Otros #2',
         value: 'OE02'
       }, {
+        text: 'Servicio',
+        value: 'Servicio'
+      }, {
         text: 'Responsable',
         value: 'Responsable'
       }, {
@@ -131031,14 +131033,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     getData: function getData() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var params, _yield$axios$get, data;
+        var _this$Atencion$EmerHo, params, _yield$axios$get, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
               _this.loading = true;
               params = {
-                IdAtencion: _this.IdAtencion
+                IdAtencion: _this.IdAtencion,
+                IdEmerHosp: (_this$Atencion$EmerHo = _this.Atencion.EmerHosp) === null || _this$Atencion$EmerHo === void 0 ? void 0 : _this$Atencion$EmerHo.Atencion.IdAtencion
               };
               _context.next = 5;
               return axios.get(_this.apiResource, {
@@ -135517,6 +135520,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       }, {
         text: 'Acciones',
         value: 'actions'
+      }, {
+        text: 'Servicio',
+        value: 'Servicio'
       }],
       items: [],
       itemsLoaded: false,
@@ -136257,11 +136263,11 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         text: 'Pab',
         value: 'Pab'
       }, {
-        text: 'Usuario',
-        value: 'Usuario'
-      }, {
         text: 'Servicio',
         value: 'Servicio'
+      }, {
+        text: 'Usuario',
+        value: 'Usuario'
       },
       // { text: 'Evolucion', value: 'IdEvolucion' },
       {
@@ -136320,14 +136326,15 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     getData: function getData() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var params, _yield$_this$form$get, data;
+        var _this$Atencion$EmerHo, params, _yield$_this$form$get, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
               _this.loading = true;
               params = {
-                IdAtencion: _this.IdAtencion
+                IdAtencion: _this.IdAtencion,
+                IdEmerHosp: (_this$Atencion$EmerHo = _this.Atencion.EmerHosp) === null || _this$Atencion$EmerHo === void 0 ? void 0 : _this$Atencion$EmerHo.Atencion.IdAtencion
               };
               _context.next = 5;
               return _this.form.get(_this.apiResource, {
@@ -137418,6 +137425,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_Egreso24_Index_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./../../components/Egreso24/Index.vue */ "./Modules/Enfermeria/Resources/assets/js/components/Egreso24/Index.vue");
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -137450,17 +137463,28 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     estancias: function estancias(state) {
       return state.enfermeria.atencion.atencion.Estancias;
+    },
+    emerHosp: function emerHosp(state) {
+      return state.enfermeria.atencion.atencion.EmerHosp;
     }
   })), {}, {
     _estancias: function _estancias() {
+      if (this.emerHosp) {
+        var _this$estanciasX;
+        (_this$estanciasX = this.estanciasX).push.apply(_this$estanciasX, _toConsumableArray(this.emerHosp.Estancias));
+        this.estanciasX.sort(function (a, b) {
+          return b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia;
+        });
+      }
       return this.estanciasX.filter(function (estancia) {
         return estancia.TieneSignos > 0;
       });
     }
   }),
   methods: {
-    goGraficaSV: function goGraficaSV(IdEstancia) {
-      var path = "/enfermeria/grafica-sv?IdAtencion=".concat(this.atencion.IdAtencion, "&IdEstancia=").concat(IdEstancia !== null && IdEstancia !== void 0 ? IdEstancia : 0);
+    goGraficaSV: function goGraficaSV(estancia) {
+      var _estancia$IdEstancia;
+      var path = "/enfermeria/grafica-sv?IdAtencion=".concat(estancia.IdAtencion, "&IdEstancia=").concat((_estancia$IdEstancia = estancia.IdEstancia) !== null && _estancia$IdEstancia !== void 0 ? _estancia$IdEstancia : 0);
       window.open(path, '_blank');
     },
     submited: function submited(event) {
@@ -293241,8 +293265,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        var _vm$_estancias$;
-        return _vm.goGraficaSV((_vm$_estancias$ = _vm._estancias[0]) === null || _vm$_estancias$ === void 0 ? void 0 : _vm$_estancias$.IdEstancia);
+        return _vm.goGraficaSV(_vm._estancias[0]);
       }
     }
   }, [_c("v-icon", {
@@ -293285,7 +293308,7 @@ var render = function render() {
       key: index,
       on: {
         click: function click($event) {
-          return _vm.goGraficaSV(estancia.IdEstancia);
+          return _vm.goGraficaSV(estancia);
         }
       }
     }, [_c("v-list-item-title", [_vm._v("\n                    " + _vm._s(estancia.Servicio) + "\n                ")])], 1);

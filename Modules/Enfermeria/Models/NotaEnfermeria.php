@@ -95,16 +95,7 @@ class NotaEnfermeria extends ModelBase
         return $this->hasMany(NotaDiagnostico::class, 'IdNota', 'IdNota');
     }
 
-    public function emerHosp()
-    {   
-        if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
-            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
-        }
-        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
-            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
-        }
-    }
-
+  
     public function saveData($request)
     {
 

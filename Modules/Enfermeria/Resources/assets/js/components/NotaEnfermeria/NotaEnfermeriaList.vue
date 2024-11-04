@@ -115,6 +115,7 @@ export default {
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Fecha Cierre', value: 'FechaCierre' },
                 { text: 'Acciones', value: 'actions' },
+                { text: 'Servicio', value: 'Servicio' },
             ],
             items: [],
             itemsLoaded: false,

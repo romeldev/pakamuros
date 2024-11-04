@@ -94,6 +94,10 @@ class NotaEnfermeriaResource extends JsonResource
            'notaEvaluacion' => $notaEvaluacionArray,
            'notaIntervencion' => $notaIntervencionArray,
            'notaDiagnostico' => $notaDiagnosticoArray,
+           
+           'Usuario' => $this->Responsable->UserAbrev,
+           'Servicio' => $this->Estancia->Servicio->Nombre ?? '',
+          //  'IdEstancia' => $this->IdEstanciaHospitalaria,
 
        
 
