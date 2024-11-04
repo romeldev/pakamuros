@@ -319,8 +319,6 @@ export default {
                             return; // Detiene la ejecución para evitar el registro
                         }
                                         
-                    
-                
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
      
