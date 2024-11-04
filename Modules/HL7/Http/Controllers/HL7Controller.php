@@ -58,7 +58,7 @@ class HL7Controller extends Controller
         $IdItem = $request->IdItem;
         $IdReceta = $request->IdReceta;
         $IdHL7Type = $request->IdHL7Type;
-        $orm = ORM::build($request->IdCuenta, $IdReceta, $IdItem, $IdHL7Type);
+        $orm = ORM::build($request->IdCuenta, $IdReceta, $IdItem, $IdHL7Type, 'O01', false);
         return response()->json(HL7Resource::make($orm));
     }
 
