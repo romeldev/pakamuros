@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="showModal" width="50rem">
+    <v-dialog v-model="showModal" width="50rem" persistent>
         <v-card>
             <v-fab-transition>
                 <v-btn color="error" fab small dark top right absolute @click="close()">
