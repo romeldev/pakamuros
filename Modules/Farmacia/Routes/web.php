@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'farmacia'], function () {
     Route::get('common', 'CommonController@index');
+    Route::get('buscar-catalago', 'CommonController@insumos_filtro');
+
 
     Route::group(['prefix' => 'reporte'], function () {
         Route::get('ici_diario', 'FarmaciaReporteController@reporte_ici_diario');

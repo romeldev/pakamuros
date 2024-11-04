@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card elevation="0">
         <v-card-title>
             <CDataFilter filter :iconTag="icon" :textTag="textTag" @click:search="getData()" crud>
                 <template #crud>
@@ -7,9 +7,9 @@
                         <v-spacer></v-spacer>
                         <v-tooltip bottom>
                             <template v-slot:activator="{ on, attrs }">
-                                <v-btn color="#107D42" v-bind="attrs" v-on="on" small dark @click="print('excel')"
+                                <v-btn color="#107D42" v-bind="attrs" v-on="on" small fab dark @click="print('excel')"
                                     :loading="filters.busy">
-                                    <v-icon>mdi-microsoft-excel</v-icon>Exportar
+                                    <v-icon>mdi-microsoft-excel</v-icon>
                                 </v-btn>
                             </template>
                             <span>EXPORTAR EXCEL</span>
@@ -54,23 +54,23 @@ export default {
     }),
     mounted() {
         this.headers = [
-            { text: "N° Cuenta", align: "center", sortable: false, value: "id_atencion", },
-            { text: "Tipo Ref.", align: "center", sortable: false, value: "TipoReferencia", },
-            { text: "Estado", align: "center", sortable: false, value: "EstadoImpresion", },
-            { text: "N° Documento", align: "center", sortable: false, value: "NroDocumento", },
-            { text: "H.C.", align: "center", sortable: false, value: "NroHistoriaClinica", },
-            { text: "Apellidos Nombres", align: "start", sortable: false, value: "ApellidosNombres", },
-            { text: "Sexo", align: "center", sortable: false, value: "Sexo", },
-            { text: "Edad", align: "center", sortable: false, value: "Edad", },
-            { text: "F.C. Orden", align: "center", sortable: false, value: "OlFechaCreacion", },
-            { text: "F.C. Examen", align: "center", sortable: false, value: "ExFechaCreacion", },
-            { text: "Tipo Seguro", align: "center", sortable: false, value: "TipoSeguro", },
-            { text: "Procedencia", align: "center", sortable: false, value: "DescripcionProcedencia", },
-            { text: "Tipo Servicio", align: "center", sortable: false, value: "TIPO_SERVICIO", },
-            { text: "Consultorio", align: "center", sortable: false, value: "DescripcionServicio", },
-            { text: "P. de la Salud", align: "start", sortable: false, value: "DescripcionMedicoTratante", },
+            { text: "N° Cuenta", align: "start", sortable: false, value: "id_atencion", },
+            { text: "Tip.Ref.", align: "start", sortable: false, value: "TipoReferencia", },
+            { text: "Estado.Impre.", align: "start", sortable: false, value: "EstadoImpresion", },
+            { text: "NroDoc.", align: "start", sortable: false, value: "NroDocumento", },
+            { text: "H.C.", align: "start", sortable: false, value: "NroHistoriaClinica", },
+            { text: "ApellidosNombres", align: "start", sortable: false, value: "ApellidosNombres", },
+            { text: "Sexo", align: "start", sortable: false, value: "Sexo", },
+            { text: "Edad", align: "start", sortable: false, value: "Edad", },
+            { text: "F.C.Orden", align: "start", sortable: false, value: "OlFechaCreacion", },
+            { text: "F.C.Examen", align: "start", sortable: false, value: "ExFechaCreacion", },
+            { text: "TipoSeguro", align: "start", sortable: false, value: "TipoSeguro", },
+            { text: "Procedencia", align: "start", sortable: false, value: "DescripcionProcedencia", },
+            { text: "TIP.SERVICIO", align: "start", sortable: false, value: "TIPO_SERVICIO", },
+            { text: "Servicio", align: "start", sortable: false, value: "DescripcionServicio", },
+            { text: "Medico", align: "start", sortable: false, value: "DescripcionMedicoTratante", },
             { text: "Examen", align: "start", sortable: false, value: "examen", },
-            { text: "Area", align: "center", sortable: false, value: "area_lab", },
+            { text: "Area", align: "start", sortable: false, value: "area_lab", },
         ];
     },
     methods: {

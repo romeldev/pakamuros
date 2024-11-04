@@ -8,46 +8,43 @@
     >
       <v-card outlined>
         <v-card-title>
-            <v-icon left v-if="icon">{{ icon }}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
+          <v-icon left v-if="icon">{{ icon }}</v-icon>
+          {{ title }}
+          <v-spacer></v-spacer>
+          <v-btn icon @click="close()">
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
         </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text class="pt-3">
-            <v-row>
-                <v-col cols="12" sm="12" md="12">
-                    <v-text-field
-                    dense clearable
-                    outlined
-                    type="text"
-                    label="Descripción"
-                    v-model="form.Descripcion"
-                    hide-details="auto"
-                    :error="form.errors.has('Descripcion')"
-                    :error-messages="form.errors.get('Descripcion')"
-                    :loading="loadingMeta"
-                    :readonly="readonly"
-                    ></v-text-field>
-                </v-col>
-            </v-row>
+          <v-col cols="12" md="12">
+            <v-text-field
+              dense
+              outlined
+              type="text"
+              label="Descripcion"
+              v-model="form.Descripcion"
+              hide-details="auto"
+              :error="form.errors.has('Descripcion')"
+              :error-messages="form.errors.get('Descripcion')"
+              :loading="loadingMeta"
+              :readonly="readonly"
+            ></v-text-field>
+          </v-col>
         </v-card-text>
 
 
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="primary"
+            text color="primary"
             v-if="action == 'create'"
             @click="onSubmit()"
             :loading="saving"
           >
-            Crear
+            Guardar
           </v-btn>
           <v-btn
-            color="success"
+            text color="success"
             v-if="action == 'edit'"
             @click="onSubmit()"
             :loading="saving"
@@ -55,7 +52,7 @@
             Actualizar
           </v-btn>
           <v-btn
-            color="error"
+            text color="error"
             v-if="action == 'delete'"
             @click="onSubmit()"
             :loading="saving"

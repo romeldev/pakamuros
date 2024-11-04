@@ -890,21 +890,17 @@ __webpack_require__.r(__webpack_exports__);
     return {
       viajesHeader: [{
         value: "Lugar",
-        text: "Lugar",
-        align: 'center'
+        text: "Lugar"
       }, {
         value: "Permanencia",
-        text: "Permanencia",
-        align: 'center'
+        text: "Permanencia"
       }, {
         value: "FechaViaje",
-        text: "Fecha",
-        align: 'center'
+        text: "Fecha"
       }, {
         value: "action",
-        text: "Acciones",
-        width: "1rem",
-        align: 'center'
+        text: "",
+        width: "1rem"
       }]
     };
   },
@@ -947,7 +943,7 @@ var render = function render() {
     }
   }, [_c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "7",
       md: "8"
     }
   }, [_c("v-row", {
@@ -966,7 +962,7 @@ var render = function render() {
       loading: _vm.form.busy,
       items: _vm.meta.tipos_doc,
       "hide-details": "auto",
-      label: "Tipo Documento",
+      label: "Tip. Doc",
       "error-messages": _vm.form.errors.get("IdDocIdentidad")
     },
     model: {
@@ -1394,7 +1390,7 @@ var render = function render() {
     }
   })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "5",
       md: "4"
     }
   }, [_vm.historico.length > 0 ? _c("CSlimDataTable", {
@@ -1555,22 +1551,8 @@ var render = function render() {
       },
       expression: "dialog"
     }
-  }, [_vm._v(" "), _c("v-card", [_c("v-card-title", [_c("h4", [_vm._v("REGISTRO DE VIAJE")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      dark: "",
-      fab: "",
-      "x-small": "",
-      color: "error"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.close();
-      }
-    }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
-    staticClass: "ma-0 mb-2"
-  }), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pt-3"
+  }, [_vm._v(" "), _c("v-card", [_c("v-card-title", [_c("h6", [_vm._v("REGISTRO DE VIAJE")])]), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pb-0"
   }, [_c("v-form", {
     ref: "form"
   }, [_c("div", {
@@ -1648,8 +1630,18 @@ var render = function render() {
     }
   })], 1)])])], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
+      color: "danger",
+      text: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_vm._v(" Cerrar")]), _vm._v(" "), _c("v-btn", {
+    attrs: {
       color: "primary",
-      dark: ""
+      text: ""
     },
     on: {
       click: function click($event) {
@@ -1716,7 +1708,7 @@ var render = function render() {
             small: "",
             color: "error"
           }
-        }, [_vm._v("mdi-delete")])], 1)];
+        }, [_vm._v("mdi-close")])], 1)];
       }
     }, {
       key: "item.Permanencia",

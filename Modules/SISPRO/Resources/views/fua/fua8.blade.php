@@ -49,7 +49,7 @@
         <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>RESPONSABLE DE LA ATENCIÓN</td>
         <td colspan="1" class="bbr" style='font-size: 8pt; padding: 1px;'>{{ $ResponsableTipoPersonal }}</td>
         <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>ESPECIALIDAD</td>
-        <td colspan="1" class="bbr" style="width: 200px !important; font-size: 9px" >
+        <td colspan="1" class="bbr" style="width: 200px !important; font-size: 6px; font-weight: bold !important;" >
             {{ $ResponsableEspecialidad }}
         </td>
         <td colspan="1" class="bbr bold dark" style='font-weight: bold !important; padding: 1px; '>N° RNE</td>

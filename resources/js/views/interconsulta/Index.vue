@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="pt-2">
         <InterconsultaList ref="InterconsultaList" />
     </div>
 </template>

@@ -1,18 +1,18 @@
 <template>
-    <v-row class="ml-1 mr-1">
-        <v-col cols="12" sm="12" md="4">
+    <v-row>
+        <v-col cols="4">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>mdi-chart-line-variant</v-icon>
                     <span>EVOLUCIONES</span>
-                    <v-btn x-small icon color="primary" class="ml-1"
+                    <v-spacer></v-spacer>
+                    <v-btn rounded class="ml-3 info" x-small
                         @click="openNuevaEvolucion()"
                         v-if="evoluciones.length && !ateEmTieneAlta"
                     >
-                        <v-icon>mdi-plus</v-icon>
+                        <v-icon small left>mdi-plus</v-icon> NUEVA
                     </v-btn>
-
-                    <v-spacer></v-spacer>
+                    
                     <v-btn rounded class="emergencia" x-small
                         @click="openNuevaEvolucion()"
                         v-if="evoluciones.length==0 && !ateEmTieneAlta"
@@ -63,12 +63,12 @@
                     </v-list-item-group>
                 </v-list>
 
-
+                
             </v-card>
         </v-col>
 
         <!-- actions and content -->
-        <v-col cols="12" sm="12" md="8">
+        <v-col cols="8">
             <v-row>
                 <!-- Menu Evolucion -->
                 <v-col cols="12">
@@ -124,10 +124,10 @@ export default {
             btnNav: null,
 
             menus: [
-                { title: 'Atención', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
-                { title: 'Diagnosticos', name: 'diagnosticos', icon: 'mdi-loupe' },
+                { title: 'Atencion', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
+                { title: 'Diagnosticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
                 { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { title: 'Prescripción', name: 'prescripcion', icon: 'mdi-prescription' },
+                { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
                 { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
@@ -138,7 +138,7 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
-
+        
     },
 
     computed: {

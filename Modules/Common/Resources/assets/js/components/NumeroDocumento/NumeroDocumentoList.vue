@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
-        <v-card-title>
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-1"
+            <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
                 v-if="$canItem('CatalogoEspecialidades', 'Agregar')"
             >
@@ -13,88 +13,63 @@
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text>
-            <v-row dense>
-                <v-col cols="10" md="4" sm="6">
+        <v-card-text class="pa-0">
+
+            <v-row class="pa-3">
+                <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         label="N° de Documento"
                         v-model="form.NroDocumento"
-                        hide-details clearable
+                        hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-
-                <v-col cols="2" md="2" sm="2" class="text-left">
-                    <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
-                <v-col cols="12" class="mb-2 mt-2">
-                    <v-data-table dense
-                        :headers="headers"
-                        :items="items"
-                        disable-filtering
-                        disable-pagination
-                        disable-sort
-                        hide-default-footer
-                        :loading="loading"
-                        class="elevation-2 rounded"
-                    >
-
-                        <template v-slot:[`item.actions`]="{ item, index }" >
-                            <v-menu offset-y>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon small
-                                        v-bind="attrs"
-                                        v-on="on"
-                                        v-if="$canItem('CatalogoEspecialidades', 'Consultar') || $canItem('CatalogoEspecialidades', 'Modificar') || $canItem('CatalogoEspecialidades', 'Eliminar')"
-                                    >
-                                        <v-icon small>mdi-cog</v-icon>
-                                    </v-btn>
-                                </template>
-                                <v-list class="py-0" dense>
-                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Consultar')">
-                                        <v-list-item-title>
-                                            <v-icon small left>mdi-eye</v-icon>
-                                            Ver
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Modificar')">
-                                        <v-list-item-title class="success--text">
-                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                            Editar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Eliminar')">
-                                        <v-list-item-title class="error--text">
-                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                            Eliminar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
-                        </template>
-                    </v-data-table>
-                </v-col>
-                <v-col cols="12" sm="2" md="2">
-                    <v-select dense outlined
-                        v-model="itemsPerPage"
-                        :items="[10, 25, 50, 100]"
-                        label="Ítems por página"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="10" md="10">
-                    <v-pagination
-                        v-model="page"
-                        :length="pageCount"
-                        total-visible="7"
-                        @input="getData(false)"
-                    ></v-pagination>
-                </v-col>
             </v-row>
+            <v-data-table dense
+                :headers="headers"
+                :items="items"
+                disable-filtering
+                disable-pagination
+                disable-sort
+                hide-default-footer
+                :loading="loading"
+            >
+                <template v-slot:[`item.EsColegiatura`]="{ item }" >
+                    <v-icon small color="success" v-if="item.EsColegiatura">mdi-check</v-icon>
+                    <v-icon small color="error" v-else>mdi-close</v-icon>
+                </template>
+                <template v-slot:[`item.EsProgramado`]="{ item }" >
+                    <v-icon small color="success" v-if="item.EsProgramado">mdi-check</v-icon>
+                    <v-icon small color="error" v-else>mdi-close</v-icon>
+                </template>
 
+                <template v-slot:[`item.actions`]="{ item, index }" >
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                                v-if="$canItem('CatalogoEspecialidades', 'Consultar') || $canItem('CatalogoEspecialidades', 'Modificar') || $canItem('CatalogoEspecialidades', 'Eliminar')"
+                            >
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list class="py-0" dense>
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Consultar')">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Modificar')">
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Eliminar')">
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+                </template>
+            </v-data-table>
         </v-card-text>
-        <!-- <v-card-actions>
+        <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
                     v-model="itemsPerPage"
@@ -110,7 +85,7 @@
                 total-visible="7"
                 @input="getData(false)"
             ></v-pagination>
-        </v-card-actions> -->
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -125,18 +100,18 @@ export default {
 
             headers: [
                 // { text: 'ID', value: 'IdNumDocumento' },
-                { text: 'ID Caja', value: 'IdCaja', align: 'center' },
+                { text: 'ID Caja', value: 'IdCaja' },
                 // { text: 'Caja', value: 'nombreCaja' },
                 // { text: 'ID Tipo Comprobante', value: 'IdTipoComprobante' },
-                { text: 'Tipo Comprobante', value: 'nombreComprobante', align: 'center' },
-                { text: 'N° de Serie', value: 'NroSerie', align: 'center' },
-                { text: 'N° de Documento', value: 'NroDocumento', align: 'center' },
-                { text: 'N° de Doc Inicial', value: 'NroDocumentoInicial', align: 'center' },
-                { text: 'N° de Doc Final', value: 'NroDocumentoFinal', align: 'center' },
+                { text: 'Tipo Comprobante', value: 'nombreComprobante' },
+                { text: 'N° de Serie', value: 'NroSerie' },
+                { text: 'N° de Documento', value: 'NroDocumento' },
+                { text: 'N° de Doc Inicial', value: 'NroDocumentoInicial' },
+                { text: 'N° de Doc Final', value: 'NroDocumentoFinal' },
                 // { text: 'Se Imprime', value: 'SeImprime' },
                 // { text: 'Factura Sin IGV', value: 'FacturaSinIGV' },
 
-                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({

@@ -33,7 +33,8 @@ class InformeConsumoIntegradoController extends Controller
         $records = InformeConsumoIntegradoResource::collection($data)->resolve();
         // $records = [];
         $mpdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . "Generado por: " . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $mpdf->loadView('farmacia::reports.ICIDiario.body', compact('records'));
+        $html = view('farmacia::reports.ICIDiario.body', compact('records'))->render();
+        $mpdf->loadHTML($html);
         return $mpdf->stream('Informe de consumo integrado ' . Carbon::now() . '.pdf');
     }
 

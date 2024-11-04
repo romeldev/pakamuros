@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" clearable
                 :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
@@ -27,7 +27,7 @@ export default {
         apiUrl: "/general/transaccion",
         form: new Form({}),
         headers: [
-            // { text: "Id", sortable: false, value: "IdSession", width: "10rem", sortable: true},
+            { text: "Id", sortable: false, value: "IdSession", width: "10rem", sortable: true},
             { text: "HostName", sortable: false, value: "HostName", width: "10rem", sortable: true },
             { text: "LoginName", sortable: false, value: "LoginName", width: "10rem", sortable: true },
             { text: "IdTransaction", sortable: false, value: "IdTransaction", width: "10rem", sortable: true },
@@ -36,7 +36,7 @@ export default {
             { text: "IdDataBase", sortable: false, value: "IdDataBase", sortable: true },
             { text: "DataBaseName", sortable: false, value: "DataBaseName", sortable: true },
             { text: "QueryText", sortable: false, value: "QueryText", sortable: true },
-            { text: "Acciones", sortable: false, value: "actions", width: "2rem", },
+            { text: "", sortable: false, value: "actions", width: "2rem", },
         ]
     }),
     mounted() {

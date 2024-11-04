@@ -8,14 +8,14 @@
             <v-row dense>
                 <v-col cols="12">
                     <div v-for="(row, index) in form.Indicaciones" :key="index">
-                        <v-text-field v-model="form.Indicaciones[index]" @keydown.enter="addRow(index)" outlined dense clearable
+                        <v-text-field v-model="form.Indicaciones[index]" @keydown.enter="addRow(index)" outlined dense
                             single-line hide-details="auto" :ref="`input.${index}`" rows="1">
                             <template #prepend-inner>
                                 <span class="mt-1">{{ index + 1 }}.</span>
                             </template>
                             <template #append-outer>
-                                <v-btn class="mt-n2" icon color="error" @click="form.Indicaciones.splice(index, 1)">
-                                    <v-icon small>mdi-delete</v-icon>
+                                <v-btn icon color="error" @click="form.Indicaciones.splice(index, 1)">
+                                    <v-icon>mdi-close</v-icon>
                                 </v-btn>
                             </template>
                         </v-text-field>

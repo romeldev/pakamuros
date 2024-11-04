@@ -1,10 +1,10 @@
 <template>
     <v-app dark>
 
-        <navegation-drawer-left class="custom-drawer" :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
+        <navegation-drawer-left :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
             :noAction.sync="noAction" ></navegation-drawer-left>
 
-        <v-app-bar :clipped-left="clipped" fixed app :class="{'drawer-open': drawer, 'drawer-closed': !drawer}">
+        <v-app-bar :clipped-left="clipped" fixed app>
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
             <v-btn icon @click="$router.push({ name: 'home.logs' })">
                 <v-icon>mdi-home</v-icon>
@@ -131,18 +131,18 @@
                 <v-icon>mdi-broom</v-icon>
             </v-btn>
 
-            <!-- <notifications></notifications>
-            <v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
+            <!-- <notifications></notifications> -->
+            <!--v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
                 <v-icon>mdi-refresh</v-icon>
-            </v-btn>-->
+            </v-btn-->
 
             <v-btn icon @click.stop="rightDrawer = !rightDrawer">
                 <v-icon>mdi-cog</v-icon>
             </v-btn>
         </v-app-bar>
 
-        <v-main :class="{'drawer-open': drawer, 'drawer-closed': !drawer}" style="display: flex;">
-            <div >
+        <v-main>
+            <div>
                 <transition mode="out-in">
                     <router-view />
                 </transition>
@@ -224,7 +224,7 @@ export default {
             showPassForm: false,
             VueEnv: "development",
             LaravelEnv: "local",
-            drawer: true,
+            drawer: false,
             fixed: false,
             noAction: false,
             miniVariant: false,
@@ -347,14 +347,6 @@ export default {
 };
 </script>
 <style scoped>
-
-.drawer-open {
-    margin-left: 20px; /* Margen cuando la barra lateral está abierta */
-}
-
-.drawer-closed {
-    margin-left: 0; /* Sin margen cuando la barra lateral está cerrada */
-}
 .v-enter-active,
 .v-leave-active {
     transition: opacity 0.3s;

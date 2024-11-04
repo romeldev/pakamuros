@@ -11,62 +11,62 @@
                         @cleared="cleared"></search-nro-cuenta>
                 </div>
                 <div class="col-sm-9">
-                    <v-text-field dense outlined clearable hide-details="auto" label="Apellidos y Nombres (Paciente)"
+                    <v-text-field dense outlined hide-details="auto" label="Apellidos y Nombres (Pciente)"
                         v-model="paciente.ApellidosNombres" readonly :error="form.errors.has('tomo_prueba_id')"
                         :error-messages="form.errors.get('tomo_prueba_id')"></v-text-field>
                 </div>
                 <div class="col-sm-3">
-                    <v-text-field dense outlined clearable hide-details="auto" :label="paciente.tipoDocIdentidad"
+                    <v-text-field dense outlined hide-details="auto" :label="paciente.tipoDocIdentidad"
                         v-model="paciente.NroDocumento" readonly></v-text-field>
                 </div>
                 <div class="col-sm-9">
-                    <v-text-field dense outlined clearable hide-details="auto" label="Dirección (Paciente)"
+                    <v-text-field dense outlined hide-details="auto" label="Dirección (Paciente)"
                         v-model="paciente.DireccionDomicilio" readonly :error="form.errors.has('tomo_prueba_id')"
                         :error-messages="form.errors.get('tomo_prueba_id')"></v-text-field>
                 </div>
-                <div class="col-sm-3 col-4">
-                    <v-text-field dense outlined clearable readonly hide-details="auto" label="Edad" v-model="form.edad_text"
+                <div class="col-sm-3">
+                    <v-text-field dense outlined readonly hide-details="auto" label="Edad" v-model="form.edad_text"
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
                 </div>
-                <div class="col-sm-4 col-8">
-                    <v-autocomplete dense outlined clearable hide-details="auto" label="Consultorio Origen"
+                <div class="col-4">
+                    <v-autocomplete dense outlined hide-details="auto" label="Servicio Origen"
                         :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="servicios"
                         :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </div>
 
-                <div class="col-sm-5 col-12">
-                    <v-autocomplete dense outlined clearable hide-details="auto" label="Consultorio Destino"
+                <div class="col-5">
+                    <v-autocomplete dense outlined hide-details="auto" label="Servicio Destino"
                         v-model="form.serv_dest_id" :items="serv_dest" :error="form.errors.has('serv_dest_id')"
                         :error-messages="form.errors.get('serv_dest_id')"></v-autocomplete>
                 </div>
                 <div class="col-sm-4">
-                    <v-text-field dense outlined clearable hide-details="auto" type="date" label="Fecha (Hospitalización)"
+                    <v-text-field dense outlined hide-details="auto" type="date" label="Fecha (Hospitalización)"
                         v-model="form.fecha_hospitalizacion" :error="form.errors.has('fecha_hospitalizacion')"
                         :error-messages="form.errors.get('fecha_hospitalizacion')"></v-text-field>
                 </div>
                 <div class="col-sm-4">
-                    <v-text-field dense outlined clearable hide-details="auto" type="time" label="Hora (Hospitalización)"
+                    <v-text-field dense outlined hide-details="auto" type="time" label="Hora (Hospitalización)"
                         v-model="form.hora_hospitalizacion" :error="form.errors.has('hora_hospitalizacion')"
                         :error-messages="form.errors.get('hora_hospitalizacion')"></v-text-field>
                 </div>
 
                 <div class="col-sm-4">
-                    <v-text-field dense outlined clearable hide-details="auto" type="date" label="Fecha (Cirugía)"
+                    <v-text-field dense outlined hide-details="auto" type="date" label="Fecha (Cirugía)"
                         v-model="form.fecha_estimada_qx" :error="form.errors.has('fecha_estimada_qx')"
                         :error-messages="form.errors.get('fecha_estimada_qx')"></v-text-field>
                 </div>
                 <div class="col-sm-3">
-                    <v-text-field dense outlined clearable hide-details="auto" label="Teléfono (Apoderado)"
+                    <v-text-field dense outlined hide-details="auto" label="Teléfono (Apoderado)"
                         v-model="form.telefono_apoderado" :error="form.errors.has('telefono_apoderado')"
                         :error-messages="form.errors.get('telefono_apoderado')"></v-text-field>
                 </div>
                 <div class="col-sm-9">
-                    <v-text-field dense outlined clearable hide-details="auto" label="Apellidos y Nombres (Apoderado)"
+                    <v-text-field dense outlined hide-details="auto" label="Apellidos y Nombres (Apoderado)"
                         v-model="form.apoderado" :error="form.errors.has('apoderado')"
                         :error-messages="form.errors.get('apoderado')"></v-text-field>
                 </div>
-                <div class="col-12">
+                <div class="col-6">
                     <!-- <search-diagnostico @selected="handleDiagnostico($event)"></search-diagnostico> -->
                     <BuscadorDiagnostico @selected="handleDiagnostico"></BuscadorDiagnostico>
                 </div>
@@ -79,13 +79,13 @@
             </div>
         </template>
         <template #actionsprependspacer>
-            <v-btn color="primary" @click="print" :disabled="!form.id">
-                <v-icon small>mdi-printer</v-icon>
-                <span>Imprimir</span>
+            <v-btn color="primary" @click="print" :disabled="!form.id" text>
+                <v-icon>mdi-printer</v-icon>
+                <span>IMPRIMIR</span>
             </v-btn>
-            <v-btn color="warning" @click="openSSOP" :disabled="!(form.id && !isNull(form.fecha_estimada_qx))" >
+            <v-btn color="warning" @click="openSSOP" :disabled="!(form.id && !isNull(form.fecha_estimada_qx))" text>
                 <img :src="$imgIcon('img-sala-de-operaciones')" width="16" height="16" />
-                <span>Solicitud SOP</span>
+                <span>SOLICITUD SOP</span>
             </v-btn>
             <SSOPForm @submited="submitedSSOP" ref="ssopFormRef" />
         </template>
@@ -99,7 +99,7 @@ export default {
     components: { SSOPForm },
     data: () => ({
         icon: "mdi-clipboard-list",
-        title: "SOLICITUD HOSPITALIZACIÓN",
+        title: "SOLICITUD DE HOSPITALIZACIÓN",
         dialog: false,
         dialogWidth: "60rem",
         metaService: "getMetaCRUDOrdenHosp", //si es null no hace request
@@ -135,9 +135,9 @@ export default {
             TipoEdad: null,
         }),
         RespHeaders: [
-            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem", align: 'center' },
+            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
             { text: "Nombre", value: "Descripcion", sortable: false },
-            { text: "Acciones", value: "actions", sortable: false, width: "5rem", align: 'center' },
+            { text: "", value: "actions", sortable: false, width: "5rem" },
         ],
     }),
     computed: {

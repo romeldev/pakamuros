@@ -9,43 +9,43 @@
             <v-row>
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined type="datetime-local" label="Fecha" v-model="form.FechaHoraEgreso"
-                        hide-details="auto" :error="form.errors.has('FechaHoraEgreso')" clearable
+                        hide-details="auto" :error="form.errors.has('FechaHoraEgreso')"
                         :error-messages="form.errors.get('FechaHoraEgreso')" :readonly="readonly"></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-select dense outlined :items="destinosAtencionPorTipoServicio" label="Destino"
-                        v-model="form.IdDestinoAtencion" hide-details="auto" clearable
+                        v-model="form.IdDestinoAtencion" hide-details="auto"
                         :error="form.errors.has('IdDestinoAtencion')"
                         :error-messages="form.errors.get('IdDestinoAtencion')" @change="changeDestino"
                         :readonly="readonly"></v-select>
                 </v-col>
                 <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60">
                     <v-text-field dense outlined type="date" label="Proxima Cita" v-model="form.ProximaCita"
-                        hide-details="auto" :error="form.errors.has('ProximaCita')" clearable
+                        hide-details="auto" :error="form.errors.has('ProximaCita')"
                         :error-messages="form.errors.get('ProximaCita')" :readonly="readonly"></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-select dense outlined :clearable="!form.IdReferencia" :items="tiposReferencia"
                         label="Tipo de referencia" v-model="form.IdTipoReferencia" hide-details="auto"
-                        :error="form.errors.has('IdTipoReferencia')" clearable
+                        :error="form.errors.has('IdTipoReferencia')"
                         :error-messages="form.errors.get('IdTipoReferencia')" @change="changeTipoReferencia"
                         :disabled="!enableReferencia" :readonly="readonly"></v-select>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-text-field dense outlined label="N° Referencia" v-model="form.NroReferencia" hide-details="auto" clearable
+                    <v-text-field dense outlined label="N° Referencia" v-model="form.NroReferencia" hide-details="auto"
                         :error="form.errors.has('NroReferencia')" :error-messages="form.errors.get('NroReferencia')"
                         :disabled="!enableReferencia" :readonly="readonly"></v-text-field>
                 </v-col>
                 <v-col cols="12">
                     <select-establecimiento dense outlined ref="SelectEstablecimiento"
                         :label="`Estab. Referencia ${form.IdEstablecimiento || ''}`" v-model="form.IdEstablecimiento"
-                        hide-details="auto" :error="form.errors.has('IdEstablecimiento')" clearable
+                        hide-details="auto" :error="form.errors.has('IdEstablecimiento')"
                         :error-messages="form.errors.get('IdEstablecimiento')" :IdTipoReferencia="form.IdTipoReferencia"
                         :disabled="!enableReferencia" :readonly="readonly"></select-establecimiento>
                 </v-col>
                 <v-col cols="12">
                     <v-textarea dense outlined rows="2" label="Observaciones" v-model="form.Observaciones"
-                        hide-details="auto" :error="form.errors.has('Observaciones')" clearable
+                        hide-details="auto" :error="form.errors.has('Observaciones')"
                         :error-messages="form.errors.get('Observaciones')" :readonly="readonly"></v-textarea>
                 </v-col>
             </v-row>
@@ -85,12 +85,12 @@
             </div> -->
 
             <v-spacer></v-spacer>
-            <v-btn small @click="onDelete()" :loading="deleting" :disabled="readonly" v-if="form.TieneEgreso"
+            <v-btn text small @click="onDelete()" :loading="deleting" :disabled="readonly" v-if="form.TieneEgreso"
                 color="error">
                 Anular
             </v-btn>
 
-            <v-btn small @click="onSave()" :loading="saving" :disabled="readonly"
+            <v-btn text small @click="onSave()" :loading="saving" :disabled="readonly"
                 :color="form.TieneEgreso ? 'success' : 'primary'">
                 {{ form.TieneEgreso ? 'Actualizar' : 'Guardar' }}
             </v-btn>
@@ -98,7 +98,7 @@
 
         <v-card-actions>
             <v-spacer />
-            <v-btn color="primary" @click="openHospForm()" :loading="saving" v-if="form.IdDestinoAtencion == 11">
+            <v-btn text color="primary" @click="openHospForm()" :loading="saving" v-if="form.IdDestinoAtencion == 11">
                 HOSPITALIZAR
             </v-btn>
         </v-card-actions>

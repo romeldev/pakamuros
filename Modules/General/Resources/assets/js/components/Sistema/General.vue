@@ -62,7 +62,7 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-
+                
                 <!-- NombreAnio -->
                 <v-col cols="12">
                     <v-textarea dense outlined
@@ -79,7 +79,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
+            <v-btn small text color="blue" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>

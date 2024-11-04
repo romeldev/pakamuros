@@ -1,56 +1,56 @@
 <template>
-    <v-card>
+    <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
+            <c-basic-filters  iconTag="gif-cita" textTag="ADMISIÓN" :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
                 :excel="false" @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
                 @crudClicked="$refs.seleccionformref.openForm($event)">
-                <template v-slot:title> ADMISIÓN </template>
+                <template v-slot:title> ADMISION </template>
                 <template slot="filters" slot-scope="{ meta }">
-                    <v-col cols="12" sm="6" md="3">
+                    <div class="col-md-4 col-lg-2">
                         <v-autocomplete label="Admisionista" v-model="filters.admisionista_id" :items="meta.admisionistas"
                             hide-details dense outlined clearable></v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="3">
+                    </div>
+                    <div class="col-md-4 col-lg-2">
                         <v-autocomplete label="Tipo Servicio" v-model="filters.tipo_servicio_id"
                             :items="meta.tipos_servicio" hide-details dense outlined clearable></v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="3">
+                    </div>
+                    <div class="col-md-4 col-lg-2">
                         <v-autocomplete label="Tipo Alta" v-model="filters.tipo_alta_id" :items="meta.tipos_alta"
                             hide-details dense outlined clearable></v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="3">
+                    </div>
+                    <div class="col-md-4 col-lg-4">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.don_mdl_don.openModal()" @click:clear="clearPaciente"
                             v-on:keyup.enter="$refs.don_mdl_don.openModal()"></v-text-field>
-                    </v-col>
+                    </div>
                 </template>
                 <template v-slot:datefilters>
-                    <v-col cols="6" sm="6" md="2">
-                        <v-select hide-details dense outlined clearable :items="tipos_periodos" v-model="filters.tipo_periodo"
+                    <div class="col-md-2 col-lg-2">
+                        <v-select hide-details dense outlined :items="tipos_periodos" v-model="filters.tipo_periodo"
                             label="Buscar en Periodo por"></v-select>
-                    </v-col>
-                    <v-col cols="6" sm="6" md="2">
-                        <v-text-field hide-details dense outlined clearable type="date" v-model="filters.date_start"
+                    </div>
+                    <div class="col-md-2 col-lg-2">
+                        <v-text-field hide-details dense outlined type="date" v-model="filters.date_start"
                             label="Fecha Inicio"></v-text-field>
-                    </v-col>
-                    <v-col cols="6" sm="6" md="2">
-                        <v-text-field hide-details dense outlined clearable type="time" v-model="filters.time_start"
+                    </div>
+                    <div class="col-md-2 col-lg-2">
+                        <v-text-field hide-details dense outlined type="time" v-model="filters.time_start" clearable
                             label="Hora Inicio"></v-text-field>
-                    </v-col>
-                    <v-col cols="6" sm="6" md="2">
-                        <v-text-field hide-details dense outlined clearable type="date" v-model="filters.date_end"
+                    </div>
+                    <div class="col-md-2 col-lg-2">
+                        <v-text-field hide-details dense outlined type="date" v-model="filters.date_end"
                             label="Fecha Fin"></v-text-field>
-                    </v-col>
-                    <v-col cols="6" sm="6" md="2">
-                        <v-text-field hide-details dense outlined clearable type="time" v-model="filters.time_end"
+                    </div>
+                    <div class="col-md-2 col-lg-2">
+                        <v-text-field hide-details dense outlined type="time" clearable v-model="filters.time_end"
                             label="Hora Fin"></v-text-field>
-                    </v-col>
+                    </div>
                 </template>
             </c-basic-filters>
         </v-card-title>
-        <v-card-text>
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload" dense
+        <v-card-text class="py-1">
+            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="seleccionfiltersref">
                 <template slot="PacienteFullName" slot-scope="{ item }">
                     <div>{{ item.PacienteFullName | capitalize }}</div>
@@ -83,10 +83,11 @@
                     </v-btn>
                     <v-menu bottom offset-y v-else>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn v-bind="attrs" v-on="on" icon small>
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
-
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
+                                Estancias
+                                <v-icon right>
+                                    mdi-arrow-down-drop-circle-outline
+                                </v-icon></v-btn>
                         </template>
                         <v-list dense>
                             <v-list-item v-for="(estancia, index) in item.estancias" :key="index"
@@ -151,73 +152,73 @@ export default {
         this.headers = [
             {
                 text: "N° Cuenta",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "IdCuentaAtencion",
             },
             {
                 text: "Paciente",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "PacienteFullName",
             },
             {
-                text: "N° H. Clínica",
-                align: "center",
+                text: "N° Historia Clínica",
+                align: "start",
                 sortable: false,
                 value: "hc",
             },
             {
                 text: "Fecha Ingreso",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "FechaIngreso",
             },
             {
                 text: "Servicio Ingreso",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "ServicioIngreso",
             },
             {
                 text: "Fecha Egreso",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "FechaEgreso",
             },
             {
                 text: "Alta",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "tipoAlta",
             },
             {
                 text: "Tipo Financiamiento",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "FuenteFinanciamiento",
             },
             {
                 text: "Estado Cuenta",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "Estado",
             },
             {
                 text: "Adm.Reg.",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "empleado_text",
             },
             {
                 text: "Fecha Registro",
-                align: "center",
+                align: "start",
                 sortable: false,
                 value: "FechaCreacion",
             },
             {
-                text: "Acciones",
-                align: "center",
+                text: "",
+                align: "start",
                 sortable: false,
                 value: "actions",
                 width: "5",

@@ -24,7 +24,7 @@
                     </template>
                     <template v-slot:item.actions="{ item }">
                         <v-btn x-small outlined color="green darken-1" class="mr-2"
-                            @click="editItem(item)">Actualizar</v-btn>
+                            @click="editItem(item)">Editar</v-btn>
                     </template>
                 </v-data-table>
                 <formulario-item-plantilla :dialog.sync="dialogItemPlantilla" :action.sync="actionOfForm"

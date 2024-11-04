@@ -18,16 +18,16 @@
                 v-if="!readonly && atencion.SincronizaLab=='1'"
                 title="Sincronizar Procedimientos"
             >
-                <v-icon>mdi-update</v-icon>
+                <v-icon>mdi-update</v-icon>                            
             </v-btn>
         </v-card-subtitle>
         <v-divider class="ma-0" v-if="items.length"></v-divider>
         <v-card-text class="pa-0" v-if="items.length">
-
+            
             <!-- <template v-for="(item, key) in items">
                 <v-card :key="`card-${key}`" tile flat>
                     <v-row no-gutters class="pa-2">
-                        <v-col cols="12">
+                        <v-col cols="12">                           
                             <v-menu offset-y tabindex="-1">
                                 <template v-slot:activator="{ on, attrs }">
                                     <v-btn icon small
@@ -65,11 +65,11 @@
                         </v-col>
                         <v-col cols="12" class="text-caption">
                             <span>{{ item.Observacion }}</span>
-                        </v-col>
+                        </v-col>                    
                     </v-row>
                 </v-card>
                 <v-divider class="ma-0" :key="`divider-${key}`"></v-divider>
-            </template>
+            </template> 
         -->
 
             <v-data-table
@@ -78,16 +78,17 @@
                 :items="items"
                 disable-sort
                 disable-filtering
-            >
-                <template v-slot:[`item.CodigoDx`]="{ item }">
-                    <template v-if="item.CodigoDx">
+                mobile-breakpoint="0"
+            > 
+                <template v-slot:[`item.CodigoDx`]="{ item }">                
+                    <template v-if="item.CodigoDx">                        
                         <v-chip x-small outlined color="success">{{ item.CodigoDx }}</v-chip>
                     </template>
-                </template>
+                </template>  
 
-                <template v-slot:[`item.CantidadEjecutada`]="{ item }">
-                    <template v-if="item.CantidadEjecutada">
-                        <v-progress-linear
+                <template v-slot:[`item.CantidadEjecutada`]="{ item }">                
+                    <template v-if="item.CantidadEjecutada">         
+                        <v-progress-linear                        
                         color="primary"
                         height="20"
                         :value="(item.CantidadEjecutada/item.CantidadSolicitada)*100"
@@ -97,12 +98,12 @@
                         </template>
                         </v-progress-linear>
                     </template>
-                </template>
-                <template v-slot:[`item.Resultado`]="{ item }">
-                    <template v-if="item.Resultado" >
-                        <v-icon :color="item.Resultado.length <= 50 ? 'success' : 'danger'">mdi-check</v-icon>
+                </template>  
+                <template v-slot:[`item.Resultado`]="{ item }">                
+                    <template v-if="item.Resultado" >         
+                        <v-icon :color="item.Resultado.length <= 50 ? 'success' : 'danger'">mdi-check</v-icon>                        
                     </template>
-                </template>
+                </template>  
 
                 <template v-slot:[`item.actions`]="{ item }" >
                     <!-- Menu -->
@@ -110,7 +111,7 @@
                                 <template v-slot:activator="{ on, attrs }">
                                     <v-btn icon small
                                         v-bind="attrs"
-                                        v-on="on"
+                                        v-on="on"                                        
                                     >
                                         <v-icon small>mdi-cog</v-icon>
                                     </v-btn>
@@ -118,19 +119,16 @@
                                 <v-list dense>
                                     <v-list-item @click="clickCrud('show', item)">
                                         <v-list-item-title>
-                                            <v-icon small left>mdi-eye</v-icon>
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
                                     <v-list-item @click="clickCrud('edit', item)" v-if="!readonly">
-                                        <v-list-item-title class="success--text">
-                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                        <v-list-item-title>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
                                     <v-list-item @click="clickCrud('delete', item)" v-if="!readonly">
-                                        <v-list-item-title class="error--text">
-                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                        <v-list-item-title>
                                             Eliminar
                                         </v-list-item-title>
                                     </v-list-item>
@@ -138,8 +136,8 @@
                     </v-menu>
                 </template>
 
-
-
+                           
+            
             </v-data-table>
 
         </v-card-text>
@@ -167,18 +165,18 @@ export default {
             apiResource: '/externa/atencion-procedimientos',
             apiSincroniza:'/externa/atenciones',
             form: new Form({
-
+              
             }),
             headers: [
                 { text: "Codigo", value: "CodigoProducto" },
-                { text: "Descripción", value: "NombreProducto" },
+                { text: "Descripción", value: "NombreProducto" },                             
                 { text: "Diagnostico", value: "CodigoDx" },
                 { text: "Resultado", value: "Resultado" },
                 { text: "Ejecutado", value: "CantidadEjecutada" },
-                { text: "Acciones", value: "actions", width: 100, align: "center" },
+                { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
         }
-
+        
     },
 
     methods: {
@@ -191,20 +189,20 @@ export default {
             this.$emit('click:crud', {action, item})
         },
 
-        async sincronizaLab(){
+        async sincronizaLab(){            
             const parametros ={
                  IdAtencion:this.IdAtencion,
                  IdAtencionV:this.atencion.IdAtencionV,
                  IdRecetaV:this.atencion.IdRecetaV,
-            };
-           const url = `${this.apiSincroniza}/${this.IdAtencion}/sincronizaLab`;
-            try {
+            };                        
+           const url = `${this.apiSincroniza}/${this.IdAtencion}/sincronizaLab`; 
+            try {               
                 const {data} = await axios.put(url, parametros);
-                this.$toast('success', 'Sincronización realizada con exito!');
+                this.$toast('success', 'Sincronización realizada con exito!');               
                 this.$store.commit('externa/atencion/SET_PROCEDIMIENTOS',data.data);
-            } catch (error) {
+            } catch (error) {                
                 console.error('Error al sincronizar con el procedimiento almacenado:', error);
-            }
+            }            
         },
 
         updateItem({action, item}){

@@ -2,17 +2,7 @@
     <v-row justify="center">
         <v-dialog v-model="showModal" persistent max-width="80vw">
             <v-card>
-            <v-card-title>
-                <v-icon left>mdi-file-edit</v-icon>
-                Editar Exámenes
-                <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-
-                <v-card-text class="pt-3">
+                <v-card-text>
                     <v-row justify="center">
                         <v-col class="text-center">
                             Exámenes disponibles
@@ -20,14 +10,14 @@
                         </v-col>
                     </v-row>
                     <v-row>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="6">
                             <v-card>
                                 <v-card-title>
                                     <v-spacer></v-spacer>
-                                    <v-text-field v-model="searchItems" append-icon="mdi-magnify" label="Buscar" outlined dense
+                                    <v-text-field v-model="searchItems" append-icon="mdi-magnify" label="Buscar"
                                         single-line hide-details></v-text-field>
                                 </v-card-title>
-                                <v-data-table :headers="headers" :items="_items" :loading="form.busy" disable-sort
+                                <v-data-table :headers="headers" :items="_items" :loading="form.busy"
                                     :search="searchItems" :footer-props="{
                                         'items-per-page-options': [5, 10, 15],
                                     }" :items-per-page="5">
@@ -39,14 +29,14 @@
                                 </v-data-table>
                             </v-card>
                         </v-col>
-                        <v-col cols="12" sm="6">
+                        <v-col cols="6">
                             <v-card>
                                 <v-card-title>
                                     <v-spacer></v-spacer>
-                                    <v-text-field v-model="searchItemsSelected" append-icon="mdi-magnify" label="Buscar" outlined dense
+                                    <v-text-field v-model="searchItemsSelected" append-icon="mdi-magnify" label="Buscar"
                                         single-line hide-details></v-text-field>
                                 </v-card-title>
-                                <v-data-table :headers="headers" :items="form.examenes" :loading="form.busy" disable-sort
+                                <v-data-table :headers="headers" :items="form.examenes" :loading="form.busy"
                                     :search="searchItemsSelected">
                                     <template v-slot:item.actions="{ item }">
                                         <v-btn color="error" fab x-small dark @click="remove(item)">
@@ -60,8 +50,8 @@
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
-                    <!-- <v-btn color="red darken-1" @click="close()">Cancelar</v-btn> -->
-                    <v-btn color="success" :loading="form.busy" @click="save()">Actualizar</v-btn>
+                    <v-btn color="red darken-1" text @click="close()">Cancelar</v-btn>
+                    <v-btn color="blue darken-1" :loading="form.busy" outlined @click="save()">Guardar</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>

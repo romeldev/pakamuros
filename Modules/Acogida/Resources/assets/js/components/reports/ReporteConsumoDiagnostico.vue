@@ -133,7 +133,7 @@
                                         </v-btn>
 
                                         <v-btn color="error" @click="setAtencion">
-                                            <v-icon color="red">mdi-close</v-icon>
+                                            <v-icon>mdi-close</v-icon>
                                         </v-btn>
                                     </v-btn-toggle>
 

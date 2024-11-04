@@ -2,13 +2,13 @@
     <v-card  :color="esDeNuestroEstab?'blue lighten-5': 'red lighten-5'" outlined>
         <v-card-text v-if="info.IdSiaSis">
             <!--ID: {{ info.IdSiaSis }}<br> -->
-            Código: {{ info.CodigoAsegurado }}<br>
-            Establecimiento: {{ `${info.CodigoEstab} - ${info.DescripcionEstab}` }}<br>
-            Ubicación: {{ info.UbicacionEstab }}
+            Codigo: {{ info.CodigoAsegurado }}<br>
+            Estab: {{ `${info.CodigoEstab} - ${info.DescripcionEstab}` }}<br>
+            Ubicacion: {{ info.UbicacionEstab }}
 
             <span v-if="info.FechaCaducidad">
                 <br>
-                F. Caducidad: {{ info.FechaCaducidad? this.$moment(info.FechaCaducidad).format('DD/MM/YYYY'): '' }}
+                F.Caducidad: {{ info.FechaCaducidad? this.$moment(info.FechaCaducidad).format('DD/MM/YYYY'): '' }}
             </span>
         </v-card-text>
     </v-card>

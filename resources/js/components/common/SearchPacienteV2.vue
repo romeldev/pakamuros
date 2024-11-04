@@ -1,54 +1,43 @@
 <template>
     <v-card elevation="0" :max-width="maxWidth">
-        <v-card-title>
-            <v-icon left>mdi-account-search-outline</v-icon>
-            Buscar Paciente
-            <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" tabindex="-1" @click="closeEvent()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
-        </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-        <v-card-text class="pt-2">
-            <v-row  dense>
-
-                <!-- <v-col cols="4" md="4">
-                    <v-text-field label="ID" v-mask="'############'" v-model="form.idPaciente" dense hide-details="auto"
-                        outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
-                </v-col> -->
-
-                <v-col cols="6" sm="6" md="3">
-                    <v-text-field label="N° Historia Clínica" v-mask="'############'" v-model="form.documento" dense hide-details="auto"
-                        outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
-                </v-col>
-                <v-col cols="6" sm="6" md="3">
-                    <v-text-field label="N° Archivo" v-mask="'############'" v-model="form.hc" dense hide-details="auto" outlined
-                        @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
-                </v-col>
-                <v-col cols="9" sm="9" md="4">
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="12">
                     <v-text-field label="Apellidos y Nombres" v-model="form.fullName" dense hide-details="auto" outlined
                         @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
                 </v-col>
-                <v-col cols="3" sm="3" md="2">
-                    <v-btn color="primary" @click="$refs.dataTable.getRecords()" :loading="loading" fab small class="ml-2">
-                        <v-icon>mdi-magnify</v-icon>
-                    </v-btn>
+                <v-col cols="6" md="4">
+                    <v-text-field label="N° Historia Clínica" v-mask="'############'" v-model="form.documento" dense hide-details="auto"
+                        outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
+                </v-col>
+                <v-col cols="6" md="4">
+                    <v-text-field label="N° Archivo" v-mask="'############'" v-model="form.hc" dense hide-details="auto" outlined
+                        @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
+                </v-col>
+                <v-col cols="6" md="4">
+                    <v-text-field label="ID" v-mask="'############'" v-model="form.idPaciente" dense hide-details="auto"
+                        outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="10"
+                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="6"
                         @handleItem="selected($event)" @dblclick:row="selected($event)">
                         <template slot="ApellidosNombres" slot-scope="{ item }">
                             {{ item.ApellidosNombres | capitalize}}
                         </template>
                         <template #actions="{ item }">
-                            <v-btn @click="selected(item)" x-small icon color="primary">
-                                <v-icon>mdi-plus</v-icon>
+                            <v-btn @click="selected(item)" x-small icon outlined color="primary">
+                                <v-icon>mdi-plus-circle-outline</v-icon>
                             </v-btn>
                         </template>
                     </CDataTable>
                 </v-col>
             </v-row>
-
+            <v-fab-transition>
+                <v-btn color="error" fab small dark top right absolute tabindex="-1"
+                    style="margin-top: 20px; margin-right: -10px" @click="closeEvent()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-fab-transition>
         </v-card-text>
     </v-card>
 </template>
@@ -57,7 +46,7 @@
 export default {
     components: {},
     props: {
-        maxWidth: { type: String, default: "70rem" },
+        maxWidth: { type: String, default: "100%" },
         apiUrl: { type: String, default: "/common" },
         returnObject: { type: Boolean, default: false },
     },
@@ -80,7 +69,7 @@ export default {
             { text: "Apellidos y Nombres", value: "ApellidosNombres" },
             { text: "N° Historia Clínica", value: "NroDocumento" },
             { text: "N° Archivo", value: "NroHistoriaClinica" },
-            { text: "Acciones", value: "actions", sortable: false, width: "2rem", align:'center' },
+            { text: "", value: "actions", sortable: false, width: "2rem" },
         ],
     }),
     mounted() {

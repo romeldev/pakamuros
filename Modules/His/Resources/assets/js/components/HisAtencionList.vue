@@ -1,173 +1,150 @@
 <template>
-    <v-card :loading="loading">
-        <v-card-subtitle >
-                <!-- class="pa-3 ml-2 mr-2 mt-1" -->
-            <fieldset>
-                <legend>
-                    <v-row dense>
-                        <v-col>
-                            <v-chip small label outlined>
-                                <v-icon left>{{ icon }}</v-icon>
-                                Atenciones Hiseadas
-                            </v-chip>
-                            <v-btn text class="font-weight-bold font-custom control-label"
-                                :color="isVisible ? 'error' : 'primary'"
-                                @click="toggleVisibility"
-                                dark>
-                                <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
+    <v-card elevation="0" class="m-2">
+      <v-card-title class="pb-1">
+        <v-row>
+            <v-col cols="12" class="d-flex">
+                
+                <v-icon left>{{ icon }}</v-icon>Atenciones Hiseadas
+                <v-spacer></v-spacer>
+                <v-btn color="primary" small rounded @click="getData()">
+                    <v-icon left>mdi-magnify</v-icon>
+                    Listar
+                </v-btn>
+            </v-col>
+        </v-row>
+        </v-card-title>
+
+      <v-card-text>
+        <v-row class="mt-1">
+          <!-- IdMedico -->
+          <v-col class="col-md-3 col-lg-3">
+            <v-autocomplete
+              outlined
+              dense
+              :items="meta.medicos"
+              v-model="form.IdMedico"
+              label="Médico"
+              hide-details="auto"
+              :error="form.errors.has('IdMedico')"
+              :error-messages="form.errors.get('IdMedico')"
+              :loading="loadingMeta"
+            ></v-autocomplete>
+          </v-col>
+          <!-- IdServicio -->
+          <v-col class="col-md-3 col-lg-3">
+            <v-autocomplete
+              outlined
+              dense
+              :items="meta.servicios"
+              v-model="form.IdServicio"
+              label="Servicio CE"
+              hide-details="auto"
+              :error="form.errors.has('IdServicio')"
+              :error-messages="form.errors.get('IdServicio')"
+              :loading="loadingMeta"
+            ></v-autocomplete>
+          </v-col>
+          <!-- Turno -->
+          <v-col class="col-md-2 col-lg-2">
+            <v-select
+              outlined
+              dense
+              :items="turnos"
+              v-model="form.Turno"
+              label="Turno"
+              hide-details="auto"
+              :error="form.errors.has('Turno')"
+              :error-messages="form.errors.get('Turno')"
+              @change="changeTurno()"
+            ></v-select>
+          </v-col>
+          <!-- Fecha -->
+          <v-col cols="12" class="col-md-2 col-lg-2">
+            <v-text-field
+              outlined
+              dense
+              type="datetime-local"
+              v-model="form.FechaInicio"
+              label="Fecha"
+              hide-details="auto"
+              :error="form.errors.has('FechaInicio')"
+              :error-messages="form.errors.get('FechaInicio')"
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" class="col-md-2 col-lg-2">
+            <v-text-field
+              outlined
+              dense
+              type="datetime-local"
+              v-model="form.FechaFin"
+              label="Inicio"
+              hide-details="auto"
+              :error="form.errors.has('FechaFin')"
+              :error-messages="form.errors.get('FechaFin')"
+            ></v-text-field>
+          </v-col>
+          <!--v-col class="col-md-2 col-lg-2 py-0">
+            <v-checkbox label="Agregar Procedimientos"
+                      hide-details="auto"
+                      v-model="form.procedimientos">
+            </v-checkbox>
+          </v-col>
+          <v-col class="col-md-2 col-lg-2 py-0">
+            <v-checkbox label="Agregar Órdenes Médicas"
+                        hide-details="auto"
+                        v-model="form.ordenes">
+            </v-checkbox>
+          </v-col>
+          <v-col class="col-md-2 col-lg-2 py-0">
+            <v-checkbox label="Agregar Triaje"
+                    hide-details="auto"
+                    v-model="form.triaje">
+            </v-checkbox>
+          </v-col-->
+
+        </v-row>
+        <br>
+        <v-data-table v-if="items.length > 0" :headers="headers" :items="items" disable-sort disable-filtering
+                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
+
+                <template v-slot:[`item.FechaIngreso`]="{ item }">
+                  {{ $moment(item.FechaIngreso).format('DD/MM/YYYY HH:mm') }}
+                </template>
+                <template v-slot:[`item.FechaCrea`]="{ item }">
+                  {{ $moment(item.FechaCrea).format('DD/MM/YYYY HH:mm') }}
+                </template>
+
+
+                <template v-slot:[`item.actions`]="{ item }">
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small v-bind="attrs" v-on="on">
+                                <v-icon small>mdi-cog</v-icon>
                             </v-btn>
-                        </v-col>
-                    </v-row>
-                </legend>
-                <v-row v-if="isVisible">
-                    <!-- IdMedico -->
-                    <v-col cols="12" sm="5" md="4">
-                        <v-autocomplete
-                        outlined
-                        dense clearable
-                        :items="meta.medicos"
-                        v-model="form.IdMedico"
-                        label="Profesional de la Salud"
-                        hide-details="auto"
-                        :error="form.errors.has('IdMedico')"
-                        :error-messages="form.errors.get('IdMedico')"
-                        :loading="loadingMeta"
-                        ></v-autocomplete>
-                    </v-col>
-                    <!-- IdServicio -->
-                    <v-col cols="12" sm="4" md="4">
-                        <v-autocomplete
-                        outlined
-                        dense clearable
-                        :items="meta.servicios"
-                        v-model="form.IdServicio"
-                        label="Consultorio CE"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        :loading="loadingMeta"
-                        ></v-autocomplete>
-                    </v-col>
-                    <!-- Turno -->
-                    <v-col cols="12" sm="3" md="4">
-                        <v-select
-                        outlined
-                        dense clearable
-                        :items="turnos"
-                        v-model="form.Turno"
-                        label="Turno"
-                        hide-details="auto"
-                        :error="form.errors.has('Turno')"
-                        :error-messages="form.errors.get('Turno')"
-                        @change="changeTurno()"
-                        ></v-select>
-                    </v-col>
-                    <!-- Fecha -->
-                    <v-col cols="12" sm="5" md="4">
-                        <v-text-field
-                        outlined
-                        dense clearable
-                        type="datetime-local"
-                        v-model="form.FechaInicio"
-                        label="Fecha Inicio"
-                        hide-details="auto"
-                        :error="form.errors.has('FechaInicio')"
-                        :error-messages="form.errors.get('FechaInicio')"
-                        ></v-text-field>
-                    </v-col>
-                    <v-col cols="10" sm="5" md="4">
-                        <v-text-field
-                        outlined
-                        dense clearable
-                        type="datetime-local"
-                        v-model="form.FechaFin"
-                        label="Decha Fin"
-                        hide-details="auto"
-                        :error="form.errors.has('FechaFin')"
-                        :error-messages="form.errors.get('FechaFin')"
-                        ></v-text-field>
-                    </v-col>
-                    <v-col cols="2" sm="2" md="2">
-                        <v-btn color="primary" small fab @click="getData()">
-                                <v-icon>mdi-magnify</v-icon>
-                            </v-btn>
-                    </v-col>
-                    <!--v-col class="col-md-2 col-lg-2 py-0">
-                        <v-checkbox label="Agregar Procedimientos"
-                                hide-details="auto"
-                                v-model="form.procedimientos">
-                        </v-checkbox>
-                    </v-col>
-                    <v-col class="col-md-2 col-lg-2 py-0">
-                        <v-checkbox label="Agregar Órdenes Médicas"
-                                    hide-details="auto"
-                                    v-model="form.ordenes">
-                        </v-checkbox>
-                    </v-col>
-                    <v-col class="col-md-2 col-lg-2 py-0">
-                        <v-checkbox label="Agregar Triaje"
-                                hide-details="auto"
-                                v-model="form.triaje">
-                        </v-checkbox>
-                    </v-col-->
+                        </template>
+                        <v-list dense>
+                            <v-list-item @click="clickCrud('show', item)">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item)">
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
 
-                </v-row>
-            </fieldset>
-        </v-card-subtitle>
-            <v-card-text>
-                <v-row>
-                    <v-col cols="12" sm="12" md="12">
-                        <v-data-table v-if="items.length > 0" :headers="headers" :items="items" disable-sort disable-filtering dense
-                            hide-default-footer :items-per-page="itemsPerPage" density="compact" class="mt-2 elevation-2 rounded">
+                </template>
 
-                            <template v-slot:[`item.FechaIngreso`]="{ item }">
-                            {{ $moment(item.FechaIngreso).format('DD/MM/YYYY HH:mm') }}
-                            </template>
-                            <template v-slot:[`item.FechaCrea`]="{ item }">
-                            {{ $moment(item.FechaCrea).format('DD/MM/YYYY HH:mm') }}
-                            </template>
-
-
-                            <template v-slot:[`item.actions`]="{ item }">
-                                <v-menu offset-y>
-                                    <template v-slot:activator="{ on, attrs }">
-                                        <v-btn icon small v-bind="attrs" v-on="on">
-                                            <v-icon small>mdi-cog</v-icon>
-                                        </v-btn>
-                                    </template>
-                                    <v-list dense>
-                                        <v-list-item @click="clickCrud('show', item)">
-                                            <v-list-item-title>
-                                                    <v-icon small left>mdi-eye</v-icon>
-                                                    Ver
-                                                </v-list-item-title>
-                                        </v-list-item>
-                                        <v-list-item @click="clickCrud('delete', item)">
-                                            <v-list-item-title class="error--text">
-                                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                                    Eliminar
-                                                </v-list-item-title>
-                                        </v-list-item>
-                                    </v-list>
-                                </v-menu>
-
-                            </template>
-
-                        </v-data-table>
-                    </v-col>
-                    <v-col v-if="items.length > 0" cols="12" sm="2" md="2">
-                                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Items por página"
-                                    hide-details="auto" @change="getData()"></v-select>
-
-                    </v-col>
-                    <v-col v-if="items.length > 0" cols="12" sm="10" md="10">
-                        <v-pagination v-model="page" :length="pageCount" total-visible="7"
-                                @input="getData(false)">
-                            </v-pagination>
-                    </v-col>
-                </v-row>
-            </v-card-text>
-
+            </v-data-table>
+      </v-card-text>
+      <v-card-actions v-if="items.length > 0">
+        <div style="width: 180px">
+            <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
+                hide-details="auto" @change="getData()"></v-select>
+        </div>
+        <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
+            @input="getData(false)">
+        </v-pagination>
+      </v-card-actions>
     </v-card>
 </template>
 
@@ -184,18 +161,17 @@ export default {
       ],
 
       headers: [
-        { text: "Atención", value: "IdAtencion", align: "center" },
-        { text: "Paciente", value: "Paciente", align: "center" },
-        { text: "N° Historia", value: "NroDocumento", align: "center" },
-        { text: "Edad", value: "Edad", align: "center" },
-        { text: "Fecha Ingreso", value: "FechaIngreso", align: "center" },
-        { text: "Usuario", value: "UsuarioCrea", align: "center" },
-        { text: "Fecha Registro", value: "FechaCrea", align: "center" },
-        { text: "Acciomes", value: "actions", width: 100, align: "center" },
+        { text: "Atencion", value: "IdAtencion" },
+        { text: "Paciente", value: "Paciente" },
+        { text: "Nro Historia", value: "NroDocumento" },
+        { text: "Edad", value: "Edad" },
+        { text: "Fecha Ingreso", value: "FechaIngreso" },
+        { text: "Usuario", value: "UsuarioCrea" },
+        { text: "Fecha Registro", value: "FechaCrea" },
+        { text: "Operaciones", value: "actions", width: 100, align: "center" },
       ],
 
       items: [],
-      isVisible: true,  //Controla la visibilidad
       page: 1,
       pageCount: 0,
       itemsPerPage: 10,
@@ -215,7 +191,6 @@ export default {
       },
       loadingMeta: false,
       loadedMeta: false,
-      loading: false,
     };
   },
 
@@ -230,9 +205,7 @@ export default {
     clickCrud(action='create', item=null) {
       this.$emit('click:crud', {action, item})
     },
-    toggleVisibility() {
-      this.isVisible = !this.isVisible; // Cambia la visibilidad
-    },
+
     async registrar(){
       try{this.items
         const payload  = {
@@ -316,7 +289,7 @@ export default {
         };
         const { data } = await this.form.get("/his/atenciones",{ params });
         this.items = data.data
-        this.totalItems = data.meta.total;
+        this.totalItems = data.meta.total;        
         this.pageCount = data.meta.last_page;
         if(data.data.length == 0) this.$toast('info', 'Sin resultados')
       }catch (error) {
@@ -331,7 +304,7 @@ export default {
     updateItem({action, item}){
       if(action=='edit'){
           /*const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
-          this.items.splice(index, 1, item)*/
+          this.items.splice(index, 1, item)*/                                
       } else if(action=='delete'){
           const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
           this.items.splice(index, 1)

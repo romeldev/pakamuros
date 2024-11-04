@@ -23,7 +23,7 @@
                             <v-chip small dark
                                 color="purple lighten-3"
                                 v-if="evolucion.IdEvolucion==IdEvolucion"
-                            >Actual</v-chip>
+                            >actual</v-chip>
                             <ol>
                                 <li
                                     v-for="(text, key) in getItems(evolucion.Prescripcion)" :key="key"

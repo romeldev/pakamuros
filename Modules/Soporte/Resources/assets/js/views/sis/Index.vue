@@ -1,35 +1,30 @@
 <template>
-    <v-card>
-        <v-card-title>
-            <v-icon>mdi-file-document-edit</v-icon>
-                Mantenimiento de asegurados (SIS)
-            </v-card-title>
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h3>Mantenimiento de asegurados (SIS)</h3>
+                <hr/>
 
-            <v-divider class="ma-0"></v-divider>
-            <v-card-text>
-                <v-row dense>
-                    <v-col cols="12" class="elevation-2">
-                        <v-tabs>
-                            <v-tab>BÚSQUEDA</v-tab>
-                            <v-tab>MANTENIMIENTO</v-tab>
+                <v-tabs>
+                    <v-tab>BÚSQUEDA</v-tab>
+                    <v-tab>MANTENIMIENTO</v-tab>
 
-                            <v-tab-item>
-                                <buscador-component></buscador-component>
-                            </v-tab-item>
+                    <v-tab-item>
+                     <buscador-component></buscador-component>
+                    </v-tab-item>
 
-                            <v-tab-item>
-                                <mantenimiento-component></mantenimiento-component>
-                            </v-tab-item>
-                        </v-tabs>
-                    </v-col>
-                </v-row>
-            </v-card-text>
-    </v-card>
+                    <v-tab-item>
+                        <mantenimiento-component></mantenimiento-component>
+                    </v-tab-item>
+                </v-tabs>
+            </div>
+        </div>
+    </div>
 </template>
 
 <script>
 import BuscadorComponent from './Buscador.vue';
-import MantenimientoComponent from "./Mantenimiento.vue";
+import MantenimientoComponent from "./Mantenimiento";
     export default {
         components: {
             BuscadorComponent,

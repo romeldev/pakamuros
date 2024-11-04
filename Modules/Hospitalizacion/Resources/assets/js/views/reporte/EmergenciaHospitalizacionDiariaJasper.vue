@@ -1,22 +1,19 @@
 <template>
-    <v-card>
-            <v-card-title>
-                <!-- <v-icon left>mdi-file</v-icon> -->
-                <b>Ingresos por emergencia / hospitalización diarios</b>
-                <v-spacer></v-spacer>
-            </v-card-title>
-            <v-divider class="ma-0"></v-divider>
-            <v-card-text>
-                    <v-row class="pa-1">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <v-row>
                     <v-col cols="12" class="pb-0">
+                        <h4>Reporte: Ingresos por emergencia / hospitalización diarios</h4>
+                        <hr class="mb-1 pb-1">
                         <div class="alert alert-info">
                             El presente reporte muestra la relación de pacientes ingresados por emergencia u
                             hospitalización que se encuentren sin alta médica.
                         </div>
                     </v-col>
-                    <v-col cols="6" sm="4" class="pb-0">
+                    <v-col cols="4" class="pb-0">
                         <v-text-field
-                            dense outlined
+                            dense
                             v-model="fechaIni"
                             type="date"
                             label="Fecha Inicial"
@@ -24,9 +21,9 @@
                             clear-icon="mdi-close-circle"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="6" sm="4" class="pb-0">
+                    <v-col cols="4" class="pb-0">
                         <v-text-field
-                            dense outlined
+                            dense
                             v-model="fechaEnd"
                             type="date"
                             label="Fecha Final"
@@ -35,14 +32,15 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="12" sm="2" class="pb-0">
-                        <v-btn color="primary" block @click="generarReporte">
-                            <v-icon>mdi-file-document</v-icon>Reporte
+                    <v-col cols="4" class="pb-0">
+                        <v-btn color="primary" class="d-block" @click="generarReporte">Generar reporte
+                            <v-icon>mdi-file-document</v-icon>
                         </v-btn>
                     </v-col>
                 </v-row>
-            </v-card-text>
-    </v-card>
+            </div>
+        </div>
+    </div>
 </template>
 
 <script>

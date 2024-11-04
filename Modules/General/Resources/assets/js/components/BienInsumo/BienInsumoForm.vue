@@ -7,14 +7,13 @@
     >
         <v-card outlined>
             <v-card-title>
-            <v-icon left v-if="icon">{{ icon }}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
-        </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
+                <v-icon left>{{icon}}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
             <v-card-text class="pt-3">
 
                 <v-row>
@@ -23,7 +22,7 @@
                             <!-- Codigo -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
-                                    label="Código" clearable
+                                    label="Código"
                                     v-model="form.Codigo"
                                     hide-details="auto"
                                     :error="form.errors.has('Codigo')"
@@ -50,7 +49,7 @@
                             <!-- Nombre (d+p+c+f) -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
-                                    label="Nombre" clearable
+                                    label="Nombre"
                                     v-model="form.Nombre"
                                     hide-details="auto"
                                     :error="form.errors.has('Nombre')"
@@ -62,7 +61,7 @@
                                 <v-text-field dense outlined
                                     label="Nombre Comercial"
                                     v-model="form.NombreComercial"
-                                    hide-details="auto" clearable
+                                    hide-details="auto"
                                     :error="form.errors.has('NombreComercial')"
                                     :error-messages="form.errors.get('NombreComercial')"
                                 ></v-text-field>
@@ -70,7 +69,7 @@
                             <!-- Denominacion -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
-                                    label="Denominación" clearable
+                                    label="Denominación"
                                     v-model="form.Denominacion"
                                     hide-details="auto"
                                     :error="form.errors.has('Denominacion')"
@@ -80,7 +79,7 @@
                             <!-- Presentacion -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
-                                    label="Presentación" clearable
+                                    label="Presentación"
                                     v-model="form.Presentacion"
                                     hide-details="auto"
                                     :error="form.errors.has('Presentacion')"
@@ -90,7 +89,7 @@
                             <!-- Concentracion -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
-                                    label="Concentración" clearable
+                                    label="Concentración"
                                     v-model="form.Concentracion"
                                     hide-details="auto"
                                     :error="form.errors.has('Concentracion')"
@@ -102,35 +101,35 @@
                                 <v-text-field dense outlined
                                     label="Forma Farmaceutica"
                                     v-model="form.FormaFarmaceutica"
-                                    hide-details="auto" clearable
+                                    hide-details="auto"
                                     :error="form.errors.has('FormaFarmaceutica')"
                                     :error-messages="form.errors.get('FormaFarmaceutica')"
                                 ></v-text-field>
                             </v-col>
                             <!-- MaterialEnvase -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     label="Material Envace"
                                     v-model="form.MaterialEnvase"
-                                    hide-details="auto" clearable
+                                    hide-details="auto"
                                     :error="form.errors.has('MaterialEnvase')"
                                     :error-messages="form.errors.get('MaterialEnvase')"
                                 ></v-text-field>
                             </v-col>
                             <!-- PresentacionEnvase -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     label="Presentación Envace"
                                     v-model="form.PresentacionEnvase"
-                                    hide-details="auto" clearable
+                                    hide-details="auto"
                                     :error="form.errors.has('PresentacionEnvase')"
                                     :error-messages="form.errors.get('PresentacionEnvase')"
                                 ></v-text-field>
                             </v-col>
                             <!-- Fabricante -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
-                                    label="Fabricante" clearable
+                                    label="Fabricante"
                                     v-model="form.Fabricante"
                                     hide-details="auto"
                                     :error="form.errors.has('Fabricante')"
@@ -138,7 +137,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- IdPaisOrigen -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-autocomplete dense outlined
                                     clearable
                                     :items="meta.paises"
@@ -152,7 +151,7 @@
                             <!-- Petitorio -->
                             <v-col cols="12" sm="6">
                                 <v-checkbox dense outlined
-                                    label="Petitorio" clearable
+                                    label="Petitorio"
                                     v-model="form.Petitorio"
                                     hide-details="auto"
                                     :error="form.errors.has('Petitorio')"
@@ -161,7 +160,7 @@
                             </v-col>
                             <!-- TipoProductoSismed -->
                             <v-col cols="12" sm="6">
-                                <v-select dense outlined clearable
+                                <v-select dense outlined
                                     :items="meta.tiposProductoSismed"
                                     label="Tipo (SISMED)"
                                     v-model="form.TipoProductoSismed"
@@ -172,8 +171,8 @@
                             </v-col>
 
                             <!-- TipoProducto -->
-                            <v-col cols="12" sm="12" md="6">
-                                <v-select dense outlined clearable
+                            <v-col cols="12" sm="6">
+                                <v-select dense outlined
                                     :items="meta.tiposProducto"
                                     label="Tipo Producto"
                                     v-model="form.TipoProducto"
@@ -183,8 +182,8 @@
                                 ></v-select>
                             </v-col>
                             <!-- IdTipoSalidaBienInsumo -->
-                            <v-col cols="12" sm="12" md="6">
-                                <v-select dense outlined clearable
+                            <v-col cols="12" sm="6">
+                                <v-select dense outlined
                                     :items="meta.tiposSalida"
                                     label="Tipo Salida"
                                     v-model="form.IdTipoSalidaBienInsumo"
@@ -195,8 +194,8 @@
                             </v-col>
 
                             <!-- IdGrupoFarmacologico -->
-                            <v-col cols="12" sm="12" md="6">
-                                <v-select dense outlined clearable
+                            <v-col cols="12" sm="6">
+                                <v-select dense outlined
                                     :items="meta.grupos"
                                     label="Grupo Farmacológico"
                                     v-model="form.IdGrupoFarmacologico"
@@ -208,8 +207,8 @@
                                 ></v-select>
                             </v-col>
                             <!-- IdSubGrupoFarmacologico -->
-                            <v-col cols="12" sm="12" md="6">
-                                <v-select dense outlined clearable
+                            <v-col cols="12" sm="6">
+                                <v-select dense outlined
                                     :items="_subGrupos"
                                     label="Sub Grupo Farmacológico"
                                     v-model="form.IdSubGrupoFarmacologico"
@@ -267,9 +266,9 @@
                             </v-col>
 
                             <!-- PrecioDistribucion -->
-                            <v-col cols="12" sm="6" md="4">
+                            <v-col cols="12" sm="4">
                                 <v-text-field dense outlined
-                                    label="Precio Dist." clearable
+                                    label="Precio Dist."
                                     v-model="form.PrecioDistribucion"
                                     hide-details="auto"
                                     :error="form.errors.has('PrecioDistribucion')"
@@ -277,9 +276,9 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- PrecioCompra -->
-                            <v-col cols="12" sm="6" md="4">
+                            <v-col cols="12" sm="4">
                                 <v-text-field dense outlined
-                                    label="Precio Compra" clearable
+                                    label="Precio Compra"
                                     v-model="form.PrecioCompra"
                                     hide-details="auto"
                                     :error="form.errors.has('PrecioCompra')"
@@ -287,11 +286,11 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- PrecioDonacion -->
-                            <v-col cols="12" sm="12" md="4">
+                            <v-col cols="12" sm="4">
                                 <v-text-field dense outlined
                                     label="Precio Donación"
                                     v-model="form.PrecioDonacion"
-                                    hide-details="auto" clearable
+                                    hide-details="auto"
                                     :error="form.errors.has('PrecioDonacion')"
                                     :error-messages="form.errors.get('PrecioDonacion')"
                                 ></v-text-field>
@@ -328,21 +327,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn color="primary"
+                <v-btn text color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Crear
+                    Agregar
                 </v-btn>
-                <v-btn color="success"
+                <v-btn text color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Actualizar
+                    Modificar
                 </v-btn>
-                <v-btn color="error"
+                <v-btn text color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -358,7 +357,7 @@
 export default {
     data() {
         return {
-            icon: 'mdi-pill',
+            icon: 'mdi-table',
             title: 'BIEN | INSUMO',
             apiResource: '/common/catalogo-bienes-insumos',
             dialog: false,
@@ -416,7 +415,7 @@ export default {
 
             headers: [
                 { text: 'Producto/Plan', value: 'TipoFinanciamiento' },
-                { text: 'P. Venta', value: 'PrecioUnitario', width: 120, align: 'center' },
+                { text: 'P.Venta', value: 'PrecioUnitario', width: 120, align: 'center' },
             ],
         }
     },

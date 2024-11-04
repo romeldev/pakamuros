@@ -1,9 +1,9 @@
 <template>
     <v-row dense>
-        <v-col cols="12" sm="12" md="12">
-            <v-data-table disable-sort dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
-                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="mt-2 mb-2 elevation-2 rounded" elevation="0"
-                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true"
+        <v-col cols="12">
+            <v-data-table dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
+                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0" elevation="0"
+                mobile-breakpoint="0" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true"
                 :sort-by="sortBy" :show-expand="showExpand" :single-expand="singleExpand" :item-key="itemKey"
                 :sort-desc="sortDesc">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item, index }">
@@ -14,13 +14,13 @@
                 </template>
             </v-data-table>
         </v-col>
-        <v-col cols="12" sm="2" md="2">
-            <v-select  outlined v-model="pagination.per_page" :items="pagesOpts" dense hide-details
-                :disabled="loading" label="Items por página"
+        <v-col cols="2">
+            <v-select v-model="pagination.per_page" :items="pagesOpts" class="rm-inputline" dense hide-details
+                :disabled="loading" style="width: 8rem !important" label="Items/Pagina"
                 @change="handlePageSizeChange"></v-select>
         </v-col>
-        <v-col cols="12" sm="10" md="10">
-            <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="7"
+        <v-col cols="10">
+            <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="5"
                 :disabled="loading" @input="handlePageChange" dense>
             </v-pagination>
         </v-col>
@@ -33,14 +33,13 @@ export default {
     props: {
         apiResource: String,
         headers: { type: Array, required: false, },
-        filters: { type: Object, required: false, default: () => ({}) },
-            // default: new Object({}) },
+        filters: { type: Object, required: false, default: new Object() },
         height: { type: String, required: false, },
         busy: { type: Boolean, default: false, },
         autoSearch: { type: Boolean, default: false, },
         sortBy: { type: String / Array, default: null, },
         sortDesc: { type: Boolean / Array, default: null, },
-        perPage: { type: Number, default: 10, },
+        perPage: { type: Number, default: 15, },
         // saveQuery: { type: Boolean, default: false, },
         // loadQuery: { type: Boolean, default: false, },
         queryActions: { type: Boolean, default: false, },
@@ -52,15 +51,14 @@ export default {
         loading: false,
         records: [],
         pagination: {
-            per_page: 10,
+            per_page: 15,
             current_page: 1,
             page: 1,
         },
         pagesOpts: [
-            // { text: 6, value: 6 },
-            // { text: 9, value: 9 },
-            { text: 10, value: 10 },
-            { text: 25, value: 25 },
+            { text: 6, value: 6 },
+            { text: 9, value: 9 },
+            { text: 15, value: 15 },
             { text: 50, value: 50 },
             { text: 100, value: 100 },
             // { text: 'Todos', value: -1 },
@@ -134,7 +132,7 @@ export default {
             await this.$nextTick();
             this.pagination = this.loadQueryFilter(this.pagination);
             if (isNaN(parseInt(this.pagination?.per_page))) {
-                this.pagination.per_page = 10;
+                this.pagination.per_page = 15;
             }
             this.loadQueryFilter(this.filters);
         },
@@ -161,12 +159,12 @@ export default {
                     this.$emit('handleItem', data.data[0])
                 }
                 if (data.hasOwnProperty('meta')) {
-                    let per_page = isNaN(parseInt(data.meta.per_page)) ? 10 : parseInt(data.meta.per_page);
+                    let per_page = isNaN(parseInt(data.meta.per_page)) ? 15 : parseInt(data.meta.per_page);
                     delete data.meta.path;
                     this.pagination = data.meta;
                     this.pagination.per_page = per_page;
                 } else {
-                    let per_page = isNaN(parseInt(data.per_page)) ? 10 : parseInt(data.per_page);
+                    let per_page = isNaN(parseInt(data.per_page)) ? 15 : parseInt(data.per_page);
                     let meta = {
                         current_page: data.current_page,
                         from: data.from,
@@ -215,7 +213,7 @@ export default {
             this.clearFilters();
         },
         clearFilters() {
-            this.pagination = { per_page: 10 };
+            this.pagination = { per_page: 15 };
             if (this.perPage) {
                 this.pagination.per_page = this.perPage;
             }

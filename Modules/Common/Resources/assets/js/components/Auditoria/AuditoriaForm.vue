@@ -6,13 +6,12 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                        <v-icon >mdi-close</v-icon>
-                    </v-btn>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
             </v-card-title>
-            <v-divider class="ma-0"></v-divider>
             <v-card-text>
-                <v-row class="mt-1">
+                <v-row>
                     <v-col cols="12" sm="4">
                         <v-card outlined color="blue lighten-4">
                             <v-card-text>
@@ -52,7 +51,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Actualizar</v-btn>
+                >Modificar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"

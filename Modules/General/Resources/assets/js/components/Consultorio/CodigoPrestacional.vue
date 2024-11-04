@@ -9,9 +9,9 @@
             <v-autocomplete dense outlined
                 class="pa-3"
                 :items="_serviciosSis"
-                label="Buscar código"
+                placeholder="Buscar código"
                 hide-details="auto"
-                return-object clearable
+                return-object
                 @change="addItem"
                 ref="buscadorCodigo"
             ></v-autocomplete>
@@ -27,12 +27,12 @@
                 height="130px"
             >
                 <template v-slot:[`item.actions`]="{ index }" >
-                    <v-btn icon x-small @click="removeItem(index)">
-                        <v-icon color="error">mdi-delete</v-icon>
+                    <v-btn icon small @click="removeItem(index)">
+                        <v-icon>mdi-delete-empty-outline</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
-
+            
         </v-card-text>
     </v-card>
 </template>
@@ -53,9 +53,9 @@ export default {
     data() {
         return {
             headers: [
-                { text: 'Código', value: 'Codigo', width: 50 },
+                { text: 'Código', value: 'Codigo', width: 80 },
                 { text: 'Servicio SIS', value: 'Descripcion' },
-                { text: '', value: 'actions', width: 50, align: 'center' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
         }
     },
@@ -87,7 +87,7 @@ export default {
 
             this.$refs.buscadorCodigo.reset();
         },
-
+        
         removeItem(index) {
             this.form.ServiciosSis.splice(index, 1);
             this.$refs.buscadorCodigo.reset();

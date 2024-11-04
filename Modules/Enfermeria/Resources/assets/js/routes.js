@@ -36,7 +36,7 @@ export default [
                 name: "enfermeria.atencion.gestioncamas",
                 component: require('@moduleEnfermeria/views/atencion/gestioncamas').default,
             },
-
+    
             {
                 path: "visitas",
                 name: "enfermeria.atencion.visitas",

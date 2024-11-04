@@ -10,12 +10,11 @@
             <v-card-title>
                 {{  title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
+            <v-card-text>
                 <v-row>
                     <!-- Paciente -->
                     <v-col cols="12">
@@ -111,7 +110,7 @@
                             </v-tab-item>
                         </v-tabs-items>
                     </v-col>
-
+                
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -155,7 +154,7 @@ export default {
     },
     data() {
         return {
-            title: 'VERIFICACIÓN DE CIRUGÍA SEGURA',
+            title: 'LISTA DE VERIFICACIÓN DE CIRUGÍA SEGURA',
             dialog: false,
             saving: false,
             action: null,
@@ -170,7 +169,7 @@ export default {
                 DiagnosticosPreSop: [],
                 CirugiasPropuestas: [],
                 Paciente: {},
-
+            
                 entrada_1: null,
                 entrada_2: null,
                 entrada_3: null,
@@ -235,7 +234,7 @@ export default {
             this.form.Items.splice(index, 1)
         },
 
-
+        
         async open({action, id, atencion}) {
             this.dialog = true
             this.action = action
@@ -289,7 +288,7 @@ export default {
                 this.loadingMeta = false
             }
         },
-
+        
 
         async getItem(id) {
             try {

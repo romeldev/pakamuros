@@ -1,5 +1,5 @@
 <template>
-    <NumeroDocumento/>
+    <NumeroDocumento class="ma-3" />
 </template>
 
 <script>

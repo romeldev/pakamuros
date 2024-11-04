@@ -2,7 +2,7 @@
     <v-dialog
         v-model="dialog"
         scrollable
-        width="800"
+        width="700"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -11,17 +11,16 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
+            <v-card-text class="pt-1">
                 <v-row>
                     <!-- Codigo -->
-                    <v-col cols="12" sm="12" md="6">
+                    <v-col cols="12">
                         <v-text-field dense outlined
-                            label="Código" clearable
+                            label="Codigo"
                             v-model="form.Codigo"
                             hide-details="auto"
                             :error="form.errors.has('Codigo')"
@@ -31,9 +30,9 @@
                         ></v-text-field>
                     </v-col>
                     <!-- Descripcion -->
-                    <v-col cols="12" sm="12" md="6">
+                    <v-col cols="12">
                         <v-text-field dense outlined
-                            label="Descripción" clearable
+                            label="Descripción"
                             v-model="form.Descripcion"
                             hide-details="auto"
                             :error="form.errors.has('Descripcion')"
@@ -44,9 +43,9 @@
                     </v-col>
 
                     <!-- loginPC -->
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12">
                         <v-text-field dense outlined
-                            label="Login PC" clearable
+                            label="Login PC"
                             v-model="form.loginPC"
                             hide-details="auto"
                             :error="form.errors.has('loginPC')"
@@ -56,8 +55,8 @@
                         ></v-text-field>
                     </v-col>
                     <!-- impresoraDefault -->
-                    <v-col cols="12" sm="6" md="6">
-                        <v-text-field dense outlined clearable
+                    <v-col cols="12">
+                        <v-text-field dense outlined
                             label="Impresora Default"
                             v-model="form.ImpresoraDefault"
                             hide-details="auto"
@@ -68,9 +67,9 @@
                         ></v-text-field>
                     </v-col>
                     <!-- impresora2 -->
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12">
                         <v-text-field dense outlined
-                            label="Impresora 02" clearable
+                            label="Impresora 02"
                             v-model="form.Impresora2"
                             hide-details="auto"
                             :error="form.errors.has('Impresora2')"
@@ -82,7 +81,7 @@
 
 
                     <!-- IdTipoComprobante -->
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12">
                         <v-autocomplete dense outlined clearable
                             :items="meta.TipoComprobante"
                             label="Tipo de Comprobante"
@@ -122,21 +121,21 @@
 
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary"
+                <v-btn text color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Crear
+                    Agregar
                 </v-btn>
-                <v-btn color="success"
+                <v-btn text color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Actualizar
+                    Modificar
                 </v-btn>
-                <v-btn color="error"
+                <v-btn text color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -153,7 +152,7 @@ export default {
     data() {
         return {
             icon: 'mdi-codepen',
-            title: 'Caja - AJUSTES',
+            title: 'Caja - Caja',
             apiResource: '/common/cajacaja',
             dialog: false,
             saving: false,

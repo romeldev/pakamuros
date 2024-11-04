@@ -1,9 +1,11 @@
 <template>
     <div class="d-flex">
         <v-text-field type="search"
-            dense x-small outlined rounded
-            class="triaje-input"
-            label="N° Triaje"
+            filled
+            dense
+            rounded
+            class="ml-3 triaje-input"
+            placeholder="N° Triaje"
             v-model="form.IdTriaje"
             :append-icon="isNew?'mdi-magnify': ''"
             hide-details="auto"
@@ -14,7 +16,7 @@
             :loading="loading"
             :disabled="form.TieneTriaje"
             :readonly="!isNew"
-            width="100px"
+            width="150px"
         ></v-text-field>
 
         <v-btn icon class="ml-1"

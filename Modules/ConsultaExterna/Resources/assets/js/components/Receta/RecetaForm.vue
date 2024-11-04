@@ -26,14 +26,13 @@
                 />
 
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="closeForm()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="closeForm()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
+            <v-card-text class="pa-0">
 
-                <v-row>
+                <v-row class="ma-0">
                     <!-- Productos -->
                     <v-col cols="12">
                         <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
@@ -292,8 +291,8 @@
                 <v-btn
                     @click="$emit('generaPrescripcion', form.data())"
                     v-if="form.IdReceta"
-
-                    color="primary"
+                    text
+                    color="info"
                 >
                     <v-icon left>mdi-book-open</v-icon>
                     Prescripcion
@@ -309,7 +308,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Actualizar</v-btn>
+                >Modificar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"

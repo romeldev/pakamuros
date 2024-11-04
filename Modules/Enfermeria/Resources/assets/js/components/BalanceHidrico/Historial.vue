@@ -5,12 +5,11 @@
             <v-icon left>mdi-table</v-icon>
                 Detalle
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error"  @click="close()">
+                <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
         </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-        <v-card-text class="pt-3">
+        <v-card-text>
             <v-data-table dense
                 :headers="headers"
                 :items="historial"
@@ -50,11 +49,11 @@ export default {
             loading: false,
             historial: [],
             headers: [
-                { text: 'Turno', value: 'Turno', align: 'center' },
-                { text: 'Valor', value: 'Valor', align: 'center' },
-                { text: 'Fecha', value: 'Fecha', align: 'center' },
+                { text: 'Turno', value: 'Turno' },
+                { text: 'Valor', value: 'Valor' },
+                { text: 'Fecha', value: 'Fecha' },
                 { text: 'Usuario', value: 'Usuario' },
-                { text: 'Acciones', value: 'Delete', align: 'center' },
+                { text: '', value: 'Delete' },
             ],
         }
     },
@@ -80,7 +79,7 @@ export default {
                 this.$emit('update:detalle', data.data, item.Tipo)
                 this.dialog = false
                 this.$toast('success', 'Registro eliminado')
-
+                
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al eliminar registro')
@@ -90,5 +89,5 @@ export default {
 
 }
 </script>
-<style scoped>
+<style scoped>  
 </style>

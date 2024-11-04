@@ -41,7 +41,7 @@
                     <v-btn text @click="$emit('click-submit', 'delete')" color="error" v-if="action === 'delete'"
                         :disabled="saving" :loading="saving">Eliminar</v-btn>
                     <v-btn text @click="$emit('click-submit', 'edit')" color="success" v-if="action === 'edit'"
-                        :disabled="saving" :loading="saving">Actualizar</v-btn>
+                        :disabled="saving" :loading="saving">Editar</v-btn>
                 </slot>
                 <slot name="actionsappend"></slot>
             </v-card-actions>

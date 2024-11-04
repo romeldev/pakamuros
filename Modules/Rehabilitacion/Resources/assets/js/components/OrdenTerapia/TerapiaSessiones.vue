@@ -5,15 +5,14 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
+                <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="12" md="5">
-                        <v-row>
+                    <v-col cols="12" sm="6" md="5">
+                        <v-row no-gutters>
                             <v-col cols="12">
                                 <v-alert text color="info" style="margin-bottom: 0px;">
                                     <b>{{ form.Terapia }}</b> ({{ form.IdOrdenTerapia }})
@@ -21,13 +20,13 @@
                             </v-col>
 
                             <v-col cols="12">
-                                <b>F. Registro:</b> {{ form.Fecha? $moment(form.Fecha).format('DD/MM/YYYY HH:mm A'): '' }} <br>
+                                <b>F.Registro:</b> {{ form.Fecha? $moment(form.Fecha).format('DD/MM/YYYY HH:mm A'): '' }} <br>
                             </v-col>
                             <v-col cols="12">
                                 <b>Paciente:</b> {{ form.Info.Paciente?.ApellidosNombres }} <br>
                             </v-col>
                             <v-col cols="12">
-                                <b>Profesional de la Salud:</b> {{ form.Medico }} <br>
+                                <b>Medico:</b> {{ form.Medico }} <br>
                             </v-col>
                             <v-col cols="12" sm="6">
                                 <b>Frecuencia:</b> {{ form.Frecuencia }} <br>
@@ -64,13 +63,13 @@
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col cols="12" sm="12" md="7">
+                    <v-col cols="12" sm="6" md="7">
                         <v-row>
                             <!-- Estado -->
-                            <v-col cols="6" sm="6" md="6">
+                            <v-col cols="6">
                                 <v-select dense outlined
                                     :items="meta.ordenEstados"
-                                    label="Estado" clearable
+                                    label="Estado"
                                     v-model="form.Estado"
                                     hide-details="auto"
                                     :error="form.errors.has('Estado')"
@@ -79,10 +78,10 @@
                             </v-col>
 
                             <!-- Evolucion -->
-                            <v-col cols="6" sm="6" md="6">
+                            <v-col cols="6">
                                 <v-select dense outlined
                                     :items="meta.tiposEvoluciones"
-                                    label="Evolucion" clearable
+                                    label="Evolucion"
                                     v-model="form.Evolucion"
                                     hide-details="auto"
                                     :error="form.errors.has('Evolucion')"
@@ -93,7 +92,7 @@
                             <!-- Observacion -->
                             <v-col cols="12">
                                 <v-textarea dense outlined rows="2"
-                                    label="Comentario Final" clearable
+                                    label="Comentario Final"
                                     v-model="form.Observacion"
                                     hide-details="auto"
                                     :error="form.errors.has('Observacion')"
@@ -103,10 +102,10 @@
 
                             <v-col cols="12" class="d-flex pt-0 mb-3">
                                 <v-spacer></v-spacer>
-                                <v-btn small color="success" @click="onSubmit()" :loading="saving">Actualizar</v-btn>
+                                <v-btn small text color="success" @click="onSubmit()" :loading="saving">Actualizar datos</v-btn>
                             </v-col>
 
-                            <v-col cols="12" sm="12" md="12">
+                            <v-col cols="12">
                                 <Sesiones
                                     ref="Sesiones"
                                     :IdOrdenTerapia="form.IdOrdenTerapia"
@@ -121,12 +120,12 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-btn color="primary"
-                    @click="onPrint()"
+                <v-btn color="info"
+                    @click="onPrint()" icon
                     title="Imprimir hora de terapia"
                     v-if="form.IdOrdenTerapia"
                 >
-                    <v-icon>mdi-printer</v-icon>Hoja de Terapia
+                    <v-icon>mdi-printer</v-icon>
                 </v-btn>
                 <v-spacer></v-spacer>
             </v-card-actions>

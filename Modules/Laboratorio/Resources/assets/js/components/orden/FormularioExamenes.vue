@@ -13,10 +13,10 @@
                         <v-btn v-show="items.length > 0" @click="addAll"
                             color="primary"><v-col><v-row>Agregar</v-row><v-row>todos</v-row></v-col></v-btn>
                         <v-spacer></v-spacer>
-                        <v-text-field v-model="searchItems" append-icon="mdi-magnify" label="Buscar" single-line outlined dense
+                        <v-text-field v-model="searchItems" append-icon="mdi-magnify" label="Buscar" single-line
                             hide-details></v-text-field>
                     </v-card-title>
-                    <v-data-table :headers="headers" :items="items" :search="searchItems" disable-sort dense>
+                    <v-data-table :headers="headers" :items="items" :search="searchItems">
                         <template v-slot:item.actions="{ item }">
                             <v-btn color="primary" fab x-small dark @click="add(item)">
                                 <v-icon>mdi-plus</v-icon>
@@ -31,10 +31,10 @@
                         <v-btn v-show="itemsSelected.length > 0" @click="removeAll"
                             color="error"><v-col><v-row>Remover</v-row><v-row>todos</v-row></v-col></v-btn>
                         <v-spacer></v-spacer>
-                        <v-text-field v-model="searchItemsSelected" append-icon="mdi-magnify" label="Buscar" single-line outlined dense
+                        <v-text-field v-model="searchItemsSelected" append-icon="mdi-magnify" label="Buscar" single-line
                             hide-details></v-text-field>
                     </v-card-title>
-                    <v-data-table :headers="headers" :items="rawItemsSelected" :search="searchItemsSelected" disable-sort dense>
+                    <v-data-table :headers="headers" :items="rawItemsSelected" :search="searchItemsSelected">
                         <template v-slot:item.actions="{ item }">
                             <v-btn color="error" fab x-small dark @click="remove(item)">
                                 <v-icon>mdi-minus</v-icon>
@@ -93,9 +93,9 @@ export default {
     created() {
         this.fetchExamenes();
         this.headers = [
-            { text: "CPT", value: "codigo", width: "5rem", align: 'center' },
+            { text: "CPT", value: "codigo", width: "5rem" },
             { text: "Descripción", value: "Descripcion" },
-            { text: "Acciones", value: "actions", width: "3rem", align: 'center' },
+            { text: "", value: "actions", width: "3rem" },
         ];
     },
     methods: {
