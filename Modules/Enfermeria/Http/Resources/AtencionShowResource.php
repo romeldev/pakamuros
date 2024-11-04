@@ -18,7 +18,7 @@ class AtencionShowResource extends JsonResource
      */
     public function toArray($request)
     {   
-        // $emerHosp = $this->EmerHosp ? ($this->IdTipoServicio == TipoServicio::EMERGENCIA ? $this->EmerHosp->AtencionH : $this->EmerHosp->AtencionE) : null;
+        $emerHosp = $this->EmerHosp ? ($this->IdTipoServicio == TipoServicio::EMERGENCIA ? $this->EmerHosp->AtencionH : $this->EmerHosp->AtencionE) : null;
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
@@ -113,11 +113,11 @@ class AtencionShowResource extends JsonResource
                 'IdEstancia' => $this->EstanciaActual->IdEstanciaHospitalaria,
             ],
 
-            // 'EmerHosp' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']) ?? null /*$emerHosp ? [
-                // 'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
-                // 'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
-                // 'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
-            // ] : null*/
+            'EmerHosp' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']) ?? null /*$emerHosp ? [
+                'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
+                'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
+                'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+            ] : null*/
         ];
     }
 }
