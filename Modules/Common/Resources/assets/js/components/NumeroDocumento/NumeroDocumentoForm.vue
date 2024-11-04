@@ -2,7 +2,7 @@
     <v-dialog
         v-model="dialog"
         scrollable
-        width="700"
+        width="800"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -11,15 +11,16 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
 
                     <!-- IdCajaCaja -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6" md="6">
                         <v-autocomplete dense outlined clearable
                             :items="meta.CajaCaja"
                             label="Caja"
@@ -30,7 +31,7 @@
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdTipoComprobante-->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6" md="6">
                         <v-autocomplete dense outlined clearable
                             :items="meta.TipoComprobante"
                             label="Tipo de Comprobante"
@@ -43,11 +44,11 @@
 
 
                     <!-- nroserie -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
                             label="N° de Serie"
                             v-model="form.NroSerie"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('NroSerie')"
                             :error-messages="form.errors.get('NroSerie')"
                             :loading="loadingMeta"
@@ -55,11 +56,11 @@
                         ></v-text-field>
                     </v-col>
                     <!-- nrodocumento -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
                             label="N° de Documento"
                             v-model="form.NroDocumento"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('NroDocumento')"
                             :error-messages="form.errors.get('NroDocumento')"
                             :loading="loadingMeta"
@@ -68,11 +69,11 @@
                     </v-col>
 
                     <!-- nrodocinicial -->
-                    <v-col cols="6">
+                    <v-col cols="6" sm="6" md="6">
                         <v-text-field dense outlined
                             label="N° de Documento Inicial"
                             v-model="form.NroDocumentoInicial"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('NroDocumentoInicial')"
                             :error-messages="form.errors.get('NroDocumentoInicial')"
                             :loading="loadingMeta"
@@ -80,11 +81,11 @@
                         ></v-text-field>
                     </v-col>
                     <!-- nroDocFinal -->
-                    <v-col cols="6">
+                    <v-col cols="6" sm="6" md="6">
                         <v-text-field dense outlined
                             label="N° de Documento Final"
                             v-model="form.NroDocumentoFinal"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('NroDocumentoFinal')"
                             :error-messages="form.errors.get('NroDocumentoFinal')"
                             :loading="loadingMeta"
@@ -120,21 +121,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -151,14 +152,14 @@ export default {
     data() {
         return {
             icon: 'mdi-note-text',
-            title: 'Numero de Documento',
+            title: 'Número de Documento',
             apiResource: '/common/numerodocumento',
             dialog: false,
             saving: false,
             loading: false,
 
             form: new Form({
-                IdNumDocumento: null,
+                // IdNumDocumento: null,
                 IdCaja: null,
                 IdTipoComprobante: null,
 
@@ -231,31 +232,48 @@ export default {
         },
 
         async onSubmit() {
-            try {
-                this.saving = true
-                this.form.clear()
+    try {
+        this.saving = true;
+        this.form.clear()
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdNumDocumento}`
-                const {data} = await this.form.submit(method, url)
-                // return
-                if( this.action== 'create'){
-                    this.$toast('success', 'N° de Documento registrada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                }else if( this.action== 'edit'){
-                    this.$toast('success', 'N° de Documento actualizada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                }else if( this.action== 'delete'){
-                    this.$toast('info', 'N° de Documento eliminada!')
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
-                }
-                this.close()
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.saving = false
-            }
-        },
+        // Determina el método según la acción
+        const method = this.action === 'edit' ? 'PUT' : (this.action === 'delete' ? 'DELETE' : 'POST');
+
+        // Construye la URL
+        const url = method === 'POST'
+            ? `${this.apiResource}`
+            : `${this.apiResource}/${this.form.IdCaja}/${this.form.IdTipoComprobante}`;
+
+        // Verifica que IdCaja e IdTipoComprobante tengan valores válidos
+        if (method !== 'POST' && (!this.form.IdCaja || !this.form.IdTipoComprobante)) {
+            this.$toast('error', 'IdCaja y IdTipoComprobante son requeridos para actualizar o eliminar.');
+            return;
+        }
+        console.log(this.form);
+        // Envío de datos
+        const { data } = await this.form.submit(method, url);
+
+        // Mensajes de éxito según la acción
+        if (this.action === 'create') {
+            this.$toast('success', 'N° de Documento registrada!');
+            this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex });
+        } else if (this.action === 'edit') {
+            this.$toast('success', 'N° de Documento actualizada!');
+            this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex });
+        } else if (this.action === 'delete') {
+            this.$toast('info', 'N° de Documento eliminada!');
+            this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex });
+        }
+
+        this.close(); // Cierra el diálogo después de un envío exitoso
+    } catch (error) {
+        console.error(error);
+        this.$toast('error', error.message);
+    } finally {
+        this.saving = false;
+    }
+}
+
     }
 }
 </script>

@@ -3,14 +3,18 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use App\Traits\HasCompositePrimaryKey;
 
 class NumeroDocumento extends ModelSIGH
 {
+    use HasCompositePrimaryKey;
     // Especificar la tabla asociada a este modelo
-    protected $table = 'SIGH.dbo.CajaNumDocumento';
+    protected $table = 'SIGH.dbo.CajaNroDocumento';
 
-    protected $primaryKey = 'IdNumDocumento';
-
+    // Definir las claves primarias compuestas
+    protected $primaryKey = ['IdCaja', 'IdTipoComprobante'];
+    // Definir que no hay un campo auto-incremental
+    public $incrementing = false;
     // Desactivar las marcas de tiempo si no existen en la tabla
     public $timestamps = false;
 

@@ -1,5 +1,5 @@
 <template>
-    <NuevoNuevo class="pa-3" />
+    <NuevoNuevo />
 </template>
 
 <script>

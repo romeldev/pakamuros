@@ -1,7 +1,7 @@
 
 
 <template>
-    <CajaTurno class="ma-3" />
+    <CajaTurno  />
 </template>
 
 <script>

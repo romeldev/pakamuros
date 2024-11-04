@@ -9,44 +9,48 @@
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-
+            <v-divider class="ma-0 mb-4"></v-divider>
             <v-card-text>
                 <v-row>
-                    <v-col cols="3">
-                        <v-text-field dense outlined label="Código" v-model="form.CodigoDet" hide-details="auto"
+                    <v-col cols="12" sm="4" md="4">
+                        <v-text-field dense outlined label="Código" v-model="form.CodigoDet" hide-details="auto" clearable
                             @keyup.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="9">
-                        <v-text-field dense outlined label="Descripción" v-model="form.nombreProducto"
+                    <v-col cols="10" sm="6" md="6">
+                        <v-text-field dense outlined label="Descripción" v-model="form.nombreProducto" clearable
                             hide-details="auto" @keyup.enter="getData()"></v-text-field>
                     </v-col>
+                    <v-col cols="2" sm="2" md="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12" sm="12" md="12" class="mb-2">
+                        <v-data-table dense :headers="headers" :items="items" :loading="loading" :search.sync="search" class="elevation-2 rounded"
+                            hide-default-footer disable-filtering disable-pagination disable-sort>
+                            <template v-slot:[`item.Select`]="{ item }">
+                                <v-btn icon @click="$emit('select', item)" title="Seleccionar"
+                                    :loading="loading">
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined
+                            v-model="itemsPerPage"
+                            :items="[10, 25, 50, 100]"
+                            label="Ítems por página"
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination  v-model="page" :length="pageCount" total-visible="7"
+                            @input="getData(false)">
+                        </v-pagination>
+                    </v-col>
                 </v-row>
-
-                <v-data-table dense :headers="headers" :items="items" :loading="loading" :search.sync="search"
-                    mobile-breakpoint="0" hide-default-footer disable-filtering disable-pagination disable-sort>
-                    <template v-slot:[`item.Select`]="{ item }">
-                        <v-btn icon @click="$emit('select', item)" title="Seleccionar"
-                            :loading="loading">
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    </template>
-
-                </v-data-table>
             </v-card-text>
-            <v-card-actions>
-                <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Ítem por página"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-                <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="7"
-                    @input="getData(false)">
-                </v-pagination>
-            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -70,12 +74,12 @@ export default {
             dialog: false,
 
             headers: [
-                { text: '', value: 'Select', width: 40 },
+                { text: '', value: 'Select', width: 40, align: 'center'  },
                 // { text: 'Pto. C', value: 'idPuntoCarga', width: 120 },
-                { text: 'Codigo', value: 'CodigoDet', width: 120 },
+                { text: 'Codigo', value: 'CodigoDet', width: 120, align: 'center'  },
                 // { text: 'Codigo', value: 'idProducto', width: 120 },
                 { text: 'Nombre', value: 'nombreProducto' },
-                { text: 'Precio', value: 'Precio', width: 100},
+                { text: 'Precio', value: 'Precio', width: 100, align: 'center' },
             ],
 
             form: new Form({
