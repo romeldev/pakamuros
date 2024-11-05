@@ -7,7 +7,7 @@
             <v-row dense>
                 <v-col cols="12">
                     <v-select dense hide-details auto-select-first label="Seleccione el area" outlined
-                        v-model="form.IdAreaLaboratorio" :items="meta['areas']">
+                        v-model="form.idArea" :items="meta['areas']">
                     </v-select>
                 </v-col>
                 <v-col cols="12">
@@ -31,7 +31,7 @@ export default {
     data: () => ({
         meta: [],
         form: new Form({
-            IdAreaLaboratorio: "3",
+            idArea: 3,
             fecha: new Date().toISOString().substr(0, 7),
         }),
     }),
@@ -54,7 +54,7 @@ export default {
         generarReporte() {
             let params = QueryString.stringify(this.form.data());
             window.open(
-                `/laboratorio/orden/informe/custom-reports?${params}`,
+                `/lab/reporte/produccion_area?${params}`,
                 "_blank"
             );
         },
