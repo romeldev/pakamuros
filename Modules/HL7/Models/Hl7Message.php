@@ -79,7 +79,7 @@ class Hl7Message extends ModelBase
             'address' => $this->DestAddress,
         ];
         $body = json_encode($body);
-        $uri = Parametro::findKey('LABORATORIO.HL7BRIDGE');
+        $uri = Parametro::findKey('HL7Bridge.Host');
         $request = new Request('POST', $uri . '/print/many', $headers, $body);
         $res = $client->sendAsync($request)->wait();
         $statusCode = $res->getStatusCode();

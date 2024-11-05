@@ -24,8 +24,6 @@ export default {
 
     props:{
         label: { type: String, default: '' },
-        opcional: { type: String, default: '' },
-        empleado: { type: Array, default: []},
         error: { type: Boolean },
         errorMessages: { type: String },
     },
@@ -37,25 +35,6 @@ export default {
             loading: false,
         }
     },
-
-    mounted(){
-        this.empleados = this.empleado;
-        this.empleadoId = this.empleado.length > 0 ? this.empleado[0].value : null;
-    },
-
-    computed:{
-        empledosUpdate(){
-            return this.empleado
-        }
-    },
-
-    watch: {
-        empledosUpdate(newData) {
-            this.empleados = newData;
-            this.empleadoId = newData.length > 0 ? newData[0].value : null;
-        }
-    },
-
 
     methods: {
 
@@ -73,7 +52,7 @@ export default {
                     this.loading = false
                 }
             }
-  
+
         },
 
         empleadoChange(){
@@ -83,13 +62,12 @@ export default {
             } else{
                 empleado = this.empleados.find(e => e.value == this.empleadoId)
             }
-            this.$emit('selected', this.empleadoId, this.opcional)
-            this.$emit('selectedByEmpleado', empleado, this.opcional)
-            
+            this.$emit('selected',this.empleadoId)
+
         },
 
         async findById(IdEmpleado){
-            try {   
+            try {
                     this.loading = true
                     const params = {
                         data: IdEmpleado,
@@ -98,12 +76,12 @@ export default {
                     const {data} = await axios.get('/buscar/empleado',{params})
                     this.empleados = data
                     this.empleadoId = data[0].value
-                    
-                } catch (error) {
+
+            } catch (error) {
                     this.$toast("error", error.message);
-                } finally {
+            } finally {
                     this.loading = false
-                }
+            }
         }
 
     }

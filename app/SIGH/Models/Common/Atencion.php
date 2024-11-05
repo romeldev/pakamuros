@@ -1098,6 +1098,8 @@ class Atencion extends ModelSIGH
         $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
         $this->FechaEgreso = $fechaHoraEgreso->format('Y-m-d');
         $this->HoraEgreso = $fechaHoraEgreso->format('H:i');
+        $this->IdMedicoEgreso = $this->IdMedicoIngreso;
+        $this->IdServicioEgreso = $this->IdServicioIngreso;
         $this->IdDestinoAtencion = $request->IdDestinoAtencion;
         $this->save();
 
@@ -1152,6 +1154,8 @@ class Atencion extends ModelSIGH
     {
         $this->FechaEgreso = null;
         $this->HoraEgreso = null;
+        $this->IdMedicoEgreso = null;
+        $this->IdServicioEgreso = null;
         $this->IdDestinoAtencion = null;
         $this->save();
 

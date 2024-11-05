@@ -185,8 +185,8 @@
                     <div class="row d-flex align-items-center">
                         <div class="col-xs-4" >
                             @if ($logoHospital)
-                                <img src="{{ $logoHospital }}" alt="Logo" height="40px" style="margin-top: -10px;">
-                            @endif
+                            <img src="{{ $logoHospital }}" alt="Logo" height="40px" style="margin-top: -10px;">
+                        @endif
                         </div>
                         <div class="col-xs-8 d-flex flex-column justify-content-center" style="font-size: 9px; text-align: right;">
                             <strong class="title " >{{ $headerPage->nombre_establecimiento }}</strong> <br>

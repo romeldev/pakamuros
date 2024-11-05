@@ -457,6 +457,8 @@ export default {
             else return item?.Ocupado == '1' ? '#FFB74D' : '#B2EDB2'
         }
     }
+
+    // comentario cita cupos
 }
 </script>
 

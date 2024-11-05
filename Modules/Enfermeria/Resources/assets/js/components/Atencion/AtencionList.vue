@@ -43,8 +43,8 @@
                 </v-col>
 
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="12" sm="6" md="3">
-                    <v-text-field dense outlined type="search" placeholder="Buscar filtro" v-model="form.BuscarTexto"
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro" v-model="form.BuscarTexto"
                         hide-details="auto" :error="form.errors.has('BuscarTexto')"
                         :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
                         <template #prepend>
@@ -57,7 +57,7 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="4">
-                    <v-switch dense inset 
+                    <v-switch dense inset
                         class="mt-1"
                         true-value="1"
                         false-value="0"
@@ -69,7 +69,6 @@
                         @change="getData()"
                     ></v-switch>
                 </v-col>
-            
             </v-row>
 
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
@@ -194,6 +193,7 @@ export default {
                 SoloSinEgreso: '1',
                 BuscarTexto: null,
                 IdServicio: null,
+                SoloSinEgreso: '1',
                 page: 1,
             }),
 
