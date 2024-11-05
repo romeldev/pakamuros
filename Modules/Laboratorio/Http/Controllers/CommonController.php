@@ -198,4 +198,9 @@ class CommonController extends Controller
         }
         return response()->json(['message' => 'Cita sincronizada correctamente']);
     }
+
+    public function crudProduccionArea(){
+        $meta['areas'] = Area::DisplaySelect();
+        return response()->json($meta);
+    }
 }
