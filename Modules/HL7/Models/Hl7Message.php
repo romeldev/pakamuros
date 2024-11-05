@@ -26,6 +26,7 @@ class Hl7Message extends ModelBase
         'MessageResponse',
         'OriAddress',
         'DestAddress',
+        'IdPaciente',
         'IdCuenta',
         'IdReceta',
         'IdItem',
@@ -36,6 +37,7 @@ class Hl7Message extends ModelBase
     ];
 
     protected $casts = [
+        'IdPaciente' => 'integer',
         'IdCuenta' => 'integer',
         'IdReceta' => 'integer',
         'IdItem' => 'integer',
@@ -139,8 +141,11 @@ class Hl7Message extends ModelBase
         return $evn;
     }
 
-
-
+    /**
+     * patient information
+     * @param Paciente $pac
+     * @return Segment
+     */
     public static function buildPID(Paciente $pac): Segment
     {
         $pid = new Segment('PID');
@@ -161,20 +166,40 @@ class Hl7Message extends ModelBase
         return $pid;
     }
 
-    public static function buildPV1(Atencion $ate): Segment
+    /**
+     * patient visit information
+     * @param array $data
+     * @return Segment
+     */
+    public static function buildPV1($data): Segment
     {
-        $medico = $ate->medicoIngreso;
-        $empleado = $medico->empleado;
         $pv1 = new Segment('PV1');
-        $pv1->setField(1, $ate->IdCuentaAtencion);
-        $pv1->setField(2, 'I');
-        $doctor = str_replace(' ', '^', $empleado->ApellidosNombres);
-        $pv1->setField(7, $doctor);
-        $pv1->setField(19, $ate->IdCuentaAtencion);
-        $pv1->setField(44, $ate->FechaHoraIngreso->format('YmdHis'));
+        $pv1->setField(1, $data['IdCuenta']);
+        $pv1->setField(2, $data['Tipo']); // TIPO I = INGRESO, O = EGRESO
+        $pv1->setField(7, str_replace(' ', '^', $data['Doctor'])); // NOMBRE DEL DOCTOR
+        $pv1->setField(19, $data['IdCuenta']); // NUMERO DE VISITA
+        $pv1->setField(44, $data['FechaHoraIngreso']->format('YmdHis')); // FECHA Y HORA DE INGRESO
         return $pv1;
     }
+    // public static function buildPV1(Atencion $ate): Segment
+    // {
+    //     $medico = $ate->medicoIngreso;
+    //     $empleado = $medico->empleado;
+    //     $pv1 = new Segment('PV1');
+    //     $pv1->setField(1, $ate->IdCuentaAtencion);
+    //     $pv1->setField(2, 'I');
+    //     $doctor = str_replace(' ', '^', $empleado->ApellidosNombres);
+    //     $pv1->setField(7, $doctor);
+    //     $pv1->setField(19, $ate->IdCuentaAtencion);
+    //     $pv1->setField(44, $ate->FechaHoraIngreso->format('YmdHis'));
+    //     return $pv1;
+    // }
 
+    /**
+     * alergias
+     * @param Paciente $pac
+     * @return array
+     */
     public static function buildAL1(Paciente $pac): array
     {
         $alergias = $pac->Alergias;
@@ -192,6 +217,7 @@ class Hl7Message extends ModelBase
     }
 
     /**
+     * order common
      * @param Atencion $ate
      * @param string $control NW(new)|XO(change)|CA(cancel)|SC(status change)
      * @return Segment

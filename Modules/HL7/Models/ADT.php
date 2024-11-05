@@ -9,7 +9,7 @@ use Modules\Common\Models\Parametro;
 class ADT extends Hl7Message
 {
 
-    public static function build($idCuenta, $event = 'A01', bool $regenerar = false): Hl7Message
+    public static function build($event = 'A01',$idPaciente ,$idCuenta = null, bool $regenerar = false): Hl7Message
     {
         $address = Parametro::findKey('Novarad.ADTHost');
         $adt = ADT::where('IdCuenta', $idCuenta)->Activo()->first();
@@ -18,10 +18,13 @@ class ADT extends Hl7Message
             $adt->Estado = false;
             $adt->save();
         };
+        $pac = \App\SIGH\Models\Common\Paciente::where('IdPaciente', $idPaciente)->first();
+        if (!$pac)  throw new \Exception("Paciente no encontrado");
         $hl7Msg = ADT::create([
             'Type' => "ADT",
             'Event' => $event,
             'DestAddress' => $address,
+            'IdPaciente' => $idPaciente,
             'IdCuenta' => $idCuenta
         ]);
         $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
