@@ -9,7 +9,7 @@ use Modules\Common\Models\Parametro;
 class ADT extends Hl7Message
 {
 
-    public static function build($event = 'A01',$idPaciente ,$idCuenta = null, bool $regenerar = false): Hl7Message
+    public static function build($idPaciente, $idCuenta = null, $event = 'A01',  bool $regenerar = false): Hl7Message
     {
         $address = Parametro::findKey('Novarad.ADTHost');
         $adt = ADT::where('IdCuenta', $idCuenta)->Activo()->first();
@@ -34,20 +34,19 @@ class ADT extends Hl7Message
         $conf['SEGMENT_SEPARATOR'] = "\r";
         $msg = new Message(null, $conf);
         //BUILD SEGMENTS
-        $msh = self::buildMSH("ADT^$event", $hl7Msg->idValue());
+        $msh = self::buildMSHSegment("ADT^$event", $hl7Msg->idValue());
         $msg->addSegment($msh);
 
-        $evn = self::buildEVN("ADT");
+        $evn = self::buildEVNSegment("ADT");
         $msg->addSegment($evn);
 
-        $pid = self::buildPID($pac);
+        $pid = $hl7Msg->PIDSegment();
         $msg->addSegment($pid);
 
-        $pv1 = self::buildPV1($ate);
+        $pv1 = $hl7Msg->PV1Segment();
         $msg->addSegment($pv1);
 
-
-        $al1Segments = self::buildAL1($pac);
+        $al1Segments = $hl7Msg->buildAL1Segments();
         foreach ($al1Segments as $al1) {
             $msg->addSegment($al1);
         }

@@ -47,16 +47,29 @@ class Hl7Message extends ModelBase
         'Procesado' => 'boolean',
     ];
 
-    public function scopeActivo($query){
+    public function scopeActivo($query)
+    {
         return $query->where('Estado', 1);
     }
 
-    public function scopeWhereRecetaItem($query, $idReceta, $idItem){
-        return $query->where('FillerOrderNumber', "$idReceta"."$idItem");
+    public function scopeWhereRecetaItem($query, $idReceta, $idItem)
+    {
+        return $query->where('FillerOrderNumber', "$idReceta" . "$idItem");
     }
 
-    public function hl7Response(){
+    public function hl7Response()
+    {
         return $this->hasOne(Hl7Message::class, 'IdMessageParent', 'IdMessage')->withDefault();
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdCuenta', 'IdCuentaAtencion')->withDefault();
+    }
+
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
     public function getMsgTypeAttribute()
@@ -66,34 +79,46 @@ class Hl7Message extends ModelBase
         return $msh->getField(9);
     }
 
-    public function saveMessage(Message $msg)
+    public function generateACKOk($type = 'ACK'): Message
     {
-        $this->Message = $msg->toString();
-        $this->save();
+        $msg = new Message($this->Message);
+        $msh = $msg->getFirstSegmentInstance('MSH');
+        $mshResp = self::buildMSHResponse($msh, $type);
+        $conf['SEGMENT_SEPARATOR'] = "\n\r";
+        $ack = new Message(null, $conf);
+        $ack->addSegment($mshResp);
+        $ack->addSegment(new Segment('MSA', [
+            'AA',
+            $msh->getField(10),
+            'Message accepted',
+            '',
+            '',
+            '0',
+            ''
+        ]));
+
+        return $ack;
     }
 
-    public function send()
+    public function generateAckReject(): Message
     {
-        $client = new Client();
-        $headers = ['Content-Type' => 'application/json'];
-        $body = [
-            'message' => $this->Message,
-            'address' => $this->DestAddress,
-        ];
-        $body = json_encode($body);
-        $uri = Parametro::findKey('HL7Bridge.Host');
-        $request = new Request('POST', $uri . '/print/many', $headers, $body);
-        $res = $client->sendAsync($request)->wait();
-        $statusCode = $res->getStatusCode();
-        $responseBody = (string) $res->getBody();
-        if ($statusCode == 200) {
-            $json = json_decode($responseBody);
-            $this->MessageResponse = $json->message;
-            $this->save();
-            return $this;
-        } else {
-            throw new \Exception($responseBody);
-        }
+        $msg = new Message($this->Message);
+        $msh = $msg->getFirstSegmentInstance('MSH');
+        $mshResp = self::buildMSHResponse($msh);
+        $conf['SEGMENT_SEPARATOR'] = "\n\r";
+        $ack = new Message(null, $conf);
+        $ack->addSegment($mshResp);
+        $ack->addSegment(new Segment('MSA', [
+            'AR',
+            $msh->getField(9),
+            'Unsupported message type',
+            '',
+            '',
+            '200',
+            ''
+        ]));
+
+        return $ack;
     }
 
     public static function defaultQuantityTiming($duration = 15): string
@@ -117,7 +142,7 @@ class Hl7Message extends ModelBase
         ]);
     }
 
-    public static function buildMSH($type, $id): Segment
+    public static function buildMSHSegment($type, $id): Segment
     {
         $conf = config('hl7');
         $msh = new Segment('MSH');
@@ -133,7 +158,10 @@ class Hl7Message extends ModelBase
         return $msh;
     }
 
-    public static function buildEVN($type): Segment
+    /**
+     * event type segment
+     */
+    public static function buildEVNSegment($type): Segment
     {
         $evn = new Segment('EVN');
         $evn->setField(1, $type);
@@ -143,25 +171,24 @@ class Hl7Message extends ModelBase
 
     /**
      * patient information
-     * @param Paciente $pac
+     * @param array $data
      * @return Segment
      */
-    public static function buildPID(Paciente $pac): Segment
+    public static function buildPIDSegment($data): Segment
     {
         $pid = new Segment('PID');
-        $pid->setField(1, $pac->NroHistoriaClinica);
-        $pid->setField(2, $pac->NroDocumento);
-        $pid->setField(3, $pac->NroHistoriaClinica);
-        $pid->setField(4, $pac->IdPaciente);
-        $names = str_replace(' ', '^', $pac->ApellidosNombres);
-        $pid->setField(5, substr($names, 0, 48));
-        $pid->setField(7, $pac->FechaNacimiento->format('Ymd'));
-        $pid->setField(8, $pac->IdTipoSexo == Sexo::MASCULINO ? 'M' : 'F');
-        $pid->setField(10, substr(trim($pac->etnia->desetni), 0, 80));
-        $pid->setField(11, substr(trim($pac->DireccionDomicilio), 0, 106));
-        $pid->setField(13, $pac->TelefonoDomicilio);
-        $pid->setField(15, substr(trim($pac->idioma->Lengua), 0, 60));
-        $pid->setField(16, $pac->estadoCivil->CodigoHL7);
+        $pid->setField(1, $data['Id']); // ID
+        $pid->setField(2, $data['IdExterno']); // ID EXTERNO
+        $pid->setField(3, $data['IdInterno']); // ID INTERNO
+        $pid->setField(4, $data['IdPaciente']); // ID PACIENTE ALTERNATIVO
+        $pid->setField(5, substr(str_replace(' ', '^', $data['Paciente']), 0, 48)); // APELLIDOS Y NOMBRES
+        $pid->setField(7, Carbon::parse($data['FechaNacimiento'])->format('Ymd'));
+        $pid->setField(8, $data['Sexo']); // SEXO(M/F)
+        $pid->setField(10, substr(trim($data['Etnia']), 0, 80));
+        $pid->setField(11, substr(trim($data['Direccion']), 0, 106));
+        $pid->setField(13, $data['Telefono']);
+        $pid->setField(15, substr(trim($data['Lengua']), 0, 60));
+        $pid->setField(16, $data['EstadoCivil']); // ESTADO CIVIL(D,M,S)
 
         return $pid;
     }
@@ -171,46 +198,42 @@ class Hl7Message extends ModelBase
      * @param array $data
      * @return Segment
      */
-    public static function buildPV1($data): Segment
+    public static function buildPV1Segment($data): Segment
     {
         $pv1 = new Segment('PV1');
-        $pv1->setField(1, $data['IdCuenta']);
+        $pv1->setField(1, $data['Id']);
         $pv1->setField(2, $data['Tipo']); // TIPO I = INGRESO, O = EGRESO
         $pv1->setField(7, str_replace(' ', '^', $data['Doctor'])); // NOMBRE DEL DOCTOR
-        $pv1->setField(19, $data['IdCuenta']); // NUMERO DE VISITA
-        $pv1->setField(44, $data['FechaHoraIngreso']->format('YmdHis')); // FECHA Y HORA DE INGRESO
+        $pv1->setField(19, $data['NumeroVisita']); // NUMERO DE VISITA
+        $pv1->setField(44, Carbon::parse($data['FechaHoraIngreso'])->format('YmdHis')); // FECHA Y HORA DE INGRESO
         return $pv1;
     }
-    // public static function buildPV1(Atencion $ate): Segment
-    // {
-    //     $medico = $ate->medicoIngreso;
-    //     $empleado = $medico->empleado;
-    //     $pv1 = new Segment('PV1');
-    //     $pv1->setField(1, $ate->IdCuentaAtencion);
-    //     $pv1->setField(2, 'I');
-    //     $doctor = str_replace(' ', '^', $empleado->ApellidosNombres);
-    //     $pv1->setField(7, $doctor);
-    //     $pv1->setField(19, $ate->IdCuentaAtencion);
-    //     $pv1->setField(44, $ate->FechaHoraIngreso->format('YmdHis'));
-    //     return $pv1;
-    // }
+
+    public static function buildAL1Segment($data): Segment
+    {
+        $al1 = new Segment('AL1');
+        $al1->setField(1, $data['Id']);
+        $al1->setField(3, substr(trim($data['Alergia']), 0, 60));
+        $al1->setField(6, Carbon::parse($data['FechaIdentificacion'])->format('Ymd'));
+        return $al1;
+    }
 
     /**
      * alergias
-     * @param Paciente $pac
      * @return array
      */
-    public static function buildAL1(Paciente $pac): array
+    public function buildAL1Segments(): array
     {
-        $alergias = $pac->Alergias;
+        $alergias = $this->paciente->Alergias;
         if (!$alergias) return [];
         $alergias = explode(",", $alergias);
         $segments = [];
         foreach ($alergias as $key => $alergia) {
-            $al1 = new Segment('AL1');
-            $al1->setField(1, $key + 1);
-            $al1->setField(3, substr(trim($alergia), 0, 60));
-            $al1->setField(6, date('Ymd'));
+            $al1 = self::buildAL1Segment([
+                'Id' => $key + 1,
+                'Alergia' => $alergia,
+                'FechaIdentificacion' => Carbon::now()->format('Y-m-d')
+            ]);
             $segments[] = $al1;
         }
         return $segments;
@@ -222,7 +245,7 @@ class Hl7Message extends ModelBase
      * @param string $control NW(new)|XO(change)|CA(cancel)|SC(status change)
      * @return Segment
      */
-    public static function buildORC(Atencion $ate, $control = 'NW'): Segment
+    public static function buildORCSegment(Atencion $ate, $control = 'NW'): Segment
     {
 
         $orc = new Segment('ORC');
@@ -235,7 +258,7 @@ class Hl7Message extends ModelBase
         return $orc;
     }
 
-    public static function buildOBR(int $id, Atencion $ate, RecetaServ $recetaServ, string $hl7Type): array
+    public static function buildOBRSegments(int $id, Atencion $ate, RecetaServ $recetaServ, string $hl7Type): array
     {
         $segments = [];
         foreach ($recetaServ->detalles as $key => $row) {
@@ -254,7 +277,7 @@ class Hl7Message extends ModelBase
         return $segments;
     }
 
-    public static function defaultMSH(): Segment
+    public static function defaultMSHSegment(): Segment
     {
         $msh = new Segment('MSH');
         $msh->setField(1, '|');
@@ -264,7 +287,7 @@ class Hl7Message extends ModelBase
         return $msh;
     }
 
-    public function buildMSHResponse(Segment $msh, $type = 'ACK'): Segment
+    public static function buildMSHResponse(Segment $msh, $type = 'ACK'): Segment
     {
         $build = Self::defaultMSH();
         $build->setField(3, $msh->getField(5));
@@ -291,45 +314,60 @@ class Hl7Message extends ModelBase
         return $build;
     }
 
-    public function generateACKOk($type = 'ACK'): Message
+    public function saveMessage(Message $msg)
     {
-        $msg = new Message($this->Message);
-        $msh = $msg->getFirstSegmentInstance('MSH');
-        $mshResp = $this->buildMSHResponse($msh, $type);
-        $conf['SEGMENT_SEPARATOR'] = "\n\r";
-        $ack = new Message(null, $conf);
-        $ack->addSegment($mshResp);
-        $ack->addSegment(new Segment('MSA', [
-            'AA',
-            $msh->getField(10),
-            'Message accepted',
-            '',
-            '',
-            '0',
-            ''
-        ]));
-
-        return $ack;
+        $this->Message = $msg->toString();
+        return $this->save();
     }
 
-    public function generateAckReject(): Message
-    {
-        $msg = new Message($this->Message);
-        $msh = $msg->getFirstSegmentInstance('MSH');
-        $mshResp = $this->buildMSHResponse($msh);
-        $conf['SEGMENT_SEPARATOR'] = "\n\r";
-        $ack = new Message(null, $conf);
-        $ack->addSegment($mshResp);
-        $ack->addSegment(new Segment('MSA', [
-            'AR',
-            $msh->getField(9),
-            'Unsupported message type',
-            '',
-            '',
-            '200',
-            ''
-        ]));
+    public function PIDSegment(){
+        return self::buildPIDSegment([
+            'Id' => $this->paciente->NroHistoriaClinica,
+            'IdExterno' => $this->paciente->NroDocumento,
+            'IdInterno' => $this->paciente->NroHistoriaClinica,
+            'IdPaciente' => $this->paciente->IdPaciente,
+            'Paciente' => $this->paciente->ApellidosNombres,
+            'FechaNacimiento' => $this->paciente->FechaNacimiento->format('Y-m-d'),
+            'Sexo' => $this->paciente->IdTipoSexo == \Modules\SISPRO\Models\Maestra\Sexo::MASCULINO ? 'M' : 'F',
+            'Etnia' => $this->paciente->etnia->desetni,
+            'Direccion' => $this->paciente->DireccionDomicilio,
+            'Telefono' => $this->paciente->TelefonoDomicilio,
+            'Lengua' => $this->paciente->idioma->Lengua,
+            'EstadoCivil' => $this->paciente->estadoCivil->CodigoHL7,
+        ]);
+    }
 
-        return $ack;
+    public function PV1Segment(){
+        return self::buildPV1Segment([
+            'Id' => $this->atencion->IdCuentaAtencion,
+            'Tipo'  => 'I',
+            'Doctor' => $this->atencion->medicoIngreso->empleado->ApellidosNombres,
+            'NumeroVisita' => $this->atencion->IdCuentaAtencion,
+            'FechaHoraIngreso' => optional($this->atencion->FechaHoraIngreso)->format('Y-m-d H:i'),
+        ]);
+    }
+
+    public function send()
+    {
+        $client = new Client();
+        $headers = ['Content-Type' => 'application/json'];
+        $body = [
+            'message' => $this->Message,
+            'address' => $this->DestAddress,
+        ];
+        $body = json_encode($body);
+        $uri = Parametro::findKey('HL7Bridge.Host');
+        $request = new Request('POST', $uri . '/print/many', $headers, $body);
+        $res = $client->sendAsync($request)->wait();
+        $statusCode = $res->getStatusCode();
+        $responseBody = (string) $res->getBody();
+        if ($statusCode == 200) {
+            $json = json_decode($responseBody);
+            $this->MessageResponse = $json->message;
+            $this->save();
+            return $this;
+        } else {
+            throw new \Exception($responseBody);
+        }
     }
 }

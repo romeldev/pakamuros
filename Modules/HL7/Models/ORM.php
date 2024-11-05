@@ -32,7 +32,7 @@ class ORM extends Hl7Message
             ->get();
         $obrSegments = [];
         foreach ($recetasServ as $key => $receta) {
-            $temps = self::buildOBR($key + 1, $ate, $receta, $hl7Type);
+            $temps = self::buildOBRSegments($key + 1, $ate, $receta, $hl7Type);
             foreach ($temps as $key => $row) {
                 $obrSegments[] = $row;
             }
@@ -42,27 +42,27 @@ class ORM extends Hl7Message
             'Type' => "ORM",
             "Event" => $event,
             'DestAddress' => $address,
+            'IdPaciente' => $ate->IdPaciente,
             'IdCuenta' => $idCuenta,
             'IdReceta' => $idReceta,
             'IdItem' => $idItem,
             'FillerOrderNumber' => "$idReceta" . "$idItem"
         ]);
 
-        $pac = $ate->paciente;
         // INIT HL7 MESSAGE
         $conf['SEGMENT_SEPARATOR'] = "\r";
         $msg = new Message(null, $conf);
         //BUILD SEGMENTS
-        $msh = self::buildMSH("ORM^$event", $hl7Msg->idValue());
+        $msh = self::buildMSHSegment("ORM^$event", $hl7Msg->idValue());
         $msg->addSegment($msh);
 
-        $pid = self::buildPID($pac);
+        $pid = $hl7Msg->PIDSegment();
         $msg->addSegment($pid);
 
-        $pv1 = self::buildPV1($ate);
+        $pv1 = $hl7Msg->PV1Segment();
         $msg->addSegment($pv1);
 
-        $ocr = self::buildORC($ate);
+        $ocr = self::buildORCSegment($ate);
         $msg->addSegment($ocr);
 
         foreach ($obrSegments as $key => $row) {
