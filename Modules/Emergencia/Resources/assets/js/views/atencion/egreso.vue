@@ -264,7 +264,7 @@ export default {
         },
          
         recibidoHospi(){
-            return this.estanciasEmerH[0]?.Recibido
+            return this.estanciasEmerH ? this.estanciasEmerH[0]?.Recibido : false
         }
     },
 
@@ -287,7 +287,6 @@ export default {
 
     mounted() {
         this.getMeta()
-        console.log('estancia hospi::'+JSON.stringify(this.estanciasEmerH[0].Recibido))
         
     },
 
@@ -353,7 +352,7 @@ export default {
         },
 
         async onDelete() {
-            if(this.form.IdTipo == 6 && this.estanciasEmerH[0]?.Recibido){
+            if(this.form.IdTipo == 6 && this.recibidoHospi){
                 return this.$store.dispatch("SWAL_MESSAGE", {
                     title: "",
                     message: "El Paciente ya fue recibido en Hospitalización"
