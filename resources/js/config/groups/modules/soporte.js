@@ -36,5 +36,10 @@ export default {
             title: "Discriminar Med/Ins",
             to: { name: "soporte.discriminar_med_ins" }
         },
+        {
+            icon: "mdi-cloud-sync-outline",
+            title: "Actualizaciónes",
+            to: { name: "soporte.update" }
+        },
     ],
 };

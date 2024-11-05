@@ -1,0 +1,175 @@
+<template>
+    <v-dialog
+      v-model="dialog"
+      width="700"
+      scrollable
+      persistent
+      :fullscreen="$vuetify.breakpoint.smAndDown"
+    >
+      <v-card outlined>
+        <v-card-title>
+          <v-icon left v-if="icon">{{ icon }}</v-icon>
+          {{ title }}
+          <v-spacer></v-spacer>
+          <v-btn icon @click="close()">
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
+        </v-card-title>
+        <v-card-text class="pt-3">
+          <v-col cols="12" md="12">
+            <v-text-field
+              dense
+              outlined
+              type="text"
+              label="Descripcion"
+              v-model="form.descripcion"
+              hide-details="auto"
+              :error="form.errors.has('descripcion')"
+              :error-messages="form.errors.get('descripcion')"
+              :loading="loadingMeta"
+              :readonly="readonly"
+            ></v-text-field>
+          </v-col>
+        </v-card-text>
+
+
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            text color="primary"
+            v-if="action == 'create'"
+            @click="onSubmit()"
+            :loading="saving"
+          >
+            Guardar
+          </v-btn>
+          <v-btn
+            text color="success"
+            v-if="action == 'edit'"
+            @click="onSubmit()"
+            :loading="saving"
+          >
+            Actualizar
+          </v-btn>
+          <v-btn
+            text color="error"
+            v-if="action == 'delete'"
+            @click="onSubmit()"
+            :loading="saving"
+          >
+            Eliminar
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+  </template>
+
+<script>
+
+export default {
+  data() {
+    return {
+        icon: 'mdi-account-tie',
+      title: 'Gestión - Condición de Trabajo',
+      apiResource: '/common/condiciontrabajo',
+      dialog: false,
+      saving: false,
+      loading: false,
+
+      form: new Form({
+        idCondicion: null,
+        descripcion: null,
+      }),
+      action: null,
+      loadingMeta: false,
+      loadedMeta: false,
+
+    };
+  },
+
+
+  computed: {
+        readonly() {
+            return ['delelte', 'show'].includes(this.action)
+        }
+    },
+
+  methods: {
+    async open({ action, item = null }) {
+      this.form.clear()
+      this.form.reset()
+      this.dialog = true
+      this.action = action
+
+    //   if (!this.loadedMeta) this.getMeta()
+
+        if (action !== 'create') {
+
+            const itemTemp = JSON.parse(JSON.stringify(item))
+            this.form.fill(itemTemp)
+            }
+
+        },
+
+    close() { //puede ser closeForm
+      this.form.clear()
+      this.form.reset()
+      this.dialog = false
+    },
+    async onSubmit() {
+      try {
+        this.saving = true
+        this.form.clear()
+
+        const method =
+          this.action == 'edit'
+            ? 'PUT'
+            :  this.action == 'delete'
+            ? 'DELETE'
+            : 'POST';
+          const url = 
+            method=='POST'
+              ? `${this.apiResource}`:
+              `${this.apiResource}/${this.form.idCondicion}`
+
+
+        const { data } = await this.form.submit(method, url)
+
+        if (this.action == 'create') {
+
+          this.$toast('success', 'Condicion de Trabajo Registrado!')
+          this.$emit('submited', {
+            action: this.action,
+            item: data.data,
+            index: this.itemIndex,
+          })
+        } else if (this.action == 'edit') {
+          this.$toast('success', 'Condicion de Trabajo Actualizado!')
+          this.$emit('submited', {
+            action: this.action,
+            item: data.data,
+            index: this.itemIndex,
+          })
+        } else if (this.action == 'delete') {
+          this.$toast('info', 'Condicion de Trabajo Eliminado!');
+          this.$emit('submited', {
+            action: this.action,
+            item: this.form.data(),
+            index: this.itemIndex
+          })
+        }
+
+        this.close() // Asegúrate de cerrar el formulario después de la operación exitosa
+        } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+    },
+
+}
+}
+</script>
+
+  <style scoped>
+  </style>

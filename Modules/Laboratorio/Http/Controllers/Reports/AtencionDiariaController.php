@@ -12,11 +12,7 @@ use Modules\Laboratorio\Http\Resources\AtencionDiariaResources;
 
 class AtencionDiariaController extends Controller
 {
-    public function filter(Request $request)
-    {
-        return [];
-    }
-    public function records(Request $request)
+    public function index(Request $request)
     {
         $records = $this->getRecords($request->all());
         $per_page = $request->per_page ?? 6;
@@ -24,9 +20,6 @@ class AtencionDiariaController extends Controller
     }
     public function getRecords($request)
     {
-        $periodo = (new PeriodoHelper($request))->getPeriod('Y-m-d H:i:s');
-        $d_start = $periodo->start;
-        $d_end = $periodo->end;
         $query = DB::table('Examenes as exam')
             ->selectRaw("exam.IdOrdenLaboratorio, ol.TipoReferencia,ol.EstadoImpresion,ol.NroDocumento,ol.NroHistoriaClinica,ol.ApellidosNombres,ol.id_atencion,
             ol.Sexo,ol.Edad,ol.FechaCreacion as OlFechaCreacion, exam.FechaCreacion as ExFechaCreacion,ol.TipoSeguro,ol.IdProcedencia,ol.DescripcionProcedencia,ts.Descripcion AS TIPO_SERVICIO,
@@ -36,38 +29,44 @@ class AtencionDiariaController extends Controller
             ->join(DB::Raw("SIGH.dbo.Servicios AS s"), 'ol.IdServicio', '=', 's.IdServicio')
             ->join(DB::Raw("SIGH.dbo.TiposServicio AS ts"), 's.IdTipoServicio', '=', 'ts.IdTipoServicio')
             ->whereNull('exam.examen_id')
-            ->whereRaw("exam.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
+            // ->whereRaw("exam.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
             //->whereBetween(DB::Raw("CONVERT(date, exam.FechaCreacion)"), [$d_start, $d_end])
             ->orderBy('ol.FechaCreacion', 'DESC')
             ->orderBy('ol.ApellidosNombres', 'DESC')
             ->orderBy('al.Nombre', 'DESC');
 
+        isset($request['fechaInicio']) && $query->whereDate('exam.FechaCreacion', '>=', $request['fechaInicio']);
+        isset($request['fechaFin']) && $query->whereDate('exam.FechaCreacion', '<=', $request['fechaFin']);
+
         return $query;
     }
-    public function pdf(Request $request)
+    // public function pdf(Request $request)
+    // {
+    //     set_time_limit(1800); // Maximo 30 minutos
+    //     $reports = $this->getRecords($request->all());
+    //     $reports = $reports->get();
+
+    //     $pdf = new MPDFClass(
+    //         [
+    //             'margin_top'   => 10,
+    //             'margin_bottom' => 20,
+    //             'margin_header'        => 5,
+    //             'margin_footer'        => 5,
+    //         ]
+    //     );
+    //     $user = auth()->user()->Apellidos . " " . auth()->user()->Nombres;
+    //     $pdf->getMpdf()->SetFooter('Generado el: {DATE d-m-Y h:i A}|' . $user . '|Página {PAGENO} de {nbpg}');
+    //     $pdf->loadView('tenant.reports.promoters.report_pdf', compact("reports", "company"));
+
+    //     $filename = 'Reporte_Deudas_Pendientes' . date('YmdHis');
+    //     return $pdf->stream($filename . '.pdf');
+    // }
+
+    public function export(Request $request)
     {
-        set_time_limit(1800); // Maximo 30 minutos
-        $reports = $this->getRecords($request->all());
-        $reports = $reports->get();
-
-        $pdf = new MPDFClass(
-            [
-                'margin_top'   => 10,
-                'margin_bottom' => 20,
-                'margin_header'        => 5,
-                'margin_footer'        => 5,
-            ]
-        );
-        $user = auth()->user()->Apellidos . " " . auth()->user()->Nombres;
-        $pdf->getMpdf()->SetFooter('Generado el: {DATE d-m-Y h:i A}|' . $user . '|Página {PAGENO} de {nbpg}');
-        $pdf->loadView('tenant.reports.promoters.report_pdf', compact("reports", "company"));
-
-        $filename = 'Reporte_Deudas_Pendientes' . date('YmdHis');
-        return $pdf->stream($filename . '.pdf');
-    }
-
-    public function excel(Request $request)
-    {
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
         $resources = [];
         $resources['records'] = $this->getRecords($request->all())->get();
         $resources['headers'] = [];

@@ -51,6 +51,11 @@ export default [
         component: require('@moduleFarm/views/FarmaciaView.vue').default,
     },
     {
+        path: "/spa/farmacia/precio",
+        name: "farmacia.precio",
+        component: require('@moduleFarm/views/PrecioView.vue').default,
+    },
+    {
         path: "/spa/farmacia/regenerar",
         name: "farmacia.regenerar",
         component: require('@moduleFarm/views/RegenerarView.vue').default,

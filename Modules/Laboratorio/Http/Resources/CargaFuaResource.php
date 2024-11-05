@@ -20,9 +20,9 @@ class CargaFuaResource extends JsonResource
             'IdPrueba'=>$this->IdPrueba,
             'OrdenFua'=>$this->OrdenFua,
             'Estado'=>$this->Estado,
-            'MuestraResultado'=>$this->MuestraResultado,  
+            'MuestraResultado'=>$this->MuestraResultado,
             'ExamenPlantilla'=>$this->ExamenPlantilla,
-            'VPruebas'=>$this->VPruebas,          
+            'PruebaPlantilla'=>$this->PruebaPlantilla,
        ];
     }
 }

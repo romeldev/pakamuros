@@ -4,6 +4,7 @@ namespace App\Models\HistoriaClinica;
 
 use App\Models\Paciente;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\Atencion;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -75,6 +76,11 @@ class MovimientoHistoriaClinica extends Model
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente');
     }
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
 
     public function origen()
     {

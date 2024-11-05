@@ -90,30 +90,23 @@ class Admision extends Atencion
         // 8.0. reducir horario de programacion si es adicional
         if($this->Cita->EsCitaAdicional){
             $programacion = $this->Cita->Programacion;
-            $programacion->HoraFin = $programacion->FechaFin
-                ->addMinutes(-$programacion->TiempoPromedioAtencion)
-                ->format('H:i');
-            $programacion->save();
+            if ($this->Cita->HoraFin == $programacion->HoraFin) {// si es la ultima cita adicional
+                $programacion->HoraFin = $programacion->FechaFin
+                                        ->addMinutes(-$programacion->TiempoPromedioAtencion)
+                                        ->format('H:i');
+                $programacion->save();
+            }
+            
         }
 
         // 8. eliminar citas
         $this->cita()->delete();
 
         // elimina procedimientos y diagnosticos si tiene receta vinculada
-        if($this->IdRecetaV){
-            $this->procedimientos()->delete();
-            $this->admisionProcedimientos()->delete();
-            $this->atencionDiagnosticos()->delete();
-            $this->admisionDiagnosticos()->delete();
-            Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
-        }
+        $this->deleteRecetaVinculada();
 
-        if($this->OrdenExterna){ // si tiene orden externa
-            $this->procedimientos()->delete();
-            $this->admisionProcedimientos()->delete();
-            $this->atencionDiagnosticos()->delete();
-            $this->admisionDiagnosticos()->delete();
-        }
+        // elimina si tiene orden externa
+        $this->deleteOrdenExterna();
 
         // 9. eliminar atencion
         $this->delete();
@@ -201,6 +194,9 @@ class Admision extends Atencion
         $this->IdFormaPago = $request->IdTipoFinanciamiento;
         $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
         $this->idEstadoAtencion = $request->IdEstadoAtencion;
+
+        $this->IntraExtraMural = $request->IntraExtraMural;
+        $this->Interconsulta = $request->Interconsulta ? ($request->IntraExtraMural == 'E' ? 0 : $request->Interconsulta ) : 0;
         $this->save();
         // dd('atencion', $this->toArray());
     }
@@ -645,6 +641,34 @@ class Admision extends Atencion
             $this->OrdenExterna = true;
             $this->save();
 
+        }
+    }
+
+
+
+
+
+
+
+
+
+    public function deleteRecetaVinculada(){
+        if($this->IdRecetaV){
+            $this->procedimientos()->delete();
+            $this->admisionProcedimientos()->delete();
+            $this->atencionDiagnosticos()->delete();
+            $this->admisionDiagnosticos()->delete();
+            Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
+        }
+       
+    }
+
+    public function deleteOrdenExterna(){
+        if($this->OrdenExterna){ // si tiene orden externa
+            $this->procedimientos()->delete();
+            $this->admisionProcedimientos()->delete();
+            $this->atencionDiagnosticos()->delete();
+            $this->admisionDiagnosticos()->delete();
         }
     }
 }

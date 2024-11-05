@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Requests;
 
 use App\Models\Facturacion\Proveedor;
+use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FarmAlmacen;
 use Illuminate\Foundation\Http\FormRequest;
@@ -13,6 +14,7 @@ use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\NotaIngreso;
 use Modules\Farmacia\Models\RelMod;
+use Modules\Farmacia\Models\TipoDocumento;
 
 class NotaIngresoStoreRequest extends FormRequest
 {
@@ -118,17 +120,19 @@ class NotaIngresoStoreRequest extends FormRequest
             return;
         }
         $IdTipoDocNone = 22;
-        $concept = RelMod::where('TipoMov', 'E')
+        $relMod = RelMod::where('TipoMov', 'E')
             ->where('TipoAlmacen', $almacen->idTipoLocales)
             ->where('TipoSuministro', $almacen->idTipoSuministro)
             ->whereIdTipoConcepto($this->IdTipoConcepto)
             ->with('concepto')
             ->first();
-        if (!$concept) {
+        if (!$relMod) {
             $validator->errors()->add('IdTipoConcepto', 'El concepto no existe');
             return;
         }
-        $conceptRes = RelModConceptoResource::make($concept)->resolve();
+        $conceptRes = RelModConceptoResource::make($relMod)->resolve();
+        $isConceptCompra = $conceptRes['ConceptoCodigo'] == '01';
+        $ordenCompraWithPPA = $conceptRes['NiDocumentoOrigenCodigo'] == '13' && $conceptRes['DocumentoCodigo'] == '14';
         /**NINGUN DOCUMENTO */
         if ($conceptRes['DocumentoId'] != $IdTipoDocNone) {
             if (!isset($this->DocumentoNumero)) {
@@ -137,7 +141,12 @@ class NotaIngresoStoreRequest extends FormRequest
             if (!isset($this->FechaRecepcion)) {
                 $validator->errors()->add('FechaRecepcion', 'La Fecha de Recepcion es requerida');
             }
-            $this->validateNroDocumento($validator);
+            // NO ES ORDEN DE COMPRA CON PPA
+            if (!$ordenCompraWithPPA) {
+                $this->validateNroDocumento($validator);
+            } else {
+                $this->validateOrdenCompraWithPPA($validator);
+            }
         }
         if ($conceptRes['NiDocumentoOrigenId'] != $IdTipoDocNone) {
             if (!isset($this->DocumentoOrigenNumero)) {
@@ -146,19 +155,21 @@ class NotaIngresoStoreRequest extends FormRequest
             if (!isset($this->FechaDocOrigen)) {
                 $validator->errors()->add('FechaDocOrigen', 'La Fecha de Documento Origen es requerida');
             }
-            $this->validateNroDocumentoOrigen($validator);
+            if (!$ordenCompraWithPPA) {
+                $this->validateNroDocumentoOrigen($validator);
+            }
         }
+
         /**ES COMPRA */
         $esCompra = $conceptRes['NiEsCompra'];
         if ($esCompra) {
-            $isConcept01 = $conceptRes['ConceptoCodigo'] == '01';
-            if ($isConcept01 && !isset($this->NumeroProceso)) {
+            if ($isConceptCompra && !isset($this->NumeroProceso)) {
                 $validator->errors()->add('NumeroProceso', 'El N° de Proceso es requerido');
             }
-            if ($isConcept01 && !isset($this->IdTipoCompra)) {
+            if ($isConceptCompra && !isset($this->IdTipoCompra)) {
                 $validator->errors()->add('IdTipoCompra', 'El Tipo de Compra es requerido');
             }
-            if ($isConcept01 && !isset($this->IdTipoProceso)) {
+            if ($isConceptCompra && !isset($this->IdTipoProceso)) {
                 $validator->errors()->add('IdTipoProceso', 'El Tipo de Proceso es requerido');
             }
             $this->validateRUC($validator);
@@ -234,9 +245,7 @@ class NotaIngresoStoreRequest extends FormRequest
         $cuenta = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
         if (!$cuenta) {
             $validator->errors()->add('IdCuenta', 'La Cuenta no existe');
-        }
-        // dd($cuenta->InfoText, $this->CuentaInfo);
-        if ($cuenta->InfoText != $this->CuentaInfo && !$this->Foraneo) {
+        } else if ($cuenta->InfoText != $this->CuentaInfo && !$this->Foraneo) {
             $validator->errors()->add('CuentaInfo', 'N° Cuenta alterado despues de seleccionar la cuenta');
         }
     }
@@ -244,47 +253,76 @@ class NotaIngresoStoreRequest extends FormRequest
     public function validateNroDocumento($validator)
     {
         $nroDocumento = $this->DocumentoNumero;
-        if (trim($nroDocumento) != '') {
-            $mov = MovIngreso::query()
-                ->whereNroDocumento($nroDocumento)
-                ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
-                ->where('idTipoConcepto', $this->IdTipoConcepto)
-                ->whereEsActivo()
-                ->first();
-            if ($mov) {
-                if ($mov->tipoDocumento->UniqueInYear) {
-                    $date = $mov->fechaCreacion;
-                    if ($date->format('Y') == date('Y')) {
-                        $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
-                    }
-                } else {
-                    $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
-                }
+        if (trim($nroDocumento) == '') return;
+        $almacen = FarmAlmacen::find($this->IdAlmacenDestino);
+        $mov = MovIngreso::query()
+            ->whereEsActivo()
+            ->whereNroDocumento($nroDocumento)
+            ->where('idTipoConcepto', $this->IdTipoConcepto) //pk of RelMod
+            ->where('DocumentoIdtipo', $this->DocumentoIdTipo) //pk aditional of RelMod
+            ->whereHas('destino', function ($q) use ($almacen) {
+                $q->where('idTipoLocales', $almacen->idTipoLocales)  //pk of RelMod
+                    ->where('idTipoSuministro', $almacen->idTipoSuministro);  //pk of RelMod
+            })
+            ->orderBy('fechaCreacion', 'desc')
+            ->first();
+        if (is_null($mov)) return;
+        if ($mov->tipoDocumento->UniqueInYear) {
+            $date = $mov->fechaCreacion;
+            if ($date->format('Y') == date('Y')) {
+                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
             }
+        } else {
+            $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
         }
     }
 
     public function validateNroDocumentoOrigen($validator)
     {
+        $concepto = FarmTipoConcepto::find($this->IdTipoConcepto);
+        $docOri = TipoDocumento::find($this->DocumentoOrigenId);
+        if (!$concepto || !$docOri) return;
+        $esTransferenciaUE = $concepto->codigoMINSA == '09';
+        $codPuedenRepetir = ['03', '09', '13', '20'];//GR, FACT, OC, PC
+        if ($esTransferenciaUE && in_array($docOri->CodigoMINSA, $codPuedenRepetir)) return;
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
-        $mov = NotaIngreso::query()
-            ->with(['movimiento'])
-            // ->whereRaw("ISNUMERIC(OrigenNumero) = 1")
-            // ->where(DB::raw("CAST(OrigenNumero AS BIGINT)"), $nroDocumento)
-            ->where(DB::raw("RTRIM(LTRIM(OrigenNumero))"), trim($nroDocumento))
-            ->where('OrigenIdTipo', $this->DocumentoOrigenId)
+        $mov = MovIngreso::query()
+            ->whereHas('notaIngreso', function ($q) use ($nroDocumento) {
+                $q->whereNroDocumento($nroDocumento)
+                    ->where('OrigenIdTipo', $this->DocumentoOrigenId);
+            })
+            ->whereEsActivo()
+            ->orderBy('fechaCreacion', 'desc')
             ->first();
-        if ($mov) {
-            //check if is unique in year
-            if ($mov->movimiento->tipoDocumento->UniqueInYear) {
-                $date = $mov->movimiento->fechaCreacion;
-                if ($date->format('Y') == date('Y')) {
-                    $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado en el año actual');
-                }
-            } else {
-                $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
+        if (is_null($mov)) return;
+        //check if is unique in year
+        if ($mov->tipoDocumento->UniqueInYear) {
+            $date = $mov->fechaCreacion;
+            if ($date->format('Y') == date('Y')) {
+                $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado en el año actual');
             }
+        } else {
+            $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
         }
+    }
+
+    public function validateOrdenCompraWithPPA($validator)
+    {
+        $docOC = $this->DocumentoOrigenNumero;
+        $docPPA = $this->DocumentoNumero;
+        $mov = MovIngreso::query()
+            ->whereHas('notaIngreso', function ($q) use ($docOC) {
+                $q->whereNroDocumento($docOC)
+                    ->where('OrigenIdTipo', $this->DocumentoOrigenId);
+            })
+            ->whereNroDocumento($docPPA)
+            ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
+            ->whereEsActivo()
+            ->whereYear('fechaCreacion', date('Y'))
+            ->orderBy('fechaCreacion', 'desc')
+            ->first();
+        if (is_null($mov)) return;
+        $validator->errors()->add('DocumentoNumero', 'PPA ya fue registrado en la Orden de Compra');
     }
 
     public function validateRUC($validator)

@@ -7,6 +7,7 @@
     <title>Historia de Emergencia</title>
 
     <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
     <style>
         .firma {
             min-width: 220px;
@@ -123,12 +124,12 @@
                         <td class="text-bold">F.Nacimiento</td>
                         <td>{{ $paciente->FechaNacimiento? $paciente->FechaNacimiento->format('d/m/Y'): null }}</td>
                     </tr>
-        
+
                     <tr>
                         <td class="text-bold">Telefono</td>
                         <td>{{ $paciente->Telefono }}</td>
                     </tr>
-        
+
                     <tr>
                         <td class="text-bold">Ubigeo</td>
                         <td>{{ $paciente->UbigeoDomicilio }}</td>
@@ -141,7 +142,7 @@
                         <td class="text-bold">Direccion</td>
                         <td>{{ $paciente->DireccionDomicilio }}</td>
                     </tr>
-        
+
                 </table>
             </td>
         </tr>
@@ -338,9 +339,9 @@
     </div>
 
     <!-----------------------------------------------------  EVOLUCIONES---------------------------------------------------------->
-    
+
     @foreach ($evoluciones->skip(1) as $evo)
-        
+
     <div style="page-break-after: always;"></div>
     <div class="text-center">
         <h2>EVOLUCIÓN CLÍNICA</h2>
@@ -560,11 +561,11 @@
             <span>Médico Responsable</span>
         </span>
     </div>
-    
+
     @endforeach
 
     <!--  -------------------------------------------------PAPELETA-------------------------------------------------- -->
-    
+
     @if ($atencion->IdTipoAlta)
         <div style="page-break-after: always;"></div>
         <div class="text-center">
@@ -658,7 +659,7 @@
                 </td>
             </tr>
         </table>
-        
+
         <br>
         <!-- DIAGNÓSTICOS DE EGRESO -->
         <div>
@@ -697,8 +698,8 @@
                 </td>
             </tr>
         </table>
-        
+
     @endif
-    
+
 </body>
 </html>

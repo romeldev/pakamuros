@@ -193,6 +193,7 @@ if (!function_exists('perdiodohelper')) {
 
 if (!function_exists('auditStore')) {
     /**
+     * @tabla string|Illuminate\Database\Eloquent\Model
      * @param string $accion REGISTRO, ACTUALIZO, ELIMINO, CONSULTO
      */
     function auditStore($tabla, $accion = 'REGISTRO', $id = null, $detalle = '', bool $showDetails = true, $userId = null)
@@ -416,7 +417,7 @@ function param($key)
 
 function logoApp()
 {
-    $pathLogoApp = Modules\Common\Models\Parametro::findKey('IMAGEN.APP');
+    $pathApp = Modules\Common\Models\Parametro::findKey('IMAGEN.APP');
     $urlLogo = Storage::disk('public')->exists($pathLogoApp) ? Storage::disk('public')->url($pathLogoApp) : null;
     return $urlLogo;
 }
@@ -510,9 +511,10 @@ if (!function_exists('make_watermark')) {
      */
     function make_watermark($text, $regenerate = false, int $repeat = 1)
     {
+        $dir = storage_path('app/public/watermark');
+        if (!file_exists($dir)) mkdir($dir, 0777, true);
         $uuid = str_replace(' ', '', $text) . '.png';
-        $path = storage_path("app/public/watermark/$uuid");
-        //verifica si ya existe el archivo
+        $path = $dir . '/' . $uuid;
         if (file_exists($path) && !$regenerate) {
             return asset("storage/watermark/" . $uuid);
         }
@@ -610,4 +612,50 @@ function hasRol($search){
 
 function isMedico(){
     return Medico::where('IdEmpleado',auth()->id())->first();
+}
+
+
+function cssInline($file, $isPublicPath=true)
+{
+    $path = $isPublicPath ? public_path($file) : $file;
+    // $path = realpath($path);
+    if (file_exists($path)) {
+        // $path = realpath($path);
+        $content = file_get_contents($path);
+        return "<style>{$content}</style>";
+    }else {
+        return "";
+    }
+}
+
+function imgInline($file, $isPublicPath=true)
+{
+    $path = $isPublicPath ? public_path($file) : $file;
+
+    if(file_exists($path)){
+        $type = pathinfo($path, PATHINFO_EXTENSION);
+        $data = file_get_contents($path);
+        $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
+        return $base64;
+    }else {
+        return "";
+    }
+}
+
+function eliminarNulos($data) {
+    if (is_array($data)) {
+        return array_filter($data, function($value) {
+            return $value !== null;
+        });
+    } elseif (is_object($data)) {
+        foreach ($data as $key => $value) {
+            if ($value === null) {
+                unset($data->$key);
+            } elseif (is_array($value) || is_object($value)) {
+                $data->$key = eliminarNulos($value);
+            }
+        }
+        return $data;
+    }
+    return $data;
 }

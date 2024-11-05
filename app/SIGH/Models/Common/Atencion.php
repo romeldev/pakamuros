@@ -21,6 +21,7 @@ use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
 use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Epidemio\Models\EpiPaciente;
 use Modules\Farmacia\Models\FarmPreVenta;
 use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Facturacion\PuntoCarga;
@@ -73,6 +74,9 @@ class Atencion extends ModelSIGH
 
     const TC_CONTINUADOR = 3;
 
+    const INTRA_MURAL = "I";
+    const EXTRA_MURAL = "E";
+
     protected $fillable = [
         'IdCuentaAtencion',
         'IdPaciente',
@@ -117,6 +121,9 @@ class Atencion extends ModelSIGH
 
         // (new)
         'IdFua',
+
+        'IntraExtraMural',
+        'Interconsulta'
     ];
 
     protected $casts = [
@@ -163,6 +170,8 @@ class Atencion extends ModelSIGH
         'AlturaUterina' => 'float',
         'CondicionMaterna' => 'integer',
         'OrdenExterna' => 'boolean',
+
+        'Interconsulta' => 'boolean',
     ];
 
     protected $appends = [
@@ -435,7 +444,7 @@ class Atencion extends ModelSIGH
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
     }
 
-    // public function solicitudesProcedimientosCab()
+    // public function solici tudesProcedimientosCab()
     // {
     //     return $this->hasMany(SolicitudProcedimientoCab::class, 'IdCuenta', 'IdCuentaAtencion');
     // }
@@ -513,6 +522,11 @@ class Atencion extends ModelSIGH
     public function paciente(): BelongsTo
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
+    }
+
+    public function epiPaciente(): BelongsTo
+    {
+        return $this->belongsTo(EpiPaciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
     // TODO: deprecated
@@ -1060,6 +1074,8 @@ class Atencion extends ModelSIGH
         $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
         $this->FechaEgreso = $fechaHoraEgreso->format('Y-m-d');
         $this->HoraEgreso = $fechaHoraEgreso->format('H:i');
+        $this->IdMedicoEgreso = $this->IdMedicoIngreso;
+        $this->IdServicioEgreso = $this->IdServicioIngreso;
         $this->IdDestinoAtencion = $request->IdDestinoAtencion;
         $this->save();
 
@@ -1114,6 +1130,8 @@ class Atencion extends ModelSIGH
     {
         $this->FechaEgreso = null;
         $this->HoraEgreso = null;
+        $this->IdMedicoEgreso = null;
+        $this->IdServicioEgreso = null;
         $this->IdDestinoAtencion = null;
         $this->save();
 

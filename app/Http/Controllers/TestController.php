@@ -10,6 +10,7 @@ use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Modules\Common\Models\AuditoriaReniec;
 use Modules\Emergencia\Models\EvolucionActual;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
@@ -18,6 +19,7 @@ use Modules\Enfermeria\Models\Egreso24Detalle;
 use Modules\Enfermeria\Models\SignoVital;
 use Modules\Enfermeria\Models\Turno;
 use Modules\OpenClinic\Models\SisTrama;
+use Modules\Pkcenter\Http\Services\TokenHandler;
 use Modules\Pkcenter\Http\Services\TramaAtencionCentral;
 use Modules\Pkcenter\Jobs\AtencionCreated;
 use Modules\Refcon\Models\Estab;
@@ -28,13 +30,27 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $data = TramaAtencionCentral::build('793709');
-
-        dd('final trama', $data);
-
-        $atencion = AtencionCreated::dispatch($data);
+        $payload=[ 
+            "idApp"=>"Pakamuros",
+            "usuario"=> trim(auth()->user()->DNI), 
+            "ipUsuario"=> deviceName(), 
+            "urlAplicativo"=>'$UrlLocal', 
+            "moduloAplicativo"=> '$ModuloLocal', 
+            "tipoDocumentoConsulta"=> "DNI", 
+            "numeroDocumentoConsulta"=> '$NroDocumento', 
+            "fechaHoraConsulta"=> now()->format('d-m-Y H:i:s.v'), 
+            "respuestaConsulta"=> '$codigo_error',
+            "observaciones"=> '$resp_error'
+        ];
+        //AuditoriaReniec::Agregar('PAKAMUROS SOFT -',trim(auth()->user()->DNI),deviceName(),'$UrlLocal','$ModuloLocal','DNI','$NroDocumento','$codigo_error','$resp_error',$payload);
+    
     }
 
+    public function getPublicIp()
+    {
+        $ip = file_get_contents('https://api64.ipify.org');
+        dd($ip);
+    }
 
     public function testSem()
     {

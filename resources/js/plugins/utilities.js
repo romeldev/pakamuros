@@ -14,5 +14,8 @@ export default {
             if (!haystack || !needle) return false;
             return haystack.some(item => item[key] == needle);
         }
+        Vue.prototype.extractErrors = function (errors) {
+            return (new Form({})).extractErrors(errors)
+        }
     }
 }

@@ -139,6 +139,10 @@ class CatalogoBienInsumo extends ModelSIGH
     {
         return $this->hasMany(CatalogoBienInsumoHosp::class, 'IdProducto', 'IdProducto');
     }
+    public function preciosU()
+    {
+        return $this->hasMany(CatalogoBienInsumoHosp::class, 'IdProducto', 'IdProducto');
+    }
 
     public function tiposFinanciamiento()
     {
@@ -254,6 +258,7 @@ class CatalogoBienInsumo extends ModelSIGH
     public function saveData($request)
     {
         $this->Codigo = $request->Codigo;
+        $this->CodigoSiga = $request->CodigoSiga;
         $this->Nombre = $request->Nombre;
         $this->NombreComercial = $request->NombreComercial;
         $this->IdGrupoFarmacologico = $request->IdGrupoFarmacologico;

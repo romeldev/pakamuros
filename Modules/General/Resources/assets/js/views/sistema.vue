@@ -29,10 +29,16 @@
             <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
         </v-col>
         <v-col cols="12" sm="6">
+            <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
+        </v-col>
+        <v-col cols="12" sm="6">
+            <Diabetes :data-form="form.Diabetes"  @update="updateDiabetes" />
+        </v-col>
+        <v-col cols="12" sm="6">
             <Migraciones :data-form="form.Migraciones"  @update="updateMigraciones" />
         </v-col>
         <v-col cols="12" sm="6">
-            <SystemUpdate />
+            <DevTools />
         </v-col>
     </v-row>
 </template>
@@ -48,8 +54,11 @@ import Soasis from '../components/Sistema/Soasis.vue'
 import Refcon from '../components/Sistema/Refcon.vue'
 import PkCenter from '../components/Sistema/PkCenter.vue'
 import Arfsis from '../components/Sistema/Arfsis.vue'
+import Diabetes from '../components/Sistema/Diabetes.vue'
 import SystemUpdate from '../components/Sistema/SystemUpdate.vue'
+// import SystemUpdate from '../components/Sistema/SystemUpdate.vue'
 import Migraciones from '../components/Sistema/Migraciones.vue'
+import DevTools from '../components/Sistema/DevTools.vue'
 
 export default {
     components: {
@@ -63,8 +72,11 @@ export default {
         Refcon,
         PkCenter,
         Arfsis,
+        Diabetes,
         SystemUpdate,
+        // SystemUpdate,
         Migraciones,
+        DevTools,
     },
 
     data() {
@@ -79,6 +91,7 @@ export default {
                 Refcon: {},
                 PkCenter: {},
                 Arfsis: {},
+                Diabetes: {},
                 Migraciones: {},
             })
         }
@@ -121,8 +134,8 @@ export default {
             this.form.Refcon = data
         },
 
-        updateArfsis(data) {
-            this.form.Arfsis = data
+        updateDiabetes(data) {
+            this.form.Diabetes = data
         },
 
         updateMigraciones(data){
@@ -135,7 +148,7 @@ export default {
                 const {data} = await axios.get('/common/sistema')
                 this.form.fill(data.data)
             } catch (error) {
-                
+
             } finally {
                 this.loading = false
             }

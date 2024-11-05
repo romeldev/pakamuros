@@ -23,7 +23,8 @@ class Area extends ModelBase
         return $query->orderBy('Nombre', 'ASC')->get()->transform( function($row) {
             return [
                 'value' => $row->IdAreaLaboratorio,
-                'text' => $row->Nombre
+                'text' => $row->Nombre,
+                'disabled' => !$row->Estado,
             ];
         });
     }

@@ -3,7 +3,7 @@
     v-model="dialog"
     width="700"
     scrollable
-    persistent    
+    persistent
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
@@ -16,31 +16,31 @@
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-card-text class="pt-3">        
+      <v-card-text class="pt-3">
         <!-- <v-row>
-          <v-col class="d-flex" cols="12" md="12">        
-            <v-autocomplete   
-              :loading="loadingMeta"         
+          <v-col class="d-flex" cols="12" md="12">
+            <v-autocomplete
+              :loading="loadingMeta"
               :items="meta.departamentosHospitalOptions"
               label="Departamento"
               hide-details="auto"
               v-model="form.IdDepartamentosHospital"
               dense
-              outlined                
+              outlined
             >
             </v-autocomplete>
           </v-col>
         </v-row> -->
         <!-- <v-row>
-          <v-col class="d-flex" cols="12" md="12">        
-            <v-autocomplete     
-              :loading="loadingMeta"         
+          <v-col class="d-flex" cols="12" md="12">
+            <v-autocomplete
+              :loading="loadingMeta"
               :items="meta.upsOptions"
               label="Ups"
               hide-details="auto"
               v-model="form.IdUps"
               dense
-              outlined                
+              outlined
             >
             </v-autocomplete>
           </v-col>
@@ -55,11 +55,12 @@
                 v-model="form.Nombre"
                 hide-details="auto"
                 :error="form.errors.has('Nombre')"
-                :error-messages="form.errors.get('Nombre')" 
+                :error-messages="form.errors.get('Nombre')"
               ></v-text-field>
             </v-col>
-    
+
       </v-card-text>
+
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn
@@ -103,42 +104,42 @@ export default {
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,     
+      loadingForm: false,
       form: new Form({
         IdDepartamento:null,
         IdDepartamento: null,
         Nombre: null,
         // IdUps:null,
-        // Estado:1,    
+        // Estado:1,
       }),
       // meta: {
-      //   departamentosHospitalOptions: [],       
+      //   departamentosHospitalOptions: [],
       //   upsOptions:[],
       // },
       loadingMeta: false,
       loadedMeta: false,
-      action: null,      
+      action: null,
     };
   },
 
-      methods: {
-        async open({ action = "create", item = null }) {
-            this.form.clear();
-            this.form.reset();
-            this.dialog = true;
-            this.action = action;
-          
-        
-          if(!this.loadedMeta) this.getMeta()
-              if(action!='create'){
-                  try{                    
-                      this.loading=true;
-                      const itemTemp=  JSON.parse(JSON.stringify(item));
-                      this.form.fill(itemTemp);                   
-                  }catch(error){
-                      this.toast('error', 'No se pudo recuperar la informacion de turnos.')
-                  }finally{
-                      this.loading=false
+  methods: {
+    async open({ action = "create", item = null }) {
+      this.form.clear();
+      this.form.reset();
+      this.dialog = true;
+      this.action = action;
+
+
+       if(!this.loadedMeta) this.getMeta()
+            if(action!='create'){
+                try{
+                    this.loading=true;
+                    const itemTemp=  JSON.parse(JSON.stringify(item));
+                    this.form.fill(itemTemp);
+                }catch(error){
+                    this.toast('error', 'No se pudo recuperar la informacion de turnos.')
+                }finally{
+                    this.loading=false
                 }
             }
         },
@@ -149,15 +150,15 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
-      
-    },   
+
+    },
 
     async onSubmit() {
       try {
         this.saving = true;
 
             // Verificar si estamos creando un nuevo departamento
-  
+
         this.form.clear();
 
         const method =
@@ -190,7 +191,7 @@ export default {
             item: data.data,
             index: this.index,
           });
-          
+
         } else if (this.action == "edit") {
           this.$toast("success", "Departamento Actualizado!");
           this.$emit("submited", {
@@ -224,13 +225,14 @@ export default {
             return false;
         }
     },
- 
+
 
     closeForm(){
             this.form.clear()
             this.form.reset()
             this.action = null
             this.item = null
+<<<<<<< HEAD
             this.index = null            
             this.dialog = false         
           
@@ -249,6 +251,26 @@ export default {
             this.loadingMeta = false;
           }
         },
+=======
+            this.index = null
+            this.dialog = false
+
+        },
+    async getMeta() {
+      try {
+        this.loadingMeta = true;
+        const params = {service: "getMetaUpsForm"};
+        const { data } = await this.form.get("/common", { params });
+        console.log('datos',data);
+        this.meta = data;
+        this.loadedMeta = true;
+      } catch (error) {
+        this.$toast("error", error.message);
+      } finally {
+        this.loadingMeta = false;
+      }
+    },
+>>>>>>> 92d59bf6901686ef0e573fa2ecc4ec32721c2465
 
       },
     };

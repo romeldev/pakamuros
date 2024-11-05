@@ -22,10 +22,10 @@ class TriajeController extends Controller
     public function index(Request $request)
     {
         $query = Triaje::with([
-            'Paciente',
+            'Atencion.Paciente',
             'Atencion.ServicioIngreso',
             'Atencion.FuenteFinanciamiento',
-            'Atencion.DatosAdicionales.SisFiliacion.EstablecimientoAdscrito',
+            // 'Atencion.DatosAdicionales.SisFiliacion.EstablecimientoAdscrito',
         ])
         ->whereNotNull('TriajeFecha')
         ->has('atencion')

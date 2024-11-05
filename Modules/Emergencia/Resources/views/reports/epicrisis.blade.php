@@ -7,7 +7,9 @@
     <title>Epicrisis</title>
 
     {{-- importar hce.css --}}
+    {{-- {{ !! cssInLine('css/oficio.css') !! }} --}}
     <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
 </head>
 <body>
     @php
@@ -116,7 +118,7 @@
         <div class="text-bold">RECOMENDACIONES Y TRATAMIENTO:</div>
         <div class="text-justify">{{ $atencion->DatosAdicionalesAlta->RecomendacionesyTratamiento }}</div>
     </div>
-    
+
     <br>
     <!-- DIAGNÓSTICOS DE EGRESO -->
     <div>

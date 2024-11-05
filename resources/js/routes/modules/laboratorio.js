@@ -7,11 +7,6 @@ let temp = [
         component: require('../../views/laboratorio/reportes/Index.vue').default,
     },
     {
-        path: "/spa/laboratorio/patologia/orden",
-        name: "anatomiaPatologica.orden.index",
-        component: require('../../views/laboratorio/anatomiaPatologica/orden/Index.vue').default
-    },
-    {
         path: "/spa/personal",
         name: "personal-index",
         component: require('../../views/laboratorio/personal/Index.vue').default,
@@ -30,11 +25,6 @@ let temp = [
         path: "/spa/laboratorio/reportes/grupo-pruebas",
         name: "laboratorio.reportes.resultados.servicio",
         component: require('../../views/laboratorio/reportes/ResultadosServicio.vue').default
-    },
-    {
-        path: "/spa/laboratorio/reportes/produccion",
-        name: "laboratorio.reportes.produccion.area",
-        component: require('../../views/laboratorio/reportes/ProduccionArea.vue').default
     },
     {
         path: "/spa/laboratorio/reportes/paciente",
@@ -61,7 +51,7 @@ let temp = [
         name: "lb.reportes.atencion.diaria",
         component: require('@moduleLab/views/reports/AtencionDiaria.vue').default
     },
-   
+
 ];
 
 export default [

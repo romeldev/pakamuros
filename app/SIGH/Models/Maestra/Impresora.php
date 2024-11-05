@@ -52,19 +52,18 @@ class Impresora extends ModelBase
         $body['files'] = $files;
         $body = json_encode($body);
 
-        $request = new Request('POST', config('printserver.url').'/print/many', $headers, $body);
+        $request = new Request('POST', config('printserver.url') . '/print/many', $headers, $body);
         $res = $client->sendAsync($request)->wait();
 
         $statusCode = $res->getStatusCode(); // Obtiene el código de estado HTTP
         $responseBody = (string) $res->getBody(); // Obtiene el cuerpo de la respuesta
 
-        if($statusCode==200){
+        if ($statusCode == 200) {
             return [
                 'state' => true,
                 'data' => json_decode($responseBody),
             ];
-
-        }else {
+        } else {
             return [
                 'state' => false,
                 'message' => "Error estatus: {$statusCode}",
@@ -79,7 +78,7 @@ class Impresora extends ModelBase
             "url" => $url,
             // "print_settings" => "noscale",
             // "print_settings" => self::fit,
-            "print_settings" =>  ['check-printer','scale=shrink'],
+            "print_settings" =>  ['check-printer', 'scale=shrink'],
         ];
 
         // dd('body', $body, env('PRINT_SERVER_URL'));
@@ -88,14 +87,14 @@ class Impresora extends ModelBase
         $res = Http::withHeaders([
             'User-Agent' => getUserAgent(),
         ])
-        ->post(config('printserver.url').'/print', $body);
+            ->post(config('printserver.url') . '/print', $body);
 
         if ($res->ok() && $res->status() == 200) {
             $body = $res->json();
 
             if ($body['success']) {
                 return true;
-            }else{
+            } else {
                 throw new \Exception($body['error'], 1);
             }
         } else {
@@ -130,22 +129,34 @@ class Impresora extends ModelBase
 
     public static function fetch()
     {
-        $res = Http::get(config('printserver.url').'/print/list');
-        if($res->ok() && $res->status()==200){
+        $res = Http::get(config('printserver.url') . '/print/list');
+        if ($res->ok() && $res->status() == 200) {
             return  $res->json();
-        }else {
+        } else {
             throw new \Exception($res->json());
         }
     }
 
     public static function connections()
     {
-        $res = Http::get(config('printserver.url').'/print/list');
+        $res = Http::get(config('printserver.url') . '/print/list');
 
-        if($res->ok() && $res->status()==200){
+        if ($res->ok() && $res->status() == 200) {
             return $res->json();
-        }else {
+        } else {
             throw new \Exception("Error status: {$res->status()}");
+        }
+    }
+
+    public static function reconnect($data)
+    {
+        $res = Http::post(config('printserver.url') . '/print/reconnect', $data);
+        if ($res->ok() && $res->status() == 200) {
+            return $res->json();
+        } else {
+            $msg =  $res->json();
+            $msg = is_array($msg) ? (isset($msg['message']) ? $msg['message'] : json_encode($msg)) : $msg;
+            throw new \Exception($msg);
         }
     }
 }

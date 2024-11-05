@@ -6,6 +6,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Programacion\Http\Requests\PeriodoProgramacionRequest;
 use Modules\Programacion\Http\Resources\PeriodoProgramacionResource;
 use Modules\Programacion\Models\PeriodoProgramacion;
 
@@ -37,7 +38,7 @@ class PeriodoProgramacionController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(Request $request)
+    public function store(PeriodoProgramacionRequest $request)
     {
         
         DB::connection('sigh')->beginTransaction();
@@ -79,7 +80,7 @@ class PeriodoProgramacionController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, PeriodoProgramacion $periodo)
+    public function update(PeriodoProgramacionRequest $request, PeriodoProgramacion $periodo)
     {
         DB::connection('sigh')->beginTransaction();
         try{

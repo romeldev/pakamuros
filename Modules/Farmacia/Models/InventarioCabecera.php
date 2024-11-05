@@ -6,8 +6,10 @@ use App\Models\ModelSIGH;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\Inventario;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Carbon\Carbon;
 use Modules\Farmacia\Models\InventarioCabeceraDetalle;
 use Modules\Farmacia\Http\Requests\InventarioCabeceraRequest;
+
 
 
 /*El servio es un alias vinculado a la tabla especialidades */
@@ -16,7 +18,7 @@ class InventarioCabecera  extends ModelSIGH
     protected $table = 'farmInventarioCabecera';
 
     protected $primaryKey = 'idInventario';
-    
+
     protected $fillable = [
         'idCabecera',
         'idInventario',
@@ -30,11 +32,11 @@ class InventarioCabecera  extends ModelSIGH
         // 'nombreProducto',
         // 'Codigo',
         // 'Nombre',
-        
+
     ];
     protected $casts = [
      //   'idTipoInventario' => 'integer',
-         
+
      'idCabecera' => 'integer',
         'idProducto' => 'integer',
         'Cantidad' => 'integer',
@@ -46,7 +48,7 @@ class InventarioCabecera  extends ModelSIGH
         // 'Codigo' => 'string',
         // 'Nombre' => 'string',
 
-    
+
     ];
     public function catalogoBienInsumo()
     {
@@ -56,20 +58,7 @@ class InventarioCabecera  extends ModelSIGH
     {
         return $this->belongsTo(InventarioCabeceraDetalle::class, 'idInventario', 'idInventario');
     }
-    // public function inventario()
-    // {
-    //     return $this->belongsTo(Inventario::class, 'idInventario', 'idInventario');
-    // }
 
-    // public function scopeDisplaySelect($builder)
-    // {
-    //     return $builder->get()->transform(function ($item) {
-    //         return [
-    //             'value' => $item->idTipoInventario,
-    //             'text'  => $item->Cantidad,
-    //         ];
-    //     });
-    // }
     public function storeDetalles($detalles)
     {
         if (count($detalles) == 0) {
@@ -94,7 +83,7 @@ class InventarioCabecera  extends ModelSIGH
     // {
     //     DB::connection('sigh')->beginTransaction();
     //     dd($request->all());
-        
+
     //     $this->idProducto = $request->idProducto;
     //    // $this->Cantidad = 1;
     //    $this->Cantidad = $request->Cantidad;
@@ -116,14 +105,14 @@ class InventarioCabecera  extends ModelSIGH
     //   public function saveData($request)
     //    {
     //       DB::connection('sigh')->beginTransaction();
-      
+
     //    // $nro = DB::table('sigh.dbo.farmInventarioCabecera')->select('idInventario');
     //    try {
     //     $nro = DB::table('sigh.dbo.farmInventarioCabecera')->max('idInventario');
-    //     $id_inventario = ($nro != null ) ? ($nro+1):1; 
-     
-    //     //$this->idInventario = $request->idInventario;   
-      
+    //     $id_inventario = ($nro != null ) ? ($nro+1):1;
+
+    //     //$this->idInventario = $request->idInventario;
+
     //     $this->idInventario = $id_inventario->idInventario;
     //     $this->idProducto = $request->idProducto;
     //     $this->Cantidad = 1;
@@ -133,8 +122,8 @@ class InventarioCabecera  extends ModelSIGH
     //     $this->CantidadSaldo = $request->CantidadSaldo;
     //     $this->CantidadFaltante = $request->CantidadFaltante;
     //     $this->CantidadSobrante = $request->CantidadSobrante;
-        
-    
+
+
     //     // $this->esPaquete = $request->esPaquete;
     //     $this->save();
 
@@ -147,21 +136,21 @@ class InventarioCabecera  extends ModelSIGH
     //     throw $e;
     //   }
     //     return $this;
-    //  } 
-      
+    //  }
+
     /*
     public function saveData($request)
     {
         DB::connection('sigh')->beginTransaction();
-    
+
         try {
             // Obtener el máximo valor de idInventario y luego incrementarlo
             $nro = DB::table('sigh.dbo.farmInventarioCabecera')->max('idInventario');
             $id_inventario = ($nro != null) ? ($nro + 1) : 1;
-    
+
             // Asignar el nuevo valor de idInventario al modelo
             $this->idInventario = $id_inventario;
-    
+
             // Asignar otros valores del request al modelo
             $this->idProducto = $request->idProducto;
             $this->Cantidad = 1;
@@ -170,12 +159,12 @@ class InventarioCabecera  extends ModelSIGH
             $this->CantidadSaldo = $request->CantidadSaldo;
             $this->CantidadFaltante = $request->CantidadFaltante;
             $this->CantidadSobrante = $request->CantidadSobrante;
-    
+
             // Guardar el modelo en la base de datos
             $this->save();
-    
+
             // Realizar otras operaciones de escritura si es necesario
-    
+
             // Confirmar la transacción
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {
@@ -183,7 +172,7 @@ class InventarioCabecera  extends ModelSIGH
             DB::connection('sigh')->rollBack();
             throw $e;
         }
-    
+
         return $this;
     }
     */
@@ -195,7 +184,7 @@ class InventarioCabecera  extends ModelSIGH
             if($value['Cantidad'] != 0){ //seleccionado
 
                 $detalle = new InventarioCabecera();
-                
+
                 $detalle->idInventario = $ultimoId?? null;
                 $detalle->idProducto = $value['idProducto'];
                 $detalle->Cantidad = $value['Cantidad'];
@@ -226,15 +215,15 @@ class InventarioCabecera  extends ModelSIGH
     //     $this->CantidadSaldo = $request->CantidadSaldo?? null;
     //     $this->CantidadFaltante = $request->CantidadFaltante?? null;
     //     $this->CantidadSobrante = $request->CantidadSobrante?? null;
-     
-        
+
+
     //     $this->save();
 
     //   //  $this->savePuntoCarga($request);
     //     // dd('consultorio', $this->load(['PuntoCarga', 'ServiciosSis'])->toArray());
     //     return $this;
     // }
-       
+
 
      public function storeD(InventarioCabeceraRequest $request)
      {
@@ -243,7 +232,7 @@ class InventarioCabecera  extends ModelSIGH
  // dd("hola");
  // die();
              $nro = DB::table('sigh.dbo.farmInventarioCabecera')->max('idInventario');
-             $id_inventario = ($nro != null ) ? ($nro+1):1; 
+             $id_inventario = ($nro != null ) ? ($nro+1):1;
              DB::table('sigh.dbo.farmInventarioCabecera')->insert([
                  'idInventario'=>$id_inventario,
                  'idProducto'=>$request->idProducto,
@@ -253,25 +242,25 @@ class InventarioCabecera  extends ModelSIGH
                  'CantidadSaldo'=>$request->CantidadSaldo,
                  'CantidadFaltante'=>$request->CantidadFaltante,
                  'CantidadSobrante'=>$request->CantidadSobrante
-                
+
              ]);
              // $establecimiento= (new Establecimiento())->saveData($request);
              //return new TurnoResource($turno);
-             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
-        
+             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
+
              return response()->json([
                  'success' => true,
                  'status'  => 200,
-                 'message'=>'Procesado correctamente',       
+                 'message'=>'Procesado correctamente',
              ],
              200);
          }catch(\Exception $e){
              DB::connection('sigh')->rollBack();
-             
+
              return response()->json($e->getMessage(),500);
          }
 
-        } 
+        }
 
 
     // public function saveProducto($data)
@@ -287,6 +276,6 @@ class InventarioCabecera  extends ModelSIGH
     //     })->toArray();
 
     //     $this->Almacen()->sync($data);
-    // } 
+    // }
 
 }

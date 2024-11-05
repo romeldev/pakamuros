@@ -7,8 +7,8 @@
     <title>Grafica SV</title>
 
     {{-- importar grafica-sv.css --}}
-    <link rel="stylesheet" href="{{ asset('build/css/grafica-sv.css') }}">
-
+    {{-- <link rel="stylesheet" href="{{ asset('build/css/grafica-sv.css') }}"> --}}
+    {!! cssInline('build/css/grafica-sv.css') !!}
 </head>
 <body>
 
@@ -2542,7 +2542,8 @@
             <!-- Diuresis -->
             <tr>
                 <td class="cell" colspan="3" rowspan="7">
-                    <img src="{{ asset('build/img/egresos_24h.png')}}" alt="" width="28px">
+                    {{-- <img src="{{ asset('build/img/egresos_24h.png')}}" alt="" width="28px"> --}}
+                    <img src="{{ imgInline('build/img/egresos_24h.png') }}" alt="" width="28px">
                 </td>
                 <td class="cell" colspan="6">Diuresis</td>
                 <td class="cell" colspan="3">{{ $egresos24[0]['DIUR']?? null }}</td>

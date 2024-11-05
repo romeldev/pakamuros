@@ -10,15 +10,24 @@ export default [
         component: require('./views/seguridad/roles.vue').default,
     },
     {
+        path: "/spa/common/seguridad/tokens",
+        name: "common.seguridad.tokens",
+        component: require('./views/seguridad/tokens/Index.vue').default,
+    },
+    {
         path: "/spa/common/seguridad/auditoria",
         name: "common.seguridad.auditoria",
         component: require('./views/seguridad/auditoria.vue').default,
     },
+
+
     {
         path: "/spa/common/ups",
         name: "common.ups",
         component: require('./views/ups.vue').default,
     },
+
+
     {
         path: "/spa/common/servicio",
         name: "common.servicio",
@@ -75,4 +84,63 @@ export default [
         name: "hl7.test",
         component: require('./components/hl7/Test.vue').default,
     },
+
+    {
+        path: "/spa/common/condiciontrabajo",
+        name: "common.condiciontrabajo",
+        component: require('./views/condicion.vue').default,
+
+    },
+    // props: 6 modulos adicionales
+    {
+        path: "/spa/common/estadocomprobante",
+        name: "common.estadocomprobante",
+        component: require('./views/estadocomprobante.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/tipocomprobante",
+        name: "common.tipocomprobante",
+        component: require('./views/tipocomprobante.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/tiposorden",
+        name: "common.tiposorden",
+        component: require('./views/tiposorden.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/cajaturno",
+        name: "common.cajaturno",
+        component: require('./views/cajaturno.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/cajacaja",
+        name: "common.cajacaja",
+        component: require('./views/cajacaja.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/numerodocumento",
+        name: "common.numerodocumento",
+        component: require('./views/numerodocumento.vue').default,
+        // props: { clave: "Especialidad" }, CajaNroDocumentoController
+    },
+    {
+         path: "/spa/common/factcatalogopaquete",
+         name: "common.factcatalogopaquete",
+        //  component: require('./views/ordenes.vue').default,
+         //component: require('./views/paquetes-medicamentos.vue').default,
+        component: require('./views/factcatalogopaquete.vue').default,
+    },
+    {
+        path: "/spa/common/nuevonuevo",
+        name: "common.nuevonuevo",
+       //  component: require('./views/ordenes.vue').default,
+        //component: require('./views/paquetes-medicamentos.vue').default,
+       component: require('./views/nuevonuevo.vue').default,
+    },
+
 ];

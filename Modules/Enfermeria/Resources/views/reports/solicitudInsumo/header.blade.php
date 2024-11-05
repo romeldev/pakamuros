@@ -29,7 +29,8 @@
     <table border="0" class="table">
         <tr>
             <td width="80px">
-                <img src="{{asset('img/logo/logo-ticket-single.png')}}" alt="Logo" width="100%">
+                {{-- <img src="{{asset('img/logo/logo-ticket-single.png')}}" alt="Logo" width="100%"> --}}
+                <img src="{{imgInLine('img/logo/logo-ticket-single.png')}}" alt="Logo" width="100%">
             </td>
             <td class="text-center">
                 <span class="text-bold">{{$nombre}}</span> <br>

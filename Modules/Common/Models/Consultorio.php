@@ -4,6 +4,7 @@ namespace Modules\Common\Models;
 
 use App\Models\Servicio;
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\ServicioCodPrestacional;
 use Modules\Common\Models\ServicioV;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
@@ -48,6 +49,7 @@ class Consultorio  extends ModelSIGH
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
         'GeneraFuaEnBuzon',
+        'HisProgramas',
     ];
 
     protected $casts = [
@@ -160,6 +162,20 @@ class Consultorio  extends ModelSIGH
     public function saveServiciosSis($data)
     {
         $data = collect($data);
+
+        $codigos = $data->map(function($row){
+            return [
+                'idServicio' => $this->IdConsultorio,
+                'nombre' => $this->Nombre,
+                'FuaCodigoPrestacion' => $row['Codigo'],
+
+            ];
+        });
+
+        ServicioCodPrestacional::where('idservicio', $this->IdConsultorio)->delete();
+        ServicioCodPrestacional::insert($codigos->toArray());
+        return;
+
 
         $data = $data->mapWithKeys(function($row){
             return [
