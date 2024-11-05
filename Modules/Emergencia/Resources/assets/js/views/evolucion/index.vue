@@ -138,6 +138,8 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
+        this.addEmerHosp()
+        
     },
 
     computed: {
@@ -163,14 +165,7 @@ export default {
         }),
 
         items() {
-            if(this.estanciasEmerH){
-                this.estancias.push(...this.estanciasEmerH)
-                this.estancias.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
-            } 
-            if(this.evolucionesEmerH){
-                this.evoluciones.push(...this.evolucionesEmerH)
-                this.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion);
-            } 
+
             return this.estancias.map(estancia => {
                 return {
                     ...estancia,
@@ -237,6 +232,21 @@ export default {
                 }
             }
             this.$router.replace(config)
+        },
+
+        addEmerHosp(){
+            if(this.estanciasEmerH){
+                this.estancias.push(...this.estanciasEmerH.filter(
+                    (item) => !this.estancias.includes(item)
+                ))
+                this.estancias.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
+            } 
+            if(this.evolucionesEmerH){
+                this.evoluciones.push(...this.evolucionesEmerH.filter(
+                    (item) => !this.evoluciones.includes(item)
+                ))
+                this.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion);
+            } 
         }
     }
 }

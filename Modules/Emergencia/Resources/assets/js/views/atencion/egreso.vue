@@ -172,7 +172,7 @@
             </v-row>
         </v-card-text>
         <v-card-actions>
-            <v-btn v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()">
+            <v-btn v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()" :disabled="recibidoHospi">
                 <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
                 PAPELETA
             </v-btn>
@@ -247,6 +247,7 @@ export default {
             evoluciones: state => state.emergencia.atencion.evoluciones || [],
             alta: state => state.emergencia.atencion.alta,
             estanciaActual: state => state.emergencia.atencion.estanciaActual,
+            estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
         }),
 
         readonly() {
@@ -260,6 +261,10 @@ export default {
                 return this.form.IdTipo == 6 ? 'REVERTIR TRANSFERENCIA' : 'REVERTIR ALTA'
             }
             
+        },
+         
+        recibidoHospi(){
+            return this.estanciasEmerH[0]?.Recibido
         }
     },
 
@@ -282,6 +287,8 @@ export default {
 
     mounted() {
         this.getMeta()
+        console.log('estancia hospi::'+JSON.stringify(this.estanciasEmerH[0].Recibido))
+        
     },
 
     methods: {
@@ -346,6 +353,12 @@ export default {
         },
 
         async onDelete() {
+            if(this.form.IdTipo == 6 && this.estanciasEmerH[0]?.Recibido){
+                return this.$store.dispatch("SWAL_MESSAGE", {
+                    title: "",
+                    message: "El Paciente ya fue recibido en Hospitalización"
+                });
+            }
             var comentario = prompt("Por favor, introduce un comentario para confirmar la operación:");
             if(comentario===null) return
             if(comentario.trim()==='') {
