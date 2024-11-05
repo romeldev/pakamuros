@@ -30,7 +30,6 @@ class ADT extends Hl7Message
         $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
         if (!$ate)  throw new \Exception("Atención no encontrada");
 
-        $pac = $ate->paciente;
         // INIT HL7 MESSAGE
         $conf['SEGMENT_SEPARATOR'] = "\r";
         $msg = new Message(null, $conf);
