@@ -5,12 +5,7 @@
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="4">
-                        <v-text-field label="Nombre" v-model="form.Nombre" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="8">
+                    <v-col cols="12" md="6">
                         <v-autocomplete v-model="form.EtiquetasIds" :items="meta.etiquetas" dense hide-details="auto"
                             label="ETIQUETAS" outlined :error-messages="form.errors.get('EtiquetasIds')" multiple
                             @change="getData()" @keydown.enter="getData()">
@@ -23,6 +18,11 @@
                             </template>
                         </v-autocomplete>
                     </v-col>
+                    <v-col cols="10" md="4">
+                            <v-text-field label="Nombre" v-model="form.Nombre" hide-details dense outlined
+                                clearable @change="getData()" @keydown.enter="getData()">
+                            </v-text-field>
+                        </v-col>
                     <!-- <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
@@ -87,10 +87,10 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'Nombre', value: 'Nombre', "width": "50%" },
-            { text: 'Etiquetas', value: 'Etiquetas', "width": "40%" },
-            { text: 'F.Registro', value: 'FechaCreacion', "width": "9%" },
-            { text: '', value: 'actions', sortable: false, "width": "1%" },
+            { text: 'Nombre', value: 'Nombre', "width": "30%" },
+            { text: 'Etiquetas', value: 'Etiquetas', "width": "55%", align: 'center' },
+            { text: 'F. Registro', value: 'FechaCreacion', "width": "14%", align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "1%", align: 'center' },
         ],
     }),
     created() {

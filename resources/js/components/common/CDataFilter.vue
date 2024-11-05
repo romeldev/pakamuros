@@ -11,7 +11,7 @@
                     <template v-if="filter">
                         <v-btn class="font-weight-bold font-custom control-label"
                             :color="seeMoreCmp ? 'error' : 'primary'" small text @click="clickSeeMore">
-                            <strong> {{ seeMoreCmp ? "- Ocultar" : "+ Ver filtros" }}
+                            <strong> {{ seeMoreCmp ? "- Filtros" : "+ Filtros" }}
                             </strong>
                         </v-btn>
                     </template>
@@ -36,7 +36,7 @@
                     <slot name="crud">
                         <v-col cols="auto">
                             <!-- <v-spacer></v-spacer> -->
-                            <v-btn color="primary" small outlined @click="$emit('click:create')">
+                            <v-btn color="primary" small @click="$emit('click:create')">
                                 <v-icon left>mdi-plus</v-icon>
                                 Nuevo
                             </v-btn>
@@ -60,9 +60,9 @@
                 <slot name="body.append">
                 </slot>
                 <template>
-                    <v-col cols="12"  md="4">
+                    <v-col cols="2" sm="2" md="2">
 
-                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
+                        <v-btn color="primary" @click="$emit('click:search')" fab small title="BUSCAR"
                             :loading="loading" >
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>

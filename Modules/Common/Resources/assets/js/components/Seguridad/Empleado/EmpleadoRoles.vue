@@ -7,7 +7,7 @@
                         class="custom-autocomplete"
                         ref="autocomplete"
                         :items="items"
-                        label="Buscar"
+                        label="Buscar" clearable
                         v-model="formItem.Rol"
                         hide-details="auto"
                         :error="formItem.errors.has('Rol')"
@@ -24,12 +24,11 @@
                         disable-filtering
                         disable-pagination
                         disable-sort
-                        fixed-header
                         height="150"
                     >
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn small icon @click="removeItem(item)" v-if="!readonly">
-                                <v-icon small>mdi-close</v-icon>
+                            <v-btn fab x-small text @click="removeItem(item)" v-if="!readonly">
+                                <v-icon color="error">mdi-delete</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>

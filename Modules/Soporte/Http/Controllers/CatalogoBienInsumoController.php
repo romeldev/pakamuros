@@ -13,7 +13,7 @@ class CatalogoBienInsumoController extends Controller
     {
         $data = CatalogoBienInsumo::query()
         ->when($request->BuscarPor=='Codigo' && $request->BuscarTexto, function($query) use($request){
-            return $query->where('Codigo', $request->BuscarTexto);
+            return $query->where('Codigo', 'like', "%$request->BuscarTexto%");
         })
         ->when($request->BuscarPor=='Nombre' && $request->BuscarTexto, function($query) use($request){
             return $query->where('Nombre', 'like', "%$request->BuscarTexto%");

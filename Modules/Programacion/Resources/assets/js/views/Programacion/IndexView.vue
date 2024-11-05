@@ -1,14 +1,14 @@
 <template>
-  <div class="pt-3">   
+  <div>
     <ResourceForm
-            ref="ResourceForm"   
-            :IdProgramacion="IdProgramacion"       
+            ref="ResourceForm"
+            :IdProgramacion="IdProgramacion"
             @submited="$refs.ResourceList.updateItem($event)"
         />
     <ResourceList
-            ref="ResourceList"          
+            ref="ResourceList"
             :IdProgramacion="IdProgramacion"
-            @click:crud="$refs.ResourceForm.open($event)"         
+            @click:crud="$refs.ResourceForm.open($event)"
         />
   </div>
 </template>

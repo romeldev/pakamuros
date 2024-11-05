@@ -1,7 +1,7 @@
 
 
 <template>
-    <TiposOrden class="ma-3" />
+    <TiposOrden />
 </template>
 
 <script>

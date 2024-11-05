@@ -11,21 +11,20 @@
       >
        <template slot="filters" slot-scope="{ meta }">
         <!-- <template #body.append > -->
-          <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 7px;" >
-           <input type="checkbox" v-model="filters.todos" /> TODOS
-          </div>
-          <div class="col-md-1 col-lg-1" style="font-size: 13px;white-space: nowrap; margin-left: 7px;">
-           <input   type="checkbox" v-model="filters.vencidos" />
+          <v-col cols="4" sm="4" md="2" style="font-size: 14px;" >
+            <input type="checkbox" v-model="filters.todos" /> TODOS
+          </v-col>
+
+          <v-col cols="4" sm="4" md="2" style="font-size: 14px;">
+            <input   type="checkbox" v-model="filters.vencidos" />
            VENCIDOS
-         </div>
-         <div class="col-md-1 col-lg-1" style="font-size: 13px; white-space: nowrap; margin-left: 7px;" >
-           <input   type="checkbox" v-model="filters.sinRetorno" />
+          </v-col>
+
+         <v-col cols="4" sm="4" md="8" style="font-size: 14px; " >
+            <input   type="checkbox" v-model="filters.sinRetorno" />
            SIN/DEVOLUCIÓN
-         </div>
-       <!-- </div> -->
-        <div class="col-md-7 col-lg-7">
-        </div>
-          <div class="col-md-3 col-lg-3">
+         </v-col>
+         <v-col cols="12" sm="6" md="4">
             <v-autocomplete
               :items="departamentos"
               outlined
@@ -39,26 +38,9 @@
                 class="search-field-spacing"
             >
             </v-autocomplete>
-          </div>
+         </v-col>
 
-          <div class="col-md-3 col-lg-3">
-          <!-- <v-col cols="12" md="2"> -->
-            <v-autocomplete
-              :items="serviciosDestino"
-              dense
-              outlined
-              hide-details
-              clearable
-              label="Servicios Destino"
-              multiple
-              v-model="servDestSelected"
-               @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
-                class="search-field-spacing"
-            >
-            </v-autocomplete>
-        <!-- </v-col> -->
-      </div>
-          <div class="col-md-3 col-lg-3">
+         <v-col cols="12" sm="6" md="4">
             <v-autocomplete
               :items="empleados"
               outlined
@@ -73,8 +55,23 @@
               v-model="empleadosSelected"
             >
             </v-autocomplete>
-          </div>
-          <div class="col-md-3 col-lg-3">
+         </v-col>
+         <v-col cols="12" sm="12" md="4">
+            <v-autocomplete
+              :items="serviciosDestino"
+              dense
+              outlined
+              hide-details
+              clearable
+              label="Consultorio Destino"
+              multiple
+              v-model="servDestSelected"
+               @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+                class="search-field-spacing"
+            >
+            </v-autocomplete>
+         </v-col>
+         <v-col cols="12" sm="4" md="4">
             <v-text-field
               dense
               hide-details
@@ -85,12 +82,12 @@
                @keyup.enter="$refs.seleccionfiltersref.getRecordsByFilter(true)"
                 class="search-field-spacing"
             ></v-text-field>
-          </div>
-            <div class="col-md-3 col-lg-3">
-              <v-text-field dense outlined
+         </v-col>
+         <v-col cols="12" sm="8" md="4">
+            <v-text-field dense outlined
                 type="search"
                 clearable
-                placeholder="Buscar filtro"
+                label="Buscar filtro"
                 v-model="filters.BuscarTexto"
                 hide-details="auto"
                 :error="form.errors.has('BuscarTexto')"
@@ -111,18 +108,16 @@
                     </div>
                 </template>
             </v-text-field>
-          </div>
-        <!-- </v-col> -->
+         </v-col>
         </template>
         <template #footer.append>
-          <div class="d-flex">
-
-        <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
-          :loading="loading_submit"   class="mr-2">
-          <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
-        </v-btn>
-          </div>
-      </template>
+            <div class="d-flex">
+                <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
+                :loading="loading_submit"   class="mr-2">
+                <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
+                </v-btn>
+            </div>
+        </template>
       </CbasicFilterNuevo>
     </v-card-title>
     <v-card-text class="py-1">
@@ -525,8 +520,8 @@ export default {
       font-size: 2rem; /* Cambia el tamaño según sea necesario */
       margin-left: 5px; /* Espacio entre checkbox y texto */
     }
-    .search-field-spacing {
-      margin-bottom: 16px; /* O ajusta según tus necesidades */
-    }
+    /* .search-field-spacing {
+      margin-bottom: 16px; /* O ajusta según tus necesidades
+    } */
 
 </style>
