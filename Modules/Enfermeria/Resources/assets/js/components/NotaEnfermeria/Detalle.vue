@@ -1447,9 +1447,17 @@ export default {
                 this.$toast2('error', error)
             }
         },
-                sortIntervenciones() {
+        sortIntervenciones() {
             // Método para ordenar de la más reciente a la más antigua
             this.DescripcionIntervList.sort((a, b) => {
+                const dateA = new Date(`${a.fecha}T${a.hora}`);
+                const dateB = new Date(`${b.fecha}T${b.hora}`);
+                return dateB - dateA; // Orden descendente (de más reciente a más antigua)
+            });
+        },
+        sortEvoluciones() {
+            // Método para ordenar de la más reciente a la más antigua
+            this.DescripcionEvolList.sort((a, b) => {
                 const dateA = new Date(`${a.fecha}T${a.hora}`);
                 const dateB = new Date(`${b.fecha}T${b.hora}`);
                 return dateB - dateA; // Orden descendente (de más reciente a más antigua)
@@ -1534,6 +1542,9 @@ export default {
 
             this.validofechaaperturaintervenciones();
             this.validofechaaperturaevolucion();
+            this.sortIntervenciones();
+            this.sortEvoluciones();
+            
         },
 
         validofechaaperturaintervenciones() {

@@ -114,8 +114,9 @@ export default {
                 { text: 'Responsable', value: 'IdResponsable' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Fecha Cierre', value: 'FechaCierre' },
-                { text: 'Acciones', value: 'actions' },
                 { text: 'Servicio', value: 'Servicio' },
+                { text: 'Acciones', value: 'actions' },
+                
             ],
             items: [],
             itemsLoaded: false,
@@ -173,7 +174,8 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data

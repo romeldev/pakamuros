@@ -37,7 +37,8 @@ class NotaEnfermeriaController extends Controller
             return response()->json($validator->errors(), 422);
         }
         // Realizar la consulta a la base de datos para obtener los registros de EnfNotas
-        $data = NotaEnfermeria::where('IdAtencion', $request->IdAtencion)
+        // $data = NotaEnfermeria::where('IdAtencion', $request->IdAtencion)
+        $data = NotaEnfermeria::whereIn('IdAtencion', [$request->IdAtencion,$request->IdEmerHosp])
         ->orderBy('FechaApertura', 'DESC')
         ->orderBy('Estado', 'ASC')
         ->get();

@@ -134686,6 +134686,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return dateB - dateA; // Orden descendente (de más reciente a más antigua)
       });
     },
+    sortEvoluciones: function sortEvoluciones() {
+      // Método para ordenar de la más reciente a la más antigua
+      this.DescripcionEvolList.sort(function (a, b) {
+        var dateA = new Date("".concat(a.fecha, "T").concat(a.hora));
+        var dateB = new Date("".concat(b.fecha, "T").concat(b.hora));
+        return dateB - dateA; // Orden descendente (de más reciente a más antigua)
+      });
+    },
     open2: function open2(_ref) {
       var _this16 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee16() {
@@ -134768,7 +134776,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this16.form.horaevaluacion = _this16.obtenghoraactual();
               _this16.validofechaaperturaintervenciones();
               _this16.validofechaaperturaevolucion();
-            case 27:
+              _this16.sortIntervenciones();
+              _this16.sortEvoluciones();
+            case 29:
             case "end":
               return _context16.stop();
           }
@@ -135518,11 +135528,11 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         text: 'Fecha Cierre',
         value: 'FechaCierre'
       }, {
-        text: 'Acciones',
-        value: 'actions'
-      }, {
         text: 'Servicio',
         value: 'Servicio'
+      }, {
+        text: 'Acciones',
+        value: 'actions'
       }],
       items: [],
       itemsLoaded: false,
@@ -135585,14 +135595,15 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     getData: function getData() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var params, _yield$_this$form$get, data, countAbierto, countCerrado;
+        var _this$Atencion$EmerHo, params, _yield$_this$form$get, data, countAbierto, countCerrado;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
               _this.loading = true;
               params = {
-                IdAtencion: _this.IdAtencion
+                IdAtencion: _this.IdAtencion,
+                IdEmerHosp: (_this$Atencion$EmerHo = _this.Atencion.EmerHosp) === null || _this$Atencion$EmerHo === void 0 ? void 0 : _this$Atencion$EmerHo.Atencion.IdAtencion
               };
               _context.next = 5;
               return _this.form.get(_this.apiResource, {
