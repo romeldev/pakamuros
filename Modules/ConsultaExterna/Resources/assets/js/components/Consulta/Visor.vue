@@ -38,6 +38,7 @@
                         </v-card-text>
                     </v-tab-item>
                 </v-tabs-items>
+                
             </v-card-text>
 
             <!-- <v-card-text class="pt-3"  >
@@ -92,6 +93,7 @@
             <VisorHistory ref="visorHistory" />
 
         </v-card>
+       
     </v-dialog>
 </template>
 
@@ -101,6 +103,10 @@ import { mapState } from 'vuex'
 import VisorHistory from './VisorHistory.vue'
 
 export default {
+    components: {
+        VisorHistory
+    },
+
     data() {
         return {
             icon: 'mdi-history',
@@ -116,10 +122,7 @@ export default {
             "Contenido de Datos"
             ],
 
-            components: {
-                VisorHistory
-            },
-
+        
             headers: [
                 { text: '', value: 'actions', width: 60, align: 'center' },
                 { text: 'CUENTA', value: 'IdCuenta' },

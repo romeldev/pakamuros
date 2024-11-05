@@ -1,9 +1,9 @@
 <template>
-    <v-dialog v-model="dialog" width="700" scrollable persistent>
+    <v-dialog v-model="dialog" width="900" scrollable persistent>
         <v-card outlined>
             <v-card-subtitle class="d-flex py-2">
                 <v-icon left>mdi-timeline</v-icon>
-                HISTORIAL RECETAS
+                HISTORIAL ATENCIONES
                 <v-spacer></v-spacer>
                 <v-btn icon x-small @click="dialog = false">
                     <v-icon>mdi-close</v-icon>
@@ -12,20 +12,23 @@
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="pl-0">
                 <v-timeline align-top dense>
-                    <v-timeline-item v-if="evolucion.RecetasFarm.length > 0" v-for="(evolucion, key) in evoluciones"
-                        :key="key"
-                        :color="evolucion.IdEvolucion === IdEvolucion ? 'purple lighten-3' : 'teal lighten-3'" small>
+                    <!-- <v-timeline-item v-if="evolucion.RecetasFarm.length > 0" v-for="(evolucion, key) in evoluciones" -->
+                        <v-timeline-item 
+                      >
                         <v-expansion-panels>
                             <v-expansion-panel>
                                 <v-expansion-panel-header>
                                     <v-row class="pt-1">
                                         <v-col cols="12" sm="3">
-                                            <strong>{{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}</strong>
+                                            <!-- <strong>{{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}</strong> -->
+                                            <strong>Prueba Fecha</strong>
+
                                         </v-col>
                                         <v-col cols="12" sm="9">
-                                            {{ evolucion.Medico }}
+                                            <!-- {{ evolucion.Medico }} -->
+                                              Prueba Servicios
                                             <v-chip small dark color="purple lighten-3"
-                                                v-if="evolucion.IdEvolucion === IdEvolucion">
+                                               >
                                                 actual
                                             </v-chip>
                                         </v-col>
@@ -34,33 +37,66 @@
                                 <v-expansion-panel-content>
                                     <table class="table table-sm" style="font-size: .78rem">
 
-                                        <tbody v-for="receta in evolucion.RecetasFarm">
-                                            <tr><td colspan="7" class="text-center" style="border: none;"><em>RECETA N° {{ receta.IdReceta }}</em></td></tr>
-                                            <tr class="text-center" style="background-color: #f1f1f1" v-if="receta.Detalles.some(x => x.TipoProducto==0)">
-                                                <th>MEDICAMENTOS</th>
-                                                <th>VIA</th>
-                                                <th>DOSIS</th>
-                                                <th>UM</th>
-                                                <th>FREC.</th>
-                                                <th>DURACIÓN</th>
-                                                <th>CANT</th>
+                                        <!-- <tbody v-for="receta in evolucion.RecetasFarm"> -->
+                                            <tbody >
+                                            <tr><td colspan="7"  class="text-center" style="border: none;"><em>ANAMNESIS</em></td></tr>
+                                            <tr class="text-center" style="background-color: #f1f1f1" >
+                                                <th colspan="3">MOTIVO CONSULTA</th>
+                                                <th colspan="2">RELATO</th>
+                                                <th>TIEMPO ENFERMEDAD</th>
+                                                
                                             </tr>
-                                            <tr v-for="det in receta.Detalles.filter(x => x.TipoProducto==0)" style="font-size: .83rem">
-                                                <td>{{ det.Nombre }}</td>
-                                                <td class="text-center">{{ det.Via }}</td>
-                                                <td class="text-center">{{ det.DosisUnitaria }}</td>
-                                                <td class="text-center">{{ det.UnidadMedida }}</td>
-                                                <td class="text-center">{{ det.Frecuencia }}</td>
-                                                <td class="text-center">{{ det.DuracionTratamiento }}</td>
-                                                <td class="text-center">{{ det.Cantidad }}</td>
+                                            <tr  style="font-size: .83rem">
+                                                <td colspan="6"></td>
+                                                <td class="text-center"></td>
                                             </tr>
-                                            <tr class="text-center" style="background-color: #f1f1f1" v-if="receta.Detalles.some(x => x.TipoProducto==1)">
-                                                <th colspan="6">INSUMOS</th>
-                                                <th>CANT</th>
+                                            <tr><td colspan="7" class="text-center" style="border: none;"><em>ANTECEDENTES</em></td></tr>
+                                            <tr class="text-center" style="background-color: #f1f1f1">
+                                                <th >ALÉRGICOS</th>
+                                                <th>FAMILIARES</th>
+                                                <th>OBSTETRICOS</th>
+                                                <th>OTROS</th>
+                                                <th>PATOLÓGICOS</th>
+                                                <th>QUIRÚRGICOS</th>
                                             </tr>
-                                            <tr v-for="det in receta.Detalles.filter(x => x.TipoProducto==1)" style="font-size: .83rem">
-                                                <td colspan="6">{{ det.Nombre }}</td>
-                                                <td class="text-center">{{ det.Cantidad }}</td>
+                                            <tr  style="font-size: .83rem">
+                                                <td colspan="6"></td>
+                                                <td class="text-center"></td>
+                                            </tr>
+                                            <tr><td colspan="7"  class="text-center" style="border: none;"><em>SIGNOS VITALES</em></td></tr>
+                                            <tr class="text-center" style="background-color: #f1f1f1" >
+                                                <th >CONDICIÓN M.</th>
+                                                <th >EDAD</th>
+                                                <th>FC</th>
+                                                <th>FECHA</th>
+                                                <th>FR</th>
+                                                <th>PESO</th>
+                                                <th>PRESIÓN</th>
+                                                <th>PULSO</th>
+                                                <th>SATO2</th>
+                                                <th>TALLA</th>
+                                                <th>TEMP</th>
+                                                
+                                            </tr>
+                                            <tr  style="font-size: .83rem">
+                                                <td colspan="6"></td>
+                                                <td class="text-center"></td>
+                                            </tr>
+                                            <tr><td colspan="7"  class="text-center" style="border: none;"><em>EXAMEN FISICO</em></td></tr>
+                                            <tr class="text-center" style="background-color: #f1f1f1" >
+                                                <th >ABDOMEN</th>
+                                                <th >CARDIOVASCULAR</th>
+                                                <th>GENERAL</th>
+                                                <th>GENITOURINARIO</th>
+                                                <th>LOCOMOTOR</th>
+                                                <th>NEUROLÓGICO</th>
+                                                <th>OTROS</th>
+                                                <th>RESPIRATORIO</th>
+                                                
+                                            </tr>
+                                            <tr  style="font-size: .83rem">
+                                                <td colspan="6"></td>
+                                                <td class="text-center"></td>
                                             </tr>
                                             
                                         </tbody>

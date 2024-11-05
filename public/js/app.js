@@ -110885,6 +110885,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    VisorHistory: _VisorHistory_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
   data: function data() {
     return {
       icon: 'mdi-history',
@@ -110896,9 +110899,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // Inicia en la primera pestaña
       tabs: ["Resumen", "Atención", "Datos"],
       tabContents: ["Contenido de Resumen", "Contenido de Atencion", "Contenido de Datos"],
-      components: {
-        VisorHistory: _VisorHistory_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
-      },
       headers: [{
         text: '',
         value: 'actions',
@@ -262117,7 +262117,7 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("v-dialog", {
     attrs: {
-      width: "700",
+      width: "900",
       scrollable: "",
       persistent: ""
     },
@@ -262138,7 +262138,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-timeline")]), _vm._v("\n            HISTORIAL RECETAS\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v("mdi-timeline")]), _vm._v("\n            HISTORIAL ATENCIONES\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       icon: "",
       "x-small": ""
@@ -262157,100 +262157,130 @@ var render = function render() {
       "align-top": "",
       dense: ""
     }
-  }, _vm._l(_vm.evoluciones, function (evolucion, key) {
-    return evolucion.RecetasFarm.length > 0 ? _c("v-timeline-item", {
-      key: key,
-      attrs: {
-        color: evolucion.IdEvolucion === _vm.IdEvolucion ? "purple lighten-3" : "teal lighten-3",
-        small: ""
-      }
-    }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
-      staticClass: "pt-1"
-    }, [_c("v-col", {
-      attrs: {
-        cols: "12",
-        sm: "3"
-      }
-    }, [_c("strong", [_vm._v(_vm._s(_vm._f("moment")(evolucion.Fecha, "DD/MM/YYYY HH:mm A")))])]), _vm._v(" "), _c("v-col", {
-      attrs: {
-        cols: "12",
-        sm: "9"
-      }
-    }, [_vm._v("\n                                        " + _vm._s(evolucion.Medico) + "\n                                        "), evolucion.IdEvolucion === _vm.IdEvolucion ? _c("v-chip", {
-      attrs: {
-        small: "",
-        dark: "",
-        color: "purple lighten-3"
-      }
-    }, [_vm._v("\n                                            actual\n                                        ")]) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
-      staticClass: "table table-sm",
-      staticStyle: {
-        "font-size": ".78rem"
-      }
-    }, _vm._l(evolucion.RecetasFarm, function (receta) {
-      return _c("tbody", [_c("tr", [_c("td", {
-        staticClass: "text-center",
-        staticStyle: {
-          border: "none"
-        },
-        attrs: {
-          colspan: "7"
-        }
-      }, [_c("em", [_vm._v("RECETA N° " + _vm._s(receta.IdReceta))])])]), _vm._v(" "), receta.Detalles.some(function (x) {
-        return x.TipoProducto == 0;
-      }) ? _c("tr", {
-        staticClass: "text-center",
-        staticStyle: {
-          "background-color": "#f1f1f1"
-        }
-      }, [_c("th", [_vm._v("MEDICAMENTOS")]), _vm._v(" "), _c("th", [_vm._v("VIA")]), _vm._v(" "), _c("th", [_vm._v("DOSIS")]), _vm._v(" "), _c("th", [_vm._v("UM")]), _vm._v(" "), _c("th", [_vm._v("FREC.")]), _vm._v(" "), _c("th", [_vm._v("DURACIÓN")]), _vm._v(" "), _c("th", [_vm._v("CANT")])]) : _vm._e(), _vm._v(" "), _vm._l(receta.Detalles.filter(function (x) {
-        return x.TipoProducto == 0;
-      }), function (det) {
-        return _c("tr", {
-          staticStyle: {
-            "font-size": ".83rem"
-          }
-        }, [_c("td", [_vm._v(_vm._s(det.Nombre))]), _vm._v(" "), _c("td", {
-          staticClass: "text-center"
-        }, [_vm._v(_vm._s(det.Via))]), _vm._v(" "), _c("td", {
-          staticClass: "text-center"
-        }, [_vm._v(_vm._s(det.DosisUnitaria))]), _vm._v(" "), _c("td", {
-          staticClass: "text-center"
-        }, [_vm._v(_vm._s(det.UnidadMedida))]), _vm._v(" "), _c("td", {
-          staticClass: "text-center"
-        }, [_vm._v(_vm._s(det.Frecuencia))]), _vm._v(" "), _c("td", {
-          staticClass: "text-center"
-        }, [_vm._v(_vm._s(det.DuracionTratamiento))]), _vm._v(" "), _c("td", {
-          staticClass: "text-center"
-        }, [_vm._v(_vm._s(det.Cantidad))])]);
-      }), _vm._v(" "), receta.Detalles.some(function (x) {
-        return x.TipoProducto == 1;
-      }) ? _c("tr", {
-        staticClass: "text-center",
-        staticStyle: {
-          "background-color": "#f1f1f1"
-        }
-      }, [_c("th", {
-        attrs: {
-          colspan: "6"
-        }
-      }, [_vm._v("INSUMOS")]), _vm._v(" "), _c("th", [_vm._v("CANT")])]) : _vm._e(), _vm._v(" "), _vm._l(receta.Detalles.filter(function (x) {
-        return x.TipoProducto == 1;
-      }), function (det) {
-        return _c("tr", {
-          staticStyle: {
-            "font-size": ".83rem"
-          }
-        }, [_c("td", {
-          attrs: {
-            colspan: "6"
-          }
-        }, [_vm._v(_vm._s(det.Nombre))]), _vm._v(" "), _c("td", {
-          staticClass: "text-center"
-        }, [_vm._v(_vm._s(det.Cantidad))])]);
-      })], 2);
-    }), 0)])], 1)], 1)], 1) : _vm._e();
-  }), 1)], 1)], 1)], 1);
+  }, [_c("v-timeline-item", [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
+    staticClass: "pt-1"
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "3"
+    }
+  }, [_c("strong", [_vm._v("Prueba Fecha")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "9"
+    }
+  }, [_vm._v("\n                                          Prueba Servicios\n                                        "), _c("v-chip", {
+    attrs: {
+      small: "",
+      dark: "",
+      color: "purple lighten-3"
+    }
+  }, [_vm._v("\n                                            actual\n                                        ")])], 1)], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+    staticClass: "table table-sm",
+    staticStyle: {
+      "font-size": ".78rem"
+    }
+  }, [_c("tbody", [_c("tr", [_c("td", {
+    staticClass: "text-center",
+    staticStyle: {
+      border: "none"
+    },
+    attrs: {
+      colspan: "7"
+    }
+  }, [_c("em", [_vm._v("ANAMNESIS")])])]), _vm._v(" "), _c("tr", {
+    staticClass: "text-center",
+    staticStyle: {
+      "background-color": "#f1f1f1"
+    }
+  }, [_c("th", {
+    attrs: {
+      colspan: "3"
+    }
+  }, [_vm._v("MOTIVO CONSULTA")]), _vm._v(" "), _c("th", {
+    attrs: {
+      colspan: "2"
+    }
+  }, [_vm._v("RELATO")]), _vm._v(" "), _c("th", [_vm._v("TIEMPO ENFERMEDAD")])]), _vm._v(" "), _c("tr", {
+    staticStyle: {
+      "font-size": ".83rem"
+    }
+  }, [_c("td", {
+    attrs: {
+      colspan: "6"
+    }
+  }), _vm._v(" "), _c("td", {
+    staticClass: "text-center"
+  })]), _vm._v(" "), _c("tr", [_c("td", {
+    staticClass: "text-center",
+    staticStyle: {
+      border: "none"
+    },
+    attrs: {
+      colspan: "7"
+    }
+  }, [_c("em", [_vm._v("ANTECEDENTES")])])]), _vm._v(" "), _c("tr", {
+    staticClass: "text-center",
+    staticStyle: {
+      "background-color": "#f1f1f1"
+    }
+  }, [_c("th", [_vm._v("ALÉRGICOS")]), _vm._v(" "), _c("th", [_vm._v("FAMILIARES")]), _vm._v(" "), _c("th", [_vm._v("OBSTETRICOS")]), _vm._v(" "), _c("th", [_vm._v("OTROS")]), _vm._v(" "), _c("th", [_vm._v("PATOLÓGICOS")]), _vm._v(" "), _c("th", [_vm._v("QUIRÚRGICOS")])]), _vm._v(" "), _c("tr", {
+    staticStyle: {
+      "font-size": ".83rem"
+    }
+  }, [_c("td", {
+    attrs: {
+      colspan: "6"
+    }
+  }), _vm._v(" "), _c("td", {
+    staticClass: "text-center"
+  })]), _vm._v(" "), _c("tr", [_c("td", {
+    staticClass: "text-center",
+    staticStyle: {
+      border: "none"
+    },
+    attrs: {
+      colspan: "7"
+    }
+  }, [_c("em", [_vm._v("SIGNOS VITALES")])])]), _vm._v(" "), _c("tr", {
+    staticClass: "text-center",
+    staticStyle: {
+      "background-color": "#f1f1f1"
+    }
+  }, [_c("th", [_vm._v("CONDICIÓN M.")]), _vm._v(" "), _c("th", [_vm._v("EDAD")]), _vm._v(" "), _c("th", [_vm._v("FC")]), _vm._v(" "), _c("th", [_vm._v("FECHA")]), _vm._v(" "), _c("th", [_vm._v("FR")]), _vm._v(" "), _c("th", [_vm._v("PESO")]), _vm._v(" "), _c("th", [_vm._v("PRESIÓN")]), _vm._v(" "), _c("th", [_vm._v("PULSO")]), _vm._v(" "), _c("th", [_vm._v("SATO2")]), _vm._v(" "), _c("th", [_vm._v("TALLA")]), _vm._v(" "), _c("th", [_vm._v("TEMP")])]), _vm._v(" "), _c("tr", {
+    staticStyle: {
+      "font-size": ".83rem"
+    }
+  }, [_c("td", {
+    attrs: {
+      colspan: "6"
+    }
+  }), _vm._v(" "), _c("td", {
+    staticClass: "text-center"
+  })]), _vm._v(" "), _c("tr", [_c("td", {
+    staticClass: "text-center",
+    staticStyle: {
+      border: "none"
+    },
+    attrs: {
+      colspan: "7"
+    }
+  }, [_c("em", [_vm._v("EXAMEN FISICO")])])]), _vm._v(" "), _c("tr", {
+    staticClass: "text-center",
+    staticStyle: {
+      "background-color": "#f1f1f1"
+    }
+  }, [_c("th", [_vm._v("ABDOMEN")]), _vm._v(" "), _c("th", [_vm._v("CARDIOVASCULAR")]), _vm._v(" "), _c("th", [_vm._v("GENERAL")]), _vm._v(" "), _c("th", [_vm._v("GENITOURINARIO")]), _vm._v(" "), _c("th", [_vm._v("LOCOMOTOR")]), _vm._v(" "), _c("th", [_vm._v("NEUROLÓGICO")]), _vm._v(" "), _c("th", [_vm._v("OTROS")]), _vm._v(" "), _c("th", [_vm._v("RESPIRATORIO")])]), _vm._v(" "), _c("tr", {
+    staticStyle: {
+      "font-size": ".83rem"
+    }
+  }, [_c("td", {
+    attrs: {
+      colspan: "6"
+    }
+  }), _vm._v(" "), _c("td", {
+    staticClass: "text-center"
+  })])])])])], 1)], 1)], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
