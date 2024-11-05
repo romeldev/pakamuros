@@ -470,16 +470,23 @@
 
                 <tr class="text-center">
                     <td colspan="3">AGUA DE OXIDACIÓN 
-                        <v-switch v-model="oxidacion"
+                        <v-switch v-for="(item, index) in turno" :key="index" 
+                            v-model="oxidacion[item]"
+                            :label="item"
                             :disabled="action !='edit'"
                             v-if="paciente.EsAdulto"  
                             hide-details="auto" 
                             class="inline-switch" 
-                            @change="handleOxidacion(16)">
+                            @change="handleOxidacion(16, item)">
                         </v-switch>
+                        <!--v-checkbox v-for="(item, index) in turno" :key="index"
+                            class="inline-switch ml-2" 
+                            hide-details="auto" 
+                            :label="item" >
+                        </v-checkbox-->
                     </td>
-                    <td v-for="(item, index) in turno" :style="{ color: colorTurno(item) }">{{ form.H2OX[index] }}</td>
-                    <!--td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
+                    <!--td v-for="(item, index) in turno" :style="{ color: colorTurno(item) }">{{ form.H2OX[index] }}</td-->
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.H2OX[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.H2OX[index]"
@@ -500,7 +507,7 @@
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
-                    </td-->
+                    </td>
                     <td>{{ totalParametro(form.H2OX) }}</td> 
                 </tr>
 
@@ -569,14 +576,18 @@ export default {
             turno: ['M','T','N'], 
             historial: [],
             style: 'd-inline-flex align-center',
-            oxidacion: null
+            oxidacion: []
         }
     },
 
     mounted(){
 
         if(this.detalle.length>0) this.poblarDatos(this.detalle)
-        if(this.existeIdParametro(16)) this.oxidacion = true       
+        if(this.existeIdParametro(16)){
+            this.turno.forEach((value,index) => {
+                this.oxidacion[value] = this.form.H2OX[index]
+            })           
+        }       
     },
 
     watch: {
@@ -694,21 +705,23 @@ export default {
             return turno?.Color
         },
 
-        async handleOxidacion(IdParametro){
-            if(this.oxidacion){
-                await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'I')
+        async handleOxidacion(IdParametro, turno=null){
+            
+            if(this.oxidacion[turno]){
+                await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'I', turno)
 
-            }else await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'I', 'delete')
+            }else await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'I', turno, 'delete')
             
         },
 
-        async detalleParametroAction(IdParametro, IdBalanceHidrico, tipo, action='create'){
+        async detalleParametroAction(IdParametro, IdBalanceHidrico, tipo, turno, action='create'){
             try {
                 const params = {
                     IdParametro: IdParametro,
                     IdBalanceHidrico: IdBalanceHidrico,
                     Peso: this.balance.Peso,
-                    Tipo: tipo
+                    Tipo: tipo,
+                    Turno: turno
                 }
                 let ruta = action == 'create' ? 'save' : 'delete';
                 const {data} = await axios.get("/enfermeria/parametroBh/"+ruta,{params})
@@ -758,6 +771,10 @@ export default {
         margin: 0px;
         margin-left: 2px;
         padding: 0px;
+    }
+
+    .inline-switch >>> label{
+        margin: 0px;
     }
 
 </style>

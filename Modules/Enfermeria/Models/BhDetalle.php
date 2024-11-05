@@ -81,7 +81,7 @@ class BhDetalle extends ModelBase {
 
         $this->IdParametro = $request->IdParametro;
         $this->Fecha = now();
-        $turnos = ['M','T','N'];
+        $turnos = $request->Turno ? [$request->Turno] : ['M','T','N'];
         $insert = [];
         $fecha = now();
         $IdUsuario = userId();

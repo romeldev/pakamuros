@@ -368,18 +368,20 @@
                 <tr>
                     <td style="font-size: 11px;" rowspan="5" class="vertical-text text-center bg-grey">PERDIDAS<br>INSENSIBLES</td>
                     <td>Basales
-                        <v-switch v-model="basales"
+                        <v-switch v-for="(item, index) in turno" :key="index"
+                            v-model="basales[item]"
+                            :label="item"
                             :disabled="action !='edit'"
                             v-if="paciente.EsAdulto || paciente.EsPediatrico"  
                             hide-details="auto" 
                             class="inline-switch" 
-                            @change="handleBasales(28)">
+                            @change="handleBasales(28, item)">
                         </v-switch>
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
-                        {{ form.BAS[index]}}
-                    </td>
                     <!--td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
+                        {{ form.BAS[index]}}
+                    </td-->
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.BAS[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.BAS[index]"
@@ -400,7 +402,7 @@
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
-                    </td--> 
+                    </td> 
                     <td class="text-center">{{ totalParametro(form.BAS) }}</td> 
                 </tr>
 
@@ -577,13 +579,17 @@ export default {
             turno: ['M','T','N'], 
             historial: [],
             style: 'd-inline-flex align-center',
-            basales: null,
+            basales: [],
         }
     },
 
     mounted(){
         if(this.detalle.length>0) this.poblarDatos(this.detalle);
-        if(this.existeIdParametro(28)) this.basales = true
+        if(this.existeIdParametro(28)){
+            this.turno.forEach((value,index) => {
+                this.basales[value] = this.form.BAS[index]
+            })  
+        }
     },
 
     watch: {
@@ -699,15 +705,16 @@ export default {
             return turno.Color
         },
 
-        async handleBasales(IdParametro){
-            if(this.basales){
-                await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'E')
+        async handleBasales(IdParametro, turno=null){
 
-            }else await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'E', 'delete')
+            if(this.basales[turno]){
+                await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'E', turno)
+
+            }else await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'E', turno, 'delete')
             
         },
 
-        async detalleParametroAction(IdParametro, IdBalanceHidrico, tipo, action='create'){
+        async detalleParametroAction(IdParametro, IdBalanceHidrico, tipo, turno, action='create'){
             try {
                 const params = {
                     IdParametro: IdParametro,
@@ -715,6 +722,7 @@ export default {
                     Peso: this.balance.Peso,
                     Tipo: tipo,
                     Sc: this.balance.Sc,
+                    Turno: turno
                 }
                 let ruta = action == 'create' ? 'save' : 'delete';
                 const {data} = await axios.get("/enfermeria/parametroBh/"+ruta,{params})
@@ -764,5 +772,8 @@ export default {
         margin: 0px;
         margin-left: 2px;
         padding: 0px;
+    }
+    .inline-switch >>> label{
+        margin: 0px;
     }
 </style>

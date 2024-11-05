@@ -81,7 +81,10 @@ class BalanceHidricoDetalleController extends Controller
         DB::beginTransaction();
         try {
             $data = BhDetalle::where('IdBalanceHidrico',$request->IdBalanceHidrico)
-                                ->where('IdParametro', $request->IdParametro);
+                                ->where('IdParametro', $request->IdParametro)
+                                ->when($request->Turno, function($q, $value){
+                                    $q->where('Turno', $value);
+                                });
             //Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $data->IdBhDetalle, $data->getTable(), deviceName(), $data->toArray() );
             $tipo = BalanceHidricoParametro::find($request->IdParametro)->Tipo;
             $IdBalanceHidrico = $request->IdBalanceHidrico;

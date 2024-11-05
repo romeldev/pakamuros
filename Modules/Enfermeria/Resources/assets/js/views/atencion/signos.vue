@@ -99,7 +99,7 @@ export default {
 
         _estancias(){
             if(this.emerHosp){
-                this.estanciasX.push(...this.emerHosp.Estancias)
+                this.estanciasX.push(...this.emerHosp.Estancias.filter( item => !this.estanciasX.includes(item)))
                 this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
             } 
             return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)
@@ -108,7 +108,8 @@ export default {
 
     methods: {
         goGraficaSV(estancia) {
-            const path = `/enfermeria/grafica-sv?IdAtencion=${estancia.IdAtencion}&IdEstancia=${estancia.IdEstancia ?? 0}`
+            let IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion
+            const path = `/enfermeria/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
             window.open(path, '_blank')
         },
 
