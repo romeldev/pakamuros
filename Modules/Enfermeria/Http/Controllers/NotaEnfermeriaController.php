@@ -38,10 +38,10 @@ class NotaEnfermeriaController extends Controller
         }
         // Realizar la consulta a la base de datos para obtener los registros de EnfNotas
         // $data = NotaEnfermeria::where('IdAtencion', $request->IdAtencion)
-        $data = NotaEnfermeria::whereIn('IdAtencion', [$request->IdAtencion,$request->IdEmerHosp])
-        ->orderBy('FechaApertura', 'DESC')
-        ->orderBy('Estado', 'ASC')
-        ->get();
+        $data = NotaEnfermeria::whereIn('IdAtencion', [$request->IdAtencion, $request->IdEmerHosp])
+            ->orderBy('FechaApertura', 'DESC')
+            ->orderBy('Estado', 'ASC')
+            ->get();
         return NotaEnfermeriaResource::collection($data);
     }
 
@@ -138,23 +138,6 @@ class NotaEnfermeriaController extends Controller
         }
     }
 
-    // public function cerrarestadonota(NotaEnfermeria $NotaEnfermeria, $id, $fecha, $hora, $idmedico)
-    // {
-
-    //     // $fechacierre = $fecha . ' ' . $hora;
-    //     // date_default_timezone_set('America/Lima');
-
-    //     $fechacierre = $fecha . ' ' . $hora; //aqui se concadena la fecha y hora
-    //     $NotaEnfermeria = NotaEnfermeria::where('IdNota', $id)->first();
-    //     $NotaEnfermeria->Estado = 1;
-    //     // $NotaEnfermeria->FechaCierre = $fechacierre;
-    //     $NotaEnfermeria->FechaCierre = $fechacierre ? Carbon::create($fechacierre)->format('d/m/Y H:i:s') : null;
-    //     // $NotaEnfermeria->FechaCierre = $fechacierre? Carbon::create($fechacierre->FechaCierre)->format('d/m/Y') : null;
-    //     // $NotaEnfermeria->FechaCierre = $fecha->FechaCierre? Carbon::create($fecha->FechaCierre)->format('d/m/Y') : null;
-    //     $NotaEnfermeria->IdMedico = $idmedico;
-    //     $NotaEnfermeria->save();
-    //     return response()->json(['success' => true, 'message' => "Nota cerrada correctamente"]);
-    // }
     public function cerrarestadonota(NotaEnfermeria $NotaEnfermeria, $id, $fecha, $hora, $idmedico)
     {
         // Obtén la nota de enfermería por su ID
@@ -187,8 +170,6 @@ class NotaEnfermeriaController extends Controller
     public function eliminarnota(NotaEnfermeria $NotaEnfermeria, $id)
     {
         DB::table('EnfNotas')->where('IdNota', $id)->delete();
-        
-
         return response()->json(['success' => true, 'message' => "Nota eliminada correctamente"]);
     }
 
@@ -331,13 +312,13 @@ class NotaEnfermeriaController extends Controller
             $fechahoraregistro = Carbon::createFromFormat('Y-m-d H:i', $fecha . ' ' . $hora);
 
             if (empty($idnotaintervencion)) { // Crear nuevo registro
-                $notaIntervencion= NotaIntervencion::create([
+                $notaIntervencion = NotaIntervencion::create([
                     'IdNota' => $idnota,
                     'FechaRegistro' => $fechahoraregistro->format('d/m/Y H:i:s'),
                     'Descripcion' => $detalle,
                 ]);
 
-                return response()->json(['msms' => 'success', 'message' => 'registrado','id'=>$notaIntervencion->IdNotaIntervencion]);
+                return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaIntervencion->IdNotaIntervencion]);
             } else { // Actualizar registro existente
                 $notaIntervencion = NotaIntervencion::find($idnotaintervencion);
 
@@ -375,7 +356,7 @@ class NotaEnfermeriaController extends Controller
                     'FechaRegistro' => $fechahoraregistro->format('d/m/Y H:i:s'),
                 ]);
 
-                return response()->json(['msms' => 'success', 'message' => 'registrado', 'id'=>$notaEvaluacion->IdNotaEvalucion]);
+                return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaEvaluacion->IdNotaEvalucion]);
             } else { // Actualizar registro existente
                 $notaEvaluacion = NotaEvaluacion::find($idnotaevaluacion);
 
@@ -593,6 +574,5 @@ class NotaEnfermeriaController extends Controller
         // $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
-
         
 }

@@ -73,7 +73,6 @@ class NotaEnfermeriaResource extends JsonResource
              }
              $emerHosp = $this->EmerHosp ? ($this->IdTipoServicio == TipoServicio::EMERGENCIA ? $this->EmerHosp->AtencionH : $this->EmerHosp->AtencionE) : null;
 
-               
         return [
             'IdNota' => $this->IdNota,
             'IdAtencion' => $this->IdAtencion,
@@ -98,8 +97,6 @@ class NotaEnfermeriaResource extends JsonResource
            'Usuario' => $this->Responsable->UserAbrev,
            'Servicio' => $this->Estancia->Servicio->Nombre ?? '',
           //  'IdEstancia' => $this->IdEstanciaHospitalaria,
-
-       
 
         ];
     }
