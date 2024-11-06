@@ -31,7 +31,7 @@
                     dense hide-details="auto"
                     class="mt-2 ml-4"
                     v-model="form.RecetaInterna"
-                    label="Receta Interna"
+                    label="Receta Rápida"
                     :disabled="readonly"
                 ></v-switch>
                 
@@ -474,6 +474,8 @@ export default {
         },
 
         async handleBuscar({item, isPack}) {
+            console.log('item::'+JSON.stringify(item))
+            console.log('pack::'+JSON.stringify(isPack))
             if(isPack) {
                 let noAdded = [], added = []
                 const pack = item

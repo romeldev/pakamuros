@@ -18,9 +18,9 @@
                         :error-messages="form.errors.get('search')">
                         <template #prepend>
                             <v-btn-toggle dense mandatory v-model="searchBy" @change="changeFilter">
-                                <v-btn value="Paquete" title="Paquete" :disabled="TienePaquetes == false">
+                                <!--v-btn value="Paquete" title="Paquete" :disabled="TienePaquetes == false">
                                     <v-icon>mdi-package</v-icon>
-                                </v-btn>
+                                </v-btn-->
 
                                 <v-btn value="Producto" title="Producto">
                                     <v-icon>mdi-cube-outline</v-icon>
