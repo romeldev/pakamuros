@@ -41,7 +41,7 @@
                         color="orange"
                         outlined
                         >
-                        Interna
+                        Rápida
                     </v-chip>
                 </template>
                 <template v-slot:[`item.Fecha`]="{ item }" >

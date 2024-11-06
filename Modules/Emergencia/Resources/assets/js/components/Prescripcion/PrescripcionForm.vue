@@ -47,7 +47,7 @@
                                 color="orange"
                                 outlined
                                 >
-                                Interna
+                                Rápida
                             </v-chip>
                         </v-list-item-title>
                     </v-list-item>
