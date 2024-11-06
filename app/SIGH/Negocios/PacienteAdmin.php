@@ -233,11 +233,11 @@ class PacienteAdmin extends Paciente {
         // End If
         $this->sunasa->save();
         // dd('sunasa', $this->sunasa);
-        $this->saveNovarad();
+        $this->saveInNovarad();
         return $this->sunasa;
     }
 
-    public function saveNovarad(){
+    public function saveInNovarad(){
         $sync = Parametro::findKey('Novarad.SINCRONIZAR') == 1;
         if( !$sync ) return false;
         $event = $this->isNew ? \Modules\HL7\Models\ADT::REGISTRAR : \Modules\HL7\Models\ADT::ACTUALIZAR;
