@@ -54,6 +54,7 @@
                 </v-list>
             </v-menu>
             <v-btn
+                v-if="IdEvolucion"
                 @click="printPrescripcion()"
                 title="Imprimir prescripcion"
                 class="info ml-2"
@@ -128,7 +129,7 @@ export default {
     data() {
         return {
             icon: 'mdi-prescription',
-            title: 'PRESCRIPCION',
+            title: 'INDICACIONES',
             saving: false,
             form: new Form({
                 IdEvolucion: null,

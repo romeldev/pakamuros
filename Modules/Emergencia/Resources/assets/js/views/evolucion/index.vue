@@ -128,7 +128,7 @@ export default {
                 { title: 'Diagnosticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
                 { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
-                { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
+                { title: 'Indicaciones', name: 'prescripcion', icon: 'mdi-prescription' },
                 { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },  
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
             ],
