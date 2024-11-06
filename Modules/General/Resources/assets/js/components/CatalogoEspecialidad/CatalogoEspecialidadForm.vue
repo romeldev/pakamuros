@@ -11,21 +11,21 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- Descripcion -->
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="Descripción"
                             v-model="form.Descripcion"
-                            hide-details="auto"
+                            hide-details="auto" clearable
                             :error="form.errors.has('Descripcion')"
                             :error-messages="form.errors.get('Descripcion')"
-                            :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
                     </v-col>
@@ -33,9 +33,10 @@
                     <v-col cols="12">
                         <v-autocomplete dense outlined clearable
                             :items="meta.especialidadesSis"
-                            label="Codigo (SIS)"
+                            label="Código (SIS)"
                             v-model="form.IdEspecialidadSis"
                             hide-details="auto"
+                            :loading="loadingMeta"
                             :error="form.errors.has('IdEspecialidadSis')"
                             :error-messages="form.errors.get('IdEspecialidadSis')"
                         ></v-autocomplete>
@@ -47,6 +48,7 @@
                             label="Codigo (REFCON)"
                             v-model="form.IdEspecialidadRefcon"
                             hide-details="auto"
+                            :loading="loadingMeta"
                             :error="form.errors.has('IdEspecialidadRefcon')"
                             :error-messages="form.errors.get('IdEspecialidadRefcon')"
                         ></v-autocomplete>
@@ -56,21 +58,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -86,8 +88,8 @@
 export default {
     data() {
         return {
-            icon: 'mdi-table',
-            title: 'CATALOGO - ESPECIALIDAD',
+            icon: 'mdi-sitemap',
+            title: 'CATÁLOGO - ESPECIALIDAD',
             apiResource: '/common/catalogo-especialidades',
             dialog: false,
             saving: false,

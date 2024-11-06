@@ -1,143 +1,169 @@
 <template>
-    <v-card outlined>
-        <v-card-title class="d-flex py-2">
+    <v-card class="elevation-0">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
+            <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('CatalogoBienes', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
-            <v-btn small icon color="success" class="ml-3"
+            <v-spacer></v-spacer>
+            <v-btn color="#107D42" small dark
                 @click="$refs.siga.open()"
                 v-if="$canItem('CatalogoBienes', 'Modificar')"
             >
-                <v-icon>mdi-microsoft-excel</v-icon>
+                <v-icon>mdi-microsoft-excel</v-icon>Exportar
             </v-btn>
             <ModalSiga ref="siga" />
 
-            <v-spacer></v-spacer>
+
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
+        <v-card-text>
 
-            <v-row class="pa-3">
-                <v-col cols="12" sm="4">
-                    <v-select dense outlined
-                        clearable
-                        :items="meta.tiposFinanciamiento"
-                        type="search"
-                        placeholder="Plan"
-                        v-model="form.IdTipoFinanciamiento"
-                        hide-details
-                        @change="getData()"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="4">
+            <v-row dense>
+
+                <v-col cols="4" sm="4" md="4">
                     <v-text-field dense outlined
-                        type="search"
-                        placeholder="Código"
+                        type="search" clearable
+                        label="Código"
                         v-model="form.Codigo"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="4">
+
+                <v-col cols="8" sm="5" md="5">
                     <v-text-field dense outlined
-                        type="search"
-                        placeholder="Código SIGA"
-                        v-model="form.CodigoSiga"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Descripción"
+                        type="search" clearable
+                        label="Descripción"
                         v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="4" sm="3" md="3">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Código SIGA"
+                        v-model="form.CodigoSiga"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="8" sm="4" md="4">
+                    <v-select dense outlined
+                        clearable class="custom-checkbox"
+                        :items="meta.tiposFinanciamiento"
+                        type="search"
+                        label="Plan"
+                        v-model="form.IdTipoFinanciamiento"
+                        hide-details
+                        @change="getData()"
+                    ></v-select>
+                </v-col>&nbsp;&nbsp;
+                <v-col cols="6" sm="4" md="2" class="mt-n3">
+                    <v-switch dense inset
+                        label="Financiamiento"
+                        true-value="1"
+                        false-value="0"
+                        v-model="form.TieneFinanciamiento"
+                        hide-details
+                        @change="getData()"
+                    ></v-switch>
+                </v-col>
+                <!-- <v-col cols="9" sm="5" md="3">
                     <v-checkbox dense
-                        label="Tiene Financiamiento"
+                        label="Financiamiento"
                         true-value="1"
                         false-value="0"
                         v-model="form.TieneFinanciamiento"
                         hide-details
                         @change="getData()"
                     ></v-checkbox>
+                </v-col> -->
+                <v-col cols="2" sm="2" md="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
-                <v-col cols="12" sm="4">
-                    <v-btn class="primary" @click="getData()">Buscar</v-btn>
+                <v-col cols="12" class="mb-2">
+                    <v-data-table dense
+                        :headers="_headers"
+                        :items="items"
+                        disable-filtering
+                        disable-pagination
+                        disable-sort
+                        hide-default-footer
+                        :loading="loading"
+                        class="elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.Financiamiento`]="{ item }" >
+                            {{ item.Precios.length? 'SI': 'NO' }}
+                        </template>
+                        <template v-slot:[`item.Precio`]="{ item }" >
+                            {{ item.Precios.find(x => x.IdTipoFinanciamiento==form.IdTipoFinanciamiento)?.PrecioUnitario || '' }}
+                        </template>
+                        <template v-slot:[`item.EsActivo`]="{ item }" >
+                            <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
+                            <v-icon small color="error" v-else>mdi-check</v-icon>
+                        </template>
+
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                        v-if="$canItem('CatalogoBienes', 'Consultar') || $canItem('CatalogoBienes', 'Modificar') || $canItem('CatalogoBienes', 'Eliminar')"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list class="py-0" dense>
+                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoBienes', 'Consultar')">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoBienes', 'Modificar')">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoBienes', 'Eliminar')">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
                 </v-col>
             </v-row>
-            <v-data-table dense
-                :headers="_headers"
-                :items="items"
-                disable-filtering
-                disable-pagination
-                disable-sort
-                hide-default-footer
-                :loading="loading"
-            >
-                <template v-slot:[`item.Financiamiento`]="{ item }" >
-                    {{ item.Precios.length? 'SI': 'NO' }}
-                </template>
-                <template v-slot:[`item.Precio`]="{ item }" >
-                    {{ item.Precios.find(x => x.IdTipoFinanciamiento==form.IdTipoFinanciamiento)?.PrecioUnitario || '' }}
-                </template>
-                <template v-slot:[`item.EsActivo`]="{ item }" >
-                    <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
-                    <v-icon small color="error" v-else>mdi-check</v-icon>
-                </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                                v-if="$canItem('CatalogoBienes', 'Consultar') || $canItem('CatalogoBienes', 'Modificar') || $canItem('CatalogoBienes', 'Eliminar')"
-                            >
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
-                        </template>
-                        <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoBienes', 'Consultar')">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoBienes', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoBienes', 'Eliminar')">
-                                <v-list-item-title>Eliminar</v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
-                </template>
-            </v-data-table>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 
@@ -149,19 +175,19 @@ export default {
     },
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-pill',
             title: 'BIENES E INSUMOS',
             apiResource: '/common/catalogo-bienes-insumos',
             loading: false,
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'CodigoSIGA', value: 'CodigoSiga' },
+                { text: 'Código', value: 'Codigo', width: 80, align: 'center' },
+                { text: 'Código SIGA', value: 'CodigoSiga', align: 'center' },
                 { text: 'Nombre', value: 'Nombre' },
-                { text: 'T.Producto', value: 'TipoProductoDescripcion' },
+                { text: 'Tipo Producto', value: 'TipoProductoDescripcion', align: 'center' },
                 { text: 'Financiamiento', value: 'Financiamiento', align: 'center' },
                 { text: 'Precio', value: 'Precio', align: 'right' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -260,5 +286,7 @@ export default {
 </script>
 
 <style scoped>
-
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>

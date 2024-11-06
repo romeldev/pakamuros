@@ -1,20 +1,18 @@
 <template>
-    <v-card outlined>
+    <v-card class="elevation-0">
         <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
-                    <v-icon left>{{ icon }}</v-icon>{{ title }}
+                    <v-icon left>{{ icon }}</v-icon>
+                    <b class="mt-1">{{ title }}</b>
                     <v-spacer></v-spacer>
-                    <v-btn color="primary" small rounded @click="getData()">
+                    <!-- <v-btn color="primary" small rounded @click="getData()">
                         <v-icon left>mdi-magnify</v-icon>
                         Buscar
-                    </v-btn>
-                </v-col>
-            </v-row>
+                    </v-btn> -->
         </v-card-title>
-        <v-card-text class="px-0 py-0">
-            <v-row class="pa-3">
-                <v-col cols="12" sm="2">
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="12" sm="4" md="3" >
                     <v-text-field outlined clearable dense type="date" label="Periodo"
                             @keyup.enter="getData()"
                             v-model="form.Fecha"
@@ -22,11 +20,10 @@
                         ></v-text-field>
                 </v-col>
 
-                <v-col cols="12" sm="3">
+                <v-col cols="12" sm="8" md="4" >
                     <v-autocomplete dense outlined clearable
-                    label="Médico"
+                    label="Profesional de la Salud"
                     :items="medicos"
-                    placeholder="Médico"
                     v-model="form.MedicoId"
                     hide-details="auto"
                     class="input-prepend"
@@ -37,13 +34,16 @@
                 </v-autocomplete>
                 </v-col>
 
-                <v-col cols="12" sm="3">
+                <v-col cols="10" sm="10" md="3" >
                     <v-autocomplete outlined dense
                         :items="meta.especialidades"
                         label="Especialidad"
                         v-model="form.EspecialidadId"
                         @change="getData()"
                         hide-details="auto" clearable ></v-autocomplete>
+                </v-col>
+                <v-col cols="2" sm="2" md="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
 
                 <!--v-col cols="12" sm="3">
@@ -52,48 +52,80 @@
                         :error="form.errors.has('IdServicio')" clearable
                         :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                 </v-col-->
+                <v-col cols="12" class="mb-2 mt-2">
+                    <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+                        hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded" density="compact">
+
+
+                        <template v-slot:[`item.medico`]="{ item }">
+                            {{ item.medico | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.empleado`]="{ item }">
+                            {{ item.empleado | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.FechaRegistro`]="{ item }">
+                            {{ item.FechaRegistro+" "+item.HoraRegistro }}
+                        </template>
+
+                        <template v-slot:[`item.GeneraOrdenMedica`]="{ item }">
+                            <v-icon small color="green" v-if="item.GeneraOrdenMedica">mdi-check-bold</v-icon>
+                        </template>
+
+                        <template v-slot:[`item.action`]="{ item }">
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+
+                                <v-list dense>
+                                    <v-list-item @click="deleteCupo(item.Id)">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+
+                            <!-- <v-btn
+                                x-small
+                                color="error"
+                                dark
+                                @click="deleteCupo(item.Id)"
+                                >
+                                Eliminar
+                            </v-btn> -->
+                        </template>
+
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
             </v-row>
-            <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
-
-                <template v-slot:[`item.medico`]="{ item }">
-                    {{ item.medico | capitalize }}
-                </template>
-
-                <template v-slot:[`item.empleado`]="{ item }">
-                    {{ item.empleado | capitalize }}
-                </template>
-
-                <template v-slot:[`item.FechaRegistro`]="{ item }">
-                    {{ item.FechaRegistro+" "+item.HoraRegistro }}
-                </template>
-
-                <template v-slot:[`item.GeneraOrdenMedica`]="{ item }">
-                    <v-icon small color="green" v-if="item.GeneraOrdenMedica">mdi-check-bold</v-icon>
-                </template>
-
-                <template v-slot:[`item.action`]="{ item }">
-                    <v-btn
-                        x-small
-                        color="error"
-                        dark
-                        @click="deleteCupo(item.Id)"
-                        >
-                        Eliminar
-                    </v-btn>
-                </template>
-
-            </v-data-table>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 180px">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
-                    hide-details="auto" @change="getData()"></v-select>
-            </div>
-            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                @input="getData(false)"></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 <script>
@@ -115,15 +147,15 @@ export default {
             },
 
             headers: [
-                { text: "Fecha", value: "Fecha" },
-                { text: "Médico", value: "Medico" },
-                { text: "Servicio", value: "Especialidad" },
-                { text: "Consultorio", value: "Servicio" },
-                { text: "Hora Inicio", value: "HoraInicio" },
-                { text: "Hora Fin", value: "HoraFin" },
-                { text: "Ocupado Por", value: "Empleado" },
-                { text: "Fecha Registro", value: "FechaRegistro" },
-                { text: "Operación", value: "action", width: 100, align: "center" },
+                { text: "Fecha", value: "Fecha", align: "center"  },
+                { text: "Profesional de la Salud", value: "Medico", align: "center"  },
+                { text: "Servicio", value: "Especialidad", align: "center"  },
+                { text: "Consultorio", value: "Servicio", align: "center"  },
+                { text: "Hora Inicio", value: "HoraInicio", align: "center"  },
+                { text: "Hora Fin", value: "HoraFin", align: "center"  },
+                { text: "Ocupado Por", value: "Empleado", align: "center"  },
+                { text: "Fecha Registro", value: "FechaRegistro", align: "center"  },
+                { text: "Acciones", value: "action", width: 100, align: "center" },
             ],
 
             items: [],

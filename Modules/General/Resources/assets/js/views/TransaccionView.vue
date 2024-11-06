@@ -23,11 +23,11 @@ export default {
 
     data: () => ({
         title: "Transacciones DB'S",
-        icon: "img-comando",
+        icon: "mdi-database-arrow-right",
         apiUrl: "/general/transaccion",
         form: new Form({}),
         headers: [
-            { text: "Id", sortable: false, value: "IdSession", width: "10rem", sortable: true},
+            // { text: "ID", sortable: false, value: "IdSession", width: "10rem", sortable: true},
             { text: "HostName", sortable: false, value: "HostName", width: "10rem", sortable: true },
             { text: "LoginName", sortable: false, value: "LoginName", width: "10rem", sortable: true },
             { text: "IdTransaction", sortable: false, value: "IdTransaction", width: "10rem", sortable: true },
@@ -36,7 +36,7 @@ export default {
             { text: "IdDataBase", sortable: false, value: "IdDataBase", sortable: true },
             { text: "DataBaseName", sortable: false, value: "DataBaseName", sortable: true },
             { text: "QueryText", sortable: false, value: "QueryText", sortable: true },
-            { text: "", sortable: false, value: "actions", width: "2rem", },
+            { text: "Acciones", sortable: false, value: "actions", width: "2rem", },
         ]
     }),
     mounted() {

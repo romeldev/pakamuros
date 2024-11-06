@@ -120,10 +120,10 @@
                         </div>
 
                         <div class="custom-file">
+                            <label class="" for="txtArchivo"><strong>Subir archivo tarifario: </strong></label>
                             <input
                                 accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-                                type="file" class="custom-file-label" id="txtArchivo" name="txtArchivo" ref="txtArchivo" @change="handleFileUpload()">
-                            <label class="custom-file-label text-center" for="txtArchivo"><v-icon>mdi-file-arrow-up-down</v-icon><strong>Subir archivo tarifario</strong> </label>
+                                type="file" class="form-control" id="txtArchivo" name="txtArchivo" ref="txtArchivo" @change="handleFileUpload()">
                         </div>
                     </div>
 

@@ -3,7 +3,7 @@
         <v-card-title>
             <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS" @click:search="getData()" filter enableDownload>
                 <template #body.append>
-                    <v-col cols="12" md="4">
+                    <v-col cols="12" sm="7" md="4">
                         <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
                             v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
                             :error-messages="form.errors.get('BuscarTexto')" @keyup.enter="getData()">
@@ -20,20 +20,20 @@
                         </v-text-field>
                     </v-col>
                     <!-- </div> -->
-                    <v-col cols="6" md="4" >
+                    <v-col cols="12" sm="5" md="4" >
                         <v-autocomplete outlined dense :items="especialidades" label="Servicios"
                             v-model="form.especialidadId" hide-details="auto" clearable
                             :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"   @keydown.enter="getData()"
                             :error-message="form.errors.get('IdEspecialidad')"  @keypress="onlyLetters"></v-autocomplete>
                     </v-col>
-                    <v-col cols="6" md="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
                             item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.medicoId"
                             hide-details="auto" clearable :error="form.errors.has('IdMedico')" @keydown.enter="getData()"
                             :error-message="form.errors.get('IdMedico')" @change="changeMedico()" @keypress="onlyLetters">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
                             item-text="Nombre" label="Consultorios" v-model="form.serviciosId" hide-details="auto"
                             :error="form.errors.has('IdServicio')" clearable  @keydown.enter="getData()"
@@ -48,11 +48,11 @@
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_start"
                             label="Hora inicio" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-col cols="6" md="4">
+                    <v-col cols="5" md="4">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_end" label="Fecha Fin"
                             @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-col cols="4" md="4">
+                    <v-col cols="5" md="4">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_end" label="Hora fin"
                             @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>

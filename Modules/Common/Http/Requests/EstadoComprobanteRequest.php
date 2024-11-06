@@ -23,12 +23,21 @@ class EstadoComprobanteRequest extends FormRequest
     {
         $id = ($model = $this->route('estadocomprobante'))? $model->IdEstadoComprobante: 'NULL';
 
-        $rules = [
+        if ($this->isMethod('post')) {
+            // Validación para creación (método POST)
+            return [
+                'IdEstadoComprobante' => 'required|integer|unique:sigh.CajaEstadosComprobante,IdEstadoComprobante',
+                'Descripcion' => 'required|string|max:40|unique:sigh.CajaEstadosComprobante,Descripcion',
+            ];
+        }
 
-            'Descripcion' => 'required|unique:sigh.CajaEstadosComprobante,Descripcion,' . $id.',IdEstadoComprobante',
+        if ($this->isMethod('put') || $this->isMethod('patch')) {
+            // Validación para actualización (método PUT o PATCH)
+            return [
+                'Descripcion' => 'required|string|max:40|unique:sigh.CajaEstadosComprobante,Descripcion,' . $id . ',IdEstadoComprobante',
+            ];
+        }
 
-        ];
-
-        return $rules;
+        return [];
     }
 }

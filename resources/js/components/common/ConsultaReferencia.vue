@@ -3,12 +3,12 @@
         v-model="dialog"
         persistent
         scrollable
-        width="500"
+        width="600"
     >
         <v-card >
-            <v-card-title style="background: #339DBF;">
+            <v-card-title style="background: #339DBF;" class="mb-1">
                 <!-- <v-icon v-if="icon" left>{{ icon }}</v-icon> -->
-                
+
                 <span class="white--text">{{ title }}</span>
                 <v-spacer></v-spacer>
                 <v-btn @click="close()" icon class="white--text">
@@ -19,8 +19,8 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- TipoConsulta -->
-                    <v-col cols="12">
-                        <v-select dense outlined
+                    <v-col cols="12" sm="8" md="8">
+                        <v-select dense outlined clearable
                             :items="meta.tiposConsulta"
                             label="Tipo Consulta"
                             v-model="form.TipoConsulta"
@@ -30,10 +30,10 @@
                         ></v-select>
                     </v-col>
                     <!-- CodigoEstab -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="4" md="4">
                         <v-text-field dense outlined
                             :items="meta.CodigoEstab"
-                            label="Codigo EESS"
+                            label="Codigo EESS" clearable
                             v-model="form.CodigoEstab"
                             hide-details="auto"
                             :error="form.errors.has('CodigoEstab')"
@@ -41,10 +41,10 @@
                         ></v-text-field>
                     </v-col>
                     <!-- IdTipoDocumento -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="6" md="6">
                         <v-select dense outlined
                             :items="meta.tiposDocumento"
-                            label="Tipo.Doc."
+                            label="Tipo Documento" clearable
                             v-model="form.IdTipoDocumento"
                             hide-details="auto"
                             :error="form.errors.has('IdTipoDocumento')"
@@ -52,10 +52,10 @@
                         ></v-select>
                     </v-col>
                     <!-- NumeroDocumento -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6" md="6">
                         <v-text-field dense outlined
                             :items="meta.tiposConsulta"
-                            label="N° Documento"
+                            label="N° Documento" clearable
                             v-model="form.NumeroDocumento"
                             hide-details="auto"
                             :error="form.errors.has('NumeroDocumento')"
@@ -153,7 +153,7 @@ export default {
             loadedMeta: false,
 
             referencias: [],
-            
+
             blockNumeroDocumento: false,
         }
     },

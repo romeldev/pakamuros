@@ -1,64 +1,57 @@
 <template>
-    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
-        <v-card :loading="loading">
-            <v-card-title>
-                <v-icon left v-if="icon">{{ icon }}</v-icon>
-                {{ title }}
-
-                <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
+    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card outlined :loading="loading">
+        <v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col class="d-flex" cols="12" md="12">
+                    <v-col cols="12" sm="12" md="12">
                         <v-autocomplete :loading="loadingMeta" :items="meta.tipoServicioOptions" label="Tipo de Servicio"
-                            hide-details="auto" v-model="form.IdTipoServicio" 
-                            :error="form.errors.has('IdTipoServicio')"
+                            hide-details="auto" v-model="form.IdTipoServicio"
+                            :error="form.errors.has('IdTipoServicio')" clearable
                             :error-messages="form.errors.get('IdTipoServicio')"
                             dense outlined>
                         </v-autocomplete>
                     </v-col>
-                </v-row>
-                <v-row>
-                    <v-col class="d-flex" cols="6" md="6">
+                    <v-col cols="6" sm="6" md="6">
                         <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions"
-                            label="Departamento" hide-details="auto" v-model="form.IdDepartamento" 
-                            :error="form.errors.has('IdDepartamento')"
+                            label="Departamento" hide-details="auto" v-model="form.IdDepartamento"
+                            :error="form.errors.has('IdDepartamento')" clearable
                             :error-messages="form.errors.get('IdDepartamento')"
                             dense outlined>
                         </v-autocomplete>
                     </v-col>
-                    <v-col class="d-flex" cols="6" md="6">
+                    <v-col cols="6" sm="6" md="6">
                         <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
-                            hide-details="auto" v-model="form.IdUps" 
-                            :error="form.errors.has('IdUps')"
+                            hide-details="auto" v-model="form.IdUps"
+                            :error="form.errors.has('IdUps')" clearable
                             :error-messages="form.errors.get('IdUps')"
                             dense outlined>
                         </v-autocomplete>
                     </v-col>
-                </v-row>
-                <v-row>
-                    <v-col class="d-flex" cols="12" md="12">
+                    <v-col cols="12" sm="12" md="12">
                         <v-autocomplete :loading="loadingMeta" :items="_servicioCatalogoOptions" label="Servicio"
-                            hide-details="auto" v-model="form.IdServicioCatalogo" 
-                            :error="form.errors.has('IdServicioCatalogo')"
+                            hide-details="auto" v-model="form.IdServicioCatalogo"
+                            :error="form.errors.has('IdServicioCatalogo')" clearable
                             :error-messages="form.errors.get('IdServicioCatalogo')"
                             dense outlined>
                         </v-autocomplete>
                     </v-col>
-                </v-row>
-
-                <v-row>
                     <!-- Nombre de Servicio -->
-                    <v-col cols="10" md="10">
+                    <v-col cols="9" sm="9" md="9">
 
                         <v-text-field dense outlined type="text" :label="'Nombre de Servicio'" v-model="form.Nombre"
-                            hide-details="auto" :error="form.errors.has('Nombre')"
+                            hide-details="auto" :error="form.errors.has('Nombre')" clearable
                             :error-messages="form.errors.get('Nombre')"></v-text-field>
                     </v-col>
-                    <v-col cols="2" sm="2">
+                    <v-col cols="3" sm="3" md="3">
                         <v-checkbox dense
                             class="custom-checkbox"
                             label="Activo"
@@ -68,87 +61,74 @@
                             :error-messages="form.errors.get('Activo')"
                         ></v-checkbox>
                     </v-col>
-                </v-row>
-
-
-                <v-row>
                     <!-- Servicio Médico -->
-                    <v-col cols="6" md="6">
+                    <v-col cols="6" sm="6" md="6">
                         <v-select :loading="loadingMeta" :items="meta.servicioMedicoOptions" label="Servicio Médico"
-                            hide-details="auto" v-model="form.MedicoNoMedico"
+                            hide-details="auto" v-model="form.MedicoNoMedico" clearable
                             :error="form.errors.has('MedicoNoMedico')"
                             :error-messages="form.errors.get('MedicoNoMedico')"
                             dense outlined>
-                            
+
                         </v-select>
                     </v-col>
                     <!-- Tiempo Promedio Atención -->
-                    <v-col cols="6" md="6">
+                    <v-col cols="6" sm="6" md="6">
                         <v-text-field dense outlined type="text" :label="'Tiempo Promedio de Atención'"
                             v-model="form.TiempoPromedioAtencion" hide-details="auto"
-                            :error="form.errors.has('TiempoPromedioAtencion')"
+                            :error="form.errors.has('TiempoPromedioAtencion')" clearable
                             :error-messages="form.errors.get('TiempoPromedioAtencion')"></v-text-field>
                     </v-col>
-                </v-row>
-                <div>
-                    <v-row>
-                        <v-col cols="2" md="2">
-                            <v-text-field clearable dense outlined type="text" :label="'Id'" readonly v-model="form.EspecialidadCE.IdProductoConsulta"
+
+                        <v-col cols="4" sm="3" md="2">
+                            <v-text-field clearable dense outlined type="text" :label="'ID'" readonly v-model="form.EspecialidadCE.IdProductoConsulta"
                                 hide-details="auto" :error="form.errors.has('EspecialidadCE.IdProductoConsulta')"
                                 @input="handleIdProducto('C')"
                                 :error-messages="form.errors.get('EspecialidadCE.IdProductoConsulta')"></v-text-field>
                         </v-col>
-                        <v-col cols="2" md="2">
+                        <v-col cols="6" sm="7" md="3">
                             <v-text-field dense outlined type="text" :label="'Codigo'" readonly v-model="form.EspecialidadCE.CodigoProductoConsulta"
-                                hide-details="auto" :error="form.errors.has('EspecialidadCE.CodigoProductoConsulta')"
+                                hide-details="auto" :error="form.errors.has('EspecialidadCE.CodigoProductoConsulta')" clearable
                                 :error-messages="form.errors.get('EspecialidadCE.CodigoProductoConsulta')"></v-text-field>
                         </v-col>
-                        <v-col cols="2" md="2">
-                            <v-btn color="primary"  @click="$refs.ProductoForm.open('C')">
+                        <v-col cols="2" sm="2" md="1">
+                            <v-btn fab x-small color="primary" @click="$refs.ProductoForm.open('C')">
                                 <v-icon>mdi-plus</v-icon>
-                            
+
                             </v-btn>
                         </v-col>
-                        <v-col cols="6" md="6">
+                        <v-col cols="12" sm="12" md="6">
                             <v-text-field dense outlined type="text" :label="'Producto Consulta'" readonly v-model="form.EspecialidadCE.NombreProductoConsulta"
-                                hide-details="auto" :error="form.errors.has('EspecialidadCE.NombreProductoConsulta')"
+                                hide-details="auto" :error="form.errors.has('EspecialidadCE.NombreProductoConsulta')" clearable
                                 :error-messages="form.errors.get('EspecialidadCE.NombreProductoConsulta')"></v-text-field>
                         </v-col>
-                    </v-row>
-                    <v-row>
-                        <v-col cols="2" md="2">
-                            <v-text-field clearable dense outlined type="text" :label="'Id'" readonly v-model="form.EspecialidadCE.IdProductoInterconsulta"
+
+                        <v-col cols="4" sm="3" md="2">
+                            <v-text-field clearable dense outlined type="text" :label="'ID'" readonly v-model="form.EspecialidadCE.IdProductoInterconsulta"
                                 hide-details="auto" :error="form.errors.has('EspecialidadCE.IdProductoInterconsulta')"
                                 @input="handleIdProducto('I')"
                                 :error-messages="form.errors.get('EspecialidadCE.IdProductoInterconsulta')"></v-text-field>
                         </v-col>
-                        <v-col cols="2" md="2">
+                        <v-col cols="6" sm="7" md="3">
                             <v-text-field dense outlined type="text" :label="'Codigo'" readonly v-model="form.EspecialidadCE.CodigoProductoInterconsulta"
-                                hide-details="auto" :error="form.errors.has('EspecialidadCE.CodigoProductoInterconsulta')"
+                                hide-details="auto" :error="form.errors.has('EspecialidadCE.CodigoProductoInterconsulta')" clearable
                                 :error-messages="form.errors.get('EspecialidadCE.CodigoProductoInterconsulta')"></v-text-field>
                         </v-col>
-                        <v-col cols="2" md="2">
-                            <v-btn color="primary" @click="$refs.ProductoForm.open('I')">
+                        <v-col cols="2" sm="2" md="1">
+                            <v-btn fab x-small color="primary" @click="$refs.ProductoForm.open('I')">
                                 <v-icon>mdi-plus</v-icon>
                             </v-btn>
                         </v-col>
-                        <v-col cols="6" md="6">
+                        <v-col cols="12" sm="12" md="6">
                             <v-text-field dense outlined type="text" :label="'Producto Interconsulta'" readonly v-model="form.EspecialidadCE.NombreProductoInterconsulta"
-                                hide-details="auto" :error="form.errors.has('EspecialidadCE.NombreProductoInterconsulta')"
+                                hide-details="auto" :error="form.errors.has('EspecialidadCE.NombreProductoInterconsulta')" clearable
                                 :error-messages="form.errors.get('EspecialidadCE.NombreProductoInterconsulta')"></v-text-field>
                         </v-col>
-                    </v-row>
-                
-                </div>
-                
-
-
-
+                </v-row>
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
                 <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
-                    :disabled="loadingForm">Guardar</v-btn>
+                    :disabled="loadingForm">Crear</v-btn>
                 <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
                     :disabled="loadingForm">Actualizar</v-btn>
                 <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
@@ -156,10 +136,10 @@
             </v-card-actions>
         </v-card>
         <ProductoForm ref="ProductoForm" @click:select="selectProducto" />
-    </v-dialog>   
-    
+    </v-dialog>
 
-</template>  
+
+</template>
 <script>
 import ProductoForm from './ProductoForm.vue';
 
@@ -167,11 +147,11 @@ export default {
     components:{
         ProductoForm,
     },
-   
+
     data() {
         return {
-            icon: "mdi-clipboard-check",
-            title: "Gestión - Servicios",
+            icon: "mdi-store-cog-outline",
+            title: "Servicios",
             dialog: false,
             saving: false,
             loading: false,
@@ -198,7 +178,7 @@ export default {
                     NombreProductoConsulta: null,
                     NombreProductoInterconsulta: null,
                 },
-               
+
 
             }),
             meta: {
@@ -253,7 +233,7 @@ export default {
                     const especialidadCE = { ...this.form.EspecialidadCE }
                     this.form.fill(itemTemp);
                     if(itemTemp.EspecialidadCE == null) this.form.EspecialidadCE = especialidadCE
-                    //this.getData();           
+                    //this.getData();
                 } catch (error) {
                     console.log(error);
                     this.toast('error', 'No se pudo recuperar la informacion de turnos.')
@@ -263,7 +243,7 @@ export default {
             }
         },
 
-        seleccionaProcedimiento(){            
+        seleccionaProcedimiento(){
             if (this.$refs.ProductoForm) {
                 this.$refs.ProductoForm.open({
                     action:"select",
@@ -271,9 +251,9 @@ export default {
                 } else {
                 console.error("ProductoForm no está definido en $refs");
                 }
-                            
+
         },
-        
+
         selectProducto(tipo, item){
 
             if (tipo == 'C') {
@@ -384,7 +364,7 @@ export default {
     },
 };
 </script>
-  
+
 <style scoped>
     .custom-checkbox >>> .v-label {
         margin-bottom: 0 !important;

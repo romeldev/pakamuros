@@ -11,8 +11,6 @@ use Modules\Common\Http\Resources\TipoComprobanteResource;
 
 class TipoComprobanteController extends Controller
 {
-
-
     public function index(Request $request)
     {
         $data = TipoComprobante::query()

@@ -8,7 +8,7 @@ export default {
             icon: "mdi-loupe",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Diagnosticos",
+            title: "Diagnósticos",
             to: { name: "general.diagnosticos" },
             clave: "Diagnosticos",
         },
@@ -37,7 +37,7 @@ export default {
             icon: "mdi-table",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Parametros",
+            title: "Parámetros",
             to: { name: "general.parametros" },
             clave: "Parametros",
         },
@@ -45,7 +45,7 @@ export default {
             icon: "mdi-shopping",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Ups Hospital",
+            title: "UPS Hospital",
             to: { name: "common.ups" },
             clave: "Especialidades",
         },
@@ -129,7 +129,7 @@ export default {
             icon: "mdi-table",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Catalogo de Profesiones",
+            title: "Catálogo de Profesiones",
             to: { name: "general.catalogo-profesiones" },
             clave:"CatalogoProfesiones",
         },
@@ -137,7 +137,7 @@ export default {
             icon: "mdi-sitemap",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Catalogo de Especialidades",
+            title: "Catálogo de Especialidades",
             to: { name: "general.catalogo-especialidades" },
             clave:"CatalogoEspecialidades",
         },
@@ -150,7 +150,7 @@ export default {
             clave:"TiposEmpleado",
         },
         {
-            icon: "mdi-monitor",
+            icon: "mdi-database-arrow-right",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Transacciones DB",
@@ -167,7 +167,7 @@ export default {
         },
         {
             icon: "mdi-account-tie",
-            title: "Condicion de Trabajo",
+            title: "Condición de Trabajo",
             to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
@@ -200,13 +200,13 @@ export default {
         },
         {
             icon: "mdi-codepen",
-            title: "Caja Caja",
+            title: "Caja Ajustes",
             to: { name: "common.cajacaja" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
         {
             icon: "mdi-note-text",
-            title: "Caja de N° de Documento",
+            title: "Caja N° de Documento",
             to: { name: "common.numerodocumento" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },

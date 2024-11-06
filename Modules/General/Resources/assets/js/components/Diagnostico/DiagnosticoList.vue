@@ -1,9 +1,9 @@
 <template>
-    <v-card outlined>
-        <v-card-title class="d-flex py-2">
+    <v-card class="elevation-0">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
+            <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('Diagnosticos', 'Agregar')"
             >
@@ -11,76 +11,97 @@
             </v-btn>
 
             <v-spacer></v-spacer>
-            <v-text-field dense rounded outlined
-                placeholder="Buscar CIE10, descripcion"
-                v-model="form.BuscarTexto"
-                hide-details="auto"
-                @keyup.enter="getData()"
-            ></v-text-field>
+
 
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-filtering
-                disable-pagination
-                disable-sort
-                hide-default-footer
-                :loading="loading"
-            >
-                <template v-slot:[`item.FechaInicioVigencia`]="{ item }" >
-                    {{ item.FechaInicioVigencia? $moment(item.FechaInicioVigencia).format('DD/MM/YYYY'): null }}
-                </template>
-                <template v-slot:[`item.EsActivo`]="{ item }" >
-                    <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
-                    <v-icon small color="error" v-else>mdi-check</v-icon>
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                                v-if="$canItem('Diagnosticos', 'Consultar') || $canItem('Diagnosticos', 'Modificar') || $canItem('Diagnosticos', 'Eliminar')"
-                            >
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="10" md="4" sm="6">
+                    <v-text-field dense outlined clearable
+                        label="CIE10 | Descripción"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="2" md="2" sm="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12" class="mb-2">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        disable-filtering
+                        disable-pagination
+                        disable-sort
+                        hide-default-footer
+                        :loading="loading"
+                        class="elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.FechaInicioVigencia`]="{ item }" >
+                            {{ item.FechaInicioVigencia? $moment(item.FechaInicioVigencia).format('DD/MM/YYYY'): null }}
                         </template>
-                        <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Diagnosticos', 'Consultar')">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Diagnosticos', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Diagnosticos', 'Eliminar')">
-                                <v-list-item-title>Eliminar</v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
-                </template>
-            </v-data-table>
+                        <template v-slot:[`item.EsActivo`]="{ item }" >
+                            <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
+                            <v-icon small color="error" v-else>mdi-check</v-icon>
+                        </template>
+
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                        v-if="$canItem('Diagnosticos', 'Consultar') || $canItem('Diagnosticos', 'Modificar') || $canItem('Diagnosticos', 'Eliminar')"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list class="py-0" dense>
+                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Diagnosticos', 'Consultar')">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Diagnosticos', 'Modificar')">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Diagnosticos', 'Eliminar')">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
+
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 
@@ -94,12 +115,12 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'CIE10', value: 'CodigoCIE10', width: 80 },
-                { text: 'DESCRIPCIÓN', value: 'Descripcion' },
-                { text: 'HABILITADO', value: 'EsActivo', width: 120, align: 'center' },
-                { text: 'COD.SIS', value: 'CodigoSis', width: 80, align: 'center' },
-                { text: 'F.VIGENCIA', value: 'FechaInicioVigencia', width: 120, align: 'center' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'CIE10', value: 'CodigoCIE10', width: 80, align: 'center' },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Habilitado', value: 'EsActivo', width: 120, align: 'center' },
+                { text: 'Código SIS', value: 'CodigoSis', width: 120, align: 'center' },
+                { text: 'F. Vigencia', value: 'FechaInicioVigencia', width: 120, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
 

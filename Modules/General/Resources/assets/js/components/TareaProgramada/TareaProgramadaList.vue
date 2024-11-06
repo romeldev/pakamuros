@@ -22,7 +22,7 @@ export default {
 
     data: () => ({
         title: "TAREAS PROGRAMADAS",
-        icon: "img-comando",
+        icon: "mdi-code-not-equal-variant",
         apiUrl: "/general/tareas-programadas",
         form: new Form({
             hc: null,
@@ -30,12 +30,12 @@ export default {
             fechaFin: Moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: "Tarea", sortable: false, value: "Class", width: "10rem" },
-            { text: "Dia Ejecucion", sortable: false, value: "DiaEjecucionTexto", width: "10rem" },
-            { text: "Hora Ejecucion", sortable: false, value: "TiempoEjecucion", width: "10rem" },
-            { text: "Ultima Ejecucion", sortable: false, value: "UltimaEjecucion", width: "10rem" },
-            { text: "Mensaje", sortable: false, value: "Output", },
-            { text: "", sortable: false, value: "actions", width: "2rem", },
+            { text: "Tarea", sortable: false, value: "Class", width: "10rem", align: 'center' },
+            { text: "Dia Ejecución", sortable: false, value: "DiaEjecucionTexto", width: "10rem", align: 'center' },
+            { text: "Hora Ejecución", sortable: false, value: "TiempoEjecucion", width: "10rem", align: 'center' },
+            { text: "Ultima Ejecución", sortable: false, value: "UltimaEjecucion", width: "10rem", align: 'center' },
+            { text: "Mensaje", sortable: false, value: "Output", align: 'center' },
+            { text: "Acciones", sortable: false, value: "actions", width: "2rem", align: 'center' },
         ]
     }),
     mounted() {

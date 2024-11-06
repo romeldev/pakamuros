@@ -1,28 +1,33 @@
 <template>
     <CDataForm dialogWidth="40rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
+        <template #title.prepend>
+            <span >
+                <v-icon left> {{ icon }} </v-icon> {{ title }}
+            </span>
+        </template>
         <template v-slot:body>
             <v-row>
                 <v-col cols="12">
-                    <v-select dense hide-details="auto" label="TAREA PROGRAMADA*" v-model="form.Class" item-text="name"
-                        item-value="Class" :items="meta['commands']" :error-messages="form.errors.get('Class')"
+                    <v-select dense hide-details="auto" label="Tarea Programada" v-model="form.Class" item-text="name"
+                        item-value="Class" :items="meta['commands']" :error-messages="form.errors.get('Class')" clearable
                         :clearable="!readonly" :readonly="readonly" outlined>
                     </v-select>
                 </v-col>
                 <v-col cols="12" md="6">
-                    <v-select dense hide-details="auto" label="Dia Ejecucion" v-model="form.DiaEjecucion"
+                    <v-select dense hide-details="auto" label="Dia Ejecucion" v-model="form.DiaEjecucion" clearable
                         type="date" :items="meta['days']"  :error-messages="form.errors.get('DiaEjecucion')" :clearable="!readonly"
                         :readonly="readonly" outlined>
                     </v-select>
                 </v-col>
                 <v-col cols="12" md="6">
                     <v-text-field dense hide-details="auto" label="Hora Ejecucion*" v-model="form.TiempoEjecucion"
-                        type="time" :error-messages="form.errors.get('TiempoEjecucion')" :clearable="!readonly"
+                        type="time" :error-messages="form.errors.get('TiempoEjecucion')" :clearable="!readonly" clearable
                         :readonly="readonly" outlined>
                     </v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense hide-details="auto" label="Mensaje" v-model="form.Output" rows="3"
+                    <v-textarea dense hide-details="auto" label="Mensaje" v-model="form.Output" rows="3" clearable
                         :error-messages="form.errors.get('Output')" :readonly="readonly" outlined>
                     </v-textarea>
                 </v-col>
@@ -37,6 +42,7 @@ export default {
     data: () => ({
         title: "TAREA PROGRAMADA",
         dialog: false,
+        icon: "mdi-code-not-equal-variant",
         action: "create",
         apiUrl: "/general/tareas-programadas",
         srv_id: null,

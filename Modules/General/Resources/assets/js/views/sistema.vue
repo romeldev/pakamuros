@@ -1,46 +1,55 @@
 <template>
-    <v-row class="pa-3">
-        <v-col cols="12" sm="6">
-            <General :data-form="form.General" @update="updateGeneral"/>
-        </v-col>
-        <v-col cols="12" sm="6">
-            <Logos :data-form="form.Logos" @update="updateLogos"/>
-        </v-col>
-        <v-col cols="12" sm="3">
-            <Reniec :data-form="form.Reniec" @update="updateReniec"/>
-        </v-col>
-        <v-col cols="12" sm="3">
-            <ConsultaSis :data-form="form.ConsultaSis" @update="updateConsultaSis"/>
-        </v-col>
-        <v-col cols="12" sm="6">
-            <Facturacion :data-form="form.Facturacion" @update="updateFacturacion"/>
-        </v-col>
-        <v-col cols="12" sm="6">
-            <Soasis :data-form="form.Soasis" @update="updateSoasis"/>
-            <Refcon :data-form="form.Refcon" @update="updateRefcon" class="mt-3"/>
-        </v-col>
-        <v-col cols="12" sm="6">
-            <Parametros />
-        </v-col>
-        <v-col cols="12" sm="6">
-            <PkCenter :data-form="form.PkCenter"  @update="updatePkCenter" />
-        </v-col>
-        <v-col cols="12" sm="6">
-            <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
-        </v-col>
-        <v-col cols="12" sm="6">
-            <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
-        </v-col>
-        <v-col cols="12" sm="6">
-            <Diabetes :data-form="form.Diabetes"  @update="updateDiabetes" />
-        </v-col>
-        <v-col cols="12" sm="6">
-            <Migraciones :data-form="form.Migraciones"  @update="updateMigraciones" />
-        </v-col>
-        <v-col cols="12" sm="6">
-            <DevTools />
-        </v-col>
-    </v-row>
+    <v-card outlined>
+        <v-card-title>
+            <v-icon left>{{ icon }}</v-icon>
+            <b class="mt-1">{{ title }}</b>
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
+            <v-row >
+                <v-col cols="12" sm="12" md="6">
+                    <General :data-form="form.General" @update="updateGeneral"/>
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <Logos :data-form="form.Logos" @update="updateLogos"/>
+                </v-col>
+                <v-col cols="12" sm="6" md="3">
+                    <Reniec :data-form="form.Reniec" @update="updateReniec"/>
+                </v-col>
+                <v-col cols="12" sm="6" md="3">
+                    <ConsultaSis :data-form="form.ConsultaSis" @update="updateConsultaSis"/>
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <Facturacion :data-form="form.Facturacion" @update="updateFacturacion"/>
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <Soasis :data-form="form.Soasis" @update="updateSoasis"/>
+                    <Refcon :data-form="form.Refcon" @update="updateRefcon" class="mt-3"/>
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <Parametros />
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <PkCenter :data-form="form.PkCenter"  @update="updatePkCenter" />
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <Diabetes :data-form="form.Diabetes"  @update="updateDiabetes" />
+                </v-col>
+                <v-col cols="12" sm="12"  md="6">
+                    <Migraciones :data-form="form.Migraciones"  @update="updateMigraciones" />
+                </v-col>
+                <v-col cols="12" sm="12" md="6">
+                    <DevTools />
+                </v-col>
+            </v-row>
+        </v-card-text>
+    </v-card>
 </template>
 
 <script>
@@ -81,6 +90,8 @@ export default {
 
     data() {
         return {
+            icon: 'mdi-monitor',
+            title: 'Sistema',
             form: new Form({
                 General: {},
                 Reniec: {},

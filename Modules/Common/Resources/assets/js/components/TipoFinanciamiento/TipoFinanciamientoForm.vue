@@ -3,62 +3,59 @@
     v-model="dialog"
     width="700"
     scrollable
-    persistent    
+    persistent
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
-      <v-card-title>
-        <v-icon left v-if="icon">{{ icon }}</v-icon>
-        {{ title }}
-
-        <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
-          <v-icon>mdi-close</v-icon>
-        </v-btn>
-      </v-card-title>
-      <v-card-text class="pt-3" ref="form">        
-        
-          <v-col cols="12" class="pa-0 py-1">
+        <v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3" ref="form">
             <v-card outlined>
               <!--v-card-subtitle>DATOS</v-card-subtitle-->
               <v-card-text>
                 <v-row>
-                  <v-col class="d-flex" cols="12" md="3">        
+                  <v-col cols="4" sm="3" md="3">
                     <v-text-field
                       v-model="form.IdTipoFinanciamiento"
                       type="number"
-                      label="ID"
+                      label="ID" clearable
                       hide-details="auto"
                       :error="form.errors.has('IdTipoFinanciamiento')"
                       :error-messages="form.errors.get('IdTipoFinanciamiento')"
                       dense
                       :readonly="action !='create'"
-                      outlined 
+                      outlined
                     >
                     </v-text-field>
                   </v-col>
-                  <v-col class="d-flex" cols="12" md="9">        
+                  <v-col cols="8" sm="9" md="9">
                     <v-text-field
                       v-model="form.Descripcion"
-                      label="Descripción"
+                      label="Descripción" clearable
                       :error="form.errors.has('Descripcion')"
                       :error-messages="form.errors.get('Descripcion')"
                       hide-details="auto"
                       dense
-                      outlined 
+                      outlined
                       :readonly="readonly"
                     >
                     </v-text-field>
                   </v-col>
                 </v-row>
                 <v-row>
-                  <v-col class="d-flex" cols="12" md="12">        
+                  <v-col cols="12" sm="12" md="12">
                     <v-select dense outlined
                       clearable
                       :items="meta.generaPago"
                       type="search"
                       label="Estado cuenta"
-                      placeholder="Estado cuenta"
                       v-model="form.GeneraPago"
                       hide-details
                       :disabled="readonly"
@@ -67,52 +64,49 @@
                       append-icon="mdi-information"
                     ></v-select>
                   </v-col>
-                  <v-col class="d-flex py-0" cols="12" md="6">        
-                    <v-checkbox
+                  <v-col cols="12" sm="6" md="6">
+                    <v-checkbox dense hide-details
                       :disabled="readonly"
                       v-model="form.esOficina"
-                      label="Es Oficina del Hospital?"
+                      label="¿Es Oficina del Hospital?"
                     ></v-checkbox>
                   </v-col>
-                  <v-col class="d-flex pa-0" cols="12" md="6">        
-                    <v-checkbox
+                  <v-col cols="12" sm="6" md="6">
+                    <v-checkbox dense hide-details
                       v-model="form.SeIngresPrecios"
                       :disabled="readonly"
-                      label=" Se ingresa Precios (Tarifario?)"
+                      label="¿Se ingresa Precios (Tarifario)?"
                     ></v-checkbox>
                   </v-col>
                 </v-row>
               </v-card-text>
             </v-card>
-          </v-col>
-          <v-col cols="12" class="px-0 py-1">
-            <v-card outlined>
+            <v-card outlined class="mt-3">
               <v-card-subtitle class="d-flex py-2">DATOS PARA FARMACIA</v-card-subtitle>
               <v-divider class="my-0"></v-divider>
               <v-card-text>
                 <v-row>
-                  <v-col class="d-flex py-1" cols="12" md="6">        
-                    <v-checkbox
+                  <v-col cols="12" sm="12" md="6"     >
+                    <v-checkbox dense hide-details
                       :disabled="readonly"
                       v-model="form.esFuenteFinanciamiento"
-                      label="Tiene Fuente Financiamiento (IAFA)?"
+                      label="¿Tiene Fuente Financiamiento (IAFA)?"
                     ></v-checkbox>
                   </v-col>
-                  <v-col class="d-flex py-1" cols="12" md="6">        
-                    <v-checkbox
+                  <v-col cols="12" sm="12" md="6" >
+                    <v-checkbox dense hide-details
                       :disabled="readonly"
                       v-model="form.EsFarmacia"
-                      label="Es una Forma Pago (Igual que SISMEDV2)?"
+                      label="¿Es una Forma Pago (Igual que SISMEDV2)?"
                     ></v-checkbox>
                   </v-col>
-                  <v-col class="d-flex" cols="12" md="12">        
+                  <v-col cols="12" sm="5" md="5">
                     <v-select dense outlined
                       :disabled="readonly"
                       clearable
                       :items="meta.tipoConcepto"
                       type="search"
                       label="Tipo Concepto"
-                      placeholder="Tipo Concepto"
                       v-model="form.idTipoConcepto"
                       :error="form.errors.has('idTipoConcepto')"
                       :error-messages="form.errors.get('idTipoConcepto')"
@@ -120,73 +114,68 @@
                       :readonly="readonly"
                     ></v-select>
                   </v-col>
-                  
-                </v-row>
-                <v-row class="pt-2">
-                  <v-col class="d-flex pb-0" cols="12" md="12">        
-                    <v-checkbox class="mb-0"
+                  <v-col cols="12" sm="7" md="7">
+                    <v-checkbox class="mb-0" dense hide-details
                       :disabled="readonly"
                       v-model="form.SeImprimeComprobante"
                       label="Se imprime Comprobante (Fisicamente)?"
                     ></v-checkbox>
                   </v-col>
-                  <v-col class="d-flex pt-0" cols="12" md="12">        
+                  <v-col cols="12" sm="5" md="5">
                     <v-select dense outlined
                       :disabled="readonly"
                       clearable
                       :items="meta.tipoComprobante"
                       type="search"
                       label="Tipo Comprobante"
-                      placeholder="Tipo Comprobante"
                       v-model="form.idCajaTiposComprobante"
                       hide-details
                     ></v-select>
                   </v-col>
-                </v-row>
-                <v-row>
-                  <v-col class="d-flex py-1" cols="12" md="6">        
-                    <v-checkbox @click="usaVentas()"
-                      :disabled="readonly"
+
+                  <v-col cols="12" sm="7" md="7">
+                    <v-checkbox @click="usaVentas()" dense
+                      :disabled="readonly" hide-details
                       v-model="form.esSalida"
                       label="Se usa la opción VENTAS?"
                     ></v-checkbox>
                   </v-col>
-                </v-row>
-                
-                TIPOS VENTAS
-                <v-divider class="my-0"></v-divider>
 
-                <v-row>
-                <v-radio-group v-model="form.tipoVenta" row>
-                  <v-col class="d-flex py-1" cols="12" md="4">
-                    <v-radio
-                      :disabled="readonly"
-                      value="D"
-                      label="Venta Directa (con IAFA)"
-                      >
-                    </v-radio>
-                  </v-col>
-                  <v-col class="d-flex py-1" cols="12" md="4">
-                    <v-radio
-                      :disabled="readonly"
-                      value="N"
-                      label="Venta Directa (sin IAFA)"
-                      >
-                    </v-radio>
-                  </v-col>
-                  <v-col class="d-flex py-1" cols="12" md="4">
-                    <v-radio
-                      value="P"
-                      label="Pre Venta"
-                      :disabled="readonly"
-                      >
-                    </v-radio>
-                  </v-col>
-              </v-radio-group>                              
-              </v-row>
+                    <v-col>
+                        <v-card outlined class="pa-2">
+                            TIPOS VENTAS
+                            <v-divider class="my-0"></v-divider>
+                            <v-radio-group v-model="form.tipoVenta" row>
+                                <v-col cols="12" sm="6" md="4">
+                                    <v-radio
+                                    :disabled="readonly"
+                                    value="D"
+                                    label="Venta Directa (con IAFA)"
+                                    >
+                                    </v-radio>
+                                </v-col>
+                                <v-col cols="12" sm="6" md="4">
+                                    <v-radio
+                                    :disabled="readonly"
+                                    value="N"
+                                    label="Venta Directa (sin IAFA)"
+                                    >
+                                    </v-radio>
+                                </v-col>
+                                <v-col cols="12" sm="6" md="4">
+                                    <v-radio
+                                    value="P"
+                                    label="Pre Venta"
+                                    :disabled="readonly"
+                                    >
+                                    </v-radio>
+                                </v-col>
+                            </v-radio-group>
+                        </v-card>
+                    </v-col>
+                </v-row>
               </v-card-text>
             </v-card>
-          </v-col>
 
       </v-card-text>
       <v-card-actions>
@@ -197,7 +186,7 @@
           v-if="action == 'create'"
           :loading="saving"
           :disabled="loadingForm"
-          >Guardar</v-btn
+          >Crear</v-btn
         >
         <v-btn
           color="success"
@@ -226,12 +215,12 @@ export default {
   data() {
     return {
       apiResource: '/common/producto-plan',
-      icon: "mdi-clipboard-check",
-      title: "Registro - Producto / Plan",
+      icon: "mdi-package",
+      title: "Producto / Plan",
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,   
+      loadingForm: false,
 
       form: new Form({
         IdTipoFinanciamiento: null,
@@ -245,10 +234,10 @@ export default {
         SeImprimeComprobante: null,
         esFuenteFinanciamiento: null,
         GeneraPago: null,
-        idTipoConcepto: null,        
+        idTipoConcepto: null,
       }),
       meta: {
-        GeneraPago: [],       
+        GeneraPago: [],
         tipoVenta:[],
         tipoConcepto:[],
         tipoComprobante: [],
@@ -267,7 +256,7 @@ export default {
         return this.action == "edit" ? false : true;
       }
     },
-    
+
   },
   methods: {
     async open({ action = "create", item = null }) {
@@ -275,10 +264,10 @@ export default {
       this.form.reset();
       this.dialog = true;
       this.action = action;
-      
+
       if(!this.loadedMeta) this.getMeta()
       if(action!='create'){
-          try{                    
+          try{
               this.loading=true;
               const itemTemp=  JSON.parse(JSON.stringify(item));
               this.form.fill(itemTemp);
@@ -290,7 +279,7 @@ export default {
       }
     },
     usaVentas(){
-      this.form.tipoVenta = this.form.esSalida  ??  false; 
+      this.form.tipoVenta = this.form.esSalida  ??  false;
     },
     close() {
       this.form.clear();
@@ -298,11 +287,11 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
-      
-    }, 
+
+    },
     mounted() {
       this.getMeta();
-    }, 
+    },
 
     async onSubmit() {
       try {
@@ -350,7 +339,7 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
-        },   
+        },
     async getMeta() {
       try {
         this.loadingMeta = true;

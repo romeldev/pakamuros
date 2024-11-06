@@ -2,13 +2,14 @@
     <v-dialog v-model="showModal" persistent max-width="50rem">
         <v-card>
             <v-card-title>
-                <h6>BUSCAR BIEN EN CATALOGO SIGA</h6>
+                <v-icon left>mdi-magnify</v-icon>BIEN EN CATÁLOGO SIGA
                 <v-spacer></v-spacer>
-                <v-btn @click="close()" icon class="error--text">
+                <v-btn @click="close()" dark fab x-small color="error">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pb-0">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12" md="6">
                         <v-autocomplete outlined dense hide-details clearable label="GRUPO BIEN" :loading="form.busy"
@@ -32,18 +33,18 @@
                             v-on:keyup.enter="getRecords()" v-model="form.Codigo">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12">
+                    <v-col cols="10" sm="10" md="10">
                         <v-text-field outlined dense hide-details clearable label="NOMBRE DEL BIEN" :loading="form.busy"
                             v-on:keyup.enter="getRecords()" v-model="form.Nombre">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" class="py-1 px-1 text-center">
-                        <v-btn block color="primary" @click="getRecords()" outlined :loading="form.busy">BUSCAR</v-btn>
+                    <v-col cols="2" sm="2" md="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getRecords()" :loading="form.busy"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="12">
-                        <v-data-table :headers="headers" :items="records" :loading="form.busy" dense
+                        <v-data-table :headers="headers" :items="records" :loading="form.busy" dense disable-sort
                             loading-text="Consultando items..." class="elevation-1" disable-pagination
                             :hide-default-footer="true">
                             <template v-slot:item.codigo="{ item }">
@@ -97,10 +98,10 @@ export default {
         entriesFamilias: [],
         entriesItems: [],
         headers: [
-            { text: "CODIGO", value: "Codigo", sortable: "false" },
-            { text: "NOMBRE ITEM", value: "Nombre", sortable: "false" },
-            { text: "UNI. MEDID.", value: "UnidadMedidaText" },
-            { text: "", value: "actions", sortable: false },
+            { text: "Código Bien", value: "Codigo", sortable: "false", align: 'center' },
+            { text: "Nombre Bien", value: "Nombre", sortable: "false" },
+            { text: "U. de Medida", value: "UnidadMedidaText", align: 'center' },
+            { text: "Acciones", value: "actions", sortable: false, align: 'center' },
         ],
         footerProps: {
             "disable-items-per-page": true,
