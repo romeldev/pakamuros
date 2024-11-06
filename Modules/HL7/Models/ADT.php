@@ -18,7 +18,9 @@ class ADT extends Hl7Message
     public static function build($idPaciente, $idCuenta = null, $event = 'A01',  bool $regenerar = true): Hl7Message
     {
         $address = Parametro::findKey('Novarad.ADTHost');
-        $adt = ADT::where('IdCuenta', $idCuenta)->Activo()->first();
+        $query = ADT::where('IdPaciente', $idPaciente)->Activo();
+        if ($idCuenta) $query->where('IdCuenta', $idCuenta);
+        $adt = $query->first();
         if ($adt && !$regenerar) return $adt;
         if ($adt && $regenerar) {
             $adt->Estado = false;
