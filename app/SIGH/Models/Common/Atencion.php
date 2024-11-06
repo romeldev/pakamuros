@@ -930,6 +930,7 @@ class Atencion extends ModelSIGH
 
     public function getFechaHoraIngresoAttribute()
     {
+        if ( !$this->FechaIngreso) return null;
         $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y') . ' ' . $this->HoraIngreso);
         return $fechaHora;
     }

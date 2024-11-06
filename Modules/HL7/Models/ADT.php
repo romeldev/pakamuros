@@ -8,8 +8,14 @@ use Modules\Common\Models\Parametro;
 
 class ADT extends Hl7Message
 {
+    const ADMITIR = 'A01';
+    const REGISTRAR = 'A04';
+    const PRE_ADMITIR = 'A05';
+    const ACTUALIZAR = 'A08';
+    const UNIR = 'A18';
+    const ACTUALIZAR_PERSONA = 'A31';
 
-    public static function build($idPaciente, $idCuenta = null, $event = 'A01',  bool $regenerar = false): Hl7Message
+    public static function build($idPaciente, $idCuenta = null, $event = 'A01',  bool $regenerar = true): Hl7Message
     {
         $address = Parametro::findKey('Novarad.ADTHost');
         $adt = ADT::where('IdCuenta', $idCuenta)->Activo()->first();
@@ -27,8 +33,10 @@ class ADT extends Hl7Message
             'IdPaciente' => $idPaciente,
             'IdCuenta' => $idCuenta
         ]);
-        $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
-        if (!$ate)  throw new \Exception("Atención no encontrada");
+        if ($idCuenta) {
+            $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
+            if (!$ate)  throw new \Exception("Atención no encontrada");
+        }
 
         // INIT HL7 MESSAGE
         $conf['SEGMENT_SEPARATOR'] = "\r";

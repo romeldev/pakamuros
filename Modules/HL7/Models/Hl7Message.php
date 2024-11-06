@@ -204,7 +204,7 @@ class Hl7Message extends ModelBase
         $pv1->setField(2, $data['Tipo']); // TIPO I = INGRESO, O = EGRESO
         $pv1->setField(7, str_replace(' ', '^', $data['Doctor'])); // NOMBRE DEL DOCTOR
         $pv1->setField(19, $data['NumeroVisita']); // NUMERO DE VISITA
-        $pv1->setField(44, Carbon::parse($data['FechaHoraIngreso'])->format('YmdHis')); // FECHA Y HORA DE INGRESO
+        $pv1->setField(44, optional(Carbon::parse($data['FechaHoraIngreso']))->format('YmdHis')); // FECHA Y HORA DE INGRESO
         return $pv1;
     }
 
