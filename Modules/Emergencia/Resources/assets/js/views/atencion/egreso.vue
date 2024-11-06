@@ -49,7 +49,7 @@
                 </v-col>
 
                  <!-- Alerta responsable ultima evolucion diferente del responsable actual -->
-                 <v-col cols="12" v-if="form.IdMedico !== $user().IdMedico && form.TieneAlta===false">
+                 <v-col cols="12" v-if="!registraAlta && form.TieneAlta===false">
                     <v-alert dense
                         outlined
                         type="error"
@@ -75,7 +75,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdDestino')"
                         :error-messages="form.errors.get('IdDestino')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                         :loading="loadingMeta"
                     ></v-select>
                 </v-col>
@@ -88,7 +88,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdTipo')"
                         :error-messages="form.errors.get('IdTipo')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-select>
                 </v-col>
                 <!-- IdCondicion -->
@@ -100,7 +100,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdCondicion')"
                         :error-messages="form.errors.get('IdCondicion')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-select>
                 </v-col>
                 <!-- NroActaDef -->
@@ -111,7 +111,7 @@
                         hide-details="auto"
                         :error="form.errors.has('NroActaDef')"
                         :error-messages="form.errors.get('NroActaDef')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-text-field>
                 </v-col>
                 <!-- Enfermedad -->
@@ -122,7 +122,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Enfermedad')"
                         :error-messages="form.errors.get('Enfermedad')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
                 <!-- Procedimientos -->
@@ -133,7 +133,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Procedimientos')"
                         :error-messages="form.errors.get('Procedimientos')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
                 <!-- Tratamientos -->
@@ -144,7 +144,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Tratamientos')"
                         :error-messages="form.errors.get('Tratamientos')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
                 <!-- Pronostico -->
@@ -155,7 +155,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Pronostico')"
                         :error-messages="form.errors.get('Pronostico')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
                 <!-- Recomendaciones -->
@@ -166,27 +166,27 @@
                         hide-details="auto"
                         :error="form.errors.has('Recomendaciones')"
                         :error-messages="form.errors.get('Recomendaciones')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
-            <v-btn v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()" :disabled="recibidoHospi">
+            <v-btn v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()" :disabled="trasladoHospi">
                 <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
                 PAPELETA
             </v-btn>
-            <v-btn v-if="ateEmTieneAlta" outlined color="orange" @click="generateEpicrisis()">
+            <v-btn v-if="ateEmTieneAlta" outlined color="orange" @click="generateEpicrisis()" :disabled="trasladoHospi">
                 <v-icon left>mdi-file-replace-outline</v-icon>
                 EPICRISIS
             </v-btn>
-            <v-btn v-if="ateEmTieneAlta" outlined color="info" @click="generateInformeAlta()">
+            <v-btn v-if="ateEmTieneAlta" outlined color="info" @click="generateInformeAlta()" :disabled="trasladoHospi">
                 <v-icon left>mdi-file-document-outline</v-icon>
                 INFORME
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly">{{ btn }}</v-btn>
-            <v-btn class="error" :loading="saving" @click="onDelete()" v-else>{{ btn }}</v-btn>
+            <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly" :disabled="!registraAlta">{{ btn }}</v-btn>
+            <v-btn class="error" :loading="saving" @click="onDelete()" v-else :disabled="!registraAlta">{{ btn }}</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -265,7 +265,16 @@ export default {
          
         recibidoHospi(){
             return this.estanciasEmerH ? this.estanciasEmerH[0]?.Recibido : false
+        },
+
+        trasladoHospi(){
+            return this.form.IdTipo == 6
+        },
+
+        registraAlta(){
+            return this.form.IdMedico == this.$user().IdMedico
         }
+
     },
 
     watch: {
