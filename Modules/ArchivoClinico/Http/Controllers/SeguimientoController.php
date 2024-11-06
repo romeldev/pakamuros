@@ -11,7 +11,7 @@ use Modules\ArchivoClinico\Http\Resources\SeguimientoAtencionResource;
 use Modules\ArchivoClinico\Http\Resources\SeguimientoPacienteResource;
 
 class SeguimientoController extends Controller
-{
+{   
 
     public function listHistoriaClinica(Request $request){
 
@@ -28,7 +28,7 @@ class SeguimientoController extends Controller
                                 ->whereIn('IdTipoNumeracion',[1,2,3])
                                 ->first();
         $data['Paciente'] = $paciente ? SeguimientoPacienteResource::make($paciente) : null;
-
+        
         if($paciente){
             $atenciones = Atencion::with(['tipoServicio','servicioIngreso','atencionCe'])
                                 ->where('IdPaciente',$paciente->IdPaciente)
@@ -38,9 +38,9 @@ class SeguimientoController extends Controller
                                 ->get();
             $data['Atenciones'] = SeguimientoAtencionResource::collection($atenciones);
         }
-
+        
         return response()->json($data);
-
+        
     }
-
+    
 }

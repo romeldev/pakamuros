@@ -6,6 +6,7 @@ use App\Events\GenericEvent;
 use App\Services\Jasper;
 use App\Services\Procedure;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
@@ -233,5 +234,59 @@ class AdmisionController extends Controller
         $pdf->setOption('header-html', $viewHeader);
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function validarUnicoIngreso(Request $request){
+        if(!$request->IdPaciente){ // viene de emergencia ingreso
+            $paciente = Paciente::where('IdDocIdentidad',$request->IdDocIdentidad)
+                        ->where('NroDocumento', $request->NroDocumento)
+                        ->select('IdPaciente')
+                        ->first();
+            if(!$paciente) return response()->json(['exist'=> false, 'data' => null]);
+            $request['IdPaciente'] = $paciente->IdPaciente;
+            $request['IdTipoServicio'] = TipoServicio::CONSULTORIOS_EMERGENCIA;
+        }
+        $atencion = Atencion::with(['Cuenta'])
+                                ->where('IdPaciente', $request->IdPaciente)
+                                ->where('IdTipoServicio', $request->IdTipoServicio)
+                                ->whereDate('FechaIngreso', now()->format('Y-m-d'))
+                                ->orderBy('FechaIngreso', 'desc')
+                                ->select('IdAtencion','IdCuentaAtencion')
+                                ->first();
+        if($atencion) return response()->json(['exist'=> true, 'data' => $atencion]);
+        else return response()->json(['exist'=> false, 'data' => null]);
+
     }
 }

@@ -5,11 +5,10 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="6">
@@ -68,12 +67,12 @@
             </v-card-text>
             <v-card-actions v-if="!readonly">
                 <v-spacer></v-spacer>
-                <v-btn color="error"
+                <v-btn color="error" text
                     @click="onDelete()"
                     :loading="deleting"
                     :disabled="saving"
                 >Descartar</v-btn>
-                <v-btn color="success"
+                <v-btn color="success" text
                     @click="onSubmit()"
                     :loading="saving"
                     :disabled="deleting"
@@ -93,7 +92,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-edit-outline',
-            title: 'SESIÓN',
+            title: 'SESION',
             dialog: false,
             saving: false,
             deleting: false,

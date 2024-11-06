@@ -7,9 +7,9 @@
             <v-spacer></v-spacer>
             <!-- Evo: {{IdEvolucion}} -->
 
-            <v-btn small color="primary" @click="$emit('click:crud', 'create')"
+            <v-btn x-small color="primary" rounded @click="$emit('click:crud', 'create')"
                 v-if="$can(permissions, 'Agregar')">
-                <v-icon left>mdi-file-upload</v-icon>
+                <v-icon left>mdi-cloud-upload-outline</v-icon>
                 Nuevo
             </v-btn>
         </v-card-subtitle>
@@ -125,7 +125,7 @@ export default {
         headers: [
             { text: 'Nombre', value: 'Nombre' },
             { text: 'Fecha Carga', value: 'Fecha', width: 200, align: 'center' },
-            { text: 'Acciones', value: 'actions', width: 50, align: 'center' },
+            { text: '', value: 'actions', width: 50, align: 'center' },
         ],
     }),
     computed: {

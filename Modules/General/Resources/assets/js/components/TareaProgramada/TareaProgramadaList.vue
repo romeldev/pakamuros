@@ -1,11 +1,11 @@
 <template>
-    <v-card outlined class="ma-2" elevation="0">
-        <v-card-subtitle class="pa-0">
+    <v-card elevation="0">
+        <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" clearable
                 :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template #actions="{ item }">
@@ -22,7 +22,7 @@ export default {
 
     data: () => ({
         title: "TAREAS PROGRAMADAS",
-        icon: "mdi-code-not-equal-variant",
+        icon: "img-comando",
         apiUrl: "/general/tareas-programadas",
         form: new Form({
             hc: null,
@@ -31,9 +31,9 @@ export default {
         }),
         headers: [
             { text: "Tarea", sortable: false, value: "Class", width: "10rem" },
-            { text: "Dia Ejecución", sortable: false, value: "DiaEjecucionTexto", width: "10rem" },
-            { text: "Hora Ejecución", sortable: false, value: "TiempoEjecucion", width: "10rem" },
-            { text: "Ultima Ejecución", sortable: false, value: "UltimaEjecucion", width: "10rem" },
+            { text: "Dia Ejecucion", sortable: false, value: "DiaEjecucionTexto", width: "10rem" },
+            { text: "Hora Ejecucion", sortable: false, value: "TiempoEjecucion", width: "10rem" },
+            { text: "Ultima Ejecucion", sortable: false, value: "UltimaEjecucion", width: "10rem" },
             { text: "Mensaje", sortable: false, value: "Output", },
             { text: "", sortable: false, value: "actions", width: "2rem", },
         ]

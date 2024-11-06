@@ -1,34 +1,36 @@
 <template>
     <v-card outlined>
-        <v-card-title class="d-flex py-2">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
+            <b>{{ title }}</b>
+
+            <v-spacer></v-spacer>
+            <v-btn small icon class="ml-3"
+                @click="generateReport()"
+                title="Imprimir Reporte"
+                color="green"
+            >
+                <v-icon>mdi-file-excel</v-icon>
+            </v-btn>
+
+            <v-btn small color="primary" class="ml-3"
+                rounded
                 @click="clickCrud()"
                 title="Nuevo empleado"
                 v-if="$canItem('Empleado', 'Agregar')"
             >
-                <v-icon>mdi-plus</v-icon>
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
             </v-btn>
-
-            <v-spacer></v-spacer>
-                    <v-btn class="success" small
-                        @click="generateReport()"
-                        title="Imprimir Reporte"
-                    >
-                        <v-icon small>mdi-microsoft-excel</v-icon> Exportar Excel
-                    </v-btn>
-
-
         </v-card-title>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0 mt-2">
+        <!-- <v-divider class="ma-0"></v-divider> -->
+        <v-card-text class="pa-0">
 
-            <v-row class="pa-3">
-                <v-col cols="12" sm="12" md="6">
+            <v-row class="mx-0">
+                <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        type="search" clearable
-                        label="Buscar filtro"
+                        type="search"
+                        placeholder="Buscar filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -40,7 +42,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    label="Filtro"
+                                    placeholder="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -51,10 +53,9 @@
                         </template>
                     </v-text-field>
                 </v-col>
-
-                <v-col cols="3" sm="2" md="2" class="text-left">
+                <v-col cols="12" sm="6">
                     <v-checkbox dense outlined class="custom-checkbox"
-                        label="Médicos"
+                        label="Solo médicos"
                         :true-value="1"
                         :false-value="0"
                         v-model="form.SoloMedicos"
@@ -64,13 +65,9 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col>
-                <v-col cols="2" sm="2" md="2" class="text-left">
-                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
-
             </v-row>
 
-            <v-data-table dense
+            <v-data-table
                 :headers="headers"
                 :items="items"
                 disable-sort
@@ -78,8 +75,7 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
-                class="mt-2"
-            >
+            >   
                 <template v-slot:[`item.ApellidosNombres`]="{ item}">
                     {{ item.ApellidosNombres | capitalize }}
                 </template>
@@ -99,26 +95,26 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list class="py-0" dense>
+                        <v-list class="py-0">
                             <v-list-item @click="clickCrud('show', item)" v-if="$canItem('Empleado', 'Consultar')">
                                 <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
+                                    <v-icon left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item)" v-if="$canItem('Empleado', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                <v-list-item-title>
+                                    <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item)" v-if="$canItem('Empleado', 'Eliminar') && item.IdRol!==1">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                <v-list-item-title>
+                                    <v-icon left>mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-
+                   
                         </v-list>
                     </v-menu>
                 </template>
@@ -168,12 +164,12 @@ export default {
 
             headers: [
                 // { text: 'C.Planilla', value: 'CodigoPlanilla' },
-                { text: 'N° Documento', value: 'NroDocumento' },
+                { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Nombre', value: 'ApellidosNombres' },
                 { text: 'Tipo Empleado', value: 'TipoEmpleado' },
                 { text: 'Condición Trabajo', value: 'CondicionTrabajo' },
                 { text: 'Activo', value: 'Activo', align: 'center' },
-                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
+                { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],

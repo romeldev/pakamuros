@@ -7,12 +7,12 @@
         AteEditable: {{ ateCeEditable }} <br> -->
         <v-card-subtitle class="externa white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12" class="d-flex align-center">
+                <v-col cols="12" class="d-flex">
                     <v-btn icon small class="mr-2" dark title="Volver" @click="$router.go(-1)">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
 
-                    <v-chip class="mr-3" small
+                     <v-chip class="mr-3" small
                         color="white"
                         label
                         title="cuenta"
@@ -25,7 +25,7 @@
 
                     <v-icon dark>{{ paciente.IdTipoSexo==1? 'mdi-face-man': 'mdi-face-woman' }}</v-icon>
 
-                    <span class="mr-3 ml-1">{{ `${apellidosNombres} - ${atencion.EdadText}` }}</span>
+                    <span class="mr-3">{{ `${apellidosNombres} - ${atencion.EdadText}` }}</span>
 
                     <span class="mr-3">({{atencion.TipoFinanciamiento }})</span>
 
@@ -35,7 +35,7 @@
 
                     <Historial ref="Historial" />
                     <v-btn rounded small @click="$refs.Historial.open()" depressed>
-                        <v-icon left color="primary">mdi-history</v-icon>
+                        <v-icon left>mdi-history</v-icon>
                         Historial
                     </v-btn>
                 </v-col>

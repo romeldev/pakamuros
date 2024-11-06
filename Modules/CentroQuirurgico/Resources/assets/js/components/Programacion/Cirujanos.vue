@@ -7,16 +7,16 @@
 
             <v-spacer></v-spacer>
             <div style="width: 300px" v-if="!readonly">
-                <v-autocomplete dense outlined rounded small
+                <v-autocomplete dense outlined rounded
                     :items="medicos"
-                    label="Buscar..."
+                    placeholder="Buscar..."
                     hide-details="auto"
                     @change="handleBuscar"
                     ref="buscar"
                     return-object
                 >
                     <template #append>
-                        <v-icon color="primary">mdi-magnify</v-icon>
+                        <v-icon>mdi-magnify</v-icon>
                     </template>
                 </v-autocomplete>
             </div>
@@ -35,7 +35,7 @@
             >
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon small @click="removeItem(item)" v-if="!readonly">
-                        <v-icon small color="error">mdi-delete</v-icon>
+                        <v-icon small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>

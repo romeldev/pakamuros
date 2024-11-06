@@ -12,7 +12,7 @@ export default [
     {
         path: "/spa/common/seguridad/tokens",
         name: "common.seguridad.tokens",
-        component: require('./views/tokens.vue').default,
+        component: require('./views/seguridad/tokens/Index.vue').default,
     },
     {
         path: "/spa/common/seguridad/auditoria",
@@ -129,12 +129,12 @@ export default [
          //component: require('./views/paquetes-medicamentos.vue').default,
         component: require('./views/factcatalogopaquete.vue').default,
     },
-    // {
-    //     path: "/spa/common/nuevonuevo",
-    //     name: "common.nuevonuevo",
-    //    //  component: require('./views/ordenes.vue').default,
-    //     //component: require('./views/paquetes-medicamentos.vue').default,
-    //    component: require('./views/nuevonuevo.vue').default,
-    // },
+    {
+        path: "/spa/common/nuevonuevo",
+        name: "common.nuevonuevo",
+       //  component: require('./views/ordenes.vue').default,
+        //component: require('./views/paquetes-medicamentos.vue').default,
+       component: require('./views/nuevonuevo.vue').default,
+    },
 
 ];

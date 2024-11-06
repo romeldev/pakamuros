@@ -16,38 +16,37 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-
-                <v-col cols="12" sm="3" md="3">
-                    <v-text-field dense outlined
-                        type="search"
-                        label="Código"
-                        v-model="form.Codigo"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="4" sm="4" md="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        label="Descripción"
-                        v-model="form.Descripcion"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="8" sm="5" md="5">
+                <v-col cols="12" sm="4">
                     <v-select dense outlined
                         clearable
                         :items="meta.tiposFinanciamiento"
                         type="search"
-                        label="Plan"
+                        placeholder="Plan"
                         v-model="form.IdTipoFinanciamiento"
                         hide-details
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="9" sm="3" md="3">
-                    <v-checkbox dense class="custom-checkbox"
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Código"
+                        v-model="form.Codigo"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Descripción"
+                        v-model="form.Descripcion"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="4">
+                    <v-checkbox dense
                         label="Tiene Financiamiento"
                         true-value="1"
                         false-value="0"
@@ -56,8 +55,8 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col>
-                <v-col cols="3" md="2" sm="2" class="text-left">
-                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                <v-col cols="12" sm="4">
+                    <v-btn class="primary" @click="getData()">Buscar</v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense
@@ -93,22 +92,13 @@
                         </template>
                         <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('FacturacionCatalogoServicios', 'Eliminar')">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -139,18 +129,18 @@
 export default {
     data() {
         return {
-            icon: 'mdi-needle',
-            title: 'CATÁLOGO DE SERVICIOS',
+            icon: 'mdi-table',
+            title: 'CATALOGO DE SERVICIOS',
             apiResource: '/common/catalogo-servicios',
             loading: false,
 
             headers: [
-                { text: 'Código', value: 'Codigo' },
+                { text: 'Codigo', value: 'Codigo' },
                 { text: 'Nombre', value: 'Nombre' },
-                { text: 'Sub Grupo', value: 'SubGrupo' },
+                { text: 'Sub.Grupo', value: 'SubGrupo' },
                 { text: 'Financiamiento', value: 'Financiamiento', align: 'center' },
                 { text: 'Precio', value: 'Precio', align: 'right' },
-                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -185,7 +175,7 @@ export default {
     computed: {
         _headers() {
             if(this.form.IdTipoFinanciamiento){
-                return this.headers
+                return this.headers 
             } else {
                 return this.headers.filter(x => x.value != 'Precio')
             }
@@ -251,7 +241,5 @@ export default {
 </script>
 
 <style scoped>
-    .custom-checkbox >>> .v-label {
-        margin-bottom: 0 !important;
-    }
+
 </style>

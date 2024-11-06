@@ -16,16 +16,13 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-                <v-col cols="9" sm="10" md="5">
+                <v-col cols="12" sm="4">
                     <v-text-field dense outlined
-                        label="Descripción"
+                        label="Descripcion"
                         v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
-                </v-col>
-                <v-col cols="3" sm="2" md="1" class="text-left">
-                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense
@@ -59,22 +56,13 @@
                         </template>
                         <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('TiposEmpleado', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('TiposEmpleado', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('TiposEmpleado', 'Eliminar')">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -105,19 +93,19 @@
 export default {
     data() {
         return {
-            icon: 'mdi-account-group',
+            icon: 'mdi-table',
             title: 'TIPOS DE EMPLEADOS',
             apiResource: '/common/tipos-empleados',
             loading: false,
 
             headers: [
                 { text: 'ID', value: 'IdTipoEmpleado' },
-                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Descripcion', value: 'Descripcion' },
                 { text: 'Código SIS', value: 'TipoEmpleadoSis' },
                 { text: 'Código HIS', value: 'TipoEmpleadoHis' },
                 { text: 'Colegiatura', value: 'EsColegiatura' },
                 { text: 'Programador', value: 'EsProgramado' },
-                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -125,7 +113,7 @@ export default {
             }),
 
             items: [],
-            itemsPerPage: 10,
+            itemsPerPage: 50,
             pageCount: 0,
             page: 1,
         }

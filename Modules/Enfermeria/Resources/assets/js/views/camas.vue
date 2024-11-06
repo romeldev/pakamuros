@@ -1,89 +1,76 @@
 <template>
-    <v-card>
-        <v-card-title class="d-flex pa-3">
-            <v-icon left>{{ icon }}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
-                    <!-- <v-btn small icon color="primary" class="ml-3"
-                        @click="clickCrud()">
-                        <v-icon>mdi-plus</v-icon>
-                    </v-btn> -->
-        </v-card-title>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text>
-            <v-row class="pa-0">
-                <v-col cols="12">
-                    <v-row>
-                        <v-col cols="12" sm="4">
-                            <v-select dense outlined
-                                :items="tiposServicios"
-                                label="Área"
-                                v-model="filtro.IdTipoServicio"
-                                hide-details="auto"
-                                clearable
-                                :loading="loadingMeta"
-                                @change="handleTipoServicio"
-                            ></v-select>
-                        </v-col>
-
-                        <v-col cols="12" sm="4">
-
-                            <v-autocomplete dense outlined
-                                :items="servicios"
-                                item-value="IdServicio"
-                                item-text="Nombre" clearable
-                                :label="`Consultorio ${filtro.IdServicio?? ''}`"
-                                v-model="filtro.IdServicio"
-                                hide-details="auto"
-                                :disabled="loadingMeta"
-                            ></v-autocomplete>
-                        </v-col>
-
-                        <v-col cols="12" sm="4">
-                            <v-btn @click="getCamas()" :loading="loadingCamas" color="success">Actualizar</v-btn>
-                        </v-col>
-                    </v-row>
-
-                    <v-row>
-                        <v-col cols="12" sm="6" md="4" lg="3"
-                            v-for="(cama, key) in camasPorServicio"
-                            :key="key"
-                        >
-                            <v-card outlined height="100px"
-                                :color="cama.EstadoCama.Color"
-                            >
-
-                                <v-card-title class="white--text py-1 pr-1" dark>
-                                    <!-- <v-icon left dark>mdi-bed</v-icon> -->
-                                    CAMA: {{ cama.Codigo }}
-                                    <v-spacer></v-spacer>
-                                    <v-btn icon dark
-                                        v-if="cama.IdEstadoCama==1"
-                                        title="Recibir transferencia"
-                                        @click="openRecibirTransferencia(cama)"
-                                    >
-                                        <v-icon>mdi-hand-extended</v-icon>
-                                    </v-btn>
-                                </v-card-title>
-
-                                <v-card-text class="white--text">
-                                    <v-row no-gutters>
-                                        <v-col cols="12">
-                                            {{ cama.Paciente }}
-                                        </v-col>
-                                        <v-col cols="12">
-                                            <v-chip small>{{ cama.EstadoCama.Descripcion }}</v-chip>
-                                        </v-col>
-                                    </v-row>
-                                </v-card-text>
-                            </v-card>
-                        </v-col>
-                    </v-row>
+    <v-row class="mt-3">
+        <v-col cols="12">
+            <v-row>
+                <v-col cols="12" sm="4">
+                    <v-select dense outlined
+                        :items="tiposServicios"
+                        label="Area"
+                        v-model="filtro.IdTipoServicio"
+                        hide-details="auto"
+                        clearable
+                        :loading="loadingMeta"
+                        @change="handleTipoServicio"
+                    ></v-select>
                 </v-col>
 
-                <RecibirTransferencia ref="RecibirTransferencia" @submited="handleRecibirTransferencia" />
+                <v-col cols="12" sm="4">
+                    
+                    <v-autocomplete dense outlined
+                        :items="servicios"
+                        item-value="IdServicio"
+                        item-text="Nombre"
+                        :label="`Servicio ${filtro.IdServicio?? ''}`"
+                        v-model="filtro.IdServicio"
+                        hide-details="auto"
+                        :disabled="loadingMeta"
+                    ></v-autocomplete>
+                </v-col>
+
+                <v-col cols="12" sm="4">
+                    <v-btn @click="getCamas()" :loading="loadingCamas">Actulizar</v-btn>
+                </v-col>
             </v-row>
-        </v-card-text>
-    </v-card>
+
+            <v-row>
+                <v-col cols="12" sm="6" md="4" lg="3"
+                    v-for="(cama, key) in camasPorServicio"
+                    :key="key"
+                >
+                    <v-card outlined height="100px"
+                        :color="cama.EstadoCama.Color"
+                    >
+
+                        <v-card-title class="white--text py-1 pr-1" dark>
+                            <!-- <v-icon left dark>mdi-bed</v-icon> -->
+                            CAMA: {{ cama.Codigo }}
+                            <v-spacer></v-spacer>
+                            <v-btn icon dark
+                                v-if="cama.IdEstadoCama==1"
+                                title="Recibir transferencia"
+                                @click="openRecibirTransferencia(cama)"
+                            >
+                                <v-icon>mdi-hand-extended</v-icon>
+                            </v-btn>
+                        </v-card-title>
+
+                        <v-card-text class="white--text">
+                            <v-row no-gutters>
+                                <v-col cols="12">
+                                    {{ cama.Paciente }}
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-chip x-small>{{ cama.EstadoCama.Descripcion }}</v-chip>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                </v-col>
+            </v-row>
+        </v-col>
+
+        <RecibirTransferencia ref="RecibirTransferencia" @submited="handleRecibirTransferencia" />
+    </v-row>
 </template>
 
 <script>
@@ -97,8 +84,7 @@ export default {
     data() {
         return {
             camas: [],
-            icon: 'mdi-bed',
-            title: 'Gestión de Camas',
+
             meta: {
                 CondicionesOcupacion: [],
                 TiposCama: [],
@@ -142,7 +128,7 @@ export default {
     },
 
     methods: {
-
+        
         handleRecibirTransferencia(data){
             // console.log('handleRecibirTransferencia', data)
             let cama = data.cama
@@ -156,7 +142,7 @@ export default {
 
             this.$refs.RecibirTransferencia.close()
         },
-
+        
         handleTipoServicio() {
             this.filtro.IdServicio = null
         },

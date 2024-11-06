@@ -16,37 +16,36 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-
-                <v-col cols="4" sm="4" md="2">
-                    <v-text-field dense outlined
-                        type="search"
-                        label="Código"
-                        v-model="form.Codigo"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="8" sm="8" md="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        label="Nombre"
-                        v-model="form.Nombre"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-
-                <v-col cols="9" sm="9" md="4">
+         
+                <v-col cols="12" sm="4">
                     <v-select dense outlined clearable
                         :items="tiposServicios"
-                        label="Tipo de servicio"
+                        placeholder="Tipo de servicio"
                         v-model="form.IdTipoServicio"
                         hide-details
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="3" sm="3" md="2" class="text-right">
-                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Nombre"
+                        v-model="form.Nombre"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Código"
+                        v-model="form.Codigo"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="2">
+                    <v-btn class="primary" @click="getData()">Buscar</v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense
@@ -78,22 +77,13 @@
                         </template>
                         <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Servicios', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Servicios', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Servicios', 'Eliminar')">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -125,7 +115,7 @@ import { mapState } from 'vuex'
 export default {
     data() {
         return {
-            icon: 'mdi-store-cog-outline',
+            icon: 'mdi-table',
             title: 'CONSULTORIOS',
             apiResource: '/common/consultorios',
             loading: false,
@@ -134,8 +124,8 @@ export default {
                 { text: 'Código', value: 'Codigo', width: 80 },
                 { text: 'Nombre', value: 'Nombre' },
                { text: 'Servicio', value: 'Servicio' },
-                { text: 'Estado', value: 'Activo', width: 80, align: 'center' },
-                { text: 'P. Carga', value: 'EsPuntoCarga', width: 90, align: 'center' },
+                { text: 'Estado', value: 'Activo', width: 70, align: 'center' },
+                { text: 'P.Carga', value: 'EsPuntoCarga', width: 70, align: 'center' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -169,7 +159,7 @@ export default {
     computed: {
         _headers() {
             if(this.form.IdTipoFinanciamiento){
-                return this.headers
+                return this.headers 
             } else {
                 return this.headers.filter(x => x.value != 'Precio')
             }

@@ -16,27 +16,29 @@ class DepartamentoHospitalRequest extends FormRequest
         return true;
     }
 
+    /**
+     *  Reglas de validación que se aplicaran al request
+     * @return array
+     */
     public function rules()
     {
-        // Obtener el ID del modelo desde la ruta o definirlo como NULL si es creación
-        $id = ($model = $this->route('departamentos')) ? $model->IdDepartamento : null;
+        $id = ($model = $this->route('departamento'))? $model->IdDepartamento: 'NULL';
 
-        if ($this->isMethod('post')) {
-            // Validación para creación (método POST)
-            return [
-                'IdDepartamento' => 'required|integer|unique:sigh.DepartamentosHospital,IdDepartamento',
-                'Nombre' => 'required|string|max:100|unique:sigh.DepartamentosHospital,Nombre',
-            ];
-        }
+        $rules = [
+           // 'IdServicio' => 'required', 
+          // 'Codigo' => 'required|unique:posts|max:255',
+           
+            // 'Nombre' => "required|unique:sigh.DepartamentosHospital,Nombre,$id,IdDepartamento", 
 
-        if ($this->isMethod('put') || $this->isMethod('patch')) {
-            // Validación para actualización (método PUT o PATCH)
-            return [
-                'Nombre' => 'required|string|max:100|unique:sigh.DepartamentosHospital,Nombre,' . $id . ',IdDepartamento',
-            ];
-        }
+        //    'IdDistrito' => 'nullable|integer',
+              'Nombre' => 'nullable|string',
+         
+        ];
 
-        return [];
+      
+
+        return $rules;
+       
+        
     }
-
 }

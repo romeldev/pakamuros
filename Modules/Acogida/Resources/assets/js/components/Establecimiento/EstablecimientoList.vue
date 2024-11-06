@@ -1,5 +1,5 @@
 <template>
-
+    
     <v-card outlined>
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
@@ -92,7 +92,7 @@
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-
+                   
                         <v-list dense>
                             <!-- <v-list-item @click="clickCrud('show', item )">
                                 <v-list-item-title>Ver</v-list-item-title>
@@ -104,7 +104,7 @@
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item )">
-                                <v-list-item-title>Actualizar</v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item )">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
@@ -173,7 +173,7 @@
 
       };
     },
-
+   
     created() {
         this.getMeta()
     },
@@ -186,36 +186,36 @@
             this.$emit('click:crud',{action, item})
         },
 
-        // updateItem({action, item}){
+        // updateItem({action, item}){  
         //     if(action=='edit'){
         //         const index = this.items.findIndex(x => x.IdEstablecimiento==item.IdEstablecimiento)
-        //         this.items.splice(index, 1, item)
-        //         console.log('hola'+foundIndex)
-
+        //         this.items.splice(index, 1, item) 
+        //         console.log('hola'+foundIndex)  
+                                           
         //     } else if(action=='delete'){
         //         const index = this.items.findIndex(x => x.IdEstablecimiento==item.IdEstablecimiento)
         //         this.items.splice(index, 1)
-
+    
         //     }else{
         //         this.getData()
         //     }
-        // },
+        // },  
 
 
-        // updateItem({action, item}){
+        // updateItem({action, item}){  
         //     if(action=='edit'){
         //         const index = this.items.findIndex(x => x.IdEstablecimiento==item.IdEstablecimiento)
-        //         this.items.splice(index, 1, item)
-        //         console.log('hola'+index)
-
+        //         this.items.splice(index, 1, item) 
+        //         console.log('hola'+index)  
+                                           
         //     } else if(action=='delete'){
         //         const index = this.items.findIndex(x => x.IdEstablecimiento==item.IdEstablecimiento)
         //         this.items.splice(index, 1)
-
+    
         //     }else{
         //         this.getData()
         //     }
-        // },
+        // }, 
 
         updateItem({action, item}){
             if(action=='create'){
@@ -223,12 +223,12 @@
             } else if(action=='delete'){
                 const foundIndex = this.items.findIndex(x => x.IdEstablecimiento == item.IdEstablecimiento)
                 this.items.splice(foundIndex, 1)
-
+                
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdEstablecimiento == item.IdEstablecimiento)
                 this.items.splice(foundIndex, 1, item)
                 console.log('hola'+foundIndex)
-
+                
             }else{
                 this.getData()
             }
@@ -243,7 +243,7 @@
                    itemsPerPage: this.itemsPerPage,
                     page: this.page,
                 }
-               const {data} = await axios.get(`${this.apiResource}`, {params})
+               const {data} = await axios.get(`${this.apiResource}`, {params}) 
                 this.items = data.data
                 console.log('=-->',this.items)
                this.pageCount = data.data.length==0? 0: data.meta.last_page
@@ -270,7 +270,7 @@
                 this.loadingMeta = false
             }
         },
-
+        
     },
   };
   </script>

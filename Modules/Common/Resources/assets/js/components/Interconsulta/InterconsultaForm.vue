@@ -11,14 +11,14 @@
                 {{ title }} ....
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
-                    <v-icon color="red">mdi-close</v-icon>
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- FechaSolicitud -->
                     <v-col cols="12">
-                        <v-text-field dense outlined clearable
+                        <v-text-field dense outlined
                             type="datetime-local"
                             label="Fecha Solicitud"
                             v-model="form.FechaSolicitud"
@@ -57,7 +57,7 @@
 
                     <!-- IdEspecialidadSolicitada -->
                     <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined
                             :items="especialidades"
                             label="Especialidad Solicitada"
                             v-model="form.IdEspecialidadSolicitada"
@@ -69,7 +69,7 @@
 
                     <!-- IdMotivoInterconsulta -->
                     <v-col cols="12">
-                        <v-select dense outlined clearable
+                        <v-select dense outlined
                             :items="meta.motivosInterconsulta"
                             label="Motivo de Interconsulta"
                             v-model="form.IdMotivoInterconsulta"
@@ -81,7 +81,7 @@
 
                     <!-- Resumen -->
                     <v-col cols="12">
-                        <v-textarea dense rows="3" outlined clearable
+                        <v-textarea dense rows="3" outlined
                             label="Resumen"
                             v-model="form.Resumen"
                             hide-details="auto"
@@ -104,21 +104,21 @@
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Crear
+                    Agregar
                 </v-btn>
                 <v-btn text color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Actualizar
+                    Modificar
                 </v-btn>
                 <v-btn text color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Eliminar
+                    Remover
                 </v-btn>
             </v-card-actions>
         </v-card>

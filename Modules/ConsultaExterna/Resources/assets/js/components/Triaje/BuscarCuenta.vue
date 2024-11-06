@@ -5,7 +5,7 @@
                 <v-col cols="6" md="4">
                     <v-text-field solo rounded dense
                         type="tel"
-                        label="Cuenta"
+                        label="CUENTA"
                         v-model="form.IdCuenta"
                         hide-details="auto"
                         :error="form.errors.has('IdCuenta')"

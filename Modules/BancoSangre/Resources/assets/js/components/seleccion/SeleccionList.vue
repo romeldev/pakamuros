@@ -1,38 +1,33 @@
 <template>
-    <v-card>
-        <v-card-subtitle class="pa-3">
+    <v-card elevation="0">
+        <v-card-subtitle>
             <CDataFilter v-model="form.see_more" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can('bs.seleccion', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="6" md="3">
+                    <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" clearable label="N° Archivo">
                         </PacienteField>
                     </v-col>
-                    <v-col cols="6" md="3">
+                    <v-col cols="12" md="2">
                         <v-text-field label="N° Documento Postulante" v-model="form.nroDocumento" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="4" md="2">
+                    <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="4" md="2">
+                    <v-col cols="12" md="2">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="3" md="2">
-                        <v-btn class="primary right" @click="getData()">
-                            <v-icon>mdi-magnify</v-icon>
-                        </v-btn>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
 
@@ -113,7 +108,7 @@ export default {
 
     data: () => ({
         title: "SELECCIÓN DONANTE",
-        icon: "mdi-hand-coin",
+        icon: "img-prueba-de-sangre",
         permissions: "Ventas",
         apiUrl: "/bancosangre/donacion/seleccion",
         form: new Form({
@@ -134,7 +129,7 @@ export default {
             { text: "Diferido", sortable: false, value: "motivo_diferido", },
             { text: "Exámen Fisico", sortable: false, value: "estadoexamenfisico", },
             { text: "Precalificación", sortable: false, value: "precalificacion", },
-            { text: "Acciones", sortable: false, value: "actions", width: "2rem"},
+            { text: "", sortable: false, value: "actions", width: "2rem"},
         ]
     }),
     created() {

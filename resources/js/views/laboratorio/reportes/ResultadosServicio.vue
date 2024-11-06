@@ -1,7 +1,7 @@
 <template>
     <div>
         <v-card elevation="0">
-            <!-- <v-card-title>
+            <v-card-title>
                 <h3>REPORTE RESULTADOS DE LABORATORIO </h3>
                 <v-spacer></v-spacer>
                 <v-btn depressed class="btn btn-outline-secondary ml-2" color="secundary" :loading="form.busy"
@@ -13,24 +13,9 @@
                     <v-icon left>mdi-file-pdf-box</v-icon>
                     GENERAR PDF CONSOLIDADO
                 </v-btn>
-            </v-card-title> -->
-            <v-card-title class="d-flex pt-2">
-                <v-icon left>{{icon}}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-btn depressed class="btn btn-outline-secondary ml-2" small color="secundary" :loading="form.busy"
-                    @click="limpiar()">
-                    <v-icon left>mdi-broom</v-icon>
-                    LIMPIAR
-                </v-btn>
-                <v-btn depressed small class="ml-2" color="error" :loading="form.busy" @click="generarReporte()">
-                    <v-icon left>mdi-file-pdf-box</v-icon>
-                    EXPORTAR PDF CONSOLIDADO
-                </v-btn>
             </v-card-title>
-
             <v-card-subtitle>
-                <v-row class="pa-1">
+                <v-row dense>
                     <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
@@ -92,8 +77,8 @@
                     </v-col>
                 </v-row>
             </v-card-subtitle>
-            <v-card-text class="pa-0">
-                <v-data-table :headers="headers" :items="items" :loading="form.busy" dense disable-sort
+            <v-card-text>
+                <v-data-table :headers="headers" :items="items" :loading="form.busy"
                     :items-per-page="pagination.per_page" class="elevation-1" @update:page="handlePageChange"
                     @update:items-per-page="handlePageSizeChange" :server-items-length="pagination.total"
                     :loading-text="'Consultando items...'">
@@ -144,7 +129,7 @@
                         </v-chip>
                     </template>
                     <template #item.actions="{ item }">
-                        <v-btn icon @click="verReporte(item)"><v-icon color="error"> mdi-file-pdf-box
+                        <v-btn icon @click="verReporte(item)"><v-icon color="error" left> mdi-file-document
                             </v-icon></v-btn>
                     </template>
                 </v-data-table>
@@ -160,8 +145,6 @@ import moment from 'moment';
 export default {
     name: "ReportTestGroup",
     data: () => ({
-        icon: 'mdi-file',
-        title: 'REPORTE RESULTADOS DE LABORATORIO',
         api: "/lab/common",
         meta: new Object(),
         estados: [
@@ -191,19 +174,19 @@ export default {
             total: 0,
         }),
         headers: [
-            { text: "N° Orden/Código", value: "IdOrdenLaboratorio", width: "4rem", align: 'center' },
-            { text: "N° Orden P. de la Salud", value: "IdReceta", width: "6rem", align: 'center' },
-            { text: "Estado", value: "Estado", width: "5rem", sortable: false, align: 'center' },
-            { text: "N° Cuenta", value: "IdCuenta", width: "4rem", align: 'center' },
-            { text: "N° Historia Clínica", value: "NroDocumento", sortable: false, align: 'center' },
-            { text: "N° Archivo", value: "NroHistoriaClinica", sortable: false, align: 'center' },
-            { text: "Paciente", value: "ApellidosNombres", sortable: false, align: 'center' },
-            { text: "Sexo/Edad", value: "Sexo", sortable: false, align: 'center' },
-            { text: "Servicio", value: "DescripcionServicio", sortable: false, align: 'center' },
-            { text: "Áreas", value: "Areas", sortable: false, align: 'center' },
+            { text: "N°Orden/ Codigo", value: "IdOrdenLaboratorio", width: "4rem" },
+            { text: "N°Orden Med.", value: "IdReceta", width: "4rem" },
+            { text: "Estados", value: "Estado", width: "5rem", sortable: false },
+            { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
+            { text: "N°HC", value: "NroDocumento", sortable: false },
+            { text: "N°Archivo", value: "NroHistoriaClinica", sortable: false },
+            { text: "Paciente", value: "ApellidosNombres", sortable: false },
+            { text: "Sexo/Edad", value: "Sexo", sortable: false },
+            { text: "Servicio", value: "DescripcionServicio", sortable: false },
+            { text: "Areas", value: "Areas", sortable: false },
             //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante", sortable: false },
-            { text: "Fecha", value: "FechaCreacion", sortable: false, align: 'center' },
-            { text: "Acciones", value: "actions", sortable: false, align: 'center' },
+            { text: "Fecha", value: "FechaCreacion", sortable: false },
+            { text: "", value: "actions", sortable: false },
         ],
     }),
     async mounted() {

@@ -1,13 +1,16 @@
 <template>
     <v-card outlined>
         <v-card-title class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
-                    <v-btn small icon color="primary" class="ml-3"
-                        @click="clickCrud()">
-                        <v-icon>mdi-plus</v-icon>
-                    </v-btn>
-            <v-spacer></v-spacer>
+            <v-icon left>{{icon}}</v-icon>
+            <span class="font-weight-bold">{{ title }}</span>
+            <!-- <v-switch dense
+                class="ma-0 pl-5 custom-switch"
+                v-model="processSoasis"
+                inset
+                label="PSS"
+                hide-details
+                title="Procesamiento SOASIS"
+            ></v-switch> -->
 
             <v-switch dense
                 class="ma-0 pl-5 custom-switch"
@@ -17,11 +20,28 @@
                 hide-details
                 title="Procesamiento OpenClinic"
             ></v-switch>
+
+            <v-spacer></v-spacer>
+
+            <v-btn x-small color="primary" rounded @click="clickCrud()">
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
         </v-card-title>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-        <v-row class="pa-3">
-            <v-col cols="12" sm="5" md="4">
+
+        <v-row class="ma-0">
+            <v-col cols="12" sm="4">
+                <v-text-field dense outlined
+                    type="date"
+                    label="F.Registro"
+                    v-model="form.FechaRegistro"
+                    hide-details="auto"
+                    :error="form.errors.has('FechaRegistro')"
+                    :error-messages="form.errors.get('FechaRegistro')"
+                    @keyup.enter="getData()"
+                ></v-text-field>
+            </v-col>
+            <v-col cols="12" sm="4">
                 <v-text-field dense outlined
                     label="Paquete"
                     v-model="form.NombrePaquete"
@@ -31,24 +51,9 @@
                     @keyup.enter="getData()"
                 ></v-text-field>
             </v-col>
-            <v-col cols="9" sm="4" md="3">
-                <v-text-field dense outlined clearable
-                    type="date"
-                    label="F. Registro"
-                    v-model="form.FechaRegistro"
-                    hide-details="auto"
-                    :error="form.errors.has('FechaRegistro')"
-                    :error-messages="form.errors.get('FechaRegistro')"
-                    @keyup.enter="getData()"
-                ></v-text-field>
-            </v-col>
-
-            <v-col cols="3" md="2" sm="3" class="text-left">
-                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
         </v-row>
 
-
+        <v-card-text class="px-0 py-0">
             <v-data-table dense
                 :headers="_headers"
                 :items="items"
@@ -58,7 +63,7 @@
                 hide-default-footer
                 :loading="loading"
             >
-
+            
                 <template v-slot:[`item.FechaAtencion`]="{ item }" >
                     {{ item.FechaAtencion? $moment(item.FechaAtencion).format('DD/MM/YYYY HH:mm'): '' }}
                 </template>
@@ -74,7 +79,7 @@
                 <template v-slot:[`item.FechaRegistro`]="{ item }" >
                     {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
                 </template>
-
+                
                 <template v-slot:[`item.oc_estado`]="{ item }" >
                     <div v-if="item.Trama">
                         <v-btn icon x-small color="info" @click="$refs.InfoTrama.open(item.IdPaquete)">
@@ -88,7 +93,7 @@
                         >
                             {{ item.Trama.estado }}
                         </v-chip>
-
+                        
                     </div>
                 </template>
                 <template v-slot:[`item.oc_registros`]="{ item }" >
@@ -108,7 +113,7 @@
                         </v-btn>
                     </div>
                 </template>
-
+                
                 <template v-slot:[`item.oc_completado`]="{ item }" >
                     <div v-if="item.Trama">
                         <v-progress-linear
@@ -129,7 +134,7 @@
 
                 <template v-slot:[`item.Info`]="{ item }" >
                      <v-btn @click="$refs.InfoPaquete.open(item)" small icon title="Informacion">
-                        <v-icon color="primary">mdi-information-outline</v-icon>
+                        <v-icon >mdi-information-outline</v-icon>
                     </v-btn>
                      <v-btn @click="downloadZip(item)" small icon title="Descargar ZIP" :loading="downloadingZip.includes(item.IdPaquete)">
                         <v-icon color="orange">mdi-folder-zip</v-icon>
@@ -144,14 +149,14 @@
                             :disabled="item.Estado.IdEstado!=0"
                             v-if="ArfsisActivo"
                         >
-                            <v-icon small color="primary" class="te">mdi-send</v-icon>
+                            <v-icon small class="te">mdi-send</v-icon>
                         </v-btn>
                         <v-btn @click="eliminar(item)" small
                             title="Eliminar"
                             :loading="deleting==item.IdPaquete"
                             :disabled="item.Estado.IdEstado!=0"
                         >
-                            <v-icon small color="error">mdi-delete</v-icon>
+                            <v-icon small>mdi-delete-outline</v-icon>
                         </v-btn>
                         <!-- <v-btn @click="consultar(item)" small
                             title="Consultar"
@@ -252,7 +257,7 @@ export default {
             downloadingZip: [],
 
             processSoasis: false,
-
+            
             processOpenClinic: false,
         }
     },
@@ -324,7 +329,7 @@ export default {
                 return 'error'
             } else {
                 return 'info'
-            }
+            }   
         },
 
         async downloadZip(item) {
@@ -335,7 +340,7 @@ export default {
                 // Obtiene el nombre del archivo desde el header Content-Disposition
                 const contentDisposition = res.headers['content-disposition']
                 const nombreArchivo = contentDisposition.split(';')[1].split('=')[1].replace(/"/g, '')
-
+                
                 // Crea un enlace temporal y simula un clic para iniciar la descarga
                 const url = window.URL.createObjectURL(new Blob([res.data]));
                 const enlace = document.createElement('a');

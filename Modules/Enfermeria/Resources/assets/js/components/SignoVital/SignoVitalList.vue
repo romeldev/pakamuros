@@ -1,20 +1,22 @@
 <template>
     <v-card outlined>
-        <v-card-title class="d-flex py-2">
+        <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
             <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
                 <v-icon left>mdi-chart-line</v-icon> Grafica
             </v-btn> -->
-            <v-btn class="ml-3" small icon color="primary"
+
+            <v-spacer></v-spacer>
+            <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
                 v-if="!readMode"
                 :disabled="!itemsLoaded"
             >
-                <v-icon>mdi-plus</v-icon>
+                <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
-        </v-card-title>
+        </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
@@ -39,22 +41,22 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-list-item-icon>
+                                    <v-icon>mdi-eye</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-icon>
+                                    <v-icon>mdi-pencil</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-icon>
+                                    <v-icon color="error">mdi-delete</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -88,9 +90,9 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdSignoVital' },
-                { text: 'F. Registro', value: 'Fecha' },
-                { text: 'Temperatura', value: 'Temp' },
-                { text: 'Presión', value: 'Presion' },
+                { text: 'F.Registro', value: 'Fecha' },
+                { text: 'Temp', value: 'Temp' },
+                { text: 'Presion', value: 'Presion' },
                 { text: 'Pulso', value: 'Pulso' },
                 { text: 'Fc', value: 'Fc' },
                 { text: 'Fr', value: 'Fr' },
@@ -99,7 +101,7 @@ export default {
                 { text: 'Talla', value: 'Talla' },
                 { text: 'Usuario', value: 'Usuario' },
                 // { text: 'Evolucion', value: 'IdEvolucion' },
-                { text: 'Acciones', value: 'actions', align: 'center' },
+                { text: '', value: 'actions' },
             ],
 
             items: [],

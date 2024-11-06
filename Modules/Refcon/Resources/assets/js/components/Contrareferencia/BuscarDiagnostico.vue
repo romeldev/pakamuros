@@ -10,17 +10,16 @@
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
+                <v-btn @click="close()" icon>
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
+            <v-card-text>
 
                 <v-row>
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
-                            label="Código" clearable
+                            placeholder="Código"
                             v-model="filtro.Codigo"
                             hide-details="auto"
                             @keyup.enter="getData()"
@@ -28,7 +27,7 @@
                     </v-col>
                     <v-col cols="12" sm="8">
                         <v-text-field dense outlined
-                            label="Descripción" clearable
+                            placeholder="Descripción"
                             v-model="filtro.Descripcion"
                             hide-details="auto"
                             @keyup.enter="getData()"
@@ -83,8 +82,8 @@ export default {
 
             headers: [
                 { text: '', value: 'select', width: 40 },
-                { text: 'Código', value: 'CodigoSinPto', width: 100, align: 'center' },
-                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Codigo', value: 'CodigoSinPto', width: 100, align: 'center' },
+                { text: 'Descripcion', value: 'Descripcion' },
             ],
 
             filtro: new Form({

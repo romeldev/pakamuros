@@ -22,7 +22,7 @@
 
     @if ($logoHospital)
     {{-- <img src="{{imgInLine('')}}"> --}}
-    {{-- {!! cssLine('css/oficio.css') !!} --}}
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
 
         <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 100px;">
     @endif

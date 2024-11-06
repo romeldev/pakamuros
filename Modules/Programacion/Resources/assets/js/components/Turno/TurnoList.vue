@@ -1,15 +1,20 @@
 <template>
-  <v-card>
-    <v-card-title class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
-                    <v-btn small icon color="primary" class="ml-3"
-                        @click="clickCrud()">
-                        <v-icon>mdi-plus</v-icon>
-                    </v-btn>
-        </v-card-title>
+  <v-card outlined class="mx-2 my-1">
+    <v-card-title>
+      <v-row>
+        <v-col cols="12" class="d-flex">
+          <v-icon left>{{ icon }}</v-icon
+          >{{ title }}
+          <v-spacer></v-spacer>
+          <v-btn color="primary" small rounded @click="clickCrud()">
+            <v-icon left>mdi-plus</v-icon>
+            Nuevo
+          </v-btn>
+        </v-col>
+      </v-row>
+    </v-card-title>
     <v-card-text class="px-0 py-0">
-      <v-data-table dense
+      <v-data-table
         :headers="headers"
         :items="items"
         :loading="loading"
@@ -31,27 +36,18 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item )">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item )">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item )">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
 
-                </template>
+                </template>  
 
       </v-data-table>
     </v-card-text>
@@ -83,7 +79,7 @@ export default {
   data() {
     return {
       icon: "mdi-clipboard-check",
-      title: "Turnos",
+      title: "Gestión de Turnos",
       loading: false,
       form: new Form({
         IdTurno: null,
@@ -92,12 +88,12 @@ export default {
       }),
 
       headers: [
-        { text: "Tipo Servicio", value: "NombreServicio" },
+        { text: "Servicio", value: "NombreServicio" },
         { text: "Descripción", value: "Descripcion" },
-        { text: "Siglas", value: "Codigo", align: "center" },
-        { text: "Hora Inicio", value: "HoraInicio", align: "center" },
-        { text: "Hora Fin", value: "HoraFin", align: "center" },
-        { text: "Acciones", value: "actions", width: 100, align: "center" },
+        { text: "Siglas", value: "Codigo" },
+        { text: "Hora Inicio", value: "HoraInicio" },
+        { text: "Hora Fin", value: "HoraFin" },
+        { text: "Operaciones", value: "actions", width: 100, align: "center" },
       ],
 
       items: [],
@@ -132,9 +128,9 @@ export default {
           params,
         });
         this.items = data.data;
-        this.totalItems = data.meta.total;
+        this.totalItems = data.meta.total;        
         this.pageCount = data.meta.last_page;
-
+        
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
@@ -145,18 +141,18 @@ export default {
       console.log(item);
     },
     updateItem({action, item}){
-
+            
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdTurno==item.IdTurno)
-                this.items.splice(index, 1, item)
+                this.items.splice(index, 1, item)                                
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdTuno==item.IdTurno)
                 this.items.splice(index, 1)
             }else{
                 this.getData()
             }
-        },
-
+        },       
+   
   },
 };
 </script>

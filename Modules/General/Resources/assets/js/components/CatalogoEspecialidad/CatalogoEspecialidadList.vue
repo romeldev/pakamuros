@@ -16,16 +16,13 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-                <v-col cols="9" md="4" sm="8">
+                <v-col cols="12" sm="4">
                     <v-text-field dense outlined
-                        label="Descripción"
+                        label="Descripcion"
                         v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
-                </v-col>
-                <v-col cols="3" md="2" sm="2" class="text-left">
-                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense
@@ -59,22 +56,13 @@
                         </template>
                         <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Eliminar')">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -105,17 +93,17 @@
 export default {
     data() {
         return {
-            icon: 'mdi-sitemap',
-            title: 'CATÁLOGO - ESPECIALIDADES',
+            icon: 'mdi-table',
+            title: 'CATALOGO - ESPECIALIDADES',
             apiResource: '/common/catalogo-especialidades',
             loading: false,
 
             headers: [
                 { text: 'ID', value: 'IdEspecialidad' },
                 { text: 'Descripcion', value: 'Descripcion' },
-                { text: 'Código SIS', width: 100, value: 'IdEspecialidadSis' },
-                { text: 'Código REFCON', width: 150, value: 'IdEspecialidadRefcon' },
-                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+                { text: 'Código SIS', value: 'IdEspecialidadSis' },
+                { text: 'Código REFCON', value: 'IdEspecialidadRefcon' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -123,7 +111,7 @@ export default {
             }),
 
             items: [],
-            itemsPerPage: 10,
+            itemsPerPage: 50,
             pageCount: 0,
             page: 1,
         }

@@ -15,17 +15,7 @@
         <v-card-text class="pa-0">
 
             <v-row class="ma-1">
-
                 <v-col cols="12" sm="6">
-                    <v-autocomplete dense outlined clearable
-                        :items="especialidadesInterconsulta"
-                        v-model="form.IdEspecialidad"
-                        label="Servicio"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-autocomplete>
-                </v-col>
-                <v-col cols="9" sm="4">
                     <v-text-field dense outlined clearable
                         type="date"
                         v-model="form.Fecha"
@@ -34,8 +24,14 @@
                         @change="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="3" sm="2" class="text-left">
-                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                <v-col cols="12" sm="6">
+                    <v-autocomplete dense outlined clearable
+                        :items="especialidadesInterconsulta"
+                        v-model="form.IdEspecialidad"
+                        label="Servicio"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-autocomplete>
                 </v-col>
             </v-row>
 
@@ -90,8 +86,8 @@ import {mapState}  from 'vuex'
 export default {
     data() {
         return {
-            icon: 'mdi-folder-arrow-left-outline',
-            title: 'Solicitudes',
+            icon: 'mdi-handshake',
+            title: 'INTERCONSULTAS',
             loading: false,
             apiResource: '/common/interconsultas/solicitudes',
 

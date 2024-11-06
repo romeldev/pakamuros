@@ -1,10 +1,10 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent max-width="80rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable persistent max-width="90rem" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
             <v-card-title>
                 <span class="headline">
                     <v-icon left> {{ icon }} </v-icon> {{ title }}
-                </span> &nbsp;&nbsp;
+                </span>
                 <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuenta"
                     @handleItem="handleCuenta" :readonly="readonly || !isCreate" apiUrl="/cqx/common"
                     service="getAtenciones" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
@@ -45,7 +45,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn elevation="0" @click="submit" :disabled="form.busy" color="primary" >
+                <v-btn elevation="0" @click="submit" :disabled="form.busy" color="primary" text>
                     {{ text_btn }}
                 </v-btn>
             </v-card-actions>
@@ -145,7 +145,7 @@ export default {
             return this.action === "create";
         },
         icon() {
-            return this.action === "create" ? "mdi-account-heart-outline" : "mdi-account-heart-outline";
+            return this.action === "create" ? "mdi-file-plus" : "mdi-pencil";
         },
         text_btn() {
             switch (this.action) {

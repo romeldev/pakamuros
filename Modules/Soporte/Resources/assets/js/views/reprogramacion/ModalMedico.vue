@@ -1,22 +1,17 @@
 <template>
-
-        <v-dialog v-model="showModal" width="60rem">
+    <v-row justify="center">
+        <v-dialog v-model="showModal" persistent max-width="850px">
             <v-card>
-                <v-card-title class="mb-1">
-                   <v-icon class="mr-1">mdi mdi-doctor</v-icon> Buscar médico
-
-                    <v-spacer></v-spacer>
-                    <v-btn dark fab x-small color="error" @click="close()">
-                        <v-icon >mdi-close</v-icon>
-                    </v-btn>
+                <v-card-title>
+                    <h6>Buscar médico</h6>
                 </v-card-title>
-                <v-divider class="ma-0 mb-2"></v-divider>
-                <v-card-text class="pt-3">
+                <v-card-text class="pb-0">
 
                     <v-row>
-                        <v-col cols="12" sm="4" md="4">
+                        <v-col cols="5" class="py-0">
                             <v-select
-
+                                dense
+                                filled
                                 label="Tipo de búsqueda"
                                 v-model="tipoBusquedaSelectMedico"
                                 :items="tiposBusquedaMedico"
@@ -24,36 +19,30 @@
                                 item-text="nombre"
                                 persistent-hint
                                 return-object
-                                outlined dense
+                                class="pr-4"
                             ></v-select>
                         </v-col>
-                        <v-col cols="9" sm="6" md="6">
+                        <v-col cols="5"class="py-0">
                             <v-text-field
-                                outlined dense
-                                label="Datos" clearable
                                 :rules="reglaNull"
                                 v-model="parametroBusqueda"
                                 v-on:keyup.enter="search()"
                             ></v-text-field>
                         </v-col>
-                        <!-- <v-col cols="2">
+                        <v-col cols="2">
                             <v-btn color="primary" block dark class="align-content-end" @click="search()">
                                 <span class="fa fa-search"></span>
                             </v-btn>
-                        </v-col> -->
-                        <v-col cols="3" sm="2" md="2">
-                            <v-btn class="primary right" fab small @click="search()"><v-icon>mdi-magnify</v-icon></v-btn>
                         </v-col>
                     </v-row>
 
 
-                    <v-data-table dense
+                    <v-data-table
                         :headers="headers"
                         :items="items"
                         :loading="loading"
-                        disable-sort
                         loading-text="Consultando registros..."
-                        class="elevation-0"
+                        class="elevation-1"
                         disable-pagination
                         :hide-default-footer="true"
                     >
@@ -68,17 +57,17 @@
                                 <v-icon>mdi-plus</v-icon>
                             </v-btn>
                         </template>
-                    </v-data-table>
-                    <v-row class="mt-3">
-                        <div style="width: 150px">
-                            <v-select dense outlined
+                    </v-data-table
+                    >
+                    <v-row>
+                        <v-col cols="4" sm="3">
+                            <v-select
                                 v-model="pageSize"
                                 :items="pageSizes"
-                                hide-details="auto"
-                                label="Items por página"
+                                label="Elementos por página"
                                 @change="handlePageSizeChange"
                             ></v-select>
-                        </div>
+                        </v-col>
 
                         <v-col cols="12" sm="9">
                             <v-pagination
@@ -93,13 +82,13 @@
                         </v-col>
                     </v-row>
                 </v-card-text>
-                <!-- <v-card-actions>
+                <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
-                </v-card-actions> -->
+                </v-card-actions>
             </v-card>
         </v-dialog>
-
+    </v-row>
 </template>
 
 <script>
@@ -109,8 +98,8 @@ export default {
         page: 1,
         totalPages: 0,
         loading: false,
-        pageSize: 5,
-        pageSizes: [5, 10, 20, 50],
+        pageSize: 6,
+        pageSizes: [3, 6, 9],
         items: [],
         headers: [],
         footerProps: [],
@@ -129,17 +118,17 @@ export default {
     mounted() {
         // Combo
         this.tiposBusquedaMedico = [
-            { id: "coleagiatura", nombre: "N° Colegiatura" },
+            { id: "coleagiatura", nombre: "N° colegiatura" },
             { id: "nombres", nombre: "Apellidos y nombres" },
         ];
 
         // Opcion seleccionada del combo
-        this.tipoBusquedaSelectMedico = { id: "nombres", nombre: "Apellidos y Nombres" },
+        this.tipoBusquedaSelectMedico = { id: "nombres", nombre: "Apellidos y nombres" },
 
         // Tabla
         this.headers = [
             {
-                text: "ID",
+                text: "Id",
                 align: "start",
                 sortable: false,
                 value: "id",
@@ -148,7 +137,7 @@ export default {
             {text: "N° Documento", value: "nro_documento"},
             {text: "Colegio", value: "des_colegio"},
             {text: "Colegiatura", value: "colegiatura"},
-            {text: "Acciones", value: "actions", sortable: false, align: 'center'},
+            {text: "", value: "actions", sortable: false},
         ];
 
         this.footerProps = {

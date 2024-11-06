@@ -1,34 +1,31 @@
 <template>
-    <v-card class="py-1">
-        <v-card-subtitle class="pa-3">
-
-            <CDataFilter class="pa-2" elevation="0" iconTag="mdi-note-check" textTag="CONTROL DE FACTURACIÓN"
+    <v-card elevation="0">
+        <v-card-subtitle>
+            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION"
                 @click:search="$refs.dataTable.getRecords()" filter crud>
                 <template #body.append>
-                    <v-col cols="4" sm="4" md="2">
+                    <v-col cols="12" md="2">
                         <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC"
                             @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
-                    <v-col cols="4" sm="4" md="2">
+                    <v-col cols="12" md="2">
                         <VCheckbox3 v-model="form.procesado" valueTrue="1" valueFalse="0" label="PROCESADO"
                             @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
-                    <v-col cols="3" sm="2" md="2" class="text-left">
-                        <v-btn fab small class="primary" @click="$refs.dataTable.getRecords()"><v-icon>mdi-magnify</v-icon></v-btn>
-                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
-                <v-spacer></v-spacer>
-
                 <template #crud>
-                        <v-btn color="success" small @click="regenerate()" :loading="form.busy">
-                            <VueIcon icon="mdi-compost" left></VueIcon>
+                    <v-col cols="auto">
+                        <v-spacer></v-spacer>
+                        <v-btn color="success" small outlined @click="regenerate()" :loading="form.busy">
+                            <VueIcon icon="gif-bug" left></VueIcon>
                             REGENERAR
                         </v-btn>
+                    </v-col>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form" showExpand
                 singleExpand>
                 <template #enviado="{ item }">

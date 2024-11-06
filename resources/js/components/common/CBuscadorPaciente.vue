@@ -2,8 +2,9 @@
     <v-card flat class="d-flex">
         <v-autocomplete dense outlined clearable
             :loading="loading"
+            label="Paciente"
             :items="pacientes"
-            label="Paciente [Apellidos y Nombres]"
+            placeholder="Paciente [Apellidos y Nombres]"
             v-model="pacienteId"
             hide-details="auto"
             class="input-prepend"
@@ -46,8 +47,8 @@ export default {
                 } finally {
                     this.loading = false
                 }
-            }, 300);
-
+            }, 300); 
+  
         },
 
         pacienteChange(){
@@ -55,7 +56,7 @@ export default {
                 this.pacientes = []
             }
             this.$emit('selected',this.pacienteId)
-
+            
         },
 
         limpiarRegistro(){

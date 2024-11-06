@@ -3,49 +3,49 @@
     v-model="dialog"
     width="700"
     scrollable
-    persistent
+    persistent    
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
-        <v-card-title>
-            <v-icon left v-if="icon">{{ icon }}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
-        </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-      <v-card-text class="pt-3">
+      <v-card-title>
+        <v-icon left v-if="icon">{{ icon }}</v-icon>
+        {{ title }}
+
+        <v-spacer></v-spacer>
+        <v-btn icon @click="close()">
+          <v-icon>mdi-close</v-icon>
+        </v-btn>
+      </v-card-title>
+      <v-card-text class="pt-3">        
         <v-row>
-          <v-col class="d-flex" cols="12" md="12">
-            <v-autocomplete
-              :loading="loadingMeta"
+          <v-col class="d-flex" cols="12" md="12">        
+            <v-autocomplete   
+              :loading="loadingMeta"         
               :items="meta.departamentosHospitalOptions"
               label="Departamento"
               hide-details="auto"
               v-model="form.IdDepartamentosHospital"
               dense
-              outlined
+              outlined                
             >
             </v-autocomplete>
           </v-col>
         </v-row>
         <v-row>
-          <v-col class="d-flex" cols="12" md="12">
-            <v-autocomplete
-              :loading="loadingMeta"
+          <v-col class="d-flex" cols="12" md="12">        
+            <v-autocomplete     
+              :loading="loadingMeta"         
               :items="meta.upsOptions"
               label="Ups"
               hide-details="auto"
               v-model="form.IdUps"
               dense
-              outlined
+              outlined                
             >
             </v-autocomplete>
           </v-col>
         </v-row>
-
+    
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -55,7 +55,7 @@
           v-if="action == 'create'"
           :loading="saving"
           :disabled="loadingForm"
-          >Crear</v-btn
+          >Guardar</v-btn
         >
         <v-btn
           color="success"
@@ -85,25 +85,25 @@ export default {
 
   data() {
     return {
-      icon: "mdi-shopping-outline",
+      icon: "mdi-clipboard-check",
       title: "Gestión - Ups",
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,
+      loadingForm: false,     
       form: new Form({
         IdUpsDepartamentosHospital:null,
         IdDepartamentosHospital: null,
         IdUps:null,
-        Estado:1,
+        Estado:1,    
       }),
       meta: {
-        departamentosHospitalOptions: [],
+        departamentosHospitalOptions: [],       
         upsOptions:[],
       },
       loadingMeta: false,
       loadedMeta: false,
-      action: null,
+      action: null,      
     };
   },
 
@@ -113,14 +113,14 @@ export default {
       this.form.reset();
       this.dialog = true;
       this.action = action;
-
-
+      
+      
        if(!this.loadedMeta) this.getMeta()
             if(action!='create'){
-                try{
+                try{                    
                     this.loading=true;
                     const itemTemp=  JSON.parse(JSON.stringify(item));
-                    this.form.fill(itemTemp);
+                    this.form.fill(itemTemp);                   
                 }catch(error){
                     this.toast('error', 'No se pudo recuperar la informacion de turnos.')
                 }finally{
@@ -135,8 +135,8 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
-
-    },
+      
+    },   
 
     async onSubmit() {
       try {
@@ -194,10 +194,10 @@ export default {
             this.form.reset()
             this.action = null
             this.item = null
-            this.index = null
-            this.dialog = false
-
-        },
+            this.index = null            
+            this.dialog = false         
+          
+        },   
     async getMeta() {
       try {
         this.loadingMeta = true;

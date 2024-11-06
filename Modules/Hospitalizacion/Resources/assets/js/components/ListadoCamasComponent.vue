@@ -1,10 +1,9 @@
 <template>
-    <v-card width="100%">
-        <v-divider class="ma-0"></v-divider>
-        <v-row class="ml-3 mr-3 mt-2 mb-1">
-            <v-col cols="12" sm="6" class="mb-n4">
+    <div>
+        <v-row class="mt-0 pt-0">
+            <v-col cols="6">
                 <v-select
-                    dense clearable
+                    dense
                     outlined
                     v-model="IdTipoServicio"
                     :items="tipoServicioLista"
@@ -14,12 +13,13 @@
                     disabled
                 ></v-select>
             </v-col>
-            <v-col cols="12" sm="6" class="mb-n4">
+            <v-col cols="6">
                 <v-autocomplete
-                    dense outlined clearable
+                    dense
+                    outlined
                     v-model="IdServicioPropietarioComputed"
                     :items="serviciosLista"
-                    label="Consultorio"
+                    label="Servicio / Ambiente"
                     item-value="IdServicio"
                     item-text="Nombre"
                 >
@@ -45,22 +45,23 @@
                 </v-autocomplete>
             </v-col>
         </v-row>
-
+        <v-row>
+            <v-col cols="12">
                 <v-data-table
-                    dense disable-sort
+                    dense
                     :headers="cabeceraTabla"
                     :items="listadoTabla"
                     :item-class="setColorRow"
                     :items-per-page="15"
                 >
                     <template v-slot:item.estado_cama.Descripcion="{ item }">
-                        <v-chip class="mr-1" text-color="white" :color="setColorEstado(item)" small>
+                        <v-chip class="mr-1" text-color="black" :color="setColorEstado(item)" small>
                             {{ (item.Estado)?item.estado_cama.Descripcion:'-' }}
                         </v-chip>
                     </template>
 
                     <template v-slot:item.actions="{ item }">
-                            <!-- <v-btn v-i color="primary" icon tile x-small @click="consultar(item)">
+                            <v-btn v-i color="primary" icon tile x-small @click="consultar(item)">
                                 <v-icon>mdi-eye {{ item.IdCama }}</v-icon>
                             </v-btn>
                             <v-btn color="warning" icon tile x-small @click="modificar(item)" v-if="item.Estado">
@@ -68,43 +69,13 @@
                             </v-btn>
                             <v-btn color="error" icon tile x-small @click="eliminar(item)" v-if="item.Estado">
                                 <v-icon>mdi-close</v-icon>
-                            </v-btn> -->
-                        <v-menu offset-y>
-                            <template v-slot:activator="{ on, attrs }">
-                                <v-btn icon small
-                                    v-bind="attrs"
-                                    v-on="on"
-                                >
-                                    <v-icon small>mdi-cog</v-icon>
-                                </v-btn>
-                            </template>
-
-                            <v-list dense>
-                                <v-list-item @click="consultar(item)">
-                                    <v-list-item-title>
-                                        <v-icon small left>mdi-eye</v-icon>
-                                        Ver
-                                    </v-list-item-title>
-                                </v-list-item>
-                                <v-list-item @click="modificar(item)" v-if="item.Estado">
-                                    <v-list-item-title class="success--text">
-                                        <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                        Editar
-                                    </v-list-item-title>
-                                </v-list-item>
-                                <v-list-item @click="eliminar(item)" v-if="item.Estado">
-                                    <v-list-item-title class="error--text">
-                                        <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                        Eliminar
-                                    </v-list-item-title>
-                                </v-list-item>
-                            </v-list>
-                        </v-menu>
+                            </v-btn>
                     </template>
 
                 </v-data-table>
-
-    </v-card>
+            </v-col>
+        </v-row>
+    </div>
 </template>
 
 <script>
@@ -178,16 +149,16 @@ export default {
 
         setConfiguracionTabla() {
             this.cabeceraTabla = [
-                {text: "Código", value: "Codigo", align: "center"},
+                {text: "Código", value: "Codigo"},
                 {text: "N° Físico", value: "CodigoFisico"},
-                {text: "Estado", value: "estado_cama.Descripcion", align: "center"},
+                {text: "Estado", value: "estado_cama.Descripcion"},
                 {text: "Apellido Paterno", value: "paciente.ApellidoPaterno"},
                 {text: "Apellido Materno", value: "paciente.ApellidoMaterno"},
                 {text: "Primer Nombre", value: "paciente.PrimerNombre"},
                 {text: "Segundo Nombre", value: "paciente.SegundoNombre"},
-                {text: "N° Historia Clínica", value: "paciente.NroHistoriaClinica", align: "center"},
+                {text: "N° Historia Clínica", value: "paciente.NroHistoriaClinica"},
                 {text: "Servicio Actual", value: "servicio_paciente_actual"},
-                {text: "Acciones", value: "actions", sortable: false, align: "center"},
+                {text: "", value: "actions", sortable: false},
             ];
         },
 
@@ -243,9 +214,9 @@ export default {
             if(item.Estado) {
                 switch (item.IdEstadoCama)
                 {
-                    case 1: return 'success';
-                    case 2: return 'primary';
-                    case 3: return 'error';
+                    case 1: return 'light-green lighten-5';
+                    case 2: return 'light-blue lighten-5';
+                    case 3: return 'red lighten-5';
                     case 4: return 'grey lighten-1';
                     case 5: return 'grey lighten-1';
                 }

@@ -23,7 +23,7 @@
 
                         <v-col cols="12" md="4" sm="4">
                             <v-text-field dense outlined
-                                type="search" clearable
+                                type="search"
                                 label="Código del Paquete"
                                 v-model="form.Codigo"
                                 hide-details
@@ -33,7 +33,7 @@
 
                         <v-col cols="9" md="5" sm="5">
                             <v-text-field dense outlined
-                                type="search" clearable
+                                type="search"
                                 label="Nombre del Paquete"
                                 v-model="form.Descripcion"
                                 hide-details
@@ -42,7 +42,7 @@
                         </v-col>
 
                         <v-col cols="3" sm="3" md="3" class="text-left">
-                            <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                            <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                         </v-col>
 
                     </v-row>

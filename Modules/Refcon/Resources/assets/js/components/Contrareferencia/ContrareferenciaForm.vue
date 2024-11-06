@@ -10,11 +10,10 @@
 
                 <v-card flat width="100%">
                     <v-card-title>
-                        <v-icon left v-if="icon">{{ icon }}</v-icon>
-                            {{ title }}
-                        <div style="width: 220px" class="ml-3">
+                        {{  title  }}
+                        <div style="width: 180px" class="ml-3">
                             <v-text-field outlined dense rounded
-                                label="N° Cuenta" clearable
+                                placeholder="N° Cuenta"
                                 v-model="formSearch.NumeroCuenta"
                                 hide-details="auto"
                                 :error="formSearch.errors.has(`NumeroCuenta`)"
@@ -35,8 +34,8 @@
                         </v-chip>
 
                         <v-spacer></v-spacer>
-                        <v-btn dark fab x-small color="error" @click="close()">
-                            <v-icon >mdi-close</v-icon>
+                        <v-btn @click="close()" icon>
+                            <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </v-card-title>
                 </v-card>
@@ -131,7 +130,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Crear
+                    Guardar
                 </v-btn>
                 <v-btn color="success"
                     v-if="action=='edit' && this.form.IdSolicitud"
@@ -139,7 +138,7 @@
                     :loading="saving"
                     :disabled="(saving || sending) || !!form.Enviado"
                 >
-                    Actualizar
+                    Modificar
                 </v-btn>
                 <v-btn color="error"
                     v-if="action=='delete' && this.form.IdSolicitud"
@@ -179,8 +178,8 @@ export default {
     data() {
         return {
             tab: 'tab-datos',
-            icon: 'mdi-arrow-top-right-bottom-left-bold',
-            title: 'Contrareferencia',
+            icon: 'mdi-table',
+            title: 'CONTRAREFERENCIA',
             apiResource: '/refcon/contrareferencias',
             dialog: false,
             saving: false,
@@ -269,7 +268,7 @@ export default {
                 Diagnosticos: [],
 
                 Tratamientos: [],
-
+            
                 Estado: null,
                 Enviado: null,
                 IdDocumento: null,
@@ -370,8 +369,8 @@ export default {
 
 
         hasErrors(tab) {
-
-
+            
+            
             if(tab=='paciente') {
                 const errors = this.form.errors
                 let props = Object.keys(this.form.Paciente).map( prop => `Paciente.${prop}`)
@@ -494,7 +493,7 @@ export default {
                 this.searchingReferencia = false
             }
         },
-
+        
         async open({action, item=null}) {
             this.dialog = true
             this.action = action

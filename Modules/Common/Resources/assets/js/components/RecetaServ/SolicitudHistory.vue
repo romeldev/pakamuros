@@ -5,7 +5,7 @@
                 <v-icon left>mdi-timeline</v-icon>
                 HISTORIAL SOLICITUDES
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="dialog = false">
+                <v-btn icon x-small @click="dialog = false">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-subtitle>

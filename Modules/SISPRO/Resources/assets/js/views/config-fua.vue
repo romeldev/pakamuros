@@ -1,12 +1,11 @@
 <template>
-    <v-card class="ma-3 pa-2" outlined
-    >
+    <v-card class="ma-3 mx-auto" outlined width="700">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
             <v-btn icon @click="getData()" :loading="loading">
-                <v-icon color="primary">mdi-reload</v-icon>
+                <v-icon>mdi-reload</v-icon>
             </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -114,7 +113,7 @@
 export default {
     data() {
         return {
-            icon: 'mdi-file-document-alert-outline',
+            icon: 'mdi-table',
             title: 'CONFIGURACIÓN DE FUA',
             loading: false,
 
@@ -148,7 +147,7 @@ export default {
     },
 
     methods: {
-
+     
 
         async getData() {
             this.form.clear()
@@ -163,7 +162,7 @@ export default {
             } finally {
                 this.loading = false
             }
-
+            
         },
         async onSubmit() {
             try {

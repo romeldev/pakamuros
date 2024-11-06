@@ -1,51 +1,61 @@
 <template>
-    <v-card>
-        <v-card-title class="pa-3">
+    <v-card outlined class="mt-2">
+        <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
 
-            <!-- <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
+            <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
                 <v-icon>mdi-magnify</v-icon>
-            </v-btn> -->
+            </v-btn>
             <v-spacer></v-spacer>
         </v-card-title>
-        <v-divider class="ma-0"></v-divider>
+
         <v-card-text class="pa-0">
-            <v-row class="pa-3">
+            <v-row class="pa-3 mb-3">
                 <!-- Fecha -->
-                <v-col cols="12" sm="4" md="3">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense clearable outlined type="date" label="Fecha" v-model="form.Fecha"
                         hide-details="auto" :error="form.errors.has('Fecha')" :error-messages="form.errors.get('Fecha')"
                         @change="getData()"></v-text-field>
                 </v-col>
 
                 <!-- IdServicio -->
-                <v-col cols="12" sm="8" md="3">
-                    <v-select dense outlined clearable :items="serviciosEmergencia" label="Consultorio"
+                <v-col cols="12" sm="6" md="4">
+                    <v-select dense outlined clearable :items="serviciosEmergencia" label="Servicio"
                         v-model="form.IdServicio" hide-details="auto" :error="form.errors.has('IdServicio')"
                         :error-messages="form.errors.get('IdServicio')" @change="getData()"></v-select>
                 </v-col>
 
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="9" sm="9" md="4">
-                    <v-text-field dense outlined type="search" label="Buscar filtro" v-model="form.BuscarTexto"
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro" v-model="form.BuscarTexto"
                         hide-details="auto" :error="form.errors.has('BuscarTexto')"
                         :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
                         <template #prepend>
                             <div style="width: 150px;">
-                                <v-select dense outlined :items="filtros" label="Filtro" v-model="form.BuscarPor"
+                                <v-select dense outlined :items="filtros" placeholder="Filtro" v-model="form.BuscarPor"
                                     hide-details="auto" :error="form.errors.has('BuscarPor')"
                                     :error-messages="form.errors.get('BuscarPor')" @search="getData()"></v-select>
                             </div>
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="3" md="2" sm="3" class="text-left">
-                    <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                <v-col cols="12" sm="6" md="4">
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="SOLO SIN ALTA"
+                        v-model="form.SoloSinEgreso"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloSinEgreso')"
+                        :error-messages="form.errors.get('SoloSinEgreso')"
+                        @change="getData()"
+                    ></v-switch>
                 </v-col>
             </v-row>
 
-            <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+            <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 disable-pagination hide-default-footer mobile-breakpoint="0">
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }">
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
@@ -62,7 +72,7 @@
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-btn x-small rounded outlined color="info"
                         @click="$router.push({ name: 'enfermeria.atencion.index', params: { id: item.IdAtencion } })">
-                        Atención
+                        Atencion
                     </v-btn>
 
 
@@ -128,7 +138,7 @@
 
         <v-card-actions>
             <div style="width: 120px;">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Item por página"
+                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Item por pagina"
                     hide-details="auto" @change="getData()"></v-select>
             </div>
             <v-pagination class="mx-auto" v-model="form.page" :length="pageCount" total-visible="7"
@@ -146,18 +156,19 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES - ENFERMERIA',
+            title: 'ANTENCIONES - EFERMERIA',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
             apiResource: '/enfermeria/atenciones',
 
             form: new Form({
-                Fecha: this.$moment().format('YYYY-MM-DD'),
-                // Fecha: null,
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+                Fecha: null,
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,
+                SoloSinEgreso: '1',
                 page: 1,
             }),
 
@@ -175,7 +186,7 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento' },
-                { text: 'Consultorio Actual', value: 'ServicioActual' },
+                { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llegó AS', value: 'LlegoAlServicio', align: 'center' },
                 // { text: 'Pago Consulta', value: 'text' },
                 // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
@@ -183,7 +194,7 @@ export default {
                 { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Tipo Financiamiento', value: 'Plan' },
                 // { text: 'Usuario', value: 'text' },
-                { text: 'Acciones', value: 'actions', align: 'center' },
+                { text: '', value: 'actions', align: 'center' },
             ],
 
             items: [],

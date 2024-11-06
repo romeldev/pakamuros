@@ -6,50 +6,50 @@
         </template>
         <template v-slot:body>
             <v-row>
-                <v-col cols="12" sm="12" md="9">
+                <v-col cols="12" md="9">
                     <v-row dense>
-                        <v-col cols="12" md="3" sm="3">
+                        <v-col sm="3">
                             <SearchNroCuenta :error="form.errors.has('atencion_id')" :disabled="readonly_edit"
                                 :errorMessages="form.errors.get('atencion_id')" ref="nroCuentaRef"
                                 @selected="handleAtencion" @cleared="cleared"></SearchNroCuenta>
                         </v-col>
-                        <v-col cols="12" md="9" sm="9">
+                        <v-col sm="9">
                             <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (PACIENTE)"
                                 v-model="paciente.ApellidosNombres" readonly></v-text-field>
                         </v-col>
-                        <v-col cols="4" md="3" sm="3">
+                        <v-col sm="3">
                             <v-text-field dense outlined hide-details="auto" :label="paciente.tipoDocIdentidad"
                                 v-model="paciente.NroDocumento" readonly></v-text-field>
                         </v-col>
-                        <v-col cols="4" md="3" sm="3">
+                        <v-col sm="3">
                             <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.edad_text"
                                 :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
                         </v-col>
-                        <v-col cols="4" md="3" sm="3">
+                        <v-col sm="3">
                             <v-text-field dense outlined readonly hide-details="auto" label="H.C."
                                 v-model="paciente.NroHistoriaClinica">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="4" md="3" sm="3">
+                        <v-col sm="3">
                             <v-text-field dense outlined readonly hide-details="auto" v-model="paciente.seguroSis.sis"
                                 :label="paciente.seguroSis.id ? paciente.seguroSis.descTipoSeguro : 'SIS'"
                                 :error-messages="form.errors.get('IdSiaSis')">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="8" md="12" sm="12">
-                            <v-autocomplete dense outlined hide-details="auto" label="Consultorio Origen"
+                        <v-col cols="4">
+                            <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
                                 :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="servicios"
                                 :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                         </v-col>
-                        <v-col cols="12" md="9" sm="12" class="mt-n2">
-                            <v-radio-group v-model="form.es_emergencia" row dense
+                        <v-col sm="4">
+                            <v-radio-group v-model="form.es_emergencia" row
                                 :error-messages="form.errors.get('es_emergencia')">
-                                <v-radio label="Emergencia" :value="true" class="fix_radio"></v-radio>
-                                <v-radio label="Electiva" :value="false" class="fix_radio"></v-radio>
-                                <v-radio label="Cirugía día/Procedimiento" :value="null" class="fix_radio"></v-radio>
+                                <v-radio label="EMERGENCIA" :value="true" class="fix_radio"></v-radio>
+                                <v-radio label="ELECTIVA" :value="false" class="fix_radio"></v-radio>
+                                <v-radio label="CIRUGIA DIA/PROCEDIMIENTO" :value="null" class="fix_radio"></v-radio>
                             </v-radio-group>
                         </v-col>
-                        <v-col cols="12" md="3" sm="12">
+                        <v-col sm="4">
                             <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (CIRUGÍA)"
                                 :error-messages="form.errors.get('fecha_estimada_qx')" :disabled="form.es_emergencia"
                                 v-model="form.fecha_estimada_qx"></v-text-field>
@@ -70,8 +70,8 @@
                             </v-tabs>
                             <v-tabs-items v-model="tab">
                                 <v-tab-item value="tab-1">
-                                    <v-row class="ma-1">
-                                        <v-col cols="12">
+                                    <v-row>
+                                        <v-col cols="6">
                                             <BuscadorDiagnostico @selected="handleDiagnostico"></BuscadorDiagnostico>
                                         </v-col>
                                         <v-col cols="12">
@@ -84,7 +84,7 @@
                                             </v-alert>
                                         </v-col>
                                         <template v-if="form.diagnosticos.length > 0">
-                                            <v-col cols="12">
+                                            <v-col cols="6">
                                                 <BuscadorCatalogoServicio @selected="handleProducto"
                                                     placeholder="Intervención Quirurgica"
                                                     :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
@@ -114,7 +114,7 @@
                                                 </v-alert>
                                             </v-col>
                                         </template>
-                                        <v-col cols="12">
+                                        <v-col cols="6">
                                             <BuscadorCatalogoServicio @selected="handleTratamientoAlt"
                                                 placeholder="Tratamiento Quirúrgico alternativo"
                                                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
@@ -145,7 +145,7 @@
                                     </v-row>
                                 </v-tab-item>
                                 <v-tab-item value="tab-2">
-                                    <v-col cols="12">
+                                    <v-col cols="6">
                                         <BuscadorDiagnostico @selected="handleComorbilidad"
                                             placeholder="Buscar comorbilidad">
                                         </BuscadorDiagnostico>
@@ -213,7 +213,7 @@
                                                     </td>
                                                     <td>
                                                         <v-btn icon @click="rmConsecuencia(index)">
-                                                            <v-icon small color="red">mdi-delete</v-icon>
+                                                            <v-icon color="red">mdi-close</v-icon>
                                                         </v-btn>
                                                     </td>
                                                 </tr>
@@ -223,12 +223,12 @@
                                 </v-tab-item>
                             </v-tabs-items>
                         </v-col>
-                        <v-col cols="12" sm="4" md="4">
+                        <v-col sm="4">
                             <v-autocomplete dense outlined hide-details="auto" label="CIRUJANO"
                                 v-model="form.especialista_id" :items="meta.usuarios"
                                 :error-messages="form.errors.get('especialista_id')"></v-autocomplete>
                         </v-col>
-                        <v-col cols="12" sm="8" md="8">
+                        <v-col sm="8">
                             <v-autocomplete dense outlined hide-details="auto" label="ASISTENTES"
                                 v-model="form.asistentes_ids" :items="meta.usuarios"
                                 :error-messages="form.errors.get('asistentes_ids')" multiple>
@@ -242,22 +242,22 @@
                                 </template>
                             </v-autocomplete>
                         </v-col>
-                        <v-col cols="6" sm="6" md="3">
+                        <v-col sm="3">
                             <v-text-field dense outlined hide-details="auto" type="number" label="TIEMPO OPER. (Hrs)"
                                 :error-messages="form.errors.get('tiempo_operatorio')"
                                 v-model="form.tiempo_operatorio"></v-text-field>
                         </v-col>
-                        <v-col cols="6" sm="6" md="3">
+                        <v-col sm="3">
                             <v-text-field dense outlined hide-details="auto" label="HEMOGLOBINA" v-model="form.hemoglobina"
                                 :error-messages="form.errors.get('hemoglobina')"
                                 :loading="loadingPacDetalle"></v-text-field>
                         </v-col>
-                        <v-col cols="6" sm="6" md="3">
+                        <v-col sm="3">
                             <v-text-field dense outlined hide-details="auto" label="GRUPO SANGUINEO"
                                 v-model="form.grupo_sanguineo" :error-messages="form.errors.get('grupo_sanguineo')"
                                 :loading="loadingPacDetalle"></v-text-field>
                         </v-col>
-                        <v-col cols="6" sm="6" md="3">
+                        <v-col sm="3">
                             <v-text-field dense outlined hide-details="auto" label="FACTOR RH" v-model="form.factor_rh"
                                 :error-messages="form.errors.get('factor_rh')" :loading="loadingPacDetalle"></v-text-field>
                         </v-col>
@@ -267,7 +267,7 @@
                         </v-col>
                     </v-row>
                 </v-col>
-                <v-col cols="12" sm="12" md="3">
+                <v-col cols="12" md="3">
                     <HistorialSSOP ref="historialSSOP"></HistorialSSOP>
                 </v-col>
             </v-row>

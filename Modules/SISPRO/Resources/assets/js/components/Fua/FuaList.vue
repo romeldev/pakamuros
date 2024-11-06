@@ -1,24 +1,25 @@
 <template>
     <v-card outlined>
         <v-card-title class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
+            <v-icon left>{{icon}}</v-icon>
+            {{ title }}
+            <v-btn icon color="error" @click="showTutoFarmacia()" class="ml-3">
+                <v-icon>mdi-youtube</v-icon>
+            </v-btn>
+
+            <v-spacer></v-spacer>
+            <v-btn small color="primary" rounded class="ml-3"
                 @click="clickCrud()"
                 v-if="$canItem('Fuas', 'Agregar')"
             >
-                <v-icon>mdi-plus</v-icon>
-            </v-btn>
-            <v-spacer></v-spacer>
-            <v-btn icon color="error" @click="showTutoFarmacia()" class="ml-3">
-                <v-icon x-large>mdi-youtube</v-icon>
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
             </v-btn>
         </v-card-title>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <v-row class="pa-3">
+        <v-card-text class="px-0 py-0">
+            <v-row class="px-3">
                 <!-- Desde -->
-                <v-col cols="6" sm="4" md="4">
+                <v-col cols="12" sm="6" md="2">
                     <v-text-field dense outlined clearable
                         type="date"
                         label="Desde"
@@ -30,7 +31,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- IdServicio -->
-                <v-col cols="6" sm="4" md="4">
+                <v-col cols="12" sm="6" md="2">
                     <v-text-field dense outlined clearable
                         type="date"
                         label="Hasta"
@@ -43,9 +44,9 @@
                 </v-col>
 
                 <!-- Estado -->
-                <v-col cols="12" sm="4" md="4">
+                <v-col cols="12" sm="6" md="2">
                     <v-select dense outlined multiple
-                        :items="fuaEstados"
+                        :items="meta.fuaEstados"
                         label="Estado"
                         v-model="form.Estado"
                         hide-details="auto"
@@ -55,7 +56,7 @@
                     ></v-select>
                 </v-col>
 
-                <v-col cols="9" sm="8" md="6">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         type="search"
                         placeholder="Buscar filtro"
@@ -82,9 +83,8 @@
                     </v-text-field>
                 </v-col>
 
-
                 <!-- FormatoManual -->
-                <v-col cols="3" sm="4" md="2">
+                <v-col cols="12" sm="6" md="2">
                     <v-checkbox dense outlined
                         true-value="1"
                         false-value="0"
@@ -93,6 +93,22 @@
                         hide-details="auto"
                         @change="getData()"
                     ></v-checkbox>
+                </v-col>
+
+                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
+                    <v-select dense outlined clearable
+                        :items="meta.mServicios"
+                        label="Servicio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('ServicioId')"
+                        :error-messages="form.errors.get('ServicioId')"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+
+                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
+                    <CBuscadorEmpleado @selected="selected" :label="'Digitador'" />
                 </v-col>
 
             </v-row>
@@ -126,7 +142,7 @@
                                 v-on="on"
                                 :loading="synchronizing.includes(item.IdFua)"
                             >
-                                 <v-icon samll color="primary">mdi-update</v-icon>
+                                 <v-icon>mdi-update</v-icon>
                             </v-btn>
                         </template>
                         <v-list dense class="py-0">
@@ -154,31 +170,31 @@
                                 v-bind="attrs"
                                 v-on="on"
                             >
-                                <v-icon small>mdi-cog</v-icon>
+                                <v-icon>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list dense>
+                        <v-list dense class="py-0">
                             <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
-                                <v-list-item-title class="warning--text">
-                                    <v-icon small class="warning--text" left>mdi-file</v-icon>
+                                <v-list-item-title>
+                                    <v-icon left>mdi-file</v-icon>
                                     Reporte
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Fuas', 'Consultar')">
                                 <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
+                                    <v-icon left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Fuas', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                <v-list-item-title>
+                                    <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Fuas', 'Eliminar')">
                                 <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
@@ -234,6 +250,8 @@ export default {
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 Estado: null,
                 FormatoManual: 0,
+                IdServicio: null,
+                IdDigitador: null
             }),
 
             headers: [
@@ -249,7 +267,7 @@ export default {
                 { text: 'Digitador', value: 'Digitador' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Cuenta', value: 'Cuentas' },
-                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
+                { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],
@@ -269,13 +287,20 @@ export default {
                 { text: 'ID', value: 'IdFua' },
             ],
 
-            fuaEstados: [
+            /*fuaEstados: [
                 { text: 'ABIERTO', value: 1 },
                 { text: 'CERRADO', value: 2 },
                 { text: 'EMPAQUETADO', value: 3 },
                 { text: 'ENVIADO', value: 4 },
                 { text: 'OBSERVADO', value: 5 },
-            ],
+            ],*/
+
+            loadingMeta: false,
+            meta:{
+                mServicios: [],
+                fuaEstados: [],
+            }
+
         }
     },
 
@@ -286,6 +311,7 @@ export default {
             this.form.IdCuenta = this.$route.query.IdCuenta
         }
         this.getData()
+        this.getMeta()
     },
 
     methods: {
@@ -377,6 +403,25 @@ export default {
         generaReporte(item) {
             window.open(`/sis/fuas/${item.IdFua}/pdf`,'_blank');
         },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = {service: "getMetaFuaList"};
+                const { data } = await this.form.get("/sis/common", { params });
+                this.meta = data;
+                this.loadedMeta = true;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
+
+        selected(IdEmpleado){
+            this.form.IdDigitador = IdEmpleado
+            this.getData()
+        }
     }
 }
 </script>

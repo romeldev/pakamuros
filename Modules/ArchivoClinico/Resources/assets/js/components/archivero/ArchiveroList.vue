@@ -1,11 +1,11 @@
 <template>
-    <v-card class="py-3">
-        <v-card-subtitle class="pa-0">
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Asignación de HC" @click:create="$emit('click:crud')"
+    <v-card elevation="0">
+        <v-card-subtitle>
+            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Archivero" @click:create="$emit('click:crud')"
                 @click:search="$refs.dataTable.getRecords()" crud>
             </CDataFilter>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-card-text>
             <CDataTable apiResource="/archivoclinico/archivero" ref="dataTable" :headers="headers" autoSearch>
                 <template slot="empleado" slot-scope="{ item }">
                     {{ item.empleado | capitalize}}
@@ -38,10 +38,10 @@ export default {
     data: () => ({
         headers: [
             { text: 'Usuario', value: 'empleado' },
-            { text: 'Dígitos Asignados', align: 'center', value: 'digitos_asignados' },
-            { text: 'Fecha Creación', align: 'center', value: 'created_at', 'width': '15rem' },
-            { text: 'Fecha Actualización', align: 'center', value: 'updated_at', 'width': '15rem' },
-            { text: 'Acciones', value: 'actions', align: 'center', sortable: false, "width":"10rem" },
+            { text: 'Dígitos Asignados', value: 'digitos_asignados' },
+            { text: 'Fecha Creación', value: 'created_at', 'width': '15rem' },
+            { text: 'Fecha Actualización', value: 'updated_at', 'width': '15rem' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width":"10rem" },
         ],
     }),
     methods: {

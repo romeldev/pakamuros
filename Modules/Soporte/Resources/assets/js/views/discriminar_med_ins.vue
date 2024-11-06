@@ -1,21 +1,21 @@
 <template>
-    <v-card>
-        <v-card-title class="d-flex py-2">
+    <v-card outlined class="mt-2">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <!-- <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
+            <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
                 <v-icon >mdi-magnify</v-icon>
-            </v-btn> -->
+            </v-btn>
             <v-spacer></v-spacer>
         </v-card-title>
-        <v-divider class="ma-0 mb-3"></v-divider>
+
         <v-card-text class="pa-0">
-            <v-row class="pa-2">
+            <v-row class="pa-3 mb-3">
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="10" sm="9" md="6">
-                    <v-text-field dense outlined clearable
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
                         type="search"
-                        label="Buscar"
+                        placeholder="Buscar..."
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -27,7 +27,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    label="Filtro"
+                                    placeholder="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -38,12 +38,9 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="2" sm="3" md="2">
-                    <v-btn fab small class="primary right" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
             </v-row>
 
-            <v-data-table dense
+            <v-data-table
                 :headers="headers"
                 :items="items"
                 :loading="loading"
@@ -57,14 +54,13 @@
                 <template v-slot:[`item.TipoProducto`]="{ item }" >
                     <v-switch dense
                         v-model="item.TipoProducto"
-                        inset small
+                        inset
                         true-value="1"
                         false-value="0"
                         hide-details="auto"
                         @change="onSubmit(item)"
                         :loading="loadingItem==item.IdProducto"
                         :disabled="loadingItem==item.IdProducto"
-                        style="height: 40px;"
                     ></v-switch>
                 </template>
             </v-data-table>
@@ -93,8 +89,8 @@
 export default {
     data() {
         return {
-            icon: 'mdi-pill',
-            title: 'CATÁLOGO MEDICAMENTOS E INSUMOS',
+            icon: 'mdi-table',
+            title: 'CATALOGO MEDICAMENTOS E INSUMOS',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
@@ -106,19 +102,19 @@ export default {
             }),
 
             filtros: [
-                { text: 'Código', value: 'Codigo' },
+                { text: 'Codigo', value: 'Codigo' },
                 { text: 'Nombre', value: 'Nombre' },
             ],
 
             headers: [
-                { text: 'ID', value: 'IdProducto', width: 100, align: 'center'  },
-                { text: 'Código', value: 'Codigo', width: 100, align: 'center'  },
+                { text: 'ID', value: 'IdProducto', width: 100 },
+                { text: 'Codigo', value: 'Codigo', width: 100 },
                 { text: 'Nombre', value: 'Nombre' },
                 // { text: 'Denominacion', value: 'Denominacion' },
                 // { text: 'Concentracion', value: 'Concentracion' },
                 // { text: 'Presentacion', value: 'Presentacion' },
                 // { text: 'FormaFarmaceutica', value: 'FormaFarmaceutica' },
-                { text: 'Insumo', value: 'TipoProducto', width: 100, align: 'center' },
+                { text: 'ES INSUMO', value: 'TipoProducto', width: 100, align: 'center' },
             ],
 
             items: [],

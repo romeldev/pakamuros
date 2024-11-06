@@ -1,30 +1,37 @@
 <template>
-    <v-card>
-        <v-card-title class="d-flex py-2">
+    <v-card outlined>
+        <v-card-title>
+            <v-row>
+                <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
                     {{ title }}
-                    <v-btn small icon color="primary" class="ml-3"
+
+                    <v-btn icon @click="getData()" class="ml-3">
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
+                    <v-spacer></v-spacer>
+                    <v-btn color="info"
+                        small text
+                        :to="{name: 'emer.reportes.ingresos'}"
+                    >
+                        Reporte
+                    </v-btn>
+
+                    <v-btn color="primary"
+                        small text
                         @click="clickCrud()"
                         v-if="registraPreAdmision"
                     >
-                        <v-icon>mdi-plus</v-icon>
+                        <v-icon left>mdi-plus</v-icon>
+                        Nuevo
                     </v-btn>
 
-
-                    <v-spacer></v-spacer>
-                    <v-btn class="success" small
-                        :to="{name: 'emer.reportes.ingresos'}"
-                    >
-                        <v-icon>mdi-microsoft-excel</v-icon>Exportar
-                    </v-btn>
-                </v-card-title>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-
-                    <v-row class="pa-3">
+                </v-col>
+                <v-col cols="12">
+                    <v-row>
                         <!-- IdServicioTriaje -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-select dense outlined clearable
+                            <v-select dense outlined
                                 :items="serviciosTriaje"
                                 label="Triaje"
                                 v-model="form.IdServicioTriaje"
@@ -35,7 +42,7 @@
                             ></v-select>
                         </v-col>
                         <!-- Fecha -->
-                        <v-col cols="6" sm="6" md="4">
+                        <v-col cols="12" sm="6" md="4">
                             <v-text-field dense clearable outlined
                                 type="date"
                                 label="Fecha"
@@ -47,8 +54,8 @@
                             ></v-text-field>
                         </v-col>
                         <!-- IdTriaje -->
-                        <v-col cols="6" sm="6" md="4">
-                            <v-text-field dense outlined clearable
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense outlined
                                 type="search"
                                 label="Código Triaje"
                                 v-model="form.IdTriaje"
@@ -59,7 +66,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- IdIngreso -->
-                        <!-- <v-col cols="12" sm="6" md="4">
+                        <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
                                 type="search"
                                 label="ID Ingreso"
@@ -69,22 +76,10 @@
                                 :error-messages="form.errors.get('IdIngreso')"
                                 @search="getData()"
                             ></v-text-field>
-                        </v-col> -->
-                        <!-- ApellidosNombres -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense outlined clearable
-                                type="search"
-                                label="Paciente"
-                                v-model="form.ApellidosNombres"
-                                hide-details="auto"
-                                :error="form.errors.has('ApellidosNombres')"
-                                :error-messages="form.errors.get('ApellidosNombres')"
-                                @search="getData()"
-                            ></v-text-field>
                         </v-col>
                         <!-- NroDocumento -->
-                        <v-col cols="9" sm="6" md="4">
-                            <v-text-field dense outlined clearable
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense outlined
                                 type="search"
                                 label="N° Documento"
                                 v-model="form.NroDocumento"
@@ -94,14 +89,26 @@
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
-
-                        <v-col cols="3" sm="2" md="2" class="text-left">
-                            <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                        <!-- ApellidosNombres -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense outlined
+                                type="search"
+                                label="Paciente"
+                                v-model="form.ApellidosNombres"
+                                hide-details="auto"
+                                :error="form.errors.has('ApellidosNombres')"
+                                :error-messages="form.errors.get('ApellidosNombres')"
+                                @search="getData()"
+                            ></v-text-field>
                         </v-col>
-
-
+                        
                     </v-row>
-            <v-data-table dense
+                </v-col>
+            </v-row>
+        </v-card-title>
+
+        <v-card-text class="px-0 py-0">
+            <v-data-table
                 :headers="headers"
                 :items="items"
                 disable-sort
@@ -154,8 +161,8 @@
                 <template v-slot:[`item.Recibido`]="{ item }" >
 
                     <div v-if="item.IdEstanciaActual">
-                        <v-icon color="green" v-if="item.Recibido" small title="Confirmado">mdi-check-bold</v-icon>
-                        <v-icon color="error" v-else title="Pendiente" small>mdi-clock-outline</v-icon>
+                        <v-icon color="green" v-if="item.Recibido" title="Confirmado">mdi-check-bold</v-icon>
+                        <v-icon color="error" v-else title="Pendiente">mdi-clock-outline</v-icon>
 
                         <v-btn
                             x-small
@@ -170,14 +177,14 @@
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
 
-                    <v-btn x-small class="mb-1"
+                    <v-btn x-small
                         @click="clickCrudSignosVitales(item, index )"
                         rounded outlined
                         :color="item.IdSigno? 'pink': 'grey'"
                         block
                     >
                         <v-icon small left>mdi-heart-pulse</v-icon>
-                        Signos. V
+                        Signos.V
                     </v-btn>
 
                     <v-btn x-small
@@ -201,19 +208,20 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('edit', item, index )"  v-if="registraPreAdmision">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-file</v-icon>
-                                    Ingreso
-                                </v-list-item-title>
+                                <v-list-item-icon>
+                                    <v-icon>mdi-file-document</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Ingreso</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )"
                                 v-if="registraPreAdmision && item.IdAtencion==null"
                                 :disabled="item.IdUsuario!==$user().IdEmpleado"
                             >
-                            <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-icon>
+                                    <v-icon>mdi-delete</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title
+                                >Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -286,13 +294,13 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 // { text: 'Servicio Atención', value: 'TriajeServicio' },
                 { text: 'Cuenta', value: 'IdCuenta' },
-                { text: 'Consultorio Actual', value: 'ServicioActual' },
+                { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
-                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
+                { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
             meta: {},
-
+            
             items: [],
             itemsPerPage: 25,
             pageCount: 0,
@@ -320,7 +328,7 @@ export default {
     beforeDestroy() {
         this.finishSocket()
     },
-
+    
     computed: {
         ...mapGetters({
             barItems: 'GET_ITEMS'

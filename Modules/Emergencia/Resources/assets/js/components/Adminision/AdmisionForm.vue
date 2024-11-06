@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="950"
+        scrollable width="900"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -11,7 +11,7 @@
                     <v-col cols="12" class="d-flex">
                         <v-icon left v-if="icon">{{icon}}</v-icon>
                         {{ title }}
-                        <v-chip color="success" outlined small
+                        <v-chip color="success" outlined
                             v-if="form.IdCuentaAtencion"
                             class="ml-3 mt-1"
                         >
@@ -26,14 +26,13 @@
                         />
 
                         <v-spacer></v-spacer>
-                        <v-btn dark fab x-small color="error" @click="closeForm()">
+                        <v-btn icon @click="closeForm()">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </v-col>
                 </v-row>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
+            <v-card-text>
                 <v-row>
                     <v-col cols="12">
                         <InfoPaciente
@@ -57,7 +56,7 @@
                                 <v-row>
                                     <!-- IdOrigenAtencion -->
                                     <v-col cols="12">
-                                        <v-select dense outlined clearable
+                                        <v-select dense outlined
                                             :items="meta.origenes"
                                             label="Origen"
                                             v-model="form.IdOrigenAtencion"
@@ -69,11 +68,11 @@
                                     </v-col>
                                     <!-- IdServicioIngreso -->
                                     <v-col cols="12">
-                                        <v-autocomplete dense outlined clearable
+                                        <v-autocomplete dense outlined
                                             :items="serviciosIngreso"
                                             item-value="IdServicio"
                                             item-text="Nombre"
-                                            :label="`Consultorio ${form.IdServicioIngreso||''}`"
+                                            :label="`Servicio ${form.IdServicioIngreso||''}`"
                                             v-model="form.IdServicioIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('IdServicioIngreso')"
@@ -83,9 +82,9 @@
                                     </v-col>
                                     <!-- FechaHoraIngreso -->
                                     <v-col cols="12">
-                                        <v-text-field dense outlined clearable
+                                        <v-text-field dense outlined
                                             type="datetime-local"
-                                            label="Fecha Ingreso"
+                                            label="Fecha Ingr."
                                             v-model="form.FechaHoraIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('FechaHoraIngreso')"
@@ -94,9 +93,9 @@
                                     </v-col>
                                     <!-- IdMedicoIngreso -->
                                     <v-col cols="12">
-                                        <v-autocomplete dense outlined clearable
+                                        <v-autocomplete dense outlined
                                             :items="medicosIngreso"
-                                            :label="`Profesional de la Salud ${form.IdMedicoIngreso||''}`"
+                                            :label="`Medico ${form.IdMedicoIngreso||''}`"
                                             v-model="form.IdMedicoIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('IdMedicoIngreso')"
@@ -106,7 +105,7 @@
                                     </v-col>
                                     <!-- Edad -->
                                     <v-col cols="12" sm="6">
-                                        <v-text-field dense outlined clearable
+                                        <v-text-field dense outlined
                                             label="Edad"
                                             v-model="form.Edad"
                                             hide-details="auto"
@@ -127,7 +126,7 @@
                                     </v-col>
                                     <!-- IdTipoGravedad -->
                                     <v-col cols="12">
-                                        <v-select dense outlined clearable
+                                        <v-select dense outlined
                                             :items="meta.gravedades"
                                             label="Gravedad"
                                             v-model="form.IdTipoGravedad"
@@ -138,7 +137,7 @@
                                     </v-col>
                                     <!-- NombreAcompaniante -->
                                     <v-col cols="12">
-                                        <v-text-field dense outlined clearable
+                                        <v-text-field dense outlined
                                             label="Acompañante"
                                             v-model="form.NombreAcompaniante"
                                             hide-details="auto"
@@ -171,7 +170,7 @@
                                         <v-row>
                                             <!-- IdFuenteFinanciamiento -->
                                             <v-col cols="12">
-                                                <v-select dense outlined clearable
+                                                <v-select dense outlined
                                                     :items="meta.fuentesFinanciamiento"
                                                     label="Fuente de financiamiento"
                                                     v-model="form.IdFuenteFinanciamiento"
@@ -187,7 +186,7 @@
                                             </v-col>
                                             <!-- IdTipoFinanciamiento -->
                                             <v-col cols="12">
-                                                <v-select dense outlined clearable
+                                                <v-select dense outlined
                                                     :items="_tiposFinanciamiento"
                                                     label="Tipo de financiamiento"
                                                     v-model="form.IdTipoFinanciamiento"
@@ -238,7 +237,7 @@
                                         <v-row>
                                             <!-- IdTipoReferenciaOrigen -->
                                             <v-col cols="12">
-                                                <v-select dense outlined clearable
+                                                <v-select dense outlined
                                                     :items="meta.tiposReferencia"
                                                     label="Tipo"
                                                     v-model="form.IdTipoReferenciaOrigen"
@@ -257,7 +256,7 @@
                                             </v-col>
                                             <!-- IdEstablecimientoOrigen -->
                                             <v-col cols="12">
-                                                <v-text-field dense outlined clearable
+                                                <v-text-field dense outlined
                                                     label="Establecimiento"
                                                     v-model="form.EstablecimientoOrigen"
                                                     hide-details="auto"
@@ -271,10 +270,10 @@
                                             </v-col>
                                             <!-- NroReferenciaOrigen -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined clearable
-                                                    label="Número"
+                                                <v-text-field dense outlined
+                                                    label="Numero"
                                                     v-model="form.NroReferenciaOrigen"
-                                                    hide-details="auto"
+                                                    hide-details="auto"                                                    
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
                                                     :disabled="!form.IdTipoReferenciaOrigen"
@@ -283,7 +282,7 @@
                                             </v-col>
                                             <!-- FechaReferencia -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined clearable
+                                                <v-text-field dense outlined
                                                     type="date"
                                                     label="Fecha"
                                                     v-model="form.FechaReferencia"
@@ -387,7 +386,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ADMISIÓN',
+            title: 'ADMISION',
             dialog: false,
             saving: false,
             loading: false,
@@ -446,7 +445,7 @@ export default {
                 IdGrupoOcupacionalALAB: null,
                 IdTipoAgenteAGAN: null,
 
-
+                
 
                 Paciente: {
                     IdPaciente: null,
@@ -896,7 +895,23 @@ export default {
             }
         },
 
-        async onSubmit() {
+        async onSubmit(){
+            this.saving = true
+            this.action == 'create' ? await this.validarUnicoIngresoEnElDiaAlServicio() : ''
+            if(this.action == 'create' && this.validarUnicoIngreso.exist){
+                const message = `El Paciente ya tiene ingreso durante el día, N° Cuenta: ${this.validarUnicoIngreso.data.cuenta.IdCuentaAtencion}`
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: message,
+                    callback: () => {
+                        this.submit()
+                    },
+                });
+            }else  await this.submit()
+            this.saving = false
+        },
+
+        async submit() {
             try {
                 this.saving = true
                 this.form.clear()
@@ -974,6 +989,23 @@ export default {
             } finally {
                 this.cerrandoCuenta = false
             }
+        },
+
+        async validarUnicoIngresoEnElDiaAlServicio(){
+            try {
+                const params = {
+                IdPaciente: this.form.IdPaciente,
+                IdTipoServicio: this.form.IdTipoServicio
+            }
+            const { data } = await axios.get(`/emergencia/admisiones/buscar/unico-ingreso`,{params})
+            this.validarUnicoIngreso = data
+                
+            } catch (error) {
+                this.$toast('error', error.message)
+                this.saving = false
+            } finally{
+            }
+            
         },
     }
 }

@@ -7,29 +7,36 @@
                         <VueIcon :icon="iconTag" :color="iconColor" />
                         {{ textTag }}
                     </v-chip>
+
                     <template v-if="filter">
                         <v-btn class="font-weight-bold font-custom control-label"
                             :color="seeMoreCmp ? 'error' : 'primary'" small text @click="clickSeeMore">
-                            <strong> {{ seeMoreCmp ? "[- Ocultar Filtros]" : "[+ Ver filtros]" }}
+                            <strong> {{ seeMoreCmp ? "- Ocultar" : "+ Ver filtros" }}
                             </strong>
                         </v-btn>
                     </template>
-                    <!-- <template>
-                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
+                     <template>
+                           <!-- <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
                             :loading="loading">
                             <v-icon>mdi-magnify</v-icon>
-                        </v-btn>
+                        </v-btn> -->
                         <v-btn v-if="clearable" color="error" @click="clickClean()" fab x-small title="LIMPIAR FILTROS"
                             :loading="loading" outlined>
                             <v-icon>mdi-broom</v-icon>
                         </v-btn>
-                    </template> -->
+                    </template>
+
                 </v-col>
+
+                <slot name="footer.append">
+                </slot>
+
+
                 <template v-if="crud">
                     <slot name="crud">
                         <v-col cols="auto">
-                            <v-spacer></v-spacer>
-                            <v-btn color="primary" small @click="$emit('click:create')">
+                            <!-- <v-spacer></v-spacer> -->
+                            <v-btn color="primary" small outlined @click="$emit('click:create')">
                                 <v-icon left>mdi-plus</v-icon>
                                 Nuevo
                             </v-btn>
@@ -39,6 +46,7 @@
 
             </v-row>
         </legend>
+
         <template v-if="seeMoreCmp">
             <v-row class="mt-2" dense>
                 <!-- <slot name="body.prepend">
@@ -48,12 +56,26 @@
                         <v-text-field label="Buscar" outlined dense hide-details="auto"></v-text-field>
                     </v-col>
                 </slot> -->
+
                 <slot name="body.append">
                 </slot>
+                <template>
+                    <v-col cols="12"  md="4">
+
+                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
+                            :loading="loading" >
+                            <v-icon>mdi-magnify</v-icon>
+                        </v-btn>
+                    </v-col>
+                </template>
             </v-row>
+
         </template>
-        <slot name="footer.append">
-        </slot>
+
+
+        <!-- <slot name="footer.append">
+        </slot> -->
+
     </fieldset>
 </template>
 

@@ -20,16 +20,16 @@
                         </v-chip>
                         <v-spacer></v-spacer>
                         <v-btn icon @click="close()" tabindex="-1">
-                            <v-icon color="red">mdi-close</v-icon>
+                            <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </v-col>
                 </v-row>
-
+                
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" class="d-flex align-center justify-center">
-                        Paciente: {{ paciente }}
+                        Paciente: {{ paciente }} 
                     </v-col>
                 </v-row>
 
@@ -95,7 +95,7 @@ export default {
         },
 
         async close() {
-
+   
             this.form.clear()
             this.form.reset()
             this.dialog = false

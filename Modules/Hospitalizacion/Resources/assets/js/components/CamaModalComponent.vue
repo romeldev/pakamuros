@@ -1,38 +1,42 @@
 <template>
-
-        <v-dialog v-model="modalShowComputed" scrollable
-                :fullscreen="$vuetify.breakpoint.smAndDown"
-                persistent width="800">
+    <v-row justify="center">
+        <v-dialog v-model="modalShowComputed" persistent max-width="800px">
             <v-card>
                 <v-card-title>
-                    <v-icon left v-if="icon">{{ icon }}</v-icon>
-                    {{ title }}
-                    <v-spacer></v-spacer>
-                    <v-btn dark fab x-small color="error" @click="cerrarModal()">
-                        <v-icon >mdi-close</v-icon>
-                    </v-btn>
+                    <h6>{{ accionDescripcion }} CAMA</h6>
                 </v-card-title>
-                <v-divider class="ma-0 mb-2"></v-divider>
 
                 <v-form ref="form_cama">
-                    <v-card-text class="pt-3">
+                    <v-card-text class="pb-0">
                         <v-row>
-                            <v-col cols="6" sm="6" md="6">
+                            <v-col cols="4" col-md="12">
+                                <!--                                <v-select-->
+                                <!--                                    dense-->
+                                <!--                                    outlined-->
+                                <!--                                    v-model="IdTipoServicioComputed"-->
+                                <!--                                    :items="tipoServicioLista"-->
+                                <!--                                    label="Tipo de servicio"-->
+                                <!--                                    item-value="IdTipoServicio"-->
+                                <!--                                    item-text="Descripcion"-->
+                                <!--                                    :disabled="accionDisabledComputed.IdTipoServicio"-->
+                                <!--                                ></v-select>-->
 
                                 <v-text-field
-                                    dense outlined clearable
+                                    dense
                                     type="text"
                                     v-model="formularioDatos.Codigo"
                                     label="Código de cama (sistema)"
-
+                                    :rules="[reglas.requerido]"
+                                    counter
+                                    maxlength="5"
                                     autocomplete="false"
                                     :disabled="accionDisabledComputed.Codigo"
                                     :error-messages="errores.Codigo"
                                 ></v-text-field>
-                            </v-col>
-                            <v-col cols="6" sm="6" md="6">
+                                <br>
                                 <v-select
-                                    dense clearable
+                                    :rules="[reglas.requerido]"
+                                    dense
                                     outlined
                                     v-model="formularioDatos.IdTiposCama"
                                     :items="tipoCamaLista"
@@ -42,10 +46,10 @@
                                     :disabled="accionDisabledComputed.IdTipoCama"
                                     :error-messages="errores.IdTiposCama"
                                 ></v-select>
-                            </v-col>
-                            <v-col cols="6" sm="6" md="6" class="mt-n4">
+
                                 <v-select
-                                    dense clearable
+                                    :rules="[reglas.requerido]"
+                                    dense
                                     outlined
                                     v-model="formularioDatos.IdEstadoCama"
                                     :items="estadoCamaLista"
@@ -55,11 +59,10 @@
                                     :disabled="accionDisabledComputed.IdEstadoCama"
                                     :error-messages="errores.IdEstadoCama"
                                 ></v-select>
-                            </v-col>
-                            <v-col cols="6" sm="6" md="6" class="mt-n4">
+
                                 <v-select
                                     :rules="[reglas.requerido]"
-                                    dense clearable
+                                    dense
                                     outlined
                                     v-model="formularioDatos.IdCondicionOcupacion"
                                     :items="condicionOcupacionLista"
@@ -69,9 +72,8 @@
                                     :disabled="accionDisabledComputed.IdCondicionOcupacion"
                                     :error-messages="errores.IdCondicionOcupacion"
                                 ></v-select>
-                            </v-col>
-                            <v-col  cols="3" sm="4" md="3" class="mt-n4">
-                                <v-checkbox class="custom-checkbox"
+
+                                <v-checkbox
                                     label="Cama es virtual"
                                     v-model="formularioDatos.EsVirtual"
                                     :readonly="accionDisabledComputed.EsVirtual"
@@ -81,9 +83,10 @@
 
                             </v-col>
 
-                            <v-col cols="9" sm="8" md="9" class="mt-n4">
+                            <v-col cols="8" col-md="12">
                                 <v-autocomplete
-                                    dense clearable
+                                    :rules="[reglas.requerido]"
+                                    dense
                                     outlined
                                     v-model="formularioDatos.IdServicioPropietario"
                                     :items="servicioPropietarioLista"
@@ -116,22 +119,23 @@
                                     </template>
 
                                 </v-autocomplete>
-                            </v-col>
-                            <v-col cols="3" sm="4" md="3" class="mt-n4">
+
                                 <v-text-field
-                                    dense outlined clearable
+                                    dense
                                     type="text"
                                     v-model="formularioDatos.CodigoFisico"
                                     label="Código de cama (físico)"
-
+                                    :rules="[reglas.requerido]"
+                                    counter
+                                    maxlength="20"
                                     autocomplete="false"
                                     :disabled="accionDisabledComputed.CodigoFisico"
                                     :error-messages="errores.CodigoFisico"
                                 ></v-text-field>
-                            </v-col>
-                            <v-col cols="9" sm="8" md="9" class="mt-n4">
+                                <br>
                                 <v-autocomplete
-                                    dense clearable
+                                    :rules="[reglas.requerido]"
+                                    dense
                                     outlined
                                     v-model="formularioDatos.IdServicioUbicacionActual"
                                     :items="servicioActualLista"
@@ -164,10 +168,9 @@
                                     </template>
 
                                 </v-autocomplete>
-                            </v-col>
-                            <v-col cols="12" sm="6" md="6" class="mt-n4">
+
                                 <v-autocomplete
-                                    dense clearable
+                                    dense
                                     outlined
                                     v-model="formularioDatos.IdServicioNuevo"
                                     :items="servicioNuevoLista"
@@ -200,24 +203,21 @@
                                         </v-list-item>
                                     </template>
                                 </v-autocomplete>
-                            </v-col>
 
-                            <v-col cols="12" sm="6" md="6" class="mt-n4">
-                                <span>Indique un valor en nuevo servicio cuando
-                                    la cama sea movilizada físicamente a otro servicio/ambiente
-                                </span>
-                            </v-col>
+                                <span>Indique un valor en nuevo servicio cuando la cama sea movilizada físicamente a otro servicio/ambiente</span>
 
+                            </v-col>
                         </v-row>
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
-                        <v-btn class="ma-1" color="primary" @click="aceptar()"> Aceptar</v-btn>
+                        <v-btn color="blue darken-1" text @click="aceptar()"> Aceptar</v-btn>
+                        <v-btn color="blue darken-1" text @click="cerrarModal()"> Cerrar</v-btn>
                     </v-card-actions>
                 </v-form>
             </v-card>
         </v-dialog>
-
+    </v-row>
 </template>
 
 <script>
@@ -236,8 +236,7 @@ export default {
     data: () => ({
         // Base URI
         baseURI: "/api/hospitalizacion/camas",
-        icon: 'mdi-bed',
-        title: 'Administración de Camas',
+
         // Listas
         tipoServicioLista: [],
         servicioPropietarioLista: [],
@@ -496,14 +495,3 @@ export default {
     }
 }
 </script>
-<style scoped>
-
-
-    .custom-checkbox >>> label {
-        margin-bottom: 0 !important;
-        align-items: center;
-        justify-content: center;
-        justify-items: center;
-    }
-
-</style>

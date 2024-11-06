@@ -127,10 +127,14 @@
                 </v-avatar>
             </v-btn>
 
-            <!-- <notifications></notifications> -->
-            <v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
-                <v-icon>mdi-refresh</v-icon>
+            <v-btn @click="onClear" fab dark title="Limpiar cache" small color="primary">
+                <v-icon>mdi-broom</v-icon>
             </v-btn>
+
+            <!-- <notifications></notifications> -->
+            <!--v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
+                <v-icon>mdi-refresh</v-icon>
+            </v-btn-->
 
             <v-btn icon @click.stop="rightDrawer = !rightDrawer">
                 <v-icon>mdi-cog</v-icon>
@@ -220,7 +224,7 @@ export default {
             showPassForm: false,
             VueEnv: "development",
             LaravelEnv: "local",
-            drawer: true,
+            drawer: false,
             fixed: false,
             noAction: false,
             miniVariant: false,
@@ -323,6 +327,21 @@ export default {
                 .catch((error) => {
                     console.log(error.config);
                 });
+        },
+
+        async onClear() {
+            try {
+                this.saving = true
+                const data = await axios.get("/cache/clear")
+                this.$toast('info', 'Cache limpiado!')
+            } catch (error) {
+                console.error(error.message);
+                this.$toast('error', 'Error al limpiar cache')
+            } finally {
+                this.saving = false
+                this.$router.replace({ query: null });
+                window.location.href = window.location.href;
+            }
         },
     },
 };

@@ -8,7 +8,7 @@
                         item-value="IdArea"
                         item-text="Descripcion"
                         :items="areas"
-                        label="Área" clearable
+                        label="Area"
                         v-model="formItem.Area"
                         hide-details="auto"
                         :error="formItem.errors.has('Area')"
@@ -20,10 +20,10 @@
                 <v-col cols="12" sm="6" v-show="!readonly">
                     <v-autocomplete dense outlined
                         ref="autocomplete2"
-                        :items="subAreas" clearable
+                        :items="subAreas"
                         item-value="IdSubArea"
                         item-text="Descripcion"
-                        label="Sub Área"
+                        label="Sub Area"
                         v-model="formItem.SubArea"
                         hide-details="auto"
                         :error="formItem.errors.has('SubArea')"
@@ -45,8 +45,8 @@
                         height="150"
                     >
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn fab x-small text @click="removeItem(item)" v-if="!readonly">
-                                <v-icon color="error">mdi-delete</v-icon>
+                            <v-btn small icon @click="removeItem(item)" v-if="!readonly">
+                                <v-icon small>mdi-close</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>
@@ -72,8 +72,8 @@ export default {
             }),
 
             headers: [
-                { text: 'Área', value: 'Area' },
-                { text: 'Sub Área', value: 'SubArea' },
+                { text: 'Area', value: 'Area' },
+                { text: 'SubArea', value: 'SubArea' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center'}
             ],
 

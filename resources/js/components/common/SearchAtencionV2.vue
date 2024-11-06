@@ -1,24 +1,15 @@
 <template>
     <v-card elevation="0" :max-width="maxWidth">
-        <v-card-title>
-            <v-icon left >mdi-account-search</v-icon>
-            Buscar Atención
-            <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" @click="closeEvent()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
-        </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-        <v-card-text class="pt-3">
+        <v-card-text>
             <v-row dense>
-                <v-col cols="12" md="5">
-                    <v-row dense>
+                <v-col cols="6" md="5">
+                    <v-row dense no-gutters>
                         <v-col cols="3">
                             <v-select :items="searchOpts" v-model="tipoFiltro" dense hide-details outlined single-line>
                             </v-select>
                         </v-col>
                         <v-col cols="9">
-                            <v-text-field label="Buscar filtro" v-mask="mask" hide-details="auto" dense outlined
+                            <v-text-field placeholder="Buscar filtro" v-mask="mask" hide-details="auto" dense outlined
                                 v-model="valorFiltro" @keydown.enter="getRecords()" @change="getRecords()" clearable>
                             </v-text-field>
                         </v-col>
@@ -26,18 +17,15 @@
                     <!-- <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()">
                     </PacienteField> -->
                 </v-col>
-                <v-col cols="12" md="3">
-                    <v-autocomplete :items="medicos" label="Profesional de la Salud" hide-details="auto" dense outlined clearable
+                <v-col cols="6" md="3">
+                    <v-autocomplete :items="medicos" label="Médico" hide-details="auto" dense outlined
                         v-model="form.medicoId" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="9" md="2">
-                    <v-autocomplete :items="servicios" label="Consultorio" hide-details="auto" dense outlined clearable
+                <v-col cols="6" md="3">
+                    <v-autocomplete :items="servicios" label="Servicio" hide-details="auto" dense outlined
                         v-model="form.servicioId" @change="getRecords()">
                     </v-autocomplete>
-                </v-col>
-                <v-col cols="3" md="2" class="text-left">
-                    <v-btn class="primary" fab small @click="getRecords()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="4"
@@ -79,12 +67,12 @@
                     </CDataTable>
                 </v-col>
             </v-row>
-            <!-- <v-fab-transition>
+            <v-fab-transition>
                 <v-btn color="error" fab x-small top right absolute tabindex="-1"
                     style="margin-top: 20px; margin-right: -10px" @click="closeEvent()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
-            </v-fab-transition> -->
+            </v-fab-transition>
         </v-card-text>
     </v-card>
 </template>
@@ -94,7 +82,7 @@ import { mapState } from 'vuex';
 export default {
     components: {},
     props: {
-        maxWidth: { type: String, default: "60rem" },
+        maxWidth: { type: String, default: "100%" },
         apiUrl: { type: String, default: "/common" },
         disableSelectFunction: { default: null },
         returnObject: { type: Boolean, default: false },
@@ -123,16 +111,16 @@ export default {
             { text: "Fecha Ingreso", value: "FechaHoraIngreso" },
             { text: "Tipo Financiamiento", value: "FuenteFinanciamiento" },
             { text: "Estado", value: "EstadoCuenta" },
-            { text: "Consultorio", value: "ServicioIngreso" },
-            { text: "Profesional de la Salud", value: "MedicoIngreso" },
+            { text: "Servicio", value: "ServicioIngreso" },
+            { text: "Médico", value: "MedicoIngreso" },
             { text: "Paciente", value: "Paciente" },
-            { text: "N° Archivo", value: "NroHistoriaClinica" },
-            { text: "N° Documento", value: "NroDocumento" },
-            { text: "Acciones", value: "actions", sortable: false, width: "2rem" },
+            { text: "#Archivo", value: "NroHistoriaClinica" },
+            { text: "#DOC", value: "NroDocumento" },
+            { text: "", value: "actions", sortable: false, width: "2rem" },
         ],
         searchOpts: [
-            { text: "N° Documento", value: "doc" },
-            { text: "N° Archivo", value: "hc" },
+            { text: "N°DOC/HC", value: "doc" },
+            { text: "N°Archivo", value: "hc" },
             { text: "Cuenta", value: "cuenta" },
             { text: "Apellidos", value: "apellidos" },
         ]

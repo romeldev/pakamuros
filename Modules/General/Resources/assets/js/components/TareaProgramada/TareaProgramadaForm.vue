@@ -1,15 +1,10 @@
 <template>
     <CDataForm dialogWidth="40rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
-        <template #title.prepend>
-            <span >
-                <v-icon left> {{ icon }} </v-icon> {{ title }}
-            </span>
-        </template>
         <template v-slot:body>
             <v-row>
                 <v-col cols="12">
-                    <v-select dense hide-details="auto" label="Tarea Programada" v-model="form.Class" item-text="name"
+                    <v-select dense hide-details="auto" label="TAREA PROGRAMADA*" v-model="form.Class" item-text="name"
                         item-value="Class" :items="meta['commands']" :error-messages="form.errors.get('Class')"
                         :clearable="!readonly" :readonly="readonly" outlined>
                     </v-select>
@@ -42,7 +37,6 @@ export default {
     data: () => ({
         title: "TAREA PROGRAMADA",
         dialog: false,
-        icon: "mdi-code-not-equal-variant",
         action: "create",
         apiUrl: "/general/tareas-programadas",
         srv_id: null,

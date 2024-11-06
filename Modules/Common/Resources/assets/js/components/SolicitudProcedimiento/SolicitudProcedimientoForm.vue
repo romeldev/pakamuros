@@ -6,18 +6,17 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
-                <v-row>
+            <v-card-text>
+                <v-row class="mt-1">
                     <!-- IdProducto -->
                     <v-col cols="12" sm="12">
                         <SelectProcedimiento ref="SelectProcedimiento"
                             v-model="form.IdProducto"
-                            label="Procedimiento" clearable
+                            label="Procedimiento"
                             :error="form.errors.has('IdProducto')"
                             :error-messages="form.errors.get('IdProducto')"
                             :IdTipoFinanciamiento="IdTipoFinanciamiento"
@@ -26,8 +25,8 @@
                     </v-col>
 
                     <!-- IdDiagnostico -->
-                    <v-col cols="12" sm="9">
-                        <v-select dense outlined clearable
+                    <v-col cols="12" sm="10">
+                        <v-select dense outlined
                             item-value="IdDiagnostico"
                             :item-text="x => `${x.Codigo} - ${x.Diagnostico}`"
                             :items="diagnosticos"
@@ -40,8 +39,8 @@
                     </v-col>
 
                     <!-- Cantidad -->
-                    <v-col cols="12" sm="3">
-                        <v-text-field dense outlined clearable
+                    <v-col cols="12" sm="2">
+                        <v-text-field dense outlined
                             type="number" min="1"
                             :items="diagnosticos"
                             label="Cantidad"
@@ -54,7 +53,7 @@
 
                     <!-- Observacion -->
                     <v-col cols="12">
-                        <v-textarea dense outlined clearable
+                        <v-textarea dense outlined
                             rows="2"
                             :items="diagnosticos"
                             label="Observación"
@@ -73,13 +72,13 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='create'"
-                >Crear</v-btn>
+                >Agregar</v-btn>
 
                 <v-btn color="success"
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Actualizar</v-btn>
+                >Modificar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"

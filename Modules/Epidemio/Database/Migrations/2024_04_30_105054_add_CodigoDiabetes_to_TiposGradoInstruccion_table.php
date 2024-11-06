@@ -16,7 +16,7 @@ class AddCodigoDiabetesToTiposGradoInstruccionTable extends Migration
     {
         if (!Schema::connection('sigh')->hasColumn('TiposGradoInstruccion', 'CodigoDiabetes')) {
             Schema::connection('sigh')->table('TiposGradoInstruccion', function (Blueprint $table) {
-                $table->string('CodigoDiabetes', 3)->nullable();
+                $table->string('CodigoDiabetes', 3)->default(9);
             });
         }
         $seeder = new DiabetesTipoGradoInstruccionTableSeeder();

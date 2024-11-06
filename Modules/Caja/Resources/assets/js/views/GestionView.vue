@@ -1,14 +1,11 @@
 <template>
-    <v-card>
-        <v-card-title class="d-flex py-2">
-            <!-- <v-icon left>{{ icon }}</v-icon>
-                    <b class="mt-1">{{ title }}</b> -->
+    <v-card elevation="0">
+        <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable crud>
                 <template #crud>
-                    <v-spacer></v-spacer>
                     <v-col cols="auto">
-
+                        <v-spacer></v-spacer>
                         <template v-if="!IdGestioncaja">
                             <v-btn color="primary" small class="mr-2" @click="openOpeningForm()" :loading="loading"
                                 :disabled="!$canPermissions('Caja - Realizar Apertura')">
@@ -30,74 +27,64 @@
                         </template>
                     </v-col>
                 </template>
-                <v-divider class="ma-0"></v-divider>
                 <template #body.append>
-
-
-                    <v-row class="pa-2">
-                    <v-col cols="6" sm="6" md="3">
+                    <v-col md="2">
                         <v-select v-model="filters.serie" :items="meta['series']" label="Serie" hide-details outlined
                             dense clearable />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3">
-                        <v-text-field v-model="filters.numero" label="N° Comprobante" hide-details outlined dense
+                    <v-col cols="12" md="2">
+                        <v-text-field v-model="filters.numero" label="N° Comprobante" hide-details outlined dense v-mask="'############'"
                             clearable @keydown.enter="getData()" />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3">
+                    <v-col cols="12" md="2">
                         <v-text-field label="N° Archivo" hide-details outlined dense v-model="filters.hc"
                             append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
                             @click:append="buscarPaciente" @click:clear="limpiarVista"
                             v-on:keyup.enter="buscarPaciente" />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3">
+                    <v-col cols="12" md="2">
                         <v-text-field v-model="filters.RUC" label="N° Documento Identidad" hide-details outlined dense
                             clearable @keydown.enter="getData()" />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3">
+                    <v-col cols="12" md="2">
                         <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details
                             outlined dense clearable />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3">
+                    <v-col cols="12" md="2">
                         <v-select v-model="filters.caja_id" :items="meta['cajas']" label="Caja" hide-details outlined
                             dense clearable />
                     </v-col>
-                    <v-col cols="6" sm="6" md="3">
+                    <v-col cols="12" md="2">
                         <v-select v-model="filters.turno_id" :items="meta['turnos']" label="Turno" hide-details outlined
                             dense clearable />
                     </v-col>
-                    <!-- <v-col cols="6" sm="6" md="3">
+                    <v-col cols="12" md="2">
                         <v-text-field v-model="filters.razon" label="Razón Social" hide-details outlined dense clearable
                             @keydown.enter="getData()" />
-                    </v-col> -->
-                    <v-col cols="6" sm="6" md="3">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field v-model="filters.Cuenta" v-mask="'#############'" label="N°Cuenta" hide-details
                             outlined dense clearable @keydown.enter="getData()" />
                     </v-col>
-
-                    <v-col cols="6" sm="6" md="3">
+                    <v-col cols="12" md="2">
+                        <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details
+                            outlined dense clearable />
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="filters.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="6" sm="6" md="3">
+                    <v-col cols="12" md="2">
                         <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="9" sm="6" md="3">
-                        <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details
-                            outlined dense clearable />
-                    </v-col>
-                    <v-col cols="3" sm="6" md="3">
-                        <v-btn color="primary" fab small @click="getData()" :loading="loading_submit">
-                            <v-icon> mdi-magnify </v-icon>
-                        </v-btn>
-                    </v-col>
-                    </v-row>
+                    <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
-        </v-card-title>
-        <v-card-text class="pa-0">
+        </v-card-subtitle>
+        <v-card-text class="py-1">
             <CSimpleDataTable @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters.data()"
                 :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
 
@@ -142,15 +129,19 @@
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" icon v-bind="attrs" v-on="on" small>
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
+                                ACCIONES
+                                <v-icon right>
+                                    mdi-arrow-down-drop-circle-outline
+                                </v-icon></v-btn>
                         </template>
                         <v-list dense>
                             <v-list-item @click="openCreditNote(item)">
                                 <v-list-item-title class="error--text">
-                                    <v-icon class="error--text" left>mdi-file-pdf-box</v-icon>
-                                    Nota Crédito
+                                    <v-icon left color="error">
+                                        mdi-file-document-outline
+                                    </v-icon>
+                                    NOTA CREDITO
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -232,7 +223,7 @@ export default {
             { text: "Estado", value: "estadoComprobante_text" },
             { text: "Tipo", value: "tipoOrden_text" },
             { text: "Farmacia", value: "farmacia_text" },
-            { text: "Acciones", value: "actions" },
+            { text: "", value: "actions" },
         ];
     },
     methods: {

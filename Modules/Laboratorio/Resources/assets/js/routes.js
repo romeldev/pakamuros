@@ -25,4 +25,9 @@ export default [
         name: "lab.plantilla.prueba",
         component: require('./views/PruebaPlantillaView.vue').default,
     },
+    {
+        path: "/spa/laboratorio/reportes/produccion",
+        name: "lab.reporte.produccion_area",
+        component: require('./views/reports/ProduccionArea.vue').default,
+    },
 ];

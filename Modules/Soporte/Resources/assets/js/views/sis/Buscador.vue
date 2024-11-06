@@ -1,30 +1,26 @@
 <template>
     <v-container fluid>
         <v-row class="align-items-end">
-            <v-col cols="12" sm="12" md="12">
+            <v-col cols="12">
                 <v-radio-group
                     v-model="rbSeleccion"
                     row
                 >
-                    <v-col cols="12" sm="6" md="6">
-                        <v-radio
-                            label="Buscar por DNI / Carnet de extranjería"
-                            value="radio-nrodocumento"
-                        ></v-radio>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="6">
-                        <v-radio
-                            label="Buscar por afiliación"
-                            value="radio-afiliacion"
-                        ></v-radio>
-                    </v-col>
+                    <v-radio
+                        label="Buscar por DNI / Carnet de extranjería"
+                        value="radio-nrodocumento"
+                    ></v-radio>
+                    <v-radio
+                        label="Buscar por afiliación"
+                        value="radio-afiliacion"
+                    ></v-radio>
                 </v-radio-group>
             </v-col>
 
-            <v-col cols="12" sm="6" md="6">
+            <v-col cols="6">
                 <v-form :disabled="disableFormNroDocumento" @submit.prevent="buscarPorNroDocumento"
                         id="form-buscarPorNroDocumento">
-                    <v-alert prominent text type="info" class="mb-11">
+                    <v-alert prominent text type="info" class="mb-12">
                         Si la búsqueda retorna resultados, el sistema automáticamente buscará la
                         afiliación para cargar los datos al sistema SISGalenPlus.
                     </v-alert>
@@ -32,80 +28,85 @@
                     <v-select
                         v-model="tipoDocumentoSelected"
                         item-text="value"
-                        item-value="id" clearable
+                        item-value="id"
                         :items="tiposDocumento"
                         label="Tipo de documento"
-                        outlined dense
+                        solo
                     ></v-select>
 
                     <v-text-field
-                        type="number" clearable
+                        type="number"
                         v-model="nroDocumento"
                         label="Número de documento"
-                        outlined dense
+                        placeholder="Número de documento"
+                        solo
                     ></v-text-field>
-                    <v-btn class="text-center" block type="submit" form="form-buscarPorNroDocumento" color="primary" :loading = "loadingButtons.formNroDocumento">
-                        N° Documento<v-icon class="ml-1">mdi-magnify</v-icon>
+                    <v-btn type="submit" form="form-buscarPorNroDocumento" block color="primary" :loading = "loadingButtons.formNroDocumento">
+                        Buscar por N° Documento Identidad
                     </v-btn>
                 </v-form>
             </v-col>
 
-            <v-col cols="12" sm="6" md="6">
+            <v-col cols="6">
                 <v-form :disabled="!disableFormNroDocumento" id="form-buscarPorNroContrato" @submit.prevent="buscarPorNroContrato">
                     <v-select
                         v-model="codigoTablaSelected"
                         item-text="value"
-                        item-value="id" clearable
+                        item-value="id"
                         :items="codigoTablas"
                         label="Aseguramiento"
-                        outlined dense
+                        solo
                     ></v-select>
 
                     <v-text-field
-                        v-model="disa" clearable
+                        v-model="disa"
                         label="Código DISA"
-                        outlined dense
+                        placeholder="Código DISA"
+                        solo
                     ></v-text-field>
 
                     <v-text-field
-                        v-model="tipoFormato" clearable
+                        v-model="tipoFormato"
                         label="Tipo de formato"
-                        outlined dense
+                        placeholder="Tipo de formato"
+                        solo
                     ></v-text-field>
 
                     <v-text-field
-                        type="number" clearable
+                        type="number"
                         v-model="nroContrato"
                         label="Número de contrato"
-                        outlined dense
+                        placeholder="Número de contrato"
+                        solo
                     ></v-text-field>
 
                     <v-text-field
-                        type="number" clearable
+                        type="number"
                         v-model="correlativo"
                         label="Correlativo"
-                        outlined dense
+                        placeholder="Correlativo"
+                        solo
                     ></v-text-field>
 
-                    <v-btn class="text-center" block type="submit" form="form-buscarPorNroContrato" color="primary" :loading = "loadingButtons.formNroContrato">
-                        N° Afiliación<v-icon class="ml-1">mdi-magnify</v-icon>
+                    <v-btn type="submit" form="form-buscarPorNroContrato" block color="primary" :loading = "loadingButtons.formNroContrato">
+                        Buscar por N° Afiliación
                     </v-btn>
 
                 </v-form>
             </v-col>
 
             <v-col cols="12">
-                <v-btn block color="error" @click="limpiarTodo()">
-                    <v-icon>mdi-broom</v-icon> Limpiar todo
+                <v-btn block color="grey lighten-2" @click="limpiarTodo()">
+                    Limpiar todo
                 </v-btn>
             </v-col>
         </v-row>
 
         <v-row>
-            <v-col cols="12" sm="6" md="6">
-                <h5>Resultados (N° Doc)</h5>
+            <v-col cols="6">
+                <h5>Resultados de búsqueda (N° Doc)</h5>
                 <hr>
-                <v-simple-table dense>
+                <v-simple-table>
                     <template v-slot:default>
                         <thead>
                         <tr>
@@ -119,7 +120,7 @@
                         </thead>
                         <tbody v-if="resultadoAseguradoNroDoc.apePat === null">
                         <tr>
-                            <td class="tetx-center" colspan="2">Sin resultados.</td>
+                            <th colspan="2">Sin resultados.</th>
                         </tr>
                         </tbody>
 
@@ -157,10 +158,10 @@
                     </template>
                 </v-simple-table>
             </v-col>
-            <v-col cols="12" sm="6" md="6">
-                <h5>Resultados (N° Afiliación)</h5>
+            <v-col cols="6">
+                <h5>Resultados de búsqueda (N° Afiliación)</h5>
                 <hr>
-                <v-simple-table dense>
+                <v-simple-table>
                     <template v-slot:default>
                         <thead>
                         <tr>
@@ -174,7 +175,7 @@
                         </thead>
                         <tbody v-if="resultadoAseguradoFiliacion.Paterno === null">
                         <tr>
-                            <td class="text-center" colspan="2">Sin resultados.</td>
+                            <th colspan="2">Sin resultados.</th>
                         </tr>
                         </tbody>
 

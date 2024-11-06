@@ -7,14 +7,13 @@
     >
         <v-card outlined>
             <v-card-title>
-            <v-icon left v-if="icon">{{ icon }}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
-        </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
+                <v-icon left>{{icon}}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
             <v-card-text class="pt-3">
 
                 <v-row>
@@ -108,7 +107,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- MaterialEnvase -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     label="Material Envace"
                                     v-model="form.MaterialEnvase"
@@ -118,7 +117,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- PresentacionEnvase -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     label="Presentación Envace"
                                     v-model="form.PresentacionEnvase"
@@ -128,7 +127,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Fabricante -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     label="Fabricante"
                                     v-model="form.Fabricante"
@@ -138,7 +137,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- IdPaisOrigen -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-autocomplete dense outlined
                                     clearable
                                     :items="meta.paises"
@@ -172,7 +171,7 @@
                             </v-col>
 
                             <!-- TipoProducto -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-select dense outlined
                                     :items="meta.tiposProducto"
                                     label="Tipo Producto"
@@ -183,7 +182,7 @@
                                 ></v-select>
                             </v-col>
                             <!-- IdTipoSalidaBienInsumo -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-select dense outlined
                                     :items="meta.tiposSalida"
                                     label="Tipo Salida"
@@ -195,7 +194,7 @@
                             </v-col>
 
                             <!-- IdGrupoFarmacologico -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-select dense outlined
                                     :items="meta.grupos"
                                     label="Grupo Farmacológico"
@@ -208,7 +207,7 @@
                                 ></v-select>
                             </v-col>
                             <!-- IdSubGrupoFarmacologico -->
-                            <v-col cols="12" sm="12" md="6">
+                            <v-col cols="12" sm="6">
                                 <v-select dense outlined
                                     :items="_subGrupos"
                                     label="Sub Grupo Farmacológico"
@@ -267,7 +266,7 @@
                             </v-col>
 
                             <!-- PrecioDistribucion -->
-                            <v-col cols="12" sm="6" md="4">
+                            <v-col cols="12" sm="4">
                                 <v-text-field dense outlined
                                     label="Precio Dist."
                                     v-model="form.PrecioDistribucion"
@@ -277,7 +276,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- PrecioCompra -->
-                            <v-col cols="12" sm="6" md="4">
+                            <v-col cols="12" sm="4">
                                 <v-text-field dense outlined
                                     label="Precio Compra"
                                     v-model="form.PrecioCompra"
@@ -287,7 +286,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- PrecioDonacion -->
-                            <v-col cols="12" sm="12" md="4">
+                            <v-col cols="12" sm="4">
                                 <v-text-field dense outlined
                                     label="Precio Donación"
                                     v-model="form.PrecioDonacion"
@@ -328,21 +327,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn color="primary"
+                <v-btn text color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Crear
+                    Agregar
                 </v-btn>
-                <v-btn color="success"
+                <v-btn text color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Actualizar
+                    Modificar
                 </v-btn>
-                <v-btn color="error"
+                <v-btn text color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -358,7 +357,7 @@
 export default {
     data() {
         return {
-            icon: 'mdi-pill',
+            icon: 'mdi-table',
             title: 'BIEN | INSUMO',
             apiResource: '/common/catalogo-bienes-insumos',
             dialog: false,
@@ -416,7 +415,7 @@ export default {
 
             headers: [
                 { text: 'Producto/Plan', value: 'TipoFinanciamiento' },
-                { text: 'P. Venta', value: 'PrecioUnitario', width: 120, align: 'center' },
+                { text: 'P.Venta', value: 'PrecioUnitario', width: 120, align: 'center' },
             ],
         }
     },

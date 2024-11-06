@@ -2,7 +2,7 @@
     <v-dialog v-model="dialog" scrollable persistent max-width="50rem" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
             <v-card-title>
-                <span>
+                <span class="headline">
                     <v-icon left> {{ icon }} </v-icon> {{ title }}
                 </span>
                 <v-spacer></v-spacer>
@@ -15,19 +15,19 @@
             <v-card-text>
                 <v-row dense class="mt-2">
                     <v-col cols="12">
-                        <v-autocomplete dense outlined label="CAMPO LABORATORIO" :items="meta['CamposLab']" clearable
+                        <v-autocomplete dense outlined label="CAMPO LABORATORIO" :items="meta['CamposLab']"
                             v-model="form.Campo" hide-details="auto" :error-messages="form.errors.get('Campo')"
                             :readonly="readonly">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="6">
-                        <v-autocomplete dense outlined label="EXAMEN PLANTILLA" :items="_examenes" clearable
+                        <v-autocomplete dense outlined label="EXAMEN PLANTILLA" :items="_examenes"
                             v-model="form.IdExamenPlantilla" hide-details="auto" @change="getPruebas()"
                             :error-messages="form.errors.get('IdExamenPlantilla')" :readonly="readonly">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="6">
-                        <v-autocomplete dense outlined label="PRUEBA PLANTILLA" :items="_pruebas" clearable
+                        <v-autocomplete dense outlined label="PRUEBA PLANTILLA" :items="_pruebas"
                             :disabled="!form.IdExamenPlantilla" v-model="form.CodigoInternoPrueba" hide-details="auto"
                             :error-messages="form.errors.get('CodigoInternoPrueba')" :readonly="readonly">
                         </v-autocomplete>
@@ -36,7 +36,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn elevation="0" @click="submit" :disabled="form.busy" color="primary">
+                <v-btn elevation="0" @click="submit" :disabled="form.busy" color="primary" text>
                     {{ text_btn }}
                 </v-btn>
             </v-card-actions>

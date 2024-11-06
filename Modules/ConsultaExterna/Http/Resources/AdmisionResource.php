@@ -71,6 +71,8 @@ class AdmisionResource extends JsonResource
             'Diagnosticos' => $this->OrdenExterna ? AdmisionDiagnosticoResource::collection($this->AdmisionDiagnosticos) : [],
             'Procedimientos' => $this->OrdenExterna ? AdmisionProcedimientoResource::collection($this->AdmisionProcedimientos) : [],
             'OrdenExterna' => $this->OrdenExterna,
+            'IntraExtraMural' => $this->IntraExtraMural,
+            'Interconsulta' => $this->Interconsulta,
         ];
     }
 

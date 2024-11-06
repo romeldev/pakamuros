@@ -5,7 +5,7 @@
                 <v-icon left>mdi-timeline</v-icon>
                 HISTORIAL RECETAS
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="dialog = false">
+                <v-btn icon x-small @click="dialog = false">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-subtitle>
@@ -62,9 +62,9 @@
                                                 <td colspan="6">{{ det.Nombre }}</td>
                                                 <td class="text-center">{{ det.Cantidad }}</td>
                                             </tr>
-
+                                            
                                         </tbody>
-
+                                        
                                     </table>
                                 </v-expansion-panel-content>
                             </v-expansion-panel>

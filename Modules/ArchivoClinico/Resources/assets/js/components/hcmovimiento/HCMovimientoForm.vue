@@ -12,72 +12,72 @@
         {{ title }}
 
         <v-spacer></v-spacer>
-        <v-btn dark fab x-small color="error" @click="close()">
+        <v-btn icon @click="close()">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-divider class="ma-0 mb-2"></v-divider>
       <v-card-text class="pt-3" ref="form">
-        <v-row>
-            <v-col cols="12" sm="4" md="4">
-                <div class="d-block">
-                    <v-autocomplete dense outlined
-                    clearable
-                    :loading="loadingMeta"
-                    :items="meta.motivoMovimiento"
-                    type="search"
-                    label="Motivo"
-                    placeholder="Motivo"
-                    v-model="form.IdMotivo"
-                    hide-details
-                    :error="form.errors.has('IdMotivo')"
-                    :error-messages="form.errors.get('IdMotivo')"
-                    :disabled="action !='create'"
-                    @change="selectMotivo()"
-                    ></v-autocomplete>
-                </div>
-                <div>
-                <v-alert class="mb-1">
-                    <strong>Archivador :</strong> {{ (meta.empleado[0]?.text) | capitalize }}
-                </v-alert>
-                </div>
-            </v-col>
-            <v-col cols="12" sm="8" md="8" v-if="action == 'create'">
-
-                  <!-- <legend class="w-auto">
+        <v-row class="py-1">
+          <v-col cols="4" class=" mt-1 pl-2">
+            <div class="d-block">
+                <v-autocomplete dense outlined
+                clearable
+                :loading="loadingMeta"
+                :items="meta.motivoMovimiento"
+                type="search"
+                label="Motivo"
+                placeholder="Motivo"
+                v-model="form.IdMotivo"
+                hide-details
+                :error="form.errors.has('IdMotivo')"
+                :error-messages="form.errors.get('IdMotivo')"
+                :disabled="action !='create'"
+                @change="selectMotivo()"
+                ></v-autocomplete>
+            </div>
+            <div>
+              <v-alert class="px-2 py-2 body-2">
+                  <strong>Archivador :</strong> {{ (meta.empleado[0]?.text) | capitalize }}
+              </v-alert>
+            </div>
+          </v-col>
+          <v-col cols="8 pt-0 pl-1" v-if="action == 'create'">
+              <fieldset class="border">
+                  <legend class="w-auto">
                       <label class="text-subtitle-2">Filtros</label>
-                  </legend> -->
-                  <v-row class="mb-1">
-                      <v-col cols="9" sm="4" md="4">
+                  </legend>
+                  <v-row class="row-2">
+                      <v-col class="d-flex pt-1 pb-0" cols="12" md="4">
                           <v-text-field
                             ref="nroArchivo"
                             @keyup.enter="getDataCitasAsignadas()"
                             @input = "handleInputHc()"
                             v-model="form.hc"
+                            type="number"
                             label="N° Archivo"
                             hide-details="auto"
                             :error=" hcmsg ? hcmsg: form.errors.has('hc')"
-                            dense clearable
+                            dense
                             :readonly="action !='create'"
                             outlined
                           >
                           </v-text-field>
                       </v-col>
-                      <v-col v-if="form.IdMotivo == '7'" cols="9" sm="6" md="5">
+                      <v-col class="d-flex pb-0 pt-1" cols="12" md="6">
                         <v-text-field
                             v-if="form.IdMotivo == '7'"
                             v-model="origen"
                             label="Servicio Origen"
                             placeholder="Servicio Origen"
-                            dense clearable
+                            dense
                             readonly
                             outlined
                           >
                           </v-text-field>
 
                       </v-col>
-                      <v-col cols="3" sm="2" md="3">
-                        <v-btn fab small class="primary right" color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
+                      <v-col class="d-flex pt-1 pb-0 ml-auto" cols="12" md="2">
+                        <v-btn class="mx-2" fab dark x-small color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
                             <v-icon dark >
                                 mdi-magnify
                             </v-icon>
@@ -85,14 +85,15 @@
                       </v-col>
                   </v-row>
                   <!-- Segunda Fila -->
-                  <v-row class="mb-1" v-if="filtroDestino">
-                      <v-col cols="12" sm="8">
+                  <v-row class="row-2 mb-1" v-if="filtroDestino">
+                      <v-col class="d-flex pt-1 pr-0" cols="12" md="8">
                           <v-autocomplete dense outlined
                               clearable
                               :loading="loadingMeta"
                               :items="meta.servicios"
                               type="search"
                               label="Servicio Destino"
+                              placeholder="Servicio Destino"
                               v-model="form.servicio_destino"
                               hide-details
                               :disabled="readonly"
@@ -102,12 +103,13 @@
                               @keyup.enter="getDataCitasAsignadas()"
                           ></v-autocomplete>
                       </v-col>
-                      <v-col cols="12" sm="4">
+                      <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
                           <v-select dense outlined
                               clearable
                               :items="turnos"
                               type="search"
                               label="Turno"
+                              placeholder="Turno"
                               v-model="form.turno"
                               hide-details
                               :disabled="readonly"
@@ -118,12 +120,13 @@
                   </v-row>
                   <!-- tercera fila-->
                   <v-row v-if="filtroFecha">
-                    <v-col cols="6" sm="6">
+                    <v-col class="d-flex pt-1 pr-0" cols="12" md="3">
                         <v-select dense outlined
                             clearable
                             :items="operadorFiltro"
                             type="search"
                             label="Operador"
+                            placeholder="Operador"
                             v-model="form.operadorFiltro"
                             hide-details
                             :disabled="readonly"
@@ -131,7 +134,7 @@
                             :error-messages="form.errors.get('operadorFiltro')"
                         ></v-select>
                     </v-col>
-                    <v-col cols="6" sm="6">
+                    <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
                       <v-text-field dense outlined clearable
                         v-model="form.fecha"
                         label="Fecha"
@@ -141,7 +144,7 @@
 
                       </v-text-field>
                     </v-col>
-                    <v-col class="d-flex pb-0 pt-1 pr-0 text-right" cols="12" sm="6" v-if="form.operadorFiltro == 'entre'">
+                    <v-col class="d-flex pb-0 pt-1 pr-0" cols="12" md="4" v-if="form.operadorFiltro == 'entre'">
                       <v-text-field dense outlined clearable
                         v-model="form.fecha_hasta"
                         label="Hasta"
@@ -150,13 +153,14 @@
                       </v-text-field>
                     </v-col>
                   </v-row>
+              </fieldset>
           </v-col>
         </v-row>
         <v-row>
           <v-col cols="12" md="12">
-              <v-tabs class="mb-0"
+              <v-tabs
                   v-model="tab"
-                  background-color="#0c3d5b"
+                  background-color="blue-grey darken-3"
                   dark
                   align-tabs="center"
                   >
@@ -165,7 +169,7 @@
               </v-tabs>
               <v-tabs-items v-model="tab" v-if="items.length>0">
                   <v-tab-item>
-                      <v-data-table disable-sort dense :headers="headers" :items="items"  density="compact"
+                      <v-data-table dense :headers="headers" :items="items"  density="compact"
                           v-if="action=='create'"
                       >
                         <template v-slot:item="{ item }">
@@ -175,54 +179,54 @@
                               <v-tooltip v-if="mostrarMensaje(item) != '' " top >
                                 <template v-slot:activator="{ on, attrs }">
                                   <v-btn icon v-bind="attrs" v-on="on" style="margin-left:-10px">
-                                    <v-icon class="warning--text">mdi-alert </v-icon>
+                                    <v-icon>mdi-alert </v-icon>
                                   </v-btn>
                                 </template>
                                 <span>{{mostrarMensaje(item)}}</span>
                               </v-tooltip>
                             </td>
-                            <td>{{ item.hc }}</td>
+                            <td>{{ item.NroArchivo }}</td>
                             <td class="text-truncate">
-                              {{ item.pacienteNombre }}
+                              {{ item.PacienteNombre }}
                             </td>
-                            <td>{{ item.forma_pago?.Descripcion ?? ''}}</td>
+                            <td>{{ item.FormaPago?.Descripcion ?? ''}}</td>
                             <td class="text-truncate">
-                              {{ item.fecha_solicitud ? $moment(item.fecha_solicitud,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
-                            </td>
-                            <td class="text-truncate">
-                              {{ $moment(item.fecha_cita,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') }}
-                            </td>
-                            <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">
-                              {{ item.ultimoMovimiento?.destino?.Nombre ?? 'ARCHIVO CLINICO' }}
+                              {{ item.FechaSolicitud ? $moment(item.FechaSolicitud,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
                             </td>
                             <td class="text-truncate">
-                              {{ item.servicio.Nombre }}
+                              {{ $moment(item.FechaCita,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') }}
+                            </td>
+                            <td :class="item.UltimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">
+                              {{ item.UltimoMovimiento?.destino?.Nombre ?? 'ARCHIVO CLINICO' }}
+                            </td>
+                            <td class="text-truncate">
+                              {{ item.Servicio.Nombre }}
                             </td>
                             <td>
                               <v-text-field clearable hide-details="auto" dense
-                                v-model="item.observacionItem"
+                                v-model="item.ObservacionItem"
                               ></v-text-field>
                             </td>
                           </tr>
                         </template>
                       </v-data-table>
                       <!-- tabla para editar y eliminar-->
-                      <v-data-table dense class="mt-4" :headers="headers" :items="items" disable-sort
+                      <v-data-table dense class="mt-4" :headers="headers" :items="items"
                           no-data-text="No hay resultados disponibles"
                           v-if="action != 'create' "
                       >
                         <template v-slot:item="{ item }">
                           <tr>
                               <td></td>
-                              <td>{{ item.paciente.NroHistoriaClinica }}</td>
+                              <td>{{ item.Paciente.NroHistoriaClinica }}</td>
                               <td class="text-truncate">
-                                {{ item.pacienteNombre }}
+                                {{ item.PacienteNombre }}
                               </td>
-                              <td>{{ item.atencion?.forma_pago?.Descripcion ?? '' }}</td>
-                              <td class="text-truncate">{{item.fecha_cita}}</td>
-                              <td class="text-truncate"> {{ item.fecha_solicitud }}</td>
-                              <td class="text-truncate">{{ item.origen.Nombre}}</td>
-                              <td class="text-truncate">{{ item.destino.Nombre }}</td>
+                              <td>{{ item.Atencion?.forma_pago?.Descripcion ?? '' }}</td>
+                              <td class="text-truncate">{{item.FechaCita}}</td>
+                              <td class="text-truncate"> {{ item.FechaSolicitud }}</td>
+                              <td class="text-truncate">{{ item.Origen.Nombre}}</td>
+                              <td class="text-truncate">{{ item.Destino.Nombre }}</td>
                               <td >{{ item.Observacion  }}</td>
                           </tr>
                         </template>
@@ -233,26 +237,26 @@
                     <v-container class="mt-3">
                       <v-row justify="space-between" >
                         <v-col  cols="12" md="4" >
-                            <v-text-field dense outlined
+                            <v-text-field dense outlined placeholder="Responsable de Salida"
                               v-model="empleadoArchivo"
-                              readonly clearable
+                              readonly
                               label="Responsable de Salida"
                             ></v-text-field>
                         </v-col>
                         <v-col  cols="12" md="4" >
-                          <CBuscadorEmpleado @selected="selected"
+                          <BuscadorEmpleado @selected="selected"
                                               label="Responsable de Transporte"
                                               opcional="T"
                                               :empleado="empleadosTransporte" />
                         </v-col>
                         <v-col  cols="12" md="4" >
-                          <CBuscadorEmpleado @selected="selected"
+                          <BuscadorEmpleado @selected="selected"
                                               label="Responsable de Recepción"
                                               opcional="R"
                                               :empleado="empleadosRecepcion" />
                         </v-col>
-                        <v-col  cols="12" md="12" class="pt-0">
-                            <v-text-field clearable
+                        <v-col  cols="12" md="6" class="pt-0">
+                            <v-text-field
                               v-model="form.Observacion"
                               label="Oservación"
                             ></v-text-field>
@@ -297,10 +301,14 @@
 </template>
 
 <script>
-import CBuscadorEmpleado from '../../../../../../../resources/js/components/common/CBuscadorEmpleado.vue';
 import { mapActions } from "vuex";
+import BuscadorEmpleado from "./BuscadorEmpleado.vue";
 
 export default {
+  components:{
+    BuscadorEmpleado
+  },
+
   data() {
     return {
       ApiFilter : { // url de acuerdo al IdMotivo
@@ -365,8 +373,8 @@ export default {
         fecha_hasta:  Moment().format("YYYY-MM-DD"),
         turno: 'X',
         Observacion: null,
-        empleadoTransporte: null,
-        empleadoRecepcion: null,
+        //empleadoTransporte: null,
+        //empleadoRecepcion: null,
       }),
       meta: {
           motivoMovimiento: [],
@@ -379,13 +387,13 @@ export default {
 
       headers: [
           { text: '', value: '', align: 'center' },
-          { text: 'N° Archivo'},
+          { text: 'Nro Archivo'},
           { text: 'Apellidos y Nombre'},
           { text: 'Forma Pago'},
-          { text: 'Fecha Solicitud'},
+          { text: 'Fecha. Solicitud'},
           { text: 'Fecha Requerida' },
-          { text: 'Origen'},
-          { text: 'Destino'},
+          { text: 'Servicio Origen'},
+          { text: 'Servicio Destino'},
           { text: 'Observaciones'},
       ],
       //selectedItems: [],
@@ -408,8 +416,14 @@ export default {
           fetchCommon: "archivo/config/FETCH_TO_COMMON",
       }),
 
-    selected(empleadoId, opcional){
-      opcional == 'T' ? this.form.IdEmpleadoTransporte = empleadoId : this.form.IdEmpleadoRecepcion = empleadoId;
+    selected(IdEmpleado, opcional){
+
+      if (IdEmpleado) {
+        opcional == 'T' ? this.form.IdEmpleadoTransporte = IdEmpleado : this.form.IdEmpleadoRecepcion = IdEmpleado
+      }else{
+        opcional == 'T' ? this.form.IdEmpleadoTransporte = null : this.form.IdEmpleadoRecepcion = null
+      }
+
     },
 
     async open({ action = "create", item = null}) {
@@ -434,9 +448,9 @@ export default {
       if(action!='create'){
 
         this.items = [item];
-        this.empleadosRecepcion       = item.empleadoRecepcion
-        this.empleadosTransporte      = item.empleadoTransporte
-        this.empleadoArchivo          = item.empleadoArchivoNombres;
+        this.empleadosRecepcion       = item.EmpleadoRecepcion
+        this.empleadosTransporte      = item.EmpleadoTransporte
+        this.empleadoArchivo          = item.EmpleadoArchivoNombres;
 
         try{
           this.loading=true;
@@ -550,16 +564,16 @@ export default {
     },
 
     addTransferenciaServicios(){
-      let aux = { // creamos el objeto item
-        hc : null,
-        paciente_id: null,
-        servicio_id: null,
-        atencion_id: null,
-        pacienteNombre: null,
-        forma_pago: {},
-        fecha_cita: Moment().format("YYYY-MM-DD"),
-        ultimoMovimiento: {},
-        servicio: {}
+      let aux = {
+        NroArchivo : null,
+        IdPaciente: null,
+        IdServicio: null,
+        IdAtencion: null,
+        PacienteNombre: null,
+        FormaPago: {},
+        FechaCita: Moment().format("YYYY-MM-DD"),
+        UltimoMovimiento: {},
+        Servicio: {}
       };
       // validamos el ingreso de datos
       if (!this.form.hc || !this.origen) {
@@ -567,26 +581,29 @@ export default {
         this.$toast("info", 'Seleccione Historia Clínica')
         return false
       }
+
       if (!this.form.servicio_destino) {
         this.servicioDestinomsg = true
         this.$toast("info", 'Seleccione Servicio de Destino')
         return false
       }
+
       // verificamos si ya existe el registro
-      const existe = this.items.findIndex(item => item.paciente_id === this.transferencia.IdPaciente)
+      const existe = this.items.findIndex(item => item.IdPaciente === this.transferencia.IdPaciente)
       if(existe >= 0) {
         this.$toast("info", 'Historia ya registrada')
         this.clearTransferencia()
         return false
       }
-      aux.hc                = this.transferencia.hc
-      aux.paciente_id       = this.transferencia.IdPaciente
-      aux.pacienteNombre    = this.transferencia.pacienteNombre
-      aux.forma_pago        = null
-      aux.ultimoMovimiento  = this.transferencia.ultimo_movimiento
+
+      aux.NroArchivo        = this.transferencia.NroArchivo
+      aux.IdPaciente        = this.transferencia.IdPaciente
+      aux.PacienteNombre    = this.transferencia.PacienteNombre
+      aux.FormaPago         = null
+      aux.UltimoMovimiento  = this.transferencia.ultimo_movimiento
       const elementoEncontrado  = this.meta.servicios.find(item => item.value === this.form.servicio_destino)
-      aux.servicio_id           = this.form.servicio_destino
-      aux.servicio.Nombre       = elementoEncontrado.text
+      aux.IdServicio            = this.form.servicio_destino
+      aux.Servicio.Nombre       = elementoEncontrado.text
       aux.isSelected            = true
       this.items.push(aux);
       this.clearTransferencia()
@@ -654,14 +671,15 @@ export default {
         const { data } = await this.form.get(this.ApiFilter[this.form.IdMotivo], {
           params,
         });
-        this.items = data.data;
+        this.items = data.data
+
         if(this.items.length == 1){
           const resp = this.mostrarMensaje(this.items[0])
           if(resp === ''){
             this.items[0].isSelected = true
           }
-
         }
+
         if (this.items.length == 0)this.$toast("info", 'Sin resultados');
         this.tab = 0;
 
@@ -678,21 +696,21 @@ export default {
       let message = '';
       // devolucion de archivo
       if(this.form.IdMotivo == '9'){
-        item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo  ? message = 'La Hc ya está en el Archivo' : ''
+        item.UltimoMovimiento.IdServicioDestino == this.IdServicioArchivo  ? message = 'La Hc ya está en el Archivo' : ''
         return message;
       }
       // transferencia entre servicios no hay filtro
       if(this.form.IdMotivo == '7') return message;
 
-      if (item.ultimoMovimiento && item.ultimoMovimiento?.IdServicioDestino != this.IdServicioArchivo ) {
-        message = `La HC salió el día ${ Moment(item.ultimoMovimiento.FechaMovimiento).format("DD-MM-YYYY")} al  servicio ${item.ultimoMovimiento.destino.Nombre} `;
+      if (item.UltimoMovimiento && item.UltimoMovimiento?.IdServicioDestino != this.IdServicioArchivo ) {
+        message = `La HC salió el día ${ Moment(item.UltimoMovimiento.FechaMovimiento).format("DD-MM-YYYY")} al  servicio ${item.UltimoMovimiento.destino.Nombre} `;
       }
 
-      if (item.forma_pago) {
-        if (item.forma_pago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
-          if(item.servicio.CostoCeroCE == 'S')return message; // si servicio no tiene costo
-          if(!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
-          else if (item.ordenServicio.IdEstadoFacturacion != 4 && item.montoPago > 0) message += ' Falta realizar pago';
+      if (item.FormaPago) {
+        if (item.FormaPago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
+          if(item.Servicio.CostoCeroCE == 'S')return message; // si servicio no tiene costo
+          if(!item.FacturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
+          else if (item.OrdenServicio.IdEstadoFacturacion != 4 && item.MontoPago > 0) message += ' Falta realizar pago';
         }
       }
 

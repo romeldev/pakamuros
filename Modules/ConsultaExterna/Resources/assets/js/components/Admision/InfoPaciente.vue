@@ -19,10 +19,10 @@
                         <v-row no-gutters class="pa-3">
                             <v-col cols="12" class="d-flex">
                                 <b>PACIENTE</b>
-                                <v-icon class="ml-2" small
+                                <v-icon class="ml-3" small
                                     title="Editar informacion del paciente"
                                     v-if="Paciente.ApellidosNombres"
-                                    @click="openPacienteForm('edit', Paciente)" color="success"
+                                    @click="openPacienteForm('edit', Paciente)"
                                 >mdi-pencil</v-icon>
 
                                 <v-spacer></v-spacer>
@@ -39,7 +39,7 @@
                             <v-col cols="12">
                                 {{ Paciente.ApellidosNombres }}
 
-
+                                
                             </v-col>
                             <v-col cols="12" sm="6">
                                 N° Historia: <br>
@@ -55,7 +55,7 @@
                             </v-col>
                             <v-col cols="12" sm="6">
                                 F.Nacimiento: <br> <span style="white-space: nowrap;">
-                                {{ Paciente.FechaNacimiento? $moment(Paciente.FechaNacimiento).format('DD/MM/YYYY') : ''  }}
+                                {{ Paciente.FechaNacimiento? $moment(Paciente.FechaNacimiento).format('DD/MM/YYYY') : ''  }} 
                                 ({{ calcularEdad(Paciente.FechaNacimiento) }})
                             </span>
                             </v-col>
@@ -68,7 +68,7 @@
                     <v-col cols="12" sm="4" class="d-flex justify-center align-center">
                         <v-card max-width="80" class="mx-auto" tile flat>
                             <img :src="`data:image/jpeg;base64,${Paciente.Imagen}`" width="100%" v-if="Paciente.Imagen" />
-                            <img src="/img/avatar3.png" width="100%" v-else/>
+                            <img src="/img/avatar3.png" width="100%" v-else />
                         </v-card>
                     </v-col>
                 </v-row>
@@ -76,7 +76,7 @@
 
         </v-card>
 
-        <BuscarPaciente ref="BuscarPaciente"
+        <BuscarPaciente ref="BuscarPaciente" 
             @click:select="handleSelectPaciente($event)"
             @click:new="openPacienteForm()"
         />
@@ -125,7 +125,7 @@ export default {
         removePaciente() {
             this.$emit('remove')
         },
-
+        
         calcularEdad(fechaNacimiento) {
             if (!fechaNacimiento) return '';
 

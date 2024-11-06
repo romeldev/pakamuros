@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined class="mt-3">
+    <v-card outlined class="mt-5">
         <v-card-title>
             FORMATERÍA
 
@@ -50,7 +50,7 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12" sm="6">
-                    <v-autocomplete dense outlined :items="printers" label="Impresora de Oficio" clearable
+                    <v-autocomplete dense outlined :items="printers" label="Impresora de Oficio"
                         v-model="form.IdPrinterOficio" hide-details="auto" :error="form.errors.has('IdPrinterOficio')"
                         :error-messages="form.errors.get('IdPrinterOficio')">
                         <template v-slot:item="{ item }">
@@ -68,7 +68,7 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-autocomplete dense outlined :items="printers" label="Impresora de Tiket" clearable
+                    <v-autocomplete dense outlined :items="printers" label="Impresora de Tiket"
                         v-model="form.IdPrinterTicket" hide-details="auto" :error="form.errors.has('IdPrinterTicket')"
                         :error-messages="form.errors.get('IdPrinterTicket')">
                         <template v-slot:item="{ item }">

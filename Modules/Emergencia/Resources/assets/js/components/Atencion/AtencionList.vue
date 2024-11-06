@@ -1,63 +1,20 @@
 <template>
-    <v-card>
+    <v-card outlined class="mt-2">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <!-- <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
+            <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
                 <v-icon >mdi-magnify</v-icon>
-            </v-btn> -->
+            </v-btn>
             <v-spacer></v-spacer>
-
+            
         </v-card-title>
 
-        <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-            <v-row class="pa-3">
+            <v-row class="pa-3 mb-3">
 
-
-
-                <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="3">
-                    <v-autocomplete dense outlined clearable
-                        :items="serviciosEmergencia"
-                        label="Consultorio"
-                        v-model="form.IdServicio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        @change="getData()"
-                    ></v-autocomplete>
-                </v-col>
-
-                <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense outlined clearable
-                        type="search"
-                        label="Buscar filtro"
-                        v-model="form.BuscarTexto"
-                        hide-details="auto"
-                        :error="form.errors.has('BuscarTexto')"
-                        :error-messages="form.errors.get('BuscarTexto')"
-                        @search="getData()"
-                        class="input-prepend"
-                    >
-                        <template #prepend>
-                            <div style="width: 150px;">
-                                <v-select dense outlined
-                                    :items="filtros"
-                                    label="Filtro"
-                                    v-model="form.BuscarPor"
-                                    hide-details="auto"
-                                    :error="form.errors.has('BuscarPor')"
-                                    :error-messages="form.errors.get('BuscarPor')"
-                                    @search="getData()"
-                                ></v-select>
-                            </div>
-                        </template>
-                    </v-text-field>
-                </v-col>
                 <!-- Fecha -->
-                <v-col cols="6" sm="6" md="2">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense clearable outlined
                         type="date"
                         label="Fecha"
@@ -69,13 +26,54 @@
                     ></v-text-field>
                 </v-col>
 
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-autocomplete dense outlined clearable
+                        :items="serviciosEmergencia"
+                        label="Servicio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+
+                <!-- BuscarTexto / BuscarPor -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Buscar filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
+                        @search="getData()"
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    placeholder="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
+                </v-col>
+
                 <!-- SoloSinEgreso -->
-                <v-col cols="3" sm="3" md="2">
+                <v-col cols="12" sm="6" md="4">
                     <v-switch dense inset
-                        class="mt-1 ml-1"
+                        class="mt-1"
                         true-value="1"
                         false-value="0"
-                        label="ALTA"
+                        label="SOLO SIN ALTA"
                         v-model="form.SoloSinEgreso"
                         hide-details="auto"
                         :error="form.errors.has('SoloSinEgreso')"
@@ -83,13 +81,10 @@
                         @change="getData()"
                     ></v-switch>
                 </v-col>
-                <v-col cols="3" sm="3" md="1" class="text-left">
-                    <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
 
             </v-row>
 
-            <v-data-table dense
+            <v-data-table
                 :headers="headers"
                 :items="items"
                 :loading="loading"
@@ -102,7 +97,7 @@
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
-
+                
                 <template v-slot:[`item.Paciente`]="{item}">
                     {{ item.Paciente | capitalize }}
                 </template>
@@ -201,17 +196,17 @@ export default {
             ],
 
             headers: [
-                { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center'  },
-                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center'  },
+                { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Archivo', value: 'NumeroArchivo', align: 'center'  },
-                { text: 'N° Historia', value: 'NumeroHistoria', align: 'center'  },
-                { text: 'Consultorio Actual', value: 'ServicioActual' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
                 // { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Egreso', value: 'TieneEgreso', align: 'center' },
-                { text: 'Financiamiento', value: 'Plan', align: 'center' },
-                { text: 'Acciones', value: 'actions', align: 'center' },
+                { text: 'Financ.', value: 'Plan' },
+                { text: '', value: 'actions', align: 'center' },
             ],
 
             items: [],

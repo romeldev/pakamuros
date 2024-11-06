@@ -13,7 +13,7 @@
                         <v-col cols="12">
                             <v-select dense outlined
                                 :items="meta.tiposRegistro"
-                                label="Registro" clearable
+                                label="Registro"
                                 v-model="form.IdTipoRegistro"
                                 hide-details="auto"
                                 :error="form.errors.has('IdTipoRegistro')"
@@ -25,7 +25,7 @@
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="datetime-local"
-                                label="Fecha Registro" clearable
+                                label="Fecha Registro"
                                 v-model="form.FechaRegistro"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaRegistro')"
@@ -37,7 +37,7 @@
                             <v-text-field dense outlined
                                 label="Servicio de origen"
                                 v-model="form.DescServicioOrigen"
-                                hide-details="auto" clearable
+                                hide-details="auto"
                                 :error="form.errors.has('IdServicioOrigen')"
                                 :error-messages="form.errors.get('IdServicioOrigen')"
                                 :append-icon="form.IdEstabOrigen? 'mdi-magnify': null"
@@ -48,11 +48,11 @@
 
                         <!-- IdEstabDestino -->
                         <v-col cols="12">
-                            <v-card-subtitle style="width: 100%" class=" font-weight-bold mt-n2 py-3">ID: {{ form.IdEstabDestino }}</v-card-subtitle>
+                            ID: {{ form.IdEstabDestino }}
                             <v-text-field dense outlined
                                 label="Establecimiento destino"
                                 v-model="form.DescEstabDestino"
-                                hide-details="auto" clearable
+                                hide-details="auto"
                                 :error="form.errors.has('IdEstabDestino')"
                                 :error-messages="form.errors.get('IdEstabDestino')"
                                 readonly
@@ -66,7 +66,7 @@
                             <v-text-field dense outlined
                                 label="Servicio de destino"
                                 v-model="form.DescServicioDestino"
-                                hide-details="auto" clearable
+                                hide-details="auto"
                                 :error="form.errors.has('IdServicioDestino')"
                                 :error-messages="form.errors.get('IdServicioDestino')"
                                 :append-icon="form.IdEstabDestino? 'mdi-magnify': null"
@@ -78,19 +78,19 @@
                         <v-col cols="12">
                             <v-autocomplete dense outlined
                                 :items="_especialidades"
-                                label="Especialidad" clearable
+                                label="Especialidad"
                                 v-model="form.IdEspecialidad"
                                 hide-details="auto"
                                 :error="form.errors.has('IdEspecialidad')"
                                 :error-messages="form.errors.get('IdEspecialidad')"
                             ></v-autocomplete>
                         </v-col>
-
+           
                         <!-- IdCondicionPacienteCon -->
                         <v-col cols="12">
                             <v-select dense outlined
                                 :items="meta.condicionesPacienteCon"
-                                label="Condición del Paciente" clearable
+                                label="Condición del Paciente"
                                 v-model="form.IdCondicionPacienteCon"
                                 hide-details="auto"
                                 :error="form.errors.has('IdCondicionPacienteCon')"
@@ -103,7 +103,7 @@
                                 :items="meta.tiposTransporte"
                                 label="Tipo de Transporte"
                                 v-model="form.Transportes"
-                                hide-details="auto" clearable
+                                hide-details="auto"
                                 :error="form.errors.has('Transportes')"
                                 :error-messages="form.errors.get('Transportes')"
                             ></v-select>
@@ -120,7 +120,7 @@
                                 :items="meta.calificacionesReferencia"
                                 :label="`N° de referencia  ${form.IdReferencia? '(ID: '+form.IdReferencia+')': ''}`"
                                 v-model="form.NroReferencia"
-                                hide-details="auto" clearable
+                                hide-details="auto"
                                 :error="form.errors.has('NroReferencia')"
                                 :error-messages="form.errors.get('NroReferencia')"
                                 readonly
@@ -138,7 +138,7 @@
                                 :items="meta.calificacionesReferencia"
                                 label="Calificación de la Referencia"
                                 v-model="form.IdCalificacionReferencia"
-                                hide-details="auto" clearable
+                                hide-details="auto"
                                 :error="form.errors.has('IdCalificacionReferencia')"
                                 :error-messages="form.errors.get('IdCalificacionReferencia')"
                             ></v-select>
@@ -149,7 +149,7 @@
                                 :items="meta.CalificacionReferenciaComentario"
                                 label="Comentario de la calificación"
                                 v-model="form.CalificacionReferenciaComentario"
-                                hide-details="auto" clearable
+                                hide-details="auto"
                                 :error="form.errors.has('CalificacionReferenciaComentario')"
                                 :error-messages="form.errors.get('CalificacionReferenciaComentario')"
                             ></v-textarea>

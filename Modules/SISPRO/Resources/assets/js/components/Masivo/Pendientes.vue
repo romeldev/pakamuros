@@ -22,7 +22,7 @@
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-            <v-data-table  dense
+            <v-data-table
                 :headers="headers"
                 :items="items"
                 :loading="loading"
@@ -59,7 +59,7 @@
                         <v-icon>mdi-message-alert</v-icon>
                     </v-btn>
                 </template>
-
+        
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon
                         @click="clickCrud('preview', item.IdAtencion)"
@@ -167,7 +167,7 @@ export default {
                 const item = {
                     IdAtenciones: [id],
                 }
-
+                
                 const payload = {
                     IdResponsableFinal: this.$user().IdEmpleado,
                     AutoGenerate,

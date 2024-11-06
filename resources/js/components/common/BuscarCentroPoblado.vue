@@ -8,22 +8,21 @@
     >
         <v-card>
             <v-card-title>
-
+                <v-row>
+                    <v-col cols="12" class="pb-0 d-flex">
                         <v-icon v-if="icon" left>{{ icon }}</v-icon>
                         {{ title }}
 
                         <v-chip small class="ml-5 mt-1">IDD: {{ form.IdDistrito }}</v-chip>
                         <v-spacer></v-spacer>
 
-                        <v-btn dark fab x-small color="error" @click="close()">
-                            <v-icon >mdi-close</v-icon>
+                        <v-btn icon @click="close()">
+                            <v-icon>mdi-close</v-icon>
                         </v-btn>
-                </v-card-title>
-                <v-divider class="ma-0 mb-2"></v-divider>
-                <v-card-text class="pt-1">
-                    <v-row>
-                    <v-col cols="12" sm="3" md="3">
-                        <v-text-field outlined dense clearable
+                    </v-col>
+
+                    <v-col cols="12" sm="3" md="2">
+                        <v-text-field outlined dense
                             type="search"
                             label="Código"
                             v-model="form.Codigo"
@@ -31,8 +30,8 @@
                             @search="getData()"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="9" md="9">
-                        <v-text-field outlined dense clearable
+                    <v-col cols="12" sm="9" md="10">
+                        <v-text-field outlined dense
                             type="search"
                             label="Nombre"
                             v-model="form.Nombre"
@@ -42,7 +41,9 @@
                         ></v-text-field>
                     </v-col>
                 </v-row>
+            </v-card-title>
 
+            <v-card-text class="px-0 pb-0">
                     <v-data-table  dense
                         :headers="headers"
                         :items="items"
@@ -90,7 +91,7 @@ export default {
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'CENTROS POBLADOS',
+            title: 'CENTRO POBLADOS',
             apiResource: '/common/search/centrosPoblados',
             loading: false,
             dialog: false,
@@ -102,7 +103,7 @@ export default {
 
             headers: [
                 { text: '', value: 'actions', align: 'center', width: 60 },
-                { text: 'Código', value: 'IdCentroPoblado', width: 80 },
+                { text: 'Codigo', value: 'IdCentroPoblado', width: 80 },
                 { text: 'Nombre', value: 'Nombre',  },
                 { text: 'Distrito', value: 'Distrito',  },
             ],

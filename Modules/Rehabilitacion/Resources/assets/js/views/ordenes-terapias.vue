@@ -1,22 +1,22 @@
 <template>
-    <v-card>
+    <v-card outlined class="mt-2">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <!-- <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
+            <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
                 <v-icon >mdi-magnify</v-icon>
-            </v-btn> -->
+            </v-btn>
             <v-spacer></v-spacer>
         </v-card-title>
-        <v-divider class="ma-0"></v-divider>
+
         <v-card-text class="pa-0">
-            <v-row class="pa-3">
+            <v-row class="pa-3 mb-3">
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="9" sm="8" md="6">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         type="search"
-                        label="Buscar Filtro"
+                        placeholder="Buscar Filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -28,7 +28,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    label="Filtro"
+                                    placeholder="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -39,12 +39,9 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="3" md="2" sm="2" class="text-left">
-                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
             </v-row>
 
-            <v-data-table dense
+            <v-data-table
                 :headers="headers"
                 :items="items"
                 :loading="loading"
@@ -82,7 +79,7 @@
                         color="info"
                         @click="$refs.TerapiaSessiones.open(item)"
                     >
-                        Sesiones
+                        sessiones
                     </v-btn>
                 </template>
             </v-data-table>

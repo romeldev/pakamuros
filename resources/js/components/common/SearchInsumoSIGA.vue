@@ -2,16 +2,14 @@
     <v-dialog v-model="showModal" persistent max-width="50rem">
         <v-card>
             <v-card-title>
-            <v-icon left v-if="icon">{{ icon }}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
-        </v-card-title>
-        <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
-                <v-row>
+                <h6>BUSCAR BIEN EN CATALOGO SIGA</h6>
+                <v-spacer></v-spacer>
+                <v-btn @click="close()" icon class="error--text">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pb-0">
+                <v-row dense>
                     <v-col cols="12" md="6">
                         <v-autocomplete outlined dense hide-details clearable label="GRUPO BIEN" :loading="form.busy"
                             @change="getClases()" v-on:keyup.enter="getRecords()" v-model="form.Grupo"
@@ -29,23 +27,23 @@
                             v-on:keyup.enter="getRecords()" v-model="form.Familia" :items="entriesFamilias">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="5" md="5">
+                    <v-col cols="12" md="6">
                         <v-text-field outlined dense hide-details clearable label="CÓDIGO DEL BIEN" :loading="form.busy"
                             v-on:keyup.enter="getRecords()" v-model="form.Codigo">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="7" md="7">
+                    <v-col cols="12">
                         <v-text-field outlined dense hide-details clearable label="NOMBRE DEL BIEN" :loading="form.busy"
                             v-on:keyup.enter="getRecords()" v-model="form.Nombre">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" class="py-1 px-1 text-center">
-                        <v-btn block color="primary" @click="getRecords()":loading="form.busy"><v-icon>mdi-magnify</v-icon>BUSCAR</v-btn>
+                        <v-btn block color="primary" @click="getRecords()" outlined :loading="form.busy">BUSCAR</v-btn>
                     </v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="12">
-                        <v-data-table dense disable-sort :headers="headers" :items="records" :loading="form.busy"
+                        <v-data-table :headers="headers" :items="records" :loading="form.busy" dense
                             loading-text="Consultando items..." class="elevation-1" disable-pagination
                             :hide-default-footer="true">
                             <template v-slot:item.codigo="{ item }">
@@ -82,8 +80,6 @@ export default {
     data: () => ({
         showModal: false,
         page: 1,
-        icon: 'mdi-alpha-s-box',
-        title: 'Buscar Bien en catálogo SIGA',
         totalPages: 0,
         form: new Form({
             Grupo: null,
@@ -103,7 +99,7 @@ export default {
         headers: [
             { text: "CODIGO", value: "Codigo", sortable: "false" },
             { text: "NOMBRE ITEM", value: "Nombre", sortable: "false" },
-            { text: "U. MEDIDA", value: "UnidadMedidaText", width: 100 },
+            { text: "UNI. MEDID.", value: "UnidadMedidaText" },
             { text: "", value: "actions", sortable: false },
         ],
         footerProps: {

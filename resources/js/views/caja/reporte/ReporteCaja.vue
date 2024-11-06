@@ -1,62 +1,64 @@
 <template>
-    <v-card>
-        <v-card-text >
-            <v-row class="pa-3">
-                <v-col cols="12">
-                    <form @submit.prevent="buscarReportes">
-                        <v-row class="mt-2" dense>
-                            <v-col cols="6">
-                                <v-text-field v-model="txtFecha" type="date" label="Fecha de Apertura de Caja" dense clearable
-                                    hidden-details outlined></v-text-field>
-                            </v-col>
-                            <v-col cols="6">
-                                <v-autocomplete v-model="cajaSelected" :items="cajas" label="Seelccione Caja" item-text="Descripcion" item-value="IdCaja" dense
-                                    hidden-details outlined clearable></v-autocomplete>
-                            </v-col>
-                        </v-row>
-                        <button type="submit" class="btn btn-block btn-primary text-white">
-                            Generar reporte
-                        </button>
-                    </form>
-                </v-col>
-                <v-col cols="12">
-                    <h5>Resultados de búsqueda</h5>
-                    <div class="table-responsive">
-                        <table class="table table-hover table-striped table-sm">
-                            <thead style="background-color: #0c3d5b; color: white;">
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Caja</th>
-                                    <th>Usuario</th>
-                                    <th>F. Apertura</th>
-                                    <th>F. Cierre</th>
-                                    <th>-</th>
-                                </tr>
-                            </thead>
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h3>Reporte diario por caja</h3>
+                <hr />
+                <form @submit.prevent="buscarReportes">
+                    <v-row class="mt-2" dense>
+                        <v-col cols="12">
+                            <v-text-field v-model="txtFecha" type="date" label="SELECCIONES FECHA DE APERTURA DE CAJA" dense
+                                hidden-details outlined></v-text-field>
+                        </v-col>
+                        <v-col cols="12">
+                            <v-autocomplete v-model="cajaSelected" :items="cajas" label="SELECCIONE CAJA" item-text="Descripcion" item-value="IdCaja" dense
+                                hidden-details outlined></v-autocomplete>
+                        </v-col>
+                    </v-row>
+                    <button type="submit" class="btn btn-block btn-primary text-white">
+                        Generar reporte
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <h5>Resultados de búsqueda</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped table-sm">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>CAJA</th>
+                                <th>USUARIO</th>
+                                <th>F. APERTURA</th>
+                                <th>F. CIERRE</th>
+                                <th>-</th>
+                            </tr>
+                        </thead>
 
-                            <tbody>
-                                <tr v-if="reportes === null">
-                                    <th colspan="6">Sin resultados para búsqueda.</th>
-                                </tr>
-                                <tr v-else v-for="(reporte, i) in reportes" :key="i">
-                                    <td>{{ reporte.id }}</td>
-                                    <td>{{ reporte.caja }}</td>
-                                    <td>{{ reporte.usuario }}</td>
-                                    <td>{{ reporte.faper }}</td>
-                                    <td>{{ reporte.fcierre }}</td>
-                                    <td>
-                                        <a class="btn btn-primary btn-sm text-white"
-                                            :href="`/caja/reporte_diario_caja/${cajaSelected}/${txtFecha}`" target="_blank"><i
-                                                class="fa fa-file-pdf error"></i></a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </v-col>
-            </v-row>
-        </v-card-text>
-    </v-card>
+                        <tbody>
+                            <tr v-if="reportes === null">
+                                <th colspan="6">Sin resultados para búsqueda.</th>
+                            </tr>
+                            <tr v-else v-for="(reporte, i) in reportes" :key="i">
+                                <td>{{ reporte.id }}</td>
+                                <td>{{ reporte.caja }}</td>
+                                <td>{{ reporte.usuario }}</td>
+                                <td>{{ reporte.faper }}</td>
+                                <td>{{ reporte.fcierre }}</td>
+                                <td>
+                                    <a class="btn btn-primary btn-sm text-white"
+                                        :href="`/caja/reporte_diario_caja/${cajaSelected}/${txtFecha}`" target="_blank"><i
+                                            class="fa fa-file-pdf error"></i></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </template>
 
 <script>

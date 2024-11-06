@@ -1,9 +1,9 @@
 <template>
-    <div class="row" style="border-bottom: 1px solid black;">
-        <div class="col-12" >
+    <div class="row">
+        <div class="col-12">
             <v-data-table dense :headers="headerComputed" :items="records" :loading="loading_submit"
                 loading-text="Cargando..." @click:row="$emit('click:row', $event)" @dblclick:row="dblclick"
-                class="elevation-0" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true">
+                class="elevation-1" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item }">
                     <slot :name="head.value" :item="item">{{ item[head.value] }}</slot>
                 </template>
@@ -11,12 +11,12 @@
         </div>
         <div class="col-md-2">
             <v-select v-model="pagination.per_page" :items="[
-                { text: 5, value: 5 },
-                { text: 10, value: 10 },
-                { text: 20, value: 20 },
+                { text: 6, value: 6 },
+                { text: 9, value: 9 },
+                { text: 15, value: 15 },
                 { text: 'Todos', value: -1 },
             ]" outlined dense hide-details :disabled="loading_submit" style="width: 8rem !important"
-                label="Items por página" @change="handlePageSizeChange"></v-select>
+                label="Items por pagina" @change="handlePageSizeChange"></v-select>
         </div>
         <div class="col-md-10">
             <v-pagination :disabled="loading_submit" @current-change="getRecords" @input="handlePageChange"
@@ -52,7 +52,7 @@ export default {
         return {
             loading_submit: false,
             records: [],
-            pagination: { per_page: 10 },
+            pagination: { per_page: 15 },
         };
     },
     computed: {

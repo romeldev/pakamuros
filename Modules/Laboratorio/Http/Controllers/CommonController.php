@@ -184,4 +184,23 @@ class CommonController extends Controller
             ->displaySelect();
         return response()->json($meta);
     }
+
+    public function fixCitaLaboratorio(Request $request){
+        try {
+            $IdAtencion = $request->IdAtencion;
+            $admision = \Modules\ConsultaExterna\Models\Admision::where('IdCuentaAtencion',$IdAtencion)->first();
+            $cita = $admision->Cita;
+            if ($admision->servicioIngreso->SincronizaLab) {
+                Orden::storeInCita($admision->IdCuentaAtencion, $admision->IdRecetaV, $cita->IdEmpleadoPrueba, $cita->EsPrograma);
+            }
+        } catch (\Throwable $th) {
+            return response()->json($th->getMessage(), 500);
+        }
+        return response()->json(['message' => 'Cita sincronizada correctamente']);
+    }
+
+    public function crudProduccionArea(){
+        $meta['areas'] = Area::DisplaySelect();
+        return response()->json($meta);
+    }
 }

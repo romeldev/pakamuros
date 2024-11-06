@@ -8,7 +8,7 @@
 
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
-                    <v-icon color="red">mdi-close</v-icon>
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text>
@@ -62,9 +62,9 @@
                              type="date" v-model="form.fecha_registro" :loading="form.busy"
                             :error-messages="form.errors.get('fecha_registro')" :disabled="disabledForm">
                             </v-text-field>
-                        </v-col>
+                        </v-col>  
 
-
+             
                         <v-col cols="12" sm="7">
                             <v-card>
                                 <!-- <v-card-title class="py-2"><v-icon left>mdi-account</v-icon>
@@ -74,7 +74,7 @@
                                             <v-icon left>mdi-account</v-icon>
                                             Datos Testigo
                                         </div>
-                                    </v-card-title>
+                                    </v-card-title>  
                                 <v-card-text>
                                     <v-row>
                                         <v-col cols="6" sm="6">
@@ -117,16 +117,16 @@
                                                 :error-messages="form.errors.get('DNI')"
                                                 @input="validateDNI"
                                                 maxlength="8"
-                                                required autocomplete="off"
-                                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" min="1"
-
+                                                required autocomplete="off" 
+                                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" min="1" 
+                                              
                                             ></v-text-field>
-
+                                            
                                         </v-col>
                                     </v-row>
                                     <br>
                                     <div>
-                                    <!-- <v-btn text @click="limpiarFormulario">Limpiar</v-btn>
+                                    <!-- <v-btn text @click="limpiarFormulario">Limpiar</v-btn> 
                                         <v-btn small rounded depressed class="mt-2"
                                         @click="$emit('click:clear')"
                                         v-if="action=='create'"
@@ -140,9 +140,9 @@
                                 <v-card-text>
                                     <v-row>
                                         <v-col cols="12">
-
+             
                                             <v-data-table :headers="headers" :items="form.testigos" >
-
+                                             
                                                 <template v-slot:[`item.Nombres`]="{ item, index }">
                                                     <input type="text" v-model="item.Nombres"  />
                                                 </template>
@@ -168,7 +168,7 @@
                 </v-row>
             </v-card-text>
      <v-card-actions>
-
+             
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
@@ -243,8 +243,8 @@ export default {
                 observaciones: null,
                 errors: new Map(),
                 testigos: []
-
-
+             
+                
             }),
             formCompleted: false,
             headers: [
@@ -280,18 +280,18 @@ export default {
             loadingFiliacion: false,
         }
 
-
+        
     },
 
-    computed: {
+    computed: {  
         ...mapState({
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
         }),
-
+         
             mostrarHuellas(valor) {
             this.mostrarHuellasCard = valor;
         },
-
+        
 
         edadDias() {
             let tipoEdad = this.atencion.IdTipoEdad
@@ -385,7 +385,7 @@ export default {
             let id_consentimietno = this.form.id;
             console.log('id_testigo---->', id_testigo);
             console.log('id_consentimietno---->', id_consentimietno);
-
+              
             // Verifica si consentimiento_id y testigo_id están definidos
             if (id_consentimietno !== undefined && id_testigo !== undefined) {
                 axios.get(`/common/detalle_testigo/${id_consentimietno}/${id_testigo}`)
@@ -502,9 +502,9 @@ export default {
 
                     let obtengo_testigos = data.data.testigo_id;
 
-
+  
                     obtengo_testigos.forEach(i => {
-
+                        
                         data = {
                             'nombre': i.nombre,
                             'apellidospaterno': i.apellidospaterno,
@@ -551,7 +551,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-
+                
 
                 const url = method=='POST'? `/common/consentimientos`: `/common/consentimientos/${this.form.id}`
                 const { data } = await this.form.submit(method, url)
@@ -629,12 +629,12 @@ export default {
                 }
             } catch (error) {
                 console.error(error.message)
-                this.$toast('error', 'Error al obtener datos de filiacion')
+                this.$toast('error', 'Error al obtener datos de filiacion')                
             } finally {
                 this.loadingFiliacion = false
             }
         },
-
+        
 
         addAll() {
 
@@ -646,7 +646,7 @@ export default {
             ) {
                 // Verificar si el DNI ya existe en el array
                 const dniExistente = this.form.testigos.some(testigo => testigo.dni === this.form.DNI);
-
+                
                 if (dniExistente) {
                     // Mostrar un mensaje de error o manejar el caso de DNI duplicado
                     this.$toast('warning', 'El DNI ya está ingresado.')
@@ -671,7 +671,7 @@ export default {
 
             }else{
                 this.$toast('info', 'Todos los campos son obligatorios.')
-
+                
             }
 
             console.log('funcionok--->',this.form.testigos);

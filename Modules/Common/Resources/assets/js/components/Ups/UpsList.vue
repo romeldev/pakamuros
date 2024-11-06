@@ -1,40 +1,19 @@
 <template>
-    <v-card outlined class="ml-2 mr-2 mb-1 mt-1">
-        <v-card-title class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
-                    <v-btn small icon color="primary" class="ml-3"
-                        @click="clickCrud()">
-                        <v-icon>mdi-plus</v-icon>
+    <v-card outlined class="mx-1">
+        <v-card-title>
+            <v-row>
+                <v-col cols="12" class="d-flex">
+                    <v-icon left>{{ icon }}</v-icon>{{ title }}
+                    <v-spacer></v-spacer>
+                    <v-btn color="primary" small rounded @click="clickCrud()">
+                        <v-icon left>mdi-plus</v-icon>
+                        Nuevo
                     </v-btn>
-        </v-card-title>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <!-- Para buscar -->
-            <v-row class="pa-3">
-                <v-col cols="12" md="4" sm="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        label="Departamento"
-                        v-model="form.NombreDepartamento"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="9" md="4" sm="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        label="Ups"
-                        v-model="form.NombreUps"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="3" md="2" sm="2" class="text-left">
-                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
-            <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+        </v-card-title>
+        <v-card-text class="px-0 py-0">
+            <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0">
 
                 <template v-slot:[`item.NombreUps`]="{ item }">
@@ -50,22 +29,13 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item)">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item)">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item)">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -95,13 +65,12 @@ export default {
                 IdUpsDepartamentosHospital: null,
                 BuscarPor: "NombreDepartamento",
                 BuscarTexto: null,
-                NombreUps: null,
             }),
 
             headers: [
                 { text: "Departamento", value: "NombreDepartamento" },
                 { text: "Ups", value: "NombreUps" },
-                { text: "Acciones", value: "actions", width: 100, align: "center" },
+                { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
             items: [],

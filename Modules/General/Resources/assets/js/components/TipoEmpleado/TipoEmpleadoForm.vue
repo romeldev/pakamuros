@@ -11,12 +11,11 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
+            <v-card-text class="pt-1">
                 <v-row>
                     <!-- Descripcion -->
                     <v-col cols="12">
@@ -53,8 +52,8 @@
                         ></v-text-field>
                     </v-col>
                     <!-- EsColegiatura -->
-                    <v-col cols="6" sm="6">
-                        <v-checkbox outlined dense
+                    <v-col cols="12" sm="6">
+                        <v-checkbox dense outlined
                             label="Es Colegiatura"
                             v-model="form.EsColegiatura"
                             hide-details="auto"
@@ -64,8 +63,8 @@
                         ></v-checkbox>
                     </v-col>
                     <!-- EsProgramado -->
-                    <v-col cols="6" sm="6">
-                        <v-checkbox outlined dense
+                    <v-col cols="12" sm="6">
+                        <v-checkbox dense outlined
                             label="Es Programador"
                             v-model="form.EsProgramado"
                             hide-details="auto"
@@ -79,21 +78,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn color="primary"
+                <v-btn text color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Crear
+                    Agregar
                 </v-btn>
-                <v-btn color="success"
+                <v-btn text color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Actualizar
+                    Modificar
                 </v-btn>
-                <v-btn color="error"
+                <v-btn text color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -110,7 +109,7 @@ export default {
     data() {
         return {
             tab: 0,
-            icon: 'mdi-account-group',
+            icon: 'mdi-table',
             title: 'TIPO DE EMPLEADO',
             apiResource: '/common/tipos-empleados',
             dialog: false,
@@ -138,7 +137,7 @@ export default {
 
     computed: {
         readonly() {
-            return ['delete', 'show'].includes(this.action)
+            return ['delelte', 'show'].includes(this.action)
         }
     },
 

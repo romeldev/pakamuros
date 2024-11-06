@@ -1,34 +1,34 @@
 <template>
-    <v-card class="pt-1">
-        <v-card-title class="ma-1">
-            <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
+    <v-card elevation="0">
+        <v-card-title>
+            <c-basic-filters iconTag="gif-cita" textTag="SOLICITUD DE HOSPITALIZACIÓN" :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
                 :excel="false" create @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
                 @crudClicked="$refs.frmRef.openForm($event)">
-                <template v-slot:title> Solicitud de Hospitalización </template>
+                <template v-slot:title> SOLICITUD DE HOSPITALIZACIÓN </template>
                 <template slot="filters">
-                    <v-col cols="12" sm="6" md="3">
+                    <div class="col-md-4 col-lg-2">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.don_mdl_don.openModal()" @click:clear="clearPaciente"
                             v-on:keyup.enter="$refs.don_mdl_don.openModal()">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="3">
+                    </div>
+                    <div class="col-md-4 col-lg-2">
                         <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
                             v-model="filters.user_id" label="Especialista"></v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="3">
+                    </div>
+                    <div class="col-md-4 col-lg-2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
                             v-model="filters.srv_origen_id" label="Servicio Origen"></v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="3">
+                    </div>
+                    <div class="col-md-4 col-lg-2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
                             v-model="filters.srv_destino_id" label="Servicio Destino"></v-autocomplete>
-                    </v-col>
+                    </div>
                 </template>
             </c-basic-filters>
         </v-card-title>
-        <v-card-text class="pa-0">
+        <v-card-text class="py-1">
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="seleccionfiltersref">
 
@@ -225,7 +225,7 @@ export default {
                 value: "created_at",
             },
             {
-                text: "Acciones",
+                text: "",
                 align: "start",
                 sortable: false,
                 value: "actions",

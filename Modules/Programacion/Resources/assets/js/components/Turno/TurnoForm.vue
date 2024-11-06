@@ -3,7 +3,7 @@
     v-model="dialog"
     width="700"
     scrollable
-    persistent
+    persistent    
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
@@ -12,29 +12,31 @@
         {{ title }}
 
         <v-spacer></v-spacer>
-        <v-btn dark fab x-small color="error" @click="close()">
-                <v-icon >mdi-close</v-icon>
-            </v-btn>
+        <v-btn icon @click="close()">
+          <v-icon>mdi-close</v-icon>
+        </v-btn>
       </v-card-title>
-      <v-divider class="ma-0 mb-2"></v-divider>
-        <v-card-text class="pt-3">
+      <v-card-text>
+        <br />
         <v-row>
-          <v-col class="d-flex" cols="6" md="6">
-            <v-select
-              :loading="loadingMeta"
+          <v-col class="d-flex" cols="12" md="12">        
+            <v-select     
+              :loading="loadingMeta"         
               :items="meta.tipoHorarioOptions"
               label="Tipo Horario"
               hide-details="auto"
               v-model="form.IdTipoHorario"
               dense
-              outlined
-              @change="mostrarHorasReceso()"
+              outlined  
+              @change="mostrarHorasReceso()"              
             >
             </v-select>
           </v-col>
-          <v-col class="d-flex" cols="6" md="6">
-            <v-select
-              :loading="loadingMeta"
+        </v-row>
+        <v-row>
+          <v-col class="d-flex" cols="12" md="12">
+            <v-select     
+              :loading="loadingMeta"         
               :items="meta.tipoServicioOptions"
               label="Tipo Servicio"
               hide-details="auto"
@@ -44,13 +46,15 @@
             >
             </v-select>
           </v-col>
+        </v-row>
+        <v-row>
           <!-- Descripcion -->
-          <v-col cols="8" md="8">
+          <v-col cols="12" md="8">
             <v-text-field
               dense
               outlined
               type="text"
-              :label="'Descripción'"
+              :label="'Descripcion'"
               v-model="form.Descripcion"
               hide-details="auto"
               :error="form.errors.has('Descripcion')"
@@ -58,7 +62,7 @@
             ></v-text-field>
           </v-col>
           <!-- Siglas -->
-          <v-col cols="4" md="4">
+          <v-col cols="12" md="4">
             <v-text-field
               dense
               outlined
@@ -70,8 +74,10 @@
               :error-messages="form.errors.get('Codigo')"
             ></v-text-field>
           </v-col>
+        </v-row>
+        <v-row>
           <!-- Hora Inicio -->
-          <v-col cols="6" md="6">
+          <v-col cols="12" md="6">
             <v-text-field
               dense
               outlined
@@ -84,7 +90,7 @@
             ></v-text-field>
           </v-col>
           <!-- Hora Fin -->
-          <v-col cols="6" md="6">
+          <v-col cols="12" md="6">
             <v-text-field
               dense
               outlined
@@ -96,10 +102,10 @@
               :error-messages="form.errors.get('HoraFin')"
             ></v-text-field>
           </v-col>
-        </v-row>
+        </v-row>        
         <v-row v-if="mostrarHorasBreak">
         <!-- Hora Inicio Break -->
-          <v-col cols="6" md="6">
+          <v-col cols="12" md="6">
             <v-text-field
               dense
               outlined
@@ -112,7 +118,7 @@
             ></v-text-field>
           </v-col>
           <!-- Hora Fin Break-->
-          <v-col cols="6" md="6">
+          <v-col cols="12" md="6">
             <v-text-field
               dense
               outlined
@@ -124,7 +130,7 @@
               :error-messages="form.errors.get('FinBreak')"
             ></v-text-field>
           </v-col>
-        </v-row>
+        </v-row>       
         <!--Tipo Turno -->
         <v-row>
           <v-col class="d-flex" cols="12" md="12">
@@ -149,7 +155,7 @@
           v-if="action == 'create'"
           :loading="saving"
           :disabled="loadingForm"
-          >Crear</v-btn
+          >Guardar</v-btn
         >
         <v-btn
           color="success"
@@ -188,11 +194,11 @@ export default {
   data() {
     return {
       icon: "mdi-clipboard-check",
-      title: "Turnos",
+      title: "Gestión - Turno",
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,
+      loadingForm: false,     
       form: new Form({
         IdTurno: null,
         Codigo: null,
@@ -201,10 +207,10 @@ export default {
         HoraFin: null,
         InicioBreak:null,
         FinBreak:null,
-        IdTipoServicio: null,
+        IdTipoServicio: null,        
         IdTipoTurnoRef: null,
         IdTipoHorario: null,
-        Estado:1
+        Estado:1        
       }),
       meta: {
         TipoTurno: [],
@@ -223,11 +229,11 @@ export default {
       this.form.reset();
       this.dialog = true;
       this.action = action;
-
-
+      
+      
        if(!this.loadedMeta) this.getMeta()
             if(action!='create'){
-                try{
+                try{                    
                     this.loading=true;
                     const itemTemp=  JSON.parse(JSON.stringify(item));
                     this.form.fill(itemTemp);
@@ -248,7 +254,7 @@ export default {
       this.item = null;
       this.dialog = false;
       this.mostrarHorasBreak=false;
-    },
+    },   
 
     async onSubmit() {
       try {
@@ -312,7 +318,7 @@ export default {
             //this.paciente = {}
             //this.atencion = {}
         },
-    mostrarHorasReceso(){
+    mostrarHorasReceso(){  
 
       if(this.form.IdTipoHorario===1)
           this.mostrarHorasBreak=true

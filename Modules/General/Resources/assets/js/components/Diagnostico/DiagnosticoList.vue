@@ -11,24 +11,16 @@
             </v-btn>
 
             <v-spacer></v-spacer>
-
+            <v-text-field dense rounded outlined
+                placeholder="Buscar CIE10, descripcion"
+                v-model="form.BuscarTexto"
+                hide-details="auto"
+                @keyup.enter="getData()"
+            ></v-text-field>
 
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-            <v-row class="pa-3">
-                <v-col cols="9" md="4" sm="6">
-                    <v-text-field dense outlined
-                        label="Buscar CIE10 | Descripción"
-                        v-model="form.BuscarTexto"
-                        hide-details="auto"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="3" md="2" sm="2" class="text-left">
-                    <v-btn class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                </v-col>
-            </v-row>
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -59,22 +51,13 @@
                         </template>
                         <v-list class="py-0" dense>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Diagnosticos', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Diagnosticos', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Diagnosticos', 'Eliminar')">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -86,7 +69,7 @@
                 <v-select dense outlined
                     v-model="itemsPerPage"
                     :items="[10, 25, 50, 100]"
-                    label="Item por página"
+                    label="Item por pagina"
                     hide-details="auto"
                     @change="getData()"
                 ></v-select>
@@ -112,11 +95,11 @@ export default {
 
             headers: [
                 { text: 'CIE10', value: 'CodigoCIE10', width: 80 },
-                { text: 'Descripción', value: 'Descripcion' },
-                { text: 'Habilitado', value: 'EsActivo', width: 120, align: 'center' },
-                { text: 'Código SIS', value: 'CodigoSis', width: 120, align: 'center' },
-                { text: 'F. Vigencia', value: 'FechaInicioVigencia', width: 120, align: 'center' },
-                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+                { text: 'DESCRIPCIÓN', value: 'Descripcion' },
+                { text: 'HABILITADO', value: 'EsActivo', width: 120, align: 'center' },
+                { text: 'COD.SIS', value: 'CodigoSis', width: 80, align: 'center' },
+                { text: 'F.VIGENCIA', value: 'FechaInicioVigencia', width: 120, align: 'center' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
 

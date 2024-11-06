@@ -18,26 +18,30 @@ class MovimientoController extends Controller
 {
     public function records(Request $request)
     {
-        // dd($request->all());
-        
+
+
         $records = $this->getRecords($request->all());
-         
+
         return MovResource::collection($records->paginate($request->per_page));
     }
     public function filters(Request $request)
     {
+
         $meta['departamentos'] = TipoServicio::DisplaySelect();
-        $meta['empleados'] = User::CanBarItem(['MovimientoHistoria'])
-            ->DisplaySelect();
+        // $meta['empleados'] = User::CanBarItem(['MovimientoHistoria'])
+        //     ->DisplaySelect();
+        $meta['empleados'] = User::where('esActivo', 1) // Solo empleados activos
+        ->CanBarItem(['MovimientoHistoria'])
+        ->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
         return response()->json($meta);
     }
     public function donwload(Request $request, $type)
     {
         set_time_limit(0);
-        $resources = ['records' => []]; 
+        $resources = ['records' => []];
         // $resources['records'] = MovResource::collection($this->getRecords($request->all())->get()->chunk(100))->toArray($request);
- 
+
         $this->getRecords($request->all())->chunk(100, function ($records) use (&$resources, $request) {
             // Convierte cada lote de registros en una colección de recursos y los añade al array
             $chunkData = MovResource::collection($records)->toArray($request);
@@ -49,7 +53,7 @@ class MovimientoController extends Controller
         return (new MovExport())->resources($resources)->download('Movimientos de Historia Clinica' . Carbon::now() . '.xlsx');
     }
 
-  
+
 
     public function movimientosVencidos(Request $request)
     {
@@ -74,7 +78,7 @@ class MovimientoController extends Controller
     }
     private function getRecords_old(array $request)
     {
-  
+
 
         $nroHc = isset($request['nroHistoria']) ? explode(",", $request['nroHistoria']) : null;
         $observaciones = $request['observaciones'];
@@ -90,7 +94,7 @@ class MovimientoController extends Controller
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
 
-   
+
 
         $query = MovimientoHistoriaClinica::with(['paciente', 'origen', 'destino', 'motivo', 'empleadoArchivo'])->orderByDesc('FechaMovimiento');
         if ($request['nroHistoria']) {
@@ -144,6 +148,7 @@ class MovimientoController extends Controller
     {
         $nroHc = isset($request['nroHistoria']) && !empty($request['nroHistoria']) ? explode(",", $request['nroHistoria']) : null;
         $IdAtencion = $request['IdAtencion'];
+
         $observaciones = $request['observaciones'];
         $sinRetorno = $request['sinRetorno'];
         $vencidos = $request['vencidos'];
@@ -156,70 +161,109 @@ class MovimientoController extends Controller
         $periodo = perdiodohelper($request)->getPeriod('Y-m-d H:i:s');
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
-        
-        $query = MovimientoHistoriaClinica::with(['paciente', 'origen', 'destino', 'motivo', 'empleadoArchivo'])
+
+        $query = MovimientoHistoriaClinica::with(['paciente', 'origen', 'destino', 'motivo', 'empleadoArchivo','atencion'])
             ->orderByDesc('FechaMovimiento');
-    
-        if (!empty($nroHc)) {
-            $query = $query->whereHas('paciente', function ($q) use ($nroHc) {
-                $q->whereIn('NroHistoriaClinica', $nroHc);
+
+
+
+            $query->when($request['BuscarPor'] == 'NroCuenta' && !empty($request['BuscarTexto']), function($query) use ($request) {
+                $query->whereHas('atencion', function($query) use ($request) {
+                    $query->where('IdCuentaAtencion', $request['BuscarTexto']);
+                });
             });
-        }
-    
+
+            // $query->when($request['BuscarPor'] == 'NumeroHistoria' && !empty($request['BuscarTexto']), function($query) use ($request) {
+            //     $query->whereHas('paciente', function($query) use ($request) {
+            //         $query->where('NroHistoriaClinica', $request['BuscarTexto']);
+            //     });
+            // });
+            $query->when($request['BuscarPor'] == 'NumeroHistoria' && !empty($request['BuscarTexto']), function($query) use ($request) {
+                $query->whereHas('Atencion.Paciente', function($query) use ($request) {
+                    $query->where('NroDocumento', $request['BuscarTexto']);
+                });
+            });
+
+            $query->when($request['BuscarPor'] == 'NumeroArchivo' && !empty($request['BuscarTexto']), function($query) use ($request) {
+                $query->whereHas('atencion.paciente', function($query) use ($request) {
+                    $query->where('NroHistoriaClinica', $request['BuscarTexto']);
+                });
+            });
+
+            $query->when($request['BuscarPor'] == 'ApellidosNombres' && !empty($request['BuscarTexto']), function($query) use ($request) {
+                $name = str_replace(' ', '', trim($request['BuscarTexto']));
+                $query->whereHas('atencion.paciente', function($query) use ($name) {
+                    $query->whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'");
+                });
+            });
+        // if (!empty($nroHc)) {
+        //     $query = $query->whereHas('paciente', function ($q) use ($nroHc) {
+        //         $q->whereIn('NroHistoriaClinica', $nroHc);
+        //     });
+        // }
+
+
+
+
         if (!empty($IdAtencion)) {
             $query = $query->where('IdAtencion', $IdAtencion);
         }
-            
+
         if (!empty($nroHc)) {
             $query = $query->whereHas('paciente', function ($q) use ($nroHc) {
                 $q->whereIn('NroHistoriaClinica', $nroHc);
             });
         }
-    
+
         if (!empty($apePaterno)) {
             $query = $query->whereHas('paciente', function ($q) use ($apePaterno) {
                 $q->where('ApellidoPaterno', 'like', "$apePaterno%");
             });
         }
-    
+
         if (!empty($apeMaterno)) {
             $query = $query->whereHas('paciente', function ($q) use ($apeMaterno) {
                 $q->where('ApellidoMaterno', 'like', "$apeMaterno%");
             });
         }
-    
+
         if (!empty($empleadosId)) {
             $query = $query->whereIn('IdEmpleadoArchivo', $empleadosId);
         }
-    
+
         if (!empty($departamentoId)) {
             $query = $query->whereHas('destino', function ($q) use ($departamentoId) {
                 $q->where('IdTipoServicio', '=', "$departamentoId");
             });
         }
-    
+
         if (!empty($ServDestId)) {
             $query = $query->whereIn('IdServicioDestino', $ServDestId);
         }
-    
+
+        // if (!empty($observaciones)) {
+        //     $query = $query->where('Observacion', 'like', $observaciones);
+        // }
         if (!empty($observaciones)) {
-            $query = $query->where('Observacion', 'like', $observaciones);
+            $query = $query->where('Observacion', 'like', '%'.$observaciones.'%');
         }
-    
+
         if ($sinRetorno == 'true' || $vencidos == 'true') {
             $query = $query->join(DB::raw('SIGH.dbo.HGJ_VIEW_MOVIMIENTOS_HC_SIN_RETORNO AS mov'), 'IdMovimiento', '=', 'mov.IdMov');
         }
-    
+
         if ($vencidos == 'true') {
             $query = $query->where('mov.vencido', true);
         }
-    
+
         if ($request['todos'] != 'true') {
             $query = $query->whereRaw("FechaMovimiento BETWEEN {ts'$date_ini'} AND {ts'$date_end'}");
         }
-    
+
         return $query;
     }
 
 
 }
+
+

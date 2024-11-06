@@ -19,12 +19,14 @@
                 </template>
             </v-text-field>
         </template>
-        <CModalFarmInsumoC @click:close="closeEvent" @selected="handleItem" returnObject />
+        <!-- <CModalFarmInsumoC @click:close="closeEvent" @selected="handleItem" returnObject /> -->
+        <SearchInsumos @click:close="closeEvent" @selected="handleItem" returnObject />
+        
     </v-menu>
 </template>
 
 <script>
-import CModalFarmInsumoC from './CModalFarmInsumoC.vue'
+import SearchInsumos from './SearchInsumos.vue'
 
 export default {
     model: { prop: "value", event: "input" },

@@ -6,22 +6,13 @@
                 {{ title }}
 
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0 mb-2"></v-divider>
-            <v-card-text class="pt-3">
-                <v-row>
-                    <v-col cols="12" sm="12" md="6">
-                        <v-autocomplete dense outlined clearable
-                            :items="serviciosPorTipo"
-                            label="Servicio"
-                            v-model="form.IdServicio"
-                            hide-details="auto"
-                        ></v-autocomplete>
-                    </v-col>
-                    <v-col cols="6" sm="6" md="3">
+            <v-card-text>
+                <v-row class="mt-1">
+                    <v-col cols="12" sm="3">
                         <v-text-field dense outlined clearable
                             type="date"
                             label="Fecha Atencion"
@@ -29,8 +20,15 @@
                             hide-details="auto"
                         ></v-text-field>
                     </v-col>
-
-                    <v-col cols="6" sm="6" md="3">
+                    <v-col cols="12" sm="6">
+                        <v-autocomplete dense outlined clearable
+                            :items="serviciosPorTipo"
+                            label="Servicio"
+                            v-model="form.IdServicio"
+                            hide-details="auto"
+                        ></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" sm="3">
                         <v-text-field dense outlined
                             label="Cuenta"
                             v-model="form.IdCuenta"
@@ -110,7 +108,7 @@ export default {
 
             items: [],
 
-
+            
 
             headers: [
                 { text: '', value: 'actions', width: '50', align: 'center'  },

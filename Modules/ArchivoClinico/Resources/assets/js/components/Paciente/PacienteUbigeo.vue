@@ -11,7 +11,7 @@
             <v-row>
                 <!-- IdDistritoDomicilio -->
                 <v-col cols="12" sm="6">
-                    <v-text-field dense readonly clearable
+                    <v-text-field dense readonly
                         label="Distrito"
                         v-model="form.DistritoDomicilio"
                         hide-details="auto"
@@ -23,7 +23,7 @@
                 </v-col>
                 <!-- IdCentroPobladoDomicilio -->
                 <v-col cols="12" sm="6">
-                    <v-text-field dense readonly clearable
+                    <v-text-field dense readonly
                         label="Centro poblado"
                         v-model="form.CentroPobladoDomicilio"
                         hide-details="auto"
@@ -35,9 +35,9 @@
                 </v-col>
                 <!-- IdPaisDomicilio -->
                 <v-col cols="12" sm="6">
-                    <v-autocomplete dense clearable
+                    <v-autocomplete dense
                         :items="paises"
-                        label="País"
+                        label="Pais"
                         v-model="form.IdPaisDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisDomicilio')"
@@ -46,8 +46,8 @@
                 </v-col>
                 <!-- DireccionDomicilio -->
                 <v-col cols="12" sm="6">
-                    <v-text-field dense clearable
-                        label="Dirección"
+                    <v-text-field dense
+                        label="Direccion"
                         v-model="form.DireccionDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('DireccionDomicilio')"
@@ -61,7 +61,7 @@
             <v-row>
                 <!-- IdDistritoProcedencia -->
                 <v-col cols="12" sm="6">
-                    <v-text-field dense readonly clearable
+                    <v-text-field dense readonly
                         label="Distrito"
                         v-model="form.DistritoProcedencia"
                         hide-details="auto"
@@ -73,7 +73,7 @@
                 </v-col>
                 <!-- IdCentroPobladoProcedencia -->
                 <v-col cols="12" sm="6">
-                    <v-text-field dense readonly clearable
+                    <v-text-field dense readonly
                         label="Centro poblado"
                         v-model="form.CentroPobladoProcedencia"
                         hide-details="auto"
@@ -85,9 +85,9 @@
                 </v-col>
                 <!-- IdPaisProcedencia -->
                 <v-col cols="12" sm="6">
-                    <v-autocomplete dense clearable
+                    <v-autocomplete dense
                         :items="paises"
-                        label="País"
+                        label="Pais"
                         v-model="form.IdPaisProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisProcedencia')"
@@ -107,7 +107,7 @@
             <v-row>
                 <!-- IdDistritoNacimiento -->
                 <v-col cols="12" sm="6">
-                    <v-text-field dense readonly clearable
+                    <v-text-field dense readonly
                         label="Distrito"
                         v-model="form.DistritoNacimiento"
                         hide-details="auto"
@@ -119,7 +119,7 @@
                 </v-col>
                 <!-- IdCentroPobladoNacimiento -->
                 <v-col cols="12" sm="6">
-                    <v-text-field dense readonly clearable
+                    <v-text-field dense readonly
                         label="Centro poblado"
                         v-model="form.CentroPobladoNacimiento"
                         hide-details="auto"
@@ -131,9 +131,9 @@
                 </v-col>
                 <!-- IdPaisNacimiento -->
                 <v-col cols="12" sm="6">
-                    <v-autocomplete dense clearable
+                    <v-autocomplete dense
                         :items="paises"
-                        label="País"
+                        label="Pais"
                         v-model="form.IdPaisNacimiento"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisNacimiento')"

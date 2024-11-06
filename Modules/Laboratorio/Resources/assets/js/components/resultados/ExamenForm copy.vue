@@ -281,7 +281,7 @@ export default {
             let id = this.$store.getters.GET_USER_ID;
             Swal.fire({
                 title: "Estas seguro?",
-                text: "Una vez validado no se podrán editar los resultados de este examen!",
+                text: "Una vez validado no se podrán modificar los resultados de este examen!",
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#3085d6",

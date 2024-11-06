@@ -1,25 +1,55 @@
 <template>
-    <v-card >
-        <v-card-title class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn icon color="primary" small class="ml-3"
-                @click="clickCrud('create', null, null)"
-                v-if="!selector && $canItem('PacienteCE', 'Agregar')"
-            >
-                <v-icon>mdi-plus</v-icon>
-            </v-btn>
-            <v-spacer></v-spacer>
-        </v-card-title>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-            <v-row class="pa-3">
-                <!-- fitro -->
+    <v-card outlined class="mt-2">
+        <v-card-title>
+            <v-row>
+                <v-col cols="12" class="d-flex">
+                    <v-icon left>{{icon}}</v-icon>
+                    {{ title }}
+                    <v-spacer></v-spacer>
+                    <!-- <v-text-field dense outlined
+                        type="search"
+                        placeholder="Buscar filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
+                        @search="getData()"
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filters"
+                                    placeholder="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field> -->
+                    <v-btn color="primary" rounded small
+                        @click="clickCrud('create', null, null)"
+                        v-if="!selector && $canItem('PacienteCE', 'Agregar')"
+                    >
+                        <v-icon left>mdi-plus</v-icon>
+                        Nuevo
+                    </v-btn>
 
+                    <!--v-btn @click="$emit('click:close')" icon v-else>
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn-->
+                </v-col>
+
+                <!-- fitro -->
+                <v-col cols="12">
+                    <v-row>
                         <!-- NroDocumento -->
-                        <v-col cols="12" sm="3" md="3">
+                        <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
-                                type="search" clearable
+                                type="search"
                                 label="N° Historia Clínica"
                                 v-model="form.NroDocumento"
                                 hide-details="auto"
@@ -32,9 +62,9 @@
                         </v-col>
 
                         <!-- NroHistoriaClinica -->
-                        <v-col cols="12" sm="3" md="3">
+                        <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
-                                type="search" clearable
+                                type="search"
                                 label="N° Archivo"
                                 v-model="form.NroHistoriaClinica"
                                 hide-details="auto"
@@ -45,9 +75,9 @@
                         </v-col>
 
                         <!-- AppelidosNombres -->
-                        <v-col cols="9" sm="4" md="4">
+                        <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
-                                type="search" clearable
+                                type="search"
                                 label="Apellidos"
                                 v-model="form.AppelidosNombres"
                                 hide-details="auto"
@@ -56,12 +86,13 @@
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="3" sm="2" md="2">
-                            <v-btn fab small class="primary right" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                        </v-col>
+                    </v-row>
+                </v-col>
             </v-row>
+        </v-card-title>
 
-            <v-data-table dense
+        <v-card-text class="pa-0">
+            <v-data-table
                 :headers="_headers"
                 :items="items"
                 disable-sort
@@ -70,66 +101,24 @@
                 hide-default-footer
                 :loading="loading"
                 mobile-breakpoint="0"
-            >
-                <template v-slot:[`item.ApellidosNombres`]="{ item }">
+            >   
+                <template v-slot:[`item.ApellidosNombres`]="{ item }"> 
                     {{ item.ApellidosNombres | capitalize }}
                 </template>
                 <template v-slot:[`item.FechaNacimiento`]="{ item }" >
                     {{ item.FechaNacimiento | moment('DD/MM/YYYY') }}
                 </template>
-
-
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <!-- <v-btn v-if="$canItem('PacienteCE', 'Modificar')" @click="clickCrud('edit', item, index )" icon small>
-                        <v-icon color="success" small>mdi-pencil</v-icon>
+                    <v-btn v-if="$canItem('PacienteCE', 'Modificar')" @click="clickCrud('edit', item, index )" icon small>
+                        <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
                     <v-btn v-if="$canItem('PacienteCE', 'Eliminar')" @click="clickCrud('delete', item, index )" icon small>
-                        <v-icon color="error" small>mdi-delete</v-icon>
-                    </v-btn>-->
-
-
-
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                            >
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
-                        </template>
-                        <v-list class="py-0 align-items-left" dense>
-                            <!-- <v-list-item @click="goHojaFiliacion(item.IdPaciente)" icon title="Generar Reporte">
-                                <v-list-item-title><v-icon color="blue">mdi-file-pdf-box</v-icon></v-list-item-title>
-                            </v-list-item> -->
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('PacienteCE', 'Modificar')">
-                                <v-list-item-title>
-                                    <v-icon small left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('PacienteCE', 'Modificar')">
-                                <v-list-item-title class="success--text">
-                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('PacienteCE', 'Eliminar')">
-                                <v-list-item-title class="error--text">
-                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
-                            </v-list-item>
-
-                        </v-list>
-
-                    </v-menu>
+                        <v-icon small>mdi-delete</v-icon>
+                    </v-btn>
                     <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Generar Reporte">
-                        <v-icon color="red">mdi-file-pdf-box</v-icon>
+                        <v-icon small>mdi-file-pdf-box</v-icon>
                     </v-btn>
                 </template>
-
-
                 <template v-slot:[`item.selector`]="{ item }" >
                     <v-btn @click="$emit('click:select', {item} )" icon small>
                         <v-icon small>mdi-cursor-pointer</v-icon>
@@ -186,7 +175,7 @@ export default {
             headers: [
                 { text: 'N° Archivo', value: 'NroHistoriaClinica' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Documento Identidad', value: 'DocIdentidad' },
+                { text: 'Doc.ID', value: 'DocIdentidad' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento' },
                 // { text: 'Ficha Familiar', value: 'FichaFamiliar' },
                 { text: 'Fecha Nacimiento', value: 'FechaNacimiento' },
@@ -200,8 +189,6 @@ export default {
             itemsPerPage: 10,
 
             loadItemsAtFirstTime: false,
-            loadedMeta: false,
-            loadingMeta: false,
         }
     },
 

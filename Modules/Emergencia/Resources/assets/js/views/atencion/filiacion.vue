@@ -1,5 +1,5 @@
 <template>
-    <v-card class="ma-2" flat>
+    <v-card width="1200" class="mx-auto" flat>
         <v-row>
             <v-col cols="12" sm="6">
                 <FiliacionIngreso :atencion="atencion"

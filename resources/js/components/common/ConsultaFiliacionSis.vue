@@ -1,7 +1,7 @@
 <template>
 
     <div>
-        <v-btn color="info" small rounded outlined
+        <v-btn color="info" x-small rounded outlined
             @click="openForm()"
             :loading="loading"
             v-if="ShowOpenBtn"
@@ -89,8 +89,8 @@
                         </v-col>
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense outlined clearable
-                                label="N° Documento"
+                            <v-text-field dense outlined
+                                label="NroDocumento"
                                 v-model="form.NroDocumento"
                                 hide-details="auto"
                                 :error="form.errors.has('NroDocumento')"
@@ -117,7 +117,7 @@
                         <!-- TipoFormato -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
-                                type="search" clearable
+                                type="search"
                                 label="Tipo Formato*"
                                 v-model="form.TipoFormato"
                                 hide-details="auto"
@@ -130,7 +130,7 @@
                         <!-- NroContrato -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
-                                label="N° Contrato*" clearable
+                                label="Nro Contrato*"
                                 v-model="form.NroContrato"
                                 hide-details="auto"
                                 :error="form.errors.has('NroContrato')"
@@ -141,7 +141,7 @@
                         <!-- Correlativo -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
-                                label="Correlativo" clearable
+                                label="Correlativo"
                                 v-model="form.Correlativo"
                                 hide-details="auto"
                                 :error="form.errors.has('Correlativo')"
@@ -152,7 +152,7 @@
                         <!-- Disa -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
-                                type="search" clearable
+                                type="search"
                                 label="Disa"
                                 v-model="form.Disa"
                                 hide-details="auto"

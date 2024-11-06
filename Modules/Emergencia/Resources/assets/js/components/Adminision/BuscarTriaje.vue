@@ -1,7 +1,9 @@
 <template>
     <div class="d-flex">
         <v-text-field type="search"
-            filled dense rounded small
+            filled
+            dense
+            rounded
             class="ml-3 triaje-input"
             placeholder="N° Triaje"
             v-model="form.IdTriaje"
