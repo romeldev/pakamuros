@@ -9,6 +9,32 @@ use Modules\Common\Models\Parametro;
 class ORM extends Hl7Message
 {
 
+    public function buildOBRSegments(int $idReceta, int $idItem, $hl7Type): array {
+        $recetasServ = $this->atencion->recetasServ()
+            ->with(['detalles' => function ($query) use ($idItem) {
+                $query->where('idItem', $idItem);
+            }])
+            ->whereHas('detalles', function ($query) use ($idItem) {
+                $query->where('idItem', $idItem);
+            })
+            ->where('idReceta', $idReceta)
+            ->get();
+        $obrSegments = [];
+        foreach ($recetasServ as $idx => $receta) {
+            foreach ($receta->detalles as $key => $row) {
+                $obrSegments[] = self::buildOBRSegment([
+                    'Id' => $key + 1,
+                    'NumeroOrden' => $row->idReceta,
+                    'NumeroOrdenAdicional' => "$row->idReceta$row->idItem",
+                    'IdServicioUniversal' => $row->item->Codigo . '^' . $row->item->Nombre,
+                    'ProveedorPedido' => $this->atencion->medicoIngreso->empleado->ApellidosNombres,
+                    'DiagnosticServiceCode' => $hl7Type,
+                ]);
+            }
+        }
+        return $obrSegments;
+    }
+
     public static function build(int $idCuenta, int $idReceta, int $idItem, $hl7Type, $event = 'O01', bool $regenerar = false): Hl7Message
     {
         $address = Parametro::findKey('Novarad.ORMHost');
@@ -21,24 +47,7 @@ class ORM extends Hl7Message
         $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
         if (!$ate)  throw new \Exception("Atención no encontrada");
 
-        $recetasServ = $ate->recetasServ()
-            ->with(['detalles' => function ($query) use ($idItem) {
-                $query->where('idItem', $idItem);
-            }])
-            ->whereHas('detalles', function ($query) use ($idItem) {
-                $query->where('idItem', $idItem);
-            })
-            ->where('idReceta', $idReceta)
-            ->get();
-        $obrSegments = [];
-        foreach ($recetasServ as $key => $receta) {
-            $temps = self::buildOBRSegments($key + 1, $ate, $receta, $hl7Type);
-            foreach ($temps as $key => $row) {
-                $obrSegments[] = $row;
-            }
-        }
-
-        $hl7Msg = Hl7Message::create([
+        $hl7Msg = ORM::create([
             'Type' => "ORM",
             "Event" => $event,
             'DestAddress' => $address,
@@ -48,6 +57,8 @@ class ORM extends Hl7Message
             'IdItem' => $idItem,
             'FillerOrderNumber' => "$idReceta" . "$idItem"
         ]);
+
+        $obrSegments = $hl7Msg->buildOBRSegments($idReceta, $idItem, $hl7Type);
 
         // INIT HL7 MESSAGE
         $conf['SEGMENT_SEPARATOR'] = "\r";
@@ -62,7 +73,7 @@ class ORM extends Hl7Message
         $pv1 = $hl7Msg->PV1Segment();
         $msg->addSegment($pv1);
 
-        $ocr = self::buildORCSegment($ate);
+        $ocr = $hl7Msg->ORCSegment();
         $msg->addSegment($ocr);
 
         foreach ($obrSegments as $key => $row) {

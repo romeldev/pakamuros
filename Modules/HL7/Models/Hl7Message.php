@@ -9,7 +9,6 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaServ;
 use Carbon\Carbon;
-use Modules\SISPRO\Models\Maestra\Sexo;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
 use Modules\Common\Models\Parametro;
@@ -219,62 +218,36 @@ class Hl7Message extends ModelBase
     }
 
     /**
-     * alergias
-     * @return array
-     */
-    public function buildAL1Segments(): array
-    {
-        $alergias = $this->paciente->Alergias;
-        if (!$alergias) return [];
-        $alergias = explode(",", $alergias);
-        $segments = [];
-        foreach ($alergias as $key => $alergia) {
-            $al1 = self::buildAL1Segment([
-                'Id' => $key + 1,
-                'Alergia' => $alergia,
-                'FechaIdentificacion' => Carbon::now()->format('Y-m-d')
-            ]);
-            $segments[] = $al1;
-        }
-        return $segments;
-    }
-
-    /**
      * order common
-     * @param Atencion $ate
-     * @param string $control NW(new)|XO(change)|CA(cancel)|SC(status change)
+     * @param $data
+     * $OrderControl NW(new)|XO(change)|CA(cancel)|SC(status change)
      * @return Segment
      */
-    public static function buildORCSegment(Atencion $ate, $control = 'NW'): Segment
+    public static function buildORCSegment($data): Segment
     {
 
         $orc = new Segment('ORC');
-        $orc->setField(1, $control);
-        $orc->setField(2, $ate->IdCuentaAtencion);
+        $orc->setField(1, $data['OrderControl']);
+        $orc->setField(2, $data['NumeroOrden']);
         $orc->setField(7, Self::defaultQuantityTiming());
         $orc->setField(9, date('YmdHis'));
-        $orc->setField(11, $ate->medicoIngreso->empleado->ApellidosNombres);
+        $orc->setField(11, $data['Verificador']);
 
         return $orc;
     }
 
-    public static function buildOBRSegments(int $id, Atencion $ate, RecetaServ $recetaServ, string $hl7Type): array
+    public static function buildOBRSegment($data): Segment
     {
-        $segments = [];
-        foreach ($recetaServ->detalles as $key => $row) {
-            // if (!$recetaServ->puntoCarga->HL7Type) throw new \Exception("PUNTO DE CARGA NO TIENE HL7 TYPE");
-            $obr = new Segment('OBR');
-            $obr->setField(1, $id);
-            $obr->setField(2, $row->idReceta);
-            $obr->setField(3, "$row->idReceta$row->idItem");
-            $srvId = $row->item->Codigo . '^' . $row->item->Nombre;
-            $obr->setField(4, $srvId);
-            $obr->setField(16, $ate->medicoIngreso->empleado->ApellidosNombres);
-            $obr->setField(24, $hl7Type);
-            $obr->setField(27, Self::defaultQuantityTiming());
-            $segments[] = $obr;
-        }
-        return $segments;
+
+        $orc = new Segment('OBR');
+        $orc->setField(1, $data['Id']);
+        $orc->setField(2, $data['NumeroOrden']);
+        $orc->setField(3, $data['NumeroOrdenAdicional']);
+        $orc->setField(4, $data['IdServicioUniversal']);
+        $orc->setField(16, $data['ProveedorPedido']); //doctor
+        $orc->setField(24, $data['DiagnosticServiceCode']);
+        $orc->setField(27, Self::defaultQuantityTiming());
+        return $orc;
     }
 
     public static function defaultMSHSegment(): Segment
@@ -344,6 +317,33 @@ class Hl7Message extends ModelBase
             'Doctor' => $this->atencion->medicoIngreso->empleado->ApellidosNombres,
             'NumeroVisita' => $this->atencion->IdCuentaAtencion,
             'FechaHoraIngreso' => optional($this->atencion->FechaHoraIngreso)->format('Y-m-d H:i'),
+        ]);
+    }
+
+    public function buildAL1Segments(): array
+    {
+        $alergias = $this->paciente->Alergias;
+        if (!$alergias) return [];
+        $alergias = explode(",", $alergias);
+        $segments = [];
+        foreach ($alergias as $key => $alergia) {
+            $al1 = self::buildAL1Segment([
+                'Id' => $key + 1,
+                'Alergia' => $alergia,
+                'FechaIdentificacion' => Carbon::now()->format('Y-m-d')
+            ]);
+            $segments[] = $al1;
+        }
+        return $segments;
+    }
+
+    public function ORCSegment($control = 'NW'): Segment
+    {
+        $ate = $this->atencion;
+        return self::buildORCSegment([
+            'OrderControl' => $control,
+            'NumeroOrden' => $ate->IdCuentaAtencion,
+            'Verificador' => $ate->medicoIngreso->empleado->ApellidosNombres,
         ]);
     }
 
