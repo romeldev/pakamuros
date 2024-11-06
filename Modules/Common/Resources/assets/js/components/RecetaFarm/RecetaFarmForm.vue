@@ -474,8 +474,6 @@ export default {
         },
 
         async handleBuscar({item, isPack}) {
-            console.log('item::'+JSON.stringify(item))
-            console.log('pack::'+JSON.stringify(isPack))
             if(isPack) {
                 let noAdded = [], added = []
                 const pack = item
@@ -531,7 +529,7 @@ export default {
                         1,
                         IdDiagnostico,
                         item.StockGeneral > 0,
-                        7, // cada 24 horas
+                        this.form.RecetaInterna ? 8 : 7, // cada 24 horas
                         item.TipoProducto
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)

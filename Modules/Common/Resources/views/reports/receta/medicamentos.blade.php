@@ -310,11 +310,5 @@
             border-top: 1px solid #2B547D;
         },
 
-        .receta-texto {            
-            justify-content: center;    /* Centra horizontalmente */
-            align-items: center;        /* Centra verticalmente */
-            height: 100px;       
-        }
-
     </style>
 @endsection

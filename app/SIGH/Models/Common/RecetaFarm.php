@@ -131,7 +131,7 @@ class RecetaFarm extends Receta
                     'observaciones' => $row['Observaciones'],
 
                     // new
-                    'IdFrecuencia' => !$request->RecetaInterna ? $row['IdFrecuencia'] : 1,
+                    'IdFrecuencia' => !$request->RecetaInterna ? $row['IdFrecuencia'] : 8,
                     'DosisUnitaria' => $tipoProducto == 0 ? $row['DosisUnitaria'] : null,
                     'UnidadMedida' => $tipoProducto == 0 ? $row['UnidadMedida'] : null,
                     'DuracionTratamiento' => $tipoProducto == 0 ? $row['DuracionTratamiento'] : null,
