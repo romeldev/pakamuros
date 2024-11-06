@@ -8,12 +8,12 @@ use Modules\Common\Models\Parametro;
 
 class ADT extends Hl7Message
 {
-    const ADMITIR = 'A01';
-    const REGISTRAR = 'A04';
-    const PRE_ADMITIR = 'A05';
-    const ACTUALIZAR = 'A08';
-    const UNIR = 'A18';
-    const ACTUALIZAR_PERSONA = 'A31';
+    const EVENT_ADMIT = 'A01';
+    const EVENT_REGISTER = 'A04';
+    const EVENT_PREADMIT = 'A05';
+    const EVENT_UPDATE = 'A08';
+    const EVENT_MERGE = 'A18';
+    const EVENT_UPDATE_PERSON_INF = 'A31';
 
     public static function build($idPaciente, $idCuenta = null, $event = 'A01',  bool $regenerar = true): Hl7Message
     {

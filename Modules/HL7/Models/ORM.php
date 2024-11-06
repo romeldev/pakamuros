@@ -8,6 +8,11 @@ use Modules\Common\Models\Parametro;
 
 class ORM extends Hl7Message
 {
+    const CODE_NEW_ORDER = 'NW';
+    const CODE_CANCEL_ORDER = 'CA';
+    const CODE_STATUS_CHANGE = 'SC';
+    const CODE_STOP_ONGOING_ORDER = 'DC';
+    const CODE_CHANGE_ORDER = 'XX';
 
     public function buildOBRSegments(int $idReceta, int $idItem, $hl7Type): array {
         $recetasServ = $this->atencion->recetasServ()

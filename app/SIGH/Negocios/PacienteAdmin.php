@@ -240,7 +240,7 @@ class PacienteAdmin extends Paciente {
     public function saveInNovarad(){
         $sync = Parametro::findKey('Novarad.SINCRONIZAR') == 1;
         if( !$sync ) return false;
-        $event = $this->isNew ? \Modules\HL7\Models\ADT::REGISTRAR : \Modules\HL7\Models\ADT::ACTUALIZAR;
+        $event = $this->isNew ? \Modules\HL7\Models\ADT::EVENT_REGISTER : \Modules\HL7\Models\ADT::EVENT_UPDATE;
         $hl7 = \Modules\HL7\Models\ADT::build($this->IdPaciente, null, $event);
         return $hl7->send();
     }
