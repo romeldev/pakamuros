@@ -155,11 +155,10 @@ trait FuaBuilder
         $obs = trim($this->Atencion->AtencionCe->CitaObservaciones);
         $this->Observacion = $obs? substr($obs, 0, 250): null;
 
-
-        $consultorio = Consultorio::find($this->Atencion->IdServicioIngreso);
         // dd($consultorio->toArray());
-
+        $consultorio = Consultorio::find($this->Atencion->IdServicioIngreso);
         $this->Manual = $consultorio->GeneraFuaEnCita?? false;
+       
 
         // verificar si tiene una cuenta vinculate
         $this->FuaVinculado = $this->calFuaFinculado();
@@ -538,6 +537,7 @@ trait FuaBuilder
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
             $sv = $this->Atencion->ultimosSignosVitalesEnf;
+            $data = []; //add
             if($sv->Peso){
                 $data[] = [
                     'Codigo' => '003',
@@ -563,7 +563,7 @@ trait FuaBuilder
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
             return collect([]);
-            dd('calSmis - hosp');
+            //dd('calSmis - hosp');
         }
     }
 
@@ -575,13 +575,26 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
-            $medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
+            //add
+            if($this->Manual){
+                $medico = Medico::find($this->Atencion->IdMedicoIngreso);
+            }else $medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
+            
+            // find add
+
+            //$medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
             return $medico->Empleado;
         }
 
         if($this->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
-            dd('calIdResponsable - hosp');
-            $medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
+            //dd('calIdResponsable - hosp');
+            //add
+            if($this->Manual){
+                $medico = Medico::find($this->Atencion->IdMedicoIngreso);
+            }else $medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
+            
+            // find add
+            //$medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
             return $medico->Empleado;
         }
     }
