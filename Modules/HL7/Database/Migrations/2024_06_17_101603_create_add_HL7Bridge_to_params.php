@@ -44,7 +44,7 @@ class CreateAddHL7BridgeToParams extends Migration
                 'IdParametro' => Parametro::orderBy('IdParametro', 'desc')->first()->IdParametro + 2,
                 'Tipo' => 'Novarad',
                 'Codigo' => 'SINCRONIZAR',
-                'ValorTexto' => '1',
+                'ValorTexto' => '0',
                 'Descripcion' => 'Indica si se debe sincronizar con Novarad',
             ],
             [
