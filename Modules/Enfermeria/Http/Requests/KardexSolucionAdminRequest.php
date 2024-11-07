@@ -28,8 +28,28 @@ class KardexSolucionAdminRequest extends FormRequest
             'IdEstado' => 'required|integer',
             'IdTurno' => 'required|integer',
             'FechaHoraRegistro' => 'nullable|date',
-            'FechaHoraInicio' => 'required|date|before_or_equal:FechaHoraFin',
+            'FechaHoraInicio' => 'required|date',
             'FechaHoraFin' => 'nullable|date|after_or_equal:FechaHoraInicio',
         ];
     }
+
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
+                $this->validateFechaHoraFin($validator);
+            });
+        }
+    }
+
+    private function validateFechaHoraFin($validator){
+        $fechaHoraInicio = $this->input('FechaHoraInicio');
+        $fechaHoraFin = $this->input('FechaHoraFin');
+        if($fechaHoraFin != null && $fechaHoraFin < $fechaHoraInicio){
+            $validator->errors()->add('FechaHoraFin', 'La fecha y hora de fin debe ser mayor o igual a la fecha y hora de inicio');
+        }
+    }
+
+
+
 }
