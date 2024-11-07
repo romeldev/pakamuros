@@ -15,8 +15,8 @@
                         return-object
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="6" class="d-flex" v-if="!readonly">
-                    <div class="pt-1">
+                <v-col cols="12" sm="6" class="d-flex mt-2" v-if="!readonly">
+                    <div>
                         <label class="mr-2">
                             <input type="checkbox" v-model="formItem.Agregar"> Agregar
                         </label>
@@ -31,7 +31,7 @@
                         </label>
                     </div>
 
-                    <v-btn icon color="info" @click="addItem()">
+                    <v-btn style="width: 20px; height: 20px;" fab dark color="primary" class="ml-1" @click="addItem()">
                         <v-icon small>mdi-plus</v-icon>
                     </v-btn>
                     <!-- <v-btn small icon color="red" @click="resetItemForm()">
@@ -50,28 +50,28 @@
                         height="300"
                     >
                         <template v-slot:[`item.Agregar`]="{ item }" >
-                            <v-checkbox dense class="mx-auto"
+                            <v-checkbox dense class="mt-0"
                                 v-model="item.Agregar"
                                 hide-details="auto"
                                 :readonly="readonly"
                             ></v-checkbox>
                         </template>
                         <template v-slot:[`item.Modificar`]="{ item }" >
-                            <v-checkbox dense
+                            <v-checkbox dense class="mt-0"
                                 v-model="item.Modificar"
                                 hide-details="auto"
                                 :readonly="readonly"
                             ></v-checkbox>
                         </template>
                         <template v-slot:[`item.Consultar`]="{ item }" >
-                            <v-checkbox dense
+                            <v-checkbox dense class="mt-0"
                                 v-model="item.Consultar"
                                 hide-details="auto"
                                 :readonly="readonly"
                             ></v-checkbox>
                         </template>
                         <template v-slot:[`item.Eliminar`]="{ item }" >
-                            <v-checkbox dense
+                            <v-checkbox dense class="mt-0"
                                 v-model="item.Eliminar"
                                 hide-details="auto"
                                 :readonly="readonly"
@@ -114,7 +114,7 @@ export default {
                 { text: 'Modificar', value: 'Modificar', align: 'center' },
                 { text: 'Consultar', value: 'Consultar', align: 'center' },
                 { text: 'Eliminar', value: 'Eliminar', align: 'center' },
-                { text: 'Acciones', value: 'actions', sortable: false}
+                { text: 'Acciones', value: 'actions', sortable: false, align: 'center'}
             ]
         }
     },

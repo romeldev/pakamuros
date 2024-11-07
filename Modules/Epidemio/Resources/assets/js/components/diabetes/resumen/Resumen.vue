@@ -16,11 +16,11 @@
                         <td>{{ seguimiento.EESS }}</td>
                     </tr>
                     <tr>
-                        <th>Historia Clinica</th>
+                        <th>Historia Clínica</th>
                         <td>{{ seguimiento.NroDocumento }}</td>
                     </tr>
                     <tr>
-                        <th>N°Archivo</th>
+                        <th>N° Archivo</th>
                         <td>{{ seguimiento.NroHistoriaClinica }}</td>
                     </tr>
                     <tr>
@@ -28,18 +28,18 @@
                         <td>{{ seguimiento.Sexo }}</td>
                     </tr>
                     <tr>
-                        <th>Fecha Nacimiento</th>
+                        <th>Fecha Nacimiento - Edad</th>
                         <td>
                             {{ seguimiento.FechaNacimiento | moment('DD/MM/YYYY') }}
                             (<span v-html="atencion.EdadText"></span>)
                         </td>
                     </tr>
                     <tr>
-                        <th>Telefono</th>
+                        <th>Teléfono</th>
                         <td>{{ seguimiento.Telefono }}</td>
                     </tr>
                     <tr>
-                        <th>Telefono Acompañante</th>
+                        <th>Teléfono Acompañante</th>
                         <td>{{ seguimiento.TelefonoAcompanante }}</td>
                     </tr>
                     <tr>

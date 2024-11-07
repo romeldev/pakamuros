@@ -1,5 +1,5 @@
 <template>
-    <v-card class="mt-3 mx-3" outlined>
+    <v-card outlined>
 
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
@@ -11,12 +11,12 @@
                 Solo profesionales de la salud
             </v-chip>
         </v-card-title>
-
+        <v-divider class="ma-0"></v-divider>
         <v-row class="ma-0">
             <!-- Desde -->
-            <v-col cols="12" sm="3">
+            <v-col cols="6" sm="6" md="3">
                 <v-text-field dense outlined
-                    type="date"
+                    type="date" clearable
                     label="Desde"
                     v-model="filtro.Desde"
                     hide-details="auto"
@@ -26,9 +26,9 @@
                 ></v-text-field>
             </v-col>
             <!-- Hasta -->
-            <v-col cols="12" sm="3">
+            <v-col cols="6" sm="6" md="3">
                 <v-text-field dense outlined
-                    type="date"
+                    type="date" clearable
                     label="Hasta"
                     v-model="filtro.Hasta"
                     hide-details="auto"
@@ -38,16 +38,21 @@
                 ></v-text-field>
             </v-col>
             <!-- IdServicio -->
-            <v-col cols="12" sm="6">
+            <v-col cols="10" sm="10" md="4">
                 <v-autocomplete dense outlined
                     :items="serviciosCE"
-                    label="Servicio"
+                    label="Consultorio" clearable
                     v-model="filtro.IdServicio"
                     hide-details="auto"
                     :error="filtro.errors.has('IdServicio')"
                     :error-messages="filtro.errors.get('IdServicio')"
                     @change="getData()"
                 ></v-autocomplete>
+            </v-col>
+            <v-col cols="2" sm="2" md="2">
+                <v-btn color="primary" small fab @click="getData()">
+                    <v-icon>mdi-magnify</v-icon>
+                </v-btn>
             </v-col>
         </v-row>
 
@@ -73,7 +78,7 @@
             </v-toolbar>
         </v-card>
 
-                
+
         <v-card-text class="pa-0">
             <v-tabs-items v-model="tab">
                 <v-tab-item eager>
@@ -98,7 +103,7 @@
         </v-card-text>
 
         <FuaForm ref="FuaForm" @submited="handleFuaForm"/>
-        
+
     </v-card>
 </template>
 

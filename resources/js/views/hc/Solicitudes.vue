@@ -39,20 +39,20 @@
                             :error="form.errors.has('IdServicio')" clearable  @keydown.enter="getData()"
                             :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                     </v-col>
-                    <v-col cols="6" md="4">
+                    <v-col cols="6" sm="6" md="4">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
                             label="Fecha Inicio" @change="getData()" @keydown.enter="getData()"
                             clearable></v-text-field>
                     </v-col>
-                    <v-col cols="6" md="4">
+                    <v-col cols="6" sm="6" md="4">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_start"
                             label="Hora inicio" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-col cols="5" md="4">
+                    <v-col cols="12" sm="5" md="4">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_end" label="Fecha Fin"
                             @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-col cols="5" md="4">
+                    <v-col cols="10" sm="5" md="4">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_end" label="Hora fin"
                             @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
@@ -65,18 +65,18 @@
                         </v-btn>
                         <v-btn color="#107D42" class="mr-2" dark small  @click.prevent="clickDownload('excel')"
                                 :loading="loading_submit">
-                                <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
+                                <v-icon left> mdi-microsoft-excel </v-icon>Exportar
                         </v-btn>
 
                         <!-- Botón en la misma fila para pantallas medianas y grandes -->
-                        <v-btn v-if="$vuetify.breakpoint.mdAndUp" color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')" :loading="loading_submit" dark small>
-                            <v-icon left>mdi-microsoft-excel</v-icon>Exportar Excel (TEC. ENFERMERIA)
+                        <v-btn v-if="$vuetify.breakpoint.mdAndUp" color="#48c155" @click.prevent="clickDownload('excel-tec-enfermeria')" :loading="loading_submit" dark small>
+                            <v-icon left>mdi-microsoft-excel</v-icon>Exportar (TEC. ENFERMERIA)
                         </v-btn>
                     </div>
                     <!-- Botón en una fila aparte para pantallas pequeñas y más pequeñas -->
                     <div v-if="$vuetify.breakpoint.smAndDown" class="d-flex justify-center mt-2">
-                        <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')" :loading="loading_submit" dark small>
-                            <v-icon left>mdi-microsoft-excel</v-icon>Exportar Excel (TEC. ENFERMERIA)
+                        <v-btn color="#48c155" @click.prevent="clickDownload('excel-tec-enfermeria')" :loading="loading_submit" dark small>
+                            <v-icon left>mdi-microsoft-excel</v-icon>Exportar (TEC. ENFERMERIA)
                         </v-btn>
                     </div>
 

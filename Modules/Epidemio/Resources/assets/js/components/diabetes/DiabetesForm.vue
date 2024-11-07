@@ -1,34 +1,31 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent max-width="90rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable persistent max-width="80rem" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="form.busy">
-            <v-card-title>
-                <span class="headline">
-                    <v-icon left> {{ icon }} </v-icon> {{ title }}
-                </span>
+            <v-card-title class="mt-n2 mb-n2">
+                <v-icon left v-if="icon">{{ icon }}</v-icon>
+                {{ title }} &nbsp; &nbsp;
                 <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuentaAtencion"
                     @handleItem="(item) => loadByCuenta(item.IdAtencion)" :readonly="readonly || !isCreate"
                     :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
                     :error="form.errors.has('IdCuentaAtencion')" :error-messages="form.errors.get('IdCuentaAtencion')"
                     @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
                 </AtencionField>
-                <v-switch class="ml-4 fix-switch" v-model="form.Seguimiento.EsControl" inset
+                <v-switch class="ml-4 fix-switch" v-model="form.Seguimiento.EsControl" inset dense
                     :label="form.Seguimiento.EsControl ? 'CONTROL' : 'CAPTACIÓN'">
                 </v-switch>
                 <v-spacer></v-spacer>
-                <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
-                    absolute right>
-                    <v-icon color="white">mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="closeForm()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <hr class="my-0" />
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <FiliacionSeguimiento @success="saved" :data="form.Seguimiento" :idCuenta="form.IdCuentaAtencion"
                     :readonly="readonly" ref="seguimientoRef" />
             </v-card-text>
         </v-card>
     </v-dialog>
 </template>
-
 <script>
 import { mapActions, mapState } from "vuex";
 import moment from 'moment';
@@ -104,7 +101,7 @@ export default {
             return this.action === 'create';
         },
         icon() {
-            return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
+            return this.action === 'create' ? 'mdi-file-plus' : 'mdi-diabetes';
         },
         changed() {
             return JSON.stringify(this.form.data()) !== this.dataOriginal;

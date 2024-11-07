@@ -12,7 +12,7 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Cuenta</th>
+                        <th width="150">Cuenta</th>
                         <td>
                             {{ registro.Atencion.IdCuentaAtencion }}
                             <v-chip class="ml-3" x-small dark :color="registro.Atencion.EstadoCuentaColor">{{
@@ -29,7 +29,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <th>Servicio</th>
+                        <th>Consultorio</th>
                         <td>
                             {{ registro.Atencion.ServicioIngreso }}
                         </td>
@@ -39,15 +39,15 @@
                         <td>{{ registro.Atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
                     </tr>
                     <tr>
-                        <th>Médico</th>
+                        <th>Profesional de la Salud</th>
                         <td>{{ registro.Atencion.MedicoIngreso }}</td>
                     </tr>
                     <tr>
-                        <th>Cond.Estab</th>
+                        <th>Condición Estab</th>
                         <td>{{ condiciones.find(x => x.value == registro.Atencion.IdTipoCondicionAlEstab)?.text }}</td>
                     </tr>
                     <tr>
-                        <th>Cond.Servicio</th>
+                        <th>Condición Servicio</th>
                         <td>{{ condiciones.find(x => x.value == registro.Atencion.IdTipoCondicionAlServicio)?.text }}
                         </td>
                     </tr>

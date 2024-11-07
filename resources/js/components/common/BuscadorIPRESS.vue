@@ -4,10 +4,10 @@
             v-model="menu"
             :close-on-content-click="false"
             :close-on-press-espace="true"
-            :nudge-width="400"
+            :nudge-width="500"
             offset-y
 
-            max-width="420"
+            max-width="500"
         >
             <template v-slot:activator="{ on, attrs }">
                 <v-btn
@@ -50,13 +50,13 @@
                             ></v-select>
                         </v-col>
 
-                        <v-col cols="12" class="mt-2">
+                        <v-col cols="10" class="mt-2">
                             <v-text-field dense outlined
                                 class="select-prepend"
                                 type="search"
                                 autofocus
                                 ref="search"
-                                placeholder="Buscar"
+                                label="Buscar"
                                 v-model="form.SearchText"
                                 @keydown.stop="onKeyDown"
                                 @keyup.enter="getData()"
@@ -65,50 +65,55 @@
                                 :error-messages="form.errors.get('SearchText')"
                             ></v-text-field>
                         </v-col>
+                        <v-col cols="2" class="mt-2 text-center">
+                            <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                        </v-col>
                     </v-row>
                 </v-card-title>
+                <v-card-text>
+                    <v-row>
+                        <v-col cols="12" md="12">
+                            <v-data-table dense
+                                :headers="headers"
+                                :items="items"
+                                :loading="loading"
+                                item-key="Codigo"
+                                @click:row="clickRow"
 
-                <v-card-text class="pa-0">
-                    <v-data-table dense
-                        :headers="headers"
-                        :items="items"
-                        :loading="loading"
-                        item-key="Codigo"
-                        @click:row="clickRow"
+                                disable-sort
+                                disable-filter
+                                disable-pagination
+                                hide-default-footer
 
-                        disable-sort
-                        disable-filter
-                        disable-pagination
-                        hide-default-footer
-                        mobile-breakpoint="0"
+                                fixed-header
+                                height="350px"
 
-                        fixed-header
-                        height="300px"
-
-                        class="custom-table"
-                    >
-                        <template v-slot:[`item.SaldoCantidad`]="{ item }" >
-                            {{ item.SaldoCantidad | decimal(0) }}
-                        </template>
-                        <template v-slot:[`item.SaldoFarm`]="{ item }" >
-                            {{ item.SaldoFarm | decimal(0) }}
-                        </template>
-                        <template v-slot:[`item.StockGeneral`]="{ item }" >
-                            {{ item.StockGeneral | decimal(0) }}
-                        </template>
-                        <template v-slot:[`item.Precio`]="{ item }" >
-                            {{ item.Precio | decimal(2) }}
-                        </template>
-                    </v-data-table>
+                                class="custom-table"
+                            >
+                                <template v-slot:[`item.SaldoCantidad`]="{ item }" >
+                                    {{ item.SaldoCantidad | decimal(0) }}
+                                </template>
+                                <template v-slot:[`item.SaldoFarm`]="{ item }" >
+                                    {{ item.SaldoFarm | decimal(0) }}
+                                </template>
+                                <template v-slot:[`item.StockGeneral`]="{ item }" >
+                                    {{ item.StockGeneral | decimal(0) }}
+                                </template>
+                                <template v-slot:[`item.Precio`]="{ item }" >
+                                    {{ item.Precio | decimal(2) }}
+                                </template>
+                            </v-data-table>
+                        </v-col>
+                        <v-col cols="12">
+                            <v-pagination
+                                v-model="page"
+                                :length="pageCount"
+                                total-visible="6"
+                                @input="getData(false)"
+                            ></v-pagination>
+                        </v-col>
+                    </v-row>
                 </v-card-text>
-                <v-card-actions>
-                    <v-pagination class="mx-auto"
-                        v-model="page"
-                        :length="pageCount"
-                        total-visible="7"
-                        @input="getData(false)"
-                    ></v-pagination>
-                </v-card-actions>
             </v-card>
         </v-menu>
     </div>

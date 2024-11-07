@@ -34,7 +34,7 @@
                 <v-card-text class="pa-0">
                     <v-data-table dense v-if="searchBy == 'Producto'" :headers="productoHeaders" :items="items"
                         :loading="loading" item-key="Codigo" @click:row="clickRow" disable-sort disable-filter
-                        disable-pagination hide-default-footer mobile-breakpoint="0" fixed-header height="300px">
+                        disable-pagination hide-default-footer fixed-header height="300px">
                         <template v-slot:[`item.SaldoCantidad`]="{ item }">
                             {{ item.SaldoCantidad | decimal(0) }}
                         </template>
@@ -51,18 +51,18 @@
 
                     <v-data-table dense v-if="searchBy == 'Paquete'" :headers="paqueteHeaders" :items="items"
                         :loading="loading" item-key="Codigo" @click:row="clickRow" disable-sort disable-filter
-                        disable-pagination hide-default-footer mobile-breakpoint="0" show-expand single-expand
+                        disable-pagination hide-default-footer  show-expand single-expand
                         :expanded.sync="expanded">
                         <template v-slot:[`item.Precio`]="{ item }">
                             {{ item.Detalles.length > 0 ? item.Detalles.reduce((a, b) => a +
-            parseFloat(b.Producto.Precio), 0) : 0 | decimal(2) }}
+                            parseFloat(b.Producto.Precio), 0) : 0 | decimal(2) }}
                         </template>
 
                         <template v-slot:expanded-item="{ headers, item }">
                             <td :colspan="headers.length" class="table-detail">
                                 <v-data-table dense :headers="productoHeaders" :items="item.Detalles" :loading="loading"
                                     item-key="Codigo" disable-sort disable-filter disable-pagination hide-default-footer
-                                    mobile-breakpoint="0">
+                                    >
                                     <template v-slot:[`item.Codigo`]="{ item }">
                                         {{ item.Producto.Codigo }}
                                     </template>
@@ -150,16 +150,16 @@ export default {
         productoHeaders() {
             if (this.IdPuntoCarga == 5) {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
+                    { value: 'Codigo', text: 'Código' },
+                    { value: 'Nombre', text: 'Descripción' },
                     { value: 'SaldoFarm', text: 'Stock Farm', align: 'right' },
                     { value: 'StockGeneral', text: 'Stock General', align: 'right' },
                     { value: 'Precio', text: 'Precio', align: 'right' },
                 ]
             } else {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
+                    { value: 'Codigo', text: 'Código' },
+                    { value: 'Nombre', text: 'Descripción' },
                     { value: 'Precio', text: 'Precio', align: 'right' },
                 ]
             }
@@ -167,9 +167,9 @@ export default {
 
         paqueteHeaders() {
             return [
-                { value: 'Codigo', text: 'Codigo' },
-                { value: 'Descripcion', text: 'Descripcion' },
-                { value: 'Precio', text: 'PrecioTotal', align: 'right' },
+                { value: 'Codigo', text: 'Código' },
+                { value: 'Descripcion', text: 'Descripción' },
+                { value: 'Precio', text: 'Precio Total', align: 'right' },
             ]
         },
     },

@@ -1,5 +1,5 @@
 <template>
-    <v-row class="ma-1">
+    <v-row class="mt-1">
 
         <!-- De la Institución Prestadora de Servicios de Salud (IPRESS) -->
         <v-col cols="12">
@@ -20,9 +20,9 @@
                             ></v-text-field>
                         </v-col>
 
-                        <v-col cols="12" md="9" sm="8">
+                        <v-col cols="12" md="9" sm="12">
                             <v-row>
-                                <v-col cols="12" md="9" sm="8">
+                                <v-col cols="12" md="8" sm="8">
                                     <v-select dense outlined
                                         :items="meta.personalAtencionOptions"
                                         label="Personal que atiende"
@@ -36,7 +36,7 @@
                                         :readonly="readonly"
                                     ></v-select>
                                 </v-col>
-                                <v-col cols="12" md="3" sm="4">
+                                <v-col cols="12" md="4" sm="4">
                                     <v-text-field dense outlined
                                         label="Cod.Oferta"
                                         v-model="form.CodigoOfertaFlexible"
@@ -48,7 +48,7 @@
                                     ></v-text-field>
                                 </v-col>
 
-                                <v-col cols="12" md="9" sm="8">
+                                <v-col cols="12" md="8" sm="8">
                                     <v-text-field dense outlined
                                         label="Referencia Realizada Por"
                                         v-model="form.OrigenRef"
@@ -68,7 +68,7 @@
                                         </template>
                                     </v-text-field>
                                 </v-col>
-                                <v-col cols="12" md="3" sm="4">
+                                <v-col cols="12" md="4" sm="4">
                                     <v-text-field dense outlined
                                         label="N° Referencia"
                                         v-model="form.OrigenRefNumero"
@@ -81,7 +81,7 @@
                                 </v-col>
                             </v-row>
                         </v-col>
-                        <v-col cols="12" md="3" sm="4">
+                        <v-col cols="12" md="3" sm="12">
                             <v-row>
                                 <v-col cols="12">
                                     <v-select dense outlined
@@ -118,7 +118,7 @@
         </v-col>
 
         <!-- Datos del asegurado -->
-        <v-col cols="12" md="8">
+        <v-col cols="12" md="8" sm="12">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Datos del Asegurado / Usuario</b>
@@ -128,7 +128,7 @@
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
                                 :items="meta.tiposDocumentos"
-                                label="Tipo Doc."
+                                label="Tipo Documento"
                                 v-model="form.IdTipoDocumento"
                                 hide-details="auto"
                                 :error="form.errors.has('IdTipoDocumento')"
@@ -168,7 +168,7 @@
                                 readonly
                             ></v-text-field>
                         </v-col>
-                         <v-col cols="12" sm="8">
+                        <v-col cols="12" sm="8">
                             <v-text-field dense outlined
                                 label="Apellidos y Nombres"
                                 v-model="form.ApellidosNombres"
@@ -233,7 +233,7 @@
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                 type="date"
-                                label="F.Nacimiento"
+                                label="F. Nacimiento"
                                 v-model="form.FechaNacimiento"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaNacimiento')"
@@ -244,7 +244,7 @@
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                 type="date"
-                                label="F.Fallecimiento"
+                                label="F. Fallecimiento"
                                 v-model="form.FechaFallecimiento"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaFallecimiento')"
@@ -258,7 +258,7 @@
         </v-col>
 
         <!-- Afiliación del seguro -->
-        <v-col cols="12" sm="4">
+        <v-col cols="12" md="4" sm="6">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Afiliación del seguro</b>
@@ -272,7 +272,7 @@
         </v-col>
 
         <!-- Datos de la atencion -->
-        <v-col cols="12" sm="4">
+        <v-col cols="12" md="4" sm="6">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Datos de la atencion</b>
@@ -282,7 +282,7 @@
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="datetime-local"
-                                label="Fecha Atencion"
+                                label="Fecha Atención"
                                 v-model="form.FechaAtencion"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaAtencion')"
@@ -305,7 +305,7 @@
                         <v-col cols="6">
                             <v-text-field dense outlined
                                 placeholder="____-____-____"
-                                label="Cod.Autorización"
+                                label="Código Autorización"
                                 v-model="form.CodigoAutorizacion"
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoAutorizacion')"
@@ -331,7 +331,7 @@
         </v-col>
 
         <!-- Concepto Prestacional -->
-        <v-col cols="12" sm="4">
+        <v-col cols="12" md="4" sm="6">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Concepto Prestacional ({{ form.CodigoPrestacion }})</b>
@@ -341,7 +341,7 @@
                         <v-col cols="12">
                             <v-select dense outlined
                                 :items="meta.modalidadesAtencion"
-                                label="Modalidad Atencion"
+                                label="Modalidad Atención"
                                 v-model="form.IdModalidadAtencion"
                                 hide-details="auto"
                                 :error="form.errors.has('IdModalidadAtencion')"
@@ -380,7 +380,7 @@
             </v-card>
         </v-col>
         <!-- Hospitalización -->
-        <v-col cols="12" sm="4">
+        <v-col cols="12" md="4" sm="6">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Hospitalización</b>
@@ -390,7 +390,7 @@
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="date"
-                                label="F.Ingreso"
+                                label="F. Ingreso"
                                 v-model="form.FechaIngresoHos"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaIngresoHos')"
@@ -401,7 +401,7 @@
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="date"
-                                label="F.Alta"
+                                label="F. Alta"
                                 v-model="form.FechaAltaHos"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaAltaHos')"
@@ -412,7 +412,7 @@
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="date"
-                                label="F.Corte Admin."
+                                label="F. Corte Admin"
                                 v-model="form.FechaCorteAdmin"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaCorteAdmin')"
@@ -434,7 +434,7 @@
                 </v-card-subtitle>
                 <v-card-text>
                     <v-row>
-                        <v-col cols="12" md="7" sm="6">
+                        <v-col cols="12" md="6" sm="12">
                             <v-text-field dense outlined
                                 label="Se Refiere/Contrarefiere A"
                                 v-model="form.DestinoRef"
@@ -453,7 +453,7 @@
                                 @click:append="openBuscarEstablecimiento()"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" md="2" sm="3">
+                        <v-col cols="12" md="3" sm="6">
                             <v-text-field dense outlined
                                 label="N° Ref/Contraref"
                                 v-model="form.DestinoRefNumero"
@@ -465,7 +465,7 @@
                             ></v-text-field>
                         </v-col>
 
-                        <v-col cols="12" md="3" sm="3">
+                        <v-col cols="12" md="3" sm="6">
                             <v-select dense outlined
                                 :items="meta.destinosAsegurado"
                                 label="Destino del asegurado"
@@ -551,7 +551,7 @@ export default {
                 this.form.NumeroDocumento = null
             }
         },
-        
+
         openBuscarEstablecimiento() {
             this.$refs.BuscarEstablecimiento.openForm()
         },

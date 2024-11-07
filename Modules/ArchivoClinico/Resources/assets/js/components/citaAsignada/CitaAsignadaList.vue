@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Citas Asignadas"
+            <CDataFilter iconTag="mdi-clipboard-text-clock-outline" textTag="Citas Asignadas"
                 @click:search="$refs.dataTable.getRecords()" filter crud>
                 <template #crud>
                     <v-col cols="auto">

@@ -66,18 +66,19 @@
                         </v-col>
                     </v-row>
                 </v-col>
+                <v-col cols="12" sm="9" md="10">
+                    <v-btn color="error" :block="$vuetify.breakpoint.xsOnly" outlined @click="fetchCuenta" :loading="busy" :disabled="readonly">
+                        <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
+                        CONSULTAR DATOS DE CUENTA
+                    </v-btn>
+                </v-col>
+                <v-col cols="12" sm="3" md="2" align="right">
+                    <v-btn color="purple" :block="$vuetify.breakpoint.xsOnly" dark @click="onSave" :loading="busy" :disabled="readonly || busy">
+                        Guardar
+                    </v-btn>
+                </v-col>
             </v-row>
         </v-card-text>
-        <v-card-actions>
-            <v-btn color="error" outlined @click="fetchCuenta" :loading="busy" :disabled="readonly">
-                <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
-                CONSULTAR DATOS DE CUENTA
-            </v-btn>
-            <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly || busy">
-                Guardar
-            </v-btn>
-        </v-card-actions>
     </v-card>
 </template>
 

@@ -36,10 +36,17 @@
                     <slot name="crud">
                         <v-col cols="auto">
                             <!-- <v-spacer></v-spacer> -->
-                            <v-btn color="primary" small @click="$emit('click:create')">
-                                <v-icon left>mdi-plus</v-icon>
-                                Nuevo
-                            </v-btn>
+                            <template v-if="$vuetify.breakpoint.xsOnly">
+                                <v-btn color="primary" dark fab x-small @click="$emit('click:create')">
+                                    <v-icon>mdi-plus</v-icon>
+                                </v-btn>
+                            </template>
+                            <template v-else>
+                                <v-btn color="primary" small @click="$emit('click:create')">
+                                    <v-icon left>mdi-plus</v-icon>
+                                    Nuevo
+                                </v-btn>
+                            </template>
                         </v-col>
                     </slot>
                 </template>

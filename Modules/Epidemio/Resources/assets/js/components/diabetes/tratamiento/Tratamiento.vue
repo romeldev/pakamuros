@@ -2,17 +2,17 @@
     <v-card outlined>
         <v-card-text>
             <v-row dense>
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-checkbox dense label="Tratamiento no medicamentoso" hide-details="auto" class="custom-checkbox"
                         :false-value="0" :true-value="1" v-model="data.TratamientoNoMed"
                         :error-messages="errors.get('TratamientoNoMed')" @change="changeTratamiento()" />
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-checkbox dense label="Tratamiento medicamentoso" hide-details="auto" class="custom-checkbox"
                         :false-value="1" :true-value="0" v-model="data.TratamientoNoMed"
                         :error-messages="errors.get('TratamientoNoMed')" />
-                    <hr class="my-2">
                 </v-col>
+                <v-col cols="12"><v-divider class="ma-0"></v-divider></v-col>
                 <v-col cols="12" sm="6" v-if="!data.TratamientoNoMed">
                     <v-row dense>
                         <v-col cols="12">
@@ -76,40 +76,42 @@
                                 class="custom-checkbox" :false-value="0" :true-value="1" v-model="data.Agonistas" />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Otros" hide-details="auto" v-model="data.OtroTratamiento"
+                            <v-text-field label="Otros" hide-details="auto" v-model="data.OtroTratamiento" clearable
                                 :error-messages="errors.get('OtroTratamiento')" dense outlined />
                         </v-col>
                     </v-row>
                 </v-col>
+                <v-col cols="12" v-if="!data.TratamientoNoMed"><v-divider class="ma-0"></v-divider></v-col>
                 <v-col cols="12" sm="6">
-                    <v-text-field label="Tiempo tratamiento años" hide-details="auto" v-model="data.TiempoAnios"
+                    <v-text-field label="Tiempo tratamiento años" hide-details="auto" v-model="data.TiempoAnios" clearable
                         :error-messages="errors.get('TiempoAnios')" dense outlined />
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-text-field label="Tiempo tratamiento meses" hide-details="auto" v-model="data.TiempoMeses"
+                    <v-text-field label="Tiempo tratamiento meses" hide-details="auto" v-model="data.TiempoMeses" clearable
                         :error-messages="errors.get('TiempoMeses')" dense outlined />
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-checkbox dense label="Recibión educación en diabetes" hide-details="auto" class="custom-checkbox"
                         :error-messages="errors.get('Educacion')" :false-value="2" :true-value="1"
                         v-model="data.Educacion" />
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-select label="Cumplimiento del tratamiento" hide-details="auto" v-model="data.IdIndicador"
+                    <v-select label="Cumplimiento del tratamiento" hide-details="auto" v-model="data.IdIndicador" clearable
                         :items="indicadores" :error-messages="errors.get('IdIndicador')" dense outlined />
+                </v-col>
+                <v-col cols="12" sm="10">
+                    <v-btn color="error" :block="$vuetify.breakpoint.xsOnly" outlined @click="fetchCuenta" :loading="busy" :disabled="readonly">
+                        <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
+                        CONSULTAR DATOS DE CUENTA
+                    </v-btn>
+                </v-col>
+                <v-col cols="12" sm="2" align="right">
+                    <v-btn color="purple" :block="$vuetify.breakpoint.xsOnly" dark @click="onSave" :loading="busy" :disabled="readonly || busy">
+                    Guardar
+                </v-btn>
                 </v-col>
             </v-row>
         </v-card-text>
-        <v-card-actions>
-            <v-btn color="error" outlined @click="fetchCuenta" :loading="busy" :disabled="readonly">
-                <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
-                CONSULTAR DATOS DE CUENTA
-            </v-btn>
-            <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly || busy">
-                Guardar
-            </v-btn>
-        </v-card-actions>
     </v-card>
 </template>
 

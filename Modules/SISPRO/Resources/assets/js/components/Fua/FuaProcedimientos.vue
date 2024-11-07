@@ -96,7 +96,7 @@
                 </template>
                 <template v-slot:[`item.Actions`]="{ item, index }" >
                     <v-btn small icon v-if="!readonly">
-                        <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
+                        <v-icon @click="removeItem(item, index)" color="error" small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -121,22 +121,22 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-needle',
             title: 'PROCEDIMIENTOS',
 
             headers: [
                 // { text: 'TIPO', value: 'Tipo' },
-                { text: 'CODIGO', value: 'Codigo', align: 'center', width: 100 },
+                { text: 'Código', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'CPMS', value: 'CodigoCPMS', align: 'center', width: 100 },
-                { text: 'DESCRIPCION', value: 'Descripcion' },
-                { text: 'IND', value: 'CantidadPrescrita', align: 'center', width: 80 },
-                { text: 'EJE', value: 'CantidadEjecutada', align: 'center', width: 80 },
-                { text: 'RES', value: 'Resultado', align: 'center', width: 120 },
-                { text: 'CodigoDx', value: 'CodigoDx', align: 'center' },
-                { text: 'TP', value: 'IdTipoPersonal', align: 'center' },
-                { text: 'E', value: 'IdEspecialidad', align: 'center' },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'C. Prescrita', value: 'CantidadPrescrita', align: 'center', width: 80 },
+                { text: 'C. Ejecutada', value: 'CantidadEjecutada', align: 'center', width: 80 },
+                { text: 'Resultado', value: 'Resultado', align: 'center', width: 120 },
+                { text: 'CódigoDx', value: 'CodigoDx', align: 'center' },
+                { text: 'T. Personal', value: 'IdTipoPersonal', align: 'center' },
+                { text: 'Especialidad', value: 'IdEspecialidad', align: 'center' },
                 // { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
-                { text: '', value: 'Actions', width: 60, align: 'center' },
+                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },

@@ -2,27 +2,27 @@
     <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="12">
                         <v-card outlined>
 
-                            <v-card-subtitle class="d-flex py-2">
+                            <v-card-subtitle>
                                 <b>{{ form.Nombre }}</b>
-                                <v-spacer></v-spacer>
 
-                                <v-btn icon x-small
+                                <v-btn icon small
                                     :loading="generando"
                                     @click="onGenerarte()"
                                     title="Construir paquete zip"
-                                    class="mr-2"
+                                    class="mr-1 ml-3"
                                     v-if="form.IdPaquete"
                                 >
                                     <v-icon small>mdi-wrench</v-icon>
@@ -36,23 +36,23 @@
                             <v-card-text>
                                 <v-row no-gutters>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         ID: {{ form.IdPaquete }}
                                     </v-col>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         Periodo: {{ form.AnioMes }}
                                     </v-col>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         Fecha Registro: {{ form.FechaRegistro? $moment(form.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
                                     </v-col>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         Fecha Envio: {{ form.FechaEnvio? $moment(form.FechaEnvio).format('DD/MM/YYYY HH:mm'): '' }}
                                     </v-col>
 
-                                    <v-col cols="12">
+                                    <v-col cols="12" sm="6" md="6">
                                         Fecha Consulta: {{ form.FechaConsulta? $moment(form.FechaConsulta).format('DD/MM/YYYY HH:mm'): '' }}
                                     </v-col>
                                 </v-row>
@@ -97,7 +97,7 @@
                                 </template>
                                 <template v-slot:[`item.actions`]="{ item }" >
                                     <v-btn icon small @click="$refs.FuaForm.open({action: 'show', item})">
-                                        <v-icon small>mdi-eye</v-icon>
+                                        <v-icon color="success" small>mdi-eye</v-icon>
                                     </v-btn>
                                 </template>
                             </v-data-table>
@@ -155,7 +155,7 @@ export default {
             toggleObservaciones: false,
             tab: 0,
             icon: 'mdi-package',
-            title: 'INFORMACION DEL PAQUETE',
+            title: 'INFORMACIÓN DEL PAQUETE',
             dialog: false,
             saving: false,
             loading: false,
@@ -191,13 +191,13 @@ export default {
             loadedMeda: false,
 
             fuaHeaders: [
-                { text: 'FUA', value: 'Numero' },
-                { text: 'FECHA', value: 'FechaAtencion' },
-                { text: 'PACIENTE', value: 'Paciente' },
-                { text: 'SERVICIO', value: 'Servicio' },
-                { text: 'PERIODO', value: 'Periodo' },
-                { text: 'ESTADO', value: 'Estado' },
-                { text: 'OPCIONES', value: 'actions', align: 'right' },
+                { text: 'FUA', value: 'Numero', align: 'center' },
+                { text: 'Fecha Atención', value: 'FechaAtencion', align: 'center' },
+                { text: 'Paciente', value: 'Paciente' },
+                { text: 'Servicio', value: 'Servicio', align: 'center' },
+                { text: 'Periodo', value: 'Periodo', align: 'center' },
+                { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
             obsHeaders: [

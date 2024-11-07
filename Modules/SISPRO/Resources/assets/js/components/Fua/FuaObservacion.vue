@@ -15,7 +15,7 @@
                         :error="form.errors.has('Observacion')"
                         :error-messages="form.errors.get('Observacion')"
                         maxlength="250"
-                        counter
+                        counter clearable
                         :readonly="readonly"
                     ></v-textarea>
                 </v-col>
@@ -30,7 +30,7 @@ export default {
         form: { type: Object },
         readonly: { type: Boolean, default: false },
     },
-    
+
     data() {
         return {
             icon: 'mdi-eye',

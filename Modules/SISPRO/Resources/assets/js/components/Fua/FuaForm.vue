@@ -5,7 +5,7 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
 
-                <span class="ml-3">
+                <span class="ml-1">
                     CUENTA: {{ form.IdCuentas }}
                 </span>
                 <span class="error--text text-caption ml-3 font-weight-bold"
@@ -15,16 +15,17 @@
                 </span>
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- <v-col cols="12" md="4"> -->
                     <v-col cols="12">
                         <v-row>
-                            <v-col cols="12" sm="3" md="2">
+                            <v-col cols="12" sm="3" md="3">
                                 <v-text-field dense outlined
                                     label="Número"
                                     :value="_nroFormatoDisa"
@@ -34,10 +35,10 @@
                                     readonly
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="12" sm="6" md="7">
+                            <v-col cols="12" sm="5" md="6">
                                 <v-select dense outlined
                                     :items="_codigosPrestacionales"
-                                    label="Cod. Prestacion"
+                                    label="Código Prestación"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
                                     :error="form.errors.has('CodigoPrestacion')"
@@ -47,10 +48,10 @@
                                 ></v-select>
                             </v-col>
 
-                            <v-col cols="12" sm="3" md="3">
+                            <v-col cols="12" sm="4" md="3">
                                 <v-select dense outlined
                                     :items="meta.estadosFua"
-                                    label="ESTADO"
+                                    label="Estado"
                                     v-model="form.IdEstado"
                                     hide-details="auto"
                                     :error="form.errors.has('IdEstado')"
@@ -186,7 +187,7 @@
                     Formato Manual
                 </v-chip>
 
-                <v-btn color="grey" dark
+                <v-btn color="primary" dark
                     @click="onPrint()"
                     v-if="form.IdFua"
                     title="Imprimir"
@@ -201,7 +202,7 @@
                     <v-icon>mdi-file-pdf-box</v-icon>
                     HISTORIA
                 </v-btn>
-                RF: {{ form.IdResponsableFinal }}
+                &nbsp;RF: {{ form.IdResponsableFinal }}
 
                 <v-spacer></v-spacer>
                 <v-btn color="error"
@@ -221,8 +222,8 @@
                     :loading="saving"
                     v-if="action === 'create'"
                     :disabled="loading"
-                >Guardar</v-btn>
-    
+                >Crear</v-btn>
+
                 <v-chip label dark
                     color="#00609A"
                     v-if="action === 'preview'"
@@ -269,8 +270,8 @@ export default {
     data() {
         return {
             tab: 0,
-            icon: 'mdi-table',
-            title: 'FUA',
+            icon: 'mdi-file-multiple-outline',
+            title: 'FUA - ',
             dialog: false,
             saving: false,
             loading: false,

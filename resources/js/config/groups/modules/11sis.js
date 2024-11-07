@@ -44,10 +44,10 @@ export default {
             clave: "SisPeriodos",
         },
         {
-            icon: "mdi-database",
+            icon: "mdi-database-refresh",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Sincronizar Catalogo",
+            title: "Sincronizar Catálogo",
             to: { name: "sis.sync-catalogo" },
             clave: "SyncCatalogos",
         },
@@ -60,7 +60,7 @@ export default {
             clave: "SisMasivo",
         },
         {
-            icon: "mdi-database",
+            icon: "mdi-file-document-alert-outline",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Configuración FUA",

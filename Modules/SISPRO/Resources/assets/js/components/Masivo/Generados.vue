@@ -9,7 +9,7 @@
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="pa-0">
-                <v-data-table
+                <v-data-table dense
                     :headers="headers"
                     :items="items"
                     :loading="loading"
@@ -17,7 +17,7 @@
                     disable-filtering
                     disable-pagination
                     hide-default-footer
-                    mobile-breakpoint="0"
+                    class="elevation-2 rounded"
                 >
                     <template v-slot:[`item.Fecha`]="{ item }" >
                         {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
@@ -25,26 +25,26 @@
                     <template v-slot:[`item.Paciente`]="{ item }" >
                         {{ item.Paciente | capitalize }}
                     </template>
-    
+
                     <template v-slot:[`item.Servicio`]="{ item }" >
                         {{ item.Servicio | capitalize }}
                     </template>
-    
+
                     <template v-slot:[`item.Medico`]="{ item }" >
                         {{ item.Medico | capitalize }}
                     </template>
-    
+
                     <template v-slot:[`item.Estado`]="{ item }" >
                         <v-chip x-small dark
                             :color="item.Estado.Color"
                         >{{item.Estado.Descripcion}}</v-chip>
                     </template>
-            
+
                     <template v-slot:[`item.actions`]="{ item }" >
                         <v-btn icon color="error" @click="openConfirm(item)">
                             <v-icon>mdi-delete</v-icon>
                         </v-btn>
-                        
+
                         <v-btn icon @click="generaReporte(item)">
                             <v-icon>mdi-printer</v-icon>
                         </v-btn>
@@ -103,11 +103,11 @@ export default {
                 { text: 'Archivo', value: 'NroArchivo' },
                 { text: 'Historia', value: 'NroHistoria' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Servicio', value: 'Servicio' },
+                { text: 'Consultorio', value: 'Servicio' },
                 { text: 'Atiende', value: 'Medico' },
                 { text: 'Responsable', value: 'Responsable' },
                 { text: 'FUA', value: 'IdFua' },
-                { text: '', value: 'actions', align: 'center' },
+                { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
             confirm: {
@@ -119,7 +119,7 @@ export default {
                 action: 'delete',
                 data: null,
             },
-            
+
         }
     },
 
@@ -146,7 +146,7 @@ export default {
                 this.confirm.message = null
             } catch (error) {
                 console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al eliminar el FUA')            
+                this.$toast('error', 'Ocurrió un error al eliminar el FUA')
             } finally {
                 this.deleting = false
             }

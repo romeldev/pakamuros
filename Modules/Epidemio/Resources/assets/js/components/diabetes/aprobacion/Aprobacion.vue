@@ -2,65 +2,66 @@
     <v-card outlined>
         <v-card-text>
             <v-row dense>
-                <v-col cols="6">
+                <v-col cols="12" sm="6">
                     <v-row dense>
                         <v-col cols="12">
-                            <v-autocomplete label="MEDICO TRATANTE" hide-details="auto" v-model="data.IdMedicoTratante"
-                                :items="medicos" @change="changeMedico()"
+                            <v-autocomplete label="Profesional Tratante" hide-details="auto" v-model="data.IdMedicoTratante"
+                                :items="medicos" @change="changeMedico()" clearable
                                 :error-messages="errors.get('IdMedicoTratante')" :readonly="readonly || busy" dense
                                 outlined />
                         </v-col>
-                        <v-col cols="12">
-                            <v-text-field label="CMP" hide-details="auto" v-model="data.CmpMedicoTratante"
+                        <v-col cols="6" sm="12">
+                            <v-text-field label="CMP" hide-details="auto" v-model="data.CmpMedicoTratante" clearable
                                 v-mask="'###############'" :error-messages="errors.get('CmpMedicoTratante')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
-                        <v-col cols="12">
-                            <v-switch class="ml-4 fix-switch" v-model="data.PuedeEnviar" inset color="success"
-                                :label="data.PuedeEnviar ? 'PUEDE ENVIAR A CDC' : 'NO ENVIAR'">
+                        <v-col cols="6" sm="12">
+                            <v-switch class="ml-2 mt-0 fix-switch" v-model="data.PuedeEnviar" dense inset color="success"
+                                :label="data.PuedeEnviar ? 'Enviar a CDC' : 'NO ENVIAR'">
                             </v-switch>
                         </v-col>
                     </v-row>
                 </v-col>
 
-                <v-col cols="6">
+                <v-col cols="12" sm="6">
                     <v-row dense>
                         <v-col cols="12">
-                            <v-autocomplete label="PROFESIONAL COMPLETO LA FICHA" hide-details="auto"
-                                v-model="data.IdProfesionalCompleto" :items="medicos"
+                            <v-autocomplete label="Profesional que completó la FICHA" hide-details="auto"
+                                v-model="data.IdProfesionalCompleto" :items="medicos" clearable
                                 @change="changeProfesionalCompleto()"
                                 :error-messages="errors.get('IdProfesionalCompleto')" :readonly="readonly || busy" dense
                                 outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-autocomplete label="COLEGIO PROF.(HIS)" hide-details="auto"
-                                v-model="data.IdColegioProfCompleto" :items="colegios"
+                            <v-autocomplete label="Colegio Prof. (HIS)" hide-details="auto"
+                                v-model="data.IdColegioProfCompleto" :items="colegios" clearable
                                 :error-messages="errors.get('IdColegioProfCompleto')" :readonly="readonly || busy" dense
                                 outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="COLEGIATURA PROF" hide-details="auto" v-model="data.ColegiaturaProf"
+                            <v-text-field label="Colegiatura Prof." hide-details="auto" v-model="data.ColegiaturaProf" clearable
                                 v-mask="'###############'" :error-messages="errors.get('ColegiaturaProf')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                     </v-row>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea label="Observaciones" hide-details="auto" v-model="data.Observaciones" rows="4"
+                    <v-textarea label="Observaciones" hide-details="auto" v-model="data.Observaciones" rows="4" clearable
                         :error-messages="errors.get('Observaciones')" :readonly="readonly || busy" dense outlined />
+                </v-col>
+                <v-col cols="12" sm="9" md="10">
+                    <v-btn color="error" :block="$vuetify.breakpoint.xsOnly" outlined @click="fetchCuenta" :loading="busy" :disabled="readonly">
+                        <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
+                        CONSULTAR DATOS DE CUENTA
+                    </v-btn>
+                </v-col>
+                <v-col cols="12" sm="3" md="2" align="right">
+                    <v-btn color="purple" :block="$vuetify.breakpoint.xsOnly" dark @click="onSave" :loading="busy" :disabled="readonly || busy">
+                        Guardar
+                    </v-btn>
                 </v-col>
             </v-row>
         </v-card-text>
-        <v-card-actions>
-            <v-btn color="error" outlined @click="fetchCuenta" :loading="busy" :disabled="readonly">
-                <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
-                CONSULTAR DATOS DE CUENTA
-            </v-btn>
-            <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly || busy">
-                Guardar
-            </v-btn>
-        </v-card-actions>
     </v-card>
 </template>
 

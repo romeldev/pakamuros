@@ -119,6 +119,7 @@ export default {
             icon: 'mdi-calendar',
             title: 'PERIODOS',
             loading: false,
+            //POSIBLEMENTE SEA REPLICA DE PERIODOS
             apiResource: '/sis/periodos',
 
             form: new Form({

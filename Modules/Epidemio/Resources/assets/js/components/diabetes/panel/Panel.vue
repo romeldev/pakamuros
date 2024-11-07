@@ -1,25 +1,28 @@
 <template>
-    <v-card flat>
+    <v-card >
         <v-card-subtitle class="purple white--text" dark>
-            <v-row no-gutters>
-                <v-col cols="12" class="d-flex">
-                    <v-btn icon small class="mr-2" dark title="Volver" @click="back()">
+
+            <template v-if="$vuetify.breakpoint.xsOnly">
+                <v-row no-gutters>
+                <v-col cols="4">
+                    <v-btn icon small dark title="Volver" @click="back()">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
 
-                    <v-chip class="mr-3" small color="white" label title="cuenta">
-                        <v-icon left>
-                            mdi-cash
-                        </v-icon>
+                    <v-chip class="mr-1" small color="white" label title="cuenta">
+
                         <b>{{ registro.Atencion.IdCuenta }}</b>
                     </v-chip>
+                </v-col>
+                <v-col cols="8">
 
                     <v-icon dark>{{ registro.Seguimiento.IdSexo == 1 ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
 
-                    <span class="mr-3">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
+                    <span class="mr-1">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
                         }}</span>
-
-                    <span class="mr-3">({{ registro.Atencion.TipoFinanciamiento }})</span>
+                    </v-col>
+                    <v-col cols="12">
+                    <span class="mr-1">({{ registro.Atencion.TipoFinanciamiento }})</span>
 
                     <span>({{ registro.Atencion.ServicioIngreso }})</span>
 
@@ -32,6 +35,40 @@
                     </v-btn> -->
                 </v-col>
             </v-row>
+            </template>
+            <template v-else>
+                <v-row no-gutters>
+                <v-col cols="12" class="d-flex">
+                    <v-btn icon small class="mr-2" dark title="Volver" @click="back()">
+                        <v-icon>mdi-arrow-left-bold</v-icon>
+                    </v-btn>
+
+                    <v-chip class="mr-2" small color="white" label title="cuenta">
+                        <v-icon left>
+                            mdi-cash
+                        </v-icon>
+                        <b>{{ registro.Atencion.IdCuenta }}</b>
+                    </v-chip>
+
+                    <v-icon dark>{{ registro.Seguimiento.IdSexo == 1 ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
+
+                    <span class="mr-2">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
+                        }}</span>
+
+                    <span class="mr-2">({{ registro.Atencion.TipoFinanciamiento }})</span>
+
+                    <span>({{ registro.Atencion.ServicioIngreso }})</span>
+
+                    <v-spacer></v-spacer>
+
+                    <!-- <Historial ref="Historial" />
+                    <v-btn rounded small @click="$refs.Historial.open()" depressed>
+                        <v-icon left>mdi-history</v-icon>
+                        Historial
+                    </v-btn> -->
+                </v-col>
+            </v-row>
+            </template>
         </v-card-subtitle>
         <v-bottom-navigation dense v-model="btnNav" color="purple">
             <template v-for="(menu, key ) in menus">
@@ -43,7 +80,7 @@
 
                 <v-tooltip :key="`tooltop-${key}`" bottom v-else>
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn v-bind="attrs" v-on="on" @click="navigateTo(menu.path)">
+                        <v-btn style="min-width: 40px;" v-bind="attrs" v-on="on" @click="navigateTo(menu.path)">
                             <v-icon>{{ menu.icon }}</v-icon>
                         </v-btn>
                     </template>

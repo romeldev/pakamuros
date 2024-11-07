@@ -5,7 +5,7 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
             </v-card-subtitle>
-    
+
             <v-card-text class="px-0 py-0">
                 <v-data-table dense
                     :headers="headers"
@@ -65,10 +65,10 @@
                             :readonly="readonly"
                         />
                     </template>
-    
+
                     <template v-slot:[`item.Actions`]="{ item, index }" >
                         <v-btn small icon v-if="!readonly">
-                            <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
+                            <v-icon @click="removeItem(item, index)" color="error" small>mdi-delete</v-icon>
                         </v-btn>
                     </template>
                 </v-data-table>
@@ -97,12 +97,12 @@ export default {
             title: 'MEDICAMENTOS',
 
             headers: [
-                { text: 'CODIGO', value: 'Codigo', align: 'center', width: 100 },
-                { text: 'DESCRIPCION', value: 'Descripcion' },
-                { text: 'PRES', value: 'CantidadPrescrita', align: 'center', width: 100 },
-                { text: 'ENTR', value: 'CantidadEntregada', align: 'center', width: 100 },
-                { text: 'CodigoDx', value: 'CodigoDx', align: 'center', width: 100 },
-                { text: '', value: 'Actions', width: 60, align: 'center' },
+                { text: 'Código', value: 'Codigo', align: 'center', width: 100 },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'C. Prescrita', value: 'CantidadPrescrita', align: 'center', width: 100 },
+                { text: 'C. Entregada', value: 'CantidadEntregada', align: 'center', width: 100 },
+                { text: 'CódigoDx', value: 'CodigoDx', align: 'center', width: 100 },
+                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },

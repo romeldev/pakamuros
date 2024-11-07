@@ -9,7 +9,7 @@
             </v-btn>
         </v-card-title>
         <v-divider class="ma-0 mb-2"></v-divider>
-        <v-card-text class="pt-2">
+        <v-card-text class="pt-2" style="max-height: 62vh; overflow-y: auto;">
             <v-row  dense>
 
                 <!-- <v-col cols="4" md="4">
@@ -35,14 +35,14 @@
                     </v-btn>
                 </v-col>
                 <v-col cols="12">
-                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="10"
+                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="9"
                         @handleItem="selected($event)" @dblclick:row="selected($event)">
                         <template slot="ApellidosNombres" slot-scope="{ item }">
                             {{ item.ApellidosNombres | capitalize}}
                         </template>
                         <template #actions="{ item }">
-                            <v-btn @click="selected(item)" x-small icon color="primary">
-                                <v-icon>mdi-plus</v-icon>
+                            <v-btn @click="selected(item)" style="width: 20px; height: 20px;" fab dark color="primary">
+                                <v-icon small>mdi-plus</v-icon>
                             </v-btn>
                         </template>
                     </CDataTable>

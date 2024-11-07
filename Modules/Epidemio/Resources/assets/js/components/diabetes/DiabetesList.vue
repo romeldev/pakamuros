@@ -1,16 +1,16 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
+            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="5" md="5">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="10" sm="5" md="5">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -39,7 +39,7 @@
                 </template>
                 <template #Envio="{ item }">
                     <v-btn-toggle dense>
-                        <v-btn @click="send(item)" small title="Enviar" :loading="form.busy"
+                        <v-btn @click="send(item)" small title="Enviar" :loading="form.busy" color="primary"
                             :disabled="!(item.PuedeEnviar && $canPermissions('CDC-Enviar Diabetes'))">
                             <v-icon>mdi-send</v-icon>
                         </v-btn>
@@ -56,15 +56,15 @@
                     <CDataActionsDial :hiddeDelete="item.Enviado" @click="dispatchEvent($event, item)"
                         :permissions="permissions">
                         <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="OFICIO"
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
                                 @click="formato(item, 'oficio')">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
                         </template>
                     </CDataActionsDial>
-                    <v-btn fab x-small icon color="purple" @click="openRegistro(item)"
+                    <v-btn fab small icon color="purple" title="Ver Detalle" @click="openRegistro(item)"
                         :disabled="!($can(permissions, 'C') || $can(permissions, 'M'))">
-                        <v-icon>mdi-play </v-icon>
+                        <v-icon>mdi-arrow-right-bold-circle </v-icon>
                     </v-btn>
                 </template>
             </CDataTable>
@@ -84,8 +84,8 @@ export default {
     },
     data: () => ({
         apiUrl: "/epidemio/diabetes",
-        title: "EPIDEMIOLOGÍA-DIABETES",
-        icon: "mdi-clipboard-arrow-up-outline",
+        title: "DIABETES",
+        icon: "mdi-diabetes",
         permissions: "Diabetes",
         form: new Form({
             almacenId: null,
@@ -98,18 +98,18 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'N°Cuenta', value: 'IdCuentaAtencion' },
-            { text: 'Tipo', value: 'EsControl' },
-            { text: 'EESS', value: 'EESS' },
-            { text: 'N°HC', value: 'NroDocumento' },
-            { text: 'N°Archivo', value: 'NroHistoriaClinica' },
+            { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
+            { text: 'Tipo', value: 'EsControl', align: 'center' },
+            { text: 'EESS', value: 'EESS', align: 'center' },
+            { text: 'N° HC', value: 'NroDocumento', align: 'center' },
+            { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'Edad', value: 'Edad' },
-            { text: 'Progreso', value: 'Progreso' },
-            { text: 'Envio', value: 'Envio' },
-            { text: 'Fecha Creación', value: 'FechaCreacion' },
-            { text: 'Ultima actualización', value: 'UltimaActualizacion' },
-            { text: '', value: 'actions', sortable: false, "width": "1rem" },
+            { text: 'Edad', value: 'Edad', align: 'center' },
+            { text: 'Progreso', value: 'Progreso', align: 'center' },
+            { text: 'Envio', value: 'Envio', align: 'center' },
+            { text: 'Fecha Creación', value: 'FechaCreacion', align: 'center' },
+            { text: 'Ultima actualización', value: 'UltimaActualizacion', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem", align: 'center' },
         ],
     }),
     created() {

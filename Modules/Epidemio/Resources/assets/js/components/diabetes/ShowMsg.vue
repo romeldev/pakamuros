@@ -2,7 +2,7 @@
     <v-dialog v-model="dialog" max-width="50rem" persistent>
         <v-card>
             <v-card-title class="justify-center white--text error-background">
-                <v-icon color="warning">mdi-alert-circle</v-icon>
+                <v-icon color="black" dark>mdi-alert-circle</v-icon>
                 <v-spacer></v-spacer>
                 MENSAJE DE API CDC
                 <v-spacer></v-spacer>
@@ -12,7 +12,7 @@
             </v-card-title>
             <v-card-text class="align-center justify-center">
                 <v-row dense>
-                    <v-col cols="12">
+                    <v-col cols="12" class="text-center">
                         <pre>{{ error }}</pre>
                     </v-col>
                 </v-row>
@@ -52,6 +52,6 @@ export default {
 
 <style scoped>
 .error-background {
-    background-color: #f8665b;
+    background-color: #fc3b3bc9;
 }
 </style>

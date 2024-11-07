@@ -5,31 +5,31 @@
                 <v-col cols="12" sm="6">
                     <v-row dense>
                         <v-col cols="12">
-                            <v-text-field label="Glicemia (ayunas)" hide-details="auto" suffix="mg/dL"
+                            <v-text-field label="Glicemia (ayunas)" hide-details="auto" suffix="mg/dL" clearable
                                 v-model="data.Glicemia" :error-messages="errors.get('Glicemia')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Glicemia post prandial" hide-details="auto" suffix="mg/dL"
+                            <v-text-field label="Glicemia post prandial" hide-details="auto" suffix="mg/dL" clearable
                                 v-model="data.GlicemiaPostPrandial" :error-messages="errors.get('GlicemiaPostPrandial')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="TTG (2 horas)" hide-details="auto" suffix="mg/dL" v-model="data.TTG"
+                            <v-text-field label="TTG (2 horas)" hide-details="auto" suffix="mg/dL" v-model="data.TTG" clearable
                                 :error-messages="errors.get('TTG')" :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Hemoglobina glicosilada" hide-details="auto" suffix="%"
+                            <v-text-field label="Hemoglobina glicosilada" hide-details="auto" suffix="%" clearable
                                 v-model="data.HemoGlicolisada" :error-messages="errors.get('HemoGlicolisada')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Microalbuminuria" hide-details="auto" suffix="mg/24 horas"
+                            <v-text-field label="Microalbuminuria" hide-details="auto" suffix="mg/24 horas" clearable
                                 v-model="data.Microalbuminuria" :error-messages="errors.get('Microalbuminuria')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Proteinuria (24 h)" hide-details="auto" suffix="mg/dL"
+                            <v-text-field label="Proteinuria (24 h)" hide-details="auto" suffix="mg/dL" clearable
                                 v-model="data.Proteinuria" :error-messages="errors.get('Proteinuria')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
@@ -38,50 +38,51 @@
                 <v-col cols="12" sm="6">
                     <v-row dense>
                         <v-col cols="12">
-                            <v-text-field label="Colesterol LDL" hide-details="auto" suffix="mg/dL"
+                            <v-text-field label="Colesterol LDL" hide-details="auto" suffix="mg/dL" clearable
                                 v-model="data.ColesterolLDL" :error-messages="errors.get('ColesterolLDL')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Colesterol HGL" hide-details="auto" suffix="mg/dL"
+                            <v-text-field label="Colesterol HGL" hide-details="auto" suffix="mg/dL" clearable
                                 v-model="data.ColesterolHDL" :error-messages="errors.get('ColesterolHDL')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Colesterol total" hide-details="auto" suffix="mg/dL"
+                            <v-text-field label="Colesterol total" hide-details="auto" suffix="mg/dL" clearable
                                 v-model="data.ColesterolTotal" :error-messages="errors.get('ColesterolTotal')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Triglicéridos" hide-details="auto" suffix="mg/dL"
+                            <v-text-field label="Triglicéridos" hide-details="auto" suffix="mg/dL" clearable
                                 v-model="data.Trigliceridos" :error-messages="errors.get('Trigliceridos')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field label="Creatinina serica" hide-details="auto" suffix="g/24 horas"
+                            <v-text-field label="Creatinina serica" hide-details="auto" suffix="g/24 horas" clearable
                                 v-model="data.CreatininaSerica" :error-messages="errors.get('CreatininaSerica')"
+                                :readonly="readonly || busy" dense outlined />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-select label="Estado del caso al momento de la consulta" hide-details="auto" clearable
+                                v-model="data.IdEstadoCaso" :items="estadosCasos" :error-messages="errors.get('IdEstadoCaso')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
                     </v-row>
                 </v-col>
-                <v-col cols="12">
-                    <v-select label="Estado del caso al momento de la consulta" hide-details="auto"
-                        v-model="data.IdEstadoCaso" :items="estadosCasos" :error-messages="errors.get('IdEstadoCaso')"
-                        :readonly="readonly || busy" dense outlined />
+                <v-col cols="12" sm="9" md="10">
+                    <v-btn color="error" outlined @click="fetchCuenta" :loading="busy" :block="$vuetify.breakpoint.xsOnly">
+                        <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
+                        CONSULTAR DATOS DE CUENTA
+                    </v-btn>
+                </v-col>
+                <v-col cols="12" sm="3" md="2" align="right">
+                    <v-btn color="purple" dark @click="onSave" :block="$vuetify.breakpoint.xsOnly" :loading="busy" :disabled="readonly">
+                        Guardar
+                    </v-btn>
                 </v-col>
             </v-row>
 
         </v-card-text>
-        <v-card-actions>
-            <v-btn color="error" outlined @click="fetchCuenta" :loading="busy">
-                <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
-                CONSULTAR DATOS DE CUENTA
-            </v-btn>
-            <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly">
-                Guardar
-            </v-btn>
-        </v-card-actions>
     </v-card>
 </template>
 

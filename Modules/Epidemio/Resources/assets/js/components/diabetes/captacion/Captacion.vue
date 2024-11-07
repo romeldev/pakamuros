@@ -3,76 +3,77 @@
         <v-card-text>
             <v-row dense>
                 <v-col cols="6">
-                    <v-text-field :label="control ? 'Fecha Control' : 'Fecha Captación'" hide-details="auto"
+                    <v-text-field :label="control ? 'Fecha Control' : 'Fecha Captación'" hide-details="auto" clearable
                         v-model="data.FechaCaptacion" :error-messages="errors.get('FechaCaptacion')" type="date"
                         :readonly="readonly || busy" dense outlined />
                 </v-col>
                 <v-col cols="6">
-                    <v-select label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso" :items="tiposCasos"
+                    <v-select label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso" :items="tiposCasos" clearable
                         :error-messages="errors.get('IdTipoCaso')" :readonly="readonly || busy" dense outlined />
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field label="Tiempo enfermedad años" hide-details="auto" v-model="data.TiempoEnfAnios"
+                <v-col cols="6" sm="3" md="3">
+                    <v-text-field label="Tiempo enfermedad años" hide-details="auto" v-model="data.TiempoEnfAnios" clearable
                         v-mask="'##'" :error-messages="errors.get('TiempoEnfAnios')" :readonly="readonly || busy" dense
                         outlined />
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field label="Tiempo enfermedad meses" hide-details="auto" v-model="data.TiempoEnfMeses"
+                <v-col cols="6" sm="3" md="3">
+                    <v-text-field label="Tiempo enfermedad meses" hide-details="auto" v-model="data.TiempoEnfMeses" clearable
                         v-mask="'##'" :error-messages="errors.get('TiempoEnfMeses')" :readonly="readonly || busy" dense
                         outlined />
                 </v-col>
-                <v-col cols="3">
-                    <v-select label="Tipo diabetes" hide-details="auto" v-model="data.IdTipoDiabetes"
+                <v-col cols="6" sm="6" md="3">
+                    <v-select label="Tipo diabetes" hide-details="auto" v-model="data.IdTipoDiabetes" clearable
                         :items="tiposDiabetes" @change="changeTipoDiabetes()"
                         :error-messages="errors.get('IdTipoDiabetes')" :readonly="readonly || busy" dense outlined />
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field label="Otro tipo diabetes" hide-details="auto" v-model="data.OtroTipoDiabetes"
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field label="Otro tipo diabetes" hide-details="auto" v-model="data.OtroTipoDiabetes" clearable
                         :disabled="data.IdTipoDiabetes != 7" :error-messages="errors.get('OtroTipoDiabetes')"
                         :readonly="readonly || busy" dense outlined />
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field label="Peso corporal" type="number" hide-details="auto" v-model="data.Peso"
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field label="Peso corporal" type="number" hide-details="auto" v-model="data.Peso" clearable
                         :error-messages="errors.get('Peso')" :readonly="readonly || busy" dense outlined suffix="Kg." />
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field label="Talla" type="number" hide-details="auto" v-model="data.Talla"
+                <v-col cols="6" sm="4" md="3">
+                    <v-text-field label="Talla" type="number" hide-details="auto" v-model="data.Talla" clearable
                         :error-messages="errors.get('Talla')" :readonly="readonly || busy" dense outlined
                         suffix="cm." />
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field label="Perímetro de cintura" hide-details="auto" v-model="data.PerimetroCintura"
+                <v-col cols="6" sm="4" md="3">
+                    <v-text-field label="Perímetro de cintura" hide-details="auto" v-model="data.PerimetroCintura" clearable
                         :error-messages="errors.get('PerimetroCintura')" :readonly="readonly || busy" dense outlined
                         suffix="cm." />
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`" hide-details="auto"
+                <v-col cols="6" sm="4" md="3">
+                    <v-text-field :label="`P. A. ${rangeStr(vnPS)}/${rangeStr(vnPD)}`" hide-details="auto" clearable
                         v-model="data.Presion" :error-messages="errors.get('Presion')" :readonly="readonly || busy"
                         dense outlined />
                 </v-col>
                 <v-col cols="6">
-                    <v-text-field label="N°Consultas por diabetes (Últimos 12 meses)" hide-details="auto"
+                    <v-text-field label="N° Consultas por diabetes (Últimos 12 meses)" hide-details="auto" clearable
                         v-model="data.NroConsultas" :error-messages="errors.get('NroConsultas')" v-mask="'###'"
                         :readonly="readonly || busy" dense outlined />
                 </v-col>
                 <v-col cols="6">
-                    <v-text-field label="N°Hospitalizaciones por diabetes (Últimos 12 meses)" hide-details="auto"
+                    <v-text-field label="N° Hospitalizaciones por diabetes (Últimos 12 meses)" hide-details="auto" clearable
                         v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" v-mask="'###'"
                         :readonly="readonly || busy" dense outlined />
+                </v-col>
+                <v-col cols="12" sm="9" md="10">
+                    <v-btn color="error" outlined @click="fetchCuenta" :loading="busy" :block="$vuetify.breakpoint.xsOnly">
+                        <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
+                        CONSULTAR DATOS DE CUENTA
+                    </v-btn>
+                </v-col>
+                <v-col cols="12" sm="3" md="2" align="right">
+                    <v-btn color="purple" dark @click="onSave" :block="$vuetify.breakpoint.xsOnly" :loading="busy" :disabled="readonly">
+                        Guardar
+                    </v-btn>
                 </v-col>
             </v-row>
 
         </v-card-text>
-        <v-card-actions>
-            <v-btn color="error" outlined @click="fetchCuenta" :loading="busy">
-                <v-icon left>mdi-cloud-arrow-down-outline</v-icon>
-                CONSULTAR DATOS DE CUENTA
-            </v-btn>
-            <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly">
-                Guardar
-            </v-btn>
-        </v-card-actions>
     </v-card>
 </template>
 
