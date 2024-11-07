@@ -41,7 +41,9 @@
 @endphp
 
 @foreach ($points as $index => $point)
-    <line x1={{ $points[$index][0]}} y1={{ $points[$index][1]}} x2={{ $points[$index+1][0]}} y2={{ $points[$index+1][1] }} stroke="red" stroke-width="2" />
+    @if ($index < count($points)-1)
+        <line x1={{ $points[$index][0]}} y1={{ $points[$index][1]}} x2={{ $points[$index+1][0]}} y2={{ $points[$index+1][1] }} stroke="red" stroke-width="2" />
+    @endif
 @endforeach
 
 @foreach ($points as $point)
