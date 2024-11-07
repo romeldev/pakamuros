@@ -345,6 +345,8 @@ class HojaGrafica extends Atencion {
                 'center' => [105, 286],
                 'color' => 'blue',
                 'circle' => true,
+                'maxColorValue' => 37,
+                'maxColor' => 'red',
                 'data' => $dataTemp,
                 // 'data' => [
                 //     [0.5, 40],

@@ -1,13 +1,16 @@
 @php
     $color = $dataset['color'];
+    $maxColor = $dataset['maxColor'];
 
     $data = $dataset['data'];
-    //dd($dataset);
+
     $minValue = $dataset['minValue'];
     $maxValue = $dataset['maxValue'];
 
     $minCell = $dataset['minCell'];
     $maxCell = $dataset['maxCell'];
+
+    $maxColorValue = $dataset['maxColorValue'];
 
     $points = [];
 
@@ -15,20 +18,13 @@
         $x = $row[0];
         $currentValue = $row[1];
 
-        // interpolacion lineal
-        // $c = $minCell + ((($maxCell - $minCell) / ($maxValue - $minValue)) * ($currentValue - $minValue));
         $c = interpolar($minValue, $minCell, $maxValue, $maxCell, $currentValue);
-        // dd([
-        //     'minValue' => $minValue,
-        //     'minCell' => $minCell,
-        //     'currentValue' => $currentValue,
-        //     'currentCell' => $c,
-        // ]);
 
         $posX = $x0 + ($x * $wc);
         $posY = $y0 - ($c * $hc);
-        // dd($posX, $posY);
-        $points[] = [$posX, $posY];
+
+        $colorLine = floatval($currentValue ) > $maxColorValue ? $maxColor : $color;
+        $points[] = [$posX, $posY, $colorLine];
         
     }
 
@@ -37,12 +33,18 @@
     }, $points);
 
     $pointsText = implode(' ', $pointsText);
-    //dd($points);
 @endphp
 
 @foreach ($points as $index => $point)
     @if ($index < count($points)-1)
-        <line x1={{ $points[$index][0]}} y1={{ $points[$index][1]}} x2={{ $points[$index+1][0]}} y2={{ $points[$index+1][1] }} stroke="red" stroke-width="2" />
+        @php
+            $colorLine = $points[$index+1][2];
+            $x1 = $points[$index][0];
+            $y1 = $points[$index][1];
+            $x2 = $points[$index+1][0];
+            $y2 = $points[$index+1][1];
+        @endphp
+        <line x1={{ $x1}} y1={{ $y1 }} x2={{ $x2 }} y2={{ $y2 }} stroke={{ $colorLine }} stroke-width="1.5" fill="none" />
     @endif
 @endforeach
 
@@ -50,8 +52,9 @@
     @php
         $cx = $point[0];
         $cy = $point[1];
+        $colorPoint = $point[2];
     @endphp
-    <circle cx="{{ $cx }}" cy="{{ $cy }}" r="2" fill="{{ $color }}" />
+    <circle cx="{{ $cx }}" cy="{{ $cy }}" r="2" fill={{ $colorPoint }} />
 @endforeach
 
 
@@ -67,9 +70,7 @@
 
         $px = $centerPoint[0] + 8;
         $py = $centerPoint[1];
-
-        // $d = "M $firstPointX $firstPointY Q $centerPointX $centerPointY $centerPointX $centerPointY";
-
+        $colorLine = $firstPoint[2];
 
         $radius = sqrt(pow($px1 - $px, 2) + pow($py1 - $py, 2)) * 2.5;
     }
@@ -79,5 +80,5 @@
     <path d="
         M {{ $px1 }},{{ $py1 }}
         A {{ $radius }},{{ $radius }} 0 0,1 {{ $px }},{{ $py }}
-    " fill="none" stroke="{{$color}}" stroke-width="1" />
+    " fill="none" stroke={{ $colorLine }} stroke-width="1" />
 @endif
