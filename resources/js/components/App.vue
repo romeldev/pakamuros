@@ -1,7 +1,7 @@
 <template>
     <v-app id="inspire">
         <router-view />
-        <HamsterLoader ref="loaded"></HamsterLoader>
+        <!-- <HamsterLoader ref="loaded"></HamsterLoader> -->
     </v-app>
 </template>
 
@@ -37,12 +37,12 @@ export default {
 
 
     },
-    mounted() {
-        window.addEventListener('beforeunload', () => (this.$refs.loaded.run()));
-    },
-    beforeDestroy() {
-        window.removeEventListener('beforeunload', () => (this.$refs.loaded.run()));
-    },
+    // mounted() {
+    //     window.addEventListener('beforeunload', () => (this.$refs.loaded.run()));
+    // },
+    // beforeDestroy() {
+    //     window.removeEventListener('beforeunload', () => (this.$refs.loaded.run()));
+    // },
 
     methods: {
         setStoreMaestras() {
