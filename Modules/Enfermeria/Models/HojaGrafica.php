@@ -356,7 +356,7 @@ class HojaGrafica extends Atencion {
                 // ],
                 'minCell' => 36,
                 'maxCell' => 66,
-                'type' => 'lineas',
+                'type' => 'lineas-temp',
             ],
             'FC' => [
                 'minValue' => 40,

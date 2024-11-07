@@ -111,6 +111,11 @@
                             'dataset' => $dataset,
                         ])
                     @endif
+                    @if($dataset['type']=='lineas-temp')
+                        @include('enfermeria::reports.grafica-sv.polyline-temp', [
+                            'dataset' => $dataset,
+                        ])
+                    @endif
                     @if($dataset['type']=='barras')
                         @include('enfermeria::reports.grafica-sv.barras', [
                             'dataset' => $dataset,

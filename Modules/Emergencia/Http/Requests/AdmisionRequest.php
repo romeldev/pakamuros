@@ -17,7 +17,7 @@ class AdmisionRequest extends FormRequest
 
     public function rules()
     {
-        $refOrigenes = [21, 22, 35, 55];
+        $refOrigenes = [21/*, 22, 35, 55*/];
 
         $rules = [
             'IdPaciente' => 'required',
