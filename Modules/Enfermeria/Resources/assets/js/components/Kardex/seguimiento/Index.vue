@@ -53,13 +53,13 @@
                     </v-btn>
                     <v-bottom-navigation dense v-model="btnNav" color="primary">
                         <template v-for="(menu, key ) in menus">
-                            <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
+                            <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`" :disabled="disabled"
                                 @click="navigateTo(menu.name)">
                                 <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.title }}</span>
                                 <v-icon>{{ menu.icon }}</v-icon>
                             </v-btn>
 
-                            <v-tooltip :key="`tooltop-${key}`" bottom v-else>
+                            <v-tooltip :key="`tooltop-${key}`" bottom v-else :disabled="disabled">
                                 <template v-slot:activator="{ on, attrs }">
                                     <v-btn v-bind="attrs" v-on="on" @click="navigateTo(menu.name)">
                                         <v-icon>{{ menu.icon }}</v-icon>
@@ -115,6 +115,9 @@ export default {
         }),
         items() {
             return this.data.Seguimientos
+        },
+        disabled() {
+            return this.$route.params.IdSeguimiento == 0;
         }
     },
     mounted() {
