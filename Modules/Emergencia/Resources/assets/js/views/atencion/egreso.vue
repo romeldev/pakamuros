@@ -2,7 +2,7 @@
     <v-card outlined width="700" class="mx-auto">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
-            <span>{{ title }}</span>
+            <span>{{ trasladoHospi ? 'TRANSFERENCIA' : title }}</span>
         </v-card-title>
         <v-card-text>
             <v-row>
@@ -114,6 +114,7 @@
                         :readonly="readonly || !registraAlta"
                     ></v-text-field>
                 </v-col>
+                <template v-if="!trasladoHospi">
                 <!-- Enfermedad -->
                 <v-col cols="12">
                     <v-textarea dense rows="2" outlined
@@ -169,6 +170,8 @@
                         :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
+                </template>
+                
             </v-row>
         </v-card-text>
         <v-card-actions>

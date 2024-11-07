@@ -402,7 +402,7 @@
                     <b>Deudas:</b> {{ deudasText }}
                 </v-alert>
 
-                <BtnFua :form="form"/>
+                <BtnFua :form="form" v-if="showBtnFua"/>
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
@@ -447,7 +447,6 @@ import DiagnosticosIngreso from './DiagnosticosIngreso.vue'
 import BtnFua from './BtnFua.vue'
 
 import { mapState } from 'vuex'
-import { resolve } from 'path'
 
 export default {
     components: {
@@ -599,7 +598,9 @@ export default {
             validarUnicoIngreso:{
                 exist: false,
                 data: {}
-            }
+            },
+
+            showBtnFua: false,
         }
     },
 
@@ -889,7 +890,7 @@ export default {
             this.dialog = true
             this.action = action
             this.index = index
-
+            this.showBtnFua = false
             this.$nextTick(() => {
                 this.$refs.DiagnosticosIngreso.resetInputs();
             })
@@ -944,6 +945,7 @@ export default {
                 item.FechaHoraIngreso = this.$moment(item.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
                 item.FechaReferencia = item.FechaReferencia? this.$moment(item.FechaReferencia).format('YYYY-MM-DD'): null
                 this.form.fill(item)
+                if(item.IdFuenteFinanciamiento == 3) this.showBtnFua = true
                 if(this.form.IdCausaExternaMorbilidad) this.$refs.AtencionCausasEM.loadDataSelects()
 
             } catch (error) {
