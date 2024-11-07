@@ -2,7 +2,7 @@
     $color = $dataset['color'];
 
     $data = $dataset['data'];
-
+    //dd($dataset);
     $minValue = $dataset['minValue'];
     $maxValue = $dataset['maxValue'];
 

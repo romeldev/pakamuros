@@ -17,7 +17,7 @@
         $FAteAnio = null;
         $FAteHora = null;
         // add
-        if(in_array($fua->Atencion->IdTipoServicio,[2/*,3*/])){ // emergencia y hospi
+        if(in_array($fua->Atencion->IdTipoServicio,[2,3])){ // emergencia y hospi
             $AteUps = null;
             $EsAtencionDirecta = null;
             $CodPres = null;

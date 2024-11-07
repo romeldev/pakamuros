@@ -5,6 +5,7 @@ namespace Modules\SISPRO\Traits;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Common\Models\Consultorio;
@@ -25,6 +26,7 @@ use Modules\SISPRO\Models\Maestra\Insumo;
 use Modules\SISPRO\Models\Maestra\Medicamento;
 use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
+use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Modules\SISPRO\Models\Rc\Rc24;
 
 trait FuaBuilder
@@ -49,7 +51,7 @@ trait FuaBuilder
                     }else if($this->Atencion->AtencionOrigen->IdTipoServicio === TipoServicio::EMERGENCIA) {
                         return TipoAtencion::EMERGENCIA;
                     }
-                }
+                }else return TipoAtencion::SIN_TIPO; //add
                 // verificar si la cuenta de origen es de emergencia u hospi
                 // return dd('calcular el tipo de atencion para la admin de hopitalizacion');
             }
@@ -91,7 +93,7 @@ trait FuaBuilder
         $this->OrigenRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaOrigen;
 
         // Datos del asegurado/Usuario
-        $this->IdTipoDocumento = $this->Atencion->Paciente->DocIdentidad->CodigoSIS;
+        $this->IdTipoDocumento = $this->Atencion->Paciente->DocIdentidad->CodigoSIS == DocIdentidad::SIN_DOCUMENTO ? TipoDocumento::SIN_DNI : $this->Atencion->Paciente->DocIdentidad->CodigoSIS; // add
         $this->NumeroDocumento = $this->Atencion->Paciente->NroDocumento;
         $this->NumeroHistoria = $this->Atencion->Paciente->NroDocumento;
         $this->ApellidoPaterno = $this->Atencion->Paciente->ApellidoPaterno;
@@ -372,7 +374,7 @@ trait FuaBuilder
         }
 
         if ($this->Atencion->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
-            return null;
+            return null;// verificar => $this->Atencion->ServicioIngreso->CodigoPrestacionalFua;
         }
     }
 
@@ -586,15 +588,14 @@ trait FuaBuilder
             return $medico->Empleado;
         }
 
-        if($this->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+        if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
             //dd('calIdResponsable - hosp');
             //add
             if($this->Manual){
                 $medico = Medico::find($this->Atencion->IdMedicoIngreso);
-            }else $medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
+            }else dd('IMPLEMENTAR'); //$medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
             
             // find add
-            //$medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
             return $medico->Empleado;
         }
     }

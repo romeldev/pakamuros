@@ -16,6 +16,7 @@ class TipoDocumento extends ModelSISPRO
 
     const DNI = 1;
     const CE = 3;
+    const SIN_DNI = 2;
 
     public function scopeDisplaySelect($builder)
     {
