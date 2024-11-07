@@ -75,6 +75,12 @@ RUN apt-get update -qq && \
 
 RUN apt-get install nano -y
 
+# Instalar Dbase
+RUN pecl install dbase
+RUN echo "extension=dbase.so" > /etc/php/7.4/mods-available/dbase.ini
+RUN echo "extension=dbase.so" | tee -a /etc/php/7.4/cli/php.ini
+RUN echo "extension=dbase.so" | tee -a /etc/php/7.4/apache2/php.ini
+
 
 CMD bash -c "composer install && \
             cp ./bin/sqljdbc41.jar ./vendor/geekcom/phpjasper/bin/jasperstarter/jdbc/ && \

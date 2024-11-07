@@ -269,12 +269,12 @@ class AdmisionController extends Controller
 
 
     public function validarUnicoIngreso(Request $request){
-        //dd($request->all());
         if(!$request->IdPaciente){ // viene de emergencia ingreso
             $paciente = Paciente::where('IdDocIdentidad',$request->IdDocIdentidad)
                         ->where('NroDocumento', $request->NroDocumento)
                         ->select('IdPaciente')
                         ->first();
+            if(!$paciente) return response()->json(['exist'=> false, 'data' => null]);
             $request['IdPaciente'] = $paciente->IdPaciente;
             $request['IdTipoServicio'] = TipoServicio::CONSULTORIOS_EMERGENCIA;
         }
@@ -287,6 +287,6 @@ class AdmisionController extends Controller
                                 ->first();
         if($atencion) return response()->json(['exist'=> true, 'data' => $atencion]);
         else return response()->json(['exist'=> false, 'data' => null]);
-        
+
     }
 }

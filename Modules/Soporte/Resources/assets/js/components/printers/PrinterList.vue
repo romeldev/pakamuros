@@ -5,7 +5,7 @@
                 clearable crud @click:create="$emit('click:crud')">
                 <template #crud>
                     <v-col cols="auto">
-                        <v-btn color="primary" small outlined @click="$emit('click:create')">
+                        <v-btn color="primary" small outlined @click="$emit('click:crud')">
                             <v-icon left>mdi-plus</v-icon>
                             Nuevo
                         </v-btn>
