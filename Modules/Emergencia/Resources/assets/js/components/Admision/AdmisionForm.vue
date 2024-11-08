@@ -461,7 +461,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ADMISION',
+            title: 'ADMISIÓN',
             dialog: false,
             saving: false,
             loading: false,
