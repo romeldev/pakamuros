@@ -3,7 +3,7 @@
     v-model="dialog"
     width="1000"
     scrollable
-    persistent    
+    persistent
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
@@ -16,7 +16,7 @@
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-card-text class="pt-3" ref="form">        
+      <v-card-text class="pt-3" ref="form">
         <v-row class="py-1">
           <v-col cols="4" class=" mt-1 pl-2">
             <div class="d-block">
@@ -33,7 +33,7 @@
                 :error-messages="form.errors.get('IdMotivo')"
                 :disabled="action !='create'"
                 @change="selectMotivo()"
-                ></v-autocomplete> 
+                ></v-autocomplete>
             </div>
             <div>
               <v-alert class="px-2 py-2 body-2">
@@ -47,7 +47,7 @@
                       <label class="text-subtitle-2">Filtros</label>
                   </legend>
                   <v-row class="row-2">
-                      <v-col class="d-flex pt-1 pb-0" cols="12" md="4"> 
+                      <v-col class="d-flex pt-1 pb-0" cols="12" md="4">
                           <v-text-field
                             ref="nroArchivo"
                             @keyup.enter="getDataCitasAsignadas()"
@@ -59,9 +59,9 @@
                             :error=" hcmsg ? hcmsg: form.errors.has('hc')"
                             dense
                             :readonly="action !='create'"
-                            outlined 
+                            outlined
                           >
-                          </v-text-field>            
+                          </v-text-field>
                       </v-col>
                       <v-col class="d-flex pb-0 pt-1" cols="12" md="6">
                         <v-text-field
@@ -71,22 +71,22 @@
                             placeholder="Servicio Origen"
                             dense
                             readonly
-                            outlined 
+                            outlined
                           >
                           </v-text-field>
-                          
+
                       </v-col>
-                      <v-col class="d-flex pt-1 pb-0 ml-auto" cols="12" md="2"> 
+                      <v-col class="d-flex pt-1 pb-0 ml-auto" cols="12" md="2">
                         <v-btn class="mx-2" fab dark x-small color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
                             <v-icon dark >
                                 mdi-magnify
                             </v-icon>
-                        </v-btn>      
+                        </v-btn>
                       </v-col>
                   </v-row>
                   <!-- Segunda Fila -->
                   <v-row class="row-2 mb-1" v-if="filtroDestino">
-                      <v-col class="d-flex pt-1 pr-0" cols="12" md="8"> 
+                      <v-col class="d-flex pt-1 pr-0" cols="12" md="8">
                           <v-autocomplete dense outlined
                               clearable
                               :loading="loadingMeta"
@@ -101,7 +101,7 @@
                               :error-messages="form.errors.get('servicio_destino')"
                               @change="selectServicioDestino()"
                               @keyup.enter="getDataCitasAsignadas()"
-                          ></v-autocomplete>           
+                          ></v-autocomplete>
                       </v-col>
                       <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
                           <v-select dense outlined
@@ -115,12 +115,12 @@
                               :disabled="readonly"
                               :error="form.errors.has('turno')"
                               :error-messages="form.errors.get('turno')"
-                          ></v-select> 
+                          ></v-select>
                       </v-col>
                   </v-row>
                   <!-- tercera fila-->
                   <v-row v-if="filtroFecha">
-                    <v-col class="d-flex pt-1 pr-0" cols="12" md="3"> 
+                    <v-col class="d-flex pt-1 pr-0" cols="12" md="3">
                         <v-select dense outlined
                             clearable
                             :items="operadorFiltro"
@@ -132,23 +132,23 @@
                             :disabled="readonly"
                             :error="form.errors.has('operadorFiltro')"
                             :error-messages="form.errors.get('operadorFiltro')"
-                        ></v-select>             
+                        ></v-select>
                     </v-col>
                     <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
-                      <v-text-field dense outlined clearable 
-                        v-model="form.fecha" 
+                      <v-text-field dense outlined clearable
+                        v-model="form.fecha"
                         label="Fecha"
                         :error="form.errors.has('fecha')"
                         @keyup.enter="getDataCitasAsignadas()"
                         type="date">
-                        
+
                       </v-text-field>
                     </v-col>
                     <v-col class="d-flex pb-0 pt-1 pr-0" cols="12" md="4" v-if="form.operadorFiltro == 'entre'">
-                      <v-text-field dense outlined clearable 
-                        v-model="form.fecha_hasta" 
+                      <v-text-field dense outlined clearable
+                        v-model="form.fecha_hasta"
                         label="Hasta"
-                        @keyup.enter="getDataCitasAsignadas()" 
+                        @keyup.enter="getDataCitasAsignadas()"
                         type="date">
                       </v-text-field>
                     </v-col>
@@ -190,7 +190,7 @@
                               {{ item.PacienteNombre }}
                             </td>
                             <td>{{ item.FormaPago?.Descripcion ?? ''}}</td>
-                            <td class="text-truncate"> 
+                            <td class="text-truncate">
                               {{ item.FechaSolicitud ? $moment(item.FechaSolicitud,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
                             </td>
                             <td class="text-truncate">
@@ -231,7 +231,7 @@
                           </tr>
                         </template>
                       </v-data-table>
-                      
+
                   </v-tab-item>
                   <v-tab-item>
                     <v-container class="mt-3">
@@ -244,14 +244,14 @@
                             ></v-text-field>
                         </v-col>
                         <v-col  cols="12" md="4" >
-                          <CBuscadorEmpleado @selected="selected" 
-                                              label="Responsable de Transporte" 
+                          <BuscadorEmpleado @selected="selected"
+                                              label="Responsable de Transporte"
                                               opcional="T"
                                               :empleado="empleadosTransporte" />
                         </v-col>
                         <v-col  cols="12" md="4" >
-                          <CBuscadorEmpleado @selected="selected" 
-                                              label="Responsable de Recepción" 
+                          <BuscadorEmpleado @selected="selected"
+                                              label="Responsable de Recepción"
                                               opcional="R"
                                               :empleado="empleadosRecepcion" />
                         </v-col>
@@ -265,7 +265,7 @@
                     </v-container>
                   </v-tab-item>
               </v-tabs-items>
-             
+
           </v-col>
         </v-row>
       </v-card-text>
@@ -302,8 +302,13 @@
 
 <script>
 import { mapActions } from "vuex";
+import BuscadorEmpleado from "./BuscadorEmpleado.vue";
 
 export default {
+  components:{
+    BuscadorEmpleado
+  },
+
   data() {
     return {
       ApiFilter : { // url de acuerdo al IdMotivo
@@ -325,7 +330,7 @@ export default {
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,   
+      loadingForm: false,
       tab: 0,
       items: [],
       IdServicioArchivo: null,
@@ -345,7 +350,7 @@ export default {
         {value : 'M', text :  'Mañana 7:00-12:59'},
         {value : 'T', text :  'Tarde 13:00-23.59'}
       ],
-      
+
       empleadoArchivo : null,
       empleadoTransportemsg: null,
       empleadoRecepcionmsg: null,
@@ -418,7 +423,7 @@ export default {
       }else{
         opcional == 'T' ? this.form.IdEmpleadoTransporte = null : this.form.IdEmpleadoRecepcion = null
       }
-      
+
     },
 
     async open({ action = "create", item = null}) {
@@ -438,7 +443,7 @@ export default {
       this.empleadosTransporte        = this.meta.empleado
       this.empleadoArchivo            = this.meta.empleado[0].text
       this.form.IdEmpleadoRecepcion   = this.meta.empleado[0].value
-      this.form.IdEmpleadoTransporte  = this.meta.empleado[0].value 
+      this.form.IdEmpleadoTransporte  = this.meta.empleado[0].value
 
       if(action!='create'){
 
@@ -447,7 +452,7 @@ export default {
         this.empleadosTransporte      = item.EmpleadoTransporte
         this.empleadoArchivo          = item.EmpleadoArchivoNombres;
 
-        try{                    
+        try{
           this.loading=true;
           const itemTemp=  JSON.parse(JSON.stringify(item));
           this.form.fill(itemTemp);
@@ -466,11 +471,11 @@ export default {
       this.item = null;
       this.items = [];
       this.dialog = false;
-      
-    }, 
+
+    },
     mounted() {
       this.getMeta();
-    }, 
+    },
 
 
     async onSubmit() {
@@ -486,10 +491,10 @@ export default {
           this.empleadoRecepcionmsg = null
         }
       }
-      
+
       try {
         this.saving = true;
-        this.form.clear(); 
+        this.form.clear();
         if (this.action == "create") {
           // validamos si existe item seleccionados
           const elementosSeleccionados = this.items.filter(item => item.isSelected);
@@ -583,7 +588,7 @@ export default {
         return false
       }
 
-      // verificamos si ya existe el registro 
+      // verificamos si ya existe el registro
       const existe = this.items.findIndex(item => item.IdPaciente === this.transferencia.IdPaciente)
       if(existe >= 0) {
         this.$toast("info", 'Historia ya registrada')
@@ -602,7 +607,7 @@ export default {
       aux.isSelected            = true
       this.items.push(aux);
       this.clearTransferencia()
-      
+
     },
 
     clearTransferencia(){
@@ -620,8 +625,8 @@ export default {
       this.item = null
       this.index = null
       this.dialog = false
-    }, 
-      
+    },
+
     async getMeta() {
       try {
         this.loadingMeta = true;
@@ -661,7 +666,7 @@ export default {
 
           return false
         }
-      
+
         this.loading = true;
         const { data } = await this.form.get(this.ApiFilter[this.form.IdMotivo], {
           params,
@@ -674,7 +679,7 @@ export default {
             this.items[0].isSelected = true
           }
         }
-        
+
         if (this.items.length == 0)this.$toast("info", 'Sin resultados');
         this.tab = 0;
 
@@ -690,12 +695,12 @@ export default {
     mostrarMensaje(item){
       let message = '';
       // devolucion de archivo
-      if(this.form.IdMotivo == '9'){ 
+      if(this.form.IdMotivo == '9'){
         item.UltimoMovimiento.IdServicioDestino == this.IdServicioArchivo  ? message = 'La Hc ya está en el Archivo' : ''
         return message;
       }
       // transferencia entre servicios no hay filtro
-      if(this.form.IdMotivo == '7') return message; 
+      if(this.form.IdMotivo == '7') return message;
 
       if (item.UltimoMovimiento && item.UltimoMovimiento?.IdServicioDestino != this.IdServicioArchivo ) {
         message = `La HC salió el día ${ Moment(item.UltimoMovimiento.FechaMovimiento).format("DD-MM-YYYY")} al  servicio ${item.UltimoMovimiento.destino.Nombre} `;
@@ -708,7 +713,7 @@ export default {
           else if (item.OrdenServicio.IdEstadoFacturacion != 4 && item.MontoPago > 0) message += ' Falta realizar pago';
         }
       }
-      
+
       return message;
     }
   },

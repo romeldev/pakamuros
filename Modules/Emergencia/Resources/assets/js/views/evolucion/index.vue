@@ -30,8 +30,8 @@
                         active-class="primary lighten-4"
                     >
                         <template v-for="estancia in items">
-                            <v-subheader :key="`sh-${estancia.Secuencia}`">{{ estancia.Servicio }}</v-subheader>
-                            <v-divider :key="`divider-${estancia.Secuencia}`" class="ma-0"></v-divider>
+                            <v-subheader :key="`sh-${estancia.IdEstancia}-${estancia.Secuencia}`">{{ estancia.Servicio }}</v-subheader>
+                            <v-divider :key="`divider-${estancia.IdEstancia}-${estancia.Secuencia}`" class="ma-0"></v-divider>
 
                             <template v-for="evolucion in estancia.evoluciones">
                                 <v-card :key="`card-${evolucion.IdEvolucion}`" :loading="navigationLoading && navigationIdEvolucion==evolucion.IdEvolucion" tile flat>
@@ -120,7 +120,7 @@ export default {
     data() {
         return {
             selectedGroups: null,
-
+            // comentario
             btnNav: null,
 
             menus: [
@@ -128,7 +128,7 @@ export default {
                 { title: 'Diagnosticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
                 { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
-                { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
+                { title: 'Indicaciones', name: 'prescripcion', icon: 'mdi-prescription' },
                 { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },  
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
             ],
@@ -138,6 +138,7 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
+        this.addEmerHosp()
         
     },
 
@@ -154,6 +155,9 @@ export default {
 
             navigationLoading: state => state.config.navigationLoading,
             navigationIdEvolucion: state => state.config.navigationIdEvolucion,
+            //emerhospi: state => state.emergencia.atencion.atencion.EmerHosp,
+            estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
+            evolucionesEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Evoluciones
         }),
 
         ...mapGetters({
@@ -161,12 +165,20 @@ export default {
         }),
 
         items() {
+
             return this.estancias.map(estancia => {
+                return {
+                    ...estancia,
+                    evoluciones: this.evoluciones.filter(x => x.SecuenciaEstancia == estancia.Secuencia && x.IdAtencion == estancia.IdAtencion)
+                }
+            })
+
+            /*return this.estancias.map(estancia => {
                 return {
                     ...estancia,
                     evoluciones: this.evoluciones.filter(x => x.SecuenciaEstancia == estancia.Secuencia)
                 }
-            })
+            })*/
         },
 
         hasEvoluciones() {
@@ -220,6 +232,21 @@ export default {
                 }
             }
             this.$router.replace(config)
+        },
+
+        addEmerHosp(){
+            if(this.estanciasEmerH){
+                this.estancias.push(...this.estanciasEmerH.filter(
+                    (item) => !this.estancias.includes(item)
+                ))
+                this.estancias.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
+            } 
+            if(this.evolucionesEmerH){
+                this.evoluciones.push(...this.evolucionesEmerH.filter(
+                    (item) => !this.evoluciones.includes(item)
+                ))
+                this.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion);
+            } 
         }
     }
 }

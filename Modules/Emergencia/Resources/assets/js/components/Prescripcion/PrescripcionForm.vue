@@ -33,6 +33,7 @@
                         <v-list-item-title>
                             {{`${item.Codigo} - ${item.Fecha}` }}
                             <v-badge
+                                class="mr-3"
                                 overlap
                                 color="green"
                                 :content="item.Count.Medicamento"
@@ -42,16 +43,26 @@
                             <v-chip
                                 v-if="item.RecetaInterna"
                                 x-small
-                                class="m-0 ml-3"
+                                class="m-0"
                                 color="orange"
                                 outlined
                                 >
-                                Interna
+                                Rápida
                             </v-chip>
                         </v-list-item-title>
                     </v-list-item>
                 </v-list>
             </v-menu>
+            <v-btn
+                v-if="IdEvolucion"
+                @click="printPrescripcion()"
+                title="Imprimir prescripcion"
+                class="info ml-2"
+                x-small
+            >
+                <v-icon left>mdi-file-eye-outline</v-icon>
+                Pescripción
+            </v-btn>
         </v-card-subtitle>
         <v-card-text>
             <v-row>
@@ -118,7 +129,7 @@ export default {
     data() {
         return {
             icon: 'mdi-prescription',
-            title: 'PRESCRIPCION',
+            title: 'INDICACIONES',
             saving: false,
             form: new Form({
                 IdEvolucion: null,
@@ -207,6 +218,10 @@ export default {
 
         handleBlur() {
             this.isTextareaActive = false
+        },
+
+        printPrescripcion(tipo='evolucion') {
+            window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporte-prescripcion`, '_blank')
         },
     }
 }

@@ -16,7 +16,7 @@
                 ref="buscadorCodigo"
             ></v-autocomplete>
 
-            <v-data-table dense
+            <v-data-table dense class="data-table"
                 :headers="headers"
                 :items="form.ServiciosSis"
                 disable-filtering
@@ -96,6 +96,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .data-table >>> thead th {
+        background: #124A71 !important;
+    }
 </style>

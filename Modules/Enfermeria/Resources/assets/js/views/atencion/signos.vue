@@ -22,7 +22,7 @@
             <v-btn v-if="_estancias.length < 2"
                 
                 large depressed class="ml-5" 
-                @click="goGraficaSV(_estancias[0]?.IdEstancia)">
+                @click="goGraficaSV(_estancias[0])">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
                 <span class="hidden-sm-and-down">Gráfica</span>
             </v-btn>
@@ -40,7 +40,7 @@
                 <v-list-item
                     v-for="(estancia, index) in _estancias"
                     :key="index"
-                    @click="goGraficaSV(estancia.IdEstancia)"
+                    @click="goGraficaSV(estancia)"
                 >
                     <v-list-item-title>
                         {{ estancia.Servicio }}
@@ -86,7 +86,7 @@ export default {
     },
 
     mounted(){
-        this.estanciasX = this.estancias
+        this.estanciasX = this.estancias       
     },
 
     computed: {
@@ -94,16 +94,22 @@ export default {
             atencion: (state) => state.enfermeria.atencion.atencion,
             estancia: (state) => state.enfermeria.atencion.atencion?.EstanciaActual || {},
             estancias: (state) => state.enfermeria.atencion.atencion.Estancias,
+            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
         }),
 
         _estancias(){
+            if(this.emerHosp){
+                this.estanciasX.push(...this.emerHosp.Estancias.filter( item => !this.estanciasX.includes(item)))
+                this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
+            } 
             return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)
         }
     },
 
     methods: {
-        goGraficaSV(IdEstancia) {
-            const path = `/enfermeria/grafica-sv?IdAtencion=${this.atencion.IdAtencion}&IdEstancia=${IdEstancia ?? 0}`
+        goGraficaSV(estancia) {
+            let IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion
+            const path = `/enfermeria/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
             window.open(path, '_blank')
         },
 

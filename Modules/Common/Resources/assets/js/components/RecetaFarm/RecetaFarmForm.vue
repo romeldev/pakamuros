@@ -8,6 +8,7 @@
                 <BuscadorServMed class="ml-3"
                     :TienePaquetes="true"
                     :IdFarmacia="IdFarmacia"
+                    :IdServicio="IdServicio"
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
@@ -20,6 +21,7 @@
                     ref="SelectorPaqueteFarmacia"
                     :IdPuntoCarga="5"
                     :IdFarmacia="8"
+                    :IdServicio="IdServicio"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     :diagnosticos="diagnosticos"
                     @click:select="handleSelectPack"
@@ -29,7 +31,8 @@
                     dense hide-details="auto"
                     class="mt-2 ml-4"
                     v-model="form.RecetaInterna"
-                    label="Receta Interna"
+                    label="Receta Rápida"
+                    :disabled="readonly"
                 ></v-switch>
                 
                 <v-spacer></v-spacer>
@@ -326,6 +329,7 @@ export default {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdFarmacia: { type: Number },
+        IdServicio: { type: Number },
     },
 
     data() {
@@ -525,7 +529,7 @@ export default {
                         1,
                         IdDiagnostico,
                         item.StockGeneral > 0,
-                        7, // cada 24 horas
+                        this.form.RecetaInterna ? 8 : 7, // cada 24 horas
                         item.TipoProducto
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)

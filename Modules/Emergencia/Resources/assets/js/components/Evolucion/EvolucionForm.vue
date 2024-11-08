@@ -38,7 +38,7 @@
         </v-row>
 
         <!-- Subjetivo -->
-        <v-row class="m-2" v-if="esEvolucionCero==false">
+        <v-row class="m-2" v-if="esEvolucionCero==false || esHospi">
             <v-col cols="12">
                 <v-textarea dense rows="2" outlined
                     v-model="form.Subjetivo"
@@ -50,7 +50,7 @@
         </v-row>
 
         <!-- ANAMNESIS -->
-        <div v-if="esEvolucionCero">
+        <div v-if="esEvolucionCero && !esHospi">
             <v-divider class="my-0"></v-divider>
             <v-card-subtitle>
                 <v-icon left>mdi-clipboard-edit-outline</v-icon>
@@ -139,7 +139,7 @@
         </v-row>
 
 
-        <div v-if="esEvolucionCero==false">
+        <div v-if="esEvolucionCero==false || esHospi">
             <v-divider class="mb-0"></v-divider>
             <v-row class="mx-2 mt-3">
                 <!-- Apreciacion -->

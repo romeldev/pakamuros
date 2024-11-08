@@ -45,19 +45,19 @@
                                         <b>CITA</b>
                                         <div>
                                             <!-- Botón que muestra el valor de Cuenta -->
-                                            
+
                                             <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 CUENTA:
                                                 <span  >{{ form.IdCuenta }}</span>
-                                            </v-btn> 
-                                               
-                                  
-                                           
+                                            </v-btn>
+
+
+
                                             <!-- Botón que muestra el valor de Orden de pago -->
                                             <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
                                                 O.P:
                                                 <span>{{ form.IdOrdenPago }}</span>
-                                              
+
                                             </v-btn>
                                         </div>
                                     </v-card-subtitle>
@@ -210,7 +210,7 @@
                                         <b>FINANCIAMIENTO</b>
 
                                         <v-spacer></v-spacer>
-                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" 
+                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px"
                                             ref="ConsultaFiliacion"
                                             @click:accept="handleConsultaFiliacion"
                                             show-open-btn
@@ -306,7 +306,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroExpediente')"
                                                     :error-messages="form.errors.get('NroExpediente')"
-                                               
+
                                                     ></v-text-field>
                                             </v-col-->
                                         </v-row>
@@ -421,7 +421,7 @@
                                         <v-row class="align-center">
                                             <v-col md="6">
                                                 <v-radio-group class="mt-2 custom-label"
-                                                    outlined 
+                                                    outlined
                                                     hide-details="auto"
                                                     v-model="form.IntraExtraMural"
                                                     column
@@ -437,13 +437,13 @@
                                                         value="E"
                                                     ></v-radio>
                                                 </v-radio-group>
-                                            
+
                                             </v-col>
                                             <v-col md="4">
                                                 <v-checkbox dense
                                                     v-if="form.IntraExtraMural == 'I'"
                                                     class="custom-label"
-                                                    outlined 
+                                                    outlined
                                                     hide-details="auto"
                                                     v-model="form.Interconsulta"
                                                     label="Interconsulta"
@@ -965,7 +965,7 @@ export default {
 
     methods: {
 
-        async handleBeforeUnload(event) {           
+        async handleBeforeUnload(event) {
             if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
             Echo.leave("cita");
             Echo.leave("cupo");
@@ -974,7 +974,7 @@ export default {
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
-        
+
         async ocuparLiberarCupo(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{
@@ -985,7 +985,7 @@ export default {
                 this.$toast('error', 'Ocurrió un error al eliminar cupo')
             }
         },
-        
+
         openBuscarReferencia() {
             const payload = {
                 IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
@@ -1101,7 +1101,7 @@ export default {
             this.getHistorial(this.form.Paciente.IdPaciente)
         },
 
-        async open({action, item=null}) {            
+        async open({action, item=null}) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -1151,7 +1151,7 @@ export default {
         },
         async close() {
             //elimino el cupo creado y lanzo websocket
-            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {
                 await this.ocuparLiberarCupo(this.itemAux,'cerrar')
             }
             this.form.clear()
@@ -1233,7 +1233,7 @@ export default {
         },
 
         async getMeta() {
-            try {                
+            try {
                 this.loadingMeta = true
                 const params = {
                     service: 'getMetaAdmisionForm',
@@ -1433,6 +1433,7 @@ export default {
         OrdenExterna(){
             if(this.form.OrdenExterna) this.form.IdRecetaV = ''
         }
+        // comentario prueba
     }
 }
 </script>

@@ -1,7 +1,7 @@
 @php
-    $atencion = $balanceHidrico->Atencion;
+    $atencion = $bHidrico->Atencion;
     $filiacion = $atencion->DatosAdicionales->SisFiliacion;
-    $edad = $balanceHidrico->FechaApertura->diffInYears($atencion->Paciente->FechaNacimiento);
+    $edad = $bHidrico->FechaApertura->diffInYears($atencion->Paciente->FechaNacimiento);
 @endphp
 <thead>
     <!--tr>
@@ -47,10 +47,10 @@
 </tr>
 
 <tr>
-    <td class="border-bottom" colspan="3">&nbsp;</td>
-    <td class="border-bottom" colspan="1">{{ $balanceHidrico->Estancia->Servicio->Especialidad->Piso}}</td>
-    <td class="border-bottom">{{ $balanceHidrico->Estancia->Servicio->Nombre}}</td>
-    <td class="border-bottom" colspan="2">{{ $balanceHidrico->Estancia->Cama->Codigo}}</td>
+    <td class="border-bottom" colspan="3">{{ $bHidrico->Estancia->Servicio->Especialidad->Ups->Denominacion }}</td>
+    <td class="border-bottom" colspan="1">{{ $bHidrico->Estancia->Servicio->Especialidad->Piso}}</td>
+    <td class="border-bottom">{{ $bHidrico->Estancia->Servicio->Nombre}}</td>
+    <td class="border-bottom" colspan="2">{{ $bHidrico->Estancia->Cama->Codigo}}</td>
     <td class="border-bottom" colspan="4">{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
     <td class="border-bottom" >{{ $filiacion->CodigoAsegurado }}</td>
 </tr>
@@ -62,7 +62,7 @@
 </tr-->
 
 <tr>
-    <td class="text-left border-bottom" colspan="4">Fecha: {{ $balanceHidrico->FechaApertura->format('d/m/Y') }}</td>
-    <td class="text-left border-bottom" colspan="1">Peso: {{ $balanceHidrico->Peso }}</td>
-    <td class="text-left border-bottom" colspan="7">SUPERFICIE CORPORAL(PACIENTE PEDIÁTRICO): {{ $balanceHidrico->Sc }}</td>
+    <td class="text-left border-bottom" colspan="4">Fecha: {{ $bHidrico->FechaApertura->format('d/m/Y') }}</td>
+    <td class="text-left border-bottom" colspan="1">Peso: {{ $bHidrico->Peso }}</td>
+    <td class="text-left border-bottom" colspan="7">SUPERFICIE CORPORAL(PACIENTE PEDIÁTRICO): {{ $bHidrico->Sc }}</td>
 </tr>

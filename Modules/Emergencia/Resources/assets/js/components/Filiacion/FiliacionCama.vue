@@ -11,8 +11,20 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Especialidad</th>
-                        <td>{{ cama.EspecialidadActual }}</td>
+                        <th width="100">Servicio<!--Especialidad--></th>
+                        <td>{{ estanciaActual.Especialidad }}</td>
+                    </tr>
+                    <tr>
+                        <th width="100">Consultorio / Ambiente</th>
+                        <td>{{ estanciaActual.Servicio }}</td>
+                    </tr>
+                    <tr>
+                        <th>Estancia Hospitalaria</th>
+                        <td>{{ timeEstancia }}</td>
+                    </tr>
+                    <tr>
+                        <th>Estancia en Consultorio</th>
+                        <td>{{ timeServicio }}</td>
                     </tr>
                     <tr>
                         <th>Cama</th>
@@ -40,16 +52,105 @@
 <script>
 export default {
     props: {
-        cama: {
-            type: Object,
-        },
+        //cama: { type: Object},
+        atencion: { type: Object },
+        estanciaActual: { type: Object},
     },
 
     data() {
         return {
-            title: 'III.- INFORMACIÓN - CAMA',
+            title: 'III.- INFORMACIÓN - ACTUAL', //CAMA
+            timeEstancia: '',
+            timeServicio: '',
+            intervalId: null,
         }
     },
+
+    mounted(){        
+        this.actualizarTiempos()
+        this.intervalId = setInterval(this.actualizarTiempos, 1000)
+    },
+
+    beforeDestroy() {
+        clearInterval(this.intervalId);
+    },
+
+    computed:{
+
+        cama(){
+            return this.estanciaActual.Cama
+        },
+
+        emerHosp(){
+            return this.atencion.EmerHosp
+        },
+
+        exisEmerHosp(){
+            return this.atencion.EmerHosp != null
+        }
+
+    },
+
+    methods: {
+        updateCountdown(fecha, hosp=false) {
+
+            let fechaHoraEgreso = this.atencion?.FechaHoraEgreso;
+            let fechaEgreso = fechaHoraEgreso ? this.$moment(fechaHoraEgreso) :  this.$moment()
+            
+            let diff = fechaEgreso.diff(this.$moment(fecha))
+            let diff2 = 0
+
+            if(hosp){              
+                fechaHoraEgreso = this.emerHosp.Atencion?.FechaHoraEgreso;
+                fechaEgreso = fechaHoraEgreso ? this.$moment(fechaHoraEgreso) :  this.$moment()
+                diff2 = fechaEgreso.diff(this.$moment(this.emerHosp.Atencion.FechaHoraIngreso));
+            }
+
+            diff = diff + diff2
+
+            let countdown = ''
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            if(days == 0){
+                if(hours == 0){
+                    if(minutes == 0){
+                        countdown = `${seconds} segundos`;
+                    }else {
+                        countdown = `${minutes} minutos`;
+                    }
+                }else {
+                    countdown = `${hours} horas`;
+                }
+            }else {
+                countdown = `${days} dias`;
+            }
+
+            return countdown
+            // this.countdown = `${days}d ${hours}h ${minutes}m ${seconds}s`
+        },
+
+        /*getTime(fecha2){
+            let fecha = this.$moment(fecha2);
+            //let ahora = this.$moment();
+            let fechaEgreso = this.atencion.FechaHoraEgreso ? this.$moment(this.atencion.FechaHoraEgreso) :  this.$moment()
+
+            let diferencia = this.$moment.duration(fechaEgreso.diff(fecha));
+
+            let dias = Math.floor(diferencia.asDays());
+            let horas = diferencia.hours();
+            let minutos = diferencia.minutes();
+
+            return  `${dias} días, ${horas} horas, ${minutos} minutos`;
+        },*/
+
+        actualizarTiempos() {
+            this.timeEstancia = this.updateCountdown(this.atencion.FechaHoraIngreso, this.exisEmerHosp)
+            this.timeServicio = this.updateCountdown(this.estanciaActual.FechaHoraOcupacion)
+        },
+    }
 }
 </script>
 

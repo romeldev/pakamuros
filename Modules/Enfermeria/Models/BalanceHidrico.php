@@ -70,6 +70,11 @@ class BalanceHidrico extends ModelBase {
         return $this->hasMany(BhDetalle::class, 'IdBalanceHidrico','IdBalanceHidrico');
     }
 
+    public static function calcularSc($peso){
+
+        return round((($peso * 4) + 7)/($peso + 90),2);
+    }
+
     public function getParametroSumAttribute()
     {
         return  BhDetalle::where('IdBalanceHidrico', $this->IdBalanceHidrico)
@@ -81,13 +86,14 @@ class BalanceHidrico extends ModelBase {
     public function saveData($request)
     {   
         $this->IdAtencion = $request->IdAtencion;
+        $this->Peso = $request->Peso;
         if(!$this->IdBalanceHidrico){
             $this->IdUsuarioApertura = userId();
             $this->FechaApertura = now();
             $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
+            
+            if($this->Atencion->Paciente->EsPediatrico) $this->Sc = self::calcularSc($this->Peso);
         }
-        $this->Peso = $request->Peso;
-        $this->Sc = $request->Sc;
         $this->save();
         return $this;
     }

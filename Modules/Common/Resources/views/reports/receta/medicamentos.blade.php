@@ -36,7 +36,7 @@
         $servicio = $receta->Servicio;
     }
 
-    if($atencion->IdTipoServicio == 2){ // emergencia
+    if(in_array($atencion->IdTipoServicio,[2,3])){ // emergencia y hospi
         $servicio = $receta->Evolucion->Servicio;
     }
     $logoHospital = logoHospital('base64');
@@ -185,8 +185,8 @@
                     <div class="row d-flex align-items-center">
                         <div class="col-xs-4" >
                             @if ($logoHospital)
-                                <img src="{{ $logoHospital }}" alt="Logo" height="40px" style="margin-top: -10px;">
-                            @endif
+                            <img src="{{ $logoHospital }}" alt="Logo" height="40px" style="margin-top: -10px;">
+                        @endif
                         </div>
                         <div class="col-xs-8 d-flex flex-column justify-content-center" style="font-size: 9px; text-align: right;">
                             <strong class="title " >{{ $headerPage->nombre_establecimiento }}</strong> <br>
@@ -212,33 +212,39 @@
                             <b>Paciente:</b> {{$paciente->ApellidosNombres }}
                         </div>
                     </div>
-
-                    <div class="row mt-20">
-                        <div class="col-xs-12">
-                            <span class="text-bold">Medicamentos: </span>
-                            <ol style="padding-left: 14px;">
-                                @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
-                                    <li>{{ $detalle->Indicacion }}</li>
-                                @endforeach
-                            </ol>
+                    @if ($receta->RecetaInterna)
+                        <br><br>
+                        <div class="col-xs-12 text-bold text-center">
+                            RECETA RÁPIDA
                         </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-xs-12 text-center text-bold" style="margin-top: 50px">
-                            <span class="firma">
-                                {{ $receta->Medico->Empleado->ApellidosNombres }}
-                            </span>
-                            <br>
-                            N° Colegiatura: {{ $receta->Medico->Colegiatura }}
+                    @else
+                        <div class="row mt-20">
+                            <div class="col-xs-12">
+                                <span class="text-bold">Medicamentos: </span>
+                                <ol style="padding-left: 14px;">
+                                    @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
+                                        <li>{{ $detalle->Indicacion }}</li>
+                                    @endforeach
+                                </ol>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="row mt-20">
-                        <div class="col-xs-6">Fecha indicada: {{$receta->FechaReceta->format('d/m/Y')}}</div>
-                        <div class="col-xs-6 text-right">Valida Hasta: {{$receta->fechaVigencia->format('d/m/Y')}}</div>
-                    </div>
-                </div>
+                        <div class="row">
+                            <div class="col-xs-12 text-center text-bold" style="margin-top: 50px">
+                                <span class="firma">
+                                    {{ $receta->Medico->Empleado->ApellidosNombres }}
+                                </span>
+                                <br>
+                                N° Colegiatura: {{ $receta->Medico->Colegiatura }}
+                            </div>
+                        </div>
+
+                        <div class="row mt-20">
+                            <div class="col-xs-6">Fecha indicada: {{$receta->FechaReceta->format('d/m/Y')}}</div>
+                            <div class="col-xs-6 text-right">Valida Hasta: {{$receta->fechaVigencia->format('d/m/Y')}}</div>
+                        </div>
+                    @endif
+                </div>       
             </div>
         </div>
     </div>

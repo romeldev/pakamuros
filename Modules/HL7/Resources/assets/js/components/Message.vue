@@ -25,7 +25,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer />
-            <v-btn text color="primary" @click="submit">
+            <v-btn text color="primary" @click="submit" :loading="busy">
                 Send <v-icon right>mdi-send</v-icon>
             </v-btn>
         </v-card-actions>
@@ -40,6 +40,9 @@ export default {
         value: { type: Object, default: null },
         // msg: { type: String, default: null }
     },
+    data: () => ({
+        busy: false,
+    }),
     computed: {
         rows() {
             return this.value?.Message ? this.value.Message.split('\r').length + 3 : 3
@@ -54,10 +57,13 @@ export default {
     methods: {
         async submit() {
             try {
+                this.busy = true;
                 let { data } = await axios.post('/hl7/send', this.value);
                 this.value.MessageResponse = data.MessageResponse;
             } catch (error) {
                 this.$toast2('error', error)
+            } finally {
+                this.busy = false;
             }
         }
     }

@@ -27,12 +27,6 @@
                         }"
                     ></v-autocomplete>
                 </v-col>
-                <!-- Fecha -->
-                <v-col cols="12" sm="6" md="2">
-                    <v-text-field dense clearable outlined type="date" label="Fecha" v-model="form.Fecha"
-                        hide-details="auto" :error="form.errors.has('Fecha')" :error-messages="form.errors.get('Fecha')"
-                        @change="getData()"></v-text-field>
-                </v-col>
 
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
@@ -41,9 +35,16 @@
                         :error-messages="form.errors.get('IdServicio')" @change="getData()"></v-select>
                 </v-col>
 
+                   <!-- Fecha -->
+                   <v-col cols="12" sm="6" md="2">
+                    <v-text-field dense clearable outlined type="date" label="Fecha" v-model="form.Fecha"
+                        hide-details="auto" :error="form.errors.has('Fecha')" :error-messages="form.errors.get('Fecha')"
+                        @change="getData()"></v-text-field>
+                </v-col>
+
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="12" sm="6" md="3">
-                    <v-text-field dense outlined type="search" placeholder="Buscar filtro" v-model="form.BuscarTexto"
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro" v-model="form.BuscarTexto"
                         hide-details="auto" :error="form.errors.has('BuscarTexto')"
                         :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
                         <template #prepend>
@@ -54,6 +55,19 @@
                             </div>
                         </template>
                     </v-text-field>
+                </v-col>
+                <v-col cols="12" sm="6" md="4">
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="SOLO SIN ALTA"
+                        v-model="form.SoloSinEgreso"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloSinEgreso')"
+                        :error-messages="form.errors.get('SoloSinEgreso')"
+                        @change="getData()"
+                    ></v-switch>
                 </v-col>
             </v-row>
 
@@ -173,11 +187,13 @@ export default {
             apiResource: '/enfermeria/atenciones',
 
             form: new Form({
-                Fecha: this.$moment().format('YYYY-MM-DD'),
-                // Fecha: null,
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+                Fecha: null,
                 BuscarPor: 'NroCuenta',
+                SoloSinEgreso: '1',
                 BuscarTexto: null,
                 IdServicio: null,
+                SoloSinEgreso: '1',
                 page: 1,
             }),
 
@@ -265,6 +281,7 @@ export default {
                     itemsPerPage: this.itemsPerPage,
                 }
                 const { data } = await this.form.get(this.apiResource, { params })
+                console.log("hola mundo")
                 this.items = data.data
                 this.pageCount = data.meta.last_page
             } catch (error) {

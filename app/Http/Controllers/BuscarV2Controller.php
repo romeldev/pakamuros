@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CatalagoMedicamentoRequest;
 use App\Http\Resources\Buscar\CatalogoServicioResource;
 use App\Http\Resources\Buscar\CatalogoMedicamentoResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteMedicamentoResource;
@@ -24,6 +25,7 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Modules\Common\Models\Consultorio;
 use Modules\Facturacion\Models\FuenteFinanciamiento;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\SIS\Models\InstitucionEducativa;
@@ -89,19 +91,23 @@ class BuscarV2Controller extends Controller
         return EmpleadoMedicoResource::collection($data);
     }
 
-    public function catalogoMedicamentos(Request $request)
+    public function catalogoMedicamentos(CatalagoMedicamentoRequest $request)
     {
-        $validator = Validator::make($request->all(), [
+        /*$validator = Validator::make($request->all(), [
             // 'search' => 'required|min:3',
             'IdPuntoCarga' => 'required|integer',
-            'IdFarmacia' => 'required|integer',
+            //'IdFarmacia' => 'required|integer',
             'IdTipoFinanciamiento' => 'required|integer',
+            'IdServicio' => 'required|integer',
         ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-        $IdFarmacia = $request->IdFarmacia;
+        if ($validator->fails()) return response()->json($validator->errors(), 422);*/
+        $farmaciasConsultorio = Consultorio::find($request->IdServicio)->Farmacias;
+        $request['IdsFarmacia'] = $farmaciasConsultorio->pluck('idAlmacen'); // add stock farmacias en resource
+        $IdFarmacia = $request->IdFarmacia; // no se esta usando
         $SaldoComparador = $request->hideStockZero === 'true' ? '>' : '>=';
 
+        // add check con stock
+        if($request->stockGeneral ==='true') $SaldoComparador = '>';
         // $IdFarmacias = [6, 8, 116, 155, 211];
         $IdFarmacias = Almacen::where('idTipoLocales', 'F')->get()->pluck('idAlmacen')->toArray();
 
@@ -159,15 +165,16 @@ class BuscarV2Controller extends Controller
         return CatalogoMedicamentoResource::collection($data);
     }
 
-    public function catalogoPaquetesMedicamentos(Request $request)
+    public function catalogoPaquetesMedicamentos(CatalagoMedicamentoRequest $request)
     {
-        $validator = Validator::make($request->all(), [
+        /*$validator = Validator::make($request->all(), [
             'IdPuntoCarga' => 'required|integer',
             'IdFarmacia' => 'required|integer',
             'IdTipoFinanciamiento' => 'required|integer',
         ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
+        if ($validator->fails()) return response()->json($validator->errors(), 422);*/
+        $farmaciasConsultorio = Consultorio::find($request->IdServicio)->Farmacias;
+        $request['IdsFarmacia'] = $farmaciasConsultorio->pluck('idAlmacen');
         $IdFarmacia = $request->IdFarmacia;
 
         $data = CatalogoPaqueteFarm::query()

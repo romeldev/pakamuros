@@ -3,39 +3,6 @@
         <v-card-title>
             <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS" @click:search="getData()" filter enableDownload>
                 <template #body.append>
-                    <!-- <v-col md="2">
-                        <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
-                        </PacienteField>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
-                            @change="getData()" @keydown.enter="getData()"></v-text-field>
-                    </v-col> -->
-
-                    <!-- <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.medicoId" label="MEDICO" outlined :items="medicos"
-                            item-value="IdMedico" clearable @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.especialidadId" label="ESPECIALIDAD" outlined
-                            :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
-                    </v-col> -->
-                    <!-- <v-col cols="12" md="2">
-                        <v-autocomplete :items="_servicios" outlined multiple chips dense hide-details clearable
-                            label="SERVICIOS" v-model="serviciosSelected" @change="getData()" @keydown.enter="getData()">
-                            <template v-slot:selection="{ item, index }">
-                                <v-chip v-if="index === 0">
-                                    <span>{{ item.text }}</span>
-                                </v-chip>
-                                <span v-if="index === 1" class="grey--text text-caption">
-                                    (+{{ serviciosSelected.length - 1 }} otros)
-                                </span>
-                            </template>
-</v-autocomplete>
-</v-col> -->
-                    <!-- <div class="col-md-3 col-lg-3"> -->
                     <v-col cols="12" md="4">
                         <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
                             v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
@@ -56,15 +23,21 @@
                     <v-col cols="12" md="2" >
                         <v-autocomplete outlined dense :items="especialidades" label="Servicios"
                             v-model="form.especialidadId" hide-details="auto" clearable
-                            :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"
+                            :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"   @keydown.enter="getData()"
                             :error-message="form.errors.get('IdEspecialidad')"  @keypress="onlyLetters"></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
                             item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.medicoId"
-                            hide-details="auto" clearable :error="form.errors.has('IdMedico')"
+                            hide-details="auto" clearable :error="form.errors.has('IdMedico')" @keydown.enter="getData()"
                             :error-message="form.errors.get('IdMedico')" @change="changeMedico()" @keypress="onlyLetters">
                         </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="4">
+                        <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
+                            item-text="Nombre" label="Consultorios" v-model="form.serviciosId" hide-details="auto"
+                            :error="form.errors.has('IdServicio')" clearable  @keydown.enter="getData()"
+                            :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="4">
                         <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
@@ -91,49 +64,12 @@
                     </v-col>
                     <!-- <v-spacer></v-spacer> -->
                 </template>
-                <!-- <template #footer.append>
-                    <v-row class="mt-2" dense>
-                        <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit">
-                            <v-icon left>
-                                mdi-file-document </v-icon>Exportar PDF</v-btn>
-                        <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" :loading="loading_submit">
-                            <v-icon
-                                left>
-                                mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
-                        <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit">
-                            <v-icon
-                                left>
-                                mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
-                        <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"
-                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel 
-                            </v-icon>Exportar Excel (TEC.
-                            ENFERMERIA)
-                        </v-btn>
-               <v-btn color="primary" @click.prevent="clickDownload('excel-callcenter')"
-                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel (CALL
-                            CENTER)</v-btn>
-                        <v-btn color="primary" class="ml-2" title="Información respecto a formato CALL CENTER"
-                            @click.stop="dialogInformationCallCenter = true">
-                            <v-icon>mdi-information</v-icon>
-                        </v-btn> 
-                    </v-row>
-                </template> -->
                 <template #footer.append>
                     <div class="d-flex">
                         <v-btn color="error" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit"
                             class="mr-2">
                             <v-icon left>
                                 mdi-file-document </v-icon>Exportar PDF</v-btn>
-                         <!-- <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" dark small  :loading="loading_submit"
-                            class="mr-2">
-                            <v-icon left>
-                                mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
-                    <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"
-                            class="mr-2">
-                            <v-icon left>
-                                mdi-microsoft-excel </v-icon>Exportar Excel</v-btn> -->
-
-
                                 <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
                     :loading="loading_submit"   class="mr-2">
                     <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
@@ -621,7 +557,7 @@ export default {
         //         .get(`${url}${this.getQueryParameters()}`)
         //         .then(({ data }) => {
         //             this.records = data.data;
-        //             this.totalItems = data.total;        
+        //             this.totalItems = data.total;
         //             this.pageCount = data.last_page;
         //         }).catch((error) => {
         //             this.$store.dispatch('SHOW_ERROR', error)

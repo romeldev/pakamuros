@@ -12,6 +12,15 @@
                     >
                     {{ balance.FechaApertura}}
                 </v-chip>
+                <v-chip
+                    v-if="paciente.EsPediatrico || paciente.EsAdulto"
+                    class="ma-2"
+                    small
+                    color="cyan"
+                    text-color="white"
+                    >
+                    {{ paciente.EsPediatrico ? 'Paciente Pediátrico' : 'Paciente Adulto' }}
+                </v-chip>
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -21,7 +30,7 @@
                 <v-row>
                     <v-col cols="6" class="pb-0">
                         <label><strong>Paciente:</strong></label>
-                        {{ Atencion.Paciente.ApellidosNombres }}
+                        {{ paciente.ApellidosNombres }}
                         
                     </v-col>
                     <v-col cols="6" class="pb-1">
@@ -40,11 +49,11 @@
                         ></v-text-field>
                         <error-message class="ml-2" :message="this.form.errors.get('message')"></error-message>
                     </v-col>
-                    <v-col cols="5" class="pt-0">
+                    <v-col cols="4" class="pt-0" v-if="paciente.EsPediatrico" >
                         <v-text-field dense outlined
                             type="number"
                             label="Superficie Corporal"
-                            :readonly="!!balance?.IdBalanceHidrico"
+                            :readonly="true"
                             v-model="form.Sc"
                             hide-details="auto"
                             :error="form.errors.has('Sc')"
@@ -52,9 +61,8 @@
                         ></v-text-field>
                     </v-col>
                     
-                    <v-col cols="2" class="pt-0">
+                    <v-col cols="3" class="pt-0">
                         <v-btn
-                            small
                             color="primary"
                             @click="aperturarBalance()"
                             :loading="saving"
@@ -77,8 +85,9 @@
                                 @historial="$refs.historial.open($event)"
                                 @update:detalle="updateDetalle"
                                 :detalle="detalleIngreso"
-                                :IdAtencion="IdAtencion" 
+                                :atencion="Atencion" 
                                 :balance="balance" 
+                                :turnos="meta.Turnos"
                                 :action="action"/>
                         </v-tab-item>
                         <v-tab-item class="mt-3">
@@ -87,21 +96,16 @@
                                 @historial="$refs.historial.open($event)"
                                 @update:detalle="updateDetalle"
                                 :detalle="detalleEgreso"
-                                :IdAtencion="IdAtencion"
+                                :atencion="Atencion"
                                 :balance="balance"
+                                :turnos="meta.Turnos"
                                 :action="action" />
                         </v-tab-item>
                     </v-tabs-items>
                     <v-col class="text-center" v-if="info">
-                        <strong>Balance: </strong> {{ (totalI - totalE).toFixed(2) }}
+                        <strong>Balance: </strong> <span v-if="totalBalance >= 0">+</span>{{ totalBalance }}
                     </v-col>
-                </template>
-                <!--v-col cols="12" class="py-0" v-if="this.form.errors.has('message')">
-                    <v-alert text color="warning" class="mb-0 p-1">
-                        {{ this.form.errors.get('message') }}
-                    </v-alert>
-                </v-col-->
-                
+                </template>                
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
@@ -165,8 +169,9 @@ export default {
             }),
 
             meta:{
-                ParametrosIngreso: [],
-                ParametrosEgreso: []
+                //ParametrosIngreso: [],
+                //ParametrosEgreso: [],
+                Turnos: [],
             },
             tab: 0,
             info: false
@@ -188,11 +193,22 @@ export default {
             return this.detalleEgreso.reduce((acc, item) => {
                 return acc + parseFloat(item.Total);
                 }, 0);
-        }
+        },
+
+        totalBalance(){
+            return (this.totalI - this.totalE).toFixed(2)
+        },
+        
+        paciente(){
+            return this.Atencion.Paciente
+        },
+
     },
 
     methods: {
         async open({action, item=null}){
+
+            if(!this.loadedMeta) this.getMeta()
             this.form.reset()
             this.info = false
             this.$set(this, 'detalleIngreso', [])
@@ -203,6 +219,7 @@ export default {
 
             if(action != 'create'){
                 this.form.fill(item)
+  
                 await this.getData()
             }
             this.info = true
@@ -215,7 +232,7 @@ export default {
 
         async getMeta() {
             try {
-                this.loading = true
+                this.loadingMeta = true;
                 const params = {
                     service: 'getMetaBalanceHidrico', 
                 }
@@ -225,7 +242,7 @@ export default {
                 console.error(error.message)
                 this.$toast('error', error.message)
             } finally {
-                this.loading = false
+                this.loadingMeta = false;
             }
         },
 
@@ -236,7 +253,7 @@ export default {
                 const params = {
                     IdBalanceHidrico: this.balance.IdBalanceHidrico, 
                 }
-                const {data} = await this.form.get('/enfermeria/balance-hidrico/detalle', {params})
+                const {data} = await this.form.get('/enfermeria/bHDetalle', {params})
                 this.detalleIngreso = data.Ingreso
                 this.detalleEgreso  = data.Egreso
 
@@ -263,7 +280,7 @@ export default {
                 this.form.clear()
 
                 if (this.action == 'delete') {
-                    const {data} = await this.form.delete(`/enfermeria/balance-hidrico/${this.balance.IdBalanceHidrico}`)
+                    const {data} = await this.form.delete(`/enfermeria/bHidrico/${this.balance.IdBalanceHidrico}`)
                     this.$toast("info", "Balance eliminado");
                     this.$emit("submited", {
                         action: this.action,
@@ -286,8 +303,10 @@ export default {
             try {
                 this.saving = true
                 this.form.IdAtencion = this.IdAtencion
-                const { data } = await this.form.post("/enfermeria/balance-hidrico",)
+                const { data } = await this.form.post("/enfermeria/bHidrico")              
                 this.balance = data.data
+                this.form.Sc = data.data.Sc//?.toFixed(2)
+                
                 this.$emit("submited", {
                     action: 'create',
                     item: data.data,
@@ -321,7 +340,7 @@ export default {
             try {
                 this.saving = true
                 this.form.IdBalanceHidrico = this.balance.IdBalanceHidrico
-                const { data } = await this.form.post("/enfermeria/balance-hidrico/cerrar",)
+                const { data } = await this.form.post(`/enfermeria/bHidrico/${this.balance.IdBalanceHidrico}/cerrar`,)
                 this.balance = data.data
                 this.$emit("submited", {
                     action: 'edit',

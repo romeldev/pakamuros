@@ -174,12 +174,12 @@
                     <v-btn @click="clickCrud('edit', item, index )" icon small title="Ver Admision">
                         <v-icon small>mdi-eye</v-icon>
                     </v-btn>
-                    <v-btn @click="printInvoice(item)" icon small title="Ticket Admision">
+                    <!--v-btn @click="printInvoice(item)" icon small title="Ticket Admision">
                         <v-icon small>mdi-receipt</v-icon>
                     </v-btn>
                     <v-btn @click="printHistoria(item)" icon small title="HC.Emergencia">
                         <v-icon small>mdi-file</v-icon>
-                    </v-btn>
+                    </v-btn-->
 
 
                     <v-btn

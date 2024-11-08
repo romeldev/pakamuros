@@ -45,6 +45,7 @@
             }
         }
 
+        //dd($datasets);
     @endphp
 
 
@@ -107,6 +108,11 @@
                 @if (count($dataset['data']))
                     @if($dataset['type']=='lineas')
                         @include('enfermeria::reports.grafica-sv.polyline', [
+                            'dataset' => $dataset,
+                        ])
+                    @endif
+                    @if($dataset['type']=='lineas-temp')
+                        @include('enfermeria::reports.grafica-sv.polyline-temp', [
                             'dataset' => $dataset,
                         ])
                     @endif
@@ -226,7 +232,7 @@
                 <td class="cell" colspan="6">N° DE SEGURO</td>
             </tr>
             <tr>
-                <td class="cell" colspan="6">{{ $ups }}</td>
+                <td class="cell" colspan="6">{{ $estancia->Servicio->Especialidad->Ups->Denominacion ?? '' }}</td>
                 <td class="cell" colspan="3">{{ $estancia->Servicio->Especialidad->Piso ?? ''}}</td>
                 <td class="cell" colspan="6">{{ $estancia->Servicio->Nombre ?? ''}}</td>
                 <td class="cell" colspan="3">{{ $estancia->Cama->Codigo ?? ''}}</td>

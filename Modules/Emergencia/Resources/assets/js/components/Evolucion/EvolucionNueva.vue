@@ -36,12 +36,12 @@
                             :error-messages="form.errors.get('IdMedico')"
                             readonly
                         >
-                            <template slot="append">
+                            <!--template slot="append">
                                 <BuscadorMedico btnText=""
                                     btnIcon @click:row="handleBuscadorMedico"
                                     :IdServicio="form.IdServicio"
                                 />
-                            </template>
+                            </template-->
                         </v-text-field>
                     </v-col>
                 </v-row>

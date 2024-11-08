@@ -18,7 +18,7 @@ class EnfermeriaController extends Controller
     {
         $tipoServicio = TipoServicio::find(TipoServicio::EMERGENCIA);
 
-        $ups = 'EMERGENCIA';
+        //$ups = 'EMERGENCIA';
 
         $hojaGrafica = HojaGrafica::find($request->IdAtencion);
 
@@ -39,7 +39,7 @@ class EnfermeriaController extends Controller
                 'datasets' => $datasets,
                 'atencion' => $atencion,
                 'estancia' => $estancia,
-                'ups' => $ups,
+                //'ups' => $ups,
             ])->render();
         }
 

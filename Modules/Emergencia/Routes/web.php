@@ -44,6 +44,9 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     Route::get('/admisiones/buscar/cuenta-origen', 'AdmisionController@buscarCuentaOrigen');
     Route::get('/admisiones/buscar/unico-ingreso', 'AdmisionController@validarUnicoIngreso');
 
+
+    Route::get('/admisiones/buscar/unico-ingreso', 'AdmisionController@validarUnicoIngreso');
+
     Route::get('/atenciones', 'AtencionController@index');
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');
@@ -127,6 +130,8 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     Route::put('/evoluciones/{evolucion}/prescripcion', 'EvolucionController@savePrescripcion');
 
     Route::get('/evoluciones/{evolucion}/reporteEnfermedad', 'EvolucionController@reporteEnfermedad');
+
+    Route::get('/evoluciones/{evolucion}/reporte-prescripcion', 'EvolucionController@reportePrescripcion');
 
     // Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 

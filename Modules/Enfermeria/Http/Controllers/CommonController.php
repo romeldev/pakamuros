@@ -22,6 +22,7 @@ use App\SIGH\Models\Maestra\CondicionOcupacion;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Modules\Enfermeria\Models\Turno;
 
 class CommonController extends Controller
 {
@@ -146,14 +147,15 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMetaBalanceHidrico($request)
-    {
+    public function getMetaBalanceHidrico()
+    {/*
         $data['ParametrosIngreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::INGRESO)
                                                                     ->orderBy('Orden')
                                                                     ->get();
         $data['ParametrosEgreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)
                                                                     ->orderBy('Orden')
-                                                                    ->get();
+                                                                    ->get();*/
+        $data['Turnos'] = Turno::all();
         return response()->json($data);
     }
 

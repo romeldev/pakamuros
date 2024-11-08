@@ -58,7 +58,6 @@ use Modules\Emergencia\Models\EvolucionActual;
 
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
-use Modules\Refcon\Models\Referencia;
 
 class Atencion extends ModelSIGH
 {
@@ -928,6 +927,16 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionAlServicio', 'IdTipoCondicionPaciente');
     }
 
+    public function emerHosp()
+    {   
+        if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
+        }
+        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
+        }
+    }
+
     public function getTieneAltaAttribute()
     {
         return !!$this->FechaEgreso;
@@ -1089,6 +1098,8 @@ class Atencion extends ModelSIGH
         $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
         $this->FechaEgreso = $fechaHoraEgreso->format('Y-m-d');
         $this->HoraEgreso = $fechaHoraEgreso->format('H:i');
+        $this->IdMedicoEgreso = $this->IdMedicoIngreso;
+        $this->IdServicioEgreso = $this->IdServicioIngreso;
         $this->IdDestinoAtencion = $request->IdDestinoAtencion;
         $this->save();
 
@@ -1143,6 +1154,8 @@ class Atencion extends ModelSIGH
     {
         $this->FechaEgreso = null;
         $this->HoraEgreso = null;
+        $this->IdMedicoEgreso = null;
+        $this->IdServicioEgreso = null;
         $this->IdDestinoAtencion = null;
         $this->save();
 

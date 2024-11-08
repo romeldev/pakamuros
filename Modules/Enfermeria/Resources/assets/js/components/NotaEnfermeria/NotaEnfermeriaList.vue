@@ -18,13 +18,13 @@
             <v-data-table :headers="headers" dense :items="items" :items-per-page="5" density="compact" item-key="name"
                 class="elevation-1">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
-               
-                     {{ formatFecha(item.FechaApertura)  }}
+
+                    {{ formatFecha(item.FechaApertura) }}
                 </template>
                 <template v-slot:[`item.FechaCierre`]="{ item }">
-               
-                    {{ formatFecha(item.FechaCierre)  }}
-               </template>
+
+                    {{ formatFecha(item.FechaCierre) }}
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }">
                     <v-menu offset-y>
@@ -35,12 +35,6 @@
                         </template>
                         <v-list dense>
                             <template v-if="item.Estado === 'Abierto'">
-                                <!-- <v-list-item @click="clickCrud('show', item, index)">
-                                    <v-list-item-icon>
-                                        <v-icon>mdi-eye</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Ver</v-list-item-title>
-                                </v-list-item> -->
                                 <v-list-item @click="generaVistaPrevia(item)">
                                     <v-list-item-title>
                                         <v-icon left color="success">mdi-eye theme--light</v-icon>
@@ -48,15 +42,15 @@
                                     </v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item @click="clickCrud('edit', item, index)">
+                                <v-list-item  @click="clickCrud('edit', item, index)">
                                     <v-list-item-icon>
                                         <v-icon>mdi-pencil</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-title>Editar</v-list-item-title>
                                 </v-list-item>
-                               
 
-                                <v-list-item @click="clickCrud('delete', item, index)">
+
+                                <v-list-item  @click="clickCrud('delete', item, index)">
                                     <v-list-item-icon>
                                         <v-icon color="error">mdi-delete</v-icon>
                                     </v-list-item-icon>
@@ -77,6 +71,15 @@
                                         Imprimir
                                     </v-list-item-title>
                                 </v-list-item>
+
+                                <v-list-item   @click="reabrirItem(item)">
+                                    <v-list-item-icon>
+                                        <v-icon color="primary">mdi-reload</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Reabrir</v-list-item-title>
+                                </v-list-item>
+                         
+
                             </template>
                         </v-list>
                     </v-menu>
@@ -111,7 +114,9 @@ export default {
                 { text: 'Responsable', value: 'IdResponsable' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Fecha Cierre', value: 'FechaCierre' },
+                { text: 'Servicio', value: 'Servicio' },
                 { text: 'Acciones', value: 'actions' },
+                
             ],
             items: [],
             itemsLoaded: false,
@@ -129,6 +134,17 @@ export default {
         //     console.log("hola fecha");
         //     return moment(fecha).format('DD/MM/YYYY HH:mm');
         // },
+        reabrirItem(item) {
+            item.Estado = 'Abierto';
+            // Actualizar el contador de estados
+            this.controlestadoabierto++;
+            this.controlestadocerrado--;
+
+            // Si no hay items en estado "Cerrado", ocultar el botón "Crear"
+            if (this.controlestadocerrado === 0) {
+                this.mostrarBotonCrear = false;
+            }
+        },
         formatFecha(fecha) {
             if (!fecha) {
                 return ''; // Retorna una cadena vacía si la fecha es null o undefined
@@ -158,7 +174,8 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
