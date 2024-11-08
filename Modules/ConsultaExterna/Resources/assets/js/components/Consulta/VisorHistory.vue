@@ -13,7 +13,7 @@
             <v-card-text class="pl-0">
                 <v-timeline align-top dense>
                     <!-- <v-timeline-item v-if="evolucion.RecetasFarm.length > 0" v-for="(evolucion, key) in evoluciones" -->
-                        <v-timeline-item 
+                        <v-timeline-item  color="#fcb32c"
                       >
                         <v-expansion-panels>
                             <v-expansion-panel>
@@ -21,21 +21,21 @@
                                     <v-row class="pt-1">
                                         <v-col cols="12" sm="3">
                                             <!-- <strong>{{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}</strong> -->
-                                            <strong>Prueba Fecha</strong>
+                                            <strong> Fecha</strong>
 
                                         </v-col>
                                         <v-col cols="12" sm="9">
                                             <!-- {{ evolucion.Medico }} -->
-                                              Prueba Servicios
-                                            <v-chip small dark color="purple lighten-3"
+                                               Servicios
+                                            <!-- <v-chip small dark color="purple lighten-3"
                                                >
                                                 actual
-                                            </v-chip>
+                                            </v-chip> -->
                                         </v-col>
                                     </v-row>
                                 </v-expansion-panel-header>
                                 <v-expansion-panel-content>
-                                    <table class="table table-sm" style="font-size: .78rem">
+                                    <table class="table table-sm" style="font-size: .68rem">
 
                                         <!-- <tbody v-for="receta in evolucion.RecetasFarm"> -->
                                             <tbody >
@@ -43,7 +43,7 @@
                                             <tr class="text-center" style="background-color: #f1f1f1" >
                                                 <th colspan="3">MOTIVO CONSULTA</th>
                                                 <th colspan="2">RELATO</th>
-                                                <th>TIEMPO ENFERMEDAD</th>
+                                                <th colspan="3">TIEMPO ENFERMEDAD</th>
                                                 
                                             </tr>
                                             <tr  style="font-size: .83rem">
@@ -57,7 +57,7 @@
                                                 <th>OBSTETRICOS</th>
                                                 <th>OTROS</th>
                                                 <th>PATOLÓGICOS</th>
-                                                <th>QUIRÚRGICOS</th>
+                                                <th colspan="3">QUIRÚRGICOS</th>
                                             </tr>
                                             <tr  style="font-size: .83rem">
                                                 <td colspan="6"></td>
@@ -65,10 +65,10 @@
                                             </tr>
                                             <tr><td colspan="7"  class="text-center" style="border: none;"><em>SIGNOS VITALES</em></td></tr>
                                             <tr class="text-center" style="background-color: #f1f1f1" >
-                                                <th >CONDICIÓN M.</th>
-                                                <th >EDAD</th>
+                                                <!-- <th   >CONDICIÓN M.</th> -->
+                                                <!-- <th >EDAD</th> -->
                                                 <th>FC</th>
-                                                <th>FECHA</th>
+                                                <!-- <th>FECHA</th> -->
                                                 <th>FR</th>
                                                 <th>PESO</th>
                                                 <th>PRESIÓN</th>
@@ -102,6 +102,7 @@
                                         </tbody>
                                         
                                     </table>
+                                  
                                 </v-expansion-panel-content>
                             </v-expansion-panel>
                         </v-expansion-panels>
