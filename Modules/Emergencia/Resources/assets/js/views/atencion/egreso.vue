@@ -187,6 +187,24 @@
                 <v-icon left>mdi-file-document-outline</v-icon>
                 INFORME
             </v-btn>
+            <v-btn
+                v-if="esEvolucionCero && !esHospi && evolucionActual.SeHospitaliza=='SI' && ateEmTieneAlta"
+                @click="printHistoria()"
+                title="Historia de emergencia"
+                class="emergencia"
+            >
+                <v-icon left>mdi-file-document-outline</v-icon>
+                HISTORIA
+            </v-btn>
+            <v-btn
+                v-if="(!esEvolucionCero || esHospi) && evolucionActual.SeHospitaliza=='SI' && ateEmTieneAlta"
+                @click="printEvolucion()"
+                title="Imprimir evolucion"
+                class="info"
+            >
+                <v-icon left>mdi-file-eye-outline</v-icon>
+                EVOLUCIÓN
+            </v-btn>
             <v-spacer></v-spacer>
             <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly" :disabled="!registraAlta">{{ btn }}</v-btn>
             <v-btn class="error" :loading="saving" @click="onDelete()" v-else :disabled="!registraAlta">{{ btn }}</v-btn>
@@ -196,7 +214,7 @@
 
 <script>
 import { readonly } from 'vue';
-import { mapState } from 'vuex';
+import { mapState, mapGetters } from 'vuex';
 
 export default {
 
@@ -246,11 +264,16 @@ export default {
     computed: {
         ...mapState({
             atencion: state => state.emergencia.atencion.atencion,
-            estancias: state => state.emergencia.atencion.estancias || [],
-            evoluciones: state => state.emergencia.atencion.evoluciones || [],
+            //estancias: state => state.emergencia.atencion.estancias || [],
+            //evoluciones: state => state.emergencia.atencion.evoluciones || [],
             alta: state => state.emergencia.atencion.alta,
             estanciaActual: state => state.emergencia.atencion.estanciaActual,
             estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
+        }),
+
+        ...mapGetters({
+            evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
+            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
 
         readonly() {
@@ -276,6 +299,14 @@ export default {
 
         registraAlta(){
             return this.form.IdMedico == this.$user().IdMedico
+        },
+
+        esEvolucionCero(){
+            return this.evolucionActual.IdEvolucion == this.evolucionCero.IdEvolucion
+        },
+
+        esHospi(){
+            return this.estanciaActual.IdTipoServicio === 3
         }
 
     },
@@ -304,7 +335,7 @@ export default {
 
     methods: {
         initForm() {
-            const evolucion = this.evoluciones[0]?? null
+            const evolucion = this.evolucionActual ?? null // this.evoluciones[0]?? null         
 
             if(evolucion) {
                 this.form.TieneAlta = false
@@ -403,6 +434,14 @@ export default {
         generateInformeAlta() {
             const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/informe-alta`
             window.open(url,'_blank');
+        },
+
+        printHistoria() {
+            window.open(`/emergencia/atenciones/${this.atencion.IdAtencion}/historia`, '_blank')
+        },
+
+        printEvolucion(tipo='evolucion') {
+            window.open(`/emergencia/evoluciones/${this.evolucionActual.IdEvolucion}/reporte?tipo=${tipo}`, '_blank')
         },
     },
 

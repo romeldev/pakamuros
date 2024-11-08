@@ -378,6 +378,7 @@ class AtencionController extends Controller
         ]);
 
         $evolucion = $atencion->EvolucionCero;
+        $countEvoluciones = count($atencion->Evoluciones);
 
         $evolucion->load([
             'EvolucionDiagnosticos.Diagnostico',
@@ -394,7 +395,7 @@ class AtencionController extends Controller
 
         ]);
 
-        $view = view('emergencia::reports.historia', compact('atencion', 'evolucion'))->render();
+        $view = view('emergencia::reports.historia', compact('atencion', 'evolucion','countEvoluciones'))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');

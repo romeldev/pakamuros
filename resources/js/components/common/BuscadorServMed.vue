@@ -124,7 +124,7 @@ export default {
 
         form: new Form({
             search: null,
-            stockGeneral: false,
+            stockGeneral: true,
         }),
 
         loading: false,

@@ -50,6 +50,7 @@ class Evolucion extends ModelBase {
         'Prescripcion',
         'Extras',
         'GeneraNuevoIngreso',
+        'SeHospitaliza',
     ];
 
     protected $casts = [
@@ -62,6 +63,7 @@ class Evolucion extends ModelBase {
         'IdSignoVital' => 'integer',
         'Extras' => 'array',
         'GeneraNuevoIngreso' => 'boolean',
+        'SeHospitaliza' => 'boolean',
     ];
 
     public function getExamenFisicoAttribute()
@@ -314,6 +316,8 @@ class Evolucion extends ModelBase {
         $extras['Rams'] = $request->Rams;
         $extras['Transfusiones'] = $request->Transfusiones;
         $this->Extras = $extras;
+
+        $this->SeHospitaliza = $request->SeHospitaliza == 'SI' ? true : false;
 
         $this->save();
 

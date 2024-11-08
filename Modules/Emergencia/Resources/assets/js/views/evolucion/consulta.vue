@@ -3,7 +3,7 @@
     <EvolucionForm ref="EvolucionForm"
         :IdEvolucion="evolucion.IdEvolucion"
         :evoluciones="evoluciones"
-
+        :evolucion="evolucion"
         :esEvolucionCero="esEvolucionCero"
         :esEvolucionActual="esEvolucionActual"
         :readMode="!esEvolucionActual"
