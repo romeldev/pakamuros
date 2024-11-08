@@ -3,7 +3,7 @@
 namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class KardexProcedimiento extends ModelBase
 {
@@ -33,8 +33,8 @@ class KardexProcedimiento extends ModelBase
         "FechaHoraRegistro" => "datetime",
     ];
 
-    public function insumo(){
-        return $this->hasOneThrough(CatalogoBienInsumo::class, KardexMedicamento::class, 'IdMedicamento', 'IdProducto', 'IdMedicamento', 'IdInsumo');
+    public function item(){
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto')->withDefault();
     }
 
     public function seguimiento()
