@@ -9,8 +9,9 @@
                     <v-btn rounded class="ml-3 info" x-small
                         @click="openNuevaEvolucion()"
                         v-if="evoluciones.length && !ateEmTieneAlta"
+                        :disabled="evolucionActual.SeHospitaliza=='SI'"
                         
-                    ><!-- :disabled="evolucionActual.SeHospitaliza=='SI'"-->
+                    >
                         <v-icon small left>mdi-plus</v-icon> NUEVA
                     </v-btn>
                     

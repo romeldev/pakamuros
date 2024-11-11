@@ -160,8 +160,8 @@
 
         <v-row class="mx-2 pb-5">
                 <!-- pregunta -->
-            <!--v-col cols="12" sm="12">
-                <span><strong> Se Hospitalizará o se dará Alta? </strong></span>
+            <v-col cols="12" sm="12">
+                <span><strong> ¿En esta evolución se está indicando transferencia de UPSS o alta? </strong></span>
                 <v-radio-group
                     :disabled="readMode"
                     class="mt-2 custom-label"
@@ -181,8 +181,8 @@
                         value="NO"
                     ></v-radio>
                 </v-radio-group>
-            </v-col-->
-            <v-col cols="12" v-if="/*evolucion.SeHospitaliza == 'SI'*/ esEvolucionActual && ateEmTieneAlta" class="pt-0">
+            </v-col>
+            <v-col cols="12" v-if="evolucion.SeHospitaliza == 'SI'" class="pt-0">
                 <v-alert dense
                     outlined
                     type="info"
@@ -198,7 +198,7 @@
 
         <v-card-actions class="mx-3" v-if="form.IdEvolucion">
             <v-btn
-                v-if="(form.IdEvolucion != evolucionCero.IdEvolucion || esHospi) /*&& evolucion.SeHospitaliza=='NO'*/ && !esEvolucionActual && !ateEmTieneAlta"
+                v-if="(form.IdEvolucion != evolucionCero.IdEvolucion || esHospi) && evolucion.SeHospitaliza=='NO'"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
                 class="info"
@@ -228,7 +228,7 @@
             </v-btn>
 
             <v-btn
-                v-if="form.IdEvolucion == evolucionCero.IdEvolucion && !esHospi /*&& evolucionCero.SeHospitaliza=='NO'*/ && !ateEmTieneAlta"
+                v-if="form.IdEvolucion == evolucionCero.IdEvolucion && !esHospi && evolucionCero.SeHospitaliza=='NO'"
                 @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
@@ -343,9 +343,6 @@ export default {
             return `La Hoja de ${this.esEvolucionCero ? 'Historia Clínica ' : 'Evolución '} se imprimirá en la opción Egreso`
         },
 
-        esEvolucionAlta(){
-
-        }
     },
 
     methods: {

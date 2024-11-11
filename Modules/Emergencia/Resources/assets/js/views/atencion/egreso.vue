@@ -188,7 +188,7 @@
                 INFORME
             </v-btn>
             <v-btn
-                v-if="esEvolucionCero && !esHospi /*&& evolucionActual.SeHospitaliza=='SI'*/ && ateEmTieneAlta"
+                v-if="esEvolucionCero && !esHospi && evolucionActual.SeHospitaliza=='SI' && ateEmTieneAlta"
                 @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
@@ -197,7 +197,7 @@
                 HISTORIA
             </v-btn>
             <v-btn
-                v-if="(!esEvolucionCero || esHospi) /*&& evolucionActual.SeHospitaliza=='SI'*/ && ateEmTieneAlta"
+                v-if="(!esEvolucionCero || esHospi) && evolucionActual.SeHospitaliza=='SI' && ateEmTieneAlta"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
                 class="info"
