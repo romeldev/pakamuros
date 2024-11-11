@@ -3,42 +3,45 @@
       <v-dialog
         v-model="dialog"
         scrollable
-        max-width="500px"
+        max-width="40rem"
       >
         <v-card>
-          <v-card-title class="pl-3">
+          <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="dialog = false">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
           </v-card-title>
-          <v-divider class="mt-0"></v-divider>
-          <v-card-text class="p-0" v-if="item">
+          <v-divider class="ma-0"></v-divider>
+          <v-card-text class="pt-4" v-if="item">
             <v-list-item three-line>
               <v-list-item-content class="pt-0">
-
                 <v-list-item-title class="pb-1"> <strong>Diagnósticos de Ingreso</strong></v-list-item-title>
-                <v-list-item-subtitle v-for="(dx, index) in item.DiagnosticoIngreso" :key="index">
-                  {{ dx.CIE10 }}. {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
-                </v-list-item-subtitle><br>
+                    <v-list-item-subtitle v-for="(dx, index) in item.DiagnosticoIngreso" :key="index">
+                    {{ dx.CIE10 }}. {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
+                    </v-list-item-subtitle><br>
 
                 <v-list-item-content class="pt-0" v-for="(evo, index) in item.Evoluciones" :key="evo.IdEvolucion">
-                  <v-list-item-title> <strong>Evolución {{ index }} </strong></v-list-item-title>
-                  <v-list-item-subtitle v-for="(dx, index) in evo.Diagnosticos" :key="index" >
-                    {{ dx.CIE10 }}. {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
-                  </v-list-item-subtitle>
+                  <v-list-item-title class="pb-1"> <strong>Evolución {{ index }} </strong></v-list-item-title>
+                    <v-list-item-subtitle v-for="(dx, index) in evo.Diagnosticos" :key="index" >
+                        {{ dx.CIE10 }}. {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
+                    </v-list-item-subtitle>
                 </v-list-item-content>
 
                 <v-list-item-content class="pt-0" v-if="item.IdTipoServicio != 1">
                   <v-list-item-title class="pb-1"> <strong>Diagnósticos de Egreso </strong></v-list-item-title>
-                  <v-list-item-subtitle v-for="(dx, index2) in item.DiagnosticoEgreso" :key="index2" >
-                    {{ dx.CIE10 }}. {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
-                  </v-list-item-subtitle>
+                    <v-list-item-subtitle v-for="(dx, index2) in item.DiagnosticoEgreso" :key="index2" >
+                        {{ dx.CIE10 }}. {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
+                    </v-list-item-subtitle>
                 </v-list-item-content>
 
                 </v-list-item-content>
             </v-list-item>
-               
+
           </v-card-text>
-          <v-divider class="m-0"></v-divider>
+          <!-- <v-divider class="m-0"></v-divider>
           <v-card-actions>
             <v-btn
               color="blue darken-1"
@@ -47,7 +50,7 @@
             >
               Cerrar
             </v-btn>
-          </v-card-actions>
+          </v-card-actions> -->
         </v-card>
       </v-dialog>
     </v-row>
@@ -74,9 +77,9 @@ export default {
     open(item){
         this.dialog = true
         this.item = item
-        
+
     }
-   
+
   },
 }
 

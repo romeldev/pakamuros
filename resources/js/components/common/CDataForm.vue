@@ -6,7 +6,7 @@
                 <v-card-title class="pb-0 mb-2">
                     <slot name="title.prepend">
                         <span>
-                            <v-icon left> {{ icon }} </v-icon> <span style="font-size: 22px; color: black;">{{ title }}</span>
+                            <v-icon left> {{ icon }} </v-icon> <span>{{ title }}</span>
                         </span>
                     </slot>
                     <v-spacer></v-spacer>

@@ -38,7 +38,7 @@ export default {
         },
         {
             icon: "mdi-cloud-sync-outline",
-            title: "Actualizaciónes",
+            title: "Actualizaciones",
             to: { name: "soporte.update" }
         },
     ],

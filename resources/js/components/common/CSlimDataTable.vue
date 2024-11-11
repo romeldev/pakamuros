@@ -1,5 +1,5 @@
 <template>
-    <v-data-table dense :headers="respHeaders" :items="itemsWithIndex" loading-text="Cargando..."
+    <v-data-table dense class="rounded elevation-2" :headers="respHeaders" :items="itemsWithIndex" loading-text="Cargando..."
         :show-select="showSelect" :item-key="itemKey" :single-select="singleSelect" v-model="selectedComp"
         :items-per-page="perPage" :footer-props="{ 'items-per-page-options': [perPage], }">
         <template v-slot:top>

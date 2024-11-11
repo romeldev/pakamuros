@@ -1,13 +1,21 @@
 <template>
     <v-dialog v-model="showModal" width="50rem" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
-            <v-fab-transition>
-                <v-btn color="error" fab small dark top right absolute @click="close()">
+            <v-card-title>
+                <v-icon left>mdi-printer-pos-cog</v-icon>
+                <template v-if="$vuetify.breakpoint.xsOnly">
+                    RECONECCIÓN DE IMPRESORA
+                </template>
+                <template v-else>
+                    FORMULARIO DE RECONECCIÓN DE IMPRESORA
+                </template>
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
-            </v-fab-transition>
-            <v-card-title>FORMULARIO DE RECONECCIÔN DE IMPRESORA</v-card-title>
-            <v-card-text>
+            </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
                         <v-text-field dense outlined hide-details="auto" label="Conexion" v-model="form.conexion"
@@ -30,7 +38,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="save" :loading="form.busy">RECONNECTAR</v-btn>
+                <v-btn color="primary" @click="save" :loading="form.busy">RECONECTAR</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>

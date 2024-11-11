@@ -2,7 +2,7 @@
     <div>
         <v-dialog v-model="dialog" width="50rem">
             <template v-slot:activator="{ on, attrs }">
-                <v-btn color="primary" dark v-bind="attrs" v-on="on" x-small>
+                <v-btn color="primary" dark v-bind="attrs" v-on="on" small>
                     RESPONDER
                 </v-btn>
             </template>
@@ -11,33 +11,35 @@
                 <v-card-title>
                     {{ value.pregunta }}
                     <b>{{ value.repregunta }}</b>
+                    <v-spacer></v-spacer>
+                    <v-btn dark fab x-small color="error" @click="dialog = false">
+                        <v-icon >mdi-close</v-icon>
+                    </v-btn>
                 </v-card-title>
                 <v-card-title>
-                    <v-text-field solo single-line hide-details clearable label="Respuesta" v-model="newRespuesta"
+                    <v-text-field dense outlined hide-details clearable label="Respuesta" v-model="newRespuesta"
                         append-outer-icon="mdi-plus-circle-outline" @click:append-outer="addRespuesta()"
                         v-on:keyup.enter="addRespuesta()">
                     </v-text-field></v-card-title>
                 <v-card-text>
                     <div class="row">
                         <div class="col-12">
-                            <v-data-table dense :headers="RespHeaders" :items="value.respuestasRePregunta" :loading="loading"
+                            <v-data-table class="elevation-2 rounded" disable-sort dense :headers="RespHeaders" :items="value.respuestasRePregunta" :loading="loading"
                                 loading-text="Cargando..." :footer-props="{
                                     'items-per-page-options': [5],
                                 }" :items-per-page="5">
                                 <template v-slot:item.actions="{ item }">
                                     <v-btn icon @click="removeRespuesta(item)"><v-icon
-                                            color="error">mdi-minus-circle-outline</v-icon></v-btn>
+                                            color="error" small>mdi-delete</v-icon></v-btn>
                                 </template></v-data-table>
                         </div>
                     </div>
                 </v-card-text>
 
-                <v-divider></v-divider>
-
-                <v-card-actions>
+                <!-- <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn color="error" text @click="dialog = false"> Cerrar </v-btn>
-                </v-card-actions>
+                </v-card-actions> -->
             </v-card>
         </v-dialog>
     </div>
@@ -56,8 +58,8 @@ export default {
     }),
     mounted() {
         this.RespHeaders = [
-            { value: "respuesta", text: "Descripcion" },
-            { value: "actions", text: "", width: "2rem" },
+            { value: "respuesta", text: "Descripción" },
+            { value: "actions", text: "Acciones", width: "2rem", align: 'center' },
         ];
     },
     methods: {

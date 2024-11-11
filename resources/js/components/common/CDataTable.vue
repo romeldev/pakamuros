@@ -20,7 +20,7 @@
                 @change="handlePageSizeChange"></v-select>
         </v-col>
         <v-col cols="12" sm="10" md="10">
-            <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="7"
+            <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="6"
                 :disabled="loading" @input="handlePageChange" dense>
             </v-pagination>
         </v-col>

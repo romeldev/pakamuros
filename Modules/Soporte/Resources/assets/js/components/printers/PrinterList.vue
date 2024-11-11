@@ -5,10 +5,22 @@
                 clearable crud @click:create="$emit('click:crud')">
                 <template #crud>
                     <v-col cols="auto">
-                        <v-btn color="primary" small outlined @click="$emit('click:crud')">
+                        <!-- <v-btn color="primary" small dark @click="$emit('click:crud')">
                             <v-icon left>mdi-plus</v-icon>
                             Nuevo
-                        </v-btn>
+                        </v-btn> -->
+                        <!-- <v-spacer></v-spacer> -->
+                        <template v-if="$vuetify.breakpoint.xsOnly">
+                                <v-btn color="primary" dark fab x-small @click="$emit('click:crud')">
+                                    <v-icon>mdi-plus</v-icon>
+                                </v-btn>
+                            </template>
+                            <template v-else>
+                                <v-btn color="primary" small @click="$emit('click:crud')">
+                                    <v-icon left>mdi-plus</v-icon>
+                                    Nuevo
+                                </v-btn>
+                            </template>
                         <v-tooltip bottom>
                             <template v-slot:activator="{ on, attrs }">
                                 <v-btn color="warning" v-bind="attrs" v-on="on" small fab dark @click="$refs.printerFixForm.openForm()"
@@ -23,10 +35,6 @@
                 </template>
                 <template #body.append>
                     <v-col cols="6" sm="4" md="4">
-                        <VCheckbox3 v-model="form.status" valueTrue="1" valueFalse="0" label="DISPONIBLES"
-                            @keydown.enter="getData()"></VCheckbox3>
-                    </v-col>
-                    <v-col cols="6" sm="4" md="4">
                         <v-text-field label="Nombre" v-model="form.nombre" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
@@ -34,17 +42,21 @@
                         <v-text-field label="CONEXIÓN" v-model="form.conexion" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="6" sm="3" md="3">
+                    <v-col cols="6" sm="4" md="4">
                         <v-text-field label="Shared" v-model="form.shared" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="5" sm="3" md="3">
+                    <v-col cols="6" sm="3" md="3">
                         <v-text-field label="Driver" v-model="form.driver" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="5" sm="3" md="3">
                         <v-text-field label="Port" v-model="form.port" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="5" sm="3" md="2">
+                        <VCheckbox3 v-model="form.status" valueTrue="1" valueFalse="0" label="DISPONIBLES"
+                            @keydown.enter="getData()"></VCheckbox3>
                     </v-col>
                 </template>
             </CDataFilter>

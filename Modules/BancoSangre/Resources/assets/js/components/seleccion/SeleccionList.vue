@@ -1,29 +1,28 @@
 <template>
-    <v-card elevation="0">
+    <v-card class="elevation-0">
         <v-card-subtitle>
             <CDataFilter v-model="form.see_more" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can('bs.seleccion', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" md="4">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" clearable label="N° Archivo">
                         </PacienteField>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" md="4">
                         <v-text-field label="N° Documento Postulante" v-model="form.nroDocumento" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="5" md="4">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="10" sm="5" md="4">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -72,7 +71,7 @@
                             </v-btn>
                         </template>
                         <template #body.append>
-                            <v-btn fab x-small color="warning" title="TICKET" @click="generateDoc(item.id)">
+                            <v-btn fab x-small color="primary" title="TICKET" @click="generateDoc(item.id)">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
                         </template>
@@ -108,7 +107,7 @@ export default {
 
     data: () => ({
         title: "SELECCIÓN DONANTE",
-        icon: "img-prueba-de-sangre",
+        icon: "mdi-hand-coin",
         permissions: "Ventas",
         apiUrl: "/bancosangre/donacion/seleccion",
         form: new Form({
@@ -119,17 +118,17 @@ export default {
             see_more: false,
         }),
         headers: [
-            { text: "Fecha Solicitud", sortable: false, value: "fechaSolicitud" },
-            { text: "Código Postulante", sortable: false, value: "codigoPostulante" },
-            { text: "Código Donante", sortable: false, value: "codigoDonante" },
-            { text: "N° Documento", sortable: false, value: "nroDocumento" },
+            { text: "Fecha Solicitud", sortable: false, value: "fechaSolicitud", align: 'center' },
+            { text: "Código Postulante", sortable: false, value: "codigoPostulante", align: 'center' },
+            { text: "Código Donante", sortable: false, value: "codigoDonante", align: 'center' },
+            { text: "N° Documento", sortable: false, value: "nroDocumento", align: 'center' },
             { text: "Postulante", sortable: false, value: "postulante" },
-            { text: "Edad Años", sortable: false, value: "edad_postulante_anos", },
-            { text: "Tipo Donante", sortable: false, value: "tipodonante_text", },
-            { text: "Diferido", sortable: false, value: "motivo_diferido", },
-            { text: "Exámen Fisico", sortable: false, value: "estadoexamenfisico", },
-            { text: "Precalificación", sortable: false, value: "precalificacion", },
-            { text: "", sortable: false, value: "actions", width: "2rem"},
+            { text: "Edad Años", sortable: false, value: "edad_postulante_anos", align: 'center'},
+            { text: "Tipo Donante", sortable: false, value: "tipodonante_text", align: 'center'},
+            { text: "Diferido", sortable: false, value: "motivo_diferido", align: 'center'},
+            { text: "Exámen Fisico", sortable: false, value: "estadoexamenfisico", align: 'center'},
+            { text: "Precalificación", sortable: false, value: "precalificacion", align: 'center'},
+            { text: "Acciones", sortable: false, value: "actions", width: "2rem", align: 'center'},
         ]
     }),
     created() {

@@ -5,17 +5,16 @@
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" sm="5" md="5">
+                    <v-col cols="12" sm="5" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="10" sm="5" md="5">
+                    <v-col cols="10" sm="5" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>

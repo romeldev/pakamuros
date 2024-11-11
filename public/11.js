@@ -334,6 +334,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
+      clearable: "",
       items: _vm.meta.precalificaciones,
       label: "PRECALIFICACIÓN",
       "hide-details": "auto",
@@ -352,13 +353,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _vm.form.PrecalificacionId == 3 ? [_c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "6",
+      sm: "4"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
+      clearable: "",
       items: _vm.meta.permanencias,
       label: "PERMANENCIA",
       "hide-details": "auto",
@@ -379,7 +382,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "6",
+      sm: "4"
     }
   }, [_c("v-text-field", {
     directives: [{
@@ -412,7 +416,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6"
+      cols: "12",
+      sm: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -444,6 +449,7 @@ var render = function render() {
       "hide-details": "auto",
       rows: "3",
       label: "MOTIVOS",
+      clearable: "",
       "error-messages": _vm.form.errors.get("Motivo")
     },
     model: {
@@ -468,8 +474,8 @@ var render = function render() {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "CODIGO DONANTE",
       clearable: "",
+      label: "CODIGO DONANTE",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("CodigoDonante"),
       readonly: _vm.readonly

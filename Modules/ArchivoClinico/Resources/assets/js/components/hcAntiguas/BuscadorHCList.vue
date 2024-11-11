@@ -1,14 +1,13 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC S/N CUENTA"
+            <CDataFilter iconTag="mdi-script-text" textTag="REPOSITORIO HC S/N CUENTA"
                 @click:search="$refs.dataTable.getRecords()" filter>
                 <template #body.append>
-                    <v-col md="2">
+                    <v-col cols="10" sm="6" md="4">
                         <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()" clearable>
                         </PacienteField>
                     </v-col>
-                    <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -18,7 +17,7 @@
                     <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
                     <v-btn fab x-small outlined color="success" title="Visualizar"
                         :to="{ name: `archivo.antiguas.id`, params: { id: item.name } }">
-                        <v-icon x-small color="success"> mdi-eye </v-icon>
+                        <v-icon small color="success"> mdi-eye </v-icon>
                     </v-btn>
                 </template>
             </CDataTable>
@@ -40,9 +39,9 @@ export default {
             hc: null,
         }),
         headers: [
-            { text: 'Archivo', value: 'name' },
-            { text: 'F.Actualización', value: 'date', 'width': '15rem' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'Archivo', value: 'name', align: 'center' },
+            { text: 'F. Actualización', value: 'date', 'width': '15rem', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "5rem", align: 'center' },
         ],
     }),
     methods: {

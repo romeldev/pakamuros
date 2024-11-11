@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Archivero" @click:create="$emit('click:crud')"
+            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="ARCHIVERO" @click:create="$emit('click:crud')"
                 @click:search="$refs.dataTable.getRecords()" crud>
             </CDataFilter>
         </v-card-subtitle>
@@ -38,10 +38,10 @@ export default {
     data: () => ({
         headers: [
             { text: 'Usuario', value: 'empleado' },
-            { text: 'Dígitos Asignados', value: 'digitos_asignados' },
-            { text: 'Fecha Creación', value: 'created_at', 'width': '15rem' },
-            { text: 'Fecha Actualización', value: 'updated_at', 'width': '15rem' },
-            { text: 'Acciones', value: 'actions', sortable: false, "width":"10rem" },
+            { text: 'Dígitos Asignados', value: 'digitos_asignados', align: 'center' },
+            { text: 'Fecha Creación', value: 'created_at', 'width': '15rem', align: 'center' },
+            { text: 'Fecha Actualización', value: 'updated_at', 'width': '15rem', align: 'center' },
+            { text: 'Acciones', value: 'actions', width: 100, sortable: false, align: 'center'},
         ],
     }),
     methods: {

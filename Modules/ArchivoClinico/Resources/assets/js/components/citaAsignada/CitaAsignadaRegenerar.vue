@@ -1,5 +1,5 @@
 <template>
-    <CDataForm dialogWidth="30rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+    <CDataForm dialogWidth="30rem" :icon="icon" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
         <template v-slot:body>
             <v-row>
@@ -22,6 +22,7 @@
 export default {
     data: () => ({
         title: "REGENERAR CITAS ASIGNADAS",
+        icon: "mdi-calendar-refresh",
         dialog: false,
         action: "create",
         apiUrl: "/archivoclinico/cita-asignada",

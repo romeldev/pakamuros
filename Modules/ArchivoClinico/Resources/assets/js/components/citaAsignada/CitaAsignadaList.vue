@@ -1,48 +1,47 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-clipboard-text-clock-outline" textTag="Citas Asignadas"
+            <CDataFilter iconTag="mdi-clipboard-text-clock-outline" textTag="CITAS ASIGNADAS"
                 @click:search="$refs.dataTable.getRecords()" filter crud>
                 <template #crud>
-                    <v-col cols="auto">
                         <v-spacer></v-spacer>
-                        <v-btn color="success" small outlined @click="$emit('click:crud')" :loading="form.busy">
-                            <v-icon left>mdi-plus</v-icon>
-                            REGENERAR CITAS
-                        </v-btn>
-                        <v-btn v-if="!haveGestion" color="primary" small outlined @click="abrir_gestion"
-                            :loading="form.busy">
-                            <v-icon left>mdi-plus</v-icon>
-                            APERTURAR GESTIÓN
-                        </v-btn>
-                        <v-btn v-else color="error" small outlined @click="cerrar_gestion" :loading="form.busy">
-                            <v-icon left>mdi-minus</v-icon>
-                            CERRAR GESTIÓN
-                        </v-btn>
-                    </v-col>
+                        <v-col cols="auto">
+                            <v-btn color="success" small @click="$emit('click:crud')" :loading="form.busy">
+                                <v-icon left small>mdi-calendar-refresh</v-icon>
+                                Regenerar Citas
+                            </v-btn>
+                            <v-btn v-if="!haveGestion" color="primary" small  @click="abrir_gestion"
+                                :loading="form.busy">
+                                <!-- <v-icon>mdi-plus</v-icon> -->
+                                + Aperturar Citas
+                            </v-btn>
+                            <v-btn v-else color="error" small  @click="cerrar_gestion" :loading="form.busy">
+                                <!-- <v-icon>mdi-minus</v-icon> -->
+                                - Cerrar Citas
+                            </v-btn>
+                        </v-col>
                 </template>
                 <template #body.append>
-                    <v-row>
-                        <div class="col-md-2 col-lg-2">
+                        <v-col cols="6" sm="6" md="3">
                             <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                             </PacienteField>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
+                        </v-col>
+                        <v-col cols="6" sm="6" md="3">
                             <v-select dense hide-details="auto" clearable label="Estado" v-model="form.estado_id" outlined
                                 :items="meta['estados']">
                             </v-select>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
-                            <v-autocomplete dense hide-details="auto" clearable label="Servicio" v-model="form.servicio_id"
+                        </v-col>
+                        <v-col cols="6" sm="6" md="3">
+                            <v-autocomplete dense hide-details="auto" clearable label="Consultorio" v-model="form.servicio_id"
                                 outlined :items="servicios">
                             </v-autocomplete>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
+                        </v-col>
+                        <v-col cols="6" sm="6" md="3">
                             <v-select dense hide-details="auto" clearable label="Archivador" v-model="form.empleado_id"
                                 outlined :items="meta['archiveros']">
                             </v-select>
-                        </div>
-                        <v-col cols="12" md="4">
+                        </v-col>
+                        <v-col cols="12" sm="6" md="3">
                             <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos"
                                 v-model="form.digitos_id" clearable outlined multiple>
                                 <template #selection="{ item }">
@@ -65,17 +64,17 @@
                                 </template>
                             </v-select>
                         </v-col>
-                        <div class="col-md-2 col-lg-2">
+                        <v-col cols="12" sm="6" md="3">
                             <v-text-field dense hide-details="auto" clearable type="date" label="Fecha Cita"
                                 v-model="form.fecha_cita" outlined>
                             </v-text-field>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
+                        </v-col>
+                        <v-col cols="10" sm="10" md="3">
                             <v-select dense hide-details="auto" clearable label="Turno" v-model="form.turno" outlined
                                 :items="meta['turnos']">
                             </v-select>
-                        </div>
-                    </v-row>
+                        </v-col>
+
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -161,17 +160,17 @@ export default {
         }),
         headers: [
             { text: 'Ubicación', value: 'ubicacion', 'sortable': true },
-            { text: 'N° Cuenta', value: 'atencion_cuenta_id', 'sortable': true },
-            { text: 'N° Archivo', value: 'hc', 'sortable': true },
-            { text: 'Dígito', value: 'digito_hc', 'sortable': true },
-            { text: 'Servicio', value: 'servicio', 'sortable': true },
+            { text: 'N° Cuenta', value: 'atencion_cuenta_id', 'sortable': true, align: 'center' },
+            { text: 'N° Archivo', value: 'hc', 'sortable': true, align: 'center' },
+            { text: 'Dígito', value: 'digito_hc', 'sortable': true, align: 'center' },
+            { text: 'Consultorio', value: 'servicio', 'sortable': true, align: 'center' },
             { text: 'Paciente', value: 'paciente', 'sortable': true },
             { text: 'Archivador', value: 'empleado', 'sortable': true },
-            { text: 'Fecha Cita', value: 'fecha_cita', 'sortable': true },
-            { text: 'Obs.', value: 'motivoHcNoUbicada', 'sortable': true },
-            { text: 'Estado', value: 'estado_busqueda', 'sortable': true },
-            { text: 'Fecha Actualización', value: 'updated_at' },
-            { text: 'Acciones', value: 'actions', sortable: false },
+            { text: 'Fecha Cita', value: 'fecha_cita', 'sortable': true, align: 'center' },
+            { text: 'Obs.', value: 'motivoHcNoUbicada', 'sortable': true, align: 'center' },
+            { text: 'Estado', value: 'estado_busqueda', 'sortable': true, align: 'center' },
+            { text: 'Fecha Actualización', value: 'updated_at', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, align: 'center' },
         ],
     }),
     computed: {

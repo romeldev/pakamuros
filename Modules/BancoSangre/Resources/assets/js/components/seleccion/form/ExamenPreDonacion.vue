@@ -3,71 +3,71 @@
         <v-card-text>
             <v-row dense>
                 <v-col cols="12">
-                    <v-autocomplete :loading="form.busy" dense outlined v-model="form.TomoPruebaId"
+                    <v-autocomplete :loading="form.busy" dense outlined v-model="form.TomoPruebaId" clearable
                         :items="meta.especialistas" label="Especialista Toma Prueba" hide-details="auto"
                         :readonly="readonly" :error-messages="form.errors.get('TomoPruebaId')">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="2">
-                    <v-text-field dense outlined :loading="form.busy" v-model="form.GrupoSanguineo" label="Grupo Sanguineo"
-                        clearable hide-details="auto" :error-messages="form.errors.get('GrupoSanguineo')"
+                <v-col cols="6" sm="3">
+                    <v-text-field dense outlined :loading="form.busy" clearable v-model="form.GrupoSanguineo" label="Grupo Sanguineo"
+                        hide-details="auto" :error-messages="form.errors.get('GrupoSanguineo')"
                         :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
-                    <v-text-field dense outlined :loading="form.busy" v-model="form.FactorRh" label="Factor RH" clearable
+                <v-col cols="6" sm="3">
+                    <v-text-field dense outlined :loading="form.busy" clearable v-model="form.FactorRh" label="Factor RH"
                         hide-details="auto" :error-messages="form.errors.get('FactorRh')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
-                    <v-text-field dense outlined :loading="form.busy" v-model="form.Titulacion" label="Titulacion" clearable
+                <v-col cols="6" sm="3">
+                    <v-text-field dense outlined :loading="form.busy" clearable v-model="form.Titulacion" label="Titulacion"
                         hide-details="auto" :error-messages="form.errors.get('Titulacion')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
-                    <v-text-field dense outlined :loading="form.busy" v-model="form.Score" label="Score" clearable
+                <v-col cols="6" sm="3">
+                    <v-text-field dense outlined :loading="form.busy" clearable v-model="form.Score" label="Score"
                         hide-details="auto" :error-messages="form.errors.get('Score')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
-                    <v-text-field dense outlined :loading="form.busy" v-model="form.Plaquetas" label="Plaquetas" clearable v-mask="'########'"
+                <v-col cols="6" sm="3">
+                    <v-text-field dense outlined :loading="form.busy" clearable v-model="form.Plaquetas" label="Plaquetas" v-mask="'########'"
                         hide-details="auto" :error-messages="form.errors.get('Plaquetas')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
-                    <v-select dense outlined :loading="form.busy" v-model="form.Fenotipo" :items="meta.fenotipos"
+                <v-col cols="6" sm="3">
+                    <v-select dense outlined :loading="form.busy" clearable v-model="form.Fenotipo" :items="meta.fenotipos"
                         label="Fenotipo" hide-details="auto" :error-messages="form.errors.get('Fenotipo')"
                         :readonly="readonly">
                     </v-select>
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field dense outlined :loading="form.busy" v-model="form.Hemoglobina" label="Hemoglobina"
-                        clearable hide-details="auto" :error-messages="form.errors.get('Hemoglobina')" :readonly="readonly">
+                <v-col cols="6" sm="3">
+                    <v-text-field dense outlined :loading="form.busy" clearable v-model="form.Hemoglobina" label="Hemoglobina"
+                    hide-details="auto" :error-messages="form.errors.get('Hemoglobina')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="3">
                     <v-text-field dense outlined :loading="form.busy" v-model="form.Hematocrito" label="Hematocrito"
                         clearable hide-details="auto" :error-messages="form.errors.get('Hematocrito')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="3">
-                    <v-select dense outlined :loading="form.busy" v-model="form.AccesVenosoId" :items="meta.accesos_venosos"
+                <v-col cols="12" sm="4">
+                    <v-select dense outlined :loading="form.busy" v-model="form.AccesVenosoId" clearable :items="meta.accesos_venosos"
                         label="Acceso Venoso" hide-details="auto" :error-messages="form.errors.get('AccesVenosoId')"
                         :readonly="readonly">
                     </v-select>
                 </v-col>
-                <v-col cols="12">
-                    <v-autocomplete :loading="form.busy" dense outlined v-model="form.ValidoPruebaId"
+                <v-col cols="12" sm="6">
+                    <v-autocomplete :loading="form.busy" dense outlined clearable v-model="form.ValidoPruebaId"
                         :items="meta.especialistas" label="Especialista Valida Prueba" hide-details="auto"
                         :readonly="readonly" :error-messages="form.errors.get('ValidoPruebaId')">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="2">
-                    <v-switch hide-details="auto" v-model="form.Diferido" inset label="DIFERIDO" :readonly="readonly"
+                <v-col cols="4" sm="2">
+                    <v-switch class="mt-1" hide-details="auto" v-model="form.Diferido" inset clearable label="Diferido" :readonly="readonly"
                         @change="form.MotivoDiferido = null"></v-switch>
                 </v-col>
                 <v-col cols="12" v-if="form.Diferido">
-                    <v-textarea dense outlined hide-details="auto" rows="3" label="MOTIVOS DIFERIDO"
+                    <v-textarea dense outlined hide-details="auto" rows="3" clearable label="MOTIVOS DIFERIDO"
                         v-model="form.MotivoDiferido" :error-messages="form.errors.get('MotivoDiferido')">
                     </v-textarea>
                 </v-col>

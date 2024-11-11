@@ -3,25 +3,25 @@
         <v-card-text>
             <v-row dense>
                 <v-col cols="12">
-                    <v-select dense outlined :loading="form.busy" v-model="form.PrecalificacionId"
+                    <v-select dense outlined :loading="form.busy" v-model="form.PrecalificacionId" clearable
                         :items="meta.precalificaciones" label="PRECALIFICACIÓN" hide-details="auto"
                         :error-messages="form.errors.get('PrecalificacionId')" :readonly="readonly" @change="changePreCal">
                     </v-select>
                 </v-col>
                 <template v-if="form.PrecalificacionId == 3">
-                    <v-col cols="3">
-                        <v-select dense outlined :loading="form.busy" v-model="form.PermanenciaId"
+                    <v-col cols="6" sm="4">
+                        <v-select dense outlined :loading="form.busy" v-model="form.PermanenciaId" clearable
                             :items="meta.permanencias" label="PERMANENCIA" hide-details="auto" @change="clcFechaHabili()"
                             :error-messages="form.errors.get('PermanenciaId')" :readonly="readonly">
                         </v-select>
                     </v-col>
-                    <v-col cols="3">
+                    <v-col cols="6" sm="4">
                         <v-text-field dense outlined :loading="form.busy" v-model="form.Tiempo" label="TIEMPO" clearable
                             hide-details="auto" :error-messages="form.errors.get('Tiempo')" v-mask="'###'"
                             v-on:keyup="clcFechaHabili()" :readonly="readonly">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="6">
+                    <v-col cols="12" sm="4">
                         <v-text-field dense outlined :loading="form.busy" v-model="form.FechaHabilitacion"
                             label="FECHA QUE PUEDE RETOMAR" clearable hide-details="auto"
                             :error-messages="form.errors.get('FechaHabilitacion')" type="date" :readonly="readonly">
@@ -29,13 +29,13 @@
                     </v-col>
                 </template>
                 <v-col cols="12" v-if="![1, 2].includes(form.PrecalificacionId)">
-                    <v-textarea dense outlined hide-details="auto" rows="3" label="MOTIVOS" v-model="form.Motivo"
+                    <v-textarea dense outlined hide-details="auto" rows="3" label="MOTIVOS" clearable v-model="form.Motivo"
                         :error-messages="form.errors.get('Motivo')">
                     </v-textarea>
                 </v-col>
                 <v-col cols="12" v-if="form.PrecalificacionId == 2">
-                    <v-text-field dense outlined :loading="form.busy" v-model="form.CodigoDonante" label="CODIGO DONANTE"
-                        clearable hide-details="auto" :error-messages="form.errors.get('CodigoDonante')" v-mask="'##########'"
+                    <v-text-field dense outlined :loading="form.busy" clearable v-model="form.CodigoDonante" label="CODIGO DONANTE"
+                        hide-details="auto" :error-messages="form.errors.get('CodigoDonante')" v-mask="'##########'"
                         :readonly="readonly">
                     </v-text-field>
                 </v-col>

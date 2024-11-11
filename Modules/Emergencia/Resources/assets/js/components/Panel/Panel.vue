@@ -30,7 +30,7 @@
                     <v-btn
                         icon
                         class="mr-2"
-                        title="Ir a la atención de enfermería" 
+                        title="Ir a la atención de enfermería"
                         @click="goAtencionEnf()"
                     >
                         <v-avatar size="32">
@@ -68,7 +68,7 @@
                 </v-col>
             </v-row>
         </v-card-subtitle>
-        <v-card-text class="pt-3 px-0">
+        <v-card-text class="pt-3">
             <router-view />
         </v-card-text>
     </v-card>

@@ -6,28 +6,34 @@
             </template>
             <v-card>
                 <v-card-title>
-                    <h6>REGISTRO DE VIAJE</h6>
+                    <v-icon left>mdi-train-car</v-icon>
+                    REGISTRO DE VIAJE
+                    <v-spacer></v-spacer>
+                    <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
+                </v-btn>
                 </v-card-title>
-                <v-card-text class="pb-0">
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
                     <v-form ref="form">
                         <div class="row">
                             <div class="col-sm-6">
-                                <v-text-field v-model="form.FechaViaje" :max="dateMax" :rules="[rules.required]"
+                                <v-text-field v-model="form.FechaViaje" clearable :max="dateMax" :rules="[rules.required]"
                                     hideDetails="auto" outlined type="date" dense label="Fecha Viaje">
                                 </v-text-field>
                             </div>
                             <div class="col-sm-6">
-                                <v-text-field v-model="form.Lugar" :rules="[rules.required]" hideDetails="auto" outlined
+                                <v-text-field v-model="form.Lugar" clearable :rules="[rules.required]" hideDetails="auto" outlined
                                     dense label="Lugar">
                                 </v-text-field>
                             </div>
                             <div class="col-sm-6">
-                                <v-select v-model="permanencia" :items="meta.permanencias" :rules="[rules.required]"
+                                <v-select v-model="permanencia" clearable :items="meta.permanencias" :rules="[rules.required]"
                                     hideDetails="auto" outlined dense label="Duracion">
                                 </v-select>
                             </div>
                             <div class="col-sm-6">
-                                <v-text-field v-model="form.ValorPermanencia" :rules="[rules.required]" hideDetails="auto"
+                                <v-text-field v-model="form.ValorPermanencia" clearable :rules="[rules.required]" hideDetails="auto"
                                     outlined dense label="Permanencia">
                                 </v-text-field>
                             </div>
@@ -36,8 +42,8 @@
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
-                    <v-btn color="danger" text @click="close()"> Cerrar</v-btn>
-                    <v-btn color="primary" text @click="add()"> Agregar</v-btn>
+                    <!-- <v-btn color="danger" text @click="close()"> Cerrar</v-btn> -->
+                    <v-btn color="primary" dark @click="add()"> Agregar</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>

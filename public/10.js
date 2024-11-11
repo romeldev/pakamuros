@@ -313,6 +313,7 @@ var render = function render() {
       loading: _vm.form.busy,
       dense: "",
       outlined: "",
+      clearable: "",
       items: _vm.meta.especialistas,
       label: "Especialista Toma Prueba",
       "hide-details": "auto",
@@ -328,15 +329,16 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "Grupo Sanguineo",
       clearable: "",
+      label: "Grupo Sanguineo",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("GrupoSanguineo"),
       readonly: _vm.readonly
@@ -350,15 +352,16 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "Factor RH",
       clearable: "",
+      label: "Factor RH",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("FactorRh"),
       readonly: _vm.readonly
@@ -372,15 +375,16 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "Titulacion",
       clearable: "",
+      label: "Titulacion",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("Titulacion"),
       readonly: _vm.readonly
@@ -394,15 +398,16 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "Score",
       clearable: "",
+      label: "Score",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("Score"),
       readonly: _vm.readonly
@@ -416,7 +421,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     directives: [{
@@ -429,8 +435,8 @@ var render = function render() {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "Plaquetas",
       clearable: "",
+      label: "Plaquetas",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("Plaquetas"),
       readonly: _vm.readonly
@@ -444,13 +450,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
+      clearable: "",
       items: _vm.meta.fenotipos,
       label: "Fenotipo",
       "hide-details": "auto",
@@ -466,15 +474,16 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "Hemoglobina",
       clearable: "",
+      label: "Hemoglobina",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("Hemoglobina"),
       readonly: _vm.readonly
@@ -488,7 +497,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -510,13 +520,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      sm: "4"
     }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
+      clearable: "",
       items: _vm.meta.accesos_venosos,
       label: "Acceso Venoso",
       "hide-details": "auto",
@@ -532,13 +544,15 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6"
     }
   }, [_c("v-autocomplete", {
     attrs: {
       loading: _vm.form.busy,
       dense: "",
       outlined: "",
+      clearable: "",
       items: _vm.meta.especialistas,
       label: "Especialista Valida Prueba",
       "hide-details": "auto",
@@ -554,13 +568,16 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "4",
+      sm: "2"
     }
   }, [_c("v-switch", {
+    staticClass: "mt-1",
     attrs: {
       "hide-details": "auto",
       inset: "",
-      label: "DIFERIDO",
+      clearable: "",
+      label: "Diferido",
       readonly: _vm.readonly
     },
     on: {
@@ -585,6 +602,7 @@ var render = function render() {
       outlined: "",
       "hide-details": "auto",
       rows: "3",
+      clearable: "",
       label: "MOTIVOS DIFERIDO",
       "error-messages": _vm.form.errors.get("MotivoDiferido")
     },

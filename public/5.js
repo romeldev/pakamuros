@@ -453,7 +453,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_
 
 
 // module
-exports.push([module.i, "\ntd[data-v-4e5639ed] {\r\n    color: black;\r\n    font-family: Helvetica, Arial, sans-serif;\n}\n.custom-switch[data-v-4e5639ed] .v-input--selection-controls__ripple {\r\n    margin: 0px !important;\n}\n.custom-switch[data-v-4e5639ed] .v-label {\r\n    margin: 0px !important;\n}\ntr[data-v-4e5639ed]:hover {\r\n    background-color: #90CAF9;\n}\r\n", ""]);
+exports.push([module.i, "\ntd[data-v-4e5639ed] {\n    color: black;\n    font-family: Helvetica, Arial, sans-serif;\n}\n.custom-switch[data-v-4e5639ed] .v-input--selection-controls__ripple {\n    margin: 0px !important;\n}\n.custom-switch[data-v-4e5639ed] .v-label {\n    margin: 0px !important;\n}\ntr[data-v-4e5639ed]:hover {\n    background-color: #90CAF9;\n}\n", ""]);
 
 // exports
 

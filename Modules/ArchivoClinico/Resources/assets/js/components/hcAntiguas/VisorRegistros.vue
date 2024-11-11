@@ -26,10 +26,10 @@
                 <v-tab-item value="tab-1">
                     <!-- <div style="width: 100vw; height: 100vh;"> -->
                     <v-row>
-                        <v-col cols="12" sm="4" md="4" lg="4" xl="4">
+                        <v-col cols="12" sm="12" md="4" lg="4" xl="4">
                             <HCIdentificacion ref="hcIdentRef"></HCIdentificacion>
                         </v-col>
-                        <v-col v-if="ident" cols="12" sm="8" md="8" lg="8" xl="8">
+                        <v-col v-if="ident" cols="12" sm="12" md="8" lg="8" xl="8">
                             <iframe v-if="ident" type="application/pdf" id="printf" name="printf" frameborder="0"
                                 :style="`overflow: hidden; height: 100%; width: 100%`" height="100%" width="100%"
                                 :src="url_formatted(ident)" eager>
@@ -38,17 +38,23 @@
                     </v-row>
                 </v-tab-item>
                 <v-tab-item value="tab-2">
-                    <v-card width="100vw">
-                        <v-text-field v-model="search" append-icon="mdi-magnify" label="Buscador" single-line
-                            hide-details="auto">
-                        </v-text-field>
-                        <v-data-table :headers="headers" :items="atenciones" :search="search">
-                            <template #item.actions="{ item }">
-                                <v-btn fab x-small outlined color="success" title="Visualizar" @click="openPDF(item)">
-                                    <v-icon x-small color="success"> mdi-eye </v-icon>
-                                </v-btn>
-                            </template>
-                        </v-data-table>
+                    <v-card>
+                        <v-row>
+                            <v-col cols="12" class="mt-2">
+                                <v-text-field v-model="search" append-icon="mdi-magnify" label="Buscador" outlined dense
+                                    hide-details="auto">
+                                </v-text-field>
+                            </v-col>
+                            <v-col cols="12">
+                                <v-data-table :headers="headers" :items="atenciones" disable-sort class="rounded elevation-2" :search="search" dense>
+                                    <template #item.actions="{ item }">
+                                        <v-btn fab x-small outlined color="success" title="Visualizar" @click="openPDF(item)">
+                                            <v-icon small color="success"> mdi-eye </v-icon>
+                                        </v-btn>
+                                    </template>
+                                </v-data-table>
+                            </v-col>
+                        </v-row>
                         <PDFDialog ref="pdfDialog"></PDFDialog>
                     </v-card>
                 </v-tab-item>
@@ -87,8 +93,8 @@ export default {
         ],
         headers: [
             { text: 'Archivo', value: 'name' },
-            { text: 'F.Actualización', value: 'date', 'width': '15rem' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'F. Actualización', value: 'date', 'width': '15rem', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "5rem", align: 'center' },
         ]
     }),
     mounted() {

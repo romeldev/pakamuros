@@ -1,55 +1,36 @@
 <template>
-    <v-card outlined class="mt-2">
+    <v-card class="elevation-0">
         <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
-                    <v-icon left>{{icon}}</v-icon>
-                    {{ title }}
-                    <v-spacer></v-spacer>
-                    <!-- <v-text-field dense outlined
-                        type="search"
-                        placeholder="Buscar filtro"
-                        v-model="form.BuscarTexto"
-                        hide-details="auto"
-                        :error="form.errors.has('BuscarTexto')"
-                        :error-messages="form.errors.get('BuscarTexto')"
-                        @search="getData()"
-                        class="input-prepend"
-                    >
-                        <template #prepend>
-                            <div style="width: 150px;">
-                                <v-select dense outlined
-                                    :items="filters"
-                                    placeholder="Filtro"
-                                    v-model="form.BuscarPor"
-                                    hide-details="auto"
-                                    :error="form.errors.has('BuscarPor')"
-                                    :error-messages="form.errors.get('BuscarPor')"
-                                    @search="getData()"
-                                ></v-select>
-                            </div>
-                        </template>
-                    </v-text-field> -->
-                    <v-btn color="primary" rounded small
-                        @click="clickCrud('create', null, null)"
-                        v-if="!selector && $canItem('PacienteCE', 'Agregar')"
-                    >
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
-                    </v-btn>
-
-                    <!--v-btn @click="$emit('click:close')" icon v-else>
-                        <v-icon>mdi-close</v-icon>
-                    </v-btn-->
-                </v-col>
-
+            <v-icon left>{{icon}}</v-icon>
+            <b class="mt-1">{{ title }}</b>
+            <v-btn icon color="primary" small class="ml-1"
+                @click="clickCrud('create', null, null)"
+                v-if="!selector && $canItem('PacienteCE', 'Agregar')"
+            >
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+            <v-spacer></v-spacer>
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text >
+            <v-row dense>
                 <!-- fitro -->
-                <v-col cols="12">
-                    <v-row>
-                        <!-- NroDocumento -->
-                        <v-col cols="12" sm="6" md="4">
+                        <!-- NroHistoriaClinica -->
+                        <v-col cols="6" sm="6" md="3">
                             <v-text-field dense outlined
-                                type="search"
+                                type="search" clearable
+                                label="N° Archivo"
+                                v-model="form.NroHistoriaClinica"
+                                hide-details="auto"
+                                :error="form.errors.has('NroHistoriaClinica')"
+                                :error-messages="form.errors.get('NroHistoriaClinica')"
+                                @search="getData()"
+                            ></v-text-field>
+                        </v-col>
+                        <!-- NroDocumento -->
+                        <v-col cols="6" sm="6" md="3">
+                            <v-text-field dense outlined
+                                type="search" clearable
                                 label="N° Historia Clínica"
                                 v-model="form.NroDocumento"
                                 hide-details="auto"
@@ -61,24 +42,11 @@
                             ></v-text-field>
                         </v-col>
 
-                        <!-- NroHistoriaClinica -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense outlined
-                                type="search"
-                                label="N° Archivo"
-                                v-model="form.NroHistoriaClinica"
-                                hide-details="auto"
-                                :error="form.errors.has('NroHistoriaClinica')"
-                                :error-messages="form.errors.get('NroHistoriaClinica')"
-                                @search="getData()"
-                            ></v-text-field>
-                        </v-col>
-
                         <!-- AppelidosNombres -->
-                        <v-col cols="12" sm="6" md="4">
+                        <v-col cols="10" sm="10" md="4">
                             <v-text-field dense outlined
-                                type="search"
-                                label="Apellidos"
+                                type="search" clearable
+                                label="Apellidos y Nombres"
                                 v-model="form.AppelidosNombres"
                                 hide-details="auto"
                                 :error="form.errors.has('AppelidosNombres')"
@@ -86,63 +54,103 @@
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
-                    </v-row>
-                </v-col>
-            </v-row>
-        </v-card-title>
+                        <v-col cols="2" sm="2" md="2">
+                            <v-btn fab small class="primary right" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                        </v-col>
+                        <v-col cols="12" class="mt-2 mb-2">
+                            <v-data-table dense
+                                :headers="_headers"
+                                :items="items"
+                                disable-sort
+                                disable-filtering
+                                disable-pagination
+                                hide-default-footer
+                                :loading="loading"
+                                class="elevation-2 rounded"
+                            >
+                                <template v-slot:[`item.ApellidosNombres`]="{ item }">
+                                    {{ item.ApellidosNombres | capitalize }}
+                                </template>
+                                <template v-slot:[`item.FechaNacimiento`]="{ item }" >
+                                    {{ item.FechaNacimiento | moment('DD/MM/YYYY') }}
+                                </template>
 
-        <v-card-text class="pa-0">
-            <v-data-table
-                :headers="_headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-                mobile-breakpoint="0"
-            >   
-                <template v-slot:[`item.ApellidosNombres`]="{ item }"> 
-                    {{ item.ApellidosNombres | capitalize }}
-                </template>
-                <template v-slot:[`item.FechaNacimiento`]="{ item }" >
-                    {{ item.FechaNacimiento | moment('DD/MM/YYYY') }}
-                </template>
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn v-if="$canItem('PacienteCE', 'Modificar')" @click="clickCrud('edit', item, index )" icon small>
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn>
-                    <v-btn v-if="$canItem('PacienteCE', 'Eliminar')" @click="clickCrud('delete', item, index )" icon small>
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
-                    <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Generar Reporte">
-                        <v-icon small>mdi-file-pdf-box</v-icon>
-                    </v-btn>
-                </template>
-                <template v-slot:[`item.selector`]="{ item }" >
-                    <v-btn @click="$emit('click:select', {item} )" icon small>
-                        <v-icon small>mdi-cursor-pointer</v-icon>
-                    </v-btn>
-                </template>
-            </v-data-table>
+
+                                <template v-slot:[`item.actions`]="{ item, index }" >
+                                    <!-- <v-btn v-if="$canItem('PacienteCE', 'Modificar')" @click="clickCrud('edit', item, index )" icon small>
+                                        <v-icon color="success" small>mdi-pencil</v-icon>
+                                    </v-btn>
+                                    <v-btn v-if="$canItem('PacienteCE', 'Eliminar')" @click="clickCrud('delete', item, index )" icon small>
+                                        <v-icon color="error" small>mdi-delete</v-icon>
+                                    </v-btn>-->
+
+                                    <v-menu offset-y>
+                                        <template v-slot:activator="{ on, attrs }">
+                                            <v-btn icon small
+                                                v-bind="attrs"
+                                                v-on="on"
+                                            >
+                                                <v-icon small>mdi-cog</v-icon>
+                                            </v-btn>
+                                        </template>
+                                        <v-list class="py-0 align-items-left" dense>
+                                            <!-- <v-list-item @click="goHojaFiliacion(item.IdPaciente)" icon title="Generar Reporte">
+                                                <v-list-item-title><v-icon color="blue">mdi-file-pdf-box</v-icon></v-list-item-title>
+                                            </v-list-item> -->
+                                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('PacienteCE', 'Modificar')">
+                                                <v-list-item-title>
+                                                    <v-icon small left>mdi-eye</v-icon>
+                                                    Ver
+                                                </v-list-item-title>
+                                            </v-list-item>
+                                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('PacienteCE', 'Modificar')">
+                                                <v-list-item-title class="success--text">
+                                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                                    Editar
+                                                </v-list-item-title>
+                                            </v-list-item>
+                                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('PacienteCE', 'Eliminar')">
+                                                <v-list-item-title class="error--text">
+                                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                                    Eliminar
+                                                </v-list-item-title>
+                                            </v-list-item>
+
+                                        </v-list>
+
+                                    </v-menu>
+                                    <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Generar Reporte">
+                                        <v-icon color="red">mdi-file-pdf-box</v-icon>
+                                    </v-btn>
+                                </template>
+                                <template v-slot:[`item.selector`]="{ item }" >
+                                    <v-btn @click="$emit('click:select', {item} )" icon small>
+                                        <v-icon small>mdi-cursor-pointer</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-data-table>
+                        </v-col>
+                        <v-col cols="12" sm="2" md="2">
+                            <v-select
+                                dense
+                                outlined
+                                v-model="itemsPerPage"
+                                :items="[10, 25, 50, 100]"
+                                label="Ítems por página"
+                                hide-details="auto"
+                                @change="getData()"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="10" md="10">
+                            <v-pagination
+                                v-model="page"
+                                :length="pageCount"
+                                total-visible="6"
+                                @input="getData()"
+                            ></v-pagination>
+                        </v-col>
+            </v-row>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 
@@ -173,12 +181,12 @@ export default {
             ],
 
             headers: [
-                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+                { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Doc.ID', value: 'DocIdentidad' },
-                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'Tipo Documento', value: 'DocIdentidad' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 // { text: 'Ficha Familiar', value: 'FichaFamiliar' },
-                { text: 'Fecha Nacimiento', value: 'FechaNacimiento' },
+                { text: 'Fecha Nacimiento', value: 'FechaNacimiento', align: 'center' },
                 // { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
             ],
 
@@ -203,7 +211,7 @@ export default {
             if( this.selector ){
                 newHeaders.unshift({ text: '', value: 'selector' })
             }else{
-                newHeaders.push({ text: '', value: 'actions' })
+                newHeaders.push({ text: 'Acciones', value: 'actions' })
             }
             return newHeaders
         }

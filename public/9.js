@@ -317,6 +317,7 @@ var render = function render() {
       loading: _vm.form.busy,
       dense: "",
       outlined: "",
+      clearable: "",
       items: _vm.meta.especialistas,
       label: "Especialista",
       "hide-details": "auto",
@@ -332,7 +333,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -354,7 +356,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -376,7 +379,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -398,7 +402,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -420,7 +425,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -442,7 +448,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -464,7 +471,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-select", {
     attrs: {
@@ -474,6 +482,7 @@ var render = function render() {
       items: _vm.meta.accesos_venosos,
       label: "Acceso Venoso",
       "hide-details": "auto",
+      clearable: "",
       "error-messages": _vm.form.errors.get("AccesVenosoId"),
       readonly: _vm.readonly
     },
@@ -486,7 +495,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "6",
+      sm: "3"
     }
   }, [_c("v-select", {
     attrs: {
@@ -494,6 +504,7 @@ var render = function render() {
       outlined: "",
       loading: _vm.form.busy,
       items: _vm.meta.estados_examen,
+      clearable: "",
       label: "Estado Examen",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("EstadoExamenFisicoId"),
@@ -515,6 +526,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       "hide-details": "auto",
+      clearable: "",
       rows: "3",
       label: "Observaciones",
       "error-messages": _vm.form.errors.get("Observacion")

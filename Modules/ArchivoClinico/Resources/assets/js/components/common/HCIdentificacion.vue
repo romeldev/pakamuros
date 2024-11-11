@@ -1,11 +1,16 @@
 <template>
     <v-card :elevation="elevation" :height="height">
+        <!-- :height="height" -->
         <v-card-title class="p-1">
-            <h1>HISTORIA CLINICA</h1>
+            <h4>HISTORIA CLÍNICA
+                <template v-if="!paciente.busy">
+                    #{{ paciente.NroHistoriaClinica }}
+                </template>
+            </h4>
         </v-card-title>
-        <v-card-title class="p-1" v-if="!paciente.busy">
+        <!-- <v-card-title class="p-1" v-if="!paciente.busy">
             <h1>#{{ paciente.NroHistoriaClinica }}</h1>
-        </v-card-title>
+        </v-card-title> -->
         <v-card-text v-if="paciente.busy">
             <v-skeleton-loader v-bind="attrs" type="article, list-item-two-line, table-tfoot"
                 elevation="0"></v-skeleton-loader>
@@ -13,23 +18,23 @@
         <v-card-text v-else>
             <v-row dense no-gutters>
                 <v-col cols="3">
-                    Paciente
+                    <strong>Paciente</strong>
                 </v-col>
                 <v-col cols="9">{{ paciente.ApellidosNombres }}</v-col>
                 <v-col cols="3">
-                    {{ paciente.tipoDocIdentidad }}
+                    <strong>{{ paciente.tipoDocIdentidad }}</strong>
                 </v-col>
                 <v-col cols="9">{{ paciente.NroDocumento }}</v-col>
                 <v-col cols="3">
-                    Dirección
+                    <strong>Dirección</strong>
                 </v-col>
                 <v-col cols="9">{{ paciente.DireccionDomicilio }}</v-col>
                 <v-col cols="3">
-                    F.Nacimiento
+                    <strong>F. Nacimiento</strong>
                 </v-col>
                 <v-col cols="9">{{ paciente.FechaNacimientoText }}</v-col>
                 <v-col cols="3">
-                    Sexo
+                    <strong>Sexo</strong>
                 </v-col>
                 <v-col cols="9">{{ paciente.Sexo }}</v-col>
             </v-row>
@@ -60,7 +65,7 @@ export default {
             Sexo: null,
         }),
         attrs: {
-            class: 'mb-6',
+            class: 'mb-4',
             boilerplate: true,
             elevation: 2,
         },

@@ -2,11 +2,11 @@
     <v-card>
         <v-card-text>
             <v-row dense>
-                <v-col cols="7" md="8">
+                <v-col cols="12" md="8">
                     <v-row dense>
                         <v-col cols="6" md="3">
                             <v-select dense outlined :loading="form.busy" :items="meta.tipos_doc" hide-details="auto"
-                                v-model="form.IdDocIdentidad" label="Tip. Doc"
+                                v-model="form.IdDocIdentidad" label="Tipo Documento"
                                 :error-messages="form.errors.get('IdDocIdentidad')">
                             </v-select>
                         </v-col>
@@ -36,7 +36,7 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-select dense outlined :loading="form.busy" :items="meta.sexos" v-model="form.IdTipoSexo"
+                            <v-select dense clearable outlined :loading="form.busy" :items="meta.sexos" v-model="form.IdTipoSexo"
                                 label="Sexo*" hide-details="auto" :error="form.errors.has('IdTipoSexo')"
                                 :error-messages="form.errors.get('IdTipoSexo')">
                             </v-select>
@@ -48,30 +48,30 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-text-field dense outlined :loading="form.busy" v-model="form.Edad" label="Edad(Años)*"
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.Edad" label="Edad (Años)*"
                                 clearable hide-details="auto" :error-messages="form.errors.get('Edad')" readonly>
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-select dense outlined :loading="form.busy" v-model="form.IdEstadoCivil"
+                            <v-select dense outlined clearable :loading="form.busy" v-model="form.IdEstadoCivil"
                                 :items="meta.estados_civil" label="Estado Civil" hide-details="auto"
                                 :error-messages="form.errors.get('IdEstadoCivil')" :readonly="readonly">
                             </v-select>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-autocomplete :loading="form.busy" dense outlined v-model="form.IdTipoOcupacion"
+                            <v-autocomplete :loading="form.busy" clearable dense outlined v-model="form.IdTipoOcupacion"
                                 :items="meta.ocupaciones" label="Ocupación" hide-details="auto" :readonly="readonly"
                                 :error-messages="form.errors.get('IdTipoOcupacion')">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-text-field dense outlined :loading="form.busy" v-model="form.Telefono" label="Telefono*"
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.Telefono" label="Teléfono*"
                                 clearable hide-details="auto" :error-messages="form.errors.get('Telefono')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
                             <v-autocomplete :loading="form.busy" dense outlined v-model="form.IdEtnia" :items="meta.etnias"
-                                label="Etnia*" hide-details="auto" :readonly="readonly"
+                                label="Etnia*" hide-details="auto" :readonly="readonly" clearable
                                 :error-messages="form.errors.get('IdEtnia')">
                             </v-autocomplete>
                         </v-col>
@@ -80,35 +80,35 @@
                                 hide-details="auto" :error-messages="form.errors.get('Email')">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="12" md="3">
-                            <v-autocomplete :loading="form.busy" :items="meta.departamentos" @change="getProvincias()"
+                        <v-col cols="12" sm="6" md="3">
+                            <v-autocomplete :loading="form.busy" clearable :items="meta.departamentos" @change="getProvincias()"
                                 v-model="form.IdDepartamentoDomicilio" dense outlined label="Departamento"
                                 hide-details="auto" :error-messages="form.errors.get('IdDepartamentoDomicilio')"
                                 :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
-                        <v-col cols="12" md="3">
-                            <v-autocomplete :loading="form.busy" :items="meta.provincias" @change="getDistritos()"
+                        <v-col cols="12" sm="6" md="3">
+                            <v-autocomplete :loading="form.busy" clearable :items="meta.provincias" @change="getDistritos()"
                                 v-model="form.IdProvinciaDomicilio" dense outlined label="Provincia" hide-details="auto"
                                 :error-messages="form.errors.get('IdProvinciaDomicilio')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
-                        <v-col cols="12" md="3">
-                            <v-autocomplete :loading="form.busy" :items="meta.distritos" v-model="form.IdDistritoDomicilio"
+                        <v-col cols="12" sm="6" md="3">
+                            <v-autocomplete :loading="form.busy" clearable :items="meta.distritos" v-model="form.IdDistritoDomicilio"
                                 dense outlined label="Distrito" hide-details="auto" @change="getCentrosPoblados()"
                                 :error-messages="form.errors.get('IdDistritoDomicilio')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
-                        <v-col cols="12" md="3">
-                            <v-autocomplete :loading="form.busy" :items="meta.centrosPoblados"
+                        <v-col cols="12" sm="6" md="3">
+                            <v-autocomplete :loading="form.busy" clearable :items="meta.centrosPoblados"
                                 v-model="form.IdCentroPobladoDomicilio" dense outlined label="Centro Poblado"
                                 hide-details="auto" :error-messages="form.errors.get('IdCentroPobladoDomicilio')"
                                 :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field dense outlined :loading="form.busy" v-model="form.DireccionDomicilio"
-                                label="Dirección domicilio" clearable hide-details="auto"
+                            <v-text-field dense outlined clearable :loading="form.busy" v-model="form.DireccionDomicilio"
+                                label="Dirección domicilio" hide-details="auto"
                                 :error-messages="form.errors.get('DireccionDomicilio')">
                             </v-text-field>
                         </v-col>
@@ -119,8 +119,8 @@
                         </v-col> -->
                     </v-row>
                 </v-col>
-                <v-col cols="5" md="4">
-                    <CSlimDataTable v-if="historico.length > 0" :respHeaders="historicoHeaders" :items="historico">
+                <v-col cols="12" md="4">
+                    <CSlimDataTable class="mb-2" v-if="historico.length > 0" :respHeaders="historicoHeaders" :items="historico">
                         <template #top>
                             <strong class="ml-5">HISTORICO POSTULANTE</strong>
                         </template>
@@ -136,7 +136,7 @@
                             <CState :values="item.Precalificacion" xsmall></CState>
                         </template>
                         <template #actions="{ item }">
-                            <v-btn icon x-small @click="openSolicitud(item.Id)"> <v-icon>mdi-eye</v-icon> </v-btn>
+                            <v-btn icon x-small @click="openSolicitud(item.Id)"> <v-icon color="success">mdi-eye</v-icon> </v-btn>
                         </template>
                     </CSlimDataTable>
                     <ViajesList v-model="form.Viajes"></ViajesList>
@@ -221,12 +221,12 @@ export default {
         }),
         original: null,
         historicoHeaders: [
-            { text: "F. Solicitud", sortable: false, value: "FechaSolicitud" },
-            { text: "Tip. Don.", sortable: false, value: "TipoDonante", },
-            { text: "Diferido", sortable: false, value: "MotivoDiferido", },
-            { text: "Exam. Fisico", sortable: false, value: "EstadoExamenFisico", },
-            { text: "Precalificación", sortable: false, value: "Precalificacion", },
-            { text: "", sortable: false, value: "actions", width: "0.5rem" },
+            { text: "F. Solicitud", sortable: false, value: "FechaSolicitud", align: 'center' },
+            { text: "Tipo Donante", sortable: false, value: "TipoDonante", align: 'center' },
+            { text: "Diferido", sortable: false, value: "MotivoDiferido", align: 'center' },
+            { text: "Examen Físico", sortable: false, value: "EstadoExamenFisico", align: 'center' },
+            { text: "Precalificación", sortable: false, value: "Precalificacion", align: 'center' },
+            { text: "Acciones", sortable: false, value: "actions", width: "0.5rem", align: 'center' },
         ],
     }),
     computed: {

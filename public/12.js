@@ -96,11 +96,12 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     this.RespHeaders = [{
       value: "respuesta",
-      text: "Descripcion"
+      text: "Descripción"
     }, {
       value: "actions",
-      text: "",
-      width: "2rem"
+      text: "Acciones",
+      width: "2rem",
+      align: 'center'
     }];
   },
   methods: {
@@ -163,7 +164,7 @@ var render = function render() {
           attrs: {
             color: "primary",
             dark: "",
-            "x-small": ""
+            small: ""
           }
         }, "v-btn", attrs, false), on), [_vm._v("\n                RESPONDER\n            ")])];
       }
@@ -175,10 +176,22 @@ var render = function render() {
       },
       expression: "dialog"
     }
-  }, [_vm._v(" "), _c("v-card", [_c("v-card-title", [_vm._v("\n                " + _vm._s(_vm.value.pregunta) + "\n                "), _c("b", [_vm._v(_vm._s(_vm.value.repregunta))])]), _vm._v(" "), _c("v-card-title", [_c("v-text-field", {
+  }, [_vm._v(" "), _c("v-card", [_c("v-card-title", [_vm._v("\n                " + _vm._s(_vm.value.pregunta) + "\n                "), _c("b", [_vm._v(_vm._s(_vm.value.repregunta))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
-      solo: "",
-      "single-line": "",
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
+    },
+    on: {
+      click: function click($event) {
+        _vm.dialog = false;
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-title", [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
       "hide-details": "",
       clearable: "",
       label: "Respuesta",
@@ -205,7 +218,9 @@ var render = function render() {
   }, [_c("div", {
     staticClass: "col-12"
   }, [_c("v-data-table", {
+    staticClass: "elevation-2 rounded",
     attrs: {
+      "disable-sort": "",
       dense: "",
       headers: _vm.RespHeaders,
       items: _vm.value.respuestasRePregunta,
@@ -231,22 +246,13 @@ var render = function render() {
           }
         }, [_c("v-icon", {
           attrs: {
-            color: "error"
+            color: "error",
+            small: ""
           }
-        }, [_vm._v("mdi-minus-circle-outline")])], 1)];
+        }, [_vm._v("mdi-delete")])], 1)];
       }
     }])
-  })], 1)])]), _vm._v(" "), _c("v-divider"), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "error",
-      text: ""
-    },
-    on: {
-      click: function click($event) {
-        _vm.dialog = false;
-      }
-    }
-  }, [_vm._v(" Cerrar ")])], 1)], 1)], 1)], 1);
+  })], 1)])])], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

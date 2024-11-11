@@ -42,7 +42,7 @@
                 <v-icon>mdi-magnify</v-icon>
                 </v-btn>
             </v-col>
-            <v-col cols="12" sm="12" md="12" class="mt-n5 mb-2">
+            <v-col cols="12" sm="12" md="12" class="mt-n6 mb-2">
                 <v-data-table dense
                     disable-sort
                     :headers="headers"
@@ -57,10 +57,9 @@
                     {{ item.ApellidosNombres | capitalize}}
                     </template>
                     <template v-slot:item.actions="{ item }">
-                    <v-btn
-                        icon @click="addPaciente(item)"
+                    <v-btn style="width: 20px; height: 20px;" fab dark color="primary" @click="addPaciente(item)"
                     >
-                        <v-icon color="primary" >mdi-plus</v-icon>
+                        <v-icon small>mdi-plus</v-icon>
                     </v-btn>
                     </template>
                 </v-data-table>
@@ -78,7 +77,7 @@
                 <v-pagination
                 v-model="pagination.current_page"
                 :length="pagination.last_page"
-                total-visible="7"
+                total-visible="6"
                 next-icon="mdi-menu-right"
                 prev-icon="mdi-menu-left"
                 @input="handlePageChange"
