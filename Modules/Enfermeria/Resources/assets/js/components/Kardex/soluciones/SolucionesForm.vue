@@ -106,7 +106,7 @@
                                                 <span>CARGAR DETALLE DE RECETA</span>
                                             </v-tooltip>
                                         </v-btn-toggle>
-                                        <RecetasModal ref="receta" @click:item="handleInsumoReceta" />
+                                        <RecetasFamModal ref="receta" @click:item="handleInsumoReceta" />
                                     </th>
                                 </tr>
                                 <tr>
@@ -168,12 +168,12 @@
 import { mapState } from 'vuex';
 import VSelectMedicamento from '../VSelectMedicamento.vue';
 import PrescripcionesModal from '../PrescripcionesModal.vue';
-import RecetasModal from '../RecetasModal.vue';
+import RecetasFamModal from '../RecetasFamModal.vue';
 export default {
     components: {
         PrescripcionesModal,
         VSelectMedicamento,
-        RecetasModal
+        RecetasFamModal
     },
     data: () => ({
         icon: 'mdi-table',

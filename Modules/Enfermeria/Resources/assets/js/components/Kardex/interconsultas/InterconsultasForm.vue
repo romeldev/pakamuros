@@ -12,10 +12,20 @@
             <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12">
-                        <v-autocomplete dense outlined label="Medicamento" :items="medicamentos" v-model="form.IdMedicamento"
-                            hide-details="auto" :error="form.errors.has('IdMedicamento')" item-value="IdMedicamento"
-                            item-text="Insumo" :error-messages="form.errors.get('IdMedicamento')" :readonly="form.busy">
-                        </v-autocomplete>
+                        <v-text-field dense outlined label="Examen Solicitado" v-model="form.Producto"
+                            hide-details="auto" :error="form.errors.has('Producto')"
+                            :error-messages="form.errors.get('Producto')" :readonly="!isNull(form.IdProducto)">
+                            <template #append>
+                                <v-btn v-if="isNull(form.IdProducto)" icon color="primary"
+                                    @click="$refs.recetas.open(atencion.IdAtencion)" :disabled="form.busy">
+                                    <v-icon>mdi-magnify</v-icon>
+                                </v-btn>
+                                <v-btn v-else icon color="error" :disabled="form.busy" @click="clearInsumoReceta()">
+                                    <v-icon>mdi-close</v-icon>
+                                </v-btn>
+                            </template>
+                        </v-text-field>
+                        <RecetasSrvModal ref="recetas" @click:item="handleInsumoReceta" />
                     </v-col>
                     <v-col cols="12">
                         <v-autocomplete dense outlined label="Turno" :items="meta.turnos" v-model="form.IdTurno"
@@ -46,27 +56,36 @@
 </template>
 <script>
 import moment from 'moment';
+import RecetasSrvModal from '../RecetasSrvModal.vue';
 import { mapState } from 'vuex';
 export default {
+    components: {
+        RecetasSrvModal,
+    },
     data: () => ({
         icon: 'mdi-table',
-        title: 'ADMINISTRACIÓN',
+        title: 'EJECUCIÓN DE EXAMENES',
         action: 'create',
         dialog: false,
-        apiUrl: '/enfermeria/kardex/seguimiento/medicamento/administracion',
+        apiUrl: '/enfermeria/kardex/seguimiento/solicitud/ejecutada',
         meta: {},
         form: new Form({
-            IdMedicamentoAdministracion: null,
-            IdMedicamento: null,
+            IdSolicitudEjecutada: null,
             IdSeguimiento: null,
-            IdEstado: 1,
+            IdReceta: null,
+            IdRecetaItem: null,
+            IdProducto: null,
+            Producto: null,
+            Cantidad: 1,
             IdTurno: null,
+            IdEstado: 1,
             FechaHoraRegistro: null,
             FechaHoraEjecucion: moment().format('YYYY-MM-DDTHH:mm'),
         }),
     }),
     computed: {
         ...mapState({
+            atencion: (state) => state.enfermeria.kardex.form.Atencion,
             medicamentos: state => state.enfermeria.kardex.form.Medicamentos || [],
         }),
     },
@@ -103,12 +122,12 @@ export default {
                     this.$emit("event:success", this.action, data.data);
                 } else if (this.action === "delete") {
                     let { data } = await this.form.delete(
-                        `${this.apiUrl}/${this.form.IdMedicamentoAdministracion}`
+                        `${this.apiUrl}/${this.form.IdSolicitudEjecutada}`
                     );
                     this.$emit("event:success", this.action, this.form.data());
                 } else if (this.action === "edit") {
                     let { data } = await this.form.put(
-                        `${this.apiUrl}/${this.form.IdMedicamentoAdministracion}`
+                        `${this.apiUrl}/${this.form.IdSolicitudEjecutada}`
                     );
                     this.$emit("event:success", this.action, data.data);
                 }
@@ -120,7 +139,7 @@ export default {
         },
         async fetchMeta() {
             try {
-                let { data } = await this.$fetchCommon('/enfermeria/common', 'metaKardexSolucionAdministracion');
+                let { data } = await this.$fetchCommon('/enfermeria/common', 'metaKardexProcedimientoEjecucion');
                 this.meta = data;
             } catch (error) {
                 this.$toast2("error", error);
@@ -130,7 +149,19 @@ export default {
             let time = moment().format('HH:mm');
             let turno = this.meta.turnos.find(t => t.inicio <= time && t.fin >= time);
             this.form.IdTurno = turno?.value || 3;
-        }
+        },
+        async handleInsumoReceta(item) {
+            this.form.IdProducto = item.IdProducto;
+            this.form.IdReceta = item.IdReceta;
+            this.form.IdRecetaItem = item.IdRecetaItem;
+            this.form.Producto = item.Nombre;
+        },
+        clearInsumoReceta() {
+            this.form.IdProducto = null;
+            this.form.IdReceta = null;
+            this.form.IdRecetaItem = null;
+            this.form.Producto = null;
+        },
     }
 }
 </script>

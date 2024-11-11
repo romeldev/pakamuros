@@ -8,8 +8,8 @@
 </template>
 
 <script>
-import List from '@moduleEnfermeria/components/Kardex/procedimientos/ProcedimientoList.vue';
-import Form from '@moduleEnfermeria/components/Kardex/procedimientos/ProcedimientoForm.vue';
+import List from '@moduleEnfermeria/components/Kardex/solicitudes/SolicitudesList.vue';
+import Form from '@moduleEnfermeria/components/Kardex/solicitudes/SolicitudesForm.vue';
 export default {
     components: {
         List,

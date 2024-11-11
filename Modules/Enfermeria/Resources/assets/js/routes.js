@@ -112,9 +112,14 @@ export default [
                         component: require('@moduleEnfermeria/views/atencion/kardex/KardexMedicamentoView').default,
                     },
                     {
-                        path: "procedimientos",
-                        name: "enfermeria.kardex.seguimiento.procedimientos",
-                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexProcedimientoView').default,
+                        path: "solicitudes",
+                        name: "enfermeria.kardex.seguimiento.solicitudes",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexSolicitudView').default,
+                    },
+                    {
+                        path: "interconsultas",
+                        name: "enfermeria.kardex.seguimiento.interconsultas",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexInterconsultaView').default,
                     },
                 ]
             },

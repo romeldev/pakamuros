@@ -4,9 +4,11 @@ namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class KardexMedicamentoAdministracion extends ModelBase
 {
+    use SoftDeletes;
     protected $table = "EnfKardexMedicamentoAdministracion";
     protected $primaryKey = "IdMedicamentoAdministracion";
     public $timestamps = false;
@@ -66,5 +68,12 @@ class KardexMedicamentoAdministracion extends ModelBase
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
         return $this;
+    }
+
+    public function deleteData()
+    {
+        $this->delete();
+        auditStore($this, 'ELIMINO');
+        return true;
     }
 }

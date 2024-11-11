@@ -19,6 +19,7 @@ class KardexShowResource extends JsonResource
         $seguimientos = $this->Seguimientos->sortByDesc('FechaApertura');
         $soluciones = $this->Soluciones->sortByDesc('FechaRegistro');
         $medicamentos = $this->Medicamentos->sortBy('Insumo.Nombre');
+        // $procedimientos = $this->Procedimientos->sortBy('Insumo.Nombre');
         return [
             'IdKardex'                  => $this->IdKardex,
             'IdAtencion'                => $this->IdAtencion,

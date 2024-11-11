@@ -28,6 +28,7 @@ class CreateEnfKardexMedicamentosTable extends Migration
             $table->dateTime('FechaRegistro')->useCurrent();
             $table->unsignedBigInteger('IdEmpleado');
             $table->text('Observaciones')->nullable();
+            $table->softDeletes();
         });
     }
 

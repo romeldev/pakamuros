@@ -40,22 +40,6 @@
                     <span>ELIMINAR</span>
                 </v-tooltip>
             </slot>
-            <!-- <slot name="opt.watch">
-                <v-btn @click="$emit('click', 'read')" v-if="!(hiddeWatch || !can('C'))" fab x-small color="primary"
-                    title="VISUALIZAR">
-                    <v-icon>mdi-eye</v-icon>
-                </v-btn>
-            </slot>
-            <v-btn @click="$emit('click', 'edit')" v-if="!(hiddeEdit || !can('M'))" fab x-small color="warning"
-                title="EDITAR">
-                <v-icon>mdi-pencil</v-icon>
-            </v-btn>
-            <slot name="opt.delete">
-                <v-btn @click="$emit('click', 'delete')" v-if="!(hiddeDelete || !can('E'))" fab x-small color="error"
-                    title="ELIMINAR">
-                    <v-icon>mdi-delete</v-icon>
-                </v-btn>
-            </slot> -->
             <slot name="body.prepend"></slot>
         </slot>
     </v-speed-dial>
@@ -64,33 +48,13 @@
 <script>
 export default {
     props: {
-        hiddeWatch: {
-            type: Boolean,
-            default: false,
-        },
-        hiddeEdit: {
-            type: Boolean,
-            default: false,
-        },
-        hiddeDelete: {
-            type: Boolean,
-            default: false,
-        },
-        permissions: {
-            type: String,
-        },
-        direction: {
-            type: String,
-            default: "left",
-        },
-        disabled: {
-            type: Boolean,
-            default: false,
-        },
-        transition: {
-            type: String,
-            default: "slide-x-transition",
-        },
+        hiddeWatch: { type: Boolean, default: false, },
+        hiddeEdit: { type: Boolean, default: false, },
+        hiddeDelete: { type: Boolean, default: false, },
+        permissions: { type: String, },
+        direction: { type: String, default: "left", },
+        disabled: { type: Boolean, default: false, },
+        transition: { type: String, default: "slide-x-transition", },
     },
     data: () => ({
         fab: false,

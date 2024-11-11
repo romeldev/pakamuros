@@ -3,22 +3,10 @@
 namespace Modules\Enfermeria\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Enfermeria\Models\Kardex;
 
 class KardexMedicamentoRequest extends FormRequest
 {
-    /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
-    }
-
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
     public function rules()
     {
         $rules = [
@@ -47,5 +35,31 @@ class KardexMedicamentoRequest extends FormRequest
             'Medicamentos.*.IdViaAdministracion' => 'Vía',
             'Medicamentos.*.UnidadMedida' => 'Unidad de Medida',
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
+                $this->validateAdministraciones($validator);
+            });
+        }
+    }
+
+    private function validateAdministraciones($validator)
+    {
+        //detalles
+        $medicamentos = collect($this->input('Medicamentos'));
+        //eliminados
+        $kardex = $this->route('kardex');
+        $medicamentoActuales = $kardex->medicamentos->pluck('IdMedicamento');
+        $medicamentoEliminar = $medicamentoActuales->diff($medicamentos->pluck('IdMedicamento'));
+        foreach ($medicamentoEliminar as $medicamento) {
+            $kardexMed = $kardex->medicamentos->where('IdMedicamento', $medicamento)->first();
+            if ($kardexMed->administraciones->count() > 0) {
+                throw new \Exception("No se puede eliminar el medicamento {$kardexMed->Insumo->Nombre} porque tiene administraciones registradas");
+
+            }
+        }
     }
 }

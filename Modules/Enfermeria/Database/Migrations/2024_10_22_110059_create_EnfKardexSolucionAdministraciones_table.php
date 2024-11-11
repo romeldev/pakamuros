@@ -23,6 +23,7 @@ class CreateEnfKardexSolucionAdministracionesTable extends Migration
             $table->dateTime('FechaHoraInicio')->nullable();
             $table->dateTime('FechaHoraFin')->nullable();
             $table->dateTime('FechaHoraRegistro')->useCurrent();
+            $table->softDeletes();
         });
     }
 

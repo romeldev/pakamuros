@@ -4,7 +4,7 @@ namespace Modules\Enfermeria\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class KardexMetaRecetaResource extends JsonResource
+class KardexMetaRecetaSrvResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -19,29 +19,27 @@ class KardexMetaRecetaResource extends JsonResource
             'Fecha' => $this->Fecha->format('d-m-Y H:i:s'),
             'IdCuenta' => $this->Atencion->IdCuentaAtencion,
             'Servicio' => $this->Servicio->Nombre,
-            'Recetas' => $this->RecetasFarm->map(function ($receta) {
+            'Medico' => $this->Medico->Empleado->ApellidosNombres,
+            'Recetas' => $this->RecetasServ->map(function ($receta) {
                 return [
                     'IdReceta'  => $receta->idReceta,
                     'Fecha'     => $receta->FechaReceta->format('d-m-Y H:i:s'),
+                    'PuntoCarga'=> $receta->PuntoCarga->Descripcion,
                     'IdCuenta'  => $receta->idCuentaAtencion,
                     'Servicio'  => $receta->Servicio->Nombre,
-                    'Detalles'  => $receta->Detalles->map(function ($detalle) {
-                        // dd($detalle->Frecuencia);
+                    'Detalles'  => $receta->Detalles->map(function ($detalle) use($receta) {
                         return [
+                            'IdReceta'              => $receta->idReceta,
+                            'IdRecetaItem'          => $detalle->idItem,
+                            'Cantidad'              => $detalle->CantidadPedida,
+                            'Precio'                => $detalle->Precio,
+                            'Total'                 => $detalle->Total,
+                            'Observaciones'         => $detalle->observaciones,
+                            'DxCIE10'               => $detalle->Diagnostico->CodigoCIE10,
+                            //ITEMS
                             'IdProducto'            => $detalle->Item->IdProducto,
                             'Codigo'                => $detalle->Item->Codigo,
                             'Nombre'                => $detalle->Item->CodigoNombre,
-                            'IdViaAdministracion'   => $detalle->IdViaAdministracion,
-                            'Via'                   => $detalle->Via->Descripcion,
-                            'UnidadMedida'          => $detalle->UnidadMedida,
-                            'DosisUnitaria'         => $detalle->DosisUnitaria,
-                            'DuracionTratamiento'   => $detalle->DuracionTratamiento,
-                            'IdFrecuencia'          => $detalle->IdFrecuencia,
-                            'Frecuencia'            => $detalle->FrecuenciaModel->Descripcion,
-                            'Observaciones'         => $detalle->Frecuencia,
-                            'Cantidad'              => $detalle->CantidadPedida,
-                            'Precio'                => $detalle->Precio,
-                            'Indicacion'            => $detalle->Indicacion2,
                         ];
                     }),
                 ];

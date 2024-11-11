@@ -4,13 +4,14 @@ namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\TipoFinanciamiento;
-use App\SIGH\Models\Maestra\RecetaDosis;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\RecetaVia;
 use App\User;
 
 class KardexSolucion extends ModelBase
 {
+    use SoftDeletes;
     protected $table = 'EnfKardexSoluciones';
     protected $primaryKey = 'IdSolucion';
     public $timestamps = false;
@@ -119,7 +120,9 @@ class KardexSolucion extends ModelBase
 
     public function deleteData()
     {
-        $this->insumos()->delete();
-        return $this->delete();
+        if ($this->administraciones()->count() > 0)  throw new \Exception("No se puede eliminar la solución, ya tiene administraciones registradas");
+        $this->delete();
+        auditStore($this, 'ELIMINO');
+        return true;
     }
 }

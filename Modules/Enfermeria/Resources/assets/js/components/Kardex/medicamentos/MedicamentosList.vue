@@ -85,7 +85,7 @@
 <script>
 import { mapState } from 'vuex';
 import VSelectMedicamento from '../VSelectMedicamento.vue';
-import RecetasModal from '../RecetasModal.vue';
+import RecetasModal from '../RecetasFamModal.vue';
 import { Errors } from 'vform';
 export default {
     components: {

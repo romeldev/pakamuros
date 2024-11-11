@@ -48,15 +48,16 @@ export default {
     data: () => ({
         icon: 'mdi-table',
         title: "EXAMENES DE AYUDA AL DIAGNOSTICO",
-        apiUrl: '/enfermeria/kardex/seguimiento/solucion',
         IdSeguimiento: null,
         IdMedicamento: null,
         form: new Form({
             TipoSolucion: null,
         }),
         headers: [
-            { text: 'ID', value: 'IdMedicamentoAdministracion', align: 'start' },
-            { text: 'Insumo', value: 'Insumo', align: 'start' },
+            { text: 'ID', value: 'IdSolicitudEjecutada', align: 'start' },
+            { text: 'N°Seg.', value: 'IdSeguimiento', align: 'start' },
+            { text: 'PuntoCarga', value: 'PuntoCarga', align: 'start' },
+            { text: 'Item', value: 'Producto', align: 'start' },
             { text: 'Estado', value: 'Estado', align: 'start' },
             { text: 'Turno', value: 'Turno', align: 'start' },
             { text: 'F.Administración', value: 'FechaHoraEjecucion', align: 'start' },
@@ -68,17 +69,14 @@ export default {
         ...mapState({
             data: state => state.enfermeria.kardex.form,
             seguimientos: state => state.enfermeria.kardex.form.Seguimientos || [],
-            medicamentos: state => state.enfermeria.kardex.form.Medicamentos || [],
         }),
         seguimiento() {
             return this.seguimientos.find(x => x.IdSeguimiento == this.IdSeguimiento) || {};
         },
-        medicamento() {
-            return this.medicamentos.find(x => x.IdMedicamento == this.IdMedicamento) || {};
-        },
         administraciones() {
-            if (this.isNull(this.IdMedicamento)) return this.seguimiento.MedicamentoAdministraciones;
-            return this.seguimiento.MedicamentoAdministraciones.filter(x => x.IdMedicamento == this.IdMedicamento);
+            let filters = this.seguimiento.SolicitudesEjecutadas;
+            if (!this.AdminEnSeguimiento) filters = this.seguimientos.map(x => x.SolicitudesEjecutadas).flat();
+            return filters;
         },
 
     },
@@ -92,14 +90,14 @@ export default {
     },
     methods: {
         update(event, data) {
-            let index = this.seguimiento.MedicamentoAdministraciones.findIndex(x => x.IdMedicamentoAdministracion == data.IdMedicamentoAdministracion);
+            let index = this.seguimiento.SolicitudesEjecutadas.findIndex(x => x.IdSolicitudEjecutada == data.IdSolicitudEjecutada);
             if (event == 'create') {
-                this.seguimiento.MedicamentoAdministraciones.unshift(data);
+                this.seguimiento.SolicitudesEjecutadas.unshift(data);
             } else if (event == 'edit') {
-                this.seguimiento.MedicamentoAdministraciones[index] = data;
-                this.seguimiento.MedicamentoAdministraciones = JSON.parse(JSON.stringify(this.seguimiento.MedicamentoAdministraciones));
+                this.seguimiento.SolicitudesEjecutadas[index] = data;
+                this.seguimiento.SolicitudesEjecutadas = JSON.parse(JSON.stringify(this.seguimiento.SolicitudesEjecutadas));
             } else if (event == 'delete') {
-                this.seguimiento.MedicamentoAdministraciones.splice(index, 1);
+                this.seguimiento.SolicitudesEjecutadas.splice(index, 1);
             }
         },
         calHeight() {

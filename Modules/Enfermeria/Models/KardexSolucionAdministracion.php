@@ -3,9 +3,11 @@
 namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class KardexSolucionAdministracion extends ModelBase
 {
+    use SoftDeletes;
     protected $table = "EnfKardexSolucionAdministraciones";
     protected $primaryKey = "IdSolucionAdministracion";
     public $timestamps = false;
@@ -64,5 +66,12 @@ class KardexSolucionAdministracion extends ModelBase
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
         return $this;
+    }
+
+    public function deleteData()
+    {
+        $this->delete();
+        auditStore($this, 'ELIMINO');
+        return true;
     }
 }

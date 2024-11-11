@@ -95,10 +95,10 @@ export default {
         menus: [
             { title: 'Soluciones', name: 'soluciones', icon: 'mdi-medication-outline' },
             { title: 'Medicamentos', name: 'medicamentos', icon: 'mdi-pill' },
-            { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
-            { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
             { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
             { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
+            { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
+            { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
         ],
     }),
 

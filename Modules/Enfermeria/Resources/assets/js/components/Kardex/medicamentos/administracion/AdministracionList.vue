@@ -3,6 +3,7 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ titleCmp }}</b>
+            <VueSwitch class="mt-1 ml-2" labelTrue="SOLO ADMINISTRADO EN EL SEGUIMIENTO" v-model="AdminEnSeguimiento" />
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3 info" x-small
                 @click="$emit('click:crud', 'create', { IdMedicamento: IdMedicamento, IdSeguimiento: IdSeguimiento })">
@@ -30,7 +31,7 @@
                             {{ item.FechaHoraFin | moment('DD/MM/YYYY HH:mm') }}
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
-                            <CDataActionsDial @click="$emit('click:crud', $event, item)">
+                            <CDataActionsDial @click="$emit('click:crud', $event, item)" :disabled="disabledCrud(item)">
                             </CDataActionsDial>
                         </template>
                     </v-data-table>
@@ -49,12 +50,14 @@ export default {
         icon: 'mdi-table',
         apiUrl: '/enfermeria/kardex/seguimiento/solucion',
         IdSeguimiento: null,
+        AdminEnSeguimiento: true,
         IdMedicamento: null,
         form: new Form({
             TipoSolucion: null,
         }),
         headers: [
             { text: 'ID', value: 'IdMedicamentoAdministracion', align: 'start' },
+            { text: 'N°Seg.', value: 'IdSeguimiento', align: 'start' },
             { text: 'Insumo', value: 'Insumo', align: 'start' },
             { text: 'Estado', value: 'Estado', align: 'start' },
             { text: 'Turno', value: 'Turno', align: 'start' },
@@ -80,8 +83,10 @@ export default {
             return this.medicamentos.find(x => x.IdMedicamento == this.IdMedicamento) || {};
         },
         administraciones() {
-            if (this.isNull(this.IdMedicamento)) return this.seguimiento.MedicamentoAdministraciones;
-            return this.seguimiento.MedicamentoAdministraciones.filter(x => x.IdMedicamento == this.IdMedicamento);
+            let filters = this.seguimiento.MedicamentoAdministraciones;
+            if (!this.AdminEnSeguimiento) filters = this.seguimientos.map(x => x.MedicamentoAdministraciones).flat();
+            if (this.isNull(this.IdMedicamento)) return filters;
+            return filters.filter(x => x.IdMedicamento == this.IdMedicamento);
         },
 
     },
@@ -108,6 +113,9 @@ export default {
         calHeight() {
             let height = (window.innerHeight / 2) - 200;
             return height;
+        },
+        disabledCrud(item) {
+            return item.IdSeguimiento != this.IdSeguimiento;
         }
     }
 }

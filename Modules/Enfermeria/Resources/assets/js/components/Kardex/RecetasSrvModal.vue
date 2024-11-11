@@ -12,7 +12,8 @@
             <v-card-text class="pt-3">
                 <v-skeleton-loader v-if="form.busy" type="list-item-three-line" :loading="form.busy" />
                 <v-timeline v-else align-top dense>
-                    <v-timeline-item  v-for="(evolucion, key) in items" v-if="evolucion.Recetas.length > 0" :key="key" small
+                    <v-timeline-item v-for="(evolucion, key) in items" v-if="evolucion.Recetas.length > 0" :key="key"
+                        small
                         :color="registro.IdEvolucion === evolucion.IdEvolucion ? 'purple lighten-3' : 'teal lighten-3'">
                         <v-expansion-panels>
                             <v-expansion-panel>
@@ -23,34 +24,38 @@
                                         </v-col>
                                         <v-col cols="12" sm="9">
                                             <strong>N°({{ evolucion.IdEvolucion }})</strong>
-                                            {{ evolucion.Servicio }}
+                                            {{ evolucion.Medico }}
                                         </v-col>
                                     </v-row>
                                 </v-expansion-panel-header>
                                 <v-expansion-panel-content>
-                                    <table class="table table-sm" style="font-size: .78rem" width="100%">
-                                        <tbody v-for="receta, in evolucion.Recetas" :key="receta.IdReceta">
-                                            <tr><td colspan="7" class="text-center" style="border: none;"><em>RECETA N° {{ receta.IdReceta }}</em></td></tr>
-                                            <tr class="text-center" style="background-color: #f1f1f1">
-                                                <th>MEDICAMENTOS</th>
-                                                <th>VIA</th>
-                                                <th>DOSIS</th>
-                                                <th>UM</th>
-                                                <th>FREC.</th>
-                                                <th>DURACIÓN</th>
-                                                <th>CANT</th>
-                                            </tr>
-                                            <tr v-for="(det, i) in receta.Detalles" style="font-size: .83rem" @click="clickItem(det)" :key="i" id="item">
-                                                <td>{{ det.Nombre }}</td>
-                                                <td class="text-center">{{ det.Via }}</td>
-                                                <td class="text-center">{{ det.DosisUnitaria }}</td>
-                                                <td class="text-center">{{ det.UnidadMedida }}</td>
-                                                <td class="text-center">{{ det.Frecuencia }}</td>
-                                                <td class="text-center">{{ det.DuracionTratamiento }}</td>
-                                                <td class="text-center">{{ det.Cantidad }}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                    <v-expansion-panels>
+                                        <v-expansion-panel v-for="receta, in evolucion.Recetas" :key="receta.IdReceta">
+                                            <v-expansion-panel-header>
+                                                <strong><em>RECETA N° {{ receta.IdReceta }} - {{ receta.PuntoCarga }}</em></strong>
+                                            </v-expansion-panel-header>
+                                            <v-expansion-panel-content>
+                                                <table class="table table-sm" style="font-size: .78rem" width="100%">
+                                                    <tbody>
+                                                        <tr class="text-center" style="background-color: #f1f1f1">
+                                                            <th>NOMBRE</th>
+                                                            <th>DX</th>
+                                                            <th>CANT</th>
+                                                            <th>OBSERVACIONES</th>
+                                                        </tr>
+                                                        <tr v-for="(det, i) in receta.Detalles"
+                                                            style="font-size: .83rem" @click="clickItem(det)" :key="i"
+                                                            id="item">
+                                                            <td>{{ det.Nombre }}</td>
+                                                            <td class="text-center">{{ det.DxCIE10 }}</td>
+                                                            <td class="text-center">{{ det.Cantidad }}</td>
+                                                            <td class="text-center">{{ det.Observaciones }}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </v-expansion-panel-content>
+                                        </v-expansion-panel>
+                                    </v-expansion-panels>
                                 </v-expansion-panel-content>
                             </v-expansion-panel>
                         </v-expansion-panels>
@@ -66,7 +71,7 @@ import { mapState } from "vuex";
 export default {
     data: () => ({
         icon: 'mdi-table',
-        title: 'RECETAS-MEDICAMENTOS',
+        title: 'SOLICITUDES DE EXAMENES',
         dialog: false,
         items: new Array(),
         form: new Form({
@@ -97,7 +102,7 @@ export default {
         async fetchMeta() {
             try {
                 this.form.busy = true;
-                let { data } = await this.$fetchCommon('/enfermeria/common', 'getMetaKardexRecetas', this.form.data());
+                let { data } = await this.$fetchCommon('/enfermeria/common', 'getMetaKardexRecetasSrv', this.form.data());
                 this.items = data;
             } catch (error) {
                 this.$toast2('error', error)
@@ -114,7 +119,7 @@ export default {
 </script>
 
 <style scoped>
-tr:hover#item{
+tr:hover#item {
     cursor: pointer;
     background-color: #fdf7ec;
 }

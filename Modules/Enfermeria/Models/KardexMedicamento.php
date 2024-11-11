@@ -7,10 +7,12 @@ use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\RecetaVia;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use App\User;
 
 class KardexMedicamento extends ModelBase
 {
+    use SoftDeletes;
     protected $table = 'SISJAEN.dbo.EnfKardexMedicamentos';
     protected $primaryKey = 'IdMedicamento';
     public $timestamps = false;
@@ -95,6 +97,13 @@ class KardexMedicamento extends ModelBase
 
         auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
         return $this;
+    }
+
+    public function deleteData()
+    {
+        $this->delete();
+        auditStore($this, 'ELIMINO');
+        return true;
     }
 
 }

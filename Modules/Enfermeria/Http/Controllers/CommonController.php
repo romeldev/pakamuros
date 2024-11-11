@@ -307,7 +307,7 @@ class CommonController extends Controller
         return response()->json($records);
     }
 
-    private function getMetaKardexRecetas($request)
+    private function getMetaKardexRecetasFarm($request)
     {
         $validator = Validator::make($request->all(), ['IdAtencion' => 'required|integer']);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
@@ -323,13 +323,14 @@ class CommonController extends Controller
             })
             ->with([
                 'Servicio',
+                'Medico',
                 'RecetasFarm' => function ($query) use ($closure) {
                     $query->whereHas('Detalles', function ($query) use ($closure) {
                         $query->whereHas('Item', $closure);
                     })->with([
                         'Detalles' => function ($query) use ($closure) {
                             $query->whereHas('Item', $closure)
-                                ->with(['Item', 'Via','FrecuenciaModel']);
+                                ->with(['Item', 'Via', 'FrecuenciaModel']);
                         }
                     ]);
                 }
@@ -338,10 +339,44 @@ class CommonController extends Controller
             ->orderBy('Fecha', 'desc')
             ->get();
 
-        return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaRecetaResource::collection($records));
+        return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaRecetaFarmResource::collection($records));
+    }
+
+    private function getMetaKardexRecetasSrv($request)
+    {
+        $validator = Validator::make($request->all(), ['IdAtencion' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $records = \App\SIGH\Models\Common\Evolucion::query()
+            ->whereHas('RecetasServ', function ($query) {
+                $query->whereHas('Detalles');
+            })
+            ->with([
+                'Servicio',
+                'Medico',
+                'RecetasServ' => function ($query) {
+                    $query->whereHas('Detalles')->with([
+                        'Detalles' => function ($query) {
+                            $query->with(['Item']);
+                        }
+                    ]);
+                }
+            ])
+            ->where('IdAtencion', $request->IdAtencion)
+            ->orderBy('Fecha', 'desc')
+            ->get();
+
+        return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaRecetaSrvResource::collection($records));
     }
 
     private function metaKardexSolucionAdministracion()
+    {
+        $meta['turnos'] = \Modules\Enfermeria\Models\Turno::DisplaySelect();
+        $meta['estados'] = \Modules\Enfermeria\Models\EstadoEjecucion::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function metaKardexProcedimientoEjecucion()
     {
         $meta['turnos'] = \Modules\Enfermeria\Models\Turno::DisplaySelect();
         $meta['estados'] = \Modules\Enfermeria\Models\EstadoEjecucion::DisplaySelect();
