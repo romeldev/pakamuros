@@ -198,6 +198,16 @@ export default {
                 evolucion[val] = value[val]
             })
         },
+
+        UPDATE_EVOLUCION_SE_HOSPITALIZA: (state, value) => {
+            let evolucion = state.evoluciones.find(x => x.IdEvolucion == value)
+            evolucion['SeHospitaliza'] = 'SI'
+            /*Object.keys(value).forEach(val => {
+                evolucion[val] = value[val]
+            })*/
+        },
+
+        
     },
 
     actions: {

@@ -120,6 +120,9 @@ class AtencionAlta extends ModelSIGH
         $this->Atencion->Cuenta->IdEstado = EstadoCuenta::ALTA_MEDICA;
         $this->Atencion->Cuenta->save();
 
+        $this->Atencion->ultimaEvolucion->SeHospitaliza = true;
+        $this->Atencion->ultimaEvolucion->save();
+
         return $this;
     }
 

@@ -160,7 +160,7 @@
 
         <v-row class="mx-2 pb-5">
                 <!-- pregunta -->
-            <v-col cols="12" sm="12">
+            <!--v-col cols="12" sm="12">
                 <span><strong> Se Hospitalizará o se dará Alta? </strong></span>
                 <v-radio-group
                     :disabled="readMode"
@@ -181,8 +181,8 @@
                         value="NO"
                     ></v-radio>
                 </v-radio-group>
-            </v-col>
-            <v-col cols="12" v-if="evolucion.SeHospitaliza == 'SI'" class="pt-0">
+            </v-col-->
+            <v-col cols="12" v-if="/*evolucion.SeHospitaliza == 'SI'*/ esEvolucionActual && ateEmTieneAlta" class="pt-0">
                 <v-alert dense
                     outlined
                     type="info"
@@ -198,7 +198,7 @@
 
         <v-card-actions class="mx-3" v-if="form.IdEvolucion">
             <v-btn
-                v-if="(form.IdEvolucion != evolucionCero.IdEvolucion || esHospi) && evolucion.SeHospitaliza=='NO'"
+                v-if="(form.IdEvolucion != evolucionCero.IdEvolucion || esHospi) /*&& evolucion.SeHospitaliza=='NO'*/ && !esEvolucionActual && !ateEmTieneAlta"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
                 class="info"
@@ -228,7 +228,7 @@
             </v-btn>
 
             <v-btn
-                v-if="form.IdEvolucion == evolucionCero.IdEvolucion && !esHospi && evolucionCero.SeHospitaliza=='NO'"
+                v-if="form.IdEvolucion == evolucionCero.IdEvolucion && !esHospi /*&& evolucionCero.SeHospitaliza=='NO'*/ && !ateEmTieneAlta"
                 @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
@@ -332,6 +332,7 @@ export default {
             medicos: state => state.repo.maestras.medicos,
             //evolucion: state => state.emergencia.evolucion.form,
             estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
+            //alta: state => state.emergencia.atencion.alta,
         }),
 
         esHospi(){
@@ -341,6 +342,10 @@ export default {
         message(){ //add
             return `La Hoja de ${this.esEvolucionCero ? 'Historia Clínica ' : 'Evolución '} se imprimirá en la opción Egreso`
         },
+
+        esEvolucionAlta(){
+
+        }
     },
 
     methods: {

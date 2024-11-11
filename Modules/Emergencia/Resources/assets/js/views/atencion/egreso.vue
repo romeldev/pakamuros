@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined width="700" class="mx-auto">
+    <v-card outlined width="765" class="mx-auto">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
             <span>{{ trasladoHospi ? 'TRANSFERENCIA' : title }}</span>
@@ -188,7 +188,7 @@
                 INFORME
             </v-btn>
             <v-btn
-                v-if="esEvolucionCero && !esHospi && evolucionActual.SeHospitaliza=='SI' && ateEmTieneAlta"
+                v-if="esEvolucionCero && !esHospi /*&& evolucionActual.SeHospitaliza=='SI'*/ && ateEmTieneAlta"
                 @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
@@ -197,7 +197,7 @@
                 HISTORIA
             </v-btn>
             <v-btn
-                v-if="(!esEvolucionCero || esHospi) && evolucionActual.SeHospitaliza=='SI' && ateEmTieneAlta"
+                v-if="(!esEvolucionCero || esHospi) /*&& evolucionActual.SeHospitaliza=='SI'*/ && ateEmTieneAlta"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
                 class="info"
@@ -386,6 +386,7 @@ export default {
                 const {data} = await this.form.put(`/emergencia/atenciones/${this.atencion.IdAtencion}/alta`)
                 this.$toast('success', 'Alta registrada correctamente!')
                 this.$store.commit('emergencia/atencion/SET_ALTA', data.data)
+                this.$store.commit('emergencia/atencion/UPDATE_EVOLUCION_SE_HOSPITALIZA', this.evolucionActual.IdEvolucion)
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocrrió un error al registrar el alta')
