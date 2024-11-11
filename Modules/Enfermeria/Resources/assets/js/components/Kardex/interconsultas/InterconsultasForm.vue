@@ -12,20 +12,20 @@
             <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12">
-                        <v-text-field dense outlined label="Examen Solicitado" v-model="form.Producto"
-                            hide-details="auto" :error="form.errors.has('Producto')"
-                            :error-messages="form.errors.get('Producto')" :readonly="!isNull(form.IdProducto)">
+                        <v-text-field dense outlined label="Interconsulta Solicitada" v-model="form.EspecialidadSolicitada"
+                            hide-details="auto" :error="form.errors.has('IdInterconsulta')"
+                            :error-messages="form.errors.get('IdInterconsulta')" :readonly="!isNull(form.IdInterconsulta)">
                             <template #append>
-                                <v-btn v-if="isNull(form.IdProducto)" icon color="primary"
+                                <v-btn v-if="isNull(form.IdInterconsulta)" icon color="primary"
                                     @click="$refs.recetas.open(atencion.IdAtencion)" :disabled="form.busy">
                                     <v-icon>mdi-magnify</v-icon>
                                 </v-btn>
-                                <v-btn v-else icon color="error" :disabled="form.busy" @click="clearInsumoReceta()">
+                                <v-btn v-else icon color="error" :disabled="form.busy" @click="clearInterconsulta()">
                                     <v-icon>mdi-close</v-icon>
                                 </v-btn>
                             </template>
                         </v-text-field>
-                        <RecetasSrvModal ref="recetas" @click:item="handleInsumoReceta" />
+                        <InterconsultasModal ref="recetas" @click:item="handleInterconsulta" />
                     </v-col>
                     <v-col cols="12">
                         <v-autocomplete dense outlined label="Turno" :items="meta.turnos" v-model="form.IdTurno"
@@ -56,27 +56,24 @@
 </template>
 <script>
 import moment from 'moment';
-import RecetasSrvModal from '../RecetasSrvModal.vue';
+import InterconsultasModal from '../InterconsultasModal.vue';
 import { mapState } from 'vuex';
 export default {
     components: {
-        RecetasSrvModal,
+        InterconsultasModal,
     },
     data: () => ({
         icon: 'mdi-table',
         title: 'EJECUCIÓN DE EXAMENES',
         action: 'create',
         dialog: false,
-        apiUrl: '/enfermeria/kardex/seguimiento/solicitud/ejecutada',
+        apiUrl: '/enfermeria/kardex/seguimiento/interconsulta/ejecutada',
         meta: {},
         form: new Form({
-            IdSolicitudEjecutada: null,
+            IdInterconsultaEjecutada: null,
             IdSeguimiento: null,
-            IdReceta: null,
-            IdRecetaItem: null,
-            IdProducto: null,
-            Producto: null,
-            Cantidad: 1,
+            IdInterconsulta: null,
+            EspecialidadSolicitada: null,
             IdTurno: null,
             IdEstado: 1,
             FechaHoraRegistro: null,
@@ -122,12 +119,12 @@ export default {
                     this.$emit("event:success", this.action, data.data);
                 } else if (this.action === "delete") {
                     let { data } = await this.form.delete(
-                        `${this.apiUrl}/${this.form.IdSolicitudEjecutada}`
+                        `${this.apiUrl}/${this.form.IdInterconsultaEjecutada}`
                     );
                     this.$emit("event:success", this.action, this.form.data());
                 } else if (this.action === "edit") {
                     let { data } = await this.form.put(
-                        `${this.apiUrl}/${this.form.IdSolicitudEjecutada}`
+                        `${this.apiUrl}/${this.form.IdInterconsultaEjecutada}`
                     );
                     this.$emit("event:success", this.action, data.data);
                 }
@@ -150,17 +147,13 @@ export default {
             let turno = this.meta.turnos.find(t => t.inicio <= time && t.fin >= time);
             this.form.IdTurno = turno?.value || 3;
         },
-        async handleInsumoReceta(item) {
-            this.form.IdProducto = item.IdProducto;
-            this.form.IdReceta = item.IdReceta;
-            this.form.IdRecetaItem = item.IdRecetaItem;
-            this.form.Producto = item.Nombre;
+        async handleInterconsulta(item) {
+            this.form.IdInterconsulta = item.IdInterconsulta;
+            this.form.EspecialidadSolicitada = item.EspecialidadSolicitada;
         },
-        clearInsumoReceta() {
-            this.form.IdProducto = null;
-            this.form.IdReceta = null;
-            this.form.IdRecetaItem = null;
-            this.form.Producto = null;
+        clearInterconsulta() {
+            this.form.IdInterconsulta = null;
+            this.form.EspecialidadSolicitada = null;
         },
     }
 }

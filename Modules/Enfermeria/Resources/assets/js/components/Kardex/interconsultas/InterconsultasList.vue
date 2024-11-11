@@ -3,9 +3,10 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
+            <VueSwitch class="mt-1 ml-2" labelTrue="SOLO EJECUTADOS EN EL SEGUIMIENTO" v-model="AdminEnSeguimiento" />
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3 info" x-small
-                @click="$emit('click:crud', 'create', { IdMedicamento: IdMedicamento, IdSeguimiento: IdSeguimiento })">
+                @click="$emit('click:crud', 'create', { IdSeguimiento: IdSeguimiento })">
                 <v-icon small left>mdi-plus</v-icon> NUEVO
             </v-btn>
         </v-card-subtitle>
@@ -47,17 +48,17 @@ export default {
     },
     data: () => ({
         icon: 'mdi-table',
-        title: "EXAMENES DE AYUDA AL DIAGNOSTICO",
+        title: "INTERCONSULTAS",
+        AdminEnSeguimiento: true,
         IdSeguimiento: null,
-        IdMedicamento: null,
         form: new Form({
             TipoSolucion: null,
         }),
         headers: [
-            { text: 'ID', value: 'IdSolicitudEjecutada', align: 'start' },
+            { text: 'ID', value: 'IdInterconsultaEjecutada', align: 'start' },
             { text: 'N°Seg.', value: 'IdSeguimiento', align: 'start' },
-            { text: 'PuntoCarga', value: 'PuntoCarga', align: 'start' },
-            { text: 'Item', value: 'Producto', align: 'start' },
+            { text: 'EspecialidadSolicitada', value: 'EspecialidadSolicitada', align: 'start' },
+            // { text: 'ServicioSolicitado', value: 'ServicioSolicitado', align: 'start' },
             { text: 'Estado', value: 'Estado', align: 'start' },
             { text: 'Turno', value: 'Turno', align: 'start' },
             { text: 'F.Administración', value: 'FechaHoraEjecucion', align: 'start' },
@@ -74,8 +75,8 @@ export default {
             return this.seguimientos.find(x => x.IdSeguimiento == this.IdSeguimiento) || {};
         },
         administraciones() {
-            let filters = this.seguimiento.SolicitudesEjecutadas;
-            if (!this.AdminEnSeguimiento) filters = this.seguimientos.map(x => x.SolicitudesEjecutadas).flat();
+            let filters = this.seguimiento.InterconsultasEjecutadas;
+            if (!this.AdminEnSeguimiento) filters = this.seguimientos.map(x => x.InterconsultasEjecutadas).flat();
             return filters;
         },
 
@@ -90,19 +91,15 @@ export default {
     },
     methods: {
         update(event, data) {
-            let index = this.seguimiento.SolicitudesEjecutadas.findIndex(x => x.IdSolicitudEjecutada == data.IdSolicitudEjecutada);
+            let index = this.seguimiento.InterconsultasEjecutadas.findIndex(x => x.IdInterconsultaEjecutada == data.IdInterconsultaEjecutada);
             if (event == 'create') {
-                this.seguimiento.SolicitudesEjecutadas.unshift(data);
+                this.seguimiento.InterconsultasEjecutadas.unshift(data);
             } else if (event == 'edit') {
-                this.seguimiento.SolicitudesEjecutadas[index] = data;
-                this.seguimiento.SolicitudesEjecutadas = JSON.parse(JSON.stringify(this.seguimiento.SolicitudesEjecutadas));
+                this.seguimiento.InterconsultasEjecutadas[index] = data;
+                this.seguimiento.InterconsultasEjecutadas = JSON.parse(JSON.stringify(this.seguimiento.InterconsultasEjecutadas));
             } else if (event == 'delete') {
-                this.seguimiento.SolicitudesEjecutadas.splice(index, 1);
+                this.seguimiento.InterconsultasEjecutadas.splice(index, 1);
             }
-        },
-        calHeight() {
-            let height = (window.innerHeight / 2) + 130;
-            return height;
         }
     }
 }
@@ -153,11 +150,5 @@ td {
 
 td:last-child {
     text-align: left;
-}
-
-
-.calHeight {
-    height: calc(80vh - 150px);
-    overflow-y: auto;
 }
 </style>

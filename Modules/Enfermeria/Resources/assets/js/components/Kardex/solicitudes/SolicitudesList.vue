@@ -3,9 +3,10 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
+            <VueSwitch class="mt-1 ml-2" labelTrue="SOLO EJECUTADOS EN EL SEGUIMIENTO" v-model="AdminEnSeguimiento" />
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3 info" x-small
-                @click="$emit('click:crud', 'create', { IdMedicamento: IdMedicamento, IdSeguimiento: IdSeguimiento })">
+                @click="$emit('click:crud', 'create', { IdSeguimiento: IdSeguimiento })">
                 <v-icon small left>mdi-plus</v-icon> NUEVO
             </v-btn>
         </v-card-subtitle>
@@ -49,7 +50,7 @@ export default {
         icon: 'mdi-table',
         title: "EXAMENES DE AYUDA AL DIAGNOSTICO",
         IdSeguimiento: null,
-        IdMedicamento: null,
+        AdminEnSeguimiento: true,
         form: new Form({
             TipoSolucion: null,
         }),

@@ -382,4 +382,23 @@ class CommonController extends Controller
         $meta['estados'] = \Modules\Enfermeria\Models\EstadoEjecucion::DisplaySelect();
         return response()->json($meta);
     }
+
+    private function getMetaKardexInterconsultas($request)
+    {
+        $validator = Validator::make($request->all(), ['IdAtencion' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $records = \App\SIGH\Models\Common\Evolucion::query()
+            ->whereHas('Interconsultas')
+            ->with([
+                'Servicio',
+                'Medico',
+                'Interconsultas'
+            ])
+            ->where('IdAtencion', $request->IdAtencion)
+            ->orderBy('Fecha', 'desc')
+            ->get();
+
+        return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaInterconsultaResource::collection($records));
+    }
 }
