@@ -182,7 +182,7 @@ class PacienteAdmin extends Paciente {
         }
 
         // Actualiza NroHistoria en el paciente
-        $this->NroHistoriaClinica = $this->historia->NroHistoriaClinica;       
+        $this->NroHistoriaClinica = $this->historia->NroHistoriaClinica;
         $this->save();
         return $this->historia;
     }
@@ -233,6 +233,15 @@ class PacienteAdmin extends Paciente {
         // End If
         $this->sunasa->save();
         // dd('sunasa', $this->sunasa);
+        $this->saveInNovarad();
         return $this->sunasa;
+    }
+
+    public function saveInNovarad(){
+        $sync = Parametro::findKey('Novarad.SINCRONIZAR') == 1;
+        if( !$sync ) return false;
+        $event = $this->isNew ? \Modules\HL7\Models\ADT::EVENT_REGISTER : \Modules\HL7\Models\ADT::EVENT_UPDATE;
+        $hl7 = \Modules\HL7\Models\ADT::build($this->IdPaciente, null, $event);
+        return $hl7->send();
     }
 }

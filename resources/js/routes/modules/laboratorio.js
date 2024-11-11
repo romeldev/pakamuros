@@ -27,11 +27,6 @@ let temp = [
         component: require('../../views/laboratorio/reportes/ResultadosServicio.vue').default
     },
     {
-        path: "/spa/laboratorio/reportes/produccion",
-        name: "laboratorio.reportes.produccion.area",
-        component: require('../../views/laboratorio/reportes/ProduccionArea.vue').default
-    },
-    {
         path: "/spa/laboratorio/reportes/paciente",
         name: "laboratorio.reportes.examen.paciente",
         component: require('../../views/laboratorio/reportes/ExamenesPorPaciente.vue').default

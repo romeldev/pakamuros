@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="showModal" width="50rem" persistent>
+    <v-dialog v-model="showModal" width="50rem" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
             <v-fab-transition>
                 <v-btn color="error" fab small dark top right absolute @click="close()">

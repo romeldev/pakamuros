@@ -191,6 +191,7 @@ class PrinterController extends Controller
 
     public function reconnect(PrinterReconnectRequest $request)
     {
+        auditStore('Impresoras', 'Reconectar',0, $request->conexion);
         $resp = Impresora::reconnect($request->all());
         return response()->json($resp);
     }
