@@ -60,7 +60,7 @@ class CatalogoServicio extends ModelSIGH {
 
     public function getCodigoNombreAttribute()
     {
-        return $this->attributes['Codigo'] . ' - ' . $this->attributes['Nombre'];
+        return ($this->attributes['Codigo']?? "") . ' - ' . ($this->attributes['Nombre']?? "");
     }
 
     public function grupo()

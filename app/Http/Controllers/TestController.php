@@ -9,6 +9,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Common\EstanciaActual2;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Models\EvolucionActual;
@@ -28,18 +29,14 @@ use Modules\SISPRO\Models\Paquete;
 use Illuminate\Support\Facades\Http;
 use Modules\Center\Events\AtencionFinalizada;
 use Modules\Center\Models\FhirTrama;
+use Modules\Center\Services\FuaServiceJson;
 use Modules\Center\Services\PkcService;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $atencion = Atencion::find(654577);
-        $atencion = Atencion::find(2);
-        event(new AtencionFinalizada($atencion));
-        dd('event dispached!');
-
-
+        
     }
 
     public function atencionFull()

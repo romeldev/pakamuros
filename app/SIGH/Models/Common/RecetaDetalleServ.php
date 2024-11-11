@@ -19,7 +19,7 @@ class RecetaDetalleServ extends RecetaDetalle {
 
     public function item()
     {
-        return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto');
+        return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto')->withDefault();
     }
 
     public function detalleItem()

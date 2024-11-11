@@ -7,6 +7,8 @@ use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Modules\Center\Http\Resources\AtencionResource;
+use Modules\Center\Services\FuaServiceJson;
+use Modules\SISPRO\Models\Fua;
 
 class AtencionController extends Controller
 {
@@ -69,5 +71,24 @@ class AtencionController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
         return AtencionResource::collection($data);
+    }
+
+    public function generateNewFua(Request $request)
+    {
+        // $fua = Fua::query()
+        //     ->has('fuaDiagnosticos')
+        //     ->has('fuaMedicamentos')
+        //     ->has('fuaInsumos')
+        //     ->has('fuaProcedimientos')
+        //     ->has('fuaSmis')
+        //     ->where('IdEstado', 4) // solo enviados
+        //     ->first();
+
+        $fua = Fua::find(38091);
+        $fuaService = new FuaServiceJson();
+        $fuaService->setFua($fua);
+        $trama = $fuaService->build();
+
+        return response()->json($trama);
     }
 }

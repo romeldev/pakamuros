@@ -34,6 +34,7 @@ use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
+use Modules\SISPRO\Models\Fua;
 
 class AtencionController extends Controller
 {
@@ -441,4 +442,6 @@ class AtencionController extends Controller
         return $pdf->inline();
 
     }
+
+
 }

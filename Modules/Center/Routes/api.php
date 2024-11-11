@@ -23,4 +23,14 @@ Route::prefix('center')->group(function() {
         Route::get('trama/{atencion}/bundle', 'TramaJsonController@bundle');
     });
 
+    Route::get('generate-new-fua', 'AtencionController@generateNewFua');
+
+
+    Route::get('fuas-json/atenciones', 'FuaJsonController@atenciones');
+    Route::get('fuas-json', 'FuaJsonController@index');
+    Route::post('fuas-json/{fua}', 'FuaJsonController@store');
+    Route::get('fuas-json/{fua}/trama', 'FuaJsonController@trama');
+    Route::post('fuas-json/{fua}/send', 'FuaJsonController@send');
+    Route::post('fuas-json/{fua}/check-status', 'FuaJsonController@checkStatus');
+
 });

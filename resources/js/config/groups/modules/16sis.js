@@ -75,5 +75,11 @@ export default {
             to: { name: "sis.maestros" },
             clave: "SisConfigFua",
         },
+        {
+            icon: "mdi-code-json",
+            title: "Fua JSON",
+            to: { name: "sis.fua-json" },
+            clave: "SisMasivo",
+        },
     ],
 };

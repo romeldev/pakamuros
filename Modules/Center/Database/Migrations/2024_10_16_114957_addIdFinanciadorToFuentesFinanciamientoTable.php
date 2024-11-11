@@ -42,7 +42,7 @@ class AddIdFinanciadorToFuentesFinanciamientoTable extends Migration
             [ 'IdFuenteFinanciamiento' => 1, 'IdFinanciador' => 1, 'descripcion'=> 'PARTICULAR' ],
             [ 'IdFuenteFinanciamiento' => 3, 'IdFinanciador' => 2, 'descripcion'=> 'SIS' ],
             [ 'IdFuenteFinanciamiento' => 4, 'IdFinanciador' => 4, 'descripcion'=>	'SOAT' ],
-            [ 'IdFuenteFinanciamiento' => 5, 'IdFinanciador' => null, 'descripcion'=> 'CREDITO HOSPITALARIO' ],
+            [ 'IdFuenteFinanciamiento' => 5, 'IdFinanciador' => 1, 'descripcion'=> 'CREDITO HOSPITALARIO' ],
             [ 'IdFuenteFinanciamiento' => 6, 'IdFinanciador' => 3, 'descripcion'=> 'ESSALUD' ],
             [ 'IdFuenteFinanciamiento' => 7, 'IdFinanciador' => 8, 'descripcion'=> 'SALUDPOL' ],
             [ 'IdFuenteFinanciamiento' => 8, 'IdFinanciador' => 9, 'descripcion'=> 'PRIVADOS' ],

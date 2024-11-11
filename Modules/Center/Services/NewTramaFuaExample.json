@@ -1,0 +1,186 @@
+{
+    "credenciales": {
+        "usuario": "setisis",
+        "contrasena": "1234",
+        "ip": "5"
+    },
+    "atencion": [
+        {
+            "idAtencion": 6,
+            "loteFua": "123",
+            "nroFua": "00000001",
+            "renipress": "00000001",
+            "idCategoria": "01",
+            "nivel": "01",
+            "idPuntoDigitacion": 0,
+            "idComponente": "1",
+            "idDisaAsegurado": "001",
+            "idLoteAsegurado": "02",
+            "idCorrelativoAsegurado": "000000001",
+            "idSecuenciaAsegurado": "02",
+            "idTablaAsegurado": "1",
+            "idContratoAsegurado": "0000000010",
+            "idPlan": "02",
+            "idGrupoPoblacional": "01",
+            "idTipoDocAsegurado": "1",
+            "numDocAsegurado": "0000000010",
+            "apePaterno": "Calisaya",
+            "apeMaterno": "Apaza",
+            "nombres": "Ivan",
+            "fecNac": "2024-10-27T20:19:32.824Z",
+            "idSexo": "1",
+            "idUbigeo": "140101",
+            "historiaClinica": "00000000000000000020",
+            "idTipoAtencion": "1",
+            "idCondicionMaterna": "1",
+            "idModalidadAtencion": "1",
+            "nroAutorizacion": "000000000000015",
+            "montoAutorizado": 0,
+            "fecHoraAtencion": "2024-10-27T20:19:32.824Z",
+            "renipressReferencia": "0000000010",
+            "nroHojaReferencia": "00000000000000000020",
+            "idServicio": "003",
+            "idOrigenPersonal": "1",
+            "idLugarAtencion": "1",
+            "idDestinoAsegurado": "1",
+            "fecIngresoHospitalizacion": "2024-10-27T20:19:32.824Z",
+            "fecAltaHospitalizacion": "2024-10-27T20:19:32.824Z",
+            "renipressContraReferencia": "0000000010",
+            "nroHojaContraReferencia": "00000000000000000020",
+            "fecParto": "2024-10-27T20:19:32.824Z",
+            "idGrupoRiesgo": "02",
+            "fecFallecimiento": "2024-10-27T20:19:32.824Z",
+            "renipressOfertaFlexible": "0000000010",
+            "idEtnia": "02",
+            "idIafas": "1",
+            "idCodigoIafas": "0000000000000000020",
+            "idUps": "000006",
+            "fecCorteAdministrativo": "2024-10-27T20:19:32.824Z",
+            "idUdr": "003",
+            "loteAutorizaVinculado": "02",
+            "nroAutorizaVinculado": "000006",
+            "disaFuaVinculado": "00000008",
+            "loteFuaVinculado": "003",
+            "nroFuaVinculado": "00000008",
+            "idTipoDocRespAte": "02",
+            "numDocRespAte": "0000000010",
+            "idTipoPersonalSalud": "02",
+            "idEspecialidadRespAte": "02",
+            "esEgresadoRespAte": "1",
+            "colegiaturaRespAte": "000006",
+            "rneRespAte": "000006",
+            "idTipoDocDigitador": "1",
+            "numDocDigitador": "000000009",
+            "fecHoraRegistro": "2024-10-27T20:19:32.824Z",
+            "observacion": "ninugna observacion cantidad 250 caracteres",
+            "versionAplicativo": "000000009",
+            "codigoAcreditacion": "00000000000000000020",
+            "fecHoraIniFuaAdm": "2024-10-27T20:19:32.824Z",
+            "fecHoraFinFuaAdm": "2024-10-27T20:19:32.824Z",
+            "idMotivoIngresoCasaMaterna": 0,
+            "idCasaMaterna": "0004",
+            "fecHoraCrea": "2024-10-27T20:19:32.824Z",
+            "idEstado": "1",
+            "esObservado": "1",
+            "atDiagnosticos": [
+                {
+                    "codigo": "00005",
+                    "nroDiagnostico": 0,
+                    "tipoMovimiento": "1",
+                    "tipoDiagnostico": 0
+                }
+            ],
+            "atInsumos": [
+                {
+                    "codigo": "00005",
+                    "nroDiagnostico": 0,
+                    "cantPrescrita": 0,
+                    "cantEntregada": 0,
+                    "lote": "00000000000000000020",
+                    "nroSerie": "00000000000000000020",
+                    "registroSanitario": "00000000000000000020",
+                    "fecVencimiento": "00000000000000000020",
+                    "contieneOtrosDatos": "1"
+                }
+            ],
+            "atMedicamentos": [
+                {
+                    "codigo": "00005",
+                    "nroDiagnostico": 0,
+                    "cantPrescrita": 0,
+                    "cantEntregada": 0,
+                    "fecPetitorio": "2024-10-27T20:19:32.824Z",
+                    "nroDocPetitorio": "00000000000000000020",
+                    "lote": "00000000000000000020",
+                    "nroSerie": "00000000000000000020",
+                    "registroSanitario": "00000000000000000020",
+                    "fecVencimiento": "00000000000000000020",
+                    "contieneOtrosDatos": "1"
+                }
+            ],
+            "atProcedimientos": [
+                {
+                    "codigo": "00005",
+                    "nroDiagnostico": 0,
+                    "cantPrescrita": 0,
+                    "cantEntregada": 0,
+                    "resultado": "50 caracteres"
+                }
+            ],
+            "atRecienNacidos": [
+                {
+                    "nroRN": 0,
+                    "tipoDocumento": "1",
+                    "nroDocumento": "0000000010",
+                    "disaAfiliacion": "003",
+                    "formatoContratoAfil": "02",
+                    "nroContratoAfil": "000000009",
+                    "secuenciaContAfil": "02",
+                    "apePaterno": "40 caracteres",
+                    "apeMaterno": "40 caracteres",
+                    "primerNombre": "35 caracteres",
+                    "segundoNombre": "35 caracteres",
+                    "identificadorRegAfil": 0,
+                    "identificadorTabla": "1"
+                }
+            ],
+            "atServAdicionales": [
+                {
+                    "codigo": "003"
+                }
+            ],
+            "atServMatInfantiles": [
+                {
+                    "codigo": "003",
+                    "resultado": "0000000000000000019"
+                }
+            ],
+            "atTransportes": [
+                {
+                    "codigo": 0,
+                    "nroPasajeros": 0,
+                    "cantidad": 0,
+                    "precio": 0,
+                    "total": 0
+                }
+            ],
+            "atViaticos": [
+                {
+                    "codigo": 0,
+                    "nroDias": 0,
+                    "nroComisionados": 0,
+                    "total": 0
+                }
+            ],
+            "atOtrosGastos": [
+                {
+                    "codigo": 0,
+                    "cantidad": 0,
+                    "nroDias": 0,
+                    "precio": 0,
+                    "total": 1
+                }
+            ]
+        }
+    ]
+}

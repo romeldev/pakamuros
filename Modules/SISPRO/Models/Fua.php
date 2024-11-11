@@ -8,6 +8,7 @@ use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Carbon\Carbon;
+use Modules\Center\Models\FuaJson;
 use Modules\SISPRO\Models\Generador as FuaGenerator;
 use Modules\SISPRO\Models\Maestra\CategoriaEess;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
@@ -176,6 +177,11 @@ class Fua extends ModelSISPRO {
         'Manual' => 'boolean',
         'IdResponsableFinal' => 'integer',
     ];
+
+    public function FuaJson()
+    {
+        return $this->hasOne(FuaJson::class, 'IdFua', 'IdFua');
+    }
 
     public function getTituloAttribute()
     {
