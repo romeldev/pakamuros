@@ -242,7 +242,7 @@
     </div>
 
     <!-- DESTINO -->
-    @if ($esUltimaEvolucion)
+    @if ($esUltimaEvolucion && $atencion->FechaEgreso)
     <br>
     <div>
         <span class="text-bold">DESTINO DE EGRESADO: </span> {{ $atencion->DestinoAtencion->Descripcion }}

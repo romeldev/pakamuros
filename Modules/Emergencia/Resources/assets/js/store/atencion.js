@@ -46,19 +46,23 @@ export default {
         GET_APPNAME: (state) => state.appname,
 
         GET_ESTANCIA_ACTUAL: (state) => {
-            return state.estancias.at(0) ||{}
+            const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion);
+            return estancias.at(0) ||{}
         },
 
         GET_EVOLUCION_ACTUAL: (state) => {
-            return state.evoluciones.at(0) ||{}
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion);
+            return evoluciones.at(0) ||{}
         },
 
         GET_EVOLUCION_CERO: (state) => {
-            return state.evoluciones.at(-1) ||{}
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion);
+            return evoluciones.at(-1) ||{}
         },
 
         GET_ESTANCIA_INGRESO: (state) => {
-            return state.estancias.at(-1) ||{}
+            const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion);
+            return estancias.at(-1) ||{}
         }
     },
 

@@ -340,7 +340,7 @@ export default {
         },
 
         message(){ //add
-            return `La Hoja de ${this.esEvolucionCero ? 'Historia Clínica ' : 'Evolución '} se imprimirá en la opción Egreso`
+            return `La Hoja de ${this.esEvolucionCero ? (this.esHospi ? 'Evolución' :'Historia Clínica ') : 'Evolución '} se imprimirá en la opción Egreso`
         },
 
     },

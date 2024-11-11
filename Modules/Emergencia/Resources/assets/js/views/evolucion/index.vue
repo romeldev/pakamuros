@@ -140,7 +140,7 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
-        this.addEmerHosp()
+        this.addEmerHosp()   
     },
 
     computed: {
