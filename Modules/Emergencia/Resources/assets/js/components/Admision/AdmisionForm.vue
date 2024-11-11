@@ -274,7 +274,7 @@
                             </v-col>
 
                             <!-- REFERENCIA -->
-                            <v-col cols="12">
+                            <v-col cols="12" v-if="esReferencia">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>REFERENCIA</b>
@@ -606,7 +606,7 @@ export default {
 
     mounted() {
         // this.getMeta()
-
+        
     },
 
     computed: {
@@ -710,6 +710,11 @@ export default {
 
             return false
         },
+
+        esReferencia(){
+            let origen = this.origenesAtencion.find(origen => origen.IdOrigenAtencion == this.form.IdOrigenAtencion)
+            return origen?.Codigo == 'R'
+        }
     },
 
     methods: {
