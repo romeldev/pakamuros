@@ -26,7 +26,6 @@ use App\SIGH\Models\Maestra\RecetaEstado;
 use Illuminate\Support\Facades\Validator;
 use Modules\Farmacia\Models\SubComponente;
 use Modules\Farmacia\Models\TipoDocumento;
-use App\SIGH\Models\Facturacion\PuntoCarga;
 use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\TipoInventario;
@@ -37,22 +36,18 @@ use App\SIGH\Models\Common\TipoFinanciamiento;
 use Modules\Farmacia\Models\InventarioCabecera;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
-use App\Models\Farmacia\FactCatalogoBienesInsumos;
-use App\SIGH\Models\Common\FactCatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
 use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
-use Modules\Farmacia\Http\Resources\MedicamentosResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
-use Modules\Common\Http\Resources\CatalogoBienInsumoResource;
 use Modules\Farmacia\Http\Resources\CatBienesInsumosResource;
 use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
-use Modules\Common\Http\Resources\FactCatalogoPaqueteResource;
 use Modules\Common\Http\Resources\FactCatalogoProductoResource;
 use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 use Modules\Common\Http\Resources\FactCatalogoBienInsumoResource;
-use Modules\Common\Models\FactCatalogoServiciosPtos as ModelsFactCatalogoServiciosPtos;
+use Modules\Farmacia\Http\Resources\CatalogoMedicamentoResource;
+use Modules\Farmacia\Http\Resources\CatalogoPaqueteMedicamentoResource;
 
 class CommonController extends Controller
 {
@@ -634,7 +629,7 @@ class CommonController extends Controller
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return \App\Http\Resources\Buscar\CatalogoMedicamentoResource::collection($data);
+        return CatalogoMedicamentoResource::collection($data);
     }
 
     public function catalogoPaquetesMedicamentos(Request $request)
@@ -672,7 +667,7 @@ class CommonController extends Controller
             ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return \App\Http\Resources\Buscar\CatalogoPaqueteMedicamentoResource::collection($data);
+        return CatalogoPaqueteMedicamentoResource::collection($data);
     }
 
     public function searchDiagnosticos(Request $request)
@@ -787,7 +782,7 @@ class CommonController extends Controller
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return \App\Http\Resources\Buscar\CatalogoMedicamentoResource::collection($data);
+        return CatalogoMedicamentoResource::collection($data);
     }
 
     public function getRInventario($request)
@@ -1027,7 +1022,7 @@ class CommonController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
 
-        return \Modules\Farmacia\Http\Resources\CatalogoMedicamentoResource::collection($data);
+        return CatalogoMedicamentoResource::collection($data);
     }
 
 
@@ -1066,6 +1061,6 @@ class CommonController extends Controller
             ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return \Modules\Farmacia\Http\Resources\CatalogoPaqueteMedicamentoResource::collection($data);
+        return CatalogoPaqueteMedicamentoResource::collection($data);
     }
 }

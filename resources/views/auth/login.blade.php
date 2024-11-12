@@ -70,7 +70,7 @@
                     <strong>{{ $message }}</strong>
                 </span>
             @enderror
-
+         
             <div class="form-group row" style="display: none;">
                 <div class="col-md-12">
                     <div class="form-check">
