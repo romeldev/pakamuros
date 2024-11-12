@@ -16,6 +16,32 @@
                 <b style="color: #1cd31c; ">✔</b>
             </p>
         </div>
+        <form action="{{ route('system.update.version') }}" method="GET">
+            @csrf
+            <div class="form-group">
+                <p  style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; transform: translateY(-27px) ">V. <span id="version">Cargando...</span></p>
+                <b style="color: #1cd31c; ">✔</b>
+
+            </div>
+        </form>
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                // Realizar la solicitud GET a la ruta 'auto-update/version'
+                axios.get("{{ route('system.update.version') }}")
+                    .then(function(response) {
+                        console.log(response); // Para ver la respuesta completa en la consola
+                        // La respuesta es la versión de Git, asignarla al elemento HTML
+                        document.getElementById('version').innerText = response.data.trim();
+                    })
+                    .catch(function(error) {
+                        // Si ocurre un error, muestra un mensaje de error
+                        document.getElementById('version').innerText = "No disponible";
+                        console.error("Error al obtener la versión:", error);
+                    });
+            });
+        </script>
    
 
         <div style="margin-top:40px">
