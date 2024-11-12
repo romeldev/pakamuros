@@ -25,7 +25,7 @@
                 </template>
 
                 <template v-slot:[`item.Delete`]="{ item }" v-if="action=='edit'">
-                    <v-btn icon small>
+                    <v-btn icon small :disabled="item.IdUsuario != $user().IdEmpleado">
                         <v-icon color="error" small @click="deleteRegistro(item)">mdi-delete</v-icon>
                     </v-btn>
                 </template>
@@ -72,10 +72,7 @@ export default {
 
         async deleteRegistro(item){
             try {
-                const params = {
-                    IdBhDetalle: item.IdBhDetalle,
-                }
-                const {data} = await axios.get("/enfermeria/balance-hidrico/detalle-delete",{params})
+                const {data} = await axios.delete(`/enfermeria/bHDetalle/${item.IdBhDetalle}`)
                 this.$emit('update:detalle', data.data, item.Tipo)
                 this.dialog = false
                 this.$toast('success', 'Registro eliminado')

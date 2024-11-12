@@ -66,7 +66,21 @@
                 <span class="ml-3" v-if="cama.IdCuenta">
                     CTA: {{ cama.IdCuenta }}
                 </span>
+                <v-btn
+                    small
+                    icon
+                    class="mr-2"
+                    title="Ir a la atención de enfermería" 
+                    v-if="cama.Paciente.NumeroHistoria && cama.IdCuenta"
+                    @click="goAtencionEnf(cama.IdAtencion)"
+                    >
+                    <v-avatar size="32">
+                        <img src="/img/icon/enfermera.png">
+                    </v-avatar>
+            </v-btn>
+                
             </div>
+            
         </v-card-text>
     </v-card>
 </template>
@@ -87,7 +101,11 @@ export default {
 
         onRecibir() {
             this.$emit('click:recibir', JSON.parse(JSON.stringify(this.cama)))
-        }
+        },
+
+        goAtencionEnf(IdAtencion) {
+            window.open(`/spa/enfermeria/atencion/${IdAtencion}`, '_blank')
+        },
     }
 }
 </script>

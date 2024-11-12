@@ -19,6 +19,10 @@
                         <td>{{ paciente.NroDocumento }}</td>
                     </tr>
                     <tr>
+                        <th>Tel</th>
+                        <td>{{ paciente.Telefono }}</td>
+                    </tr>
+                    <tr>
                         <th>Nacimiento</th>
                         <td>{{ paciente.FechaNacimiento |moment('DD/MM/YYYY') }}</td>
                     </tr>

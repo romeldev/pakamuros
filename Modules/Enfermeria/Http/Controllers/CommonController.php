@@ -4,6 +4,8 @@ namespace Modules\Enfermeria\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\TipoCondicionRecienNacido;
+use App\Models\TipoSexo;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Common\Servicio;
@@ -29,6 +31,8 @@ use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\GradoDependencia;
 use Modules\Enfermeria\Models\TipoSolucion;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use Modules\Enfermeria\Models\Turno;
 
 class CommonController extends Controller
 {
@@ -153,14 +157,15 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMetaBalanceHidrico($request)
-    {
+    public function getMetaBalanceHidrico()
+    {/*
         $data['ParametrosIngreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::INGRESO)
             ->orderBy('Orden')
             ->get();
         $data['ParametrosEgreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)
-            ->orderBy('Orden')
-            ->get();
+                                                                    ->orderBy('Orden')
+                                                                    ->get();*/
+        $data['Turnos'] = Turno::all();
         return response()->json($data);
     }
 

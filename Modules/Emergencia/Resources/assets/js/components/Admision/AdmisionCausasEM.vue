@@ -2,137 +2,137 @@
     <v-card outlined>
         <v-card-text>
             <v-row>
-                <!-- IdCausaExternaMorbilidad -->
+                <!-- Causas.IdCausaExternaMorbilidad -->
                 <v-col cols="12" sm="6">
                     <v-select dense outlined clearable
                         :items="causasEm"
-                        :label="`Causa externa de morbilidad ${form.IdCausaExternaMorbilidad}`"
-                        v-model="form.IdCausaExternaMorbilidad"
+                        label="Causa externa de morbilidad"
+                        v-model="form.Causas.IdCausaExternaMorbilidad"
                         hide-details="auto"
-                        :error="form.errors.has('IdCausaExternaMorbilidad')"
-                        :error-messages="form.errors.get('IdCausaExternaMorbilidad')"
+                        :error="form.errors.has('Causas.IdCausaExternaMorbilidad')"
+                        :error-messages="form.errors.get('Causas.IdCausaExternaMorbilidad')"
                         @change="handleCausasEM()"
                     ></v-select>
                 </v-col>
-                <!-- IdLugarEvento -->
+                <!-- Causas.IdLugarEvento -->
                 <v-col cols="12" sm="6" v-if="lugar_evento_show">
                     <v-select dense outlined
                         label="Lugar del evento"
                         :items="meta.lugar_evento_list"
-                        v-model="form.IdLugarEvento"
+                        v-model="form.Causas.IdLugarEvento"
                         hide-details="auto"
-                        :error="form.errors.has('IdLugarEvento')"
-                        :error-messages="form.errors.get('IdLugarEvento')"
+                        :error="form.errors.has('Causas.IdLugarEvento')"
+                        :error-messages="form.errors.get('Causas.IdLugarEvento')"
                     ></v-select>
                 </v-col>
-                <!-- IdTipoEvento -->
+                <!-- Causas.IdTipoEvento -->
                 <v-col cols="12" sm="6" v-if="tipo_evento_show">
                     <v-select dense outlined
                         :items="meta.tipo_evento_list"
                         label="Tipo de evento"
-                        v-model="form.IdTipoEvento"
+                        v-model="form.Causas.IdTipoEvento"
                         hide-details="auto"
-                        :error="form.errors.has('IdTipoEvento')"
-                        :error-messages="form.errors.get('IdTipoEvento')"
+                        :error="form.errors.has('Causas.IdTipoEvento')"
+                        :error-messages="form.errors.get('Causas.IdTipoEvento')"
                     ></v-select>
                 </v-col>
-                <!-- IdSeguridad -->
+                <!-- Causas.IdSeguridad -->
                 <v-col cols="12" sm="6" v-if="seguridad_show">
                     <v-select dense outlined
                         :items="meta.seguridad_list"
-                        label="IdSeguridad"
-                        v-model="form.IdSeguridad"
+                        label="Seguridad"
+                        v-model="form.Causas.IdSeguridad"
                         hide-details="auto"
-                        :error="form.errors.has('IdSeguridad')"
-                        :error-messages="form.errors.get('IdSeguridad')"
+                        :error="form.errors.has('Causas.IdSeguridad')"
+                        :error-messages="form.errors.get('Causas.IdSeguridad')"
                     ></v-select>
                 </v-col>
-                <!-- IdRelacionAgresorVictima -->
+                <!-- Causas.IdRelacionAgresorVictima -->
                 <v-col cols="12" sm="6" v-if="relacion_agresor_victima_show">
                     <v-select dense outlined
                         :items="meta.relacion_agresor_victima_list"
                         label="Relacion agresor victima"
-                        v-model="form.IdRelacionAgresorVictima"
+                        v-model="form.Causas.IdRelacionAgresorVictima"
                         hide-details="auto"
-                        :error="form.errors.has('IdRelacionAgresorVictima')"
-                        :error-messages="form.errors.get('IdRelacionAgresorVictima')"
+                        :error="form.errors.has('Causas.IdRelacionAgresorVictima')"
+                        :error-messages="form.errors.get('Causas.IdRelacionAgresorVictima')"
                     ></v-select>
                 </v-col>
-                <!-- IdClaseAccidente -->
+                <!-- Causas.IdClaseAccidente -->
                 <v-col cols="12" sm="6" v-if="clase_accidente_show">
                     <v-select dense outlined
                         :items="meta.clase_accidente_list"
                         label="Clase de accidente"
-                        v-model="form.IdClaseAccidente"
+                        v-model="form.Causas.IdClaseAccidente"
                         hide-details="auto"
-                        :error="form.errors.has('IdClaseAccidente')"
-                        :error-messages="form.errors.get('IdClaseAccidente')"
+                        :error="form.errors.has('Causas.IdClaseAccidente')"
+                        :error-messages="form.errors.get('Causas.IdClaseAccidente')"
                     ></v-select>
                 </v-col>
-                <!-- IdTipoVehiculo -->
+                <!-- Causas.IdTipoVehiculo -->
                 <v-col cols="12" sm="6" v-if="clase_accidente_show">
                     <v-select dense outlined
                         :items="meta.tipo_vehiculo_list"
                         label="Tipo de vehiculo"
-                        v-model="form.IdTipoVehiculo"
+                        v-model="form.Causas.IdTipoVehiculo"
                         hide-details="auto"
-                        :error="form.errors.has('IdTipoVehiculo')"
-                        :error-messages="form.errors.get('IdTipoVehiculo')"
+                        :error="form.errors.has('Causas.IdTipoVehiculo')"
+                        :error-messages="form.errors.get('Causas.IdTipoVehiculo')"
                     ></v-select>
                 </v-col>
-                <!-- IdTipoTransporte -->
+                <!-- Causas.IdTipoTransporte -->
                 <v-col cols="12" sm="6" v-if="tipo_transporte_show">
                     <v-select dense outlined
                         :items="meta.tipo_transporte_list"
                         label="Tipo de transporte"
-                        v-model="form.IdTipoTransporte"
+                        v-model="form.Causas.IdTipoTransporte"
                         hide-details="auto"
-                        :error="form.errors.has('IdTipoTransporte')"
-                        :error-messages="form.errors.get('IdTipoTransporte')"
+                        :error="form.errors.has('Causas.IdTipoTransporte')"
+                        :error-messages="form.errors.get('Causas.IdTipoTransporte')"
                     ></v-select>
                 </v-col>
-                <!-- IdUbicacionLesionado -->
+                <!-- Causas.IdUbicacionLesionado -->
                 <v-col cols="12" sm="6" v-if="ubicacion_lesionado_show">
                     <v-select dense outlined
                         :items="meta.ubicacion_lesionado_list"
                         label="Ubicación del lesionado"
-                        v-model="form.IdUbicacionLesionado"
+                        v-model="form.Causas.IdUbicacionLesionado"
                         hide-details="auto"
-                        :error="form.errors.has('IdUbicacionLesionado')"
-                        :error-messages="form.errors.get('IdUbicacionLesionado')"
+                        :error="form.errors.has('Causas.IdUbicacionLesionado')"
+                        :error-messages="form.errors.get('Causas.IdUbicacionLesionado')"
                     ></v-select>
                 </v-col>
-                <!-- IdPosicionLesionadoALAB -->
+                <!-- Causas.IdPosicionLesionadoALAB -->
                 <v-col cols="12" sm="6" v-if="posicion_lesionado_alab_show">
                     <v-select dense outlined
                         :items="meta.posicion_lesionado_alab_list"
                         label="Posición del lesionado ALAB"
-                        v-model="form.IdPosicionLesionadoALAB"
+                        v-model="form.Causas.IdPosicionLesionadoALAB"
                         hide-details="auto"
-                        :error="form.errors.has('IdPosicionLesionadoALAB')"
-                        :error-messages="form.errors.get('IdPosicionLesionadoALAB')"
+                        :error="form.errors.has('Causas.IdPosicionLesionadoALAB')"
+                        :error-messages="form.errors.get('Causas.IdPosicionLesionadoALAB')"
                     ></v-select>
                 </v-col>
-                <!-- IdGrupoOcupacionalALAB -->
+                <!-- Causas.IdGrupoOcupacionalALAB -->
                 <v-col cols="12" sm="6" v-if="grupo_ocupacional_alab_show">
                     <v-select dense outlined
                         :items="meta.grupo_ocupacional_alab_list"
                         label="Grupo ocupacional ALAB"
-                        v-model="form.IdGrupoOcupacionalALAB"
+                        v-model="form.Causas.IdGrupoOcupacionalALAB"
                         hide-details="auto"
-                        :error="form.errors.has('IdGrupoOcupacionalALAB')"
-                        :error-messages="form.errors.get('IdGrupoOcupacionalALAB')"
+                        :error="form.errors.has('Causas.IdGrupoOcupacionalALAB')"
+                        :error-messages="form.errors.get('Causas.IdGrupoOcupacionalALAB')"
                     ></v-select>
                 </v-col>
-                <!-- IdTipoAgenteAGAN -->
+                <!-- Causas.IdTipoAgenteAGAN -->
                 <v-col cols="12" sm="6" v-if="tipo_agente_agan_show">
                     <v-select dense outlined
                         :items="meta.tipo_agente_agan_list"
                         label="Tipo de agente ALAB"
-                        v-model="form.IdTipoAgenteAGAN"
+                        v-model="form.Causas.IdTipoAgenteAGAN"
                         hide-details="auto"
-                        :error="form.errors.has('IdTipoAgenteAGAN')"
-                        :error-messages="form.errors.get('IdTipoAgenteAGAN')"
+                        :error="form.errors.has('Causas.IdTipoAgenteAGAN')"
+                        :error-messages="form.errors.get('Causas.IdTipoAgenteAGAN')"
                     ></v-select>
                 </v-col>
             </v-row>
@@ -184,6 +184,12 @@ export default {
         }
     },
 
+    watch:{
+        'form.Causas.IdCausaExternaMorbilidad'(newVal){
+            this.loadDataSelects()
+        }
+    },
+
     methods: {
         resetCombos() {
             this.lugar_evento_show = false
@@ -200,17 +206,17 @@ export default {
         },
 
         clearCausasEM() {
-            this.form.IdLugarEvento = null
-            this.form.IdTipoEvento = null
-            this.form.IdSeguridad = null
-            this.form.IdRelacionAgresorVictima = null
-            this.form.IdClaseAccidente = null
-            this.form.IdTipoVehiculo = null
-            this.form.IdTipoTransporte = null
-            this.form.IdUbicacionLesionado = null
-            this.form.IdPosicionLesionadoALAB = null
-            this.form.IdGrupoOcupacionalALAB = null
-            this.form.IdTipoAgenteAGAN = null
+            this.form.Causas.IdLugarEvento = null
+            this.form.Causas.IdTipoEvento = null
+            this.form.Causas.IdSeguridad = null
+            this.form.Causas.IdRelacionAgresorVictima = null
+            this.form.Causas.IdClaseAccidente = null
+            this.form.Causas.IdTipoVehiculo = null
+            this.form.Causas.IdTipoTransporte = null
+            this.form.Causas.IdUbicacionLesionado = null
+            this.form.Causas.IdPosicionLesionadoALAB = null
+            this.form.Causas.IdGrupoOcupacionalALAB = null
+            this.form.Causas.IdTipoAgenteAGAN = null
         },
 
         handleCausasEM() {
@@ -218,9 +224,9 @@ export default {
             this.loadDataSelects()
         },
 
-        loadDataSelects() {
-            let causaEM = this.form.IdCausaExternaMorbilidad
-
+        loadDataSelects() { 
+            let causaEM = this.form.Causas.IdCausaExternaMorbilidad
+            
             this.metaRequire = []
 
             this.lugar_evento_show = false

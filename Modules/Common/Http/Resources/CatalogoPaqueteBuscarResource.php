@@ -4,9 +4,11 @@ namespace Modules\Common\Http\Resources;
 
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Common\Models\Consultorio;
 
 class CatalogoPaqueteBuscarResource extends JsonResource
-{
+{   
+    
     /**
      * Transform the resource into an array.
      *
@@ -14,7 +16,8 @@ class CatalogoPaqueteBuscarResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {
+    {   
+        $IdsFarmacia = Consultorio::find($request->IdServicio)->Farmacias->pluck('idAlmacen');
         return [
             'IdFactPaquete' => $this->idFactPaquete,
             'Codigo' => $this->Codigo,
@@ -22,12 +25,12 @@ class CatalogoPaqueteBuscarResource extends JsonResource
             'IdPuntoCarga' => $this->IdPuntoCarga,
             'Total' => $this->calTotal(),
 
-            'Detalles' => $this->choiceDinamicDetails()->map(function($producto) {
+            'Detalles' => $this->choiceDinamicDetails()->map(function($producto) use($IdsFarmacia) {
 
                 $precio = $producto->Precios->count()? $producto->Precios->first()->PrecioUnitario:  0;
 
                 if($this->IdPuntoCarga==PuntoCarga::FARMACIA) {
-                    $SaldosFarm = $producto->Saldos->where('idAlmacen', request()->IdFarmacia);
+                    $SaldosFarm = $producto->Saldos->whereIn('idAlmacen', $IdsFarmacia/*request()->IdFarmacia*/);
                     $SaldosFarm = $SaldosFarm->sum('cantidad');
 
                     $StockGeneral = $producto->Saldos->sum('cantidad');

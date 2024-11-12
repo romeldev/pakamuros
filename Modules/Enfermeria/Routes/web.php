@@ -34,7 +34,8 @@ Route::prefix('enfermeria')->group(function () {
     Route::get('notaVista/pdfVistaPrevia/{id}', 'NotaReporteController@pdfVistaPrevia');
 
     Route::get('notas-enfermeria/cerrar-nota/{id}/{fecha}/{hora}/{idmedico}', 'NotaEnfermeriaController@cerrarestadonota');
-    Route::get('obtenerultimafecha_apertura', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
+    // Route::get('obtenerultimafecha_apertura', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
+    Route::get('obtenerultimafecha_apertura/{idAtencion}', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
     Route::get('notas-enfermeria/eliminar-nota/{id}', 'NotaEnfermeriaController@eliminarnota');
     Route::get('notas-enfermeria/getMetaEnfermeroForm/', 'NotaEnfermeriaController@getMetaEnfermeroForm');
     Route::get('get_nombre_paciente/{id}', 'NotaEnfermeriaController@get_nombre_paciente');
@@ -95,6 +96,29 @@ Route::prefix('enfermeria')->group(function () {
         Route::get('{balanceHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
     });
 
+    Route::apiResource('bHidrico', 'BalanceHidricoController')->parameters([
+        'bHidrico' => 'bHidrico'
+    ]);
+    Route::get('bHidrico/{bHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
+    Route::post('bHidrico/{bHidrico}/cerrar', 'BalanceHidricoController@cerrarBalance');
+
+    // Balance Hidrico Detalle
+    Route::apiResource('bHDetalle', 'BalanceHidricoDetalleController')->parameters([
+        'bHDetalle' => 'bHDetalle'
+    ]);
+    Route::get('parametroBh/historial-turno', 'BalanceHidricoDetalleController@historial');
+    Route::get('parametroBh/delete', 'BalanceHidricoDetalleController@detalleParametroDelete');
+    Route::get('parametroBh/save', 'BalanceHidricoDetalleController@detalleParametroSave');
+
     //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
+
+
+    Route::apiResource('nacimiento', 'NacimientoController')->parameters([
+        'nacimiento' => 'nacimiento'
+    ]);
+
+    Route::apiResource('turno', 'TurnoController')->parameters([
+        'turno' => 'turno'
+    ]);
 
 });

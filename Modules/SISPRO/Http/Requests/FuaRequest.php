@@ -88,10 +88,7 @@ class FuaRequest extends FormRequest
             // 'Responsable.IdTipoDocumento' => 'required',
             // 'Responsable.NumeroDocumento' => 'required',
             // 'Responsable.IdTipoPersonal' => 'required',
-            'Responsable.Colegiatura' => 'required|digits_between:4,8',
-            'Responsable.IdEspecialidad' => 'nullable|digits_between:1,2',
-            'Responsable.EsEgresado' => 'nullable|in:0,1',
-            'Responsable.Rne' => 'nullable|digits_between:4,8',
+            
 
             // 'Smis' => 'nullable|array|min:0',
             // 'Smis.*.Codigo' => 'required',
@@ -134,6 +131,12 @@ class FuaRequest extends FormRequest
                 $rules['Diagnosticos.*.CodigoDx'] = 'required|exists:sispro.m_diagnosticos,Codigo';
                 $rules['Diagnosticos.*.TipoDPR'] = 'required';
                 $rules['Diagnosticos.*.TipoIE'] = 'required';
+
+
+                $rules['Responsable.Colegiatura'] = 'required|digits_between:4,8';
+                $rules['Responsable.IdEspecialidad'] = 'nullable|digits_between:1,2';
+                $rules['Responsable.EsEgresado'] = 'nullable|in:0,1';
+                $rules['Responsable.Rne'] = 'nullable|digits_between:4,8';
             }
         }
 

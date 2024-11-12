@@ -68,6 +68,7 @@ class EvolucionInfoResource extends JsonResource
                 'Fc',
                 'Fr',
                 'Fecha',
+                'Pab'
             ]),
 
 
@@ -76,7 +77,10 @@ class EvolucionInfoResource extends JsonResource
 
             'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
 
+            'Indicaciones' => EvolucionIndicacionResource::collection($this->EvolucionIndicaciones),
+
             //'GeneraEnfermedadActual' => $this->GeneraEnfermedadActual,
+            'SeHospitaliza' => $this->SeHospitaliza ? 'SI' : 'NO',
         ];
     }
 }

@@ -62,7 +62,7 @@ const mixin = {
                 IdMedicoUsuario,
                 IdUltimaEvolucion,
             }
-            console.log('evoEditable', params)
+            //console.log('evoEditable', params)
 
             if (TieneAlta) {
                 return false
