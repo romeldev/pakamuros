@@ -180,7 +180,7 @@ class Hl7Message extends ModelBase
         $pid->setField(2, $data['IdExterno']); // ID EXTERNO
         $pid->setField(3, $data['IdInterno']); // ID INTERNO
         $pid->setField(4, $data['IdPaciente']); // ID PACIENTE ALTERNATIVO
-        $pid->setField(5, substr(str_replace(' ', '^', $data['Paciente']), 0, 48)); // APELLIDOS Y NOMBRES
+        $pid->setField(5, $data['Paciente']); // APELLIDOS Y NOMBRES
         $pid->setField(7, Carbon::parse($data['FechaNacimiento'])->format('Ymd'));
         $pid->setField(8, $data['Sexo']); // SEXO(M/F)
         $pid->setField(10, substr(trim($data['Etnia']), 0, 80));
@@ -293,13 +293,17 @@ class Hl7Message extends ModelBase
         return $this->save();
     }
 
-    public function PIDSegment(){
+    public function PIDSegment()
+    {
+        $paciente = $this->paciente;
+        $paciente_str = "{$paciente->ApellidoPaterno} {$paciente->ApellidoMaterno}^" . str_replace(' ', '^', $paciente->Nombres);
         return self::buildPIDSegment([
             'Id' => $this->paciente->NroHistoriaClinica,
             'IdExterno' => $this->paciente->NroDocumento,
             'IdInterno' => $this->paciente->NroHistoriaClinica,
             'IdPaciente' => $this->paciente->IdPaciente,
-            'Paciente' => $this->paciente->ApellidosNombres,
+            // 'Paciente' => substr($paciente_str, 0, 48),
+            'Paciente' => $paciente_str,
             'FechaNacimiento' => $this->paciente->FechaNacimiento->format('Y-m-d'),
             'Sexo' => $this->paciente->IdTipoSexo == \Modules\SISPRO\Models\Maestra\Sexo::MASCULINO ? 'M' : 'F',
             'Etnia' => $this->paciente->etnia->desetni,
@@ -310,7 +314,8 @@ class Hl7Message extends ModelBase
         ]);
     }
 
-    public function PV1Segment(){
+    public function PV1Segment()
+    {
         return self::buildPV1Segment([
             'Id' => $this->atencion->IdCuentaAtencion,
             'Tipo'  => 'I',

@@ -550,8 +550,10 @@ class AtencionAdmin extends Atencion {
 
     // OK
     public function copySvToEnfermeria($sv)
-    {
-        $signoVital = new SignoVital();
+    {   
+        if($this->PrimerSignosVitalesEnf) $signoVital = $this->PrimerSignosVitalesEnf;
+        else $signoVital = new SignoVital();
+
         $signoVital->IdAtencion = $this->IdAtencion;
         $signoVital->FechaCreacion = $sv->FechaCreacion;
         $signoVital->Fecha = $sv->FechaCreacion;
@@ -564,6 +566,8 @@ class AtencionAdmin extends Atencion {
         $signoVital->Sato2 = $sv->Sato2;
         $signoVital->Fc = $sv->Fc;
         $signoVital->Fr = $sv->Fr;
+        $signoVital->Pab = $sv->Pab; //add
+        $signoVital->IdEstanciaHospitalaria = $this->EstanciaInicial->IdEstanciaHospitalaria; //add
         $signoVital->save();
     }
 

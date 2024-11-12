@@ -427,6 +427,11 @@ class Atencion extends ModelSIGH
         return $this->hasOne(SignoVital::class, 'IdAtencion', 'IdAtencion')->latest('Fecha')->withDefault();
     }
 
+    public function primerSignosVitalesEnf()
+    {
+        return $this->hasOne(SignoVital::class, 'IdAtencion', 'IdAtencion')->oldest('Fecha')->withDefault();
+    }
+
     public function origen()
     {
         return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
