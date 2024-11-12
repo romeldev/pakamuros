@@ -9,6 +9,7 @@
                     :TienePaquetes="_puntoCarga.TienePaquetes||false"
                     :IdPuntoCarga="form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                    :IdServicio="IdServicio"
                     @click:row="handleBuscar"
                     v-if="readonly==false"
                 />
@@ -20,6 +21,7 @@
                     :IdFarmacia="null"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     :diagnosticos="diagnosticos"
+                    :IdServicio="IdServicio"
                     @click:select="handleSelectPack"
                 />
 
@@ -157,6 +159,7 @@ export default {
     props: {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
+        IdServicio: { type: Number },
     },
 
     data() {
