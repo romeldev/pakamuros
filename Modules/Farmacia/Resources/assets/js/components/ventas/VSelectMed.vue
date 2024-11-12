@@ -186,6 +186,7 @@ export default {
         getParameters() {
             return {
                 ...this.form.data(),
+                service: "catalogoMedicamentos",
                 IdPuntoCarga: this.IdPuntoCarga,
                 IdTipoFinanciamiento: this.IdTipoFinanciamiento,
                 hideStockZero: this.hideStockZero,
@@ -202,7 +203,7 @@ export default {
                 this.form.page++;
             }
             let params = this.getParameters();
-            this.form.get('/buscarV2/catalogo/medicamentos', { params }).then(({ data }) => {
+            this.form.get('/farmacia/common', { params }).then(({ data }) => {
                 this.form.last_page = data.meta.last_page;
                 if (data.data.length) {
                     this.items.push(...data.data);
