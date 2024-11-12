@@ -300,6 +300,9 @@ __webpack_require__.r(__webpack_exports__);
     },
     onRecibir: function onRecibir() {
       this.$emit('click:recibir', JSON.parse(JSON.stringify(this.cama)));
+    },
+    goAtencionEnf: function goAtencionEnf(IdAtencion) {
+      window.open("/spa/enfermeria/atencion/".concat(IdAtencion), '_blank');
     }
   }
 });
@@ -1710,7 +1713,27 @@ var render = function render() {
     staticClass: "font-weight-bold"
   }, [_vm._v("\n            HC: " + _vm._s(_vm.cama.Paciente.NumeroHistoria) + "\n            \n            "), _vm.cama.IdCuenta ? _c("span", {
     staticClass: "ml-3"
-  }, [_vm._v("\n                CTA: " + _vm._s(_vm.cama.IdCuenta) + "\n            ")]) : _vm._e()])])], 1);
+  }, [_vm._v("\n                CTA: " + _vm._s(_vm.cama.IdCuenta) + "\n            ")]) : _vm._e(), _vm._v(" "), _vm.cama.Paciente.NumeroHistoria && _vm.cama.IdCuenta ? _c("v-btn", {
+    staticClass: "mr-2",
+    attrs: {
+      small: "",
+      icon: "",
+      title: "Ir a la atención de enfermería"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.goAtencionEnf(_vm.cama.IdAtencion);
+      }
+    }
+  }, [_c("v-avatar", {
+    attrs: {
+      size: "32"
+    }
+  }, [_c("img", {
+    attrs: {
+      src: "/img/icon/enfermera.png"
+    }
+  })])], 1) : _vm._e()], 1)])], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
