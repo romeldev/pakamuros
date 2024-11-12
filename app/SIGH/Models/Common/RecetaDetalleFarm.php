@@ -26,6 +26,11 @@ class RecetaDetalleFarm extends RecetaDetalle {
         return $this->belongsTo(RecetaFarm::class, 'idReceta', 'idReceta');
     }
 
+    public function recetaFarm()
+    {
+        return $this->belongsTo(RecetaFarm::class, 'idReceta', 'idReceta')->withDefault();
+    }
+
     public function item()
     {
         return $this->belongsTo(CatalogoBienInsumo::class, 'idItem', 'IdProducto');

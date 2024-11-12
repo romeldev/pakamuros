@@ -75,5 +75,5 @@ export default [
         path: "/spa/archivo/seguimiento",
         name: "archivo.seguimiento",
         component: require('./views/Seguimiento.vue').default,
-    },
+    }
 ];

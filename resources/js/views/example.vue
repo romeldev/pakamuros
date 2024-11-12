@@ -1,17 +1,16 @@
 <template>
-
     <div class="ma-3">
-        <ChatExample />
+        <SignatureExample />
     </div>
 </template>
 
 <script>
 
-import ChatExample from '../components/ChatExample.vue';
+import SignatureExample from '../components/SignatureExample.vue';
 
 export default {
     components: {
-        ChatExample
+        SignatureExample
     }
 }
 </script>

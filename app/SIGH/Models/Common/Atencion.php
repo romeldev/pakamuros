@@ -54,6 +54,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Center\Models\TramaJson;
 use Modules\Emergencia\Models\EvolucionActual;
 
 use Modules\His\Models\HisAtencion;
@@ -178,6 +179,11 @@ class Atencion extends ModelSIGH
         'IdTipoFinanciamiento',
         'IdCuenta',
     ];
+
+    public function TramaJson()
+    {
+        return $this->hasOne(TramaJson::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
 
     public function getIdCondicionMaternaSisAttribute()
     {

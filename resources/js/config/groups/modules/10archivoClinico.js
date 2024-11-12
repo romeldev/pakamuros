@@ -78,5 +78,11 @@ export default {
             to: { name: "archivo.seguimiento" },
             clave:"KA.RI",
         },
+        {
+            icon: "mdi-database-sync",
+            title: "Repositorio Syncronizado",
+            to: { name: "center.atenciones-sincronizadas" },
+            clave: "KA.RI",
+        },
     ],
 };

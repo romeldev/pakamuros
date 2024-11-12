@@ -659,3 +659,16 @@ function eliminarNulos($data) {
     }
     return $data;
 }
+
+function consoleWrite($type, $message)
+{
+    $options = [
+        'error' => 'fg=red',
+        'success' => 'fg=green',
+        'warning' => 'fg=yellow',
+        'info' => 'fg=blue',
+    ];
+    $option = $options[$type] ?? 'fg=white';
+    $output = new \Symfony\Component\Console\Output\ConsoleOutput();
+    $output->writeln("<$option>$message</$option>");
+}
