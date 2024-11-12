@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
+
+
+
+
 Route::group(['prefix' => 'ce'], function () {
 
     Route::get('common', 'CommonController@index');
@@ -42,8 +46,14 @@ Route::group(['prefix' => 'ce'], function () {
 Route::group(['prefix' => 'externa'], function () {
 
     Route::get('common', 'CommonController@index');
+  
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+
+      //datos api
+    Route::post('datos-api', 'AuthController@authGetToken');
+    Route::post('datos-solicitud', 'AuthController@generarSolicitud');
+    Route::post('datos-antencion', 'AuthController@generarAtencìones');
 
     Route::get('report-citas', 'ReporteCitasController@records');
     Route::get('records', 'ReporteCitasController@records');

@@ -12,58 +12,71 @@
             <v-divider class="ma-0"></v-divider>
 
             <v-card-text class="pt-3 pa-0">
-                <!-- Sección de Tabs -->
-                <!-- <v-tabs v-model="tab" background-color="#fcb32c" dark class="pa-0">
-                    <v-tab v-for="(tabItem, index) in tabs" :key="index">
-                        {{ tabItem }}
-                    </v-tab> -->
-                <v-tabs v-model="tab" background-color="#fcb32c" dark class="pa-0 ">
-                    <!-- <v-tab v-for="(tabItem, index) in tabs" :key="index" v-html="tabItem" ></v-tab> -->
-                    <v-tab v-for="(tabItem, index) in tabs" :key="index" >
 
-                        <!-- Contenedor flex para la pestaña con texto y botón -->
+
+
+                <v-tabs v-model="tab" background-color="#fcb32c" dark class="pa-0">
+                    <!-- Tab 1: Resumen -->
+                    <v-tab>
                         <div class="d-flex align-center">
-                            <!-- Texto de la pestaña con saltos de línea -->
-                            <span  v-html="tabItem"></span>
-
-                            <!-- Si estamos en la pestaña "ID: FECHA CREACION: TIEMPO RESTANTE:", agregar el botón -->
-                            <template v-if="index === 2">
-                                <v-btn rounded color="primary" @click="refrescarsolicitud"
-                                class="ml-4">Refrescar</v-btn>
-                            </template>
+                            <span>Resumen</span>
                         </div>
                     </v-tab>
 
-                    <!-- </v-tab> -->
+                    <!-- Tab 2: Atención -->
+                    <v-tab>
+                        <div class="d-flex align-center">
+                            <span>Atención</span>
+                        </div>
+                    </v-tab>
+
+                    <!-- Tab 3: ID, FECHA CREACIÓN, TIEMPO RESTANTE -->
+                    <v-tab>
+                        <div class="d-flex  ">
+                            <!-- Uso de `dynamicTabTitle` sin paréntesis para que Vue lo trate como computed -->
+                            <span v-html="dynamicTabContent" class="no-wrap align-left"></span>
+
+                        </div>
+                    </v-tab>
+
                 </v-tabs>
 
                 <!-- Contenido de las pestañas -->
                 <v-tabs-items v-model="tab">
-                    <v-tab-item v-for="(content, index) in tabContents" :key="index">
+                    <!-- Contenido Tab 1: Resumen -->
+                    <v-tab-item>
                         <v-card-text>
-                            <template v-if="index === 0">
-                            </template>
-                            <template v-if="index === 1">
-                                <v-btn rounded class="ml-3 info" x-small @click="$refs.visorHistory.open()">
-                                    <v-icon small left>mdi-lock-open</v-icon> Ver
-                                </v-btn>
-                            </template>
-                            <template v-if="index === 2">
-                                <!-- <v-btn rounded color="primary" @click="refrescarsolicitud">Refrescar</v-btn> -->
-                                <div v-if="apiData">
-                                    <p>ID: {{ apiData.id }}</p>
-                                    <p>Tipo: {{ apiData.tipo }}</p>
-                                    <p>Estado: {{ apiData.estado }}</p>
-                                    <p>Creado: {{ apiData.created_at }}</p>
-                                    <p>Expira: {{ apiData.expires_at }}</p>
-                                </div>
-                                <div v-else>
-                                    <p>Cargando datos...</p>
-                                </div>
-                            </template>
+                            <p>Contenido de Resumen</p>
+                        </v-card-text>
+                    </v-tab-item>
+
+                    <!-- Contenido Tab 2: Atención -->
+                    <v-tab-item>
+                        <v-card-text>
+                            <v-btn rounded class="ml-3 info" x-small @click="$refs.visorHistory.open()">
+                                <v-icon small left>mdi-lock-open</v-icon> Ver
+                            </v-btn>
+                        </v-card-text>
+                    </v-tab-item>
+
+                    <!-- Contenido Tab 3: ID, FECHA CREACIÓN, TIEMPO RESTANTE -->
+                    <v-tab-item>
+                        <v-card-text>
+                            <div v-if="apiData">
+                                <p>ID: {{ apiData.id }}</p>
+                                <p>Tipo: {{ apiData.tipo }}</p>
+                                <p>Estado: {{ apiData.estado }}</p>
+                                <p>Creado: {{ apiData.created_at }}</p>
+                                <p>Expira: {{ apiData.expires_at }}</p>
+                                <p>Fecha HOra: {{ apiData.fecha_hora }}</p>
+                            </div>
+                            <div v-else>
+                                <p>Cargando datos...</p>
+                            </div>
                         </v-card-text>
                     </v-tab-item>
                 </v-tabs-items>
+
             </v-card-text>
 
             <VisorHistory ref="visorHistory" />
@@ -90,19 +103,11 @@ export default {
             loading: false,
             dialog: false,
             tab: 0, // Inicia en la primera pestaña
-            // tabs: ["Resumen", "Atención", "ID: FECHA CREACION: TIEMPO RESTANTE:"],
-            tabs: [
-                "Resumen",
-                "Atención",
-                "ID:<br>FECHA CREACIÓN:<br>TIEMPO RESTANTE: <br>"  // Usar <br> para los saltos de línea
-            ],
-            tabContents: [
-                "Contenido de Resumen",
-                "Contenido de Atencion",
-                 "Contendio Datos"
-            ],
+            documento_paciente: null,
+            documento_medico: null,
             apiData: null,
             token: localStorage.getItem('token'),
+            dynamicTabContent: "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>", // Valor inicial
 
 
             headers: [
@@ -139,69 +144,73 @@ export default {
         },
     },
     mounted() {
-        this.fetchData();
+        this.refrescarsolicitud();
     },
     methods: {
-        
-        async fetchData() {
-            try {
-                const response = await fetch("https://dcenter.pakamuros.pe/api/interop/solicitudes", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": `Bearer ${this.token}`, // Incluye el Bearer token
-                    },
-                    body: JSON.stringify({
-                        tipo_id: 1,
-                        pac_tipo_documento_id: 1,
-                        pac_numero_documento: "27661301",
-                        sol_tipo_documento_id: 1,
-                        sol_numero_documento: "72918104",
-                        sol_ipress_codigo: "00007686",
-                        sol_upss_codigo: "222500",
-                        sol_tiempo: 10,
-                    })
-                });
+        // async fetchData() {
+        //     try {
+        //         const response = await fetch("https://dcenter.pakamuros.pe/api/interop/solicitudes", {
+        //             method: "POST",
+        //             headers: {
+        //                 "Content-Type": "application/json",
+        //                 "Authorization": `Bearer ${this.token}`, // Incluye el Bearer token
+        //             },
+        //             body: JSON.stringify({
+        //                 tipo_id: 1,
+        //                 pac_tipo_documento_id: 1,
+        //                 pac_numero_documento: "27661301",
+        //                 sol_tipo_documento_id: 1,
+        //                 sol_numero_documento: "72918104",
+        //                 sol_ipress_codigo: "00007686",
+        //                 sol_upss_codigo: "222500",
+        //                 sol_tiempo: 10,
+        //             })
+        //         });
 
-                if (!response.ok) {
-                    throw new Error("Error en la solicitud");
-                }
-                const data = await response.json();
-                this.apiData = data.data; // Guarda la respuesta en apiData
-            } catch (error) {
-                console.error("Hubo un problema con la solicitud:", error);
+        //         if (!response.ok) {
+        //             throw new Error("Error en la solicitud");
+        //         }
+        //         const data = await response.json();
+        //         this.apiData = data.data; // Guarda la respuesta en apiData
+        //     } catch (error) {
+        //         console.error("Hubo un problema con la solicitud:", error);
 
-            }
-        },
+        //     }
+        // },
 
         async refrescarsolicitud() {
+
+
             try {
-                const response = await fetch("https://dcenter.pakamuros.pe/oauth/token", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        client_id: "9d5a955f-6815-4080-bc7f-e407bea04325",
-                        client_secret: "Dz8fcSdR16oxJoqbmTVswgGShh1aV19TSYILaAtV",
-                        grant_type: "client_credentials",
-                    }),
-                });
+               
+                this.loading = true;
+                const response = await axios.post('/externa/datos-api');
+                // Obtén el token de la respuesta
+                const data = response.data;
 
-                if (!response.ok) {
-                    throw new Error("Error al obtener el token");
-                }
+                // Almacena el token en localStorage y en this.token
+                localStorage.setItem('token', data.token);
+                this.token = data.token; // Asigna el token a this.token
 
-                const data = await response.json();
-                this.token = data.access_token; // Almacena el token
                 console.log("Token obtenido:", this.token);
-                this.fetchData(); // Llama al método para obtener los datos de la API
+                this.generarSolicitud();
+                // this.generarSolicitudAtencion();
+
             } catch (error) {
-                console.error("Hubo un problema al obtener el token:", error);
+                this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
+            } finally {
+                this.loading = false;
             }
+
+
+
         },
 
-        open() {
+        open(NroDocumentoPaciente, NroDocumentoMedico) {
+
+            console.log(NroDocumentoPaciente, NroDocumentoMedico)
+            this.documento_paciente = NroDocumentoPaciente
+            this.documento_medico = NroDocumentoMedico
             this.dialog = true
             this.getData()
         },
@@ -209,17 +218,84 @@ export default {
         close() {
             this.dialog = false
         },
-
         async getData() {
             try {
-                this.loading = true
-                await this.$store.dispatch('externa/atencion/getHistorial')
+
+
+                this.loading = true;
+                const response = await axios.post('/externa/datos-api');
+                // Obtén el token de la respuesta
+                const data = response.data;
+
+                // Almacena el token en localStorage y en this.token
+                localStorage.setItem('token', data.token);
+                this.token = data.token; // Asigna el token a this.token
+
+                // console.log("Token obtenido:", this.token);
             } catch (error) {
-                this.$toast('error', 'Ocurrio un error al consultar el historial de atenciones')
+                this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
             } finally {
-                this.loading = false
+                this.loading = false;
             }
         },
+        async generarSolicitud() {
+            try {
+                localStorage.removeItem('idsolicitud')
+                 this.loading = true;
+
+                const response = await axios.post('/externa/datos-solicitud', {
+                    token: this.token,
+                    pac_numero_documento: this.documento_paciente,
+                    sol_numero_documento: this.documento_medico,
+                });
+                const data = response.data;
+                this.apiData = data.data;
+                console.log('apiData', this.apiData)
+                console.log('data', data.data)
+                localStorage.setItem('idsolicitud',data.data.id)
+
+                if (this.apiData) {
+                    this.dynamicTabContent = `ID: ${this.apiData.id} <br>FECHA CREACION:  ${this.apiData.created_at} <br>TIEMPO REESTANTE:  ${this.apiData.expires_at}`;
+
+                }
+
+                console.log('response', data); // Muestra el contenido de la respuesta en la consola
+
+            } catch (error) {
+                this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
+                console.error("Error:", error);
+            } finally {
+                this.loading = false;
+            }
+        },
+        async generarSolicitudAtencion() {
+            try {
+                this.loading = true;
+                const response = await axios.post('/externa/datos-antencion', {
+                    token: this.token,
+                });
+                const data = response.data;
+                this.apiData = data.data;
+
+                console.log('apiData', this.apiData)
+                console.log('data', data.data)
+
+                // Aquí asigna los datos específicos a propiedades del componente si es necesario
+                // this.anamnesis = this.apiData.anamnesis || {};
+                // this.antecedentes = this.apiData.antecedentes || {};
+                // this.signosVitales = this.apiData.signos_vitales || {};
+                // this.observaciones =    this.apiData.observaciones
+                // this.codigo_asegurado = this.apiData.codigo_asegurado
+                // this.examenFisico = this.apiData.examen_fisico || {};
+
+            } catch (error) {
+                this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
+                console.error("Error:", error);
+            } finally {
+                this.loading = false;
+            }
+        },
+
 
         printHistoria(IdAtencion) {
             // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
@@ -234,16 +310,24 @@ export default {
     border-radius: inherit !important;
     height: 70px !important;
 }
+
 .v-tab {
-    white-space: pre-line;  /* Permite el uso de <br> */
-    line-height: 1.4;  /* Ajusta la altura de línea para que el texto sea más espaciado si es necesario */
-    
-  }
-  .v-btn:not(.v-btn--round).v-size--default {
+    white-space: pre-line;
+    /* Permite el uso de <br> */
+    line-height: 1.4;
+    /* Ajusta la altura de línea para que el texto sea más espaciado si es necesario */
+
+}
+
+.v-btn:not(.v-btn--round).v-size--default {
     height: 36px;
     min-width: 64px;
     padding: 0 16px;
     left: 350px !important;
 }
 
+.no-wrap {
+    white-space: nowrap;
+    text-align-last: left;
+}
 </style>

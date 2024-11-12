@@ -100,6 +100,9 @@ class AtencionShowResource extends JsonResource
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
             'SincronizaLab'=>$this->ServicioIngreso->SincronizaLab,
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
+            //agrego
+            'dniMedico' => needle($this->medicoIngreso->empleado)->DNI,
+            
             'Gravedad' => $this->gravedad->Descripcion,
             'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,
             'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,

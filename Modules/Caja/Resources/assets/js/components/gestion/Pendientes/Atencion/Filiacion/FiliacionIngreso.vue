@@ -64,7 +64,7 @@ export default {
 
     data() {
         return {
-            title: 'I.- INFORMACION - INGRESO',
+            title: 'I.- INFORMACION - INGRESOO',
 
             countdown: '',
 
