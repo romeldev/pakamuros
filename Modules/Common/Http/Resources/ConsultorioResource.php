@@ -60,6 +60,13 @@ class ConsultorioResource extends JsonResource
                     'Descripcion' => $row->Descripcion,
                 ];
             }),
+
+            'Farmacias' => $this->Farmacias->map(function($farm){
+                return [
+                    'IdFarmacia' => $farm->idAlmacen,
+                    'Descripcion' => $farm->descripcion,
+                ];
+            }),
         ];
     }
 

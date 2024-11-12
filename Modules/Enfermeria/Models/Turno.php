@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Cache;
 class Turno extends ModelBase {
 
     protected $table = 'EnfTurnos';
+    protected $primaryKey = 'Id';
+    public $timestamps = false;
 
     protected $fillable = [
         'Codigo',
@@ -75,7 +77,7 @@ class Turno extends ModelBase {
     }
 
 
-    public static function rangoPorTurno($codigo, $fecha)
+    public static function rangoPorTurno($codigo, $fecha ,$anterior = false)
     {
         $turno = Turno::data()->where('Codigo', $codigo)->first();
 
@@ -93,6 +95,7 @@ class Turno extends ModelBase {
             'Fin' => $end,
             'Minutos' => $start->diffInMinutes($end),
             'Numero' => $turno->Numero,
+            'DiaAnterior' => $anterior,
         ];
     }
 
@@ -113,12 +116,31 @@ class Turno extends ModelBase {
         }
 
         if($fecha->gte($turnoT->Inicio) && $fecha->lte($turnoT->Fin)) {
-            return $turnoT;
+            return $turnoT;          
         }
 
         if($fecha->gte($turnoN->Inicio) && $fecha->lte($turnoN->Fin)) {
+            return $turnoN;   
+        }
+        if($fecha->lt($turnoM->Inicio)){ // si es menor es un dia anterior
+            $turnoN->DiaAnterior = true;
             return $turnoN;
         }
+    }
+
+    public function saveData($request){
+        
+        $this->Codigo = $request->Codigo;
+        $this->Descripcion = $request->Descripcion;
+        $this->Inicio = $request->Inicio;
+        $this->Fin = $request->Fin;
+        $this->Color = $request->Color;
+        $this->save();
+        return $this;
+    }
+
+    public function deleteData(){
+        return $this->delete();
     }
 
 }

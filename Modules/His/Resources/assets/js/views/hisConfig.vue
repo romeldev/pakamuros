@@ -104,7 +104,7 @@
                     <td rowspan="2" class="text-center" style="width: 1000px;">
                       DIAGNÓSTICO MOTIVO DE CONSULTA Y/O ACTIVIDAD DE SALUD
                     </td>
-                    <td colspan="3" class="text-center" style="width: 60px;"> TIPO DE DX </td>
+                    <td colspan="3" class="text-center" style="width: 68px;"> TIPO DE DX </td>
                     <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
                     <td rowspan="2" class="text-center" style="width: 60px;">CÓDIGO CIE/CPT</td>
                     <td colspan="2" rowspan="2" class="text-center" style="width: 60px;"></td>
@@ -424,13 +424,13 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 table, td.nb {
     /*border: none !important;*/
     border-color: #c5c5c3;
 }
 .hover-row:hover {
-  background-color: #f0f0f0;
+  background-color: #f1f1f1;
 }
 .input-cell {
   width: 100% !important;
@@ -438,7 +438,8 @@ table, td.nb {
 }
 
 .head{
-  background-color: #ededed;
+  background-color: #124a71;
+  color: white;
 }
 .p-color{
   background-color: #e5e5e5;

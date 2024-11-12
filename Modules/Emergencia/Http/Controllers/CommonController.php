@@ -548,6 +548,14 @@ class CommonController extends Controller
         $data['destinosAtencion'] = DestinoAtencion::where('IdTipoServicio', 2)->displaySelect();
         $data['tiposAlta'] = TipoAlta::displaySelect();
         $data['condicionesAlta'] = CondicionAlta::displaySelect();
+
+        $data['camas'] = Cama::get()->map(function($item) {
+            return [
+                'value' => $item->IdCama,
+                'text' => $item->Codigo,
+                'IdServicio' => $item->IdServicioPropietario,
+            ];
+        });
         return response()->json($data);
     }
 

@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
+use App\SIGH\Models\Maestra\TipoAlta;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AltaRequest extends FormRequest
@@ -37,18 +38,22 @@ class AltaRequest extends FormRequest
             'Diagnosticos.*.IdOrden' => 'required',
             'Diagnosticos.*.SubClasificacion' => 'required',
             // 'Diagnosticos.*.IdSubClasificacion' => 'required',
-
-            'Pronostico' => 'required',
-            'Recomendaciones' => 'required',
-            'Enfermedad' => 'required',
-            'Procedimientos' => 'required',
-            'Tratamientos' => 'required',
+            
+            
         ];
 
         if( in_array($this->IdDestinoAtencion, [24, 77, 78, 79])){
             $rules['IdTipoReferenciaDestino'] = 'required';
             $rules['IdEstablecimientoDestino'] = 'required';
             // $rules['NroReferenciaDestino'] = 'required';
+        }
+
+        if($this->IdTipo != TipoAlta::TRASLADO_HOPITALIZACION){
+            $rules['Pronostico'] = 'required';
+            $rules['Recomendaciones'] = 'required';
+            $rules['Enfermedad'] = 'required';
+            $rules['Procedimientos'] = 'required';
+            $rules['Tratamientos'] = 'required';
         }
 
         return $rules;

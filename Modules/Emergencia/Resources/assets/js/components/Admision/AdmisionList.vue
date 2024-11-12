@@ -16,6 +16,34 @@
 
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
+                <!-- IdTipoServicio -->
+                <v-col cols="12" sm="6">
+                    <v-autocomplete dense outlined
+                        :items="_tiposServicios"
+                        label="Tipo de servicio"
+                        v-model="form.IdTipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTipoServicio')"
+                        :error-messages="form.errors.get('IdTipoServicio')"
+                        @change="() => {
+                            form.IdServicio = null
+                            getData()
+                        }"
+                    ></v-autocomplete>
+                </v-col>
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6">
+                    <v-autocomplete dense outlined clearable
+                        :items="_servicios"
+                        label="Servicio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+
                 <!-- TipoFecha -->
                 <v-col cols="12" sm="6" md="2">
                     <v-select dense outlined
@@ -68,25 +96,10 @@
                         </template>
                     </v-text-field>
                 </v-col>
-
-                <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-autocomplete dense outlined clearable
-                        :items="serviciosEmergencia"
-                        label="Servicio"
-                        v-model="form.IdServicio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        @change="getData()"
-                        append-outer-icon="mdi-magnify"
-                        @click:append-outer="getData()"
-                    ></v-autocomplete>
-                </v-col>
             </v-row>
 
             <v-data-table
-                :headers="headers"
+                :headers="_headers"
                 :items="items"
                 :loading="loading"
                 disable-sort
@@ -108,8 +121,9 @@
                     {{ item.ServicioActual | capitalize }}
                 </template>
 
-                <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
-                    <v-icon color="green" v-if="item.LlegoAlServicio" small>mdi-check</v-icon>
+                <template v-slot:[`item.Recibido`]="{ item }" >
+                    <v-icon color="green" v-if="item.Recibido" title="Confirmado">mdi-check-bold</v-icon>
+                    <v-icon color="error" v-else title="Pendiente">mdi-clock-outline</v-icon>
                 </template>
 
                 <template v-slot:[`item.EstadoCuenta`]="{ item }" >
@@ -130,16 +144,42 @@
                     </v-btn>
                 </template>
 
+                <template v-slot:[`item.Egreso`]="{ item }" >
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn x-small
+                                :class="item.TieneEgreso? 'success': ''"
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                Egreso
+                                <v-icon right>mdi-arrow-top-right</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense class="py-0">
+                            <v-list-item @click="openEgresoForm('create', item)" v-if="!item.TieneEgreso">
+                                <v-list-item-title>Generar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="openEgresoForm('show', item)" v-if="item.TieneEgreso">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="openEgresoForm('delete', item)" v-if="item.TieneEgreso">
+                                <v-list-item-title>Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small title="Ver Admision">
                         <v-icon small>mdi-eye</v-icon>
                     </v-btn>
-                    <v-btn @click="printInvoice(item)" icon small title="Ticket Admision">
+                    <!--v-btn @click="printInvoice(item)" icon small title="Ticket Admision">
                         <v-icon small>mdi-receipt</v-icon>
                     </v-btn>
                     <v-btn @click="printHistoria(item)" icon small title="HC.Emergencia">
                         <v-icon small>mdi-file</v-icon>
-                    </v-btn>
+                    </v-btn-->
 
 
                     <v-btn
@@ -185,6 +225,8 @@
                         <v-icon small>mdi-table</v-icon>
                     </v-btn>
 
+                    
+
                 </template>
             </v-data-table>
         </v-card-text>
@@ -209,33 +251,36 @@
         <BrazaleteDoc ref="don_mdl_rep_vw" />
 
         <FuaForm ref="FuaForm" />
+        <EgresoForm ref="EgresoForm" @submited="handleEgresoForm" />
     </v-card>
-
 </template>
 
 <script>
 import {mapState} from 'vuex'
 import BrazaleteDoc from "@moduleHosp/components/admision/BrazaleteDoc";
 import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
+import EgresoForm from '../Egreso/EgresoForm.vue'
 
 export default {
     components: {
         BrazaleteDoc,
-        FuaForm
+        FuaForm,
+        EgresoForm,
     },
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ADMISION DE EMERGENCIA',
+            title: 'ADMISIÓN - EMERGENCIA | HOSPITALIZACIÓN',
             loading: false,
             apiResource: 'hospitalizacion/admision',
 
             form: new Form({
+                IdTipoServicio: null,
+                IdServicio: null,
                 TipoFecha: null,
                 Fecha: null,
                 BuscarPor: null,
                 BuscarTexto: null,
-                IdServicio: null,
                 page: null,
             }),
 
@@ -250,18 +295,18 @@ export default {
             ],
 
             headers: [
-                { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
-                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
+                { text: 'Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Historia', value: 'NumeroHistoria' },
-                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'Historia', value: 'NumeroHistoria' },
+                { text: 'Archivo', value: 'NumeroArchivo' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
-                { text: 'Llego AS', value: 'LlegoAlServicio' },
+                { text: 'Recibido', value: 'Recibido' },
                 { text: 'Financ.', value: 'Plan' },
                 { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
-                // { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Usuario', value: 'UsuarioCrea' },
                 { text: 'Filiacion', value: 'Filiacion' },
+                { text: 'Egreso', value: 'Egreso', align: 'center' },
                 { text: '', value: 'actions', width: 140, align: 'center' },
             ],
 
@@ -270,6 +315,12 @@ export default {
             meta: { },
 
             index: null,
+        }
+    },
+
+    created() {
+        if(localStorage.getItem('AdmisionEmerHosp.IdTipoServicio')) {
+            this.form.IdTipoServicio = parseInt(localStorage.getItem('AdmisionEmerHosp.IdTipoServicio')) || null
         }
     },
 
@@ -284,16 +335,65 @@ export default {
 
     computed: {
         ...mapState({
+            tiposServicios: state => state.repo.maestras.tiposServicios,
             servicios: state => state.repo.maestras.servicios,
             EmerImprimeFua: state => state.system.config.EmerImprimeFua || false,
         }),
 
+        _tiposServicios() {
+            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio))
+        },
+
+        _servicios() {
+            return this.servicios.filter( x => x.IdTipoServicio === this.form.IdTipoServicio)
+        },
+
         serviciosEmergencia() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
+        },
+
+        _headers() {
+            if(this.form.IdTipoServicio == 3) {
+                return this.headers
+            }else {
+                return this.headers.filter(x => x.value !== 'Egreso')
+            }
         }
     },
 
+    watch: {
+        'form.IdTipoServicio': (val) => {
+            if(val){
+                localStorage.setItem('AdmisionEmerHosp.IdTipoServicio', val)
+            }else {
+                localStorage.removeItem('AdmisionEmerHosp.IdTipoServicio')
+            }
+        },
+    },
+
     methods: {
+        openEgresoForm(action, item) {
+            this.$refs.EgresoForm.open({action, item})
+        },
+
+        handleEgresoForm({action, item}) {
+            let atencion = this.items.find(x => x.IdAtencion == item.IdAtencion)
+
+            if( atencion === undefined ) return
+
+            if(action === 'create') {
+                atencion.TieneEgreso = true
+                atencion.FechaHoraEgreso = item.Fecha
+                atencion.Recibido = true
+            }
+
+            if(action === 'delete') {
+                atencion.TieneEgreso = false
+                atencion.FechaHoraEgreso = null
+                atencion.Recibido = false
+            }
+        },
+
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
@@ -342,6 +442,13 @@ export default {
 
 
         clickCrud(action='create', item=null, index=null) {
+
+            if(action==='create') {
+                item = {
+                    IdTipoServicio: this.form.IdTipoServicio,
+                }
+            }
+
             this.$emit('click:crud', {action, item, index})
         },
 
@@ -357,6 +464,7 @@ export default {
 
             newQuery.Fecha = this.form.Fecha
             if(this.form.Orden) newQuery.Orden = this.form.Orden
+            if(this.form.IdTipoServicio) newQuery.IdTipoServicio = this.form.IdTipoServicio+''
             if(this.form.IdServicio) newQuery.IdServicio = this.form.IdServicio+''
             if(this.form.BuscarPor) newQuery.BuscarPor = this.form.BuscarPor
             if(this.form.BuscarTexto) newQuery.BuscarTexto = this.form.BuscarTexto
@@ -379,6 +487,18 @@ export default {
             this.form.BuscarPor = this.$route.query.BuscarPor || 'NroCuenta'
             if(this.$route.query.BuscarTexto) this.form.BuscarTexto = this.$route.query.BuscarTexto
 
+
+
+            if(this.$route.query.IdTipoServicio !== undefined) {
+                console.log('obtener de la ruta')
+                this.form.IdTipoServicio = parseInt(this.$route.query.IdTipoServicio) || null
+            }else {
+                // valor por defecto
+                console.log('valor por defecto', this.form.IdTipoServicio)
+            }
+
+
+            // this.form.IdTipoServicio = this.$route.query.IdTipoServicio? parseInt(this.$route.query.IdTipoServicio): null
             this.form.IdServicio = this.$route.query.IdServicio? parseInt(this.$route.query.IdServicio): null
             this.page = this.$route.query.Page? parseInt(this.$route.query.Page): null
 

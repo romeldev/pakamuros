@@ -182,6 +182,13 @@
                                                     :error-messages="form.errors.get('EsObservacionEmer')"
                                                 ></v-checkbox>
                                             </v-col>
+                                            <!-- FARMACIAS -->
+                                            <v-col cols="12">
+                                                <Farmacia
+                                                    :farmacias="meta.farmacias"
+                                                    :form="form"
+                                                />
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -408,10 +415,13 @@
 </template>
 
 <script>
+import { stringify } from 'query-string';
 import CodigoPrestacional from './CodigoPrestacional.vue'
+import Farmacia from './Farmacias.vue'
 export default {
     components: {
         CodigoPrestacional,
+        Farmacia,
     },
 
     data() {
@@ -463,6 +473,7 @@ export default {
                 GeneraFuaEnBuzon: false,
                 GeneraOrden: false,
                 HisProgramas: false,
+                Farmacias: [],
             }),
 
             meta: {
@@ -471,6 +482,7 @@ export default {
                 sexos: [],
 
                 serviciosSis: [],
+                farmacias: [],
             },
             loadingMeta: false,
             loadedMeta: false,

@@ -112,6 +112,8 @@ class PacienteShowResource extends JsonResource
             'FactorSanguineo' => $this->FactorSanguineo,
             'GrupoRh' => $this->GrupoRh,
             'Religion' => $this->Religion,
+            'EsPediatrico' => $this->EsPediatrico,
+            'EsAdulto' => $this->EsAdulto,
         ];
     }
 }

@@ -191,6 +191,8 @@ class EvolucionController extends Controller
     public function reporte(Request $request, Evolucion $evolucion)
     {
         $atencion = $evolucion->atencion;
+        $ultimaEvolucion = $evolucion->atencion->UltimaEvolucion;
+        $esUltimaEvolucion = $evolucion->IdEvolucion == $ultimaEvolucion->IdEvolucion;
 
         $evolucion->load([
             'EvolucionDiagnosticos.Diagnostico',
@@ -210,7 +212,7 @@ class EvolucionController extends Controller
 
         // dd($evolucion->toArray());
 
-        $view = view('emergencia::reports.evolucion', compact('title', 'atencion', 'evolucion'))->render();
+        $view = view('emergencia::reports.evolucion', compact('title', 'atencion', 'evolucion','esUltimaEvolucion'))->render();
 
         if($request->format=='html') return $view;
         
@@ -252,6 +254,44 @@ class EvolucionController extends Controller
         ]);
         $title = 'ENFERMEDAD ACTUAL';
         $view = view('emergencia::reports.enfermedadActual', compact('title', 'atencion', 'evolucion'))->render();
+        
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $evolucion->Medico->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+
+    public function saveIndicaciones(Request $request, Evolucion $evolucion)
+    {
+        DB::beginTransaction();
+        try {
+            $evolucion->Prescripcion = $request->Prescripcion;
+            $evolucion->save();
+            DB::commit();
+            return response()->json(['data' => $evolucion->Prescripcion]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function reportePrescripcion(Request $request, Evolucion $evolucion){
+        $atencion = $evolucion->atencion;
+
+        $evolucion->load([
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+            'RecetasDetallesServ.Item',
+            'RecetasDetallesServ.Diagnostico',
+        ]);
+        $title = 'ORDENES MÉDICAS';
+        $view = view('emergencia::reports.prescripcion', compact('title', 'atencion', 'evolucion'))->render();
         
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');

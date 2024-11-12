@@ -51,11 +51,6 @@
                     <tr>
                         <td class="text-bold">Servicio:</td>
                         <td>{{ $atencion->ServicioEgreso->Nombre }}</td>
-                        @if ($atencion->IdCamaEgreso)
-                            <span style="margin-left: 50px;">
-                                <b>Cama: </b>{{ $atencion->CamaEgreso->Codigo }}
-                            </span>
-                        @endif
                     </tr>
                     <tr>
                         <td class="text-bold">F.Alta:</td>
@@ -81,6 +76,12 @@
                         <td class="text-bold">Condición:</td>
                         <td>{{ $atencion->CondicionAlta->Descripcion }}</td>
                     </tr>
+                    @if ($atencion->IdCamaEgreso)
+                        <tr>
+                            <td class="text-bold">Cama:</td>
+                            <td>{{ $atencion->CamaEgreso->Codigo  }}</td>
+                        </tr>
+                    @endif
                 </table>
             </td>
             <td width="50%">

@@ -11,7 +11,10 @@
                 <FiliacionPaciente :paciente="paciente || {}" />
             </v-col>
             <v-col cols="12" sm="6">
-                <FiliacionCama :cama="estanciaActual.Cama || {}" />
+                <FiliacionCama :atencion="atencion" :estanciaActual="estanciaActual" />
+            </v-col>
+            <v-col cols="12" sm="6">
+                <FiliacionEgreso :alta="alta" />
             </v-col>
         </v-row>
     </v-card>
@@ -23,12 +26,14 @@ import { mapState, mapGetters } from 'vuex'
 import FiliacionCama from './../../components/Filiacion/FiliacionCama.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
 import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
+import FiliacionEgreso from '../../components/Filiacion/FiliacionEgreso.vue';
 
 export default {
     components: {
         FiliacionCama,
         FiliacionPaciente,
         FiliacionIngreso,
+        FiliacionEgreso
     },
 
     computed: {
@@ -38,6 +43,7 @@ export default {
             estancias: (state) => state.emergencia.atencion.estancias,
             diagnosticos: (state) => state.emergencia.atencion.diagnosticos,
             estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
+            alta: (state) => state.emergencia.atencion.alta,
         }),
 
         ...mapGetters({

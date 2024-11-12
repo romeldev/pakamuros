@@ -8,6 +8,12 @@
                 <span class="ml-1">
                     CUENTA: {{ form.IdCuentas }}
                 </span>
+
+                <span class="ml-3 orange--text" v-if="form.Manual">
+                    <v-icon color="orange">mdi-file-document-outline</v-icon>
+                    Formato manual
+                </span>
+
                 <span class="error--text text-caption ml-3 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
                 >
@@ -38,7 +44,8 @@
                             <v-col cols="12" sm="5" md="6">
                                 <v-select dense outlined
                                     :items="_codigosPrestacionales"
-                                    label="Código Prestación"
+                                    :item-text="item => `${item.value} - ${item.text}`"
+                                    label="Cod. Prestacion"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
                                     :error="form.errors.has('CodigoPrestacion')"
@@ -182,12 +189,7 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-chip class="mr-3" color="warning" v-if="form.Manual">
-                    <v-icon left>mdi-file-document-edit-outline</v-icon>
-                    Formato Manual
-                </v-chip>
-
-                <v-btn color="primary" dark
+                <v-btn color="grey" dark
                     @click="onPrint()"
                     v-if="form.IdFua"
                     title="Imprimir"

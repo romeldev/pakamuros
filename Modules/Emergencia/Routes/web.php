@@ -1,6 +1,6 @@
 <?php
 
-Route::prefix('emergencia')->group(function() {
+Route::prefix('emergencia')->middleware('auth')->group(function() {
 
     Route::get('/common', 'CommonController@index');
 
@@ -40,6 +40,9 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/admisiones/{atencion}/historia', 'AdmisionController@historia');
     Route::post('/admisiones/{atencion}/cerrar-cuenta', 'AdmisionController@cerrarCuenta');
     Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
+    Route::get('/admisiones/buscar/triaje-ingreso', 'AdmisionController@buscarTriajeIngreso');
+    Route::get('/admisiones/buscar/cuenta-origen', 'AdmisionController@buscarCuentaOrigen');
+    Route::get('/admisiones/buscar/unico-ingreso', 'AdmisionController@validarUnicoIngreso');
 
 
     Route::get('/admisiones/buscar/unico-ingreso', 'AdmisionController@validarUnicoIngreso');
@@ -128,6 +131,8 @@ Route::prefix('emergencia')->group(function() {
 
     Route::get('/evoluciones/{evolucion}/reporteEnfermedad', 'EvolucionController@reporteEnfermedad');
 
+    Route::get('/evoluciones/{evolucion}/reporte-prescripcion', 'EvolucionController@reportePrescripcion');
+
     // Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 
     Route::apiResource('/evolucion-dietas', 'EvolucionDietaController')->parameters([
@@ -160,4 +165,12 @@ Route::prefix('emergencia')->group(function() {
 
     // historia y evoluciones
     Route::get('/atenciones/{atencion}/historiaAll', 'AtencionController@historiaAll');
+
+    Route::apiResource('/egresos', 'EgresoController')
+        ->parameters(['egresos' => 'egreso'])
+        ->only(['store', 'show', 'destroy']);
+
+    Route::apiResource('/evolucion-indicaciones', 'EvolucionIndicacionController')
+        ->parameters(['evolucion-indicaciones' => 'evolucionIndicacion'])
+        ->only(['store', 'update', 'destroy']);
 });

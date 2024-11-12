@@ -58,7 +58,6 @@ use Modules\Emergencia\Models\EvolucionActual;
 
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
-use Modules\Refcon\Models\Referencia;
 
 class Atencion extends ModelSIGH
 {
@@ -121,7 +120,8 @@ class Atencion extends ModelSIGH
 
         // (new)
         'IdFua',
-
+        'IdCuentaOrigen',
+        'IdTriajeIngreso',
         'IntraExtraMural',
         'Interconsulta'
     ];
@@ -171,6 +171,9 @@ class Atencion extends ModelSIGH
         'CondicionMaterna' => 'integer',
         'OrdenExterna' => 'boolean',
 
+        // (new)
+        'IdCuentaOrigen' => 'integer',
+        'IdTriajeIngreso' => 'integer',
         'Interconsulta' => 'boolean',
     ];
 
@@ -313,6 +316,11 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
     }
 
+    public function atencionOrigen()
+    {
+        return $this->belongsTo(Atencion::class, 'IdCuentaOrigen', 'IdCuentaAtencion')->withDefault();
+    }
+
     // public function fua()
     // {
     //     return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -399,9 +407,14 @@ class Atencion extends ModelSIGH
         return $this->hasOne(TriajeCe::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
+    // public function triajeIngreso()
+    // {
+    //     return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    // }
+
     public function triajeIngreso()
     {
-        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+        return $this->belongsTo(Triaje::class, 'IdTriajeIngreso', 'IdTriaje')->withDefault();
     }
 
     public function signosVitalesEnf()
@@ -578,6 +591,7 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA);
     }
+    
     public function atencionDiagnosticosEgreso(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA);
@@ -911,6 +925,16 @@ class Atencion extends ModelSIGH
     public function condicionAlServ()
     {
         return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionAlServicio', 'IdTipoCondicionPaciente');
+    }
+
+    public function emerHosp()
+    {   
+        if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
+        }
+        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
+        }
     }
 
     public function getTieneAltaAttribute()
