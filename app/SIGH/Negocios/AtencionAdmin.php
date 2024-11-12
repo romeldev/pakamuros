@@ -564,6 +564,7 @@ class AtencionAdmin extends Atencion {
         $signoVital->Sato2 = $sv->Sato2;
         $signoVital->Fc = $sv->Fc;
         $signoVital->Fr = $sv->Fr;
+        $signoVital->Pab = $sv->Pab; //add
         $signoVital->save();
     }
 
