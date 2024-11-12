@@ -24,6 +24,7 @@ class BhDetalleResource extends JsonResource
             'Fecha' => $this->Fecha->format('d/m/Y H:i'),
             'Turno' => $this->Turno,
             'Usuario' => $this->Usuario->Nombres.' '.$this->Usuario->ApellidoPaterno,
+            'IdUsuario' => $this->IdUsuario,
         ];
 
         

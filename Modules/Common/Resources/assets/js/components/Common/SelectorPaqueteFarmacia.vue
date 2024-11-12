@@ -26,6 +26,7 @@
                                 @keyup.enter="getData()"
                                 hide-details="auto"
                             ></v-text-field>
+                        <error-message class="ml-4 mt-1" :message="this.form.errors.get('message')"></error-message>    
                         </v-col>
                         <v-col cols="12" sm="6" class="px-3">
                             <v-select dense outlined clearable
@@ -121,6 +122,7 @@ export default {
     props: {
         IdPuntoCarga: { type: Number },
         IdFarmacia: { type: Number },
+        IdServicio: { type: Number },
         IdTipoFinanciamiento: { type: Number },
         diagnosticos: { type: Array, default: () => [] },
     },
@@ -135,7 +137,7 @@ export default {
 
             index: null,
             action: null,
-
+            form : new Form({}),
             headers: [
                 { text: 'CODIGO', value: 'Codigo', },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
@@ -229,13 +231,14 @@ export default {
                     IdFarmacia: this.IdFarmacia,
                     IdTipoFinanciamiento: this.IdTipoFinanciamiento,
                     diagnosticos: this.diagnosticos,
+                    IdServicio: this.IdServicio,
 
                     itemsPerPage: this.itemsPerPage,
                     page: this.page,
                     search: this.search,
                 }
 
-                const {data} = await axios.get('/common/catalogo/paquetes', {params})
+                const {data} = await this.form.get('/common/catalogo/paquetes', {params})
 
                 this.items = data.data
                 this.pageCount = data.data.length==0? 0: data.meta.last_page

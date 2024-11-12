@@ -21,6 +21,7 @@ class HL7Resource extends JsonResource
             'MessageResponse' => $this->MessageResponse,
             'OriAddress' => $this->OriAddress,
             'DestAddress' => $this->DestAddress,
+            'IdPaciente' => $this->IdPaciente,
             'IdCuenta' => $this->IdCuenta,
             'IdReceta' => $this->IdReceta,
             'IdItem' => $this->IdItem,

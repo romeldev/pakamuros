@@ -42,9 +42,6 @@ class Inventario extends ModelSIGH
         'idInventario' => 'integer',
         'idAlmacen' => 'integer',
         'numeroInventario' => 'string',
-        // 'FechaCierre' => 'datetime',
-        // 'FechaCreacion' => 'datetime',
-        // 'FechaModificacion' => 'datetime',
         'idEstadoInventario' => 'integer',
         //'idUsuario' => 'integer',
         'idTipoInventario' => 'integer'
@@ -54,10 +51,6 @@ class Inventario extends ModelSIGH
     {
         return $this->belongsTo(InventarioCabecera::class, 'idInventario', 'idInventario');
     }
-    // public function almacen()
-    // {
-    //     return $this->belongsTo(Almacen::class, 'idAlmacen', 'idAlmacen');
-    // }
     public function almacen()
     {
         return $this->belongsTo(FarmAlmacen::class, 'idAlmacen', 'idAlmacen');
@@ -72,10 +65,6 @@ class Inventario extends ModelSIGH
     {
         return $this->belongsTo(TipoInventario::class, 'idTipoInventario', 'idTipoInventario');
     }
-    // public function detalleInventario()
-    // {
-    //     return $this->belongsTo(DetalleInventario::class, 'idInventario', 'idInventario');
-    // }
     public function detalleInventario()
     {
         return $this->belongsTo(InventarioCabeceraDetalle::class, 'idInventario', 'idInventario');
@@ -83,17 +72,7 @@ class Inventario extends ModelSIGH
 
     public static function store($request)
     {
-        // $detalles = $request['Detalles'];
-        // if ($request['IdCuenta'] > 0) {
-        //     $cuenta = Atencion::where('IdCuentaAtencion', $request['IdCuenta'])->first();
-        //     $request['IdPaciente'] = $cuenta->IdPaciente;
-        //     $request['IdFuenteFinanciamiento'] = $cuenta->idFuenteFinanciamiento;
-        //     $request['IdTipoFinanciamiento'] = $cuenta->IdTipoFinanciamiento;
-        // }
 
-       // print_r($request);
-
-        // tabla farmInventario
         $Inventario = new Inventario();
         $Inventario = $Inventario->saveData($request);
 

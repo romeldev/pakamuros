@@ -52,13 +52,19 @@
 
                 <v-row>
                     <!-- Nombre de Servicio -->
-                    <v-col cols="10" md="10">
-
+                    <v-col cols="8" md="12">
                         <v-text-field dense outlined type="text" :label="'Nombre de Servicio'" v-model="form.Nombre"
                             hide-details="auto" :error="form.errors.has('Nombre')"
                             :error-messages="form.errors.get('Nombre')"></v-text-field>
                     </v-col>
-                    <v-col cols="2" sm="2">
+                </v-row>
+                <v-row>
+                    <v-col cols="2" md="6" sm="6">
+                        <v-text-field dense outlined type="text" :label="'Piso'" v-model="form.Piso"
+                            hide-details="auto" :error="form.errors.has('Piso')"
+                            :error-messages="form.errors.get('Piso')"></v-text-field>
+                    </v-col>
+                    <v-col cols="2" md="6" sm="6">
                         <v-checkbox dense
                             class="custom-checkbox"
                             label="Activo"
@@ -198,6 +204,7 @@ export default {
                     NombreProductoConsulta: null,
                     NombreProductoInterconsulta: null,
                 },
+                Piso: null,
                
 
             }),

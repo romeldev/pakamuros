@@ -3,25 +3,19 @@
 namespace Modules\HL7\Models;
 
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Paciente;
 use Aranyasen\HL7\Message;
+use Modules\Common\Models\Parametro;
 
 class ORM extends Hl7Message
 {
+    const CODE_NEW_ORDER = 'NW';
+    const CODE_CANCEL_ORDER = 'CA';
+    const CODE_STATUS_CHANGE = 'SC';
+    const CODE_STOP_ONGOING_ORDER = 'DC';
+    const CODE_CHANGE_ORDER = 'XX';
 
-    public static function build(int $idCuenta, int $idReceta, int $idItem, $hl7Type, $event = 'O01', bool $regenerar = false, $address = '192.168.13.11:50072'): Hl7Message
-    {
-
-        $orm = ORM::whereRecetaItem($idReceta, $idItem)->Activo()->first();
-        if ($orm && !$regenerar) return $orm;
-        if ($orm && $regenerar) {
-            $orm->Estado = false;
-            $orm->save();
-        };
-        $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
-        if (!$ate)  throw new \Exception("Atención no encontrada");
-
-        $recetasServ = $ate->recetasServ()
+    public function buildOBRSegments(int $idReceta, int $idItem, $hl7Type): array {
+        $recetasServ = $this->atencion->recetasServ()
             ->with(['detalles' => function ($query) use ($idItem) {
                 $query->where('idItem', $idItem);
             }])
@@ -31,38 +25,60 @@ class ORM extends Hl7Message
             ->where('idReceta', $idReceta)
             ->get();
         $obrSegments = [];
-        foreach ($recetasServ as $key => $receta) {
-            $temps = self::buildOBR($key + 1, $ate, $receta, $hl7Type);
-            foreach ($temps as $key => $row) {
-                $obrSegments[] = $row;
+        foreach ($recetasServ as $idx => $receta) {
+            foreach ($receta->detalles as $key => $row) {
+                $obrSegments[] = self::buildOBRSegment([
+                    'Id' => $key + 1,
+                    'NumeroOrden' => $row->idReceta,
+                    'NumeroOrdenAdicional' => "$row->idReceta$row->idItem",
+                    'IdServicioUniversal' => $row->item->Codigo . '^' . $row->item->Nombre,
+                    'ProveedorPedido' => $this->atencion->medicoIngreso->empleado->ApellidosNombres,
+                    'DiagnosticServiceCode' => $hl7Type,
+                ]);
             }
         }
+        return $obrSegments;
+    }
 
-        $hl7Msg = Hl7Message::create([
+    public static function build(int $idCuenta, int $idReceta, int $idItem, $hl7Type, $event = 'O01', bool $regenerar = false): Hl7Message
+    {
+        $address = Parametro::findKey('Novarad.ORMHost');
+        $orm = ORM::whereRecetaItem($idReceta, $idItem)->Activo()->first();
+        if ($orm && !$regenerar) return $orm;
+        if ($orm && $regenerar) {
+            $orm->Estado = false;
+            $orm->save();
+        };
+        $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
+        if (!$ate)  throw new \Exception("Atención no encontrada");
+
+        $hl7Msg = ORM::create([
             'Type' => "ORM",
             "Event" => $event,
             'DestAddress' => $address,
+            'IdPaciente' => $ate->IdPaciente,
             'IdCuenta' => $idCuenta,
             'IdReceta' => $idReceta,
             'IdItem' => $idItem,
             'FillerOrderNumber' => "$idReceta" . "$idItem"
         ]);
 
-        $pac = $ate->paciente;
+        $obrSegments = $hl7Msg->buildOBRSegments($idReceta, $idItem, $hl7Type);
+
         // INIT HL7 MESSAGE
         $conf['SEGMENT_SEPARATOR'] = "\r";
         $msg = new Message(null, $conf);
         //BUILD SEGMENTS
-        $msh = self::buildMSH("ORM^$event", $hl7Msg->idValue());
+        $msh = self::buildMSHSegment("ORM^$event", $hl7Msg->idValue());
         $msg->addSegment($msh);
 
-        $pid = self::buildPID($pac);
+        $pid = $hl7Msg->PIDSegment();
         $msg->addSegment($pid);
 
-        $pv1 = self::buildPV1($ate);
+        $pv1 = $hl7Msg->PV1Segment();
         $msg->addSegment($pv1);
 
-        $ocr = self::buildORC($ate);
+        $ocr = $hl7Msg->ORCSegment();
         $msg->addSegment($ocr);
 
         foreach ($obrSegments as $key => $row) {

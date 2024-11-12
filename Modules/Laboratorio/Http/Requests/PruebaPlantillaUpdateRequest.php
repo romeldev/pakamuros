@@ -22,7 +22,7 @@ class PruebaPlantillaUpdateRequest extends FormRequest
             $reglaMaxValRef = ['required','numeric'];
         }
         return [
-            'IdPrueba' => ['required'],
+            'IdPruebaPlantilla' => ['required'],
             'Descripcion' => ['required'],
             'Medida' => ['nullable'],
             'Orden' => ['required','numeric'],

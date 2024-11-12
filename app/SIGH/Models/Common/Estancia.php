@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
+use Modules\Enfermeria\Models\SignoVital;
 
 class Estancia extends ModelSIGH {
 
@@ -75,6 +76,11 @@ class Estancia extends ModelSIGH {
     public function evoluciones()
     {
         return $this->hasMany(Evolucion::class, ['IdAtencion', 'SecuenciaEstancia'], ['IdAtencion', 'Secuencia']);
+    }
+
+    public function signosVitales()
+    {
+        return $this->hasMany(SignoVital::class, 'IdEstanciaHospitalaria' );
     }
 
     public function getIdEstanciaAttribute()

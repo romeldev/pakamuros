@@ -3,48 +3,60 @@
 namespace Modules\HL7\Models;
 
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Paciente;
 use Aranyasen\HL7\Message;
+use Modules\Common\Models\Parametro;
 
 class ADT extends Hl7Message
 {
+    const EVENT_ADMIT = 'A01';
+    const EVENT_REGISTER = 'A04';
+    const EVENT_PREADMIT = 'A05';
+    const EVENT_UPDATE = 'A08';
+    const EVENT_MERGE = 'A18';
+    const EVENT_UPDATE_PERSON_INF = 'A31';
 
-    public static function build($idCuenta, $event = 'A01', bool $regenerar = false, $address = '192.168.13.11:50071'): Hl7Message
+    public static function build($idPaciente, $idCuenta = null, $event = 'A01',  bool $regenerar = true): Hl7Message
     {
-        $adt = ADT::where('IdCuenta', $idCuenta)->Activo()->first();
+        $address = Parametro::findKey('Novarad.ADTHost');
+        $query = ADT::where('IdPaciente', $idPaciente)->Activo();
+        if ($idCuenta) $query->where('IdCuenta', $idCuenta);
+        $adt = $query->first();
         if ($adt && !$regenerar) return $adt;
         if ($adt && $regenerar) {
             $adt->Estado = false;
             $adt->save();
         };
+        $pac = \App\SIGH\Models\Common\Paciente::where('IdPaciente', $idPaciente)->first();
+        if (!$pac)  throw new \Exception("Paciente no encontrado");
         $hl7Msg = ADT::create([
             'Type' => "ADT",
             'Event' => $event,
             'DestAddress' => $address,
+            'IdPaciente' => $idPaciente,
             'IdCuenta' => $idCuenta
         ]);
-        $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
-        if (!$ate)  throw new \Exception("Atención no encontrada");
+        if ($idCuenta) {
+            $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
+            if (!$ate)  throw new \Exception("Atención no encontrada");
+        }
 
-        $pac = $ate->paciente;
         // INIT HL7 MESSAGE
         $conf['SEGMENT_SEPARATOR'] = "\r";
         $msg = new Message(null, $conf);
         //BUILD SEGMENTS
-        $msh = self::buildMSH("ADT^$event", $hl7Msg->idValue());
+        $msh = self::buildMSHSegment("ADT^$event", $hl7Msg->idValue());
         $msg->addSegment($msh);
 
-        $evn = self::buildEVN("ADT");
+        $evn = self::buildEVNSegment("ADT");
         $msg->addSegment($evn);
 
-        $pid = self::buildPID($pac);
+        $pid = $hl7Msg->PIDSegment();
         $msg->addSegment($pid);
 
-        $pv1 = self::buildPV1($ate);
+        $pv1 = $hl7Msg->PV1Segment();
         $msg->addSegment($pv1);
 
-
-        $al1Segments = self::buildAL1($pac);
+        $al1Segments = $hl7Msg->buildAL1Segments();
         foreach ($al1Segments as $al1) {
             $msg->addSegment($al1);
         }

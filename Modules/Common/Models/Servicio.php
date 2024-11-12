@@ -24,6 +24,7 @@ class Servicio  extends ModelSIGH
         'IdUps',        
         'IdTipoServicio',
         'Estado',
+        'Piso'
         
     ];
     protected $casts = [
@@ -34,7 +35,8 @@ class Servicio  extends ModelSIGH
         'IdTipoServicio' => 'integer',   
         'MedicoNoMedico' => 'integer',
         'TiempoPromedioAtencion' => 'integer',
-        'Estado' => 'boolean'
+        'Estado' => 'boolean',
+        'Piso' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -85,7 +87,8 @@ class Servicio  extends ModelSIGH
         $this->IdServicioCatalogo=$request->IdServicioCatalogo;  
         $this->IdUps=$request->IdUps;                     
         $this->IdTipoServicio=$request->IdTipoServicio;
-        $this->Estado = $request->Estado;                     
+        $this->Estado = $request->Estado;
+        $this->Piso = $request->Piso;                     
         $this->save();
         if($request->EspecialidadCE){
             $especialidadCE = $this->EspecialidadCE ?? new EspecialidadCe();

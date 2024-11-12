@@ -23,8 +23,8 @@ class BalanceHidricoRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'Peso' => 'required|integer',
-            'Sc' => 'nullable|integer',
+            'Peso' => 'required|numeric',
+            'Sc' => 'nullable|numeric',
             'IdAtencion' => 'required'
         ];
 

@@ -4,6 +4,8 @@ namespace Modules\Enfermeria\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\TipoCondicionRecienNacido;
+use App\Models\TipoSexo;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoCama;
@@ -17,8 +19,10 @@ use Modules\Enfermeria\Models\NandaDominio;
 use Modules\Enfermeria\Models\NocResultado;
 use Modules\Enfermeria\Models\NicIntervencion;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Modules\Enfermeria\Models\Turno;
 
 class CommonController extends Controller
 {
@@ -143,14 +147,15 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMetaBalanceHidrico($request)
-    {
+    public function getMetaBalanceHidrico()
+    {/*
         $data['ParametrosIngreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::INGRESO)
                                                                     ->orderBy('Orden')
                                                                     ->get();
         $data['ParametrosEgreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)
                                                                     ->orderBy('Orden')
-                                                                    ->get();
+                                                                    ->get();*/
+        $data['Turnos'] = Turno::all();
         return response()->json($data);
     }
 
@@ -187,5 +192,12 @@ class CommonController extends Controller
         // $data['provincias'] = Provincias::displaySelect();
         // $data['departamentos'] = Departamentos::displaySelect();
         return response()->json(['data' => $data]);
+    }
+
+    public function getMetaRecienNacidosForm(){
+        $data['TipoCondicionRN'] = TipoCondicionRecienNacido::DisplaySelect();
+        $data['TiposSexo'] = TipoSexo::DisplaySelect();
+        $data['TiposDocIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad',[5,7])->DisplaySelect();
+        return response()->json($data);
     }
 }

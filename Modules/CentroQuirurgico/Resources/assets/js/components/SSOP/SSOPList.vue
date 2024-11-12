@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters :form.sync="filters" :resource="apiResource" :pdf="false" :excel="false" create
+            <c-basic-filters iconTag="gif-cita" textTag="SOLICITUD SALA DE OPERACIÓN" :form.sync="filters" :resource="apiResource" :pdf="false" :excel="false" create
                 @clicked="getData()" @crudClicked="$emit('click:crud', {})">
                 <template v-slot:title> SOLICITUD SALA DE OPERACION </template>
                 <template slot="filters">

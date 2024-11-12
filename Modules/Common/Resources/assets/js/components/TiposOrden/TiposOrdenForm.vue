@@ -1,0 +1,191 @@
+<template>
+    <v-dialog
+      v-model="dialog"
+      width="700"
+      scrollable
+      persistent
+      :fullscreen="$vuetify.breakpoint.smAndDown"
+    >
+      <v-card outlined>
+        <v-card-title>
+          <v-icon left v-if="icon">{{ icon }}</v-icon>
+          {{ title }}
+          <v-spacer></v-spacer>
+          <v-btn icon @click="close()">
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
+        </v-card-title>
+        <v-card-text class="pt-3">
+            <v-col cols="12" md="12">
+            <v-text-field
+              dense
+              outlined
+              type="number"
+              label="ID"
+              v-model="form.IdTipoOrden"
+              hide-details="auto"
+              :error="form.errors.has('IdTipoOrden')"
+              :error-messages="form.errors.get('IdTipoOrden')"
+              :loading="loadingMeta"
+              :readonly="idCampo()"
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" md="12">
+            <v-text-field
+              dense
+              outlined
+              type="text"
+              label="Descripcion"
+              v-model="form.Descripcion"
+              hide-details="auto"
+              :error="form.errors.has('Descripcion')"
+              :error-messages="form.errors.get('Descripcion')"
+              :loading="loadingMeta"
+              :readonly="readonly"
+            ></v-text-field>
+          </v-col>
+        </v-card-text>
+
+
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            text color="primary"
+            v-if="action == 'create'"
+            @click="onSubmit()"
+            :loading="saving"
+          >
+            Guardar
+          </v-btn>
+          <v-btn
+            text color="success"
+            v-if="action == 'edit'"
+            @click="onSubmit()"
+            :loading="saving"
+          >
+            Actualizar
+          </v-btn>
+          <v-btn
+            text color="error"
+            v-if="action == 'delete'"
+            @click="onSubmit()"
+            :loading="saving"
+          >
+            Eliminar
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+  </template>
+
+<script>
+
+export default {
+  data() {
+    return {
+      icon: 'mdi-file-export',
+      title: 'Caja Tipo de Orden',
+      apiResource: '/common/tiposorden', //referencia a mi Routes/web.php
+      dialog: false,
+      saving: false,
+      loading: false,
+
+      form: new Form({
+        IdTipoOrden: null,
+        Descripcion: null,
+      }),
+      action: null,
+      loadingMeta: false,
+      loadedMeta: false,
+
+    };
+  },
+
+
+  computed: {
+        readonly() {
+            return ['delelte', 'show'].includes(this.action)
+        }
+    },
+
+  methods: {
+    async open({ action, item = null }) {
+      this.form.clear()
+      this.form.reset()
+      this.dialog = true
+      this.action = action
+
+    //   if (!this.loadedMeta) this.getMeta()
+
+        if (action !== 'create') {
+
+            const itemTemp = JSON.parse(JSON.stringify(item))
+            this.form.fill(itemTemp)
+            }
+
+        },
+
+    close() { //puede ser closeForm
+      this.form.clear()
+      this.form.reset()
+      this.dialog = false
+    },
+    idCampo() {
+            return ['delete', 'show', 'edit'].includes(this.action)
+        },
+    async onSubmit() {
+      try {
+        this.saving = true
+        this.form.clear()
+
+        const method =
+          this.action == 'edit'
+            ? 'PUT'
+            : (this.action == 'delete'
+              ? 'DELETE'
+              : 'POST')
+              const url = method=='POST'
+              ? `${this.apiResource}`:
+              `${this.apiResource}/${this.form.IdTipoOrden}`
+
+
+        const { data } = await this.form.submit(method, url)
+
+        if (this.action == 'create') {
+
+          this.$toast('success', 'Tipo de Orden Registrado!')
+          this.$emit('submited', {
+            action: this.action,
+            item: data.data,
+            index: this.itemIndex,
+          })
+        } else if (this.action == 'edit') {
+          this.$toast('success', 'Tipo de Orden Actualizado!')
+          this.$emit('submited', {
+            action: this.action,
+            item: data.data,
+            index: this.itemIndex,
+          })
+        } else if (this.action == 'delete') {
+          this.$toast('info', 'Tipo de Orden Eliminado!');
+          this.$emit('submited', {
+            action: this.action,
+            item: this.form.data(),
+            index: this.itemIndex
+          })
+        }
+
+        this.close() // Asegúrate de cerrar el formulario después de la operación exitosa
+        } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+    },
+
+}
+}
+</script>
+
+  <style scoped>
+  </style>

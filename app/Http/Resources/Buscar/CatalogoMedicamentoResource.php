@@ -15,8 +15,8 @@ class CatalogoMedicamentoResource extends JsonResource
     public function toArray($request)
     {
         $precio = $this->Precios->first();
-
-        $SaldosFarm = $this->Saldos->where('idAlmacen', $request->IdFarmacia);
+        //$SaldosFarm = $this->Saldos->where('idAlmacen', $request->IdFarmacia);
+        $SaldosFarm = $this->Saldos->whereIn('idAlmacen', $request->IdsFarmacia);
 
         return [
             'IdProducto' => $this->IdProducto,

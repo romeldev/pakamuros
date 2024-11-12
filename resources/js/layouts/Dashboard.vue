@@ -79,6 +79,16 @@
                 </v-menu>
             </v-toolbar-title>
             <v-spacer />
+
+
+            <!-- <div class="align-center justify-center"> pt-2
+                <v-icon size="40" color="primary">mdi-av-timer</v-icon>
+                <i class="fas fa-clock text-primary fa-2x"></i>
+            </div>
+            <div class="mr-2">
+                <Clock />
+            </div> -->
+
             <v-chip class="ma-2" color="#3FB27F" outlined v-if="VueEnv === 'development' ? true : false">
                 <v-icon> mdi-vuejs</v-icon>
                 <!-- Dev -->
@@ -117,10 +127,14 @@
                 </v-avatar>
             </v-btn>
 
-            <!-- <notifications></notifications> -->
-            <v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
-                <v-icon>mdi-refresh</v-icon>
+            <v-btn @click="onClear" fab dark title="Limpiar cache" small color="primary">
+                <v-icon>mdi-broom</v-icon>
             </v-btn>
+
+            <!-- <notifications></notifications> -->
+            <!--v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
+                <v-icon>mdi-refresh</v-icon>
+            </v-btn-->
 
             <v-btn icon @click.stop="rightDrawer = !rightDrawer">
                 <v-icon>mdi-cog</v-icon>
@@ -151,7 +165,7 @@
             <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img> -->
 
             <!-- <v-footer fixed app class="footer"> -->
-                
+
                 <!-- <v-container> -->
                   <!-- <v-row align="center" justify="space-between"> -->
                     <!-- <v-row align="center" justify="center">
@@ -164,9 +178,9 @@
                       <v-img class="footer-image" src="/img/PcmLogo.png" max-width="9rem" max-height="2rem"></v-img>
                     </v-col> -->
                     <!-- <v-col class="d-flex justify-end" cols="auto"> -->
-                        <!-- <v-img class="footer-image" src="/img/BuenasPracticasServir.png" 
+                        <!-- <v-img class="footer-image" src="/img/BuenasPracticasServir.png"
                                style="width: 9rem; height: auto; object-fit: contain;"></v-img>
-                        <v-img class="footer-image" src="/img/PcmLogo.png" 
+                        <v-img class="footer-image" src="/img/PcmLogo.png"
                                style="width: 9rem; height: auto; object-fit: contain;"></v-img> -->
                       <!-- </v-col> -->
                   <!-- </v-row> -->
@@ -186,8 +200,10 @@ import { reportOptions } from '../config/reports';
 
 import { mapState } from 'vuex';
 
-import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue'
+import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue';
 
+
+import Clock from "./Clock.vue";
 
 export default {
     components: {
@@ -196,6 +212,7 @@ export default {
         notifications,
         NavegationDrawerRight,
         GestionCama,
+        Clock,
     },
     props: ["user"],
     data() {
@@ -311,6 +328,21 @@ export default {
                     console.log(error.config);
                 });
         },
+
+        async onClear() {
+            try {
+                this.saving = true
+                const data = await axios.get("/cache/clear")
+                this.$toast('info', 'Cache limpiado!')
+            } catch (error) {
+                console.error(error.message);
+                this.$toast('error', 'Error al limpiar cache')
+            } finally {
+                this.saving = false
+                this.$router.replace({ query: null });
+                window.location.href = window.location.href;
+            }
+        },
     },
 };
 </script>
@@ -354,8 +386,8 @@ export default {
   }
 
  /*  .v-navigation-drawer {
-    z-index: 20; 
-    position: absolute; 
-  
+    z-index: 20;
+    position: absolute;
+
 }*/
 </style>

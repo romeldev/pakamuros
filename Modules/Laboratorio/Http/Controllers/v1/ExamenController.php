@@ -125,7 +125,7 @@ class ExamenController extends Controller
 
             $pruebaOri->Resultado = $resultado;
             $pruebaOri->Metodo = $prueba['Metodo'];
-            $pruebaOri->adicional = $prueba['adicional'];
+            $pruebaOri->adicional = $prueba['Adicional'];
             $pruebaOri->save();
         }
 

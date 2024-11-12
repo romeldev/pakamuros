@@ -66,6 +66,8 @@ class AdmisionRequest extends FormRequest
             'IdProductoCita' => 'required',
 
             'EsCitaAdicional' => 'nullable|boolean',
+
+            'IntraExtraMural' => 'required',
         ];
 
         if($this->IdTipoFinanciamiento== TipoFinanciamiento::SIS) {
@@ -75,7 +77,7 @@ class AdmisionRequest extends FormRequest
 
         if($this->IdTipoReferenciaOrigen) {
             $rules['IdEstablecimientoOrigen'] = 'required';
-            $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{4,5}-\d{5}$/';
+            $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{3,5}-\d{5}$/';
             $rules['FechaReferencia'] = 'nullable|date';
 
             if(param('ADMISION.VALIDA_REFERENCIA') && $this->IdTipoReferenciaOrigen==TipoReferencia::MINSA) {
@@ -88,7 +90,7 @@ class AdmisionRequest extends FormRequest
             if($this->Filiacion['CodigoEstab']!=$codigoEstab){
                 $rules['IdTipoReferenciaOrigen'] = 'required';
                 $rules['IdEstablecimientoOrigen'] = 'required';
-                $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{4,5}-\d{5}$/';
+                $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{3,5}-\d{5}$/';
                 $rules['FechaReferencia'] = 'nullable|date';
             }
         }

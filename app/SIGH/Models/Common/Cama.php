@@ -142,6 +142,8 @@ class Cama extends ModelSIGH {
             $cama->update([
                 'IdEstadoCama' => Cama::ESTADO_DISPONIBLE,
                 'IdPaciente' => null,
+                'IdEstancia' => null, //add
+                'IdAtencion' => null, //add
             ]);
         });
 

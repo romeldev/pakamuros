@@ -6,9 +6,13 @@
                 @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="4">
-                        <v-text-field label="Descripcion" v-model="form.Descripcion" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="Nombre|Codigo" v-model="form.Search" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="3">
+                        <v-autocomplete label="Examén" v-model="form.IdExamenPlantilla" :items="meta.examenes" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()" />
                     </v-col>
                 </template>
             </CDataFilter>
@@ -31,6 +35,11 @@
                 <template #EnUso="{ item }">
                     <v-chip :color="item.EnUso ? 'primary' : 'error'" x-small outlined>
                         {{ item.EnUso ? 'Si' : 'No' }}
+                    </v-chip>
+                </template>
+                <template #Estado="{ item }">
+                    <v-chip :color="item.Estado ? 'primary' : 'error'" x-small outlined>
+                        {{ item.Estado ? 'ACTIVO' : 'INACTIVO' }}
                     </v-chip>
                 </template>
                 <template #ExamenesPlantillas="{ item }">
@@ -59,13 +68,15 @@ export default {
         title: "Pruebas de Laboratorio",
         icon: "mdi-test-tube",
         apiUrl: "/lab/plantilla/prueba",
+        meta: {},
         form: new Form({
             seeMore: true,
-            Descripcion: null,
+            Search: null,
+            IdExamenPlantilla: null,
         }),
         headers: [
-            { text: "Id", value: "IdPrueba" },
-            { text: "CodigoInterno", value: "CodigoInterno" },
+            { text: "Id", value: "IdPruebaPlantilla" },
+            { text: "CodigoCPMS", value: "CodigoInterno" },
             { text: "Descripción", value: "Descripcion" },
             { text: "Medida", value: "Medida" },
             { text: "Tipo de referencial", value: "TipoValorReferencial" },
@@ -74,10 +85,14 @@ export default {
             { text: "Datos seleccionables", value: "DatosCombo" },
             { text: "Método", value: "Metodo" },
             { text: "EnUso", value: "EnUso" },
+            { text: "Estado", value: "Estado" },
             { text: "ExamenesPlantillas", value: "ExamenesPlantillas" },
             { text: "Actions", value: "actions" },
         ]
     }),
+    mounted() {
+        this.getMeta();
+    },
     methods: {
         getData(reset = true) {
             this.$nextTick(() => {
@@ -88,6 +103,15 @@ export default {
             this.form.reset();
             this.$refs.dataTable.clearFilters();
             this.getData();
+        },
+        async getMeta() {
+            try {
+                let params = { service: 'getMetaListPruebaPlantilla' };
+                let { data } = await axios.get('/laboratorio/common', { params })
+                this.meta = data;
+            } catch (error) {
+                this.$toast2('error', error)
+            }
         },
         getValorReferencial(item) {
             let tipoValorReferencial = item.TipoValorReferencial;

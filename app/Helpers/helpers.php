@@ -193,6 +193,7 @@ if (!function_exists('perdiodohelper')) {
 
 if (!function_exists('auditStore')) {
     /**
+     * @tabla string|Illuminate\Database\Eloquent\Model
      * @param string $accion REGISTRO, ACTUALIZO, ELIMINO, CONSULTO
      */
     function auditStore($tabla, $accion = 'REGISTRO', $id = null, $detalle = '', bool $showDetails = true, $userId = null)
@@ -510,9 +511,10 @@ if (!function_exists('make_watermark')) {
      */
     function make_watermark($text, $regenerate = false, int $repeat = 1)
     {
+        $dir = storage_path('app/public/watermark');
+        if (!file_exists($dir)) mkdir($dir, 0777, true);
         $uuid = str_replace(' ', '', $text) . '.png';
-        $path = storage_path("app/public/watermark/$uuid");
-        //verifica si ya existe el archivo
+        $path = $dir . '/' . $uuid;
         if (file_exists($path) && !$regenerate) {
             return asset("storage/watermark/" . $uuid);
         }
@@ -638,4 +640,22 @@ function imgInline($file, $isPublicPath=true)
     }else {
         return "";
     }
+}
+
+function eliminarNulos($data) {
+    if (is_array($data)) {
+        return array_filter($data, function($value) {
+            return $value !== null;
+        });
+    } elseif (is_object($data)) {
+        foreach ($data as $key => $value) {
+            if ($value === null) {
+                unset($data->$key);
+            } elseif (is_array($value) || is_object($value)) {
+                $data->$key = eliminarNulos($value);
+            }
+        }
+        return $data;
+    }
+    return $data;
 }

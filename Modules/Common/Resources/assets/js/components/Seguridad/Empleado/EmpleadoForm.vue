@@ -369,7 +369,7 @@ export default {
                     IdColegioHis: null,
                     Egresado: null,
                     Especialidades: [],
-                    // IdEspecialidad: [], (new)
+                    IdEspecialidad: null,
                 },
 
                 Firma: null,
@@ -509,7 +509,7 @@ export default {
                 const {data} = await this.form.get(`${this.apiResource}/${id}`)
                 let item = data.data
                 if( item.FechaNacimiento ) item.FechaNacimiento = this.$moment(item.FechaNacimiento).format('YYYY-MM-DD')
-                this.form.fill(item)
+                this.form.fill(item)     
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
