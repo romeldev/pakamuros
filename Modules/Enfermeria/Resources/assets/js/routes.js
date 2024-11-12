@@ -127,6 +127,11 @@ export default [
                         name: "enfermeria.kardex.seguimiento.interconsultas",
                         component: require('@moduleEnfermeria/views/atencion/kardex/KardexInterconsultaView').default,
                     },
+                    {
+                        path: "intervenciones",
+                        name: "enfermeria.kardex.seguimiento.intervenciones",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexIntervencionView').default,
+                    },
                 ]
             },
         ]

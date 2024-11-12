@@ -97,8 +97,9 @@ export default {
             { title: 'Medicamentos', name: 'medicamentos', icon: 'mdi-pill' },
             { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
             { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
-            { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
-            { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
+            { title: 'Intervenciones', name: 'intervenciones', icon: 'mdi-account-injury' },
+            // { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
+            // { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
         ],
     }),
 
