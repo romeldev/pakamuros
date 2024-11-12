@@ -19,8 +19,14 @@ class CreateEnfKardexTiposIntervencionesTable extends Migration
             $table->string('Descripcion');
         });
         TipoIntervencion::insert([
-            ['Descripcion' => 'Parenterales'],
-            ['Descripcion' => 'Hemoderivados'],
+            ['Descripcion' => 'CATÉTER INTRAVENOSO'],
+            ['Descripcion' => 'SONDA NASOGRÁSTRICA/SONDA OROGÁSTRICA'],
+            ['Descripcion' => 'SONDA VESICAL'],
+            ['Descripcion' => 'OXIGENOTERAPIA'],
+            ['Descripcion' => 'CONTROL DE FUNCIONES VITALES'],
+            ['Descripcion' => 'VALANCE HÍDRICO'],
+            ['Descripcion' => 'HEMOGLUCOTEST'],
+            ['Descripcion' => 'OTROS'],
         ]);
     }
 
