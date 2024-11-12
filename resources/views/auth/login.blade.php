@@ -32,7 +32,7 @@
                         // Procesar el texto para obtener solo la parte principal de la versión
                         let versionCompleta = response.data.trim();
                         let versionPrincipal = versionCompleta.split('-')[0]; // Obtener solo "V. 8.2.0"
-                        
+
                         // Asignar la versión procesada al elemento HTML
                         document.getElementById('version').innerText = versionPrincipal;
                     })
@@ -138,12 +138,15 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" rel="stylesheet">
+
     <script>
         @if ($errors->any())
             Swal.fire({
-                title: "<h3 style='font-size: 18px;'>Credenciales Incorrectas</h3>",
-                text: "Ingrese correctamente sus datos", // Mensaje corto
-                iconHtml: `<div class="custom-icon">X</div>`, // Usa un div con una clase personalizada para la "X"
+                title: "<h3 style='font-size: 20px; font-family: 'Montserrat', sans-serif;  '>Usuario y contraseña incorrecto</h3>",
+                html: "<p style='font-size: 14px; font-family: 'Montserrat', sans-serif; color: #555555;'>Intente nuevamente por favor. <br> Si el error persiste contacte con el administrador.</p>", // Texto más pequeño y color gris suave
+                iconHtml: `<i class="fas fa-times custom-icon"></i>`, // Usa Font Awesome para mostrar el ícono "X"
                 padding: '1.5rem', // Reduce el padding interno
                 customClass: {
                     popup: 'small-swal-popup', // Aplica estilos personalizados para reducir el alto
@@ -162,36 +165,14 @@
         /* Tamaño de las letras */
         height: auto;
         /* Ajuste automático del alto */
-        max-height: 240px;
+        max-height: 290px;
         /* Limita la altura máxima del modal */
 
     }
 
-    .swal2-icon {
-        width: 40px;
-        /* Ajusta el ancho del ícono */
-        height: 40px;
-        /* Ajusta el alto del ícono */
-        /* border: none; */
-    }
-
-
-    .no-icon .swal2-icon {
-        display: none;
-        /* Oculta el ícono predeterminado */
-    }
-
-    .swal2-icon.swal2-error {
-        background: none;
-        /* Elimina el fondo del círculo */
-        border: none;
-        box-shadow: none;
-        /* Elimina cualquier sombra del círculo */
-    }
-
     .custom-icon {
-        font-size: 40px;
-        /* Tamaño de la "X" */
+        font-size: 60px;
+        /* Tamaño del ícono */
         color: #ff6f6f;
         /* Color de la "X" */
         font-weight: bold;
@@ -202,12 +183,6 @@
         /* Alinea verticalmente */
         justify-content: center;
         /* Centra horizontalmente */
-        height: 48px;
-        /* Ajusta la altura si es necesario */
-        width: 48px;
-        /* Ajusta el ancho si es necesario */
-        border-radius: 50%;
-        /* Redondea el contenedor si es necesario, cámbialo a 0 para quitar el círculo */
     }
 
     .custom-confirm-button {
@@ -239,5 +214,39 @@
     .invalid-feedback {
         color: #e3342f;
         font-size: 0.875rem;
+    }
+
+    /* Animación para el ícono */
+    @keyframes iconShake {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        25% {
+            transform: rotate(15deg);
+        }
+
+        50% {
+            transform: rotate(-15deg);
+        }
+
+        75% {
+            transform: rotate(10deg);
+        }
+
+        100% {
+            transform: rotate(0deg);
+        }
+    }
+
+    /* Animaciones para el modal y el ícono */
+    .swal2-popup {
+        animation: modalEnter 0.5s ease-out;
+        /* Animación del modal */
+    }
+
+    .swal2-icon {
+        animation: iconShake 0.5s ease-out;
+        /* Animación del ícono */
     }
 </style>
