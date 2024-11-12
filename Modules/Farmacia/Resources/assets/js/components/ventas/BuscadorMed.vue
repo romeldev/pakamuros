@@ -241,18 +241,18 @@ export default {
                 this.loading = true
                 this.form.clear()
                 this.expanded = []
-                const url = this.getApiUrl()
 
                 const params = {
                     ...this.form.data(),
                     page: this.page,
+                    service: this.searchBy == 'Paquete' ? 'catalogoPaquetesMedicamentosV2' : 'catalogoMedicamentos',
                     IdPuntoCarga: this.IdPuntoCarga,
                     IdTipoFinanciamiento: this.IdTipoFinanciamiento,
                     hideStockZero: this.hideStockZero,
                     IdFarmacia: this.IdFarmacia,
                 }
 
-                const { data } = await this.form.get(url, { params })
+                const { data } = await this.form.get("/farmacia/common", { params })
 
                 this.items = data.data
                 this.pageCount = data.meta.last_page
@@ -263,18 +263,6 @@ export default {
                 this.loading = false
             }
         },
-
-        getApiUrl() {
-            if (this.IdPuntoCarga == 5) { // Farmacia
-                return this.searchBy == 'Paquete'
-                    ? '/buscarV2/catalogo/paquetes-medicamentos'
-                    : '/buscarV2/catalogo/medicamentos'
-            } else { // servicios
-                return this.searchBy == 'Paquete'
-                    ? '/buscarV2/catalogo/paquetes-servicios'
-                    : '/buscarV2/catalogo/servicios'
-            }
-        }
     }
 }
 </script>
