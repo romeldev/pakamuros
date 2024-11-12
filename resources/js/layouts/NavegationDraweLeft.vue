@@ -27,7 +27,7 @@
         <template #prependIcon>
           <!-- <VueIcon :icon="grupo.icon"></VueIcon> -->
           <!-- <VueIcon :icon="grupo.icon" class="embossed-icon"></VueIcon>-->
-          <VueIcon :icon="grupo.icon" style="margin: 4px; margin-right: -20px; color: #fff;  "></VueIcon> <!-- iconos de cada modulo -->
+          <VueIcon :icon="grupo.icon" style="margin: 4px; margin-right: -20px; color: #fff;  font-size: 1.50rem;"></VueIcon> <!-- iconos de cada modulo -->
         </template>
         <template v-slot:activator>
           <v-list-item-content>

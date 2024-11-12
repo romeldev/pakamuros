@@ -1,6 +1,6 @@
 <template>
     <v-icon v-if="$isIcon(icon)" left :color="color" style="font-size: 18px;">{{ icon }} </v-icon>
-    <img v-else-if="$isImgIcon(icon)" left :src="$imgIcon(icon)" width="20" height="20" />
+    <img v-else-if="$isImgIcon(icon)" left :src="$imgIcon(icon)" width="24" height="24" />
     <img v-else :src="$gifIcon(icon)" left width="24" height="24" />
 </template>
 
