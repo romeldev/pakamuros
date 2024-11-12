@@ -1,0 +1,13 @@
+{
+    "name": "Firma",
+    "alias": "firma",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Firma\\Providers\\FirmaServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
