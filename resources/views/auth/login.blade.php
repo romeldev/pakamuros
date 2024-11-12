@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="login-section">
-    
+
 
         <div style="position: relative; top:35px;">
             <img src="{{ imgInLine('img/logo-pakamuros-s.png') }}"
@@ -12,28 +12,29 @@
                 PAKAMUROS SOFT</h4>
             <p
                 style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; transform: translateY(-27px) ">
-                <b>V. 8.0.0</b>
+                <b> V. <span id="version">Cargando...</span></b>
+
                 <b style="color: #1cd31c; ">✔</b>
             </p>
         </div>
         <form action="{{ route('system.update.version') }}" method="GET">
             @csrf
-            <div class="form-group">
-                <p  style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; transform: translateY(-27px) ">V. <span id="version">Cargando...</span></p>
-                <b style="color: #1cd31c; ">✔</b>
 
-            </div>
         </form>
         <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
         <script>
             document.addEventListener("DOMContentLoaded", function() {
-                // Realizar la solicitud GET a la ruta 'auto-update/version'
+                // Realizar la solicitud GET a la ruta 'system.update.version'
                 axios.get("{{ route('system.update.version') }}")
                     .then(function(response) {
                         console.log(response); // Para ver la respuesta completa en la consola
-                        // La respuesta es la versión de Git, asignarla al elemento HTML
-                        document.getElementById('version').innerText = response.data.trim();
+                        // Procesar el texto para obtener solo la parte principal de la versión
+                        let versionCompleta = response.data.trim();
+                        let versionPrincipal = versionCompleta.split('-')[0]; // Obtener solo "V. 8.2.0"
+                        
+                        // Asignar la versión procesada al elemento HTML
+                        document.getElementById('version').innerText = versionPrincipal;
                     })
                     .catch(function(error) {
                         // Si ocurre un error, muestra un mensaje de error
@@ -42,7 +43,7 @@
                     });
             });
         </script>
-   
+
 
         <div style="margin-top:40px">
             <h4
@@ -97,12 +98,10 @@
                 Software de Gestión Hospitalaria
 
             </p>
-            {{-- <p style="color: white;font-size: 16px; font-family: 'Montserrat', Roboto; "> <b>V. 7.3.9</b> --}}
             </p>
             <p style="color: white;font-size: 13px; font-family: 'Montserrat', sans-serif; transform: translateY(5px);  ">
                 Desarrollado por: Hospital II - 2 General - Jaén
             </p>
-            {{-- <img src="{{ asset('img/copyy.png') }}" class="custom-logo"/>text-indent: 32px;  --}}
             <p
                 style="color: white; font-size: 11px; font-family: 'Montserrat', sans-serif;   transform: translateY(10px);   ">
                 © Hospital General de Jaén. Todos los derechos reservados.
@@ -143,9 +142,8 @@
         @if ($errors->any())
             Swal.fire({
                 title: "<h3 style='font-size: 18px;'>Credenciales Incorrectas</h3>",
-                ,
+                text: "Ingrese correctamente sus datos", // Mensaje corto
                 iconHtml: `<div class="custom-icon">X</div>`, // Usa un div con una clase personalizada para la "X"
-                width: '300px', // Reduce el ancho del modal
                 padding: '1.5rem', // Reduce el padding interno
                 customClass: {
                     popup: 'small-swal-popup', // Aplica estilos personalizados para reducir el alto
@@ -231,5 +229,15 @@
     .custom-confirm-button:hover {
         background-color: #ff0000;
         /* Color de fondo en estado hover */
+    }
+
+    .is-invalid {
+        border-color: #e3342f;
+        /* Color rojo para el borde del campo */
+    }
+
+    .invalid-feedback {
+        color: #e3342f;
+        font-size: 0.875rem;
     }
 </style>
