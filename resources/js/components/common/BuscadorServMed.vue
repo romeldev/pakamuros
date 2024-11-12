@@ -45,7 +45,7 @@
 
                     <v-data-table dense v-if="searchBy == 'Producto'" :headers="productoHeaders" :items="items"
                         :loading="loading" item-key="Codigo" @click:row="clickRow" disable-sort disable-filter
-                        disable-pagination hide-default-footer mobile-breakpoint="0" fixed-header height="300px" class="data-table">
+                        disable-pagination hide-default-footer fixed-header height="300px" class="data-table">
                         <template v-slot:[`item.SaldoCantidad`]="{ item }">
                             {{ item.SaldoCantidad | decimal(0) }}
                         </template>

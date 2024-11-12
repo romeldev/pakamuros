@@ -17,7 +17,7 @@
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="12" md="6">
                         <v-row>
                             <!-- GENERAL -->
                             <v-col cols="12">
@@ -40,9 +40,9 @@
                                                 ></v-autocomplete>
                                             </v-col>
                                             <!-- Codigo -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
-                                                    label="Codigo" clearable
+                                                    label="Código" clearable
                                                     v-model="form.Codigo"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Codigo')"
@@ -50,7 +50,7 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- Nombre -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Nombre" clearable
                                                     v-model="form.Nombre"
@@ -63,7 +63,7 @@
                                             <v-col cols="6" sm="6">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
-                                                    label="UsaFua"
+                                                    label="Usa Fua"
                                                     v-model="form.GeneraFua"
                                                     hide-details="auto"
                                                     :error="form.errors.has('GeneraFua')"
@@ -106,7 +106,7 @@
                                             </v-col>
 
                                             <!-- CodigoServicioRenaes -->
-                                            <v-col cols="12" sm="12" md="6">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-text-field dense outlined
                                                     label="Codigo (RENAES)" clearable
                                                     v-model="form.CodigoRenaes"
@@ -116,7 +116,7 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- TiempoPromedioAtencion -->
-                                            <v-col cols="12" sm="12" md="6">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-text-field dense outlined clearable
                                                     label="Tiempo promedio de atencion"
                                                     v-model="form.TiempoPromedioAtencion"
@@ -196,7 +196,7 @@
                         </v-row>
 
                     </v-col>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="12" md="6">
                         <v-row>
                             <!-- SOLO ATIENDE A PERSONAS -->
                             <v-col cols="12">
@@ -208,7 +208,7 @@
                                     <v-card-text>
                                         <v-row>
                                             <!-- IdTipoSexo -->
-                                            <v-col cols="6" sm="12" md="6">
+                                            <v-col cols="6" sm="6" md="6">
                                                 <v-select dense outlined clearable
                                                     :items="meta.sexos"
                                                     label="Sexo"
@@ -219,7 +219,7 @@
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdTipoSexo -->
-                                            <v-col cols="6" sm="12" md="6">
+                                            <v-col cols="6" sm="6" md="6">
                                                 <v-select dense outlined clearable
                                                     :items="meta.edades"
                                                     label="Tipo de edad"
@@ -231,7 +231,7 @@
                                                 ></v-select>
                                             </v-col>
                                             <!-- EdadMinima -->
-                                            <v-col cols="6" sm="12" md="6">
+                                            <v-col cols="6" sm="6" md="6">
                                                 <v-text-field dense outlined
                                                     label="Edad mínima" clearable
                                                     v-model="form.EdadMinima"
@@ -242,7 +242,7 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- EdadMaxima -->
-                                            <v-col cols="6" sm="12" md="6">
+                                            <v-col cols="6" sm="6" md="6">
                                                 <v-text-field dense outlined
                                                     label="Edad máxima"
                                                     v-model="form.EdadMaxima"

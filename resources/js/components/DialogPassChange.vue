@@ -2,13 +2,21 @@
   <div class="text-center">
     <v-dialog v-model="dialogState" width="500">
       <v-card>
-        <v-card-title> Cambiar contraseña </v-card-title>
-        <v-card-text>
+        <v-card-title>
+            <v-icon left>mdi-account-key</v-icon>
+            Cambiar contraseña
+            <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-1">
           <v-form v-model="valid">
             <v-container>
               <v-row>
-                <v-col cols="12">
-                  <v-text-field
+                <v-col cols="12" class="mb-n4">
+                  <v-text-field outlined dense
                     v-model="password"
                     :rules="passRules"
                     :error-messages="errors.pass"
@@ -19,8 +27,8 @@
                     required
                   ></v-text-field>
                 </v-col>
-                <v-col cols="12">
-                  <v-text-field
+                <v-col cols="12" class="mb-n8">
+                  <v-text-field outlined dense
                     v-model="passwordConfirm"
                     :error-messages="errors.passConfirm"
                     :append-outer-icon="lockState ? 'mdi-eye-off' : 'mdi-eye'"
@@ -35,11 +43,12 @@
             </v-container>
           </v-form>
         </v-card-text>
-        <v-card-actions class="d-flex justify-space-between">
-          <v-btn outlined color="red" class="m-2" @click="close"> Cancelar </v-btn>
+        <v-card-actions>
+          <!-- <v-btn outlined color="red" class="m-2" @click="close"> Cancelar </v-btn> -->
+          <v-spacer></v-spacer>
           <v-btn
             color="primary"
-            class="m-2"
+
             :disabled="btnDisable"
             :loading="btnLoading"
             @click="save"

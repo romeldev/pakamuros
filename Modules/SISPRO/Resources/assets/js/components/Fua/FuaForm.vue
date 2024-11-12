@@ -189,7 +189,7 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-btn color="grey" dark
+                <v-btn color="primary" dark
                     @click="onPrint()"
                     v-if="form.IdFua"
                     title="Imprimir"
