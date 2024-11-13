@@ -1,6 +1,6 @@
 <?php
 
-Route::prefix('emergencia')->middleware('multi_auth:web,sanctum')->group(function() {
+Route::prefix('emergencia')->middleware('multi_auth:web,sanctum,api')->group(function() {
     Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
 });
 
