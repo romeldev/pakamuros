@@ -18,6 +18,7 @@ export default {
     mounted() {
         this.$store.commit("SET_AUTH", true);
         this.$store.commit("SET_USER", this.user);
+        console.log(this.user)
         this.$store.commit("SET_ROLES", this.roles);
         this.$store.commit("SET_CARGOS", this.cargos);
         this.$store.commit("SET_ITEMS", this.items);
