@@ -63,18 +63,88 @@
                                 </td>
                             </tr>
                         </v-card-text> -->
-                        <v-expansion-panel-content>
-                            <v-expansion-panels multiple>
-                                <v-expansion-panel>
-                                    <v-expansion-panel-header>
-                                        <strong>PLAN</strong>
-                                    </v-expansion-panel-header>
-                                    <v-expansion-panel-content>
-                                      
-                                    </v-expansion-panel-content>
-                                </v-expansion-panel>
-                            </v-expansion-panels>
-                        </v-expansion-panel-content>
+                        
+                        <!-- <template v-slot:default>
+                            <v-row>
+                              <v-col cols="12" sm="6">
+                                <v-card class="pa-3" elevation="2">
+                                  <v-card-title class="text-h6 text-center" style="background-color: #f1f1f1;">
+                                    Servicios
+                                  </v-card-title>
+                                  <v-divider></v-divider>
+                                  <v-list dense>
+                                    <v-list-item v-for="(entry, index) in apiAtencionData" :key="entry.id" class="d-flex align-center" style="font-size: .83rem;">
+                                      <v-list-item-icon>
+                                        <v-icon>mdi-circle</v-icon> 
+                                      </v-list-item-icon>
+                                      <v-list-item-content>
+                                        <v-list-item-title>{{ entry.servicios }}</v-list-item-title>
+                                      </v-list-item-content>
+                                    </v-list-item>
+                                  </v-list>
+                                  <v-alert v-if="apiAtencionData.length === 0" type="info" class="mt-4" outlined>
+                                    No hay servicios disponibles.
+                                  </v-alert>
+                                </v-card>
+                              </v-col>
+                        
+                              <v-col cols="12" sm="6">
+                                <v-card class="pa-3" elevation="2">
+                                  <v-card-title class="text-h6 text-center" style="background-color: #f1f1f1;">
+                                    RGR
+                                  </v-card-title>
+                                  <v-divider></v-divider>
+                                  <v-alert type="info" class="mt-4" outlined>
+                                    Información RGR aquí.
+                                  </v-alert>
+                                </v-card>
+                              </v-col>
+                            </v-row>
+                          </template> -->
+                <v-card-text class="pl-0" >
+          
+                          <v-expansion-panels>
+                            <v-expansion-panel>
+                                <v-expansion-panel-header>
+                                    <v-row class="pt-1">
+                                    
+                                        <v-col cols="12" sm="9">
+                                            servicios
+                                        </v-col>
+                            
+                                    </v-row>
+                                </v-expansion-panel-header>
+                                <v-expansion-panel-content>
+                                    <table class="table table-sm" style="font-size: .68rem">
+
+                                        <!-- <tbody v-for="receta in evolucion.RecetasFarm"> -->
+                                        <tbody>
+                                            <div>
+                                                <tr>
+                                                    <td colspan="7" class="text-center"
+                                                        style="border: none;">
+                                                        <em>ANAMNESIS</em>
+                                                    </td>
+                                                </tr>
+                                                <tr class="text-center" style="background-color: #f1f1f1">
+                                                    <th>MOTIVO CONSULTA</th>
+                                                    <th>RELATO</th>
+                                                    <th>TIEMPO ENFERMEDAD</th>
+                                                </tr>
+                                                <tr style="font-size: .83rem">
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            </div>
+
+                                        </tbody>
+                                    </table>
+                                </v-expansion-panel-content>
+                           
+                            </v-expansion-panel>
+                        </v-expansion-panels>
+            </v-card-text>
                     </v-tab-item>
 
                     <!-- Contenido Tab 2: Atención -->

@@ -262321,11 +262321,38 @@ var render = function render() {
       },
       expression: "tab"
     }
-  }, [_c("v-tab-item", [_c("v-expansion-panel-content", [_c("v-expansion-panels", {
+  }, [_c("v-tab-item", [_c("v-card-text", {
+    staticClass: "pl-0"
+  }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
+    staticClass: "pt-1"
+  }, [_c("v-col", {
     attrs: {
-      multiple: ""
+      cols: "12",
+      sm: "9"
     }
-  }, [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("strong", [_vm._v("PLAN")])]), _vm._v(" "), _c("v-expansion-panel-content")], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
+  }, [_vm._v("\n                                        servicios\n                                    ")])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+    staticClass: "table table-sm",
+    staticStyle: {
+      "font-size": ".68rem"
+    }
+  }, [_c("tbody", [_c("div", [_c("tr", [_c("td", {
+    staticClass: "text-center",
+    staticStyle: {
+      border: "none"
+    },
+    attrs: {
+      colspan: "7"
+    }
+  }, [_c("em", [_vm._v("ANAMNESIS")])])]), _vm._v(" "), _c("tr", {
+    staticClass: "text-center",
+    staticStyle: {
+      "background-color": "#f1f1f1"
+    }
+  }, [_c("th", [_vm._v("MOTIVO CONSULTA")]), _vm._v(" "), _c("th", [_vm._v("RELATO")]), _vm._v(" "), _c("th", [_vm._v("TIEMPO ENFERMEDAD")])]), _vm._v(" "), _c("tr", {
+    staticStyle: {
+      "font-size": ".83rem"
+    }
+  }, [_c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")])])])])])], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
     staticClass: "pl-0"
   }, [_c("v-timeline", {
     attrs: {
