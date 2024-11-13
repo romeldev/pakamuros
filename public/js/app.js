@@ -110918,10 +110918,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       documento_paciente: null,
       documento_medico: null,
       apiData: null,
-      token: localStorage.getItem('token'),
+      apiAtencionData: null,
+      token: '',
+      idsolicitud: '',
       dynamicTabContent: "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>",
       // Valor inicial
-
+      controlgenerarAtencion: 0,
       headers: [{
         text: '',
         value: 'actions',
@@ -110987,9 +110989,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       });
     }
   }),
-  mounted: function mounted() {
-    this.refrescarsolicitud();
-  },
+  mounted: function mounted() {},
   methods: {
     // async fetchData() {
     //     try {
@@ -111019,7 +111019,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     //         console.error("Hubo un problema con la solicitud:", error);
     //     }
     // },
-    refrescarsolicitud: function refrescarsolicitud() {
+    open: function open(NroDocumentoPaciente, NroDocumentoMedico) {
+      console.log(NroDocumentoPaciente, NroDocumentoMedico);
+      this.documento_paciente = NroDocumentoPaciente;
+      this.documento_medico = NroDocumentoMedico;
+      this.dialog = true;
+      this.getData();
+    },
+    close: function close() {
+      this.dialog = false;
+    },
+    getData: function getData() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
         var response, data;
@@ -111032,42 +111042,42 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return axios.post('/externa/datos-api');
             case 4:
               response = _context.sent;
-              // Obtén el token de la respuesta
-              data = response.data; // Almacena el token en localStorage y en this.token
+              data = response.data;
               localStorage.setItem('token', data.token);
               _this.token = data.token; // Asigna el token a this.token
-
-              console.log("Token obtenido:", _this.token);
-              _this.generarSolicitud();
-              // this.generarSolicitudAtencion();
-              _context.next = 15;
+              _context.next = 10;
+              return _this.generarSolicitud(data.token);
+            case 10:
+              if (!_this.idsolicitud) {
+                _context.next = 13;
+                break;
+              }
+              _context.next = 13;
+              return _this.generarAtencion(data.token);
+            case 13:
+              _context.next = 18;
               break;
-            case 12:
-              _context.prev = 12;
-              _context.t0 = _context["catch"](0);
-              _this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
             case 15:
               _context.prev = 15;
-              _this.loading = false;
-              return _context.finish(15);
+              _context.t0 = _context["catch"](0);
+              // this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
+              if (_context.t0.response && _context.t0.response.status === 401) {
+                _this.$toast('error', 'Acceso no autorizado, no se encontraron datos');
+              } else {
+                _this.$toast('error', 'Ocurrió un error en la solicitud');
+              }
             case 18:
+              _context.prev = 18;
+              _this.loading = false;
+              return _context.finish(18);
+            case 21:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 12, 15, 18]]);
+        }, _callee, null, [[0, 15, 18, 21]]);
       }))();
     },
-    open: function open(NroDocumentoPaciente, NroDocumentoMedico) {
-      console.log(NroDocumentoPaciente, NroDocumentoMedico);
-      this.documento_paciente = NroDocumentoPaciente;
-      this.documento_medico = NroDocumentoMedico;
-      this.dialog = true;
-      this.getData();
-    },
-    close: function close() {
-      this.dialog = false;
-    },
-    getData: function getData() {
+    generarSolicitud: function generarSolicitud(valor) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var response, data;
@@ -111077,33 +111087,41 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context2.prev = 0;
               _this2.loading = true;
               _context2.next = 4;
-              return axios.post('/externa/datos-api');
+              return axios.post('/externa/datos-solicitud', {
+                token: valor,
+                pac_numero_documento: _this2.documento_paciente,
+                sol_numero_documento: _this2.documento_medico.trim()
+              });
             case 4:
               response = _context2.sent;
-              // Obtén el token de la respuesta
-              data = response.data; // Almacena el token en localStorage y en this.token
-              localStorage.setItem('token', data.token);
-              _this2.token = data.token; // Asigna el token a this.token
-
-              // console.log("Token obtenido:", this.token);
-              _context2.next = 13;
+              data = response.data;
+              _this2.apiData = data.data;
+              console.log('apiData', _this2.apiData);
+              console.log('data', data.data);
+              _this2.idsolicitud = data.data.id;
+              if (_this2.apiData) {
+                _this2.dynamicTabContent = "ID: ".concat(_this2.apiData.id, " <br>FECHA CREACION:  ").concat(_this2.apiData.created_at, " <br>TIEMPO REESTANTE:  ").concat(_this2.apiData.expires_at);
+              }
+              console.log('response', data); // Muestra el contenido de la respuesta en la consola
+              _context2.next = 18;
               break;
-            case 10:
-              _context2.prev = 10;
+            case 14:
+              _context2.prev = 14;
               _context2.t0 = _context2["catch"](0);
-              _this2.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
-            case 13:
-              _context2.prev = 13;
+              _this2.$toast('error', 'Ocurrio un error al consultar el historial de atenciones');
+              console.error("Error:", _context2.t0);
+            case 18:
+              _context2.prev = 18;
               _this2.loading = false;
-              return _context2.finish(13);
-            case 16:
+              return _context2.finish(18);
+            case 21:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 10, 13, 16]]);
+        }, _callee2, null, [[0, 14, 18, 21]]);
       }))();
     },
-    generarSolicitud: function generarSolicitud() {
+    generarAtencion: function generarAtencion(token) {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
         var response, data;
@@ -111111,90 +111129,38 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _context3.prev = 0;
-              localStorage.removeItem('idsolicitud');
               _this3.loading = true;
-              _context3.next = 5;
-              return axios.post('/externa/datos-solicitud', {
-                token: _this3.token,
-                pac_numero_documento: _this3.documento_paciente,
-                sol_numero_documento: _this3.documento_medico
+              _context3.next = 4;
+              return axios.post('/externa/datos-antencion', {
+                token: token,
+                idsolicitud: _this3.idsolicitud
               });
-            case 5:
+            case 4:
               response = _context3.sent;
               data = response.data;
-              _this3.apiData = data.data;
+              _this3.apiAtencionData = data.data;
+              _this3.controlgenerarAtencion = 1;
               console.log('apiData', _this3.apiData);
               console.log('data', data.data);
-              localStorage.setItem('idsolicitud', data.data.id);
-              if (_this3.apiData) {
-                _this3.dynamicTabContent = "ID: ".concat(_this3.apiData.id, " <br>FECHA CREACION:  ").concat(_this3.apiData.created_at, " <br>TIEMPO REESTANTE:  ").concat(_this3.apiData.expires_at);
-              }
-              console.log('response', data); // Muestra el contenido de la respuesta en la consola
-              _context3.next = 19;
+              _context3.next = 16;
               break;
-            case 15:
-              _context3.prev = 15;
+            case 12:
+              _context3.prev = 12;
               _context3.t0 = _context3["catch"](0);
               _this3.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
               console.error("Error:", _context3.t0);
-            case 19:
-              _context3.prev = 19;
+            case 16:
+              _context3.prev = 16;
               _this3.loading = false;
-              return _context3.finish(19);
-            case 22:
+              return _context3.finish(16);
+            case 19:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 15, 19, 22]]);
-      }))();
-    },
-    generarSolicitudAtencion: function generarSolicitudAtencion() {
-      var _this4 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var response, data;
-        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
-            case 0:
-              _context4.prev = 0;
-              _this4.loading = true;
-              _context4.next = 4;
-              return axios.post('/externa/datos-antencion', {
-                token: _this4.token
-              });
-            case 4:
-              response = _context4.sent;
-              data = response.data;
-              _this4.apiData = data.data;
-              console.log('apiData', _this4.apiData);
-              console.log('data', data.data);
-
-              // Aquí asigna los datos específicos a propiedades del componente si es necesario
-              // this.anamnesis = this.apiData.anamnesis || {};
-              // this.antecedentes = this.apiData.antecedentes || {};
-              // this.signosVitales = this.apiData.signos_vitales || {};
-              // this.observaciones =    this.apiData.observaciones
-              // this.codigo_asegurado = this.apiData.codigo_asegurado
-              // this.examenFisico = this.apiData.examen_fisico || {};
-              _context4.next = 15;
-              break;
-            case 11:
-              _context4.prev = 11;
-              _context4.t0 = _context4["catch"](0);
-              _this4.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
-              console.error("Error:", _context4.t0);
-            case 15:
-              _context4.prev = 15;
-              _this4.loading = false;
-              return _context4.finish(15);
-            case 18:
-            case "end":
-              return _context4.stop();
-          }
-        }, _callee4, null, [[0, 11, 15, 18]]);
+        }, _callee3, null, [[0, 12, 16, 19]]);
       }))();
     },
     printHistoria: function printHistoria(IdAtencion) {
-      // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
       window.open("/externa/reportes/".concat(IdAtencion, "/formato"), '_blank');
     }
   }
@@ -111232,8 +111198,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       dialog: false,
       loading: false,
       apiData: [],
-      token: localStorage.getItem('token'),
-      idsolicitud: localStorage.getItem('idsolicitud'),
+      serviciosAgrupados: [],
+      // token: null,
+      // idsolicitud: null,
+
       // observaciones: null,
       // codigo_asegurado: null,
       // signos_vitales: null,
@@ -111245,11 +111213,27 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   mounted: function mounted() {},
   methods: {
-    open: function open() {
+    open: function open(token, idsolicitud) {
       this.dialog = true;
-      this.generarAtencion();
+      this.generarAtencion(token, idsolicitud);
     },
-    generarAtencion: function generarAtencion() {
+    procesarServicios: function procesarServicios() {
+      // Agrupar por upss_codigo
+      var agrupacion = {};
+      this.apiData.data.forEach(function (item) {
+        var codigo = item.upss_codigo;
+        if (!agrupacion[codigo]) {
+          agrupacion[codigo] = {
+            upss_codigo: codigo,
+            items: []
+          };
+        }
+        agrupacion[codigo].items.push(item);
+      });
+      // Convertir el objeto en un array para el v-for
+      this.serviciosAgrupados = Object.values(agrupacion);
+    },
+    generarAtencion: function generarAtencion(token, idsolicitud) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
         var response, data;
@@ -111260,8 +111244,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this.loading = true;
               _context.next = 4;
               return axios.post('/externa/datos-antencion', {
-                token: _this.token,
-                idsolicitud: _this.idsolicitud
+                token: token,
+                idsolicitud: idsolicitud
               });
             case 4:
               response = _context.sent;
@@ -111270,14 +111254,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
               // console.log('apiData', this.apiData)
               console.log('data', data.data);
-
-              // Aquí asigna los datos específicos a propiedades del componente si es necesario
-              // this.anamnesis = this.apiData.anamnesis || {};
-              // this.antecedentes = this.apiData.antecedentes || {};
-              // this.signosVitales = this.apiData.signos_vitales || {};
-              // this.observaciones =    this.apiData.observaciones
-              // this.codigo_asegurado = this.apiData.codigo_asegurado
-              // this.examenFisico = this.apiData.examen_fisico || {};
               _context.next = 14;
               break;
             case 10:
@@ -262345,23 +262321,172 @@ var render = function render() {
       },
       expression: "tab"
     }
-  }, [_c("v-tab-item", [_c("v-card-text", [_c("p", [_vm._v("Contenido de Resumen")])])], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-btn", {
-    staticClass: "ml-3 info",
+  }, [_c("v-tab-item", [_c("v-expansion-panel-content", [_c("v-expansion-panels", {
     attrs: {
-      rounded: "",
-      "x-small": ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.$refs.visorHistory.open();
+      multiple: ""
+    }
+  }, [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("strong", [_vm._v("PLAN")])]), _vm._v(" "), _c("v-expansion-panel-content")], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
+    staticClass: "pl-0"
+  }, [_c("v-timeline", {
+    attrs: {
+      "align-top": "",
+      dense: ""
+    }
+  }, _vm._l(_vm.apiAtencionData, function (servicio, index) {
+    return _c("v-timeline-item", {
+      key: index,
+      attrs: {
+        color: "#fcb32c"
       }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      small: "",
-      left: ""
-    }
-  }, [_vm._v("mdi-lock-open")]), _vm._v(" Ver\n                        ")], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_vm.apiData ? _c("div", [_c("p", [_vm._v("ID: " + _vm._s(_vm.apiData.id))]), _vm._v(" "), _c("p", [_vm._v("Tipo: " + _vm._s(_vm.apiData.tipo))]), _vm._v(" "), _c("p", [_vm._v("Estado: " + _vm._s(_vm.apiData.estado))]), _vm._v(" "), _c("p", [_vm._v("Creado: " + _vm._s(_vm.apiData.created_at))]), _vm._v(" "), _c("p", [_vm._v("Expira: " + _vm._s(_vm.apiData.expires_at))]), _vm._v(" "), _c("p", [_vm._v("Fecha HOra: " + _vm._s(_vm.apiData.fecha_hora))])]) : _c("div", [_c("p", [_vm._v("Cargando datos...")])])])], 1)], 1)], 1), _vm._v(" "), _c("VisorHistory", {
+    }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
+      staticClass: "pt-1"
+    }, [_c("v-col", {
+      attrs: {
+        cols: "12",
+        sm: "3"
+      }
+    }, [_c("strong", [_vm._v(" " + _vm._s(servicio.fecha_hora))])]), _vm._v(" "), _c("v-col", {
+      attrs: {
+        cols: "12",
+        sm: "9"
+      }
+    }, [_vm._v("\n                                                    " + _vm._s(servicio.servicios) + "\n                                                ")]), _vm._v(" "), _c("v-chip", {
+      attrs: {
+        small: "",
+        dark: "",
+        color: "purple lighten-3"
+      }
+    }, [_vm._v("\n                                                    " + _vm._s(servicio.nombre_establecimiento) + "\n                                                ")])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+      staticClass: "table table-sm",
+      staticStyle: {
+        "font-size": ".68rem"
+      }
+    }, [_c("tbody", [servicio.enfermedad ? _c("div", [_c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("ANAMNESIS")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("MOTIVO CONSULTA")]), _vm._v(" "), _c("th", [_vm._v("RELATO")]), _vm._v(" "), _c("th", [_vm._v("TIEMPO ENFERMEDAD")])]), _vm._v(" "), _c("tr", {
+      staticStyle: {
+        "font-size": ".83rem"
+      }
+    }, [_c("td", [_vm._v(_vm._s(servicio.enfermedad.MotivoConsulta))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.enfermedad.Relato))]), _vm._v(" "), _c("td")])]) : _vm._e(), _vm._v(" "), servicio.enfermedad ? _c("div", [_c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("ANTECEDENTES")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("ALÉRGICOS")]), _vm._v(" "), _c("th", [_vm._v("FAMILIARES")]), _vm._v(" "), _c("th", [_vm._v("OBSTETRICOS")]), _vm._v(" "), _c("th", [_vm._v("OTROS")]), _vm._v(" "), _c("th", [_vm._v("PATOLÓGICOS")]), _vm._v(" "), _c("th", [_vm._v("QUIRÚRGICOS")])]), _vm._v(" "), _c("tr", {
+      staticStyle: {
+        "font-size": ".83rem"
+      }
+    })]) : _vm._e(), _vm._v(" "), servicio.signos_vitales ? _c("div", [_c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("SIGNOS\n                                                                    VITALES")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("FC ")]), _vm._v(" "), _c("th", [_vm._v("FR")]), _vm._v(" "), _c("th", [_vm._v("PESO")]), _vm._v(" "), _c("th", [_vm._v("PRESIÓN")]), _vm._v(" "), _c("th", [_vm._v("PULSO")]), _vm._v(" "), _c("th", [_vm._v("SATO2")]), _vm._v(" "), _c("th", [_vm._v("TALLA")]), _vm._v(" "), _c("th", [_vm._v("TEMP")]), _vm._v(" "), _c("th", [_vm._v("PAB")]), _vm._v(" "), _c("th", [_vm._v("IMC")])]), _vm._v(" "), _c("tr", {
+      staticStyle: {
+        "font-size": ".83rem"
+      }
+    }, [_c("td", [_vm._v(_vm._s(servicio.signos_vitales.fc))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.signos_vitales.fr))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.signos_vitales.peso))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.signos_vitales.presion))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.signos_vitales.pulso))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.signos_vitales.sato2))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.signos_vitales.talla))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.signos_vitales.temp))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.signos_vitales.pab))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.signos_vitales.imc))])])]) : _vm._e(), _vm._v(" "), servicio.examen_fisico ? _c("div", [_c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("EXAMEN\n                                                                    FISICO")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("ABDOMEN")]), _vm._v(" "), _c("th", [_vm._v("CARDIOVASCULAR")]), _vm._v(" "), _c("th", [_vm._v("GENERAL")]), _vm._v(" "), _c("th", [_vm._v("GENITOURINARIO")]), _vm._v(" "), _c("th", [_vm._v("LOCOMOTOR")]), _vm._v(" "), _c("th", [_vm._v("NEUROLÓGICO")]), _vm._v(" "), _c("th", [_vm._v("OTROS")]), _vm._v(" "), _c("th", [_vm._v("RESPIRATORIO")])]), _vm._v(" "), _c("tr", {
+      staticStyle: {
+        "font-size": ".83rem"
+      }
+    }, [_c("td"), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.examen_fisico.Cardiovascular))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.examen_fisico.General))]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.examen_fisico.Respiratorio))])])]) : _vm._e()])])]), _vm._v(" "), _c("v-expansion-panel-content", [_c("v-expansion-panels", {
+      attrs: {
+        multiple: ""
+      }
+    }, [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("strong", [_vm._v("PLAN")])]), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+      staticClass: "table table-sm",
+      staticStyle: {
+        "font-size": ".78rem"
+      }
+    }, [_c("thead", [_c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("TRATAMIENTO")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("-")]), _vm._v(" "), _c("th", [_vm._v("-")])])]), _vm._v(" "), _c("tbody", _vm._l(servicio.solicitudes, function (det) {
+      return _c("tr", {
+        staticStyle: {
+          "font-size": ".83rem"
+        }
+      }, [_c("td"), _vm._v(" "), _c("td", {
+        staticClass: "text-center"
+      }), _vm._v(" "), _c("td", {
+        staticClass: "text-center"
+      }), _vm._v(" "), _c("td", {
+        staticClass: "text-center"
+      })]);
+    }), 0), _vm._v(" "), _c("thead", [_c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("APOYO AL DIAGNOSTICO")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("DX")]), _vm._v(" "), _c("th", [_vm._v("NOMBRE")])])]), _vm._v(" "), _c("tbody", _vm._l(servicio.solicitudes, function (solicitud) {
+      return _c("tr", {
+        key: solicitud.id,
+        staticStyle: {
+          "font-size": ".83rem"
+        }
+      }, [_c("td", {
+        staticClass: "text-center"
+      }, [_vm._v(" " + _vm._s(solicitud.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.cpms_nombre))])]);
+    }), 0)])])], 1)], 1)], 1)], 1)], 1)], 1);
+  }), 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("VisorHistory", {
     ref: "visorHistory"
   })], 1)], 1);
 };
@@ -262427,133 +262552,129 @@ var render = function render() {
       "align-top": "",
       dense: ""
     }
-  }, [_c("v-timeline-item", {
-    attrs: {
-      color: "#fcb32c"
-    }
-  }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
-    staticClass: "pt-1"
-  }, [_c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "3"
-    }
-  }, [_c("strong", [_vm._v(" Fecha")])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "9"
-    }
-  }, [_vm._v("\n                                        Servicios\n                                        ")])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
-    staticClass: "table table-sm",
-    staticStyle: {
-      "font-size": ".68rem"
-    }
-  }, [_c("tbody", [_c("tr", [_c("td", {
-    staticClass: "text-center",
-    staticStyle: {
-      border: "none"
-    },
-    attrs: {
-      colspan: "7"
-    }
-  }, [_c("em", [_vm._v("ANAMNESIS")])])]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center",
-    staticStyle: {
-      "background-color": "#f1f1f1"
-    }
-  }, [_c("th", {
-    attrs: {
-      colspan: "3"
-    }
-  }, [_vm._v("MOTIVO CONSULTA")]), _vm._v(" "), _c("th", {
-    attrs: {
-      colspan: "2"
-    }
-  }, [_vm._v("RELATO")]), _vm._v(" "), _c("th", {
-    attrs: {
-      colspan: "3"
-    }
-  }, [_vm._v("TIEMPO ENFERMEDAD")])]), _vm._v(" "), _c("tr", {
-    staticStyle: {
-      "font-size": ".83rem"
-    }
-  }, [_c("td", {
-    attrs: {
-      colspan: "6"
-    }
-  }), _vm._v(" "), _c("td", {
-    staticClass: "text-center"
-  })]), _vm._v(" "), _c("tr", [_c("td", {
-    staticClass: "text-center",
-    staticStyle: {
-      border: "none"
-    },
-    attrs: {
-      colspan: "7"
-    }
-  }, [_c("em", [_vm._v("ANTECEDENTES")])])]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center",
-    staticStyle: {
-      "background-color": "#f1f1f1"
-    }
-  }, [_c("th", [_vm._v("ALÉRGICOS")]), _vm._v(" "), _c("th", [_vm._v("FAMILIARES")]), _vm._v(" "), _c("th", [_vm._v("OBSTETRICOS")]), _vm._v(" "), _c("th", [_vm._v("OTROS")]), _vm._v(" "), _c("th", [_vm._v("PATOLÓGICOS")]), _vm._v(" "), _c("th", {
-    attrs: {
-      colspan: "3"
-    }
-  }, [_vm._v("QUIRÚRGICOS")])]), _vm._v(" "), _c("tr", {
-    staticStyle: {
-      "font-size": ".83rem"
-    }
-  }, [_c("td", {
-    attrs: {
-      colspan: "6"
-    }
-  }), _vm._v(" "), _c("td", {
-    staticClass: "text-center"
-  })]), _vm._v(" "), _c("tr", [_c("td", {
-    staticClass: "text-center",
-    staticStyle: {
-      border: "none"
-    },
-    attrs: {
-      colspan: "7"
-    }
-  }, [_c("em", [_vm._v("SIGNOS\n                                                    VITALES")])])]), _vm._v(" "), _vm.apiData && _vm.apiData.length > 0 ? _c("tr", {
-    staticClass: "text-center",
-    staticStyle: {
-      "background-color": "#f1f1f1"
-    }
-  }, [_c("th", [_vm._v("FC ")]), _vm._v(" "), _c("th", [_vm._v("FR")]), _vm._v(" "), _c("th", [_vm._v("PESO")]), _vm._v(" "), _c("th", [_vm._v("PRESIÓN")]), _vm._v(" "), _c("th", [_vm._v("PULSO")]), _vm._v(" "), _c("th", [_vm._v("SATO2")]), _vm._v(" "), _c("th", [_vm._v("TALLA")]), _vm._v(" "), _c("th", [_vm._v("TEMP")])]) : _vm._e(), _vm._v(" "), _vm._l(_vm.apiData, function (entry, index) {
-    return _c("tr", {
-      key: entry.id,
+  }, _vm._l(_vm.apiData, function (servicio, index) {
+    return _c("v-timeline-item", {
+      key: index,
+      attrs: {
+        color: "#fcb32c"
+      }
+    }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
+      staticClass: "pt-1"
+    }, [_c("v-col", {
+      attrs: {
+        cols: "12",
+        sm: "3"
+      }
+    }, [_c("strong", [_vm._v(" " + _vm._s(servicio.fecha_hora))])]), _vm._v(" "), _c("v-col", {
+      attrs: {
+        cols: "12",
+        sm: "9"
+      }
+    }, [_vm._v("\n                                         " + _vm._s(servicio.upss_codigo) + "\n                                         \n                                        ")])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+      staticClass: "table table-sm",
+      staticStyle: {
+        "font-size": ".68rem"
+      }
+    }, [_c("tbody", [_c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("ANAMNESIS")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", {
+      attrs: {
+        colspan: "3"
+      }
+    }, [_vm._v("MOTIVO CONSULTA")]), _vm._v(" "), _c("th", {
+      attrs: {
+        colspan: "2"
+      }
+    }, [_vm._v("RELATO")]), _vm._v(" "), _c("th", {
+      attrs: {
+        colspan: "3"
+      }
+    }, [_vm._v("TIEMPO ENFERMEDAD")])]), _vm._v(" "), _c("tr", {
       staticStyle: {
         "font-size": ".83rem"
       }
-    }, [_c("td", [_vm._v(_vm._s(entry.signos_vitales.fc))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(entry.signos_vitales.fr))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(entry.signos_vitales.peso))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(entry.signos_vitales.presion))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(entry.signos_vitales.pulso))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(entry.signos_vitales.sato2))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(entry.signos_vitales.talla))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(entry.signos_vitales.temp))])]);
-  }), _vm._v(" "), _c("tr", [_c("td", {
-    staticClass: "text-center",
-    staticStyle: {
-      border: "none"
-    },
-    attrs: {
-      colspan: "7"
-    }
-  }, [_c("em", [_vm._v("EXAMEN\n                                                    FISICO")])])]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center",
-    staticStyle: {
-      "background-color": "#f1f1f1"
-    }
-  }, [_c("th", [_vm._v("ABDOMEN")]), _vm._v(" "), _c("th", [_vm._v("CARDIOVASCULAR")]), _vm._v(" "), _c("th", [_vm._v("GENERAL")]), _vm._v(" "), _c("th", [_vm._v("GENITOURINARIO")]), _vm._v(" "), _c("th", [_vm._v("LOCOMOTOR")]), _vm._v(" "), _c("th", [_vm._v("NEUROLÓGICO")]), _vm._v(" "), _c("th", [_vm._v("OTROS")]), _vm._v(" "), _c("th", [_vm._v("RESPIRATORIO")])]), _vm._v(" "), _c("tr", {
-    staticStyle: {
-      "font-size": ".83rem"
-    }
-  }, [_c("td", {
-    attrs: {
-      colspan: "6"
-    }
-  }), _vm._v(" "), _c("td", {
-    staticClass: "text-center"
-  })])], 2)])])], 1)], 1)], 1)], 1)], 1)], 1)], 1);
+    }, [_c("td", {
+      attrs: {
+        colspan: "6"
+      }
+    }), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    })]), _vm._v(" "), _c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("ANTECEDENTES")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("ALÉRGICOS")]), _vm._v(" "), _c("th", [_vm._v("FAMILIARES")]), _vm._v(" "), _c("th", [_vm._v("OBSTETRICOS")]), _vm._v(" "), _c("th", [_vm._v("OTROS")]), _vm._v(" "), _c("th", [_vm._v("PATOLÓGICOS")]), _vm._v(" "), _c("th", {
+      attrs: {
+        colspan: "3"
+      }
+    }, [_vm._v("QUIRÚRGICOS")])]), _vm._v(" "), _c("tr", {
+      staticStyle: {
+        "font-size": ".83rem"
+      }
+    }, [_c("td", {
+      attrs: {
+        colspan: "6"
+      }
+    }), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    })]), _vm._v(" "), _c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("SIGNOS\n                                                    VITALES")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("FC ")]), _vm._v(" "), _c("th", [_vm._v("FR")]), _vm._v(" "), _c("th", [_vm._v("PESO")]), _vm._v(" "), _c("th", [_vm._v("PRESIÓN")]), _vm._v(" "), _c("th", [_vm._v("PULSO")]), _vm._v(" "), _c("th", [_vm._v("SATO2")]), _vm._v(" "), _c("th", [_vm._v("TALLA")]), _vm._v(" "), _c("th", [_vm._v("TEMP")])]), _vm._v(" "), _c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("EXAMEN\n                                                    FISICO")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("ABDOMEN")]), _vm._v(" "), _c("th", [_vm._v("CARDIOVASCULAR")]), _vm._v(" "), _c("th", [_vm._v("GENERAL")]), _vm._v(" "), _c("th", [_vm._v("GENITOURINARIO")]), _vm._v(" "), _c("th", [_vm._v("LOCOMOTOR")]), _vm._v(" "), _c("th", [_vm._v("NEUROLÓGICO")]), _vm._v(" "), _c("th", [_vm._v("OTROS")]), _vm._v(" "), _c("th", [_vm._v("RESPIRATORIO")])]), _vm._v(" "), _c("tr", {
+      staticStyle: {
+        "font-size": ".83rem"
+      }
+    }, [_c("td", {
+      attrs: {
+        colspan: "6"
+      }
+    }), _vm._v(" "), _c("td", {
+      staticClass: "text-center"
+    })])])])])], 1)], 1)], 1);
+  }), 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

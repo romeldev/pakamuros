@@ -45,22 +45,253 @@
                 <v-tabs-items v-model="tab">
                     <!-- Contenido Tab 1: Resumen -->
                     <v-tab-item>
-                        <v-card-text>
+                        <!-- <v-card-text>
                             <p>Contenido de Resumen</p>
-                        </v-card-text>
+                            <tr v-if="apiAtencionData && apiAtencionData.length > 0" class="text-center"
+                                style="background-color: #f1f1f1">
+                                <th>SERVICIOS </th>
+                            </tr>
+                            <tr v-for="(entry, index) in apiAtencionData" :key="entry.id" style="font-size: .83rem">
+                                <td>{{ entry.upss_codigo }}</td>
+                            </tr>
+                            <tr v-if="apiAtencionData && apiAtencionData.length > 0" class="text-center" >
+                                <th>DIAGNOSTICOS</th>
+                            </tr>
+                            <tr v-for="(entry, index) in apiAtencionData" :key="entry.id" style="font-size: .83rem">
+                                <td v-for="diagnostico in entry.diagnosticos" :key="diagnostico.id">
+                                    {{ diagnostico.ciex_nombre }}
+                                </td>
+                            </tr>
+                        </v-card-text> -->
+                        <v-expansion-panel-content>
+                            <v-expansion-panels multiple>
+                                <v-expansion-panel>
+                                    <v-expansion-panel-header>
+                                        <strong>PLAN</strong>
+                                    </v-expansion-panel-header>
+                                    <v-expansion-panel-content>
+                                      
+                                    </v-expansion-panel-content>
+                                </v-expansion-panel>
+                            </v-expansion-panels>
+                        </v-expansion-panel-content>
                     </v-tab-item>
 
                     <!-- Contenido Tab 2: Atención -->
                     <v-tab-item>
-                        <v-card-text>
-                            <v-btn rounded class="ml-3 info" x-small @click="$refs.visorHistory.open()">
-                                <v-icon small left>mdi-lock-open</v-icon> Ver
-                            </v-btn>
+                        <v-card-text class="pl-0">
+                            <v-timeline align-top dense>
+                                <!-- <v-timeline-item v-if="evolucion.RecetasFarm.length > 0" v-for="(evolucion, key) in evoluciones" -->
+                                <v-timeline-item v-for="(servicio, index) in apiAtencionData" :key="index"
+                                    color="#fcb32c">
+                                    <v-expansion-panels>
+                                        <v-expansion-panel>
+                                            <v-expansion-panel-header>
+                                                <v-row class="pt-1">
+                                                    <v-col cols="12" sm="3">
+                                                        <!-- <strong>{{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}</strong> -->
+                                                        <strong> {{ servicio.fecha_hora }}</strong>
+                                                        <!-- <strong>Fecha: {{ apiData.fecha_hora }}</strong> -->
+
+                                                    </v-col>
+                                                    <v-col cols="12" sm="9">
+                                                        {{ servicio.servicios }}
+                                                    </v-col>
+                                                    <!-- <v-col cols="12" sm="9">
+                                                        {{ servicio.nombre_establecimiento }}
+                                                    </v-col> -->
+                                                    <v-chip small dark color="purple lighten-3">
+                                                        {{ servicio.nombre_establecimiento }}
+                                                    </v-chip>
+                                                </v-row>
+                                            </v-expansion-panel-header>
+                                            <v-expansion-panel-content>
+                                                <table class="table table-sm" style="font-size: .68rem">
+
+                                                    <!-- <tbody v-for="receta in evolucion.RecetasFarm"> -->
+                                                    <tbody>
+                                                        <div v-if="servicio.enfermedad">
+                                                            <tr>
+                                                                <td colspan="7" class="text-center"
+                                                                    style="border: none;">
+                                                                    <em>ANAMNESIS</em>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="text-center" style="background-color: #f1f1f1">
+                                                                <th>MOTIVO CONSULTA</th>
+                                                                <th>RELATO</th>
+                                                                <th>TIEMPO ENFERMEDAD</th>
+                                                            </tr>
+                                                            <tr style="font-size: .83rem">
+                                                                <td>{{ servicio.enfermedad.MotivoConsulta }}</td>
+                                                                <td>{{ servicio.enfermedad.Relato }}</td>
+                                                                <td></td>
+                                                            </tr>
+                                                        </div>
+
+                                                        <div v-if="servicio.enfermedad">
+                                                            <tr>
+                                                                <td colspan="7" class="text-center"
+                                                                    style="border: none;">
+                                                                    <em>ANTECEDENTES</em>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="text-center" style="background-color: #f1f1f1">
+                                                                <th>ALÉRGICOS</th>
+                                                                <th>FAMILIARES</th>
+                                                                <th>OBSTETRICOS</th>
+                                                                <th>OTROS</th>
+                                                                <th>PATOLÓGICOS</th>
+                                                                <th>QUIRÚRGICOS</th>
+                                                            </tr>
+                                                            <tr style="font-size: .83rem">
+                                                            </tr>
+                                                        </div>
+
+                                                        <div v-if="servicio.signos_vitales">
+
+                                                            <tr>
+                                                                <td colspan="7" class="text-center"
+                                                                    style="border: none;">
+                                                                    <em>SIGNOS
+                                                                        VITALES</em>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="text-center" style="background-color: #f1f1f1">
+                                                                <th>FC </th>
+                                                                <th>FR</th>
+                                                                <th>PESO</th>
+                                                                <th>PRESIÓN</th>
+                                                                <th>PULSO</th>
+                                                                <th>SATO2</th>
+                                                                <th>TALLA</th>
+                                                                <th>TEMP</th>
+                                                                <th>PAB</th>
+                                                                <th>IMC</th>
+                                                            </tr>
+                                                            <tr style="font-size: .83rem">
+                                                                <td>{{ servicio.signos_vitales.fc }}</td>
+                                                                <td>{{ servicio.signos_vitales.fr }}</td>
+                                                                <td>{{ servicio.signos_vitales.peso }}</td>
+                                                                <td>{{ servicio.signos_vitales.presion }}</td>
+                                                                <td>{{ servicio.signos_vitales.pulso }}</td>
+                                                                <td>{{ servicio.signos_vitales.sato2 }}</td>
+                                                                <td>{{ servicio.signos_vitales.talla }}</td>
+                                                                <td>{{ servicio.signos_vitales.temp }}</td>
+                                                                <td>{{ servicio.signos_vitales.pab }}</td>
+                                                                <td>{{ servicio.signos_vitales.imc }}</td>
+                                                            </tr>
+                                                        </div>
+
+                                                        <div v-if="servicio.examen_fisico">
+                                                            <tr>
+                                                                <td colspan="7" class="text-center"
+                                                                    style="border: none;">
+                                                                    <em>EXAMEN
+                                                                        FISICO</em>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr class="text-center" style="background-color: #f1f1f1">
+                                                                <th>ABDOMEN</th>
+                                                                <th>CARDIOVASCULAR</th>
+                                                                <th>GENERAL</th>
+                                                                <th>GENITOURINARIO</th>
+                                                                <th>LOCOMOTOR</th>
+                                                                <th>NEUROLÓGICO</th>
+                                                                <th>OTROS</th>
+                                                                <th>RESPIRATORIO</th>
+
+                                                            </tr>
+                                                            <tr style="font-size: .83rem">
+                                                                <td></td>
+                                                                <td>{{ servicio.examen_fisico.Cardiovascular }}</td>
+                                                                <td>{{ servicio.examen_fisico.General }}</td>
+                                                                <td></td>
+                                                                <td></td>
+                                                                <td></td>
+                                                                <td></td>
+                                                                <td>{{ servicio.examen_fisico.Respiratorio }}</td>
+                                                            </tr>
+                                                        </div>
+
+                                                    </tbody>
+                                                </table>
+                                            </v-expansion-panel-content>
+                                            <v-expansion-panel-content>
+                                                <v-expansion-panels multiple>
+                                                    <v-expansion-panel>
+                                                        <v-expansion-panel-header>
+                                                            <strong>PLAN</strong>
+                                                        </v-expansion-panel-header>
+                                                        <v-expansion-panel-content>
+                                                            <table class="table table-sm" style="font-size: .78rem">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <td colspan="7" class="text-center"
+                                                                            style="border: none;">
+                                                                            <em>TRATAMIENTO</em>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="text-center"
+                                                                        style="background-color: #f1f1f1">
+                                                                        <th>-</th>
+                                                                        <th>-</th>
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr v-for="det in servicio.solicitudes"
+                                                                        style="font-size: .83rem">
+                                                                        <td></td>
+                                                                        <td class="text-center"></td>
+                                                                        <td class="text-center"></td>
+                                                                        <td class="text-center"></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                                <thead>
+                                                                    <tr>
+                                                                        <td colspan="7" class="text-center"
+                                                                            style="border: none;">
+                                                                            <em>APOYO AL DIAGNOSTICO</em>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="text-center"
+                                                                        style="background-color: #f1f1f1">
+                                                                        <th>DX</th>
+                                                                        <th>NOMBRE</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr v-for="solicitud in servicio.solicitudes"
+                                                                        :key="solicitud.id" style="font-size: .83rem">
+                                                                        <td class="text-center"> {{
+                                                                            solicitud.ciex_codigo }}</td>
+                                                                        <td> {{ solicitud.cpms_nombre }}</td>
+
+                                                                    </tr>
+                                                                </tbody>
+
+
+                                                            </table>
+                                                        </v-expansion-panel-content>
+                                                    </v-expansion-panel>
+                                                </v-expansion-panels>
+                                            </v-expansion-panel-content>
+                                        </v-expansion-panel>
+                                    </v-expansion-panels>
+                                </v-timeline-item>
+
+                            </v-timeline>
+
+
+
+
                         </v-card-text>
                     </v-tab-item>
 
                     <!-- Contenido Tab 3: ID, FECHA CREACIÓN, TIEMPO RESTANTE -->
-                    <v-tab-item>
+                    <!-- <v-tab-item>
                         <v-card-text>
                             <div v-if="apiData">
                                 <p>ID: {{ apiData.id }}</p>
@@ -74,7 +305,7 @@
                                 <p>Cargando datos...</p>
                             </div>
                         </v-card-text>
-                    </v-tab-item>
+                    </v-tab-item> -->
                 </v-tabs-items>
 
             </v-card-text>
@@ -106,9 +337,11 @@ export default {
             documento_paciente: null,
             documento_medico: null,
             apiData: null,
-            token: localStorage.getItem('token'),
+            apiAtencionData: null,
+            token: '',
+            idsolicitud: '',
             dynamicTabContent: "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>", // Valor inicial
-
+            controlgenerarAtencion: 0,
 
             headers: [
                 { text: '', value: 'actions', width: 60, align: 'center' },
@@ -144,7 +377,6 @@ export default {
         },
     },
     mounted() {
-        this.refrescarsolicitud();
     },
     methods: {
         // async fetchData() {
@@ -178,34 +410,6 @@ export default {
         //     }
         // },
 
-        async refrescarsolicitud() {
-
-
-            try {
-               
-                this.loading = true;
-                const response = await axios.post('/externa/datos-api');
-                // Obtén el token de la respuesta
-                const data = response.data;
-
-                // Almacena el token en localStorage y en this.token
-                localStorage.setItem('token', data.token);
-                this.token = data.token; // Asigna el token a this.token
-
-                console.log("Token obtenido:", this.token);
-                this.generarSolicitud();
-                // this.generarSolicitudAtencion();
-
-            } catch (error) {
-                this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
-            } finally {
-                this.loading = false;
-            }
-
-
-
-        },
-
         open(NroDocumentoPaciente, NroDocumentoMedico) {
 
             console.log(NroDocumentoPaciente, NroDocumentoMedico)
@@ -220,73 +424,66 @@ export default {
         },
         async getData() {
             try {
-
-
                 this.loading = true;
                 const response = await axios.post('/externa/datos-api');
-                // Obtén el token de la respuesta
                 const data = response.data;
-
-                // Almacena el token en localStorage y en this.token
                 localStorage.setItem('token', data.token);
                 this.token = data.token; // Asigna el token a this.token
+                await this.generarSolicitud(data.token);
 
-                // console.log("Token obtenido:", this.token);
+                // Después de obtener la idsolicitud, llamar a generarAtencion
+                if (this.idsolicitud) {
+                    await this.generarAtencion(data.token);
+                }
             } catch (error) {
-                this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
+                // this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
+                if (error.response && error.response.status === 401) {
+                    this.$toast('error', 'Acceso no autorizado, no se encontraron datos');
+                } else {
+                    this.$toast('error', 'Ocurrió un error en la solicitud');
+                }
             } finally {
                 this.loading = false;
             }
         },
-        async generarSolicitud() {
+        async generarSolicitud(valor) {
             try {
-                localStorage.removeItem('idsolicitud')
-                 this.loading = true;
-
+                this.loading = true;
                 const response = await axios.post('/externa/datos-solicitud', {
-                    token: this.token,
+                    token: valor,
                     pac_numero_documento: this.documento_paciente,
-                    sol_numero_documento: this.documento_medico,
+                    sol_numero_documento: this.documento_medico.trim(),
                 });
                 const data = response.data;
                 this.apiData = data.data;
                 console.log('apiData', this.apiData)
                 console.log('data', data.data)
-                localStorage.setItem('idsolicitud',data.data.id)
-
+                this.idsolicitud = data.data.id
                 if (this.apiData) {
                     this.dynamicTabContent = `ID: ${this.apiData.id} <br>FECHA CREACION:  ${this.apiData.created_at} <br>TIEMPO REESTANTE:  ${this.apiData.expires_at}`;
-
                 }
-
                 console.log('response', data); // Muestra el contenido de la respuesta en la consola
 
             } catch (error) {
-                this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
+                this.$toast('error', 'Ocurrio un error al consultar el historial de atenciones')
+
                 console.error("Error:", error);
             } finally {
                 this.loading = false;
             }
         },
-        async generarSolicitudAtencion() {
+        async generarAtencion(token) {
             try {
                 this.loading = true;
                 const response = await axios.post('/externa/datos-antencion', {
-                    token: this.token,
+                    token: token,
+                    idsolicitud: this.idsolicitud
                 });
                 const data = response.data;
-                this.apiData = data.data;
-
+                this.apiAtencionData = data.data;
+                this.controlgenerarAtencion = 1
                 console.log('apiData', this.apiData)
                 console.log('data', data.data)
-
-                // Aquí asigna los datos específicos a propiedades del componente si es necesario
-                // this.anamnesis = this.apiData.anamnesis || {};
-                // this.antecedentes = this.apiData.antecedentes || {};
-                // this.signosVitales = this.apiData.signos_vitales || {};
-                // this.observaciones =    this.apiData.observaciones
-                // this.codigo_asegurado = this.apiData.codigo_asegurado
-                // this.examenFisico = this.apiData.examen_fisico || {};
 
             } catch (error) {
                 this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
@@ -297,8 +494,8 @@ export default {
         },
 
 
+
         printHistoria(IdAtencion) {
-            // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
             window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
         },
     }

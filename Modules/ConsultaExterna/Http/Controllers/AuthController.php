@@ -2,10 +2,11 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use Log;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Http\Request;
 
 
 
@@ -86,12 +87,12 @@ class AuthController extends Controller
     
         // Ejecuta la solicitud
         $response = curl_exec($curl);
-    
+
         // Verifica si hubo un error en cURL
         if (curl_errno($curl)) {
             return response()->json(['error' => 'Error en la solicitud: ' . curl_error($curl)], 401);
         }
-    
+ 
         // Obtiene el código de estado HTTP de la respuesta
         $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         curl_close($curl);
@@ -111,15 +112,66 @@ class AuthController extends Controller
             return response()->json(['error' => 'Fallo el envío o guardado de solicitud'], 401);
         }
     }
+    // public function generarAtencìones(Request $request)
+    // {
+    //     // Recupera el token desde el cuerpo de la solicitud
+    //     $token = $request->token;
+    //     $idsolicitud = $request->idsolicitud;
+
+    //     // Inicializa cURL
+    //     $curl = curl_init();
+
+    //     curl_setopt_array($curl, [
+    //         CURLOPT_URL => 'https://dcenter.pakamuros.pe/api/interop/atenciones',
+    //         CURLOPT_RETURNTRANSFER => true,
+    //         CURLOPT_SSL_VERIFYPEER => 0, // Desactiva la verificación SSL en desarrollo
+    //         CURLOPT_HTTPHEADER => [
+    //             'Content-Type: application/json',
+    //             'Authorization: Bearer ' . $token, // Añade el token como Bearer
+    //         ],
+    //         CURLOPT_POST => true,
+    //         CURLOPT_POSTFIELDS => json_encode([
+
+    //              'solicitud_id'=> $idsolicitud
+    //         ]),
+    //     ]);
+
+    //     // Ejecuta la solicitud
+    //     $response = curl_exec($curl);
+
+    //     // Verifica si hubo un error en cURL
+    //     if (curl_errno($curl)) {
+    //         return response()->json(['error' => 'Error en la solicitud: ' . curl_error($curl)], 401);
+    //     }
+
+    //     // Obtiene el código de estado HTTP de la respuesta
+    //     $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    //     curl_close($curl);
+
+    //     // Decodifica la respuesta JSON
+    //     $data = json_decode($response, true);  
+    //     // dd($response);
+
+
+    //     // Verifica si la solicitud fue exitosa
+    //     if ($httpCode == 200) {
+    //         return response()->json([
+    //             'message' => 'Solicitud generada',
+    //             'data' => $data['data'] ?? null // Ajusta según la estructura de la respuesta
+    //         ]);
+    //     } else {
+    //         // Maneja cualquier error de la respuesta
+    //         return response()->json(['error' => 'Fallo el envío o guardado de solicitud'], 401);
+    //     }
+    // }
     public function generarAtencìones(Request $request)
     {
-        // Recupera el token desde el cuerpo de la solicitud
+        // Recupera el token y el id de la solicitud desde el cuerpo de la solicitud
         $token = $request->token;
         $idsolicitud = $request->idsolicitud;
-    
+
         // Inicializa cURL
         $curl = curl_init();
-    
         curl_setopt_array($curl, [
             CURLOPT_URL => 'https://dcenter.pakamuros.pe/api/interop/atenciones',
             CURLOPT_RETURNTRANSFER => true,
@@ -130,30 +182,69 @@ class AuthController extends Controller
             ],
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => json_encode([
-           
-                 'solicitud_id'=> $idsolicitud
+                'solicitud_id' => $idsolicitud
             ]),
         ]);
-    
+
         // Ejecuta la solicitud
         $response = curl_exec($curl);
-    
+
         // Verifica si hubo un error en cURL
         if (curl_errno($curl)) {
             return response()->json(['error' => 'Error en la solicitud: ' . curl_error($curl)], 401);
         }
-    
+
         // Obtiene el código de estado HTTP de la respuesta
         $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         curl_close($curl);
 
         // Decodifica la respuesta JSON
-        $data = json_decode($response, true);  
-        // dd($response);
-   
+        $data = json_decode($response, true);
 
         // Verifica si la solicitud fue exitosa
         if ($httpCode == 200) {
+            // Aquí se transforman los datos, agregando la especialidad y nombre del establecimiento
+            $data['data'] = array_map(function ($item) {
+                // Se obtiene el nombre de la especialidad basándose en el código 'upss_codigo'
+                $upssCodigo = $item['upss_codigo'];
+
+                // Elimina los ceros a la izquierda pero solo tres, asegurando que quede '04210'
+                $ipressCodigo = $item['ipress_codigo'];
+                if (strlen($ipressCodigo) > 5) {
+                    // Elimina solo los 3 primeros ceros si hay más de 5 caracteres
+                    $ipressCodigo = substr($ipressCodigo, -5); // Toma los últimos 5 caracteres
+                }
+
+                // Realiza la consulta para obtener el nombre de la especialidad usando 'upss_codigo'
+                $query = DB::connection('sqlsrv_sigh')->table('Servicios as s')
+                ->join('Especialidades as e', 's.IdEspecialidad', '=', 'e.IdEspecialidad')
+                ->where('s.codigoServicioSuSalud', $upssCodigo)
+                    ->select('s.Nombre as especialidades', 'e.Nombre as servicios')
+                    ->first();
+
+                // Realiza la consulta para obtener el nombre del establecimiento usando 'ipressCodigo'
+                $establecimientoQuery = DB::connection('sqlsrv_sigh')->table('Establecimientos')
+                ->where('Codigo', $ipressCodigo)
+                    ->select('nombre')
+                    ->first();
+
+                // Si se encuentra la especialidad, se asigna el nombre; si no, se coloca 'No disponible'
+                if ($query) {
+                    $item['servicios'] = $query->servicios;
+                } else {
+                    $item['servicios'] = 'No disponible'; // Si no se encuentra la especialidad
+                }
+
+                // Si se encuentra el establecimiento, se asigna el nombre; si no, se coloca 'No disponible'
+                if ($establecimientoQuery) {
+                    $item['nombre_establecimiento'] = $establecimientoQuery->nombre;
+                } else {
+                    $item['nombre_establecimiento'] = 'No disponible'; // Si no se encuentra el establecimiento
+                }
+
+                return $item;
+            }, $data['data']); // Aplica la transformación a cada item de la respuesta
+
             return response()->json([
                 'message' => 'Solicitud generada',
                 'data' => $data['data'] ?? null // Ajusta según la estructura de la respuesta
@@ -163,5 +254,6 @@ class AuthController extends Controller
             return response()->json(['error' => 'Fallo el envío o guardado de solicitud'], 401);
         }
     }
-    
+
+
 }
