@@ -23,7 +23,7 @@ class AddApiTokenToEmpleadosTable extends Migration
         });
         $empleados = User::get();
         foreach ($empleados as $empleado) {
-            $empleado->api_token = hash('sha256', Str::random(60));
+            $empleado->api_token = Str::random(60);
             $empleado->save();
         }
         //change to unique
@@ -42,6 +42,7 @@ class AddApiTokenToEmpleadosTable extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('Empleados', function (Blueprint $table) {
+            $table->dropUnique('empleados_api_token_unique');
             $table->dropColumn('api_token');
         });
     }

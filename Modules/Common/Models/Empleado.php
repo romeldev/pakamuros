@@ -212,7 +212,7 @@ class Empleado extends ModelSIGH
         if($isNew){
             $this->esActivo = true;
             $this->AccedeVWeb = true;
-            $this->api_token = hash('sha256', Str::random(60));
+            $this->api_token = Str::random(60);
             $this->FechaIngreso = now();
             $this->FechaAlta = now();
 
