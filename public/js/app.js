@@ -208410,12 +208410,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.getMetaCita();
     this.headers = [{
       text: "Fecha",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "Fecha"
     }, {
-      text: "Hora Inicio.",
-      align: "center",
+      text: "Hora Inicio",
+      // align: "center",
       sortable: false,
       value: "HoraInicio"
     }, {
@@ -208425,47 +208425,47 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       value: "FuenteFinanciamiento"
     }, {
       text: "Profesional de la Salud",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "Doctor"
     }, {
       text: "Consultorio",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "Servicio"
     }, {
       text: "Paciente",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "ApellidoPaterno"
     }, {
       text: "N° Historia Clínica",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "NroDocumento"
     }, {
       text: "N° Cuenta",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "IdCuentaAtencion"
     }, {
       text: "N° Archivo",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "NroHistoriaClinica"
     }, {
       text: "Teléfono",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "Telefono"
     }, {
       text: "N° Referencia",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "NroReferencia"
     }, {
       text: "Referencia",
-      align: "center",
+      // align: "center",
       sortable: false,
       value: "Referencia"
     }];
