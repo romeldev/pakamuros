@@ -1,5 +1,9 @@
 <?php
 
+Route::prefix('emergencia')->middleware('multi_auth:web,sanctum,api')->group(function() {
+    Route::get('/triajes/{triaje}/test', 'TriajeController@test');
+});
+
 Route::prefix('emergencia')->middleware('auth')->group(function() {
 
     Route::get('/common', 'CommonController@index');
