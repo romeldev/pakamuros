@@ -39,12 +39,6 @@
                             :error="form.errors.has('IdServicio')" clearable  @keydown.enter="getData()"
                             :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="4">
-                        <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
-                            item-text="Nombre" label="Consultorios" v-model="form.serviciosId" hide-details="auto"
-                            :error="form.errors.has('IdServicio')" clearable
-                            :error-message="form.errors.get('IdServicio')"></v-autocomplete>
-                    </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
                             label="Fecha Inicio" @change="getData()" @keydown.enter="getData()"
@@ -93,6 +87,7 @@
                 <template v-slot:[`item.ApellidoPaterno`]="{ item }">
                     {{ item.ApellidoPaterno + ' ' + item.ApellidoMaterno + ' ' + item.PrimerNombre }}
                 </template>
+            
             </v-data-table>
         </v-card-text>
         <v-card-actions>
@@ -238,7 +233,7 @@ export default {
                 value: "Doctor",
             },
             {
-                text: "Servicio",
+                text: "Consultorio",
                 align: "center",
                 sortable: false,
                 value: "Servicio",
@@ -426,6 +421,7 @@ export default {
             event.preventDefault(); // Evita que se ingrese cualquier otro carácter
             }
         },
+        
 
         loadFiltro() {
             this.itemsPerPage = this.$route.query.ItemsPerPage ? parseInt(this.$route.query.ItemsPerPage) : 25
