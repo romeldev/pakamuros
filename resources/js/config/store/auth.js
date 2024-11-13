@@ -26,7 +26,7 @@ export const auth = {
         },
         GET_API_TOKEN: (state) => {
             let user = JSON.parse(state.user);
-            return user.api_token;
+            return user.ApiTokenAuthorization;
         },
         GET_ROLES: (state) => {
             return state.roles;
