@@ -1201,7 +1201,11 @@ var render = function render() {
       }
     }])
   }, [_vm._v(" "), _c("v-list", {
-    staticClass: "py-0"
+    staticClass: "py-0",
+    staticStyle: {
+      "max-height": "80vh",
+      "overflow-y": "auto"
+    }
   }, _vm._l(_vm.ReportGroups, function (grupo, i) {
     return _vm.$canReportGroup(grupo.clave) ? _c("v-menu", {
       key: i,
@@ -1230,6 +1234,10 @@ var render = function render() {
       }], null, true)
     }, [_vm._v(" "), _c("v-list", {
       staticClass: "py-0",
+      staticStyle: {
+        "max-height": "70vh",
+        "overflow-y": "auto"
+      },
       attrs: {
         dense: ""
       }
@@ -1275,10 +1283,13 @@ var render = function render() {
     ref: "GestionCama"
   }), _vm._v(" "), _vm.$vuetify.breakpoint.xsOnly && _vm.$canItem("GestionCama", "Consultar") ? _c("v-btn", {
     staticClass: "mr-1",
+    staticStyle: {
+      width: "28px",
+      height: "28px"
+    },
     attrs: {
       fab: "",
       dark: "",
-      "x-small": "",
       color: "orange",
       title: "Gestión de camas"
     },
@@ -1320,10 +1331,13 @@ var render = function render() {
     }
   }), _vm._v(" "), _vm.$vuetify.breakpoint.xsOnly ? _c("v-btn", {
     staticClass: "mr-1",
+    staticStyle: {
+      width: "28px",
+      height: "28px"
+    },
     attrs: {
       fab: "",
       dark: "",
-      "x-small": "",
       color: "#7e0047",
       title: "Buscar Reniec"
     },
@@ -1365,10 +1379,13 @@ var render = function render() {
     }
   }), _vm._v(" "), _vm.$vuetify.breakpoint.xsOnly ? _c("v-btn", {
     staticClass: "mr-1",
+    staticStyle: {
+      width: "28px",
+      height: "28px"
+    },
     attrs: {
       fab: "",
       dark: "",
-      "x-small": "",
       color: "#00609A",
       title: "Buscar Filiación"
     },
@@ -1406,10 +1423,13 @@ var render = function render() {
     ref: "ConsultaReferencia"
   }), _vm._v(" "), _vm.$vuetify.breakpoint.xsOnly ? _c("v-btn", {
     staticClass: "mr-1",
+    staticStyle: {
+      width: "28px",
+      height: "28px"
+    },
     attrs: {
       fab: "",
       dark: "",
-      "x-small": "",
       color: "#339DBF",
       title: "Buscar Referencia"
     },
@@ -1444,11 +1464,14 @@ var render = function render() {
       "font-size": "16px"
     }
   }, [_c("b", [_vm._v("RC")])])])], 1), _vm._v(" "), _vm.$vuetify.breakpoint.xsOnly ? _c("v-btn", {
+    staticStyle: {
+      width: "28px",
+      height: "28px"
+    },
     attrs: {
       fab: "",
       dark: "",
       title: "Limpiar cache",
-      "x-small": "",
       color: "primary"
     },
     on: {

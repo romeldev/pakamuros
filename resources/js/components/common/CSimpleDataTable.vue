@@ -11,9 +11,9 @@
         </v-col>
         <v-col cols="12" sm="2" md="2">
             <v-select v-model="pagination.per_page" :items="[
-                { text: 5, value: 5 },
-                { text: 10, value: 10 },
-                { text: 20, value: 20 },
+                { text: 6, value: 6 },
+                { text: 9, value: 9 },
+                { text: 15, value: 15 },
                 { text: 'Todos', value: -1 },
             ]" outlined dense hide-details :disabled="loading_submit"
                 label="Items por página" @change="handlePageSizeChange"></v-select>
@@ -52,7 +52,7 @@ export default {
         return {
             loading_submit: false,
             records: [],
-            pagination: { per_page: 10 },
+            pagination: { per_page: 15 },
         };
     },
     computed: {

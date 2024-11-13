@@ -65,7 +65,7 @@
                         </v-btn>
                     </template>
 
-                    <v-list class="py-0">
+                    <v-list class="py-0" style="max-height: 80vh; overflow-y: auto;">
                         <v-menu top offset-x v-for="(grupo, i) in ReportGroups" :key="i"
                             v-if="$canReportGroup(grupo.clave)" open-on-hover>
                             <template v-slot:activator="{ on, attrs }">
@@ -76,7 +76,7 @@
                                     </v-list-item-title>
                                 </v-list-item>
                             </template>
-                            <v-list dense class="py-0">
+                            <v-list dense class="py-0" style="max-height: 70vh; overflow-y: auto;">
                                 <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" link
                                     @click="showReports = false" router exact v-if="canReportItem(item.clave)">
                                     <v-list-item-action>
@@ -120,7 +120,7 @@
             <GestionCama ref="GestionCama"/>
             <!-- Botón para pantallas extra pequeñas (xsOnly) -->
             <v-btn v-if="$vuetify.breakpoint.xsOnly && $canItem('GestionCama', 'Consultar')" class="mr-1"
-                fab dark x-small color="orange" @click="$refs.GestionCama.open()" title="Gestión de camas" >
+                fab dark style="width: 28px; height: 28px" color="orange" @click="$refs.GestionCama.open()" title="Gestión de camas" >
                     <v-icon size="16">mdi-bed</v-icon> <!-- Tamaño de icono más pequeño -->
             </v-btn>
 
@@ -135,7 +135,7 @@
             <MedicamentosStocks ref="MedicamentosStocks" />
             <ConsultaReniec ref="ConsultaReniec" :show-open-btn="false" hide-button-accept />
             <!-- Botón para pantallas extra pequeñas (xsOnly) -->
-            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab dark x-small color="#7e0047" class="mr-1"
+            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab dark style="width: 28px; height: 28px" color="#7e0047" class="mr-1"
                 @click="$refs.ConsultaReniec.open()" title="Buscar Reniec" >
                     <span class="white--text" style="font-size: 12px;"> <b>RE</b></span> <!-- Tamaño de texto más pequeño -->
             </v-btn>
@@ -149,7 +149,7 @@
 
             <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
             <!-- Botón para pantallas extra pequeñas (xsOnly) -->
-            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab dark x-small color="#00609A" class="mr-1"
+            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab dark style="width: 28px; height: 28px" color="#00609A" class="mr-1"
                 @click="$refs.ConsultaFiliacion.open()" title="Buscar Filiación" >
                     <span class="white--text" style="font-size: 12px;"> <b>SIS</b></span> <!-- Tamaño de texto más pequeño -->
             </v-btn>
@@ -163,7 +163,7 @@
 
             <ConsultaReferencia ref="ConsultaReferencia" />
             <!-- Botón para pantallas extra pequeñas (xsOnly) -->
-            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab dark x-small color="#339DBF" class="mr-1"
+            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab dark style="width: 28px; height: 28px" color="#339DBF" class="mr-1"
                 @click="$refs.ConsultaReferencia.open()" title="Buscar Referencia" >
                     <span class="white--text" style="font-size: 12px;"> <b>RC</b></span> <!-- Tamaño de texto más pequeño -->
             </v-btn>
@@ -177,7 +177,7 @@
 
 
             <!-- Botón para pantallas extra pequeñas (xsOnly) -->
-            <v-btn v-if="$vuetify.breakpoint.xsOnly" @click="onClear" fab dark title="Limpiar cache" x-small color="primary" >
+            <v-btn v-if="$vuetify.breakpoint.xsOnly" @click="onClear" fab dark title="Limpiar cache" style="width: 28px; height: 28px" color="primary" >
                 <v-icon size="16">mdi-broom</v-icon> <!-- Tamaño de icono más pequeño -->
             </v-btn>
 

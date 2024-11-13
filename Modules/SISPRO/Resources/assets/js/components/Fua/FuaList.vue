@@ -142,22 +142,25 @@
                                         v-on="on"
                                         :loading="synchronizing.includes(item.IdFua)"
                                     >
-                                        <v-icon color="primary">mdi-update</v-icon>
+                                        <v-icon color="primary" title="Actualizar">mdi-update</v-icon>
                                     </v-btn>
                                 </template>
                                 <v-list dense class="py-0">
-                                    <v-list-item @click="onSyncFua(item.IdFua, 'diagnosticos')">
-                                        <v-list-item-title>
-                                            Diágnosticos
-                                        </v-list-item-title>
-                                    </v-list-item>
                                     <v-list-item @click="onSyncFua(item.IdFua, 'farmacia')">
-                                        <v-list-item-title>
+                                        <v-list-item-title class="pink--text">
+                                            <v-icon small class="pink--text" left>mdi-pill</v-icon>
                                             Farmacia
                                         </v-list-item-title>
                                     </v-list-item>
+                                    <v-list-item @click="onSyncFua(item.IdFua, 'diagnosticos')">
+                                        <v-list-item-title class="purple--text">
+                                            <v-icon small class="purple--text" left>mdi-loupe</v-icon>
+                                            Diagnósticos
+                                        </v-list-item-title>
+                                    </v-list-item>
                                     <v-list-item @click="onSyncFua(item.IdFua, 'procedimientos')">
-                                        <v-list-item-title>
+                                        <v-list-item-title class="info--text">
+                                            <v-icon small class="info--text" left>mdi-hammer-screwdriver</v-icon>
                                             Procedimientos
                                         </v-list-item-title>
                                     </v-list-item>

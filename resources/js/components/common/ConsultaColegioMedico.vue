@@ -8,7 +8,7 @@
         <v-card >
             <v-card-title style="background: #D39806;">
                 <!-- <v-icon v-if="icon" left>{{ icon }}</v-icon> -->
-                
+
                 <span class="white--text">{{ title }}</span>
                 <v-spacer></v-spacer>
                 <v-btn @click="close()" icon class="white--text">
@@ -94,10 +94,10 @@
                                         <br>
 
                                         <span class="text-caption">
-                                            {{ item.detalle.consejo_regional }} 
+                                            {{ item.detalle.consejo_regional }}
                                         </span>
                                         <br>
-                                      
+
                                         <span>
                                             Condición: {{ item.detalle.condicion }}
                                         </span>
@@ -128,7 +128,6 @@
                                         disable-filtering
                                         disable-pagination
                                         hide-default-footer
-                                        mobile-breakpoint="0"
                                     >
                                         <template v-slot:[`item.actions`]="data" >
                                             <v-btn icon @click="selectEspecialidad(item, data.item)" title="Seleccionar especialidad">
@@ -180,7 +179,7 @@ export default {
             }),
 
             tiposConsulta: [
-                { text: 'Nro. Colegiatura', value: 'NroColegiatura' },
+                { text: 'N° Colegiatura', value: 'NroColegiatura' },
                 { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
             ],
 
@@ -191,7 +190,7 @@ export default {
                 { text: 'Tipo', value: 'tipo' },
                 { text: 'Codigo', value: 'codigo' },
                 { text: 'Fecha', value: 'fecha' },
-                { text: '', value: 'actions' },
+                { text: 'Acciones', value: 'actions' },
             ],
         }
     },
