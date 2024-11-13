@@ -1,5 +1,5 @@
 export default {
-    icon: "mdi-alpha-s-circle",
+    icon: "mdi-clipboard-text",
     clave: "HI",
     title: "HIS",
     items: [
@@ -8,7 +8,8 @@ export default {
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Registro",
-            to: { name: "sis.fua.registros" },
+            to: { name: "his.auditoria.registro" },
+
             clave: "Fuas",
         },
 

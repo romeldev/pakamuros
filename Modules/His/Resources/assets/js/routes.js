@@ -15,4 +15,9 @@ export default [
         name: "his.reportes.atenciones",
         component: require('@moduleHis/views/HisAtenciones.vue').default,
     },
+    { 
+        path: "/spa/his/Auditoria/index",
+        name: "his.auditoria.registro",
+        component: require('@moduleHis/views/Auditoria/registros.vue').default,
+    },
 ];
