@@ -227,7 +227,7 @@ class NotaIngreso extends ModelSIGH
         $request['FechaAnulacion'] = Carbon::now()->format('Y-m-d H:i:s');
         $request['IdUsuarioAnulacion'] = auth()->id();
         $movIngreso = $this->movimiento;
-        if ($movIngreso->idEstadoMovimiento == 0) throw new \Exception("El movimiento ya se encuentra anulado");
+        if ($movIngreso->idEstadoMovimiento == 0) throw new \Exception("El movimiento ingreso ya se encuentra anulado");
         if (!empty($this->MovOrigenNumero)) throw new \Exception("No se puede anular una nota de ingreso que tiene una salida asociada");
         $movIngreso->saveData($request);
         $detalles = collect($request['Detalles']);

@@ -70,7 +70,7 @@ class NotaSalida extends MovSalida
     public function anular($request)
     {
         if ($this->idEstadoMovimiento == 0) {
-            throw new \Exception("El movimiento ya se encuentra anulado");
+            throw new \Exception("El movimiento de salida ya se encuentra anulado");
         }
         $detalles = $request['Detalles'];
         $request['IdEstadoMovimiento'] = 0;
