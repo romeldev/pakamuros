@@ -111,7 +111,8 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function validateWithConcept($validator)
     {
-        if ($this->IdTipoConcepto == 4) {
+        $canDistriInv = \Modules\Common\Models\Parametro::findKey('FARMACIA.NIF_DISTRI_INVEN');
+        if ($this->IdTipoConcepto == 4 && $canDistriInv == '0') {
             $validator->errors()->add('IdTipoConcepto', 'Distribución solo se puede realizar en nota de salida');
         }
         $almacen = FarmAlmacen::find($this->IdAlmacenDestino);
