@@ -8,11 +8,9 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FarmAlmacen;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\MovIngreso;
-use Modules\Farmacia\Models\NotaIngreso;
 use Modules\Farmacia\Models\RelMod;
 use Modules\Farmacia\Models\TipoDocumento;
 
