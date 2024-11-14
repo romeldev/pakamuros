@@ -8,11 +8,9 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FarmAlmacen;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\MovIngreso;
-use Modules\Farmacia\Models\NotaIngreso;
 use Modules\Farmacia\Models\RelMod;
 use Modules\Farmacia\Models\TipoDocumento;
 
@@ -111,7 +109,8 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function validateWithConcept($validator)
     {
-        if ($this->IdTipoConcepto == 4) {
+        $canDistriInv = \Modules\Common\Models\Parametro::findKey('FARMACIA.NIF_DISTRI_INVEN');
+        if ($this->IdTipoConcepto == 4 && $canDistriInv == '0') {
             $validator->errors()->add('IdTipoConcepto', 'Distribución solo se puede realizar en nota de salida');
         }
         $almacen = FarmAlmacen::find($this->IdAlmacenDestino);

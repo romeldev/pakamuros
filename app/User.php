@@ -52,6 +52,11 @@ class User extends Authenticatable
         return $this->IdEmpleado;
     }
 
+    public function getApiTokenAuthorizationAttribute()
+    {
+        return "Bearer " . $this->api_token;
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->OrderBy('ApellidoPaterno')

@@ -12,7 +12,8 @@
                 <v-row dense>
                     <v-col cols="12">
                         <v-text-field v-model="form.IdCuenta" dense hide-details="auto" label="N° CUENTA" outlined
-                            append-icon="mdi-account" readonly :error-messages="form.errors.get('IdCuenta')"></v-text-field>
+                            append-icon="mdi-account" readonly
+                            :error-messages="form.errors.get('IdCuenta')"></v-text-field>
                     </v-col>
                     <v-col cols="12">
                         <v-autocomplete v-model="form.IdPuntoCarga" :items="puntosCarga" dense hide-details="auto"
@@ -20,8 +21,8 @@
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" v-if="grupos.length > 0">
-                        <v-autocomplete v-model="form.IdGrupoFile" :items="grupos" dense hide-details="auto" label="GRUPO"
-                            outlined :error-messages="form.errors.get('IdPuntoCarga')">
+                        <v-autocomplete v-model="form.IdGrupoFile" :items="grupos" dense hide-details="auto"
+                            label="GRUPO" outlined :error-messages="form.errors.get('IdPuntoCarga')">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12">
@@ -41,15 +42,15 @@
                         </fieldset>
                     </v-col>
                     <v-col cols="9">
-                        <v-file-input v-model="form.file" label="ARCHIVO" outlined dense show-size accept="application/pdf"
-                            @change="handleFileUpload($event)" hide-details="auto"
+                        <v-file-input v-model="form.file" label="ARCHIVO" outlined dense show-size
+                            accept="application/pdf" @change="handleFileUpload($event)" hide-details="auto"
                             :error-messages="form.errors.get('file')">
                         </v-file-input>
                     </v-col>
                     <v-col cols="12">
                         <v-text-field v-model="form.fileName" dense hide-details="auto" :readonly="!form.file"
-                            label="NOMBRE DE ARCHIVO QUE SE MOSTRARA" outlined :error-messages="form.errors.get('fileName')"
-                            @change="changeFileName($event)">
+                            label="NOMBRE DE ARCHIVO QUE SE MOSTRARA" outlined
+                            :error-messages="form.errors.get('fileName')" @change="changeFileName($event)">
                         </v-text-field>
                     </v-col>
                     <v-col cols="auto">
@@ -74,6 +75,7 @@ export default {
         showModal: false,
         api: "/common/atencion-file",
         meta: new Object(),
+        metaSrv: new Object(),
         form: new Form({
             IdCuenta: null,
             IdPuntoCarga: null,
@@ -102,6 +104,7 @@ export default {
             this.form.IdPuntoCarga = this.idPuntoCarga;
             this.showModal = true;
             this.getMeta();
+            // this.findServiciosByPtoCarga();
         },
         close() {
             this.form.reset();
@@ -171,6 +174,22 @@ export default {
                 this.meta = data;
             } catch (error) {
                 this.$toast2('error', error)
+            }
+        },
+        async findServiciosByPtoCarga() {
+            try {
+                let params = {
+                    service: 'findServiciosByPtoCarga',
+                    params: {
+                        IdPuntoCarga: this.idPuntoCarga
+                    }
+                }
+                let { data } = await this.$fetchCommon('/archivoclinico/common', params);
+                this.metaSrv = data;
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                // this.busy = false
             }
         }
     },
