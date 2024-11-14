@@ -4,22 +4,22 @@
             @click:crud="handleClickCrud($event)"
         />
 
-        <!--ResourceForm ref="ResourceForm"
+        <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
-        /-->
+        />
 
         <!--SeleccionarAtencion ref="SeleccionarAtencion" @selected="handelSelected($event)" /-->
     </div>
 </template>
 
 <script>
-//import ResourceForm from './FuaForm.vue'
-import ResourceList from './FuaList.vue'
+import ResourceForm from './HisForm.vue'
+import ResourceList from './HisList.vue'
 //import SeleccionarAtencion from './SeleccionarAtencion.vue'
 
 export default {
     components: {
-        //ResourceForm,
+        ResourceForm,
         ResourceList,
         //SeleccionarAtencion,
     },
@@ -30,11 +30,11 @@ export default {
 
     methods: {
         handleClickCrud({action, item}){
-            if(action=='create'){
+            /*if(action=='create'){
                 this.$refs.SeleccionarAtencion.open()
-            }else{
+            }else{*/
                 this.$refs.ResourceForm.open({action, item})
-            }
+            //}
         },
 
         handelSelected(data){

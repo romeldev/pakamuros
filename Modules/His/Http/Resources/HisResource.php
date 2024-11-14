@@ -25,6 +25,8 @@ class HisResource extends JsonResource
             'FechaIngreso'      => Carbon::parse($this->FechaIngreso->format('Y-m-d') . ' ' . $this->HoraIngreso),
             'FechaCrea'         => $this->FechaCrea,
             'UsuarioCrea'       => $this->UsuarioCrea->ApellidosNombres,
+            'Cuenta'            => $this->Atencion->Cuenta->IdCuentaAtencion,
+            'Servicio'          => $this->Servicio->Nombre,
         ];
     }
 }

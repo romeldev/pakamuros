@@ -59,6 +59,8 @@ class DetalleHisResource extends JsonResource
             'Detalles'      => $detalles,
             'Paciente'      => $this->ApellidosNombres,
             'FechaNacimiento'   => $this->FechaNacimiento,
+            'IdUps'         => $this->Servicio->Especialidad->IdUps,
+            
         ];
     }
 }

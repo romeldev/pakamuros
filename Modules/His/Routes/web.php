@@ -13,7 +13,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('his')->group(function() {
+/*Route::prefix('his')->group(function() {
     Route::get('/', 'HisController@index');
     Route::post('registrar', 'HisController@registrar');
     Route::get('config', 'HisController@hisearAtencion');
@@ -21,6 +21,22 @@ Route::prefix('his')->group(function() {
     Route::get('his-atencion', 'HisController@hisAtencion');
     Route::get('delete', 'HisController@delete');
     Route::get('atenciones', 'HisController@index');
+    Route::get('reporte/pdf', 'HisController@reporteHis');
+    Route::get('select-actividad', 'HisController@actividades');
+
+    Route::apiResource('/otra-actividad', 'OtraActividadController')->parameters([
+        'otra-actividad' => 'otraActividad'
+    ]);
+
+});*/
+Route::prefix('his')->group(function() {
+
+    Route::apiResource('/atenciones-his', 'HisController')->parameters([
+        'atenciones-his' => 'his'
+    ]);
+    Route::post('registrar', 'HisController@registrar');
+    Route::get('config', 'HisController@hisearAtencion');
+    Route::get('atencion', 'HisController@atencion');
     Route::get('reporte/pdf', 'HisController@reporteHis');
     Route::get('select-actividad', 'HisController@actividades');
 

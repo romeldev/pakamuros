@@ -3,18 +3,14 @@
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <v-btn icon color="error" @click="showTutoFarmacia()" class="ml-3">
-                <v-icon>mdi-youtube</v-icon>
-            </v-btn>
-
             <v-spacer></v-spacer>
-            <v-btn small color="primary" rounded class="ml-3"
+            <!--v-btn small color="primary" rounded class="ml-3"
                 @click="clickCrud()"
                 v-if="$canItem('Fuas', 'Agregar')"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
-            </v-btn>
+            </v-btn-->
         </v-card-title>
         <v-card-text class="px-0 py-0">
             <v-row class="px-3">
@@ -84,7 +80,7 @@
                 </v-col>
 
                 <!-- FormatoManual -->
-                <v-col cols="12" sm="6" md="2">
+                <!--v-col cols="12" sm="6" md="2">
                     <v-checkbox dense outlined
                         true-value="1"
                         false-value="0"
@@ -93,7 +89,7 @@
                         hide-details="auto"
                         @change="getData()"
                     ></v-checkbox>
-                </v-col>
+                </v-col-->
 
                 <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
                     <v-select dense outlined clearable
@@ -121,21 +117,21 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.FechaAtencion`]="{ item }" >
-                    {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
+                <template v-slot:[`item.FechaIngreso`]="{ item }" >
+                    {{ item.FechaIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
-                <template v-slot:[`item.FechaRegistro`]="{ item }" >
-                    {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
+                <template v-slot:[`item.FechaCrea`]="{ item }" >
+                    {{ item.FechaCrea | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
-                <template v-slot:[`item.Estado`]="{ item }" >
+                <!--template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small dark
                         :color="item.Estado.Color"
                     >{{item.Estado.Descripcion}}</v-chip>
-                </template>
+                </template-->
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-menu offset-y>
+                    <!--v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
@@ -162,7 +158,7 @@
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
-                    </v-menu>
+                    </v-menu-->
 
                     <v-menu offset-y v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
                         <template v-slot:activator="{ on, attrs }">
@@ -221,31 +217,29 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
-        <IframeVideo ref="IframeVideo" />
+
     </v-card>
 </template>
 
 <script>
-import IframeVideo from './IframeVideo.vue'
+
 
 export default {
     components: {
-        IframeVideo,
+
     },
 
     data() {
         return {
             icon: 'mdi-file-multiple-outline',
-            title: 'REGISTRO DE FUAS',
+            title: 'REGISTROS HIS',
             loading: false,
-            apiResource: '/sis/fuas',
+            apiResource: '/his/atenciones-his',
 
             form: new Form({
                 IdCuenta: null,
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
-                // BuscarPor: 'IdFua',
-                // BuscarTexto: '766106',
                 FechaInicio: null,
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 Estado: null,
@@ -255,18 +249,14 @@ export default {
             }),
 
             headers: [
-                { text: 'ID', value: 'IdFua' },
-                { text: 'Fecha', value: 'FechaAtencion' },
-                { text: 'Lote', value: 'Lote' },
-                { text: 'Correlativo', value: 'Correlativo' },
-                { text: 'Servicio', value: 'CodigoPrestacion' },
-                { text: 'Periodo', value: 'Periodo' },
-                { text: 'Mes', value: 'Mes' },
-                { text: 'Asegurado', value: 'Asegurado' },
-                { text: 'F.Creacion', value: 'FechaRegistro' },
-                { text: 'Digitador', value: 'Digitador' },
+                { text: 'ID', value: 'Id' },
+                { text: 'Fecha Atención', value: 'FechaIngreso' },
+                { text: 'Servicio', value: 'Servicio' },
+                { text: 'Asegurado', value: 'Paciente' },
+                { text: 'F.Creación', value: 'FechaCrea' },
+                { text: 'Digitador', value: 'UsuarioCrea' },
                 { text: 'Estado', value: 'Estado' },
-                { text: 'Cuenta', value: 'Cuentas' },
+                { text: 'Cuenta', value: 'Cuenta' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -315,13 +305,6 @@ export default {
     },
 
     methods: {
-        showTutoFarmacia() {
-            // const url = 'https://www.youtube.com/embed/QXridEKmQ8k?si=W3zbzrSp8wKwLj6N'
-            // const url = 'https://drive.google.com/file/d/1raqowscK4SmUAWBuYQrMdL2TSUQfgM9X/view'
-            const url = 'https://drive.google.com/file/d/1raqowscK4SmUAWBuYQrMdL2TSUQfgM9X/preview'
-
-            this.$refs.IframeVideo.open({ url: url, title: 'Actualizar despacho de farmacia'});
-        },
 
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', { action, item, index })
@@ -360,45 +343,6 @@ export default {
             }
         },
 
-        async onSyncFua(IdFua, Context) {
-            try {
-                this.synchronizing.push(IdFua)
-                const params = { Context }
-                const {data} = await this.form.get(`${this.apiResource}/${IdFua}/sync`, {params})
-
-
-                if(Context=='farmacia'){
-                    if(data.success) {
-                        this.$toast('success', 'Medicamentos sincronizados correctamente')
-                    } else {
-                        this.$toast('error', 'Error al sincronizar medicamentos')
-                    }
-                }
-
-                if(Context=='procedimientos'){
-                    if(data.success) {
-                        this.$toast('success', 'Procedimientos sincronizados correctamente')
-                    } else {
-                        this.$toast('error', 'Error al sincronizar procedimientos')
-                    }
-                }
-
-                if(Context=='diagnosticos'){
-                    if(data.success) {
-                        this.$toast('success', 'Diagnósticos sincronizados correctamente')
-                    } else {
-                        this.$toast('error', 'Error al sincronizar diagnósticos')
-                    }
-                }
-
-            } catch (error) {
-                console.log(error)
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-                this.synchronizing.splice(this.synchronizing.findIndex(x => x == IdFua), 1)
-            }
-        },
 
         generaReporte(item) {
             window.open(`/sis/fuas/${item.IdFua}/pdf`,'_blank');

@@ -1,15 +1,15 @@
 <template>
     <div>
-        <!--RegistrosFua class="ma-3" /-->
+        <RegistrosHis class="ma-3" />
     </div>
 </template>
 
 <script>
-//import RegistrosFua from '../../components/Auditoria/Index.vue'
+import RegistrosHis from '../../components/Auditoria/Index.vue'
 
 export default {
     components: {
-        //RegistrosFua
+        RegistrosHis
     }
 }
 </script>

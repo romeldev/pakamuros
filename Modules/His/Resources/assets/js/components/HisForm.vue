@@ -19,7 +19,7 @@
       <v-card-text class="pt-3" ref="form">        
         <v-row :loading="loading">
           <table style="width: 100%;margin: 10px;" border="1" v-if="item" >
-              <thead>
+              <thead style="background-color: #124A71; color: white;">
                 <tr class="head">
                     <td rowspan="2" class="text-center" style="width: 1000px;">
                       DIAGNÓSTICO MOTIVO DE CONSULTA Y/O ACTIVIDAD DE SALUD
@@ -103,15 +103,15 @@ export default {
     async open({ action = "create", item = null }) {
       this.dialog = true;
       this.action = action;
-      await this.getHisAtencion(item.IdAtencion);
+      await this.getHisAtencion(item.Id);
       
     },
 
-    async getHisAtencion(idAtencion){
+    async getHisAtencion(id){
       try {
         this.loading = true
-        const params = {IdAtencion: idAtencion}
-        const { data } = await this.form.get("/his/his-atencion", { params })
+        //const params = {IdAtencion: idAtencion}
+        const { data } = await this.form.get(`/his/atenciones-his/${id}`)
         this.item = data.data
         this.loading = true
       } catch (error) {
@@ -134,8 +134,8 @@ export default {
       try {
         this.saving = true
         this.form.clear()
-        const params = {Id: this.item.Id}
-        const { data } = await this.form.get("/his/delete", { params })
+        //const params = {Id: this.item.Id}
+        const { data } = await this.form.delete(`/his/atenciones-his/${this.item.Id}`)
         if(data.message){
           this.$toast("info", "Registro eliminado");
           this.$emit("submited", {

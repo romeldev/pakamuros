@@ -6,12 +6,7 @@
                 {{ title }}
 
                 <span class="ml-3">
-                    CUENTA: {{ form.IdCuentas }}
-                </span>
-
-                <span class="ml-3 orange--text" v-if="form.Manual">
-                    <v-icon color="orange">mdi-file-document-outline</v-icon>
-                    Formato manual
+                    CUENTA: {{ form.IdCuenta }}
                 </span>
 
                 <span class="error--text text-caption ml-3 font-weight-bold"
@@ -92,22 +87,7 @@
                             <v-tab>
                                 <v-icon left color="error" v-if="hasErrorDetalles('Diagnosticos')">mdi-alert-circle</v-icon>
                                 <v-icon left v-else>mdi-file-outline</v-icon>
-                                DIAGNÓSTICOS
-                            </v-tab>
-                            <v-tab>
-                                <v-icon left color="error" v-if="hasErrorDetalles('Medicamentos') || hasErrorDetalles('Insumos')">mdi-file-document-remove</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
-                                FARMACIA
-                            </v-tab>
-                            <v-tab>
-                                <v-icon left color="error" v-if="hasErrorDetalles('Procedimientos')">mdi-file-document-remove</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
-                                PROCEDIMIENTOS
-                            </v-tab>
-                            <v-tab>
-                                <v-icon left color="error" v-if="hasErrorDetalles('Smis')">mdi-file-document-remove</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
-                                PREVENTIVOS
+                                ACTIVIDADES
                             </v-tab>
                             <v-tab>
                                 <v-icon left color="error" v-if="errorObservacion">mdi-file-document-remove</v-icon>
@@ -118,24 +98,15 @@
 
                         <v-tabs-items v-model="tab">
                             <v-tab-item>
-                                <FuaCabecera ref="FuaCabecera"
+                                <HisCabecera ref="FuaCabecera"
                                     :form="form"
                                     :meta="meta"
                                     :readonly="readonly"
                                 />
                             </v-tab-item>
-                            <!-- <v-tab-item>
-                                <v-row class="ma-1">
-                                    <v-col cols="12">
-                                        <FuaServiciosPreventivos :form="form" />
-                                    </v-col>
-                                    <v-col cols="12">
-                                        <FuaVacunas :form="form" />
-                                    </v-col>
-                                </v-row>
-                            </v-tab-item> -->
+
                             <v-tab-item>
-                                <FuaDiagnosticos
+                                <HisActividades
                                     :items="form.Diagnosticos"
                                     :form="form"
                                     form-key="Diagnosticos"
@@ -143,41 +114,7 @@
                                 />
                             </v-tab-item>
                             <v-tab-item>
-                                <FuaMedicamentos
-                                    :items="form.Medicamentos"
-                                    :diagnosticos="form.Diagnosticos"
-                                    :form="form"
-                                    form-key="Medicamentos"
-                                    :readonly="readonly"
-                                />
-
-                                <FuaInsumos class="mt-3"
-                                    :items="form.Insumos"
-                                    :diagnosticos="form.Diagnosticos"
-                                    :form="form"
-                                    form-key="Insumos"
-                                    :readonly="readonly"
-                                />
-                            </v-tab-item>
-                            <v-tab-item>
-                                <FuaProcedimientos
-                                    :items="form.Procedimientos"
-                                    :diagnosticos="form.Diagnosticos"
-                                    :form="form"
-                                    form-key="Procedimientos"
-                                    :readonly="readonly"
-                                />
-                            </v-tab-item>
-                            <v-tab-item>
-                                <FuaSmis
-                                    :items="form.Smis"
-                                    :form="form"
-                                    form-key="Smis"
-                                    :readonly="readonly"
-                                />
-                            </v-tab-item>
-                            <v-tab-item>
-                                <FuaObservacion
+                                <HisObservacion
                                     :form="form"
                                     :readonly="readonly"
                                 />
@@ -234,49 +171,36 @@
             </v-card-actions>
         </v-card>
 
-        <FuaObservaciones
+        <!--FuaObservaciones
             ref="FuaObservaciones"
             :items="form.Observaciones"
             :IdFua="form.IdFua"
-        />
+        /-->
     </v-dialog>
 </template>
 
 <script>
-import FuaCabecera from './FuaCabecera.vue'
-import FuaDiagnosticos from './FuaDiagnosticos.vue'
-import FuaMedicamentos from './FuaMedicamentos.vue'
-import FuaProcedimientos from './FuaProcedimientos.vue'
-import FuaInsumos from './FuaInsumos.vue'
-import FuaVacunas from './FuaVacunas.vue'
-import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
-import FuaSmis from './FuaSmis.vue'
-import FuaObservaciones from './FuaObservaciones.vue'
-import FuaObservacion from './FuaObservacion.vue'
+import HisCabecera from './HisCabecera.vue'
+import HisObservacion from './HisObservacion.vue'
+import HisActividades from './HisActividades.vue'
 
 export default {
     components: {
-        FuaCabecera,
-        FuaDiagnosticos,
-        FuaMedicamentos,
-        FuaInsumos,
-        FuaProcedimientos,
-        FuaVacunas,
-        FuaServiciosPreventivos,
-        FuaSmis,
-        FuaObservaciones,
-        FuaObservacion,
+        HisCabecera,
+        HisActividades,
+        //FuaObservaciones,
+        HisObservacion,
     },
 
     data() {
         return {
             tab: 0,
             icon: 'mdi-table',
-            title: 'FUA',
+            title: 'HIS',
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/sis/fuas',
+            apiResource: '/his/atenciones-his',
 
             filtro: new Form({
                 TipoTerapia: null,
@@ -284,7 +208,7 @@ export default {
             }),
 
             form: new Form({
-                IdFua: null,
+                Id: null,
                 IdEstado: null,
                 FuaDisa: null,
                 Lote: null,
@@ -496,6 +420,8 @@ export default {
         },
 
         async open({action, item, payload}){
+            console.log('item::'+JSON.stringify(item));
+            
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -508,7 +434,7 @@ export default {
                 // console.error('manejar solo la primera atencion', item.IdAtenciones)
                 await this.buildItem(item.IdAtenciones, payload?.IdResponsableFinal)
             }else {
-                await this.getItem(item.IdFua)
+                await this.getItem(item.Id)
             }
 
             this.getCodigosPrestacionalesPorAtencion()
@@ -558,12 +484,14 @@ export default {
             }
         },
 
-        async getItem(IdFua) {
+        async getItem(IdHis) {
             try {
                 this.loading = true
-                const {data} = await axios.get(`${this.apiResource}/${IdFua}`)
-                this.fillItem(data.data)
-
+                const {data} = await axios.get(`${this.apiResource}/${IdHis}`)
+                //this.fillItem(data.data)
+                this.form.fill(data)
+                console.log('data:::'+JSON.stringify(data.data));
+                
 
 
             } catch (error) {

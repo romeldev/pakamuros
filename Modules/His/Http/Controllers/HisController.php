@@ -25,8 +25,8 @@ class HisController extends Controller
     public function index(Request $request)
     {   
         $request->validate([
-            'IdMedico' => 'required',
-            'IdServicio' => 'required'
+            //'IdMedico' => 'required',
+            //'IdServicio' => 'required'
         ]);
 
         $IdServicio = $request->IdServicio;
@@ -35,15 +35,44 @@ class HisController extends Controller
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
 
-        $his = HisAtencion::with([/*'Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroDocumento',*/
-                                    'usuarioCrea'
-                                    ])
-                                ->where('IdServicio', $IdServicio)
-                                ->where('IdMedico', $IdMedico)
+        $his = HisAtencion::with(['usuarioCrea'])
+                                ->when($request->IdServicio, function($q, $value){
+                                    $q->where('IdServicio', $value);
+                                })
+                                ->when($request->IdMedico, function($q, $value){
+                                    $q->where('IdMedico', $value);
+                                })
                                 ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
                                 ->paginate($request->itemsPerPage);
 
         return HisResource::collection($his);
+    }
+
+    public function store(Request $request)
+    {   
+        DB::beginTransaction();
+        try {
+            $data = (new HisAtencion())->saveData($request);
+            DB::commit();
+            //return new OtraActividadResource($data);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e,500);
+        }
+        
+    }
+
+    public function update(Request $request ,HisAtencion $his)
+    {
+        DB::beginTransaction();
+        try {
+            $data = $his->saveData($request);
+            DB::commit();
+            //return new OtraActividadResource($data);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e,500);
+        }
     }
 
 
@@ -56,7 +85,7 @@ class HisController extends Controller
                 return ['message' => false];
             }
             foreach ($data as $data) {
-                (new HisAtencion())->saveHis($data);
+                (new HisAtencion())->saveHis($data, true);
             }
             DB::commit();
             return ['message' => True];
@@ -158,10 +187,9 @@ class HisController extends Controller
         return new AtencionHisResource($atencion);
     }
 
-    public function hisAtencion(Request $request){
+    public function show(HisAtencion $his){
 
-        $his = HisAtencion::where('IdAtencion', $request->IdAtencion)
-            ->with([
+            $his->load([
                 'DistritoProcedencia.Provincia.Departamento',
                 'Etnia',
                 'Diagnosticos',
@@ -177,11 +205,10 @@ class HisController extends Controller
         return new DetalleHisResource($his);
     }
 
-    public function delete(Request $request){
+    public function destroy(HisAtencion $his){
 
         DB::beginTransaction();
         try{
-            $his = HisAtencion::find($request->Id);
             if (!$this->validaAcceso($his->IdMedico)) {
                 return ['message' => false];
             }
