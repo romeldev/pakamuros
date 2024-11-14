@@ -63,7 +63,7 @@
                                 </td>
                             </tr>
                         </v-card-text> -->
-                        
+
                         <!-- <template v-slot:default>
                             <v-row>
                               <v-col cols="12" sm="6">
@@ -101,50 +101,92 @@
                               </v-col>
                             </v-row>
                           </template> -->
-                <v-card-text class="pl-0" >
-          
-                          <v-expansion-panels>
-                            <v-expansion-panel>
-                                <v-expansion-panel-header>
-                                    <v-row class="pt-1">
-                                    
-                                        <v-col cols="12" sm="9">
-                                            servicios
-                                        </v-col>
-                            
-                                    </v-row>
-                                </v-expansion-panel-header>
-                                <v-expansion-panel-content>
-                                    <table class="table table-sm" style="font-size: .68rem">
+                        <v-card-text class="pl-0">
+                            <v-row>
+                                <v-col cols="12" sm="4"> <!-- Primer desplegable en una columna de 4/12 -->
+                                    <v-expansion-panels>
+                                        <v-expansion-panel>
+                                            <v-expansion-panel-header>
+                                                <v-row class="pt-1">
+                                                    <v-col cols="12">
+                                                        <strong> SERVICIOS</strong>
+                                                    </v-col>
+                                                </v-row>
+                                            </v-expansion-panel-header>
+                                            <v-expansion-panel-content>
+                                                <table class="table table-sm" style="font-size: .68rem">
+                                                    <tbody>
+                                                        <tr v-for="(entry, index) in apiAtencionData" :key="entry.id"
+                                                            class="custom-list-item">
+                                                            <td>
+                                                                <div class="d-flex align-center">
+                                                                    <v-icon small class="mr-1">mdi-circle</v-icon>
+                                                                    <span>{{ entry.servicios }}</span>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </v-expansion-panel-content>
+                                        </v-expansion-panel>
+                                    </v-expansion-panels>
+                                </v-col>
 
-                                        <!-- <tbody v-for="receta in evolucion.RecetasFarm"> -->
-                                        <tbody>
-                                            <div>
-                                                <tr>
-                                                    <td colspan="7" class="text-center"
-                                                        style="border: none;">
-                                                        <em>ANAMNESIS</em>
-                                                    </td>
-                                                </tr>
-                                                <tr class="text-center" style="background-color: #f1f1f1">
-                                                    <th>MOTIVO CONSULTA</th>
-                                                    <th>RELATO</th>
-                                                    <th>TIEMPO ENFERMEDAD</th>
-                                                </tr>
-                                                <tr style="font-size: .83rem">
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                </tr>
-                                            </div>
+                                <!-- Segundo desplegable -->
+                                <v-col cols="12" sm="4"> <!-- Primer desplegable en una columna de 4/12 -->
+                                    <v-expansion-panels>
+                                        <v-expansion-panel>
+                                            <v-expansion-panel-header>
+                                                <v-row class="pt-1">
+                                                    <v-col cols="12">
+                                                        <strong> DIAGNOSTICOS</strong>
+                                                    </v-col>
+                                                </v-row>
+                                            </v-expansion-panel-header>
+                                            <v-expansion-panel-content>
+                                                <table class="table table-sm" style="font-size: .68rem">
+                                                    <tbody>
+                                                        <tr v-for="(entry, index) in apiAtencionData" :key="entry.id"
+                                                            class="custom-list-item">
+                                                            <td>
+                                                                <div class="d-flex align-center">
+                                                                    <v-icon small class="mr-1">mdi-circle</v-icon>
+                                                                    <!-- <span>{{ entry.servicios }}</span> -->
+                                                            <td v-for="diagnostico in entry.diagnosticos"
+                                                                :key="diagnostico.id">
+                                                                {{ diagnostico.ciex_nombre }}
+                                                            </td>
+                                                            </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </v-expansion-panel-content>
+                                        </v-expansion-panel>
+                                    </v-expansion-panels>
+                                </v-col>
 
-                                        </tbody>
-                                    </table>
-                                </v-expansion-panel-content>
-                           
-                            </v-expansion-panel>
-                        </v-expansion-panels>
-            </v-card-text>
+                                <!-- Tercer desplegable -->
+                                <v-col cols="12" sm="4">
+                                    <v-expansion-panels>
+                                        <v-expansion-panel>
+                                            <v-expansion-panel-header>
+                                                <v-row class="pt-1">
+                                                    <v-col cols="12">
+                                                        servicios 3
+                                                    </v-col>
+                                                </v-row>
+                                            </v-expansion-panel-header>
+                                            <v-expansion-panel-content>
+                                                <table class="table table-sm" style="font-size: .68rem">
+                                                    <!-- Contenido similar al anterior -->
+                                                </table>
+                                            </v-expansion-panel-content>
+                                        </v-expansion-panel>
+                                    </v-expansion-panels>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
                     </v-tab-item>
 
                     <!-- Contenido Tab 2: Atención -->
@@ -406,12 +448,14 @@ export default {
             tab: 0, // Inicia en la primera pestaña
             documento_paciente: null,
             documento_medico: null,
+            tiempoAtencion: null,
             apiData: null,
             apiAtencionData: null,
             token: '',
             idsolicitud: '',
             dynamicTabContent: "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>", // Valor inicial
             controlgenerarAtencion: 0,
+            timeoutId: null, // Aquí se define timeoutId en data
 
             headers: [
                 { text: '', value: 'actions', width: 60, align: 'center' },
@@ -449,48 +493,29 @@ export default {
     mounted() {
     },
     methods: {
-        // async fetchData() {
-        //     try {
-        //         const response = await fetch("https://dcenter.pakamuros.pe/api/interop/solicitudes", {
-        //             method: "POST",
-        //             headers: {
-        //                 "Content-Type": "application/json",
-        //                 "Authorization": `Bearer ${this.token}`, // Incluye el Bearer token
-        //             },
-        //             body: JSON.stringify({
-        //                 tipo_id: 1,
-        //                 pac_tipo_documento_id: 1,
-        //                 pac_numero_documento: "27661301",
-        //                 sol_tipo_documento_id: 1,
-        //                 sol_numero_documento: "72918104",
-        //                 sol_ipress_codigo: "00007686",
-        //                 sol_upss_codigo: "222500",
-        //                 sol_tiempo: 10,
-        //             })
-        //         });
+        open(NroDocumentoPaciente, NroDocumentoMedico, tiempoAtencion) {
 
-        //         if (!response.ok) {
-        //             throw new Error("Error en la solicitud");
-        //         }
-        //         const data = await response.json();
-        //         this.apiData = data.data; // Guarda la respuesta en apiData
-        //     } catch (error) {
-        //         console.error("Hubo un problema con la solicitud:", error);
-
-        //     }
-        // },
-
-        open(NroDocumentoPaciente, NroDocumentoMedico) {
-
-            console.log(NroDocumentoPaciente, NroDocumentoMedico)
+            console.log(NroDocumentoPaciente, NroDocumentoMedico, tiempoAtencion)
             this.documento_paciente = NroDocumentoPaciente
             this.documento_medico = NroDocumentoMedico
+            this.tiempoAtencion = tiempoAtencion
             this.dialog = true
             this.getData()
+
         },
 
         close() {
             this.dialog = false
+
+        // Limpiar el temporizador al cerrar el modal
+        if (this.timeoutId) {
+            clearTimeout(this.timeoutId);
+            this.timeoutId = null;
+        }
+        this.dynamicTabContent="ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>"
+
+        // Mostrar mensaje cuando se cierre el modal
+   
         },
         async getData() {
             try {
@@ -523,6 +548,7 @@ export default {
                     token: valor,
                     pac_numero_documento: this.documento_paciente,
                     sol_numero_documento: this.documento_medico.trim(),
+                    tiempoAtencion: this.tiempoAtencion,
                 });
                 const data = response.data;
                 this.apiData = data.data;
@@ -531,6 +557,25 @@ export default {
                 this.idsolicitud = data.data.id
                 if (this.apiData) {
                     this.dynamicTabContent = `ID: ${this.apiData.id} <br>FECHA CREACION:  ${this.apiData.created_at} <br>TIEMPO REESTANTE:  ${this.apiData.expires_at}`;
+                    // this.timeoutId = setTimeout(() => {
+                    //     this.close();
+                    // }, 30000);
+                    // Calcular el tiempo restante en milisegundos
+                    const expiresAt = new Date(this.apiData.expires_at).getTime();
+                    const currentTime = new Date().getTime();
+                    const timeRemaining = expiresAt - currentTime;
+
+                    // Establecer el temporizador con el tiempo restante
+                    if (timeRemaining > 0) {
+                        this.timeoutId = setTimeout(() => {
+                            this.close();
+                            this.$toast('error', 'El tiempo ha expirado y el modal se ha cerrado automáticamente');
+
+                        }, timeRemaining);
+                    } else {
+                        // Cerrar inmediatamente si el tiempo ya expiró
+                        this.close();
+                    }
                 }
                 console.log('response', data); // Muestra el contenido de la respuesta en la consola
 

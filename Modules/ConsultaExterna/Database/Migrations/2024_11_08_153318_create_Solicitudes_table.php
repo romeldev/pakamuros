@@ -15,13 +15,17 @@ class CreateSolicitudesTable extends Migration
     {
         Schema::create('Solicitudes', function (Blueprint $table) {
             $table->increments('Id');
-            $table->unsignedBigInteger('IdAtencion');
-            $table->integer('IdEmpleado');
-            $table->integer('Estado')->nullable();
+            $table->unsignedBigInteger('IdAtencion')->nullable();
+            $table->integer('IdEmpleado')->nullable();
+            $table->string('documentoEmpleado',20)->nullable();
+            $table->integer('IdPaciente')->nullable();
+            $table->string('documentoPaciente',20)->nullable();
+            $table->datetime('FechaInicio')->nullable();
             $table->datetime('FechaTermino')->nullable();
-
-           
-
+            $table->string('IdSolicitud', 100)->nullable();
+            $table->integer('IdCita')->nullable();
+            $table->integer('IdProgramacion')->nullable();
+            $table->boolean('Estado')->default(1);
             $table->index('IdAtencion');
         });
     }

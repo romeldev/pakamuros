@@ -110917,6 +110917,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // Inicia en la primera pestaña
       documento_paciente: null,
       documento_medico: null,
+      tiempoAtencion: null,
       apiData: null,
       apiAtencionData: null,
       token: '',
@@ -110924,6 +110925,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       dynamicTabContent: "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>",
       // Valor inicial
       controlgenerarAtencion: 0,
+      timeoutId: null,
+      // Aquí se define timeoutId en data
+
       headers: [{
         text: '',
         value: 'actions',
@@ -110991,43 +110995,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   }),
   mounted: function mounted() {},
   methods: {
-    // async fetchData() {
-    //     try {
-    //         const response = await fetch("https://dcenter.pakamuros.pe/api/interop/solicitudes", {
-    //             method: "POST",
-    //             headers: {
-    //                 "Content-Type": "application/json",
-    //                 "Authorization": `Bearer ${this.token}`, // Incluye el Bearer token
-    //             },
-    //             body: JSON.stringify({
-    //                 tipo_id: 1,
-    //                 pac_tipo_documento_id: 1,
-    //                 pac_numero_documento: "27661301",
-    //                 sol_tipo_documento_id: 1,
-    //                 sol_numero_documento: "72918104",
-    //                 sol_ipress_codigo: "00007686",
-    //                 sol_upss_codigo: "222500",
-    //                 sol_tiempo: 10,
-    //             })
-    //         });
-    //         if (!response.ok) {
-    //             throw new Error("Error en la solicitud");
-    //         }
-    //         const data = await response.json();
-    //         this.apiData = data.data; // Guarda la respuesta en apiData
-    //     } catch (error) {
-    //         console.error("Hubo un problema con la solicitud:", error);
-    //     }
-    // },
-    open: function open(NroDocumentoPaciente, NroDocumentoMedico) {
-      console.log(NroDocumentoPaciente, NroDocumentoMedico);
+    open: function open(NroDocumentoPaciente, NroDocumentoMedico, tiempoAtencion) {
+      console.log(NroDocumentoPaciente, NroDocumentoMedico, tiempoAtencion);
       this.documento_paciente = NroDocumentoPaciente;
       this.documento_medico = NroDocumentoMedico;
+      this.tiempoAtencion = tiempoAtencion;
       this.dialog = true;
       this.getData();
     },
     close: function close() {
       this.dialog = false;
+
+      // Limpiar el temporizador al cerrar el modal
+      if (this.timeoutId) {
+        clearTimeout(this.timeoutId);
+        this.timeoutId = null;
+      }
+      this.dynamicTabContent = "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>";
+
+      // Mostrar mensaje cuando se cierre el modal
     },
     getData: function getData() {
       var _this = this;
@@ -111080,7 +111066,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     generarSolicitud: function generarSolicitud(valor) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var response, data;
+        var response, data, expiresAt, currentTime, timeRemaining;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
@@ -111090,7 +111076,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return axios.post('/externa/datos-solicitud', {
                 token: valor,
                 pac_numero_documento: _this2.documento_paciente,
-                sol_numero_documento: _this2.documento_medico.trim()
+                sol_numero_documento: _this2.documento_medico.trim(),
+                tiempoAtencion: _this2.tiempoAtencion
               });
             case 4:
               response = _context2.sent;
@@ -111101,6 +111088,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this2.idsolicitud = data.data.id;
               if (_this2.apiData) {
                 _this2.dynamicTabContent = "ID: ".concat(_this2.apiData.id, " <br>FECHA CREACION:  ").concat(_this2.apiData.created_at, " <br>TIEMPO REESTANTE:  ").concat(_this2.apiData.expires_at);
+                // this.timeoutId = setTimeout(() => {
+                //     this.close();
+                // }, 30000);
+                // Calcular el tiempo restante en milisegundos
+                expiresAt = new Date(_this2.apiData.expires_at).getTime();
+                currentTime = new Date().getTime();
+                timeRemaining = expiresAt - currentTime; // Establecer el temporizador con el tiempo restante
+                if (timeRemaining > 0) {
+                  _this2.timeoutId = setTimeout(function () {
+                    _this2.close();
+                    _this2.$toast('error', 'El tiempo ha expirado y el modal se ha cerrado automáticamente');
+                  }, timeRemaining);
+                } else {
+                  // Cerrar inmediatamente si el tiempo ya expiró
+                  _this2.close();
+                }
               }
               console.log('response', data); // Muestra el contenido de la respuesta en la consola
               _context2.next = 18;
@@ -262323,36 +262326,83 @@ var render = function render() {
     }
   }, [_c("v-tab-item", [_c("v-card-text", {
     staticClass: "pl-0"
+  }, [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "4"
+    }
   }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
     staticClass: "pt-1"
   }, [_c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "9"
+      cols: "12"
     }
-  }, [_vm._v("\n                                        servicios\n                                    ")])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+  }, [_c("strong", [_vm._v(" SERVICIOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
     staticClass: "table table-sm",
     staticStyle: {
       "font-size": ".68rem"
     }
-  }, [_c("tbody", [_c("div", [_c("tr", [_c("td", {
-    staticClass: "text-center",
-    staticStyle: {
-      border: "none"
-    },
+  }, [_c("tbody", _vm._l(_vm.apiAtencionData, function (entry, index) {
+    return _c("tr", {
+      key: entry.id,
+      staticClass: "custom-list-item"
+    }, [_c("td", [_c("div", {
+      staticClass: "d-flex align-center"
+    }, [_c("v-icon", {
+      staticClass: "mr-1",
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-circle")]), _vm._v(" "), _c("span", [_vm._v(_vm._s(entry.servicios))])], 1)])]);
+  }), 0)])])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      colspan: "7"
+      cols: "12",
+      sm: "4"
     }
-  }, [_c("em", [_vm._v("ANAMNESIS")])])]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center",
+  }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
+    staticClass: "pt-1"
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("strong", [_vm._v(" DIAGNOSTICOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+    staticClass: "table table-sm",
     staticStyle: {
-      "background-color": "#f1f1f1"
+      "font-size": ".68rem"
     }
-  }, [_c("th", [_vm._v("MOTIVO CONSULTA")]), _vm._v(" "), _c("th", [_vm._v("RELATO")]), _vm._v(" "), _c("th", [_vm._v("TIEMPO ENFERMEDAD")])]), _vm._v(" "), _c("tr", {
+  }, [_c("tbody", _vm._l(_vm.apiAtencionData, function (entry, index) {
+    return _c("tr", {
+      key: entry.id,
+      staticClass: "custom-list-item"
+    }, [_c("td", [_c("div", {
+      staticClass: "d-flex align-center"
+    }, [_c("v-icon", {
+      staticClass: "mr-1",
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-circle")]), _vm._v(" "), _vm._l(entry.diagnosticos, function (diagnostico) {
+      return _c("td", {
+        key: diagnostico.id
+      }, [_vm._v("\n                                                            " + _vm._s(diagnostico.ciex_nombre) + "\n                                                        ")]);
+    })], 2)])]);
+  }), 0)])])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "4"
+    }
+  }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
+    staticClass: "pt-1"
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_vm._v("\n                                                    servicios 3\n                                                ")])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+    staticClass: "table table-sm",
     staticStyle: {
-      "font-size": ".83rem"
+      "font-size": ".68rem"
     }
-  }, [_c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")])])])])])], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
+  })])], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
     staticClass: "pl-0"
   }, [_c("v-timeline", {
     attrs: {
@@ -264524,7 +264574,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.$refs.Visor.open(_vm.paciente.NroDocumento, _vm.atencion.dniMedico);
+        return _vm.$refs.Visor.open(_vm.paciente.NroDocumento, _vm.atencion.dniMedico, _vm.atencion.tiempoAtencion);
       }
     }
   }, [_c("v-icon", {

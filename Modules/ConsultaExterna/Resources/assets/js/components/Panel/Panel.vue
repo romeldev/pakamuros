@@ -34,7 +34,7 @@
                     <v-spacer></v-spacer>
 
                     <Visor ref="Visor" />
-                    <v-btn class="mr-2" rounded small @click="$refs.Visor.open(paciente.NroDocumento, atencion.dniMedico)" depressed>
+                    <v-btn class="mr-2" rounded small @click="$refs.Visor.open(paciente.NroDocumento, atencion.dniMedico,atencion.tiempoAtencion)" depressed>
                         <v-icon left>mdi-eye</v-icon>
                         Visor
                     </v-btn>

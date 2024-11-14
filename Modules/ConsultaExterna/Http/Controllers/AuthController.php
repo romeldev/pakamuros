@@ -81,7 +81,9 @@ class AuthController extends Controller
                 'sol_numero_documento' => $request->sol_numero_documento,
                 'sol_ipress_codigo' => '00007686',
                 'sol_upss_codigo' => '222500',
-                'sol_tiempo' => '10'
+                // 'sol_tiempo' => $request->tiempoAtencion,
+                'sol_tiempo' => '1'
+                
             ]),
         ]);
     
@@ -103,6 +105,19 @@ class AuthController extends Controller
 
         // Verifica si la solicitud fue exitosa
         if ($httpCode == 201) {
+
+
+            DB::table('Solicitudes')->insert([
+                'IdSolicitud' => $data['data']['id'],
+                'Estado' => '1',
+                'FechaInicio' => $data['data']['created_at'],
+                'FechaTermino' => $data['data']['expires_at'],
+                'documentoPaciente' => $request->pac_numero_documento,
+                'documentoEmpleado' => $request->sol_numero_documento,
+            ]);
+            
+
+
             return response()->json([
                 'message' => 'Solicitud generada',
                 'data' => $data['data'] ?? null // Ajusta según la estructura de la respuesta

@@ -102,6 +102,7 @@ class AtencionShowResource extends JsonResource
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
             //agrego
             'dniMedico' => needle($this->medicoIngreso->empleado)->DNI,
+            'tiempoAtencion' => needle($this->cita->programacion)->TiempoPromedioAtencion,
             
             'Gravedad' => $this->gravedad->Descripcion,
             'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,

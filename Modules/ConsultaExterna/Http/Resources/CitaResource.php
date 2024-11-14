@@ -38,6 +38,9 @@ class CitaResource extends JsonResource
 
             'NroHistoria' => $this->Paciente->NroHistoria,
             'ApellidosNombres' => $this->Paciente->ApellidosNombres,
+
+            //relaciones
+            'tiempoAtencion'=> $this->programacionMedica->TiempoPromedioAtencion
         ];
     }
 }
