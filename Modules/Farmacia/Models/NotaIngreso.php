@@ -228,7 +228,7 @@ class NotaIngreso extends ModelSIGH
         $request['IdUsuarioAnulacion'] = auth()->id();
         $movIngreso = $this->movimiento;
         if ($movIngreso->idEstadoMovimiento == 0) throw new \Exception("El movimiento ingreso ya se encuentra anulado");
-        if (!empty($this->MovOrigenNumero)) throw new \Exception("No se puede anular una nota de ingreso que tiene una salida asociada");
+        if (!empty($this->MovOrigenNumero)) throw new \Exception("Los ingresos generados automaticamente se anulan desde su salida");
         $movIngreso->saveData($request);
         $detalles = collect($request['Detalles']);
         $params = $request['Parametros'];
