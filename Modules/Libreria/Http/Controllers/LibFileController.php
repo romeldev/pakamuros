@@ -20,8 +20,6 @@ class LibFileController extends Controller
 
     public function store(LibFileRequest $request)
     {
-        ini_set('post_max_size', '-1');
-        ini_set('upload_max_filesize', '-1');
         $record = (new LibFile())->saveData($request->all());
         auditSIGH($record, 'A');
 
@@ -30,8 +28,6 @@ class LibFileController extends Controller
 
     public function update(LibFileRequest $request, LibFile $libFile)
     {
-        ini_set('post_max_size', '-1');
-        ini_set('upload_max_filesize', '-1');
         $libFile->saveData($request->all());
         auditSIGH($libFile, 'M');
         return response()->json(new LibFileResource($libFile));
@@ -39,8 +35,6 @@ class LibFileController extends Controller
 
     public function show(LibFile $libFile, Request $request)
     {
-        ini_set('post_max_size', '-1');
-        ini_set('upload_max_filesize', '-1');
         $user = auth()->user();
         $fullname = $user->FullName;
         $path = $libFile->getFile($fullname);
