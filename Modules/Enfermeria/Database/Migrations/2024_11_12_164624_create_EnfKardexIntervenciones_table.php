@@ -17,7 +17,7 @@ class CreateEnfKardexIntervencionesTable extends Migration
             $table->id('IdIntervencion');
             $table->foreignId('IdKardex')->references('IdKardex')->on('EnfKardex');
             $table->foreignId('IdTipo')->references('IdTipoIntervencion')->on('EnfKardexTiposIntervenciones');
-            $table->unsignedBigInteger('IdServicio');
+            $table->unsignedBigInteger('IdProducto');
             $table->unsignedBigInteger('IdFrecuencia');
             $table->string('FrecuenciaPersonalizada')->nullable();
             $table->longText('Resultado')->nullable();

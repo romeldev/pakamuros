@@ -12,26 +12,16 @@
             <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12">
-                        <v-text-field dense outlined label="Interconsulta Solicitada" v-model="form.EspecialidadSolicitada"
-                            hide-details="auto" :error="form.errors.has('IdInterconsulta')"
-                            :error-messages="form.errors.get('IdInterconsulta')" :readonly="!isNull(form.IdInterconsulta)">
-                            <template #append>
-                                <v-btn v-if="isNull(form.IdInterconsulta)" icon color="primary"
-                                    @click="$refs.recetas.open(atencion.IdAtencion)" :disabled="form.busy">
-                                    <v-icon>mdi-magnify</v-icon>
-                                </v-btn>
-                                <v-btn v-else icon color="error" :disabled="form.busy" @click="clearInterconsulta()">
-                                    <v-icon>mdi-close</v-icon>
-                                </v-btn>
-                            </template>
-                        </v-text-field>
-                        <InterconsultasModal ref="recetas" @click:item="handleInterconsulta" />
-                    </v-col>
-                    <v-col cols="12">
-                        <v-autocomplete dense outlined label="Turno" :items="meta.turnos" v-model="form.IdTurno"
-                            hide-details="auto" :error="form.errors.has('IdTurno')"
-                            :error-messages="form.errors.get('IdTurno')" :readonly="form.busy">
+                        <v-autocomplete dense :items="meta.tipos" v-model="form.IdTipo" hide-details="auto"
+                            :error-messages="errors.get(`IdTipo`)" @change="changeTipo()" :readonly="busy">
                         </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" v-if="form.IdTipo == 8">
+                        <VSelectServicio v-model="form.Producto" ref="prodRef"
+                            :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top
+                            :readonly="busy || !isNull(form.IdProducto)" @click:item="handleProduct($event)"
+                            @click:clear="clearProduct()" :search="isNull(form.IdProducto)"
+                            :errors="errors.get(`IdProducto`)" />
                     </v-col>
                     <v-col cols="12">
                         <v-autocomplete dense outlined label="Estado" :items="meta.estados" v-model="form.IdEstado"
@@ -70,14 +60,14 @@ export default {
         apiUrl: '/enfermeria/kardex/seguimiento/interconsulta/ejecutada',
         meta: {},
         form: new Form({
-            IdInterconsultaEjecutada: null,
-            IdSeguimiento: null,
-            IdInterconsulta: null,
-            EspecialidadSolicitada: null,
-            IdTurno: null,
-            IdEstado: 1,
-            FechaHoraRegistro: null,
-            FechaHoraEjecucion: moment().format('YYYY-MM-DDTHH:mm'),
+            IdIntervencion: null,
+            IdKardex: null,
+            IdTipo: null,
+            IdProducto: null,
+            IdFrecuencia: null,
+            FrecuenciaPersonalizada: null,
+            IdEmpleado: null,
+            Observaciones: null,
         }),
     }),
     computed: {
@@ -98,9 +88,12 @@ export default {
         open(action = "create", data) {
             this.action = action;
             this.dialog = true;
-            this.form.fillMatch(data);
-            if (this.isNull(this.form.IdTurno)) {
-                this.currentTurno();
+            if (data) {
+                this.form.fillMatch(data);
+            } else {
+                let params = this.$route.params;
+                this.form.IdKardex = params.id;
+                this.form.IdTipoFinanciamiento = this.atencion.IdTipoFinanciamiento;
             }
         },
         close() {
@@ -136,24 +129,26 @@ export default {
         },
         async fetchMeta() {
             try {
-                let { data } = await this.$fetchCommon('/enfermeria/common', 'metaKardexProcedimientoEjecucion');
+                let { data } = await this.$fetchCommon('/enfermeria/common', 'metaKardexIntervenciones');
                 this.meta = data;
             } catch (error) {
                 this.$toast2("error", error);
             }
         },
-        currentTurno() {
-            let time = moment().format('HH:mm');
-            let turno = this.meta.turnos.find(t => t.inicio <= time && t.fin >= time);
-            this.form.IdTurno = turno?.value || 3;
+        changeFrecuencia() {
+            this.form.FrecuenciaPersonalizada = null;
         },
-        async handleInterconsulta(item) {
-            this.form.IdInterconsulta = item.IdInterconsulta;
-            this.form.EspecialidadSolicitada = item.EspecialidadSolicitada;
+        changeTipo() {
+            this.form.IdProducto = null;
+            this.form.Producto = null;
         },
-        clearInterconsulta() {
-            this.form.IdInterconsulta = null;
-            this.form.EspecialidadSolicitada = null;
+        handleProduct(item) {
+            this.form.IdProducto = item.IdProducto;
+            this.form.Producto = item.Nombre;
+        },
+        clearProduct() {
+            this.form.IdProducto = null;
+            this.form.Producto = null;
         },
     }
 }

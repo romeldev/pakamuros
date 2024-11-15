@@ -32,6 +32,7 @@ use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\GradoDependencia;
 use Modules\Enfermeria\Models\TipoSolucion;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use Modules\Enfermeria\Models\KardexTipoIntervencion;
 use Modules\Enfermeria\Models\Turno;
 
 class CommonController extends Controller
@@ -263,6 +264,12 @@ class CommonController extends Controller
         $meta['dosis'] = RecetaDosis::DisplaySelect();
         $meta['frecuencias'] = RecetaFrecuencia::DisplaySelect();
         $meta['tipos'] = TipoSolucion::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function metaKardexIntervenciones()
+    {
+        $meta['tipos'] = KardexTipoIntervencion::DisplaySelect();
         return response()->json($meta);
     }
 

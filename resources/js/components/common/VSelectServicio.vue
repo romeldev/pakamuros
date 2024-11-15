@@ -72,6 +72,12 @@ table {
     font-size: 0.8rem;
 }
 
+tr:hover {
+    background-color: rgba(25, 118, 210, 0.12);
+    color: #1976d2;
+    border-color: #1976d2;
+}
+
 .disabled {
     background-color: #f5f5f5;
     color: #757575;

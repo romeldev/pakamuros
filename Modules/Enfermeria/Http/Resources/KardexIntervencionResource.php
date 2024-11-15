@@ -18,7 +18,7 @@ class KardexIntervencionResource extends JsonResource
             'IdIntervencion'             => $this->IdIntervencion,
             'IdKardex'                   => $this->IdKardex,
             'IdTipo'                     => $this->IdTipo,
-            'IdServicio'                 => $this->IdServicio,
+            'IdProducto'                 => $this->IdProducto,
             'IdFrecuencia'               => $this->IdFrecuencia,
             'FrecuenciaPersonalizada'    => $this->FrecuenciaPersonalizada,
             'IdEmpleado'                 => $this->IdEmpleado,

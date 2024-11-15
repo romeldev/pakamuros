@@ -35,6 +35,7 @@ export default {
             Seguimientos: new Array(),
             Soluciones: new Array(),
             Medicamentos: new Array(),
+            Intervenciones: new Array(),
             Atencion: new Object(),
             Paciente: new Object(),
             Estancia: new Object(),

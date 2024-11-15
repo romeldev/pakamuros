@@ -21,7 +21,7 @@ class KardexIntervencion extends ModelBase
     protected $fillable = [
         'IdKardex',
         'IdTipo',
-        'IdServicio',
+        'IdProducto',
         'IdFrecuencia',
         'FrecuenciaPersonalizada',
         'IdEmpleado',
@@ -31,7 +31,7 @@ class KardexIntervencion extends ModelBase
     protected $casts = [
         'IdKardex' => 'integer',
         'IdTipo' => 'integer',
-        'IdServicio' => 'integer',
+        'IdProducto' => 'integer',
         'IdFrecuencia' => 'integer',
         'FechaRegistro' => 'datetime',
         'IdEmpleado' => 'integer',
@@ -49,7 +49,7 @@ class KardexIntervencion extends ModelBase
 
     public function servicio()
     {
-        return $this->belongsTo(CatalogoServicio::class, 'IdServicio')->withDefault();
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto')->withDefault();
     }
 
     public function frecuencia()

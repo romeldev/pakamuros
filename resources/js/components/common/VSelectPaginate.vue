@@ -7,11 +7,12 @@
                     :placeholder="placeholder" :label="label" :errors="errors" :outlined="outlined"
                     :readonly="readonly || !search" v-bind="attrs">
                     <template #append>
-                        <v-btn v-if="isNull(value)" @click="clickClear()" icon small dark color="primary" :disabled="readonly"
-                            tabindex="-1">
+                        <v-btn v-if="isNull(value)" @click="clickClear()" icon small dark color="primary"
+                            :disabled="readonly" tabindex="-1">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
-                        <v-btn v-else icon small dark color="error" @click="clickClear()" :disabled="readonly" tabindex="-1">
+                        <v-btn v-else icon small dark color="error" @click="clickClear()" :disabled="readonly"
+                            tabindex="-1">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </template>
@@ -139,6 +140,10 @@ export default {
                 this.clickItem(this.items[this.selectedItem], this.selectedItem);
                 event.preventDefault();
             }
+        },
+        hoverItem(idx) {
+            this.selectedItem = idx;
+            console.log('hoverItem', idx);
         },
         visibilityChanged(isVisible, entry) {
             if (isVisible) {

@@ -68,6 +68,12 @@ export default {
     color: inherit !important;
 }
 
+tr:hover {
+    background-color: rgba(25, 118, 210, 0.12);
+    color: #1976d2;
+    border-color: #1976d2;
+}
+
 table {
     font-size: 0.8rem;
 }

@@ -3,11 +3,9 @@
 namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class KardexTipoIntervencion extends ModelBase
 {
-    use SoftDeletes;
     protected $table = 'SISJAEN.dbo.EnfKardexTiposIntervenciones';
     protected $primaryKey = 'IdTipoIntervencion';
     public $timestamps = false;
@@ -25,4 +23,16 @@ class KardexTipoIntervencion extends ModelBase
         'RequiereFrecuencia' => 'boolean',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTipoIntervencion,
+                'text'  => $item->Descripcion,
+                'disabled' => !$item->Estado,
+                'RequiereResultado' => $item->RequiereResultado,
+                'RequiereFrecuencia' => $item->RequiereFrecuencia,
+            ];
+        });
+    }
 }
