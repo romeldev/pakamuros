@@ -17,11 +17,14 @@ class CreateEnfKardexIntervencionesTable extends Migration
             $table->id('IdIntervencion');
             $table->foreignId('IdKardex')->references('IdKardex')->on('EnfKardex');
             $table->foreignId('IdTipo')->references('IdTipoIntervencion')->on('EnfKardexTiposIntervenciones');
-            $table->unsignedBigInteger('IdProducto');
+            $table->unsignedBigInteger('IdTipoFinanciamiento');
+            $table->unsignedBigInteger('IdProducto')->nullable();
             $table->unsignedBigInteger('IdFrecuencia');
             $table->string('FrecuenciaPersonalizada')->nullable();
             $table->longText('Resultado')->nullable();
+            $table->longText('Observaciones')->nullable();
 
+            $table->unsignedBigInteger('IdEmpleado');
             $table->dateTime('FechaHoraRegistro')->useCurrent();
             $table->softDeletes();
         });

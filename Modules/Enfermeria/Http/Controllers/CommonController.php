@@ -270,6 +270,7 @@ class CommonController extends Controller
     private function metaKardexIntervenciones()
     {
         $meta['tipos'] = KardexTipoIntervencion::DisplaySelect();
+        $meta['frecuencias'] = RecetaFrecuencia::DisplaySelect();
         return response()->json($meta);
     }
 

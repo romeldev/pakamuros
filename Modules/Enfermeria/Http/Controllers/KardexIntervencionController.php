@@ -24,31 +24,31 @@ class KardexIntervencionController extends Controller
         }
     }
 
-    public function show(KardexIntervencion $solucion)
+    public function show(KardexIntervencion $intervencion)
     {
-        $solucion->load('Tipo', 'Empleado', 'Frecuencia', 'Servicio');
-        return new KardexIntervencionResource($solucion);
+        $intervencion->load('Tipo', 'Empleado', 'Frecuencia', 'Servicio');
+        return new KardexIntervencionResource($intervencion);
     }
 
-    public function update(KardexIntervencionRequest $request, KardexIntervencion $solucion)
+    public function update(KardexIntervencionRequest $request, KardexIntervencion $intervencion)
     {
         DB::connection()->beginTransaction();
         try {
-            $solucion->saveData($request);
+            $intervencion->saveData($request);
             DB::connection()->commit();
-            $solucion->load('Tipo', 'Empleado', 'Frecuencia', 'Servicio');
-            return new KardexIntervencionResource($solucion);
+            $intervencion->load('Tipo', 'Empleado', 'Frecuencia', 'Servicio');
+            return new KardexIntervencionResource($intervencion);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function destroy(KardexIntervencion $solucion)
+    public function destroy(KardexIntervencion $intervencion)
     {
         DB::connection()->beginTransaction();
         try {
-            $deleted = $solucion->deleteData();
+            $deleted = $intervencion->deleteData();
             DB::connection()->commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {

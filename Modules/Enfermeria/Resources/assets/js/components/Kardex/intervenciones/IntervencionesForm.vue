@@ -12,28 +12,35 @@
             <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12">
-                        <v-autocomplete dense :items="meta.tipos" v-model="form.IdTipo" hide-details="auto"
-                            :error-messages="errors.get(`IdTipo`)" @change="changeTipo()" :readonly="busy">
+                        <v-autocomplete dense :items="meta.tipos" v-model="form.IdTipo" hide-details="auto" label="Intervención"
+                            outlined :error-messages="form.errors.get(`IdTipo`)" @change="changeTipo()"
+                            :readonly="form.busy">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" v-if="form.IdTipo == 8">
-                        <VSelectServicio v-model="form.Producto" ref="prodRef"
-                            :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top
-                            :readonly="busy || !isNull(form.IdProducto)" @click:item="handleProduct($event)"
+                        <VSelectServicio v-model="form.Producto" ref="prodRef" label="Otro Servicio"
+                            :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top outlined
+                            :readonly="form.busy || !isNull(form.IdProducto)" @click:item="handleProduct($event)"
                             @click:clear="clearProduct()" :search="isNull(form.IdProducto)"
-                            :errors="errors.get(`IdProducto`)" />
+                            :errors="form.errors.get('IdProducto')" />
                     </v-col>
                     <v-col cols="12">
-                        <v-autocomplete dense outlined label="Estado" :items="meta.estados" v-model="form.IdEstado"
-                            hide-details="auto" :error="form.errors.has('IdEstado')"
-                            :error-messages="form.errors.get('IdEstado')" :readonly="form.busy">
+                        <v-autocomplete dense outlined :items="meta.frecuencias" v-model="form.IdFrecuencia"
+                            hide-details="auto" label="Frecuencia" :error-messages="form.errors.get(`IdFrecuencia`)"
+                            @change="changeFrecuencia()" :readonly="form.busy">
                         </v-autocomplete>
                     </v-col>
+                    <v-col cols="12" v-if="form.IdFrecuencia == 1">
+                        <v-text-field dense outlined label="Frecuencia Personalizada"
+                            v-model="form.FrecuenciaPersonalizada" hide-details="auto"
+                            :error="form.errors.has('FrecuenciaPersonalizada')"
+                            :error-messages="form.errors.get('FrecuenciaPersonalizada')" />
+                    </v-col>
                     <v-col cols="12">
-                        <v-text-field dense outlined label="Fecha Hora Administración" type="datetime-local"
-                            v-model="form.FechaHoraEjecucion" hide-details="auto"
-                            :error="form.errors.has('FechaHoraEjecucion')"
-                            :error-messages="form.errors.get('FechaHoraEjecucion')" />
+                        <v-text-field dense outlined label="Observaciones"
+                            v-model="form.Observaciones" hide-details="auto"
+                            :error="form.errors.has('Observaciones')"
+                            :error-messages="form.errors.get('Observaciones')" />
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -45,7 +52,6 @@
     </v-dialog>
 </template>
 <script>
-import moment from 'moment';
 import InterconsultasModal from '../InterconsultasModal.vue';
 import { mapState } from 'vuex';
 export default {
@@ -54,16 +60,17 @@ export default {
     },
     data: () => ({
         icon: 'mdi-table',
-        title: 'EJECUCIÓN DE EXAMENES',
+        title: 'FORMULARIO DE INTERVENCIONES',
         action: 'create',
         dialog: false,
-        apiUrl: '/enfermeria/kardex/seguimiento/interconsulta/ejecutada',
+        apiUrl: '/enfermeria/kardex/seguimiento/intervencion',
         meta: {},
         form: new Form({
             IdIntervencion: null,
             IdKardex: null,
             IdTipo: null,
             IdProducto: null,
+            Producto: null,
             IdFrecuencia: null,
             FrecuenciaPersonalizada: null,
             IdEmpleado: null,
@@ -73,8 +80,10 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.enfermeria.kardex.form.Atencion,
-            medicamentos: state => state.enfermeria.kardex.form.Medicamentos || [],
         }),
+        tipoIntervencion() {
+            return this.meta.tipos.find((item) => item.IdTipo == this.form.IdTipo) || {};
+        },
     },
     created() {
         this.fetchMeta();
@@ -112,12 +121,12 @@ export default {
                     this.$emit("event:success", this.action, data.data);
                 } else if (this.action === "delete") {
                     let { data } = await this.form.delete(
-                        `${this.apiUrl}/${this.form.IdInterconsultaEjecutada}`
+                        `${this.apiUrl}/${this.form.IdIntervencion}`
                     );
                     this.$emit("event:success", this.action, this.form.data());
                 } else if (this.action === "edit") {
                     let { data } = await this.form.put(
-                        `${this.apiUrl}/${this.form.IdInterconsultaEjecutada}`
+                        `${this.apiUrl}/${this.form.IdIntervencion}`
                     );
                     this.$emit("event:success", this.action, data.data);
                 }

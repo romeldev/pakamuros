@@ -1,7 +1,7 @@
 <template>
     <VSelectPaginate v-model="valueCmp" :top="top" :add-params="propsCmp" item-value="product_view" :readonly="readonly"
-        @click:item="$emit('click:item', $event)" ref="menu" @click:clear="$emit('click:clear')"
-        api="/common" service="getVSelectServicio" :search="search" :errors="errors">
+        @click:item="$emit('click:item', $event)" ref="menu" @click:clear="$emit('click:clear')" :outlined="outlined"
+        :label="label" api="/common" service="getVSelectServicio" :search="search" :errors="errors">
         <template #body="{ items, selectedItem, clickItem }">
             <table width="100%">
                 <thead>
@@ -29,7 +29,9 @@ export default {
     props: {
         value: { type: String, default: null },
         top: { type: Boolean, default: false },
+        label: { type: String },
         readonly: { type: Boolean, default: false },
+        outlined: { type: Boolean, default: false },
         search: { type: Boolean, required: true },
         IdTipoFinanciamiento: { type: String / Number, required: true },
         errors: { type: String / Array }

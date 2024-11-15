@@ -8,40 +8,46 @@ class KardexIntervencionRequest extends FormRequest
 {
     public function rules()
     {
-        $rules = [
-            'Medicamentos.*.IdMedicamento' => 'nullable|integer',
-            'Medicamentos.*.DosisUnitaria' => 'required|numeric',
-            'Medicamentos.*.DuracionTratamiento' => 'nullable',
-            'Medicamentos.*.FrecuenciaPersonalizada' => 'nullable',
-            'Medicamentos.*.IdFrecuencia' => 'required|integer',
-            'Medicamentos.*.IdInsumo' => 'required|integer',
-            'Medicamentos.*.IdViaAdministracion' => 'required|integer',
-            'Medicamentos.*.UnidadMedida' => 'required|string',
-        ];
-
-        return $rules;
-    }
-
-    public function attributes()
-    {
         return [
-            'Medicamentos.*.IdMedicamento' => 'Id Medicamento',
-            'Medicamentos.*.DosisUnitaria' => 'Dosis',
-            'Medicamentos.*.DuracionTratamiento' => 'Duración',
-            'Medicamentos.*.FrecuenciaPersonalizada' => 'Frecuencia',
-            'Medicamentos.*.IdFrecuencia' => 'Frecuencia',
-            'Medicamentos.*.IdInsumo' => 'Insumo',
-            'Medicamentos.*.IdViaAdministracion' => 'Vía',
-            'Medicamentos.*.UnidadMedida' => 'Unidad de Medida',
+            'IdTipo' => 'required|exists:EnfKardexTiposIntervenciones,IdTipoIntervencion',
+            'IdProducto' => 'nullable',
+            'IdFrecuencia' => 'required',
+            'FrecuenciaPersonalizada' => 'nullable',
+            'IdEmpleado' => 'nullable',
+            'Observaciones' => 'nullable',
+            'FechaRegistro' => 'nullable',
         ];
     }
 
     public function withValidator($validator)
     {
-        if( !$validator->fails() ) {
-            $validator->after(function ($validator) {
-                $this->validateAdministraciones($validator);
-            });
+        $validator->after(function ($validator) {
+            $this->validateTipo($validator);
+            // $this->validateAdministraciones($validator);
+        });
+    }
+
+    private function validateTipo($validator)
+    {
+        $tipo = $this->input('IdTipo');
+        $tipo = \Modules\Enfermeria\Models\KardexTipoIntervencion::find($tipo);
+        if (!$tipo) {
+            return $validator->errors()->add('IdTipo', 'El tipo de intervención no es válido');
+        }
+        if ($tipo->IdTipoIntervencion == 8 && !$this->input('IdProducto')) {
+            $validator->errors()->add('IdProducto', 'El producto es requerido');
+        }
+        if ($tipo->RequiereResultado && !$this->input('Resultado')) {
+            $validator->errors()->add('Resultado', 'El resultado es requerido');
+        }
+        if ($tipo->RequiereFrecuencia) {
+            if (!$this->input('IdFrecuencia')) {
+                $validator->errors()->add('IdFrecuencia', 'La frecuencia es requerida');
+            } else {
+                if (($this->input('IdFrecuencia') == 1) && !$this->input('FrecuenciaPersonalizada')) {
+                    $validator->errors()->add('FrecuenciaPersonalizada', 'La frecuencia personalizada es requerida');
+                }
+            }
         }
     }
 
@@ -57,7 +63,6 @@ class KardexIntervencionRequest extends FormRequest
             $kardexMed = $kardex->medicamentos->where('IdMedicamento', $medicamento)->first();
             if ($kardexMed->administraciones->count() > 0) {
                 throw new \Exception("No se puede eliminar el medicamento {$kardexMed->Insumo->Nombre} porque tiene administraciones registradas");
-
             }
         }
     }

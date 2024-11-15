@@ -34,7 +34,7 @@
                 <div v-if="form.page != form.last_page" v-observe-visibility="visibilityChanged"></div>
             </v-list>
         </v-menu>
-        <!-- <ErrorsMsg :errors="form.errors.get('IdProcedimiento')" /> -->
+        <ErrorsMsg :errors="errors" />
     </div>
 </template>
 
@@ -90,6 +90,7 @@ export default {
     },
     watch: {
         value: {
+            immediate: true,
             handler(value) {
                 this.onSearch();
             }

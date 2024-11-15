@@ -1,7 +1,10 @@
 <template>
     <v-row dense>
         <v-col cols="12">
-            <IntervencionesList @click:crud="(act, data) => $refs.solFormRef?.open(act, data)" ref="solListRef" @click:row="clickItem($event)" />
+            <IntervencionesList @click:crud="(act, data) => $refs.solFormRef?.open(act, data)" ref="solListRef"
+                @click:row="clickItem($event)" />
+            <IntervencionesForm ref="solFormRef"
+                @event:success="(event, data) => $refs.solListRef?.update(event, data)" />
         </v-col>
         <v-col cols="12">
             <AdminList @click:crud="(act, data) => $refs.adminFormRef?.open(act, data)" ref="adminListRef" />
@@ -12,16 +15,18 @@
 
 <script>
 import IntervencionesList from './IntervencionesList.vue';
+import IntervencionesForm from './IntervencionesForm.vue';
 import AdminList from './administracion/AdministracionList.vue';
 import AdminForm from './administracion/AdministracionForm.vue';
 export default {
     components: {
         IntervencionesList,
+        IntervencionesForm,
         AdminList,
         AdminForm
     },
     methods: {
-        clickItem(IdMedicamento){
+        clickItem(IdMedicamento) {
             this.$refs.adminFormRef.form.IdMedicamento = IdMedicamento;
             this.$refs.adminListRef.IdMedicamento = IdMedicamento;
         }

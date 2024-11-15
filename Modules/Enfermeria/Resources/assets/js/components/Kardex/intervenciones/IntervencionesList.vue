@@ -14,53 +14,16 @@
             <v-data-table dense :headers="headers" :items="items" :item-style="setColorRow" disable-sort
                 disable-filtering disable-pagination hide-default-footer :loading="busy" :height="calHeight()"
                 @click:row="clickRow($event)">
-                <template v-slot:[`item.Tipo`]="{ index }">
-                    <template v-if="items[index].New">
-                        <v-autocomplete dense :items="meta.tipos" v-model="items[index].IdTipo" class="rm-inputline"
-                            hide-details="auto" :error-messages="errors.get(`Medicamentos.${index}.IdTipo`)"
-                            @change="changeTipo(index)" :readonly="busy">
-                        </v-autocomplete>
-                        <VSelectServicio v-if="items[index].IdTipo == 8" v-model="items[index].Producto"
-                            :ref="`insRef${index}`" class="rm-inputline"
-                            :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top
-                            :readonly="busy || !isNull(items[index].IdProducto)"
-                            @click:item="handleInsumo($event, index)" @click:clear="clearInsumo(index)"
-                            :search="isNull(items[index].IdProducto)" :errors="`Medicamentos.${index}.IdProducto`" />
+                <template v-slot:[`item.Tipo`]="{ item }">
+                    <template v-if="item.IdTipo != 8">
+                        {{ item.Tipo }}
                     </template>
                     <template v-else>
-                        <span>{{ items[index].Tipo }}</span>
-                        <span v-if="items[index].IdTipo == 8">{{ items[index].Producto }}</span>
+                        {{ item.Producto }}
                     </template>
                 </template>
-                <template v-slot:[`item.Frecuencia`]="{ index }">
-                    <template v-if="items[index].New">
-                        <v-autocomplete dense :items="meta.frecuencias" v-model="items[index].IdFrecuencia"
-                            class="rm-inputline" hide-details="auto" :error="errors.has('IdFrecuencia')"
-                            @change="changeFrecuencia(index)"
-                            :error-messages="errors.get(`Medicamentos.${index}.IdFrecuencia`)" :readonly="busy">
-                        </v-autocomplete>
-                        <v-text-field v-if="items[index].IdFrecuencia === 1" dense
-                            v-model="items[index].FrecuenciaPersonalizada" hide-details="auto"
-                            :error="errors.has('FrecuenciaPersonalizada')" class="rm-inputline"
-                            :error-messages="errors.get(`Medicamentos.${index}.FrecuenciaPersonalizada`)" />
-                    </template>
-                    <template v-else>
-                        <span>{{ items[index].Frecuencia }}</span>
-                        <span v-if="items[index].IdFrecuencia === 1">
-                            {{ items[index].FrecuenciaPersonalizada }}
-                        </span>
-                    </template>
-                </template>
-                <template v-slot:[`item.Resultado`]="{ index }">
-                    <v-text-field dense v-if="items[index].New" v-model="items[index].Resultado" hide-details="auto"
-                        class="rm-inputline" :error="errors.has('Resultado')"
-                        :error-messages="errors.get(`Medicamentos.${index}.Resultado`)" />
-                    <span v-else>{{ items[index].Resultado }}</span>
-                </template>
-                <template v-slot:[`item.actions`]="{ index }">
-                    <v-btn icon small @click="rmInsumo(index)" :disabled="busy">
-                        <v-icon>mdi-close</v-icon>
-                    </v-btn>
+                <template v-slot:[`item.actions`]="{ item }">
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)"></CDataActionsDial>
                 </template>
             </v-data-table>
         </v-card-text>
@@ -94,7 +57,7 @@ export default {
         meta: new Object(),
         dataOriginal: null,
         headers: [
-            { text: 'Tipo', value: 'Tipo' },
+            { text: 'Intervención', value: 'Tipo' },
             { text: 'Frecuencia', value: 'Frecuencia', width: '13%' },
             { text: 'Valor', value: 'Resultado', width: '13%' },
             { text: '', value: 'actions', align: 'center', width: '5%' },

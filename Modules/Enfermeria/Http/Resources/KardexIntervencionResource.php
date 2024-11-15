@@ -23,12 +23,11 @@ class KardexIntervencionResource extends JsonResource
             'FrecuenciaPersonalizada'    => $this->FrecuenciaPersonalizada,
             'IdEmpleado'                 => $this->IdEmpleado,
             'Observaciones'              => $this->Observaciones,
-            'FechaRegistro'              => $this->FechaRegistro,
-            'Kardex'                     => $this->whenLoaded('kardex'),
-            'Tipo'                       => $this->whenLoaded('tipo'),
-            'Servicio'                   => $this->whenLoaded('servicio'),
-            'Frecuencia'                 => $this->whenLoaded('frecuencia'),
-            'Empleado'                   => $this->whenLoaded('empleado'),
+            'FechaHoraRegistro'          => $this->FechaHoraRegistro,
+            'Tipo'                       => $this->Tipo->Descripcion,
+            'Producto'                   => $this->Servicio->Nombre,
+            'Frecuencia'                 => $this->Frecuencia->Descripcion,
+            'Empleado'                   => $this->Empleado->ApellidosNombres
         ];
     }
 }
