@@ -39,12 +39,6 @@
                             :error="form.errors.has('IdServicio')" clearable  @keydown.enter="getData()"
                             :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="4">
-                        <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
-                            item-text="Nombre" label="Consultorios" v-model="form.serviciosId" hide-details="auto"
-                            :error="form.errors.has('IdServicio')" clearable
-                            :error-message="form.errors.get('IdServicio')"></v-autocomplete>
-                    </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
                             label="Fecha Inicio" @change="getData()" @keydown.enter="getData()"
@@ -93,6 +87,7 @@
                 <template v-slot:[`item.ApellidoPaterno`]="{ item }">
                     {{ item.ApellidoPaterno + ' ' + item.ApellidoMaterno + ' ' + item.PrimerNombre }}
                 </template>
+            
             </v-data-table>
         </v-card-text>
         <v-card-actions>
@@ -215,13 +210,13 @@ export default {
         this.headers = [
             {
                 text: "Fecha",
-                align: "center",
+                // align: "center",
                 sortable: false,
                 value: "Fecha",
             },
             {
-                text: "Hora Inicio.",
-                align: "center",
+                text: "Hora Inicio",
+                // align: "center",
                 sortable: false,
                 value: "HoraInicio",
             },
@@ -233,55 +228,55 @@ export default {
             },
             {
                 text: "Profesional de la Salud",
-                align: "center",
+                // align: "center",
                 sortable: false,
                 value: "Doctor",
             },
             {
-                text: "Servicio",
-                align: "center",
+                text: "Consultorio",
+                // align: "center",
                 sortable: false,
                 value: "Servicio",
             },
             {
                 text: "Paciente",
-                align: "center",
+                // align: "center",
                 sortable: false,
                 value: "ApellidoPaterno",
             },
             {
                 text: "N° Historia Clínica",
-                align: "center",
+                // align: "center",
                 sortable: false,
                 value: "NroDocumento",
             },
             {
                 text: "N° Cuenta",
-                align: "center",
+                // align: "center",
                 sortable: false,
                 value: "IdCuentaAtencion",
             },
             {
                 text: "N° Archivo",
-                align: "center",
+                // align: "center",
                 sortable: false,
                 value: "NroHistoriaClinica",
             },
             {
                 text: "Teléfono",
-                align: "center",
+                // align: "center",
                 sortable: false,
                 value: "Telefono",
             },
             {
                 text: "N° Referencia",
-                align: "center",
+                // align: "center",
                 sortable: false,
                 value: "NroReferencia",
             },
             {
                 text: "Referencia",
-                align: "center",
+                // align: "center",
                 sortable: false,
                 value: "Referencia",
             },
@@ -426,6 +421,7 @@ export default {
             event.preventDefault(); // Evita que se ingrese cualquier otro carácter
             }
         },
+        
 
         loadFiltro() {
             this.itemsPerPage = this.$route.query.ItemsPerPage ? parseInt(this.$route.query.ItemsPerPage) : 25

@@ -89,7 +89,8 @@ class SolicitadoController extends Controller
         $time_end = $request['time_end'];
         $especialidadId = $request['especialidadId'];
         $columns = [
-            DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
+            // DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
+            DB::raw("CONVERT(varchar, c.Fecha, 105) AS Fecha"),
             "c.HoraInicio",
             "c.IdAtencion",
             "at.IdCuentaAtencion",
