@@ -4,7 +4,7 @@
         scrollable width="420"
         persistent
     >
-        <v-card :loading="loading">
+        <v-card :loading="loadingMeta">
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
                 <span>{{ title }}</span>
@@ -13,7 +13,7 @@
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text v-if="atencion">
+            <v-card-text v-if="atencion && !loadingMeta">
                 <v-alert
                     outlined
                     type="info"
@@ -23,13 +23,22 @@
                 >
                     ¿Confirma la recepción del paciente <b class="info--text">{{  atencion.Paciente }}</b> en el servicio <b class="green--text">{{ atencion.ServicioActual }}</b>?
                 </v-alert>
+                <v-col cols="12" md="12" class="px-0" v-if="seleccionarMedico">
+                    <CBuscadorMedico
+                        @selected="selected"
+                        v-model="form.IdMedico"
+                        :error="form.errors.has('IdMedico')"
+                        :error-messages="form.errors.get('IdMedico')" 
+                    />
+                </v-col>
+                
             </v-card-text>
 
-            <v-card-actions>
+            <v-card-actions v-if="!loadingMeta">
                 <v-btn
                     color="primary"
                     @click="onSave()"
-                    v-if="!!$user().IdMedico"
+                    v-if="!!$user().IdMedico || seleccionarMedico"
                     block
                     :loading="saving"
                 >
@@ -41,7 +50,7 @@
                     dense
                     outlined
                     type="error"
-                    v-if="!$user().IdMedico"
+                    v-if="!$user().IdMedico && !seleccionarMedico"
                 >   
                     Solo Profesionales de la Salud
                 </v-alert>
@@ -67,7 +76,14 @@ export default {
                 IdEstancia: null,
                 IdMedico: null,
                 IdAtencion: null,
-            })
+            }),
+
+            meta:{
+                'ParametroRecibirPaciente': 0
+            },
+
+            loadingMeta: false,
+            loadedMeta: false,
         }
     },
 
@@ -78,15 +94,26 @@ export default {
 
         _servicio() {
             return this.servicios.find(x => x.IdServicio === this.atencion?.IdServicioActual) || {}
-        }
+        },
+
+        esHospi(){
+            return this.atencion?.IdTipoServicio == '3'
+        },
+
+        seleccionarMedico(){
+            return this.meta.ParametroRecibirPaciente == '1' && !!this.$user().IdMedico == false && this.esHospi
+        },
+
+        
     },
 
     methods: {
         async open(data) {
             this.dialog = true
+            if(!this.loadedMeta) this.getMeta()
             this.atencion = JSON.parse(JSON.stringify(data))
             this.form.IdEstancia = this.atencion.IdEstanciaActual
-            this.form.IdMedico = this.$user().IdMedico || null
+            if(!this.seleccionarMedico)this.form.IdMedico = this.$user().IdMedico || null
             this.form.IdAtencion = this.atencion.IdAtencion
         },
 
@@ -113,6 +140,25 @@ export default {
                 this.saving = false
             }
         },
+
+       async getMeta(){
+            try {
+                this.loadingMeta = true;
+                const params = {service: "getMetaRecibirPaciente"};
+                const { data } = await this.form.get("/emergencia/common", { params });
+                this.meta = data;
+                this.loadedMeta = true;
+
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
+
+        selected(id){
+            this.form.IdMedico =  id 
+        }
     }
 }
 </script>
