@@ -110913,6 +110913,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       apiResource: '/externa/atenciones',
       loading: false,
       dialog: false,
+      tabdos: 0,
       tab: 0,
       // Inicia en la primera pestaña
       documento_paciente: null,
@@ -262379,7 +262380,8 @@ var render = function render() {
     }, [_c("v-icon", {
       staticClass: "mr-1",
       attrs: {
-        small: ""
+        sma: "",
+        ll: ""
       }
     }, [_vm._v("mdi-circle")]), _vm._v(" "), _vm._l(entry.diagnosticos, function (diagnostico) {
       return _c("td", {
@@ -262397,12 +262399,88 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_vm._v("\n                                                    servicios 3\n                                                ")])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+  }, [_c("strong", [_vm._v(" PROCEDIMIENTOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
     staticClass: "table table-sm",
     staticStyle: {
       "font-size": ".68rem"
     }
-  })])], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
+  }, [_c("tbody", _vm._l(_vm.apiAtencionData, function (entry, index) {
+    return _c("tr", {
+      key: entry.id,
+      staticClass: "custom-list-item"
+    }, [_c("td", [_c("div", {
+      staticClass: "d-flex align-center"
+    }, [_c("v-icon", {
+      staticClass: "mr-1",
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-circle")]), _vm._v(" "), _vm._l(entry.solicitudes, function (solicitud) {
+      return _c("td", {
+        key: solicitud.id
+      }, [_vm._v("\n                                                            " + _vm._s(solicitud.tipo) + "\n                                                        ")]);
+    })], 2)])]);
+  }), 0)])])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
+    staticClass: "pt-1"
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("strong", [_vm._v("SOLICITUDES")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("v-card", [_c("v-tabs", {
+    model: {
+      value: _vm.tabdos,
+      callback: function callback($$v) {
+        _vm.tabdos = $$v;
+      },
+      expression: "tabdos"
+    }
+  }, [_c("v-tab", [_vm._v("LABORATORIO")]), _vm._v(" "), _c("v-tab", [_vm._v("IMAGENOLOGIA ")]), _vm._v(" "), _c("v-tab", [_vm._v("PROCEDIMIENTO")]), _vm._v(" "), _c("v-tab", [_vm._v("OTROS")])], 1), _vm._v(" "), _c("v-tabs-items", {
+    model: {
+      value: _vm.tabdos,
+      callback: function callback($$v) {
+        _vm.tabdos = $$v;
+      },
+      expression: "tabdos"
+    }
+  }, [_c("v-tab-item", [_c("v-card-text", [_c("v-list", {
+    attrs: {
+      dense: ""
+    }
+  }, _vm._l(_vm.apiAtencionData, function (entry, index) {
+    return _c("v-list-item", {
+      key: entry.id,
+      staticClass: "custom-list-item"
+    }, [_c("v-list-item-content", [_c("div", {
+      staticClass: "d-flex align-center"
+    }, [_c("span", {
+      staticClass: "mr-2"
+    }, [_vm._v(_vm._s(index + 1) + ". ")]), _vm._v(" "), _vm._l(entry.solicitudes, function (solicitud) {
+      return _c("span", {
+        key: solicitud.id
+      }, [_vm._v("\n                                                        " + _vm._s(solicitud.tipo) + "\n                                                      ")]);
+    })], 2)])], 1);
+  }), 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_vm._v("\n                                          Contenido de IMG\n                                        ")])], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-list", {
+    attrs: {
+      dense: ""
+    }
+  }, _vm._l(_vm.apiAtencionData, function (entry3, index) {
+    return _c("v-list-item", {
+      key: entry3.id,
+      staticClass: "custom-list-item"
+    }, [_c("v-list-item-content", [_c("div", {
+      staticClass: "d-flex align-center"
+    }, [_c("span", {
+      staticClass: "mr-2"
+    }, [_vm._v(_vm._s(index + 1) + ". ")]), _vm._v(" "), _vm._l(entry3.procedimientos, function (procedimiento) {
+      return _c("span", {
+        key: procedimiento.id
+      }, [_vm._v("\n                                                        " + _vm._s(procedimiento.cpms_nombre) + "\n                                                      ")]);
+    })], 2)])], 1);
+  }), 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_vm._v("\n                                          Contenido de OTROS\n                                        ")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
     staticClass: "pl-0"
   }, [_c("v-timeline", {
     attrs: {
@@ -262506,7 +262584,27 @@ var render = function render() {
       staticStyle: {
         "font-size": ".83rem"
       }
-    }, [_c("td"), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.examen_fisico.Cardiovascular))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.examen_fisico.General))]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.examen_fisico.Respiratorio))])])]) : _vm._e()])])]), _vm._v(" "), _c("v-expansion-panel-content", [_c("v-expansion-panels", {
+    }, [_c("td"), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.examen_fisico.Cardiovascular))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.examen_fisico.General))]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td", [_vm._v(_vm._s(servicio.examen_fisico.Respiratorio))])])]) : _vm._e(), _vm._v(" "), _c("div", [_c("tr", [_c("td", {
+      staticClass: "text-center",
+      staticStyle: {
+        border: "none"
+      },
+      attrs: {
+        colspan: "7"
+      }
+    }, [_c("em", [_vm._v("APOYO AL DIAGNOSTICO")])])]), _vm._v(" "), _c("tr", {
+      staticClass: "text-center",
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("DX")]), _vm._v(" "), _c("th", [_vm._v("NOMBRE")])]), _vm._v(" "), _vm._l(servicio.solicitudes, function (solicitud) {
+      return _c("tr", {
+        key: solicitud.id,
+        staticStyle: {
+          "font-size": ".83rem"
+        }
+      }, [_c("td", [_vm._v(" " + _vm._s(solicitud.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.cpms_nombre))])]);
+    })], 2)])])]), _vm._v(" "), _c("v-expansion-panel-content", [_c("v-expansion-panels", {
       attrs: {
         multiple: ""
       }
@@ -262523,45 +262621,20 @@ var render = function render() {
       attrs: {
         colspan: "7"
       }
-    }, [_c("em", [_vm._v("TRATAMIENTO")])])]), _vm._v(" "), _c("tr", {
+    }, [_c("em", [_vm._v("PRESCRIPCIÓN")])])]), _vm._v(" "), _c("tr", {
       staticClass: "text-center",
       staticStyle: {
         "background-color": "#f1f1f1"
       }
-    }, [_c("th", [_vm._v("-")]), _vm._v(" "), _c("th", [_vm._v("-")])])]), _vm._v(" "), _c("tbody", _vm._l(servicio.solicitudes, function (det) {
+    }, [_c("th", [_vm._v("CÓDIGO")]), _vm._v(" "), _c("th", [_vm._v("INDICACIONES")])])]), _vm._v(" "), _c("tbody", _vm._l(servicio.medicamentos, function (medicamento) {
       return _c("tr", {
-        staticStyle: {
-          "font-size": ".83rem"
-        }
-      }, [_c("td"), _vm._v(" "), _c("td", {
-        staticClass: "text-center"
-      }), _vm._v(" "), _c("td", {
-        staticClass: "text-center"
-      }), _vm._v(" "), _c("td", {
-        staticClass: "text-center"
-      })]);
-    }), 0), _vm._v(" "), _c("thead", [_c("tr", [_c("td", {
-      staticClass: "text-center",
-      staticStyle: {
-        border: "none"
-      },
-      attrs: {
-        colspan: "7"
-      }
-    }, [_c("em", [_vm._v("APOYO AL DIAGNOSTICO")])])]), _vm._v(" "), _c("tr", {
-      staticClass: "text-center",
-      staticStyle: {
-        "background-color": "#f1f1f1"
-      }
-    }, [_c("th", [_vm._v("DX")]), _vm._v(" "), _c("th", [_vm._v("NOMBRE")])])]), _vm._v(" "), _c("tbody", _vm._l(servicio.solicitudes, function (solicitud) {
-      return _c("tr", {
-        key: solicitud.id,
+        key: medicamento.id,
         staticStyle: {
           "font-size": ".83rem"
         }
       }, [_c("td", {
         staticClass: "text-center"
-      }, [_vm._v(" " + _vm._s(solicitud.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.cpms_nombre))])]);
+      }, [_vm._v(" " + _vm._s(medicamento.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(medicamento.indicaciones))])]);
     }), 0)])])], 1)], 1)], 1)], 1)], 1)], 1);
   }), 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("VisorHistory", {
     ref: "visorHistory"

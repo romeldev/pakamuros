@@ -12,9 +12,6 @@
             <v-divider class="ma-0"></v-divider>
 
             <v-card-text class="pt-3 pa-0">
-
-
-
                 <v-tabs v-model="tab" background-color="#fcb32c" dark class="pa-0">
                     <!-- Tab 1: Resumen -->
                     <v-tab>
@@ -22,85 +19,24 @@
                             <span>Resumen</span>
                         </div>
                     </v-tab>
-
                     <!-- Tab 2: Atención -->
                     <v-tab>
                         <div class="d-flex align-center">
                             <span>Atención</span>
                         </div>
                     </v-tab>
-
                     <!-- Tab 3: ID, FECHA CREACIÓN, TIEMPO RESTANTE -->
                     <v-tab>
                         <div class="d-flex  ">
                             <!-- Uso de `dynamicTabTitle` sin paréntesis para que Vue lo trate como computed -->
                             <span v-html="dynamicTabContent" class="no-wrap align-left"></span>
-
                         </div>
                     </v-tab>
-
                 </v-tabs>
-
                 <!-- Contenido de las pestañas -->
                 <v-tabs-items v-model="tab">
                     <!-- Contenido Tab 1: Resumen -->
                     <v-tab-item>
-                        <!-- <v-card-text>
-                            <p>Contenido de Resumen</p>
-                            <tr v-if="apiAtencionData && apiAtencionData.length > 0" class="text-center"
-                                style="background-color: #f1f1f1">
-                                <th>SERVICIOS </th>
-                            </tr>
-                            <tr v-for="(entry, index) in apiAtencionData" :key="entry.id" style="font-size: .83rem">
-                                <td>{{ entry.upss_codigo }}</td>
-                            </tr>
-                            <tr v-if="apiAtencionData && apiAtencionData.length > 0" class="text-center" >
-                                <th>DIAGNOSTICOS</th>
-                            </tr>
-                            <tr v-for="(entry, index) in apiAtencionData" :key="entry.id" style="font-size: .83rem">
-                                <td v-for="diagnostico in entry.diagnosticos" :key="diagnostico.id">
-                                    {{ diagnostico.ciex_nombre }}
-                                </td>
-                            </tr>
-                        </v-card-text> -->
-
-                        <!-- <template v-slot:default>
-                            <v-row>
-                              <v-col cols="12" sm="6">
-                                <v-card class="pa-3" elevation="2">
-                                  <v-card-title class="text-h6 text-center" style="background-color: #f1f1f1;">
-                                    Servicios
-                                  </v-card-title>
-                                  <v-divider></v-divider>
-                                  <v-list dense>
-                                    <v-list-item v-for="(entry, index) in apiAtencionData" :key="entry.id" class="d-flex align-center" style="font-size: .83rem;">
-                                      <v-list-item-icon>
-                                        <v-icon>mdi-circle</v-icon> 
-                                      </v-list-item-icon>
-                                      <v-list-item-content>
-                                        <v-list-item-title>{{ entry.servicios }}</v-list-item-title>
-                                      </v-list-item-content>
-                                    </v-list-item>
-                                  </v-list>
-                                  <v-alert v-if="apiAtencionData.length === 0" type="info" class="mt-4" outlined>
-                                    No hay servicios disponibles.
-                                  </v-alert>
-                                </v-card>
-                              </v-col>
-                        
-                              <v-col cols="12" sm="6">
-                                <v-card class="pa-3" elevation="2">
-                                  <v-card-title class="text-h6 text-center" style="background-color: #f1f1f1;">
-                                    RGR
-                                  </v-card-title>
-                                  <v-divider></v-divider>
-                                  <v-alert type="info" class="mt-4" outlined>
-                                    Información RGR aquí.
-                                  </v-alert>
-                                </v-card>
-                              </v-col>
-                            </v-row>
-                          </template> -->
                         <v-card-text class="pl-0">
                             <v-row>
                                 <v-col cols="12" sm="4"> <!-- Primer desplegable en una columna de 4/12 -->
@@ -150,7 +86,7 @@
                                                             class="custom-list-item">
                                                             <td>
                                                                 <div class="d-flex align-center">
-                                                                    <v-icon small class="mr-1">mdi-circle</v-icon>
+                                                                    <v-icon sma ll class="mr-1">mdi-circle</v-icon>
                                                                     <!-- <span>{{ entry.servicios }}</span> -->
                                                             <td v-for="diagnostico in entry.diagnosticos"
                                                                 :key="diagnostico.id">
@@ -167,24 +103,122 @@
                                 </v-col>
 
                                 <!-- Tercer desplegable -->
-                                <v-col cols="12" sm="4">
+                                <v-col cols="12" sm="4"> <!-- Primer desplegable en una columna de 4/12 -->
                                     <v-expansion-panels>
                                         <v-expansion-panel>
                                             <v-expansion-panel-header>
                                                 <v-row class="pt-1">
                                                     <v-col cols="12">
-                                                        servicios 3
+                                                        <strong> PROCEDIMIENTOS</strong>
                                                     </v-col>
                                                 </v-row>
                                             </v-expansion-panel-header>
                                             <v-expansion-panel-content>
                                                 <table class="table table-sm" style="font-size: .68rem">
-                                                    <!-- Contenido similar al anterior -->
+                                                    <tbody>
+                                                        <tr v-for="(entry, index) in apiAtencionData" :key="entry.id"
+                                                            class="custom-list-item">
+                                                            <td>
+                                                                <div class="d-flex align-center">
+                                                                    <v-icon small class="mr-1">mdi-circle</v-icon>
+                                                                    <!-- <span>{{ entry.servicios }}</span> -->
+                                                            <td v-for="solicitud in entry.solicitudes"
+                                                                :key="solicitud.id">
+                                                                {{ solicitud.tipo }}
+                                                            </td>
+                                                            </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
                                                 </table>
                                             </v-expansion-panel-content>
                                         </v-expansion-panel>
                                     </v-expansion-panels>
                                 </v-col>
+                                 <!-- CUARTO DESPLEGABLE -->
+                             <!-- Cuarto desplegable -->
+                             <v-col cols="12">
+                                <v-expansion-panels>
+                                  <v-expansion-panel>
+                                    <v-expansion-panel-header>
+                                      <v-row class="pt-1">
+                                        <v-col cols="12">
+                                          <strong>SOLICITUDES</strong>
+                                        </v-col>
+                                      </v-row>
+                                    </v-expansion-panel-header>
+                                    <v-expansion-panel-content>
+                                      <v-card>
+                                        <!-- Tabs -->
+                                        <v-tabs v-model="tabdos">
+                                          <v-tab>LABORATORIO</v-tab>
+                                          <v-tab>IMAGENOLOGIA </v-tab>
+                                          <v-tab>PROCEDIMIENTO</v-tab>
+                                          <v-tab>OTROS</v-tab>
+                                        </v-tabs>
+                            
+                                        <!-- Tabs Content -->
+                                        <v-tabs-items v-model="tabdos">
+                                          <v-tab-item>
+                                            <v-card-text>
+                                                <v-list dense>
+                                                    <v-list-item
+                                                      v-for="(entry, index) in apiAtencionData"
+                                                      :key="entry.id"
+                                                      class="custom-list-item"
+                                                    >
+                                                      <v-list-item-content>
+                                                        <div class="d-flex align-center">
+                                                         
+                                                          <!-- Muestra la numeración antes de cada solicitud -->
+                                                          <span class="mr-2">{{ index + 1 }}. </span> <!-- Numeración -->
+                                                          <span v-for="solicitud in entry.solicitudes" :key="solicitud.id">
+                                                            {{ solicitud.tipo }}
+                                                          </span>
+                                                        </div>
+                                                      </v-list-item-content>
+                                                    </v-list-item>
+                                                  </v-list>
+                                            </v-card-text>
+                                          </v-tab-item>
+                                          <v-tab-item>
+                                            <v-card-text>
+                                              Contenido de IMG
+                                            </v-card-text>
+                                          </v-tab-item>
+                                          <v-tab-item>
+                                            <v-card-text>
+                                                <v-list dense>
+                                                    <v-list-item
+                                                      v-for="(entry3, index) in apiAtencionData" :key="entry3.id"
+                                                      class="custom-list-item"
+                                                    >
+                                                      <v-list-item-content>
+                                                        <div class="d-flex align-center">
+                                                         
+                                                          <!-- Muestra la numeración antes de cada solicitud -->
+                                                          <span class="mr-2">{{ index + 1 }}. </span> <!-- Numeración -->
+                                                          <span v-for="procedimiento in entry3.procedimientos" :key="procedimiento.id">
+                                                            {{ procedimiento.cpms_nombre }}
+                                                          </span>
+                                                        </div>
+                                                      </v-list-item-content>
+                                                    </v-list-item>
+                                                  </v-list>
+                                            </v-card-text>
+                                          </v-tab-item>
+                                          <v-tab-item>
+                                            <v-card-text>
+                                              Contenido de OTROS
+                                            </v-card-text>
+                                          </v-tab-item>
+                                        </v-tabs-items>
+                                      </v-card>
+                                    </v-expansion-panel-content>
+                                  </v-expansion-panel>
+                                </v-expansion-panels>
+                              </v-col>
+
                             </v-row>
                         </v-card-text>
                     </v-tab-item>
@@ -326,7 +360,23 @@
                                                                 <td>{{ servicio.examen_fisico.Respiratorio }}</td>
                                                             </tr>
                                                         </div>
-
+                                                        <div>
+                                                            <tr>
+                                                                <td colspan="7" class="text-center"
+                                                                    style="border: none;">
+                                                                    <em>APOYO AL DIAGNOSTICO</em>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="text-center" style="background-color: #f1f1f1">
+                                                                <th>DX</th>
+                                                                <th>NOMBRE</th>
+                                                            </tr>
+                                                            <tr v-for="solicitud in servicio.solicitudes"
+                                                                :key="solicitud.id" style="font-size: .83rem">
+                                                                <td> {{ solicitud.ciex_codigo }}</td>
+                                                                <td> {{ solicitud.cpms_nombre }}</td>
+                                                            </tr>
+                                                        </div>
                                                     </tbody>
                                                 </table>
                                             </v-expansion-panel-content>
@@ -342,49 +392,23 @@
                                                                     <tr>
                                                                         <td colspan="7" class="text-center"
                                                                             style="border: none;">
-                                                                            <em>TRATAMIENTO</em>
+                                                                            <em>PRESCRIPCIÓN</em>
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="text-center"
                                                                         style="background-color: #f1f1f1">
-                                                                        <th>-</th>
-                                                                        <th>-</th>
-
+                                                                        <th>CÓDIGO</th>
+                                                                        <th>INDICACIONES</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody>
-                                                                    <tr v-for="det in servicio.solicitudes"
-                                                                        style="font-size: .83rem">
-                                                                        <td></td>
-                                                                        <td class="text-center"></td>
-                                                                        <td class="text-center"></td>
-                                                                        <td class="text-center"></td>
-                                                                    </tr>
-                                                                </tbody>
-                                                                <thead>
-                                                                    <tr>
-                                                                        <td colspan="7" class="text-center"
-                                                                            style="border: none;">
-                                                                            <em>APOYO AL DIAGNOSTICO</em>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr class="text-center"
-                                                                        style="background-color: #f1f1f1">
-                                                                        <th>DX</th>
-                                                                        <th>NOMBRE</th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    <tr v-for="solicitud in servicio.solicitudes"
-                                                                        :key="solicitud.id" style="font-size: .83rem">
+                                                                    <tr v-for="medicamento in servicio.medicamentos"
+                                                                        :key="medicamento.id" style="font-size: .83rem">
                                                                         <td class="text-center"> {{
-                                                                            solicitud.ciex_codigo }}</td>
-                                                                        <td> {{ solicitud.cpms_nombre }}</td>
-
+                                                                            medicamento.ciex_codigo }}</td>
+                                                                        <td> {{ medicamento.indicaciones }}</td>
                                                                     </tr>
                                                                 </tbody>
-
-
                                                             </table>
                                                         </v-expansion-panel-content>
                                                     </v-expansion-panel>
@@ -393,12 +417,7 @@
                                         </v-expansion-panel>
                                     </v-expansion-panels>
                                 </v-timeline-item>
-
                             </v-timeline>
-
-
-
-
                         </v-card-text>
                     </v-tab-item>
 
@@ -445,6 +464,8 @@ export default {
             apiResource: '/externa/atenciones',
             loading: false,
             dialog: false,
+            tabdos: 0,
+
             tab: 0, // Inicia en la primera pestaña
             documento_paciente: null,
             documento_medico: null,

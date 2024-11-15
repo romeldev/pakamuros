@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use DateTime;
+use Carbon\Carbon;
+
 
 
 
@@ -61,6 +64,7 @@ class AuthController extends Controller
         // Recupera el token desde el cuerpo de la solicitud
         $token = $request->token;
     
+
         // Inicializa cURL
         $curl = curl_init();
     
@@ -81,8 +85,8 @@ class AuthController extends Controller
                 'sol_numero_documento' => $request->sol_numero_documento,
                 'sol_ipress_codigo' => '00007686',
                 'sol_upss_codigo' => '222500',
-                // 'sol_tiempo' => $request->tiempoAtencion,
-                'sol_tiempo' => '1'
+                'sol_tiempo' => $request->tiempoAtencion,
+                // 'sol_tiempo' => '1'
                 
             ]),
         ]);
@@ -106,12 +110,18 @@ class AuthController extends Controller
         // Verifica si la solicitud fue exitosa
         if ($httpCode == 201) {
 
+            $fechaInicio = Carbon::createFromFormat('Y-m-d H:i', $data['data']['created_at']);
+            $formattedFechaInicio = $fechaInicio->format('d/m/Y H:i:s');
+            $fechaTermino = Carbon::createFromFormat('Y-m-d H:i', $data['data']['expires_at']);
+            $formattedFechaTermino = $fechaTermino->format('d/m/Y H:i:s');
 
             DB::table('Solicitudes')->insert([
                 'IdSolicitud' => $data['data']['id'],
                 'Estado' => '1',
-                'FechaInicio' => $data['data']['created_at'],
-                'FechaTermino' => $data['data']['expires_at'],
+                // 'FechaInicio' => $data['data']['created_at'], 
+                'FechaInicio' => $formattedFechaInicio,
+                'FechaTermino' => $formattedFechaTermino,
+                // 'FechaTermino' => $data['data']['expires_at']->format('Y-m-d H:i:s'),
                 'documentoPaciente' => $request->pac_numero_documento,
                 'documentoEmpleado' => $request->sol_numero_documento,
             ]);
@@ -121,6 +131,7 @@ class AuthController extends Controller
             return response()->json([
                 'message' => 'Solicitud generada',
                 'data' => $data['data'] ?? null // Ajusta según la estructura de la respuesta
+                
             ]);
         } else {
             // Maneja cualquier error de la respuesta

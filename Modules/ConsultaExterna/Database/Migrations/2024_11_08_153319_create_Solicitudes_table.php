@@ -26,7 +26,7 @@ class CreateSolicitudesTable extends Migration
             $table->integer('IdCita')->nullable();
             $table->integer('IdProgramacion')->nullable();
             $table->boolean('Estado')->default(1);
-            $table->index('IdAtencion');
+            $table->index('IdAtencion'); 
         });
     }
 
