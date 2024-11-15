@@ -38161,18 +38161,34 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       return state.appname;
     },
     GET_ESTANCIA_ACTUAL: function GET_ESTANCIA_ACTUAL(state) {
-      return _toConsumableArray(state.estancias).sort(function (a, b) {
+      var estancias = state.estancias.filter(function (estancia) {
+        return estancia.IdAtencion === state.IdAtencion;
+      });
+      return _toConsumableArray(estancias).sort(function (a, b) {
         return b.Secuencia - a.Secuencia;
       }).at(0) || {};
+      //return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
     },
+
     GET_EVOLUCION_ACTUAL: function GET_EVOLUCION_ACTUAL(state) {
-      return state.evoluciones.at(0) || {};
+      var evoluciones = state.evoluciones.filter(function (evo) {
+        return evo.IdAtencion === state.IdAtencion;
+      });
+      return evoluciones.at(0) || {};
+      //return state.evoluciones.at(0) ||{}
     },
+
     GET_EVOLUCION_CERO: function GET_EVOLUCION_CERO(state) {
-      return state.evoluciones.at(-1) || {};
+      var evoluciones = state.evoluciones.filter(function (evo) {
+        return evo.IdAtencion === state.IdAtencion;
+      });
+      return evoluciones.at(-1) || {};
     },
     GET_ESTANCIA_INGRESO: function GET_ESTANCIA_INGRESO(state) {
-      return state.estancias.at(-1) || {};
+      var estancias = state.estancias.filter(function (estancia) {
+        return estancia.IdAtencion === state.IdAtencion;
+      });
+      return estancias.at(-1) || {};
     }
   },
   mutations: {
