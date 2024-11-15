@@ -6,7 +6,7 @@
             <VueSwitch class="mt-1 ml-2" labelTrue="SOLO ADMINISTRADO EN EL SEGUIMIENTO" v-model="AdminEnSeguimiento" />
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3 info" x-small
-                @click="$emit('click:crud', 'create', { IdMedicamento: IdMedicamento, IdSeguimiento: IdSeguimiento })">
+                @click="$emit('click:crud', 'create', { IdIntervencion: IdIntervencion, IdSeguimiento: IdSeguimiento })">
                 <v-icon small left>mdi-plus</v-icon> NUEVO
             </v-btn>
         </v-card-subtitle>
@@ -51,7 +51,7 @@ export default {
         apiUrl: '/enfermeria/kardex/seguimiento/solucion',
         IdSeguimiento: null,
         AdminEnSeguimiento: true,
-        IdMedicamento: null,
+        IdIntervencion: null,
         form: new Form({
             TipoSolucion: null,
         }),
@@ -73,20 +73,20 @@ export default {
             medicamentos: state => state.enfermeria.kardex.form.Medicamentos || [],
         }),
         titleCmp() {
-            if (this.isNull(this.IdMedicamento)) return 'ADMINISTRACIÓNES DE MEDICAMENTOS';
-            return `ADMINISTRACIÓNES DE MEDICAMENTO (${this.medicamento.Insumo?.toUpperCase()})`;
+            if (this.isNull(this.IdIntervencion)) return 'EJECUCIONES DE INTERVENCIONES';
+            return `EJECUCIONES DE INTERVENCION (${this.medicamento.Insumo?.toUpperCase()})`;
         },
         seguimiento() {
             return this.seguimientos.find(x => x.IdSeguimiento == this.IdSeguimiento) || {};
         },
         medicamento() {
-            return this.medicamentos.find(x => x.IdMedicamento == this.IdMedicamento) || {};
+            return this.medicamentos.find(x => x.IdIntervencion == this.IdIntervencion) || {};
         },
         administraciones() {
             let filters = this.seguimiento.MedicamentoAdministraciones;
             if (!this.AdminEnSeguimiento) filters = this.seguimientos.map(x => x.MedicamentoAdministraciones).flat();
-            if (this.isNull(this.IdMedicamento)) return filters;
-            return filters.filter(x => x.IdMedicamento == this.IdMedicamento);
+            if (this.isNull(this.IdIntervencion)) return filters;
+            return filters.filter(x => x.IdIntervencion == this.IdIntervencion);
         },
 
     },

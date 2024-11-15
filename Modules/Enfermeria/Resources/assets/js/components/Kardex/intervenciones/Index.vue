@@ -26,9 +26,9 @@ export default {
         AdminForm
     },
     methods: {
-        clickItem(IdMedicamento) {
-            this.$refs.adminFormRef.form.IdMedicamento = IdMedicamento;
-            this.$refs.adminListRef.IdMedicamento = IdMedicamento;
+        clickItem(IdIntervencion) {
+            this.$refs.adminFormRef.form.IdIntervencion = IdIntervencion;
+            this.$refs.adminListRef.IdIntervencion = IdIntervencion;
         }
     }
 

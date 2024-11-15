@@ -36,8 +36,14 @@
                             :error="form.errors.has('FrecuenciaPersonalizada')"
                             :error-messages="form.errors.get('FrecuenciaPersonalizada')" />
                     </v-col>
+                    <v-col cols="12" v-if="tipoIntervencion.RequiereResultado">
+                        <v-text-field dense outlined label="Valor Intervención"
+                            v-model="form.Resultado" hide-details="auto"
+                            :error="form.errors.has('Resultado')"
+                            :error-messages="form.errors.get('Resultado')" />
+                    </v-col>
                     <v-col cols="12">
-                        <v-text-field dense outlined label="Observaciones"
+                        <v-textarea dense outlined label="Observaciones" rows="2"
                             v-model="form.Observaciones" hide-details="auto"
                             :error="form.errors.has('Observaciones')"
                             :error-messages="form.errors.get('Observaciones')" />
@@ -72,6 +78,7 @@ export default {
             IdProducto: null,
             Producto: null,
             IdFrecuencia: null,
+            IdTipoFinanciamiento: null,
             FrecuenciaPersonalizada: null,
             IdEmpleado: null,
             Observaciones: null,
@@ -82,7 +89,8 @@ export default {
             atencion: (state) => state.enfermeria.kardex.form.Atencion,
         }),
         tipoIntervencion() {
-            return this.meta.tipos.find((item) => item.IdTipo == this.form.IdTipo) || {};
+            if (!this.form.IdTipo) return {};
+            return this.meta.tipos.find((item) => item.value == this.form.IdTipo) || {};
         },
     },
     created() {

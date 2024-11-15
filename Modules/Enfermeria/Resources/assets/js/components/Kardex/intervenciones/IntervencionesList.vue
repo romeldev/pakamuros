@@ -27,10 +27,6 @@
                 </template>
             </v-data-table>
         </v-card-text>
-        <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn color="success" small @click="onSubmit()" :disabled="!altered" :loading="busy">Guardar</v-btn>
-        </v-card-actions>
     </v-card>
 </template>
 
@@ -86,15 +82,11 @@ export default {
         }
     },
     mounted() {
-        this.fetchMeta();
         this.dataOriginal = JSON.stringify(this.items);
     },
     methods: {
         clickCrud(action, item) {
             this.$emit('clickCrud', action, item);
-        },
-        onDelete(index) {
-            this.$emit('onDelete', index);
         },
         clickRow(row) {
             this.IdIntervencion = row.IdIntervencion === this.IdIntervencion ? null : row.IdIntervencion;
@@ -107,85 +99,16 @@ export default {
             let height = (window.innerHeight / 2) - 200;
             return height;
         },
-        async fetchMeta() {
-            try {
-                let { data } = await this.$fetchCommon('/enfermeria/common', 'metaKardexIntervenciones');
-                this.meta = data;
-            } catch (error) {
-                this.$toast2("error", error);
+        update(event, data) {
+            let index = this.items.findIndex(x => x.IdIntervencion == data.IdIntervencion);
+            if (event == 'create') {
+                this.items.unshift(data);
+            } else if (event == 'edit') {
+                this.items[index] = data;
+                this.data.Intervenciones = JSON.parse(JSON.stringify(this.items));
+            } else if (event == 'delete') {
+                this.items.splice(index, 1);
             }
-        },
-        changeFrecuencia(idx) {
-            this.items[idx].FrecuenciaPersonalizada = null;
-        },
-        changeTipo(idx) {
-            this.items[idx].Producto = null;
-            this.items[idx].IdProducto = null;
-        },
-        async focusDetail(index) {
-            await this.$nextTick();
-            const insRef = this.$refs[`insRef${index}`];
-            Array.isArray(insRef) ? insRef[0].focus() : insRef.focus();
-            this.items[index].Producto = null;
-        },
-        addClearInsumo() {
-            let index = this.items.length;
-            this.items.push({
-                IdProducto: null,
-                Producto: null,
-                Valor: null,
-                New: true,
-            });
-            this.focusDetail(index);
-        },
-        rmInsumo(index) {
-            this.items.splice(index, 1);
-        },
-        clearInsumo(index) {
-            this.items[index].IdProducto = null;
-            this.items[index].Insumo = null;
-            this.items[index].Precio = null;
-            this.items[index].IdViaAdministracion = null;
-            this.items[index].DosisUnitaria = null;
-            this.items[index].UnidadMedida = null;
-            this.items[index].IdFrecuencia = null;
-            this.items[index].FrecuenciaPersonalizada = null;
-            this.items[index].DuracionTratamiento = null;
-            this.items[index].IdTipoFinanciamiento = this.atencion.IdTipoFinanciamiento
-        },
-        async handleInsumo(item, index) {
-            this.items[index].IdProducto = item.IdProducto;
-            this.items[index].Insumo = item.Nombre;
-            this.items[index].Precio = item.Precio;
-            this.items[index].UnidadMedida = item.FormaFarmaceutica;
-            this.items[index].IdTipoFinanciamiento = this.atencion.IdTipoFinanciamiento
-            await this.$nextTick();
-            const insRef = this.$refs[`cantRef${index}`];
-            Array.isArray(insRef) ? insRef[0].focus() : insRef.focus();
-        },
-        async onSubmit() {
-            try {
-                this.busy = true;
-                let { data } = await axios.post(`/enfermeria/kardex/seguimiento/medicamento/${this.data.IdKardex}`, {
-                    Medicamentos: this.items,
-                });
-                this.data.Medicamentos = JSON.parse(JSON.stringify(data.data));
-                this.dataOriginal = JSON.stringify(data.data);
-            } catch (error) {
-                this.$toast2("error", error);
-                if (error.response && error.response.status === 422) {
-                    this.errors.set(this.extractErrors(error.response));
-                }
-            } finally {
-                this.busy = false;
-            }
-        },
-        detailError(idx) {
-            return this.form.errors.get(`Medicamentos.${idx}.DosisUnitaria`)
-                || this.form.errors.get(`Medicamentos.${idx}.IdProducto`)
-                || this.form.errors.get(`Medicamentos.${idx}.Cantidad`)
-                || this.form.errors.get(`Medicamentos.${idx}.Precio`)
-                || this.form.errors.get(`Medicamentos.${idx}.Total`)
         },
     }
 
