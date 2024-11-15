@@ -7,8 +7,12 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Etnia;
+use App\SIGH\Models\Maestra\Pais;
 use Illuminate\Http\Request;
 use Modules\ConsultaExterna\Models\HisLab;
+use Modules\His\Models\HisFinanciador;
+use Modules\Maestro\Models\TipoEdad;
+use Modules\Maestro\Models\TipoSexo;
 
 class CommonController extends Controller
 {
@@ -29,9 +33,13 @@ class CommonController extends Controller
 
     public function getMetaHisForm(){
         $data['servicios'] = Servicio::where('idEstado','1')->DisplaySelect();
-        $data['tiposDoc'] = DocIdentidad::DisplaySelect();
-        $data['etnias'] = Etnia::DisplaySelectHis();
-        $data['condiciones'] = Atencion::tiposCondicion();
+        $data['tiposDocumento'] = DocIdentidad::DisplaySelect();
+        $data['etnias'] = Etnia::DisplaySelectHis(); // ok
+        $data['condiciones'] = Atencion::tiposCondicion(); // ok
+        $data['tiposEdad'] = TipoEdad::whereIn('Codigo',['A','M','D'])->DisplaySelect(); // ok
+        $data['financiadores'] = HisFinanciador::DisplaySelect();
+        $data['tiposSexo'] = TipoSexo::DisplaySelect();
+        $data['paises'] = Pais::DisplaySelect();
         return response()->json($data);
     }
 }

@@ -19,6 +19,7 @@ class DetalleHisResource extends JsonResource
         return [
             'Id'            => $this->Id,
             'IdAtencion'    => $this->IdAtencion,
+            'Cuenta'        => $this->Atencion->Cuenta->IdCuentaAtencion,
             'IdServicio'    => $this->IdServicio,
             'IdMedico'      => $this->IdMedico,
             'IdPaciente'    => $this->IdPaciente,
@@ -29,11 +30,12 @@ class DetalleHisResource extends JsonResource
             'NroArchivo'    => $this->NroArchivo,
 
             'FechaNacimiento'   => $this->FechaNacimiento,
-            'IdFinanciamiento' => $this->IdFinanciamiento,
-            'IdEtnia'       => $this->IdEtnia,
+            'IdFinanciador' => $this->IdFinanciamiento,
+            'IdEtnia'       => $this->Etnia->IdEtniaSis,
             'Edad'          => $this->Edad,
             'IdEdad'        => $this->IdEdad,
             'IdSexo'        => $this->IdSexo,
+            'IdPais'        => $this->Paciente->IdPaisNacimiento,
             'Pc'            => $this->Pc,
             'Pab'           => $this->Pab,
             'Peso'          => $this->Peso,

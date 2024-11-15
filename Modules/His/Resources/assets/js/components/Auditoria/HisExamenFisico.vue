@@ -1,0 +1,83 @@
+<template>
+    <v-card outlined>
+        <v-card-subtitle class="d-flex py-2">
+            <v-icon left>{{icon}}</v-icon>
+            {{ title }}
+        </v-card-subtitle>
+
+        <v-card-text class="pt-1">
+            <v-row>
+                <v-col cols="12" sm="3">
+                    <v-text-field dense outlined
+                        label="Peso"
+                        v-model="form.NumeroDocumento"
+                        hide-details="auto"
+                        :error="form.errors.has('Peso')"
+                        :error-messages="form.errors.get('Peso')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="3">
+                    <v-text-field dense outlined
+                        label="Talla"
+                        v-model="form.NumeroDocumento"
+                        hide-details="auto"
+                        :error="form.errors.has('Peso')"
+                        :error-messages="form.errors.get('Peso')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined
+                        label="Hemoglobina"
+                        v-model="form.NumeroDocumento"
+                        hide-details="auto"
+                        :error="form.errors.has('Hb')"
+                        :error-messages="form.errors.get('Hb')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined
+                        label="Perímetro Cefálico"
+                        v-model="form.NumeroDocumento"
+                        hide-details="auto"
+                        :error="form.errors.has('Pc')"
+                        :error-messages="form.errors.get('Pc')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined
+                        label="Perímetro Abdominal"
+                        v-model="form.NumeroDocumento"
+                        hide-details="auto"
+                        :error="form.errors.has('Pab')"
+                        :error-messages="form.errors.get('Pab')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+export default {
+    props: {
+        form: { type: Object },
+        readonly: { type: Boolean, default: false },
+    },
+    
+    data() {
+        return {
+            icon: 'mdi-eye',
+            title: 'EXÁMEN FÍSICO',
+        }
+    }
+}
+</script>
+
+<style>
+
+</style>

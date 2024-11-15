@@ -36,9 +36,9 @@
                             </v-col>
                             <v-col cols="12" sm="6" md="7">
                                 <v-select dense outlined
-                                    :items="[]"
+                                    :items="meta.servicios"
                                     label="Servicio"
-                                    v-model="form.CodigoPrestacion"
+                                    v-model="form.IdServicio"
                                     hide-details="auto"
                                     :error="form.errors.has('CodigoPrestacion')"
                                     :error-messages="form.errors.get('CodigoPrestacion')"
@@ -88,6 +88,11 @@
                                 ACTIVIDADES
                             </v-tab>
                             <v-tab>
+                                <v-icon left color="error" v-if="hasErrorDetalles('ExamenFisico')">mdi-alert-circle</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                EXÁMEN FÍSICO
+                            </v-tab>
+                            <v-tab>
                                 <v-icon left color="error" v-if="errorObservacion">mdi-file-document-remove</v-icon>
                                 <v-icon left v-else>mdi-file-outline</v-icon>
                                 OBSERVACIÓN
@@ -111,6 +116,16 @@
                                     :readonly="readonly"
                                 />
                             </v-tab-item>
+
+                            <v-tab-item>
+                                <HisExamenFisico
+                                    :items="form.Diagnosticos"
+                                    :form="form"
+                                    form-key="Diagnosticos"
+                                    :readonly="readonly"
+                                />
+                            </v-tab-item>
+
                             <v-tab-item>
                                 <HisObservacion
                                     :form="form"
@@ -130,7 +145,6 @@
                 >
                     <v-icon>mdi-printer</v-icon>
                 </v-btn>
-                RF: {{ form.IdResponsableFinal }}
 
                 <v-spacer></v-spacer>
                 <v-btn color="error"
@@ -173,12 +187,13 @@
 import HisCabecera from './HisCabecera.vue'
 import HisObservacion from './HisObservacion.vue'
 import HisActividades from './HisActividades.vue'
+import HisExamenFisico from './HisExamenFisico.vue';
 
 export default {
     components: {
         HisCabecera,
         HisActividades,
-        //FuaObservaciones,
+        HisExamenFisico,
         HisObservacion,
     },
 
@@ -199,114 +214,50 @@ export default {
 
             form: new Form({
                 Id: null,
-                Cuenta: null,
-                IdEstado: null,
-                Establecimiento: {
-                    Nombre: null,
-                    IdEstablecimiento: null
-                },
-
-                Correlativo: null,
-
-                IpressRenaes: null,
-                IpressNombre: null,
-
-                Diagnosticos: [],
-                Procedimientos: [],
-                Smis: [],
-
-                // Personal que atiende
-                PersonalAtiende: null,
-                CodigoOfertaFlexible: null,
-                IdLugarAtencion: null,
-                IdTipoAtencion: null,
-                OrigenRefRenaes: null,
-                OrigenRefNumero: null,
-                OrigenRef: null,
-
-                // Datos del asegurado/Usuario
-                IdTipoDocumento: null,
-                NumeroDocumento: null,
-                NumeroHistoria: null,
-                ApellidoPaterno: null,
-                ApellidoMaterno: null,
-                PrimerNombre: null,
-                OtrosNombres: null,
-                ApellidosNombres: null,
-
-                IdSexo: null,
-                IdEtnia: null,
-                IdEdad: null,
-                Edad: null,
-                IdCondicionMaterna: null,
-                FechaParto: null,
-                FechaNacimiento: null,
-                FechaFallecimiento: null,
-
-                AfiliacionDisa: null,
-                AfiliacionTipoFormato: null,
-                AfiliacionNroFormato: null,
-                IdSiasis: null,
-
-                AfiliacionCodigo: null,
-                AfiliacionNroIntegrante: null,
-                AfiliacionIdPlan: null,
-                IdDistritoDomicilio: null,
-
-                // Datos de la atencion
                 IdAtencion: null,
-                IdAtenciones: [],
-                IdCuentas: [],
+                Cuenta:null,
+                IdServicio: null,
+                IdMedico: null,
+                IdPaciente: null,
+                Actividades: [],
+                Paciente: {},
+                IdTipoDoc: null,
+                NroDocumento: null,
+                NroArchivo: null,
+
+                FechaNacimiento: null,
+                IdFinanciador: null,
+                IdEtnia: null,
+                Edad: null,
+                IdEdad: null,
+                IdSexo: null,
+                Pc: null,
+                Pab: null,
+                Peso: null,
+                Talla: null,
+                Hb: null,
+                IdTipoCondicionAlServicio: null,
+                IdTipoCondicionALEstab: null,
+                PesonalAtiende: null,
+                
+                Numeroafiliacion: null,
                 FechaAtencion: null,
-                CodigoUps: null,
-                CodigoAutorizacion: null,
-                NroFuaVincular: null,
-
-                // Concepto Prestacional
-                IdModalidadAtencion: null,
-                CpAutorizacion: null,
-                CpMonto: null,
-                CodigoPrestacion: null,
-
-                // Hospitalizacion
-                FechaIngresoHos: null,
-                FechaAltaHos: null,
-                FechaCorteAdmin: null,
-
-                // Salida
-                IdDestinoAsegurado: null,
-                DestinoRefRenaes: null,
-                DestinoRefNumero: null,
-                DestinoRef: null,
+                //EstadoRegistro: null,
+                IdUps: null,
+                Establecimiento: null,
 
 
-                Responsable: {
-                    IdEmpleado: null,
-                    IdTipoDocumento: null,
-                    NumeroDocumento: null,
-                    IdTipoPersonal: null,
-                    IdEspecialidad: null,
-                    EsEgresado: null, // 1: No egresado, 0: Egresado
-                    Colegiatura: null,
-                    Rne: null,
-                    ApellidosNombres: null,
-                },
-
-                Manual: false,
-                Observaciones: [],
-                Observacion: null,
-
-
-                CodigoAutorizacion: null,
-                FuaVinculado: null,
-                IdResponsableFinal: null,
             }),
 
             meta: {
                 servicios: [],
-                tiposDoc: [],
+                tiposDocumento: [],
                 etnias: [],
                 condiciones: [],
+                tiposEdad: [],
+                financiadores: [],
+                tiposSexo: [],
+                paises: [],
             },
             loadingMeta: false,
             loadedMeda: false,
@@ -448,10 +399,8 @@ export default {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}/${IdHis}`)
                 //this.fillItem(data.data)
-                this.form.fill(data)
-                console.log('data:::'+JSON.stringify(this.form.data()));
-                
-
+                //data.data.FechaAtencion = this.$moment(data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
+                this.fillItem(data.data)
 
             } catch (error) {
                 console.error(error.message)
@@ -464,9 +413,9 @@ export default {
         fillItem(data){
             data.FechaNacimiento = this.$moment(data.FechaNacimiento).format('YYYY-MM-DD')
             data.FechaAtencion = this.$moment(data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
-            data.FechaParto = data.FechaParto? this.$moment(data.FechaParto).format('YYYY-MM-DD'): null
+            /*data.FechaParto = data.FechaParto? this.$moment(data.FechaParto).format('YYYY-MM-DD'): null
             data.FechaCorteAdmin = data.FechaCorteAdmin? this.$moment(data.FechaCorteAdmin).format('YYYY-MM-DD'): null
-            data.FechaFallecimiento = data.FechaFallecimiento? this.$moment(data.FechaFallecimiento).format('YYYY-MM-DD'): null
+            data.FechaFallecimiento = data.FechaFallecimiento? this.$moment(data.FechaFallecimiento).format('YYYY-MM-DD'): null*/
             this.form.fill(data)
         },
 
