@@ -32,41 +32,51 @@
                 disable-filtering disable-pagination hide-default-footer :loading="busy" :height="calHeight()"
                 @click:row="clickRow($event)">
                 <template v-slot:[`item.Insumo`]="{ index }">
-                    <VSelectMedicamento v-model="items[index].Insumo" :ref="`insRef${index}`" class="rm-inputline"
-                        :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top
+                    <VSelectMedicamento v-if="items[index].New" v-model="items[index].Insumo" :ref="`insRef${index}`"
+                        class="rm-inputline" :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top
                         :readonly="busy || !isNull(items[index].IdMedicamento)"
                         @click:item="handleInsumo($event, index)" @click:clear="clearInsumo(index)"
                         :search="isNull(items[index].IdInsumo)" :errors="`Medicamentos.${index}.IdInsumo`" />
+                    <span v-else>{{ items[index].Insumo }}</span>
                 </template>
                 <template v-slot:[`item.Via`]="{ index }">
-                    <v-autocomplete dense :items="meta.vias" v-model="items[index].IdViaAdministracion"
-                        class="rm-inputline" hide-details="auto"
+                    <v-autocomplete dense :items="meta.vias" v-if="items[index].New"
+                        v-model="items[index].IdViaAdministracion" class="rm-inputline" hide-details="auto"
                         :error-messages="errors.get(`Medicamentos.${index}.IdViaAdministracion`)" :readonly="busy">
                     </v-autocomplete>
+                    <span v-else>{{ items[index].Via }}</span>
                 </template>
                 <template v-slot:[`item.DosisUnitaria`]="{ index }">
-                    <v-text-field dense type="number" v-model="items[index].DosisUnitaria" hide-details="auto"
-                        class="rm-inputline" :error-messages="errors.get(`Medicamentos.${index}.DosisUnitaria`)" />
+                    <v-text-field dense type="number" v-if="items[index].New" v-model="items[index].DosisUnitaria"
+                        hide-details="auto" class="rm-inputline"
+                        :error-messages="errors.get(`Medicamentos.${index}.DosisUnitaria`)" />
+                    <span v-else>{{ items[index].DosisUnitaria }}</span>
                 </template>
                 <template v-slot:[`item.UnidadMedida`]="{ index }">
-                    <v-text-field dense v-model="items[index].UnidadMedida" hide-details="auto" tabindex="-1"
-                        class="rm-inputline" :error-messages="errors.get(`Medicamentos.${index}.UnidadMedida`)" />
+                    <v-text-field dense v-if="items[index].New" v-model="items[index].UnidadMedida" hide-details="auto"
+                        tabindex="-1" class="rm-inputline"
+                        :error-messages="errors.get(`Medicamentos.${index}.UnidadMedida`)" />
+                    <span v-else>{{ items[index].UnidadMedida }}</span>
                 </template>
                 <template v-slot:[`item.Frecuencia`]="{ index }">
-                    <v-autocomplete dense :items="meta.frecuencias" v-model="items[index].IdFrecuencia"
-                        class="rm-inputline" hide-details="auto" :error="errors.has('IdFrecuencia')"
-                        @change="changeFrecuencia(index)"
+                    <v-autocomplete dense :items="meta.frecuencias" v-if="items[index].New"
+                        v-model="items[index].IdFrecuencia" class="rm-inputline" hide-details="auto"
+                        :error="errors.has('IdFrecuencia')" @change="changeFrecuencia(index)"
                         :error-messages="errors.get(`Medicamentos.${index}.IdFrecuencia`)" :readonly="busy">
                     </v-autocomplete>
-                    <v-text-field v-if="items[index].IdFrecuencia === 1" dense
+                    <span v-else>{{ items[index].Frecuencia }}</span>
+                    <v-text-field v-if="items[index].IdFrecuencia === 1 && items[index].New" dense
                         v-model="items[index].FrecuenciaPersonalizada" hide-details="auto"
                         :error="errors.has('FrecuenciaPersonalizada')" class="rm-inputline"
                         :error-messages="errors.get(`Medicamentos.${index}.FrecuenciaPersonalizada`)" />
+                    <span v-if="items[index].IdFrecuencia === 1 && !items[index].New">{{
+                        items[index].FrecuenciaPersonalizada }}</span>
                 </template>
                 <template v-slot:[`item.DuracionTratamiento`]="{ index }">
-                    <v-text-field dense v-model="items[index].DuracionTratamiento" hide-details="auto"
-                        class="rm-inputline" :error="errors.has('DuracionTratamiento')"
+                    <v-text-field dense v-if="items[index].New" v-model="items[index].DuracionTratamiento"
+                        hide-details="auto" class="rm-inputline" :error="errors.has('DuracionTratamiento')"
                         :error-messages="errors.get(`Medicamentos.${index}.DuracionTratamiento`)" />
+                    <span v-else>{{ items[index].DuracionTratamiento }}</span>
                 </template>
                 <template v-slot:[`item.actions`]="{ index }">
                     <v-btn icon small @click="rmInsumo(index)" :disabled="busy">
@@ -182,6 +192,7 @@ export default {
                 Insumo: null,
                 Cantidad: null,
                 Unidad: null,
+                New: true,
             });
             this.focusDetail(index);
         },
@@ -221,7 +232,8 @@ export default {
                 IdFrecuencia: item.IdFrecuencia,
                 FrecuenciaPersonalizada: item.Observaciones,
                 DuracionTratamiento: item.DuracionTratamiento,
-                IdTipoFinanciamiento: this.atencion.IdTipoFinanciamiento
+                IdTipoFinanciamiento: this.atencion.IdTipoFinanciamiento,
+                New: true,
             });
         },
         async onSubmit() {

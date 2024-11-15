@@ -4,26 +4,9 @@
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
-            <v-btn-toggle rounded>
-                <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn small icon rounded @click="addClearInsumo()" :disabled="busy" v-bind="attrs" v-on="on">
-                            <v-icon color="primary">mdi-plus</v-icon>
-                        </v-btn>
-                    </template>
-                    <span>NUEVO MEDICAMENTO</span>
-                </v-tooltip>
-                <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn small icon rounded @click="$refs.receta.open(atencion.IdAtencion)" :disabled="busy"
-                            v-bind="attrs" v-on="on">
-                            <v-icon color="warning">mdi-magnify</v-icon>
-                        </v-btn>
-                    </template>
-                    <span>CARGAR MEDICAMENTO DE RECETA</span>
-                </v-tooltip>
-            </v-btn-toggle>
-            <RecetasModal ref="receta" @click:item="handleInsumoReceta" />
+            <v-btn rounded class="ml-3 info" x-small @click="addClearInsumo()">
+                <v-icon small left>mdi-plus</v-icon> NUEVO
+            </v-btn>
 
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
@@ -32,41 +15,51 @@
                 disable-filtering disable-pagination hide-default-footer :loading="busy" :height="calHeight()"
                 @click:row="clickRow($event)">
                 <template v-slot:[`item.Insumo`]="{ index }">
-                    <VSelectMedicamento v-model="items[index].Insumo" :ref="`insRef${index}`" class="rm-inputline"
-                        :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top
+                    <VSelectServicio v-if="items[index].New" v-model="items[index].Insumo" :ref="`insRef${index}`"
+                        class="rm-inputline" :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top
                         :readonly="busy || !isNull(items[index].IdMedicamento)"
                         @click:item="handleInsumo($event, index)" @click:clear="clearInsumo(index)"
                         :search="isNull(items[index].IdInsumo)" :errors="`Medicamentos.${index}.IdInsumo`" />
+                    <span v-else>{{ items[index].Insumo }}</span>
                 </template>
                 <template v-slot:[`item.Via`]="{ index }">
-                    <v-autocomplete dense :items="meta.vias" v-model="items[index].IdViaAdministracion"
-                        class="rm-inputline" hide-details="auto"
+                    <v-autocomplete dense :items="meta.vias" v-if="items[index].New"
+                        v-model="items[index].IdViaAdministracion" class="rm-inputline" hide-details="auto"
                         :error-messages="errors.get(`Medicamentos.${index}.IdViaAdministracion`)" :readonly="busy">
                     </v-autocomplete>
+                    <span v-else>{{ items[index].Via }}</span>
                 </template>
                 <template v-slot:[`item.DosisUnitaria`]="{ index }">
-                    <v-text-field dense type="number" v-model="items[index].DosisUnitaria" hide-details="auto"
-                        class="rm-inputline" :error-messages="errors.get(`Medicamentos.${index}.DosisUnitaria`)" />
+                    <v-text-field dense type="number" v-if="items[index].New" v-model="items[index].DosisUnitaria"
+                        hide-details="auto" class="rm-inputline"
+                        :error-messages="errors.get(`Medicamentos.${index}.DosisUnitaria`)" />
+                    <span v-else>{{ items[index].DosisUnitaria }}</span>
                 </template>
                 <template v-slot:[`item.UnidadMedida`]="{ index }">
-                    <v-text-field dense v-model="items[index].UnidadMedida" hide-details="auto" tabindex="-1"
-                        class="rm-inputline" :error-messages="errors.get(`Medicamentos.${index}.UnidadMedida`)" />
+                    <v-text-field dense v-if="items[index].New" v-model="items[index].UnidadMedida" hide-details="auto"
+                        tabindex="-1" class="rm-inputline"
+                        :error-messages="errors.get(`Medicamentos.${index}.UnidadMedida`)" />
+                    <span v-else>{{ items[index].UnidadMedida }}</span>
                 </template>
                 <template v-slot:[`item.Frecuencia`]="{ index }">
-                    <v-autocomplete dense :items="meta.frecuencias" v-model="items[index].IdFrecuencia"
-                        class="rm-inputline" hide-details="auto" :error="errors.has('IdFrecuencia')"
-                        @change="changeFrecuencia(index)"
+                    <v-autocomplete dense :items="meta.frecuencias" v-if="items[index].New"
+                        v-model="items[index].IdFrecuencia" class="rm-inputline" hide-details="auto"
+                        :error="errors.has('IdFrecuencia')" @change="changeFrecuencia(index)"
                         :error-messages="errors.get(`Medicamentos.${index}.IdFrecuencia`)" :readonly="busy">
                     </v-autocomplete>
-                    <v-text-field v-if="items[index].IdFrecuencia === 1" dense
+                    <span v-else>{{ items[index].Frecuencia }}</span>
+                    <v-text-field v-if="items[index].IdFrecuencia === 1 && items[index].New" dense
                         v-model="items[index].FrecuenciaPersonalizada" hide-details="auto"
                         :error="errors.has('FrecuenciaPersonalizada')" class="rm-inputline"
                         :error-messages="errors.get(`Medicamentos.${index}.FrecuenciaPersonalizada`)" />
+                    <span v-if="items[index].IdFrecuencia === 1 && !items[index].New">{{
+                        items[index].FrecuenciaPersonalizada }}</span>
                 </template>
                 <template v-slot:[`item.DuracionTratamiento`]="{ index }">
-                    <v-text-field dense v-model="items[index].DuracionTratamiento" hide-details="auto"
-                        class="rm-inputline" :error="errors.has('DuracionTratamiento')"
+                    <v-text-field dense v-if="items[index].New" v-model="items[index].DuracionTratamiento"
+                        hide-details="auto" class="rm-inputline" :error="errors.has('DuracionTratamiento')"
                         :error-messages="errors.get(`Medicamentos.${index}.DuracionTratamiento`)" />
+                    <span v-else>{{ items[index].DuracionTratamiento }}</span>
                 </template>
                 <template v-slot:[`item.actions`]="{ index }">
                     <v-btn icon small @click="rmInsumo(index)" :disabled="busy">
@@ -96,10 +89,10 @@ export default {
         readonly: { type: Boolean, default: false },
     },
     data: () => ({
-        icon: 'mdi-pill',
+        icon: 'mdi-account-injury',
         title: 'INTERVENCIONES DE  ENFERMERÍA',
         IdSeguimiento: null,
-        IdMedicamento: null,
+        IdIntervencion: null,
         busy: false,
         errors: new Errors(),
         meta: new Object(),
@@ -119,7 +112,7 @@ export default {
             data: state => state.enfermeria.kardex.form,
             atencion: (state) => state.enfermeria.kardex.form.Atencion,
             seguimientos: state => state.enfermeria.kardex.form.Seguimientos || [],
-            items: state => state.enfermeria.kardex.form.Medicamentos || [],
+            items: state => state.enfermeria.kardex.form.Intervenciones || [],
         }),
         seguimiento() {
             return this.seguimientos.find(x => x.IdSeguimiento == this.IdSeguimiento) || {};
@@ -148,11 +141,11 @@ export default {
             this.$emit('onDelete', index);
         },
         clickRow(row) {
-            this.IdMedicamento = row.IdMedicamento === this.IdMedicamento ? null : row.IdMedicamento;
-            this.$emit('click:row', this.IdMedicamento);
+            this.IdIntervencion = row.IdIntervencion === this.IdIntervencion ? null : row.IdIntervencion;
+            this.$emit('click:row', this.IdIntervencion);
         },
         setColorRow(item) {
-            return (item.IdMedicamento === this.IdMedicamento) ? 'background-color: #fde9ef!important;cursor: pointer;' : 'cursor: pointer';
+            return (item.IdIntervencion === this.IdIntervencion) ? 'background-color: #fde9ef!important;cursor: pointer;' : 'cursor: pointer';
         },
         calHeight() {
             let height = (window.innerHeight / 2) - 200;

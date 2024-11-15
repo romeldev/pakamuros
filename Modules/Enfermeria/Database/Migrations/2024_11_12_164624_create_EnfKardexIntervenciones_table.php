@@ -15,15 +15,13 @@ class CreateEnfKardexIntervencionesTable extends Migration
     {
         Schema::create('EnfKardexIntervenciones', function (Blueprint $table) {
             $table->id('IdIntervencion');
-            $table->foreignId('IdSeguimiento')->references('IdSeguimiento')->on('EnfKardexSeguimientos');
+            $table->foreignId('IdKardex')->references('IdKardex')->on('EnfKardex');
             $table->foreignId('IdTipo')->references('IdTipoIntervencion')->on('EnfKardexTiposIntervenciones');
-            $table->longText('Resultado')->nullable();
+            $table->unsignedBigInteger('IdServicio');
             $table->unsignedBigInteger('IdFrecuencia');
             $table->string('FrecuenciaPersonalizada')->nullable();
+            $table->longText('Resultado')->nullable();
 
-            $table->foreignId('IdTurno')->references('Id')->on('enfTurnos');
-            $table->foreignId('IdEstado')->references('IdEstado')->on('EnfKardexEstadosEjecucion');
-            $table->dateTime('FechaHoraEjecucion')->useCurrent();
             $table->dateTime('FechaHoraRegistro')->useCurrent();
             $table->softDeletes();
         });

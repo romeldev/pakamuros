@@ -200,7 +200,7 @@ class CommonController extends Controller
                 'Descripcion' => $item->Descripcion,
             ];
         });
-        $data['farmacias'] = Almacen::where('esFarmacia','1')->displaySelect();
+        $data['farmacias'] = Almacen::where('esFarmacia', '1')->displaySelect();
 
         return response()->json(['data' => $data]);
     }
@@ -350,7 +350,7 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento', 1)->displaySelect();
 
         return response()->json($meta);
     }
@@ -391,7 +391,7 @@ class CommonController extends Controller
         $meta['tiposSexo'] = TipoSexoMaestro::displaySelect();
 
         $meta['areas'] = EmpleadoLugarTrabajo::areas();
-        $meta['roles'] = Rol::where('Estado',true)->orderBy('Nombre')->displaySelect();
+        $meta['roles'] = Rol::where('Estado', true)->orderBy('Nombre')->displaySelect();
         $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
         $meta['departamentos'] = DepartamentoHospital::query()
             ->with(['Especialidades' => function ($query) {
@@ -645,8 +645,12 @@ class CommonController extends Controller
             throw new \Exception("nroCuenta or atencion_id param not found", 1);
         }
         $query = Atencion::with([
-            'paciente', 'medico.empleado', 'fuenteFinanciamiento_sgh',
-            'datosAdicionales.SeguroSis', 'tipoServicio', 'facturacionCuentasAtencion'
+            'paciente',
+            'medico.empleado',
+            'fuenteFinanciamiento_sgh',
+            'datosAdicionales.SeguroSis',
+            'tipoServicio',
+            'facturacionCuentasAtencion'
         ]);
         isset($request->nroCuenta) && $query->where('IdCuentaAtencion', $request->nroCuenta);
         isset($request->atencion_id) && $query->where('IdAtencion', $request->atencion_id);
@@ -666,8 +670,12 @@ class CommonController extends Controller
             throw new \Exception("nroCuenta or atencion_id param not found", 1);
         }
         $query = Atencion::with([
-            'paciente', 'medico.empleado', 'fuenteFinanciamiento_sgh',
-            'datosAdicionales.SeguroSis', 'tipoServicio', 'facturacionCuentasAtencion'
+            'paciente',
+            'medico.empleado',
+            'fuenteFinanciamiento_sgh',
+            'datosAdicionales.SeguroSis',
+            'tipoServicio',
+            'facturacionCuentasAtencion'
         ]);
         isset($request->nroCuenta) && $query->where('IdCuentaAtencion', $request->nroCuenta);
         isset($request->atencion_id) && $query->where('IdAtencion', $request->atencion_id);
@@ -963,7 +971,7 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
-    
+
     public function getMetaSelectFormDepartamentos($request)
     {
         // $data['tipoSubsectorOptions'] = Subsector::displaySelect();
@@ -1095,7 +1103,7 @@ class CommonController extends Controller
         $tiposServicios = $servicios->pluck('TipoServicio')->unique()->values();
 
 
-        $data['estados'] = EstadoCama::orderBy('Descripcion')->get()->map(function($item) {
+        $data['estados'] = EstadoCama::orderBy('Descripcion')->get()->map(function ($item) {
             return [
                 'IdEstado' => $item->IdEstadoCama,
                 'Descripcion' => $item->Descripcion,
@@ -1103,14 +1111,14 @@ class CommonController extends Controller
             ];
         });
 
-        $data['tipos'] = TipoCama::orderBy('Descripcion')->get()->map(function($item) {
+        $data['tipos'] = TipoCama::orderBy('Descripcion')->get()->map(function ($item) {
             return [
                 'IdTipo' => $item->IdTipoCama,
                 'Descripcion' => $item->Descripcion,
             ];
         });
 
-        $data['servicios'] = $servicios->map(function($item) {
+        $data['servicios'] = $servicios->map(function ($item) {
             return [
                 'IdServicio' => $item->IdServicio,
                 'Nombre' => $item->Nombre,
@@ -1118,7 +1126,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['tiposServicios'] = $tiposServicios->map(function($item) {
+        $data['tiposServicios'] = $tiposServicios->map(function ($item) {
             return [
                 'IdTipoServicio' => $item->IdTipoServicio,
                 'Descripcion' => $item->Descripcion,
@@ -1134,4 +1142,24 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    private function getVSelectServicio($request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdTipoFinanciamiento' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = CatalogoServicio::query()
+            ->when($request->search, function ($query, $search) {
+                return $query->where('Codigo', $search)->ORwHERE('Nombre', 'like', "%$search%");
+            })
+            ->with(['Precios' => function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            }])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return \Modules\Common\Http\Resources\CatalogoVSelectServicioResource::collection($data);
+    }
 }

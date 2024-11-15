@@ -68,14 +68,6 @@ export default {
     color: inherit !important;
 }
 
-/*
-thead tr {
-  position: sticky;
-  top: 0;
-  background-color: white;
-  z-index: 1;
-} */
-
 table {
     font-size: 0.8rem;
 }
