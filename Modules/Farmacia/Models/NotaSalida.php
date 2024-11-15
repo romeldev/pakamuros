@@ -52,6 +52,8 @@ class NotaSalida extends MovSalida
         if ($movSalida->generNIenFormaAutomatica()) {
             $request['DocumentoOrigenId'] = $request['DocumentoIdTipo'];
             $request['DocumentoOrigenNumero'] = $request['DocumentoNumero'];
+            $request['MovOrigenNumero'] = $request['MovNumero'];
+            $request['FechaDocOrigen'] = $movSalida->fechaCreacion->format('Y-m-d H:i');
             $request['FechaRecepcion'] = Carbon::now()->format(('Y-m-d H:i'));
             NotaIngreso::store($request);
         }
@@ -68,7 +70,7 @@ class NotaSalida extends MovSalida
     public function anular($request)
     {
         if ($this->idEstadoMovimiento == 0) {
-            throw new \Exception("El movimiento ya se encuentra anulado");
+            throw new \Exception("El movimiento de salida ya se encuentra anulado");
         }
         $detalles = $request['Detalles'];
         $request['IdEstadoMovimiento'] = 0;
@@ -94,43 +96,30 @@ class NotaSalida extends MovSalida
 
     public function anularNotaIngresoAutomatica($request)
     {
-        $date = $this->fechaCreacion->format('Y-m-d H:i:s');
         $mov = MovIngreso::query()
-            ->where('idAlmacenOrigen', $this->idAlmacenOrigen)
-            ->where('idAlmacenDestino', $this->idAlmacenDestino)
-            ->where('idTipoConcepto', $this->idTipoConcepto)
-            ->where('DocumentoIdtipo', $this->DocumentoIdtipo)
-            ->whereNroDocumento( $this->DocumentoNumero)
-            ->where('idUsuario', $this->idUsuario)
-            ->where('Observaciones', $this->Observaciones)
-            // ->where('Total', $this->Total)
-            ->whereYear("fechaCreacion", $this->fechaCreacion->year)
-            ->whereMonth("fechaCreacion", $this->fechaCreacion->month)
-            ->whereDay("fechaCreacion", $this->fechaCreacion->day)
-            // ->whereRaw("fechaCreacion = {ts'$date'}")
-            ->first();
-        if ($mov) {
-            $newData['Parametros'] = $request['Parametros'];
-            $newData['IdAlmacenOrigen'] = $mov->idAlmacenOrigen;
-            $newData['IdAlmacenDestino'] = $mov->idAlmacenDestino;
-            $newData['IdTipoConcepto'] = $mov->idTipoConcepto;
-            $newData['DocumentoIdTipo'] = $mov->DocumentoIdtipo;
-            $newData['DocumentoNumero'] = $mov->DocumentoNumero;
-            $newData['Observaciones'] = $mov->Observaciones;
-            $newData['Total'] = $mov->Total;
+            ->whereHas('NotaIngreso', function ($q) {
+                $q->where('MovOrigenNumero', $this->MovNumero);
+            })->first();
+        if (is_null($mov)) throw new \Exception("No se encontró la nota de ingreso");
 
-            $newData['IdMotivoAnulacion'] = $request['IdMotivoAnulacion'];
-            $newData['Detalles'] = collect($request['Detalles'])->map(function ($detalle) {
-                $detalle['DBSaldos'] = $detalle['DBSaldosNI'];
-                return $detalle;
-            })->toArray();
+        $newData['Parametros'] = $request['Parametros'];
+        $newData['IdAlmacenOrigen'] = $mov->idAlmacenOrigen;
+        $newData['IdAlmacenDestino'] = $mov->idAlmacenDestino;
+        $newData['IdTipoConcepto'] = $mov->idTipoConcepto;
+        $newData['DocumentoIdTipo'] = $mov->DocumentoIdtipo;
+        $newData['DocumentoNumero'] = $mov->DocumentoNumero;
+        $newData['Observaciones'] = $mov->Observaciones;
+        $newData['Total'] = $mov->Total;
 
-            //anular la nota de ingreso
-            $notaIngreso = $mov->notaIngreso;
-            $notaIngreso = $notaIngreso->anular($newData);
-            // dd($notaIngreso);
-        } else {
-            throw new \Exception("No se encontró la nota de ingreso");
-        }
+        $newData['IdMotivoAnulacion'] = $request['IdMotivoAnulacion'];
+        $newData['Detalles'] = collect($request['Detalles'])->map(function ($detalle) {
+            $detalle['DBSaldos'] = $detalle['DBSaldosNI'];
+            return $detalle;
+        })->toArray();
+
+        //anular la nota de ingreso
+        $notaIngreso = $mov->notaIngreso;
+        $notaIngreso = $notaIngreso->anular($newData);
+
     }
 }

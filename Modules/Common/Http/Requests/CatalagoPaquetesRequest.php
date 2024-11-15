@@ -22,7 +22,7 @@ class CatalagoPaquetesRequest extends FormRequest
         $rules =  [
             'IdPuntoCarga' => 'required|integer',
             'IdTipoFinanciamiento' => 'required|integer',
-            'IdServicio' => 'required|integer',
+            //'IdServicio' => 'required|integer',
         ];
         if($this->IdServicio){
             $farmaciasConsultorio = Consultorio::find($this->IdServicio)->Farmacias;

@@ -24,6 +24,7 @@ class NotaIngreso extends ModelSIGH
     protected $table        = "farmMovimientoNotaIngreso";
     protected $primaryKey   = "MovNumero";
     public $incrementing    = false;
+    protected $appends = ['DocumentoOrigenId', 'DocumentoOrigenNumero', 'DocumentoOrigenFecha'];
 
     protected $fillable = [
         'MovNumero',
@@ -41,7 +42,9 @@ class NotaIngreso extends ModelSIGH
         'idFuenteFinanciamiento',
         'idComprobantePago',
         'FechaModificacion',
-        'idUsuarioModifica'
+        'idUsuarioModifica',
+        //new
+        'MovOrigenNumero'
     ];
 
     protected $casts = [
@@ -58,7 +61,8 @@ class NotaIngreso extends ModelSIGH
         'idFuenteFinanciamiento' => 'integer',
         'idComprobantePago' => 'integer',
         'FechaModificacion' => 'datetime',
-        'idUsuarioModifica' => 'integer'
+        'idUsuarioModifica' => 'integer',
+        'MovOrigenNumero' => 'integer'
     ];
 
     protected static function booted()
@@ -105,6 +109,11 @@ class NotaIngreso extends ModelSIGH
         return $this->belongsTo(MovIngreso::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
     }
 
+    public function movSalida()
+    {
+        return $this->belongsTo(MovSalida::class, 'MovOrigenNumero', 'MovNumero');
+    }
+
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
@@ -118,6 +127,36 @@ class NotaIngreso extends ModelSIGH
     public function comprobante()
     {
         return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago')->withDefault();
+    }
+
+    public function getDocumentoOrigenIdAttribute()
+    {
+        return $this->OrigenIdTipo;
+    }
+
+    public function setDocumentoOrigenIdAttribute($value)
+    {
+        $this->OrigenIdTipo = $value;
+    }
+
+    public function getDocumentoOrigenNumeroAttribute()
+    {
+        return $this->OrigenNumero;
+    }
+
+    public function setDocumentoOrigenNumeroAttribute($value)
+    {
+        $this->OrigenNumero = $value;
+    }
+
+    public function getDocumentoOrigenFechaAttribute()
+    {
+        return $this->OrigenFecha;
+    }
+
+    public function setDocumentoOrigenFechaAttribute($value)
+    {
+        $this->OrigenFecha = $value;
     }
 
     public static function store($request)
@@ -188,9 +227,8 @@ class NotaIngreso extends ModelSIGH
         $request['FechaAnulacion'] = Carbon::now()->format('Y-m-d H:i:s');
         $request['IdUsuarioAnulacion'] = auth()->id();
         $movIngreso = $this->movimiento;
-        if ($movIngreso->idEstadoMovimiento == 0) {
-            throw new \Exception("El movimiento ya se encuentra anulado");
-        }
+        if ($movIngreso->idEstadoMovimiento == 0) throw new \Exception("El movimiento ingreso ya se encuentra anulado");
+        if (!empty($this->MovOrigenNumero)) throw new \Exception("Los ingresos generados automaticamente se anulan desde su salida");
         $movIngreso->saveData($request);
         $detalles = collect($request['Detalles']);
         $params = $request['Parametros'];
@@ -203,16 +241,16 @@ class NotaIngreso extends ModelSIGH
         }
         /*********  devuelve saldos de farmSaldo,farmSaldoDetalle  ***************/
         $movIngreso->anularDetalles($detalles, $param220);
-        // dd($movIngreso->toArray());
         return $this;
     }
 
     public function saveData($request): NotaIngreso
     {
         $this->DocumentoFechaRecepcion = $request['FechaRecepcion'];
-        $this->OrigenIdTipo = $request['DocumentoOrigenId'];
-        $this->OrigenNumero = $request['DocumentoOrigenNumero'];
-        $this->OrigenFecha = $request['FechaDocOrigen'];
+        $this->DocumentoOrigenId = $request['DocumentoOrigenId'];
+        $this->DocumentoOrigenNumero = $request['DocumentoOrigenNumero'];
+        $this->DocumentoOrigenFecha = $request['FechaDocOrigen'];
+        $this->MovOrigenNumero = $request['MovOrigenNumero'];
         $this->idProveedor = $request['IdProveedor'];
         $this->idTipoCompra = $request['IdTipoCompra'];
         $this->idTipoProceso = $request['IdTipoProceso'];

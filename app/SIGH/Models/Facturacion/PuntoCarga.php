@@ -115,6 +115,15 @@ class PuntoCarga extends ModelSIGH {
         return $this->hasMany(PuntoCargaHL7Type::class, 'IdPuntoCarga', 'IdPuntoCarga');
     }
 
+    public function catalogoSrv(){
+        return $this->belongsToMany(
+            \App\SIGH\Models\Facturacion\CatalogoServicio::class,
+            'Fact\App\SIGH\Models\Facturacion\sPtos',
+            'IdProducto', 'IdPuntoCarga',
+            'idProducto', 'idPuntoCarga',
+        );
+    }
+
     public function getDescripcionAttribute()
     {
         return trim($this->attributes['Descripcion']);

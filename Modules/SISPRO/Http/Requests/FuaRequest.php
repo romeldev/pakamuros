@@ -67,7 +67,7 @@ class FuaRequest extends FormRequest
 
             // Concepto Prestacional
             'IdModalidadAtencion' => 'required',
-            // 'CodigoPrestacion' => 'required',
+            'CodigoPrestacion' => 'required',
 
             // Hospitalizacion
             'FechaIngresoHos' => 'nullable|date',
@@ -114,7 +114,7 @@ class FuaRequest extends FormRequest
         if($this->IdTipoAtencion==TipoAtencion::AMBULATORIA){
             $rules['CodigoUps'] = 'required';
 
-            $rules['CodigoPrestacion'] = 'required';
+            //$rules['CodigoPrestacion'] = 'required';
 
             if(!$this->Manual){
                 $rules['IdDestinoAsegurado'] = 'required';

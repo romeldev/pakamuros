@@ -15,6 +15,7 @@ class AtencionFile extends ModelBase
     use SoftDeletes;
 
     protected $table = "atencion_files";
+    const BASE_PATH = "/HC_ELECTRONICA";
 
     protected $fillable = [
         'IdCuenta',
@@ -35,7 +36,6 @@ class AtencionFile extends ModelBase
         'IdGrupoFile' => 'integer',
     ];
 
-    const BASE_PATH = "/HC_ELECTRONICA";
 
     public function atencion(): BelongsTo
     {

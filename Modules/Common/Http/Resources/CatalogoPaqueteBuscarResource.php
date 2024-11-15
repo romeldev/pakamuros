@@ -17,7 +17,7 @@ class CatalogoPaqueteBuscarResource extends JsonResource
      */
     public function toArray($request)
     {   
-        $IdsFarmacia = Consultorio::find($request->IdServicio)->Farmacias->pluck('idAlmacen');
+        $IdsFarmacia = $request->IdServicio ? Consultorio::find($request->IdServicio)->Farmacias->pluck('idAlmacen') : null;
         return [
             'IdFactPaquete' => $this->idFactPaquete,
             'Codigo' => $this->Codigo,

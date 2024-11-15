@@ -50,6 +50,7 @@ class Impresora extends ModelBase
         ];
 
         $body['files'] = $files;
+        $body['authorization'] = auth()->check() ? auth()->user()->api_token : null;
         $body = json_encode($body);
 
         $request = new Request('POST', config('printserver.url') . '/print/many', $headers, $body);
@@ -79,6 +80,7 @@ class Impresora extends ModelBase
             // "print_settings" => "noscale",
             // "print_settings" => self::fit,
             "print_settings" =>  ['check-printer', 'scale=shrink'],
+            'authorization' => auth()->check() ? auth()->user()->api_token : null,
         ];
 
         // dd('body', $body, env('PRINT_SERVER_URL'));
