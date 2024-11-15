@@ -6,7 +6,7 @@
                 {{ title }}
 
                 <span class="ml-3">
-                    CUENTA: {{ form.IdCuenta }}
+                    CUENTA: {{ form.Cuenta }}
                 </span>
 
                 <span class="error--text text-caption ml-3 font-weight-bold"
@@ -28,7 +28,6 @@
                             <v-col cols="12" sm="3" md="2">
                                 <v-text-field dense outlined
                                     label="Número"
-                                    :value="_nroFormatoDisa"
                                     hide-details="auto"
                                     :error="form.errors.has('NroFormato')"
                                     :error-messages="form.errors.get('NroFormato')"
@@ -37,9 +36,8 @@
                             </v-col>
                             <v-col cols="12" sm="6" md="7">
                                 <v-select dense outlined
-                                    :items="_codigosPrestacionales"
-                                    :item-text="item => `${item.value} - ${item.text}`"
-                                    label="Cod. Prestacion"
+                                    :items="[]"
+                                    label="Servicio"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
                                     :error="form.errors.has('CodigoPrestacion')"
@@ -60,7 +58,7 @@
                                     :readonly="readonly"
                                 >
                                     <template #prepend v-if="form.IdFua && form.IdEstado==5">
-                                        <v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon>
+                                        <!--v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon-->
                                     </template>
 
                                     <template v-slot:selection="{ item  }">
@@ -76,7 +74,7 @@
                     <v-col cols="12">
                         <v-tabs
                             v-model="tab"
-                            background-color="primary"
+                            background-color="blue-grey"
                             dark
                         >
                             <v-tab>
@@ -131,14 +129,6 @@
                     title="Imprimir"
                 >
                     <v-icon>mdi-printer</v-icon>
-                </v-btn>
-                <v-btn color="externa" dark
-                    @click="goHistoria()"
-                    v-if="form.IdCuentas.length"
-                    title="HISTORIA"
-                >
-                    <v-icon>mdi-file-pdf-box</v-icon>
-                    HISTORIA
                 </v-btn>
                 RF: {{ form.IdResponsableFinal }}
 
@@ -209,27 +199,21 @@ export default {
 
             form: new Form({
                 Id: null,
+                Cuenta: null,
                 IdEstado: null,
-                FuaDisa: null,
-                Lote: null,
+                Establecimiento: {
+                    Nombre: null,
+                    IdEstablecimiento: null
+                },
+
                 Correlativo: null,
 
                 IpressRenaes: null,
                 IpressNombre: null,
 
                 Diagnosticos: [],
-                Medicamentos: [],
-                Insumos: [],
                 Procedimientos: [],
                 Smis: [],
-
-                // Colegio
-                IE: null,
-                CodigoIE: null,
-                IdNivelIE: null,
-                IdGradoIE: null,
-                SeccionIE: null,
-                IdTurnoIE: null,
 
                 // Personal que atiende
                 PersonalAtiende: null,
@@ -319,25 +303,10 @@ export default {
             }),
 
             meta: {
-                IENiveles: [],
-                IEGrados: [],
-                IETurnos: [],
-                personalAtencionOptions: [],
-                lugaresAtencion: [],
-                tiposAtencion: [],
-                sexos: [],
+                servicios: [],
+                tiposDoc: [],
                 etnias: [],
-                tiposDocumentos: [],
-                condicionesMaterna: [],
-                ups: [],
-                modalidadesAtencion: [],
-                destinosAsegurado: [],
-                mServicios: [],
-
-                tiposPersonal: [],
-                especialidades: [],
-
-                estadosFua: [],
+                condiciones: [],
             },
             loadingMeta: false,
             loadedMeda: false,
@@ -354,26 +323,14 @@ export default {
             return ['show', 'delete'].includes(this.action)
         },
 
-        _nroFormatoDisa() {
+        /*_nroFormatoDisa() {
             if(this.action!=='create'){
                 return `${this.form.FuaDisa}-${this.form.Lote}-${this.form.Correlativo}`
             }else {
                 return 'AUTO'
             }
-        },
+        },*/
 
-        _codigosPrestacionales() {
-            if (this.form.IdAtenciones.length) {
-                return this.codigosPrestacionales.map(x => {
-                    return {
-                        value: x.value,
-                        text: `${x.value} - ${x.text}`
-                    }
-                })
-            }else {
-                return this.meta.mServicios
-            }
-        },
 
         readonly() {
             return ['show', 'delete', 'preview'].includes(this.action)
@@ -420,7 +377,7 @@ export default {
         },
 
         async open({action, item, payload}){
-            console.log('item::'+JSON.stringify(item));
+            //console.log('item::'+JSON.stringify(item));
             
             this.form.clear()
             this.form.reset()
@@ -453,10 +410,12 @@ export default {
             try {
                 this.loadingMeta = true
                 const params = {
-                    service: 'getMetaFuaAtencionForm',
+                    service: 'getMetaHisForm',
                 }
-                const {data} = await axios.get(`/sis/common`, {params})
+                const {data} = await axios.get(`/his/common`, {params})
                 this.meta = data
+                //console.log('meta::'+JSON.stringify(this.meta))
+                
                 this.loadedMeta = true
             } catch (error) {
                 console.error(error.message)
@@ -490,7 +449,7 @@ export default {
                 const {data} = await axios.get(`${this.apiResource}/${IdHis}`)
                 //this.fillItem(data.data)
                 this.form.fill(data)
-                console.log('data:::'+JSON.stringify(data.data));
+                console.log('data:::'+JSON.stringify(this.form.data()));
                 
 
 

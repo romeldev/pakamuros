@@ -10,6 +10,7 @@ use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Common\Models\Empleado;
 

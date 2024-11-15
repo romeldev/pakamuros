@@ -2,6 +2,7 @@
 
 namespace Modules\His\Http\Resources;
 
+use App\SIGH\Models\Maestra\Establecimiento;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class DetalleHisResource extends JsonResource
@@ -14,6 +15,46 @@ class DetalleHisResource extends JsonResource
      */
     public function toArray($request)
     {   
+    
+        return [
+            'Id'            => $this->Id,
+            'IdAtencion'    => $this->IdAtencion,
+            'IdServicio'    => $this->IdServicio,
+            'IdMedico'      => $this->IdMedico,
+            'IdPaciente'    => $this->IdPaciente,
+            'Actividades'      => $this->actividades(),
+            'Paciente'      => $this->ApellidosNombres,
+            'IdTipoDoc'     => $this->IdTipoDoc,
+            'NroDocumento'  => $this->NroDocumento,
+            'NroArchivo'    => $this->NroArchivo,
+
+            'FechaNacimiento'   => $this->FechaNacimiento,
+            'IdFinanciamiento' => $this->IdFinanciamiento,
+            'IdEtnia'       => $this->IdEtnia,
+            'Edad'          => $this->Edad,
+            'IdEdad'        => $this->IdEdad,
+            'IdSexo'        => $this->IdSexo,
+            'Pc'            => $this->Pc,
+            'Pab'           => $this->Pab,
+            'Peso'          => $this->Peso,
+            'Talla'         => $this->Talla,
+            'Hb'            => $this->Hb,
+            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio,
+            'IdTipoCondicionALEstab' => $this->IdTipoCondicionALEstab,
+            'PesonalAtiende'        => $this->UsuarioCrea,
+            
+            'Numeroafiliacion' => $this->Atencion->DatosAdicionales->sisFiliacion->NroAfiliacion,
+            'FechaAtencion' => $this->FechaIngreso,
+            'EstadoRegistro' => "A",//
+            'IdUps'         => $this->Servicio->Especialidad->IdUps,
+            'Establecimiento' => Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO')),
+
+
+            
+        ];
+    }
+
+    public function actividades(){
         $detalles = collect([]);
         foreach ($this->Diagnosticos as $dx) {
             $item = (object) [
@@ -48,19 +89,6 @@ class DetalleHisResource extends JsonResource
             $detalles->push($item);
         }
 
-        $detalles = $detalles->sortBy('Orden')->values();
-
-        return [
-            'Id'            => $this->Id,
-            'IdAtencion'    => $this->IdAtencion,
-            'IdServicio'    => $this->IdServicio,
-            'IdMedico'      => $this->IdMedico,
-            'IdPaciente'    => $this->IdPaciente,
-            'Detalles'      => $detalles,
-            'Paciente'      => $this->ApellidosNombres,
-            'FechaNacimiento'   => $this->FechaNacimiento,
-            'IdUps'         => $this->Servicio->Especialidad->IdUps,
-            
-        ];
+        return $detalles->sortBy('Orden')->values();
     }
 }

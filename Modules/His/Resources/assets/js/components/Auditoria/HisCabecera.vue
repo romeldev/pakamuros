@@ -5,26 +5,48 @@
         <v-col cols="12">
             <v-card outlined>
                 <v-card-subtitle>
-                    <b>De la Institución Prestadora de Servicios de Salud (IPRESS)</b>
+                    <b>DATOS DE LA CITA</b>
                 </v-card-subtitle>
                 <v-card-text>
                     <v-row>
-                        <v-col cols="12">
+                        <v-col cols="12" md="6">
                             <v-text-field dense outlined
-                                label="IPRESS/Equipo AISPED"
-                                v-model="_Ipress"
+                                label="Establecimiento"
+                                v-model="form?.Establecimiento.Nombre"
                                 hide-details="auto"
                                 :error="form.errors.has('IpressRenaes')"
                                 :error-messages="form.errors.get('IpressRenaes')"
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
+                        <v-col cols="12" md="3">
+                            <v-text-field dense outlined
+                                type="datetime-local"
+                                label="Fecha Atencion"
+                                v-model="form.FechaAtencion"
+                                hide-details="auto"
+                                :error="form.errors.has('FechaAtencion')"
+                                :error-messages="form.errors.get('FechaAtencion')"
+                                :readonly="readonly"
+                            ></v-text-field>
+                        </v-col>
+                        <v-col cols="12" md="3">
+                            <v-text-field dense outlined
+                                label="Numero Afiliación"
+                                v-model="form.FechaAtencion"
+                                hide-details="auto"
+                                :error="form.errors.has('FechaAtencion')"
+                                :error-messages="form.errors.get('FechaAtencion')"
+                                :readonly="readonly"
+                            ></v-text-field>
+                        </v-col>
+                        
 
                         <v-col cols="12" md="9" sm="8">
                             <v-row>
                                 <v-col cols="12" md="9" sm="8">
                                     <v-select dense outlined
-                                        :items="meta.personalAtencionOptions"
+                                        :items="meta.servicios"
                                         label="Personal que atiende"
                                         v-model="form.PersonalAtiende"
                                         hide-details="auto"
@@ -519,6 +541,11 @@ export default {
     data() {
         return {
         }
+    },
+
+    mounted(){
+        console.log('form::'+JSON.stringify(this.form.Establecimiento))
+        
     },
 
     computed: {

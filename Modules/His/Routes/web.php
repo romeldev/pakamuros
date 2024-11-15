@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Route;
 
 });*/
 Route::prefix('his')->group(function() {
-
+    Route::get('common', 'CommonController@index');
     Route::apiResource('/atenciones-his', 'HisController')->parameters([
         'atenciones-his' => 'his'
     ]);

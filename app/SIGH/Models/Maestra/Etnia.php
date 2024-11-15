@@ -39,4 +39,14 @@ class Etnia extends ModelSIGH {
             ];
         });
     }
+
+    public function scopeDisplaySelectHis($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEtniaSis,
+                'text'  => trim($item->desetni)
+            ];
+        });
+    }
 }
