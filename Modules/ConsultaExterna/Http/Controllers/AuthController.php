@@ -233,13 +233,15 @@ class AuthController extends Controller
             $data['data'] = array_map(function ($item) {
                 // Se obtiene el nombre de la especialidad basándose en el código 'upss_codigo'
                 $upssCodigo = $item['upss_codigo'];
-
+              
                 // Elimina los ceros a la izquierda pero solo tres, asegurando que quede '04210'
                 $ipressCodigo = $item['ipress_codigo'];
                 if (strlen($ipressCodigo) > 5) {
                     // Elimina solo los 3 primeros ceros si hay más de 5 caracteres
                     $ipressCodigo = substr($ipressCodigo, -5); // Toma los últimos 5 caracteres
                 }
+                // $cpmsCodigo = $item['cpms_codigo'];
+
 
                 // Realiza la consulta para obtener el nombre de la especialidad usando 'upss_codigo'
                 $query = DB::connection('sqlsrv_sigh')->table('Servicios as s')
@@ -254,6 +256,12 @@ class AuthController extends Controller
                     ->select('nombre')
                     ->first();
 
+                // Realiza la consulta para obtener el nombre del establecimiento usando 'ipressCodigo'
+                // $factQuery = DB::connection('sqlsrv_sigh')->table('FactCatalogoServicios')
+                //     ->where('Codigo', $cpmsCodigo)
+                //     ->select('Nombre')
+                //     ->first();
+
                 // Si se encuentra la especialidad, se asigna el nombre; si no, se coloca 'No disponible'
                 if ($query) {
                     $item['servicios'] = $query->servicios;
@@ -267,6 +275,12 @@ class AuthController extends Controller
                 } else {
                     $item['nombre_establecimiento'] = 'No disponible'; // Si no se encuentra el establecimiento
                 }
+
+                // if ($factQuery) {
+                //     $item['nombre_fact'] = $factQuery->Nombre;
+                // } else {
+                //     $item['nombre_fact'] = 'No disponible'; // Si no se encuentra el establecimiento
+                // }
 
                 return $item;
             }, $data['data']); // Aplica la transformación a cada item de la respuesta

@@ -262463,7 +262463,26 @@ var render = function render() {
         key: solicitud.id
       }, [_vm._v("\n                                                        " + _vm._s(solicitud.tipo) + "\n                                                      ")]);
     })], 2)])], 1);
-  }), 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_vm._v("\n                                          Contenido de IMG\n                                        ")])], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-list", {
+  }), 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry1, index) {
+    return _c("table", {
+      key: entry1.id,
+      staticClass: "table table-sm",
+      staticStyle: {
+        "font-size": ".78rem"
+      }
+    }, [_c("thead", [_c("tr", {
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("CÓDIGO")]), _vm._v(" "), _c("th", [_vm._v("NOMBRE")]), _vm._v(" "), _c("th", [_vm._v("DX")]), _vm._v(" "), _c("th", [_vm._v("CANT")])])]), _vm._v(" "), _c("tbody", _vm._l(entry1.solicitudes, function (solicitud) {
+      return _c("tr", {
+        key: solicitud.id,
+        staticStyle: {
+          "font-size": ".83rem"
+        }
+      }, [_c("td", [_vm._v(" " + _vm._s(solicitud.nombre_fact))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.cantidad_solicitada))])]);
+    }), 0)]);
+  }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-list", {
     attrs: {
       dense: ""
     }

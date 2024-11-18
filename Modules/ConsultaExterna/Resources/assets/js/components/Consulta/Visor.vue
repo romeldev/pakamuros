@@ -183,7 +183,27 @@
                                           </v-tab-item>
                                           <v-tab-item>
                                             <v-card-text>
-                                              Contenido de IMG
+                                                <table  v-for="(entry1, index) in apiAtencionData" :key="entry1.id" class="table table-sm" style="font-size: .78rem">
+                                                    <thead>
+                                                      
+                                                        <tr 
+                                                            style="background-color: #f1f1f1">
+                                                            <th>CÓDIGO</th>
+                                                            <th>NOMBRE</th>
+                                                            <th>DX</th>
+                                                            <th>CANT</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr v-for="solicitud in entry1.solicitudes" :key="solicitud.id" style="font-size: .83rem">
+                                                            <!-- <td > {{solicitud.cpms_codigo}}</td> -->
+                                                            <td> {{ solicitud.nombre_fact }}</td>
+                                                            <td> {{ solicitud.ciex_codigo }}</td>
+                                                            <td> {{ solicitud.cantidad_solicitada }}</td>
+                                                           
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
                                             </v-card-text>
                                           </v-tab-item>
                                           <v-tab-item>
