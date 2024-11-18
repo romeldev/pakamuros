@@ -231,6 +231,7 @@ export default {
                 Edad: null,
                 IdEdad: null,
                 IdSexo: null,
+                IdPais: null,
                 Pc: null,
                 Pab: null,
                 Peso: null,
@@ -245,6 +246,19 @@ export default {
                 //EstadoRegistro: null,
                 IdUps: null,
                 Establecimiento: null,
+
+                Atiende: {
+                    IdEmpleado: null,
+                    IdTipoDocumento: null,
+                    NumeroDocumento: null,
+                    IdTipoPersonal: null,
+                    IdEspecialidad: null,
+                    EsEgresado: null, // 1: No egresado, 0: Egresado
+                    Colegiatura: null,
+                    Rne: null,
+                    ApellidosNombres: null,
+                },
+
 
 
             }),

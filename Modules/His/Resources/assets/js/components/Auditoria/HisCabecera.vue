@@ -246,7 +246,7 @@
                     <v-row>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
-                                :items="meta.tiposDocumentos"
+                                :items="meta.tiposDocumento"
                                 label="Tipo Doc."
                                 v-model="form.IdTipoDocumento"
                                 hide-details="auto"
@@ -369,7 +369,7 @@
                     <v-row>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
-                                :items="meta.tiposDocumentos"
+                                :items="meta.tiposDocumento"
                                 label="Tipo Doc."
                                 v-model="form.IdTipoDocumento"
                                 hide-details="auto"
