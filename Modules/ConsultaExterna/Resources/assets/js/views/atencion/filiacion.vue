@@ -11,6 +11,14 @@
             </v-col>
 
             <v-col cols="12">
+
+                <BtnFormatoCe
+                    :IdAtencion="atencion.IdAtencion"
+                    :IdFormatoCe="atencion.IdFormatoCe"
+                />
+
+                
+
                 <v-btn color="externa" @click="generateHojaAtencion()">
                     <v-icon left>mdi-printer</v-icon>
                     ATENCION
@@ -28,12 +36,13 @@ import { mapState, mapGetters } from 'vuex'
 
 import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
-
+import BtnFormatoCe from './../../components/Atencion/BtnFormatoCe.vue'
 
 export default {
     components: {
         FiliacionIngreso,
         FiliacionPaciente,
+        BtnFormatoCe,
     },
 
     computed: {

@@ -153,6 +153,8 @@ class AtencionShowResource extends JsonResource
             //OTRAS ACTIVIDADES HIS
             'OtrasActividades' => OtraActividadResource::collection($this->OtrasActividades),
             'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
+
+            'IdFormatoCe' => $this->FormatoCe->Firmado? $this->FormatoCe->IdDoc: null,
         ];
     }
 }

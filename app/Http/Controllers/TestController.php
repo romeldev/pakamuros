@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Common\EstanciaActual2;
+use App\SIGH\Models\Common\Paciente;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\AuditoriaReniec;
@@ -25,31 +26,72 @@ use Modules\Pkcenter\Jobs\AtencionCreated;
 use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
+use Faker\Factory as Faker;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $payload=[ 
-            "idApp"=>"Pakamuros",
-            "usuario"=> trim(auth()->user()->DNI), 
-            "ipUsuario"=> deviceName(), 
-            "urlAplicativo"=>'$UrlLocal', 
-            "moduloAplicativo"=> '$ModuloLocal', 
-            "tipoDocumentoConsulta"=> "DNI", 
-            "numeroDocumentoConsulta"=> '$NroDocumento', 
-            "fechaHoraConsulta"=> now()->format('d-m-Y H:i:s.v'), 
-            "respuestaConsulta"=> '$codigo_error',
-            "observaciones"=> '$resp_error'
-        ];
-        //AuditoriaReniec::Agregar('PAKAMUROS SOFT -',trim(auth()->user()->DNI),deviceName(),'$UrlLocal','$ModuloLocal','DNI','$NroDocumento','$codigo_error','$resp_error',$payload);
-    
+        return $this->generateFakePatients(1000);
     }
 
-    public function getPublicIp()
+
+    public function generateFakePatients($count = 10)
     {
-        $ip = file_get_contents('https://api64.ipify.org');
-        dd($ip);
+        $faker = Faker::create();
+        $patients = [];
+        $uniqueDocuments = [];
+
+        for ($i = 0; $i < $count; $i++) {
+            // Generar un número de documento único
+
+            $doc_type = ['DNI', 'CE', 'DNI'][rand(0, 2)];
+            $digits = $doc_type == 'DNI' ? '########' : '##########';
+
+
+            do {
+                $document = $faker->unique()->numerify($digits); // Genera 10 dígitos únicos
+            } while (in_array($document, $uniqueDocuments));
+
+            $uniqueDocuments[] = $document;
+
+            $gender = ['M', 'F'][rand(0, 1)];
+
+            if($gender === 'M') {
+                $given1 = $faker->firstNameMale;
+
+                if(rand(0, 1) === 1) {
+                    $given2 = $faker->firstNameMale;
+                }else {
+                    $given2 = '';
+                }
+            }else {
+                $given1 = $faker->firstNameFemale;
+
+                if(rand(0, 1) === 1) {
+                    $given2 = $faker->firstNameFemale;
+                }else {
+                    $given2 = '';
+                }
+            }
+
+            // generar fechas de nacimientos entre 1 y 99 años
+            $birthdate = Carbon::now()->subYears(rand(1, 80))->subMonths(rand(0, 11))->subDays(rand(0, 30))->format('Y-m-d');
+
+            $patients[] = [
+                'doc_type' => $doc_type,
+                'doc_number' => $document,
+                'gender' => $gender,
+                'given1' => strtoupper($given1),
+                'given2' => strtoupper($given2),
+                'family1' => strtoupper($faker->lastName),
+                'family2' => strtoupper($faker->lastName),
+                'birthdate' => $birthdate,
+                'address' => $faker->address,
+            ];
+        }
+
+        return response()->json($patients);
     }
 
     public function testSem()

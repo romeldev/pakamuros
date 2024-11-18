@@ -55,7 +55,7 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\EvolucionActual;
-
+use Modules\Firma\Models\Doc;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
 
@@ -229,6 +229,11 @@ class Atencion extends ModelSIGH
             (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
             (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
         ]);
+    }
+
+    public function formatoCe()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')->where('TipoReporte', 'FORMATO_CE')->withDefault();
     }
 
     public function programacionCqx()

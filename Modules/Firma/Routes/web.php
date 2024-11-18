@@ -12,5 +12,13 @@
 */
 
 Route::prefix('firma')->group(function() {
-    Route::get('/', 'FirmaController@index');
+
+
+    Route::get('docs/{doc}', 'DocController@show');
+    Route::delete('docs/{doc}', 'DocController@destroy');
+
+
+    Route::get('workspace/{token}', 'FirmaController@workspace');
+    Route::get('atenciones-historias', 'FirmaController@atenciones');
+
 });
