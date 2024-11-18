@@ -96,6 +96,7 @@ export default {
             headers: [
                 { text: 'CIE10', value: 'CodigoCIE10', width: 80 },
                 { text: 'DESCRIPCIÓN', value: 'Descripcion' },
+                { text: 'TIPO', value: 'TipoDiagnostico', width: 120, align: 'center' },
                 { text: 'HABILITADO', value: 'EsActivo', width: 120, align: 'center' },
                 { text: 'COD.SIS', value: 'CodigoSis', width: 80, align: 'center' },
                 { text: 'F.VIGENCIA', value: 'FechaInicioVigencia', width: 120, align: 'center' },

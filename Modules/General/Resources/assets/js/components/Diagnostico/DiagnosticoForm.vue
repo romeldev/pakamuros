@@ -40,7 +40,7 @@
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdCategoria -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="8">
                         <v-autocomplete dense outlined
                             :items="_categorias"
                             label="Categoría"
@@ -48,6 +48,16 @@
                             hide-details="auto"
                             :error="form.errors.has('IdCategoria')"
                             :error-messages="form.errors.get('IdCategoria')"
+                        ></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" sm="4">
+                        <v-autocomplete dense outlined
+                            :items="meta.TipoDiag"
+                            label="Tipo"
+                            v-model="form.TipoDx"
+                            hide-details="auto"
+                            :error="form.errors.has('TipoDx')"
+                            :error-messages="form.errors.get('TipoDx')"
                         ></v-autocomplete>
                     </v-col>
 
@@ -279,6 +289,7 @@ export default {
                 FechaInicioVigencia: null,
                 EsActivo: null,
                 CodigoSis: null,
+                TipoDx: null,
             }),
 
             action: null,
@@ -288,6 +299,7 @@ export default {
                 capitulos: [],
                 grupos: [],
                 categorias: [],
+                TipoDiag: [],
             },
             loadingMeta: false,
             loadedMeta: false,

@@ -118,6 +118,9 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RptIndicador;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
+use Modules\His\Models\HisDiagnostico;
+use Modules\Refcon\Models\CondicionPacienteCon;
+use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -146,6 +149,19 @@ class CommonController extends Controller
         $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
     }
+
+    // -------------------------------------------------------
+    private function getMetaTipoDocumentoForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción            Falta tabla
+        $data['CodHIS'] = HisDiagnostico::displaySelect();
+        $data['CodSIS'] = CondicionPacienteCon::displaySelect();
+        $data['CodRef'] = ModelsTipoDocumento::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
 
     private function getMetaCajaCajaForm(Request $request)
     {
@@ -963,7 +979,7 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
-    
+
     public function getMetaSelectFormDepartamentos($request)
     {
         // $data['tipoSubsectorOptions'] = Subsector::displaySelect();
