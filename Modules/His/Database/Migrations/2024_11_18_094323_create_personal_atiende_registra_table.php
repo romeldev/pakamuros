@@ -13,9 +13,9 @@ class CreatePersonalAtiendeRegistraTable extends Migration
      */
     public function up()
     {
-        Schema::create('personal_atiende_registra', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::create('PersonalAtiendeRegistra', function (Blueprint $table) {
+            $table->unsignedBigInteger('IdHisAtencion')->primary();
+            //$table->bigInteger('IdEmple')
         });
     }
 
@@ -26,6 +26,6 @@ class CreatePersonalAtiendeRegistraTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('personal_atiende_registra');
+        Schema::dropIfExists('PersonalAtiendeRegistra');
     }
 }
