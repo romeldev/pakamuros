@@ -86,7 +86,7 @@ export default {
     },
 
     mounted(){
-        this.estanciasX = this.estancias       
+        this.estanciasX = structuredClone(this.estancias)
     },
 
     computed: {
@@ -99,7 +99,7 @@ export default {
 
         _estancias(){
             if(this.emerHosp){
-                this.estanciasX.push(...this.emerHosp.Estancias.filter( item => !this.estanciasX.includes(item)))
+                //this.estanciasCopy.push(...this.emerHosp.Estancias.filter( item => !estancias.includes(item)))
                 this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
             } 
             return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)

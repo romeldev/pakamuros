@@ -76,6 +76,7 @@ export default {
         showModal: false,
         api: "/common/atencion-file",
         meta: new Object(),
+        metaSrv: new Object(),
         form: new Form({
             IdCuenta: null,
             IdPuntoCarga: null,
@@ -104,6 +105,7 @@ export default {
             this.form.IdPuntoCarga = this.idPuntoCarga;
             this.showModal = true;
             this.getMeta();
+            // this.findServiciosByPtoCarga();
         },
         close() {
             this.form.reset();
@@ -173,6 +175,22 @@ export default {
                 this.meta = data;
             } catch (error) {
                 this.$toast2('error', error)
+            }
+        },
+        async findServiciosByPtoCarga() {
+            try {
+                let params = {
+                    service: 'findServiciosByPtoCarga',
+                    params: {
+                        IdPuntoCarga: this.idPuntoCarga
+                    }
+                }
+                let { data } = await this.$fetchCommon('/archivoclinico/common', params);
+                this.metaSrv = data;
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                // this.busy = false
             }
         }
     },
