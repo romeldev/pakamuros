@@ -110926,56 +110926,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       dynamicTabContent: "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>",
       // Valor inicial
       controlgenerarAtencion: 0,
-      timeoutId: null,
-      // Aquí se define timeoutId en data
-
-      headers: [{
-        text: '',
-        value: 'actions',
-        width: 60,
-        align: 'center'
-      }, {
-        text: 'CUENTA',
-        value: 'IdCuenta'
-      }, {
-        text: 'FECHA',
-        value: 'FechaHoraIngreso'
-      }, {
-        text: 'MÉDICO',
-        value: 'MedicoIngreso'
-      }, {
-        text: 'SERVICIO',
-        value: 'ServicioIngreso'
-      }, {
-        text: 'EDAD',
-        value: 'Edad'
-      }, {
-        text: 'PRESION',
-        value: 'Triaje.Presion'
-      }, {
-        text: 'TALLA',
-        value: 'Triaje.Talla'
-      }, {
-        text: 'TEMP',
-        value: 'Triaje.Temp'
-      }, {
-        text: 'PESO',
-        value: 'Triaje.Peso'
-      }, {
-        text: 'PULSO',
-        value: 'Triaje.Pulso'
-      }, {
-        text: 'FR',
-        value: 'Triaje.Fr'
-      }, {
-        text: 'FC',
-        value: 'Triaje.Fc'
-      }, {
-        text: 'OBS',
-        value: 'Observacion'
-      }]
+      timeoutId: null // Aquí se define timeoutId en data
     };
   },
+
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
       return state.externa.atencion.atencion;
@@ -111013,8 +110967,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.timeoutId = null;
       }
       this.dynamicTabContent = "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>";
-
-      // Mostrar mensaje cuando se cierre el modal
     },
     getData: function getData() {
       var _this = this;
@@ -262446,24 +262398,26 @@ var render = function render() {
       },
       expression: "tabdos"
     }
-  }, [_c("v-tab-item", [_c("v-card-text", [_c("v-list", {
-    attrs: {
-      dense: ""
-    }
-  }, _vm._l(_vm.apiAtencionData, function (entry, index) {
-    return _c("v-list-item", {
+  }, [_c("v-tab-item", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry, index) {
+    return _c("table", {
       key: entry.id,
-      staticClass: "custom-list-item"
-    }, [_c("v-list-item-content", [_c("div", {
-      staticClass: "d-flex align-center"
-    }, [_c("span", {
-      staticClass: "mr-2"
-    }, [_vm._v(_vm._s(index + 1) + ". ")]), _vm._v(" "), _vm._l(entry.solicitudes, function (solicitud) {
-      return _c("span", {
-        key: solicitud.id
-      }, [_vm._v("\n                                                        " + _vm._s(solicitud.tipo) + "\n                                                      ")]);
-    })], 2)])], 1);
-  }), 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry1, index) {
+      staticClass: "table table-sm",
+      staticStyle: {
+        "font-size": ".78rem"
+      }
+    }, [_c("thead", [_c("tr", {
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("CÓDIGO")]), _vm._v(" "), _c("th", [_vm._v("NOMBRE")]), _vm._v(" "), _c("th", [_vm._v("TIPO")])])]), _vm._v(" "), _c("tbody", _vm._l(entry.solicitudes, function (solicitud) {
+      return _c("tr", {
+        key: solicitud.id,
+        staticStyle: {
+          "font-size": ".83rem"
+        }
+      }, [_c("td", [_vm._v(" " + _vm._s(solicitud.cpms_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.cpms_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.tipo))])]);
+    }), 0)]);
+  }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry1, index) {
     return _c("table", {
       key: entry1.id,
       staticClass: "table table-sm",
@@ -262480,26 +262434,28 @@ var render = function render() {
         staticStyle: {
           "font-size": ".83rem"
         }
-      }, [_c("td", [_vm._v(" " + _vm._s(solicitud.nombre_fact))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.cantidad_solicitada))])]);
+      }, [_c("td", [_vm._v(" " + _vm._s(solicitud.cpms_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.nombre_fact))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.cantidad_solicitada))])]);
     }), 0)]);
-  }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-list", {
-    attrs: {
-      dense: ""
-    }
-  }, _vm._l(_vm.apiAtencionData, function (entry3, index) {
-    return _c("v-list-item", {
-      key: entry3.id,
-      staticClass: "custom-list-item"
-    }, [_c("v-list-item-content", [_c("div", {
-      staticClass: "d-flex align-center"
-    }, [_c("span", {
-      staticClass: "mr-2"
-    }, [_vm._v(_vm._s(index + 1) + ". ")]), _vm._v(" "), _vm._l(entry3.procedimientos, function (procedimiento) {
-      return _c("span", {
-        key: procedimiento.id
-      }, [_vm._v("\n                                                        " + _vm._s(procedimiento.cpms_nombre) + "\n                                                      ")]);
-    })], 2)])], 1);
-  }), 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_vm._v("\n                                          Contenido de OTROS\n                                        ")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
+  }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry2, index) {
+    return _c("table", {
+      key: entry2.id,
+      staticClass: "table table-sm",
+      staticStyle: {
+        "font-size": ".78rem"
+      }
+    }, [_c("thead", [_c("tr", {
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("Código")]), _vm._v(" "), _c("th", [_vm._v("Nombre")]), _vm._v(" "), _c("th", [_vm._v("DX")]), _vm._v(" "), _c("th", [_vm._v("Resultado")])])]), _vm._v(" "), _c("tbody", _vm._l(entry2.procedimientos, function (procedimiento) {
+      return _c("tr", {
+        key: procedimiento.id,
+        staticStyle: {
+          "font-size": ".83rem"
+        }
+      }, [_c("td", [_vm._v(" " + _vm._s(procedimiento.cpms_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(procedimiento.cpms_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(procedimiento.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(procedimiento.resultado))])]);
+    }), 0)]);
+  }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_vm._v("\n                                          Contenido de OTROS\n                                        ")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
     staticClass: "pl-0"
   }, [_c("v-timeline", {
     attrs: {

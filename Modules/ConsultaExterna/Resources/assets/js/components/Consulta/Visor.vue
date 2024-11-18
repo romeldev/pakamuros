@@ -161,24 +161,28 @@
                                         <v-tabs-items v-model="tabdos">
                                           <v-tab-item>
                                             <v-card-text>
-                                                <v-list dense>
-                                                    <v-list-item
-                                                      v-for="(entry, index) in apiAtencionData"
-                                                      :key="entry.id"
-                                                      class="custom-list-item"
-                                                    >
-                                                      <v-list-item-content>
-                                                        <div class="d-flex align-center">
-                                                         
-                                                          <!-- Muestra la numeración antes de cada solicitud -->
-                                                          <span class="mr-2">{{ index + 1 }}. </span> <!-- Numeración -->
-                                                          <span v-for="solicitud in entry.solicitudes" :key="solicitud.id">
-                                                            {{ solicitud.tipo }}
-                                                          </span>
-                                                        </div>
-                                                      </v-list-item-content>
-                                                    </v-list-item>
-                                                  </v-list>
+                                           
+                                                  <table  v-for="(entry, index) in apiAtencionData" :key="entry.id" class="table table-sm" style="font-size: .78rem">
+                                                    <thead>
+                                                      
+                                                        <tr 
+                                                            style="background-color: #f1f1f1">
+                                                            <th>CÓDIGO</th>
+                                                            <th>NOMBRE</th>
+                                                            <th>TIPO</th>
+                                                            
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr v-for="solicitud in entry.solicitudes" :key="solicitud.id" style="font-size: .83rem">
+                                                            <td > {{solicitud.cpms_codigo}}</td>
+                                                            <td> {{ solicitud.cpms_nombre }}</td>
+                                                            <td> {{ solicitud.tipo }}</td>
+                                                          
+                                                           
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
                                             </v-card-text>
                                           </v-tab-item>
                                           <v-tab-item>
@@ -196,7 +200,7 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr v-for="solicitud in entry1.solicitudes" :key="solicitud.id" style="font-size: .83rem">
-                                                            <!-- <td > {{solicitud.cpms_codigo}}</td> -->
+                                                            <td > {{solicitud.cpms_codigo}}</td>
                                                             <td> {{ solicitud.nombre_fact }}</td>
                                                             <td> {{ solicitud.ciex_codigo }}</td>
                                                             <td> {{ solicitud.cantidad_solicitada }}</td>
@@ -208,23 +212,28 @@
                                           </v-tab-item>
                                           <v-tab-item>
                                             <v-card-text>
-                                                <v-list dense>
-                                                    <v-list-item
-                                                      v-for="(entry3, index) in apiAtencionData" :key="entry3.id"
-                                                      class="custom-list-item"
-                                                    >
-                                                      <v-list-item-content>
-                                                        <div class="d-flex align-center">
-                                                         
-                                                          <!-- Muestra la numeración antes de cada solicitud -->
-                                                          <span class="mr-2">{{ index + 1 }}. </span> <!-- Numeración -->
-                                                          <span v-for="procedimiento in entry3.procedimientos" :key="procedimiento.id">
-                                                            {{ procedimiento.cpms_nombre }}
-                                                          </span>
-                                                        </div>
-                                                      </v-list-item-content>
-                                                    </v-list-item>
-                                                  </v-list>
+                                            
+                                                  <table  v-for="(entry2, index) in apiAtencionData" :key="entry2.id" class="table table-sm" style="font-size: .78rem">
+                                                    <thead>
+                                                      
+                                                        <tr 
+                                                            style="background-color: #f1f1f1">
+                                                            <th>Código</th>
+                                                            <th>Nombre</th>
+                                                            <th>DX</th>
+                                                            <th>Resultado</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr v-for="procedimiento in entry2.procedimientos" :key="procedimiento.id" style="font-size: .83rem">
+                                                            <td > {{procedimiento.cpms_codigo}}</td>
+                                                            <td> {{ procedimiento.cpms_nombre }}</td>
+                                                            <td> {{ procedimiento.ciex_codigo }}</td>
+                                                            <td> {{ procedimiento.resultado }}</td>
+                                                           
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
                                             </v-card-text>
                                           </v-tab-item>
                                           <v-tab-item>
@@ -497,23 +506,6 @@ export default {
             dynamicTabContent: "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>", // Valor inicial
             controlgenerarAtencion: 0,
             timeoutId: null, // Aquí se define timeoutId en data
-
-            headers: [
-                { text: '', value: 'actions', width: 60, align: 'center' },
-                { text: 'CUENTA', value: 'IdCuenta' },
-                { text: 'FECHA', value: 'FechaHoraIngreso' },
-                { text: 'MÉDICO', value: 'MedicoIngreso' },
-                { text: 'SERVICIO', value: 'ServicioIngreso' },
-                { text: 'EDAD', value: 'Edad' },
-                { text: 'PRESION', value: 'Triaje.Presion' },
-                { text: 'TALLA', value: 'Triaje.Talla' },
-                { text: 'TEMP', value: 'Triaje.Temp' },
-                { text: 'PESO', value: 'Triaje.Peso' },
-                { text: 'PULSO', value: 'Triaje.Pulso' },
-                { text: 'FR', value: 'Triaje.Fr' },
-                { text: 'FC', value: 'Triaje.Fc' },
-                { text: 'OBS', value: 'Observacion' },
-            ],
         }
     },
 
@@ -553,10 +545,7 @@ export default {
             clearTimeout(this.timeoutId);
             this.timeoutId = null;
         }
-        this.dynamicTabContent="ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>"
-
-        // Mostrar mensaje cuando se cierre el modal
-   
+        this.dynamicTabContent="ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>"   
         },
         async getData() {
             try {
@@ -648,8 +637,6 @@ export default {
                 this.loading = false;
             }
         },
-
-
 
         printHistoria(IdAtencion) {
             window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
