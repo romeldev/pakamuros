@@ -262290,24 +262290,23 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("strong", [_vm._v(" SERVICIOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
-    staticClass: "table table-sm",
-    staticStyle: {
-      "font-size": ".68rem"
-    }
-  }, [_c("tbody", _vm._l(_vm.apiAtencionData, function (entry, index) {
-    return _c("tr", {
-      key: entry.id,
-      staticClass: "custom-list-item"
-    }, [_c("td", [_c("div", {
-      staticClass: "d-flex align-center"
-    }, [_c("v-icon", {
-      staticClass: "mr-1",
+  }, [_c("strong", [_vm._v(" SERVICIOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [[_c("v-card", _vm._l(_vm.apiAtencionData, function (entry, index) {
+    return _c("v-list-item", {
+      key: entry.id
+    }, [_c("v-list-item-content", [_c("v-list-item-title", {
+      staticClass: "d-flex"
+    }, [_c("strong", [_vm._v(" " + _vm._s(entry.servicios))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-chip", {
       attrs: {
-        small: ""
+        "x-small": "",
+        dark: "",
+        color: "purple lighten-3"
       }
-    }, [_vm._v("mdi-circle")]), _vm._v(" "), _c("span", [_vm._v(_vm._s(entry.servicios))])], 1)])]);
-  }), 0)])])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    }, [_vm._v(_vm._s(entry.nombre_establecimiento))])], 1), _vm._v(" "), _c("v-list-item-subtitle", {
+      staticClass: "text--primary"
+    }, [_vm._v("\n                                                                    " + _vm._s(entry.fecha_hora) + "\n                                                                ")]), _vm._v(" "), _c("v-list-item-subtitle")], 1)], 1);
+  }), 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  })]], 2)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -262318,29 +262317,26 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("strong", [_vm._v(" DIAGNOSTICOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
-    staticClass: "table table-sm",
-    staticStyle: {
-      "font-size": ".68rem"
-    }
-  }, [_c("tbody", _vm._l(_vm.apiAtencionData, function (entry, index) {
-    return _c("tr", {
-      key: entry.id,
-      staticClass: "custom-list-item"
-    }, [_c("td", [_c("div", {
-      staticClass: "d-flex align-center"
-    }, [_c("v-icon", {
-      staticClass: "mr-1",
-      attrs: {
-        sma: "",
-        ll: ""
+  }, [_c("strong", [_vm._v(" DIAGNOSTICOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry5, index) {
+    return _c("table", {
+      key: entry5.id,
+      staticClass: "table table-sm",
+      staticStyle: {
+        "font-size": ".78rem"
       }
-    }, [_vm._v("mdi-circle")]), _vm._v(" "), _vm._l(entry.diagnosticos, function (diagnostico) {
-      return _c("td", {
-        key: diagnostico.id
-      }, [_vm._v("\n                                                            " + _vm._s(diagnostico.ciex_nombre) + "\n                                                        ")]);
-    })], 2)])]);
-  }), 0)])])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    }, [_c("thead", [_c("tr", {
+      staticStyle: {
+        "background-color": "#f1f1f1"
+      }
+    }, [_c("th", [_vm._v("CÓDIGO")]), _vm._v(" "), _c("th", [_vm._v("NOMBRE")]), _vm._v(" "), _c("th", [_vm._v("TIPO DX")])])]), _vm._v(" "), _c("tbody", _vm._l(entry5.diagnosticos, function (diagnostico) {
+      return _c("tr", {
+        key: diagnostico.id,
+        staticStyle: {
+          "font-size": ".83rem"
+        }
+      }, [_c("td", [_vm._v(" " + _vm._s(diagnostico.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.ciex_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.tipo))])]);
+    }), 0)]);
+  }), 0)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -262367,10 +262363,10 @@ var render = function render() {
       attrs: {
         small: ""
       }
-    }, [_vm._v("mdi-circle")]), _vm._v(" "), _vm._l(entry.solicitudes, function (solicitud) {
+    }, [_vm._v("mdi-circle")]), _vm._v(" "), _vm._l(entry.procedimientos, function (procedimiento) {
       return _c("td", {
-        key: solicitud.id
-      }, [_vm._v("\n                                                            " + _vm._s(solicitud.tipo) + "\n                                                        ")]);
+        key: procedimiento.id
+      }, [_vm._v("\n                                                            " + _vm._s(procedimiento.cpms_nombre) + "\n                                                        ")]);
     })], 2)])]);
   }), 0)])])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
