@@ -318,7 +318,7 @@ export default {
                     }
                     this.saving = true;
                     try {
-                        const response = await axios.get(`/enfermeria/notas-enfermeria/cerrar-nota/${this.idnota}/${this.form.FechaApertura}/${this.form.HoraApertura}/${this.form.IdMedico}`);
+                        const response = await axios.post(`/enfermeria/notas-enfermeria/cerrar-nota/${this.idnota}/${this.form.FechaApertura}/${this.form.HoraApertura}/${this.form.IdMedico}`);
                         this.$toast('success', response.data.message);
                         this.$emit('submited', { action: this.action, item: response.data, index: this.index });
                         // Solo cierra el formulario si la llamada a la API es exitosa
