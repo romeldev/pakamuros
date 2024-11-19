@@ -131062,7 +131062,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this4.$toast("info", "Balance eliminado");
               _this4.$emit("submited", {
                 action: _this4.action,
-                IdBalanceHidrico: _this4.balance.IdBalanceHidrico
+                item: _this4.balance.IdBalanceHidrico
               });
               _this4.dialog = false;
             case 11:
@@ -131246,6 +131246,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   mounted: function mounted() {
     this.getData();
   },
+  computed: {
+    _sortedItems: function _sortedItems() {
+      return this.items.slice().sort(function (a, b) {
+        return new Date(a.FechaApertura) - new Date(b.FechaApertura);
+      });
+    }
+  },
   methods: {
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
@@ -131309,7 +131316,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         });
         this.items.splice(_index, 1);
       } else {
-        this.items.push(item);
+        this.items.unshift(item);
+        //this.items.push(item)
         //this.getData()
       }
     },
@@ -136868,16 +136876,21 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.saving = true;
               _context3.prev = 33;
               _context3.next = 36;
-              return axios.post("/enfermeria/notas-enfermeria/cerrar-nota/".concat(_this3.idnota, "/").concat(_this3.form.FechaApertura, "/").concat(_this3.form.HoraApertura, "/").concat(_this3.form.IdMedico));
+              return axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
+                idnota: _this3.idnota,
+                FechaApertura: _this3.form.FechaApertura,
+                HoraApertura: _this3.form.HoraApertura,
+                IdMedico: _this3.form.IdMedico
+              });
             case 36:
               _response = _context3.sent;
+              // Mostrar mensaje de éxito y emitir evento si la solicitud es exitosa
               _this3.$toast('success', _response.data.message);
               _this3.$emit('submited', {
                 action: _this3.action,
                 item: _response.data,
                 index: _this3.index
               });
-              // Solo cierra el formulario si la llamada a la API es exitosa
               _this3.close();
               _context3.next = 45;
               break;
@@ -286836,7 +286849,7 @@ var render = function render() {
     attrs: {
       dense: "",
       headers: _vm.headers,
-      items: _vm.items,
+      items: _vm._sortedItems,
       "disable-filtering": "",
       "disable-pagination": "",
       "disable-sort": "",

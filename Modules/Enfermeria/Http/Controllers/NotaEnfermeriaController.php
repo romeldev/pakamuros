@@ -142,7 +142,7 @@ class NotaEnfermeriaController extends Controller
     //     if ($NotaEnfermeria->Estado == 1) {
     //         return response()->json(['success' => false, 'message' => "Esta nota ya ha sido cerrada y no se puede editar."]);
     //     }
-   
+
     //     // Concatenar fecha y hora de cierre
     //     $fechacierre = $fecha . ' ' . $hora;
 
@@ -151,7 +151,7 @@ class NotaEnfermeriaController extends Controller
 
     //     // Formatear la fecha de cierre
     //     $NotaEnfermeria->FechaCierre = $fechacierre ? Carbon::create($fechacierre): null;
-        
+
     //     // $NotaEnfermeria->FechaCierre = $fechacierre;
 
     //     // Asignar el ID del médico que cierra la nota
@@ -163,8 +163,14 @@ class NotaEnfermeriaController extends Controller
     //     // Retornar respuesta de éxito
     //     return response()->json(['success' => true, 'message' => "Nota cerrada correctamente"]);
     // }
-        public function cerrarestadonota($id, $fecha, $hora, $idmedico)
+    public function cerrarestadonota(Request $request)
     {
+        // Obtener los parámetros del cuerpo de la solicitud
+        $id = $request->input('idnota');
+        $fecha = $request->input('FechaApertura');
+        $hora = $request->input('HoraApertura');
+        $idmedico = $request->input('IdMedico');
+
         // Obtén la nota de enfermería por su ID
         $notaEnfermeria = NotaEnfermeria::find($id);
 
