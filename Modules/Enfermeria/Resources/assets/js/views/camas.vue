@@ -43,11 +43,11 @@ export default {
         }
     },
 
-    async mounted() {
-        await this.getMeta()
-        this.getCamas()
+    // async mounted() {
+    //     await this.getMeta()
+    //     this.getCamas()
 
-    },
+    // },
 
     computed: {
     },

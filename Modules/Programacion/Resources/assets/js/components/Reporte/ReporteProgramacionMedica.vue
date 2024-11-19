@@ -6,7 +6,7 @@
                 <v-row dense no-gutters>
                     <v-col cols="auto">
                         <v-chip small label outlined>
-                            <v-icon left>{{ icon }}</v-icon>
+                            <v-icon left small>{{ icon }}</v-icon>
                             {{ title }}
                         </v-chip>
                         <v-btn small text class="font-weight-bold font-custom control-label"

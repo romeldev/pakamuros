@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>mdi-file</v-icon>
-                REPORTE: CONSUMO POR CUENTA
+                REPORTE: CONSOLIDADO POR PACIENTE
 
         </v-card-title>
         <v-divider class="ma-0"></v-divider>

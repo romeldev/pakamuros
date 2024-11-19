@@ -4,11 +4,11 @@
             <span class="info--text text-h5 font-weight-bold">{{ atencion.ServicioIngreso }}</span>
             <v-spacer></v-spacer>
 
-            <v-btn small rounded depressed class="mt-2"
+            <v-btn small rounded depressed color="error" outlined
                 @click="$emit('click:clear')"
                 v-if="action=='create'"
             >
-                <v-icon left>mdi-delete-empty-outline</v-icon>
+                <v-icon color="error">mdi-broom</v-icon>
                 Limpiar
             </v-btn>
         </v-card-subtitle>

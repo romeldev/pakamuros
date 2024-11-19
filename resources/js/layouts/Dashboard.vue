@@ -281,7 +281,8 @@ export default {
             showPassForm: false,
             VueEnv: "development",
             LaravelEnv: "local",
-            drawer: true,
+            // drawer: true,
+            drawer: !this.$vuetify.breakpoint.smAndDown, // `false` si es una pantalla pequeña, `true` si no
             fixed: false,
             noAction: false,
             miniVariant: false,
@@ -291,6 +292,14 @@ export default {
             idUser: null,
             ReportGroups: [],
         };
+    },
+    watch: {
+        // Cuando se cambia el tamaño de la pantalla, ajustamos el valor del drawer
+        '$vuetify.breakpoint.smAndDown': function(val) {
+        if (val) {
+            this.drawer = false; // Para pantallas pequeñas, el drawer estará cerrado por defecto
+        }
+        },
     },
 
     mounted() {
@@ -401,6 +410,7 @@ export default {
             }
         },
     },
+
 };
 </script>
 <style scoped>

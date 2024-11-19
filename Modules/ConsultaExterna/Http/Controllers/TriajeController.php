@@ -31,7 +31,7 @@ class TriajeController extends Controller
         ->has('atencion')
         ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use($request) {
             $query->whereHas('Atencion', function($query) use($request) {
-                $query->where('IdCuentaAtencion', $request->BuscarTexto);
+                $query->where('IdCuentaAtencion', 'LIKE', '%' . $request->BuscarTexto . '%');
             });
         })
         ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use($request) {

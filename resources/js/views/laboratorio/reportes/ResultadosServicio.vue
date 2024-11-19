@@ -85,7 +85,7 @@
                         </v-select>
                     </v-col>
                     <v-col cols="12" sm="6" md="4">
-                        <v-autocomplete label="Servicio" :items="meta['servicios']" v-model="form.IdServicio"
+                        <v-autocomplete label="Consultorio" :items="meta['servicios']" v-model="form.IdServicio"
                             hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
@@ -169,7 +169,7 @@ export default {
     name: "ReportTestGroup",
     data: () => ({
         icon: 'mdi-file',
-        title: 'RESULTADOS DE LABORATORIO',
+        title: 'RESULTADOS DE LABORATORIO POR CONSULTORIO',
         api: "/lab/common",
         isVisible: true,  //Controla la visibilidad
         meta: new Object(),

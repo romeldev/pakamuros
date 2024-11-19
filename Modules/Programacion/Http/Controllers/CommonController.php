@@ -22,7 +22,7 @@ class CommonController extends Controller
 {
     public function index(Request $request)
     {
-        
+
         $func = $request->service;
         try {
             return $this->$func($request);
@@ -35,7 +35,7 @@ class CommonController extends Controller
     {
         $data['tipoTurnosOptions'] = TipoTurno::displaySelect();
         $data['tipoServicioOptions'] = TipoServicio::displaySelect();
-        $data['tipoHorarioOptions'] = TipoHorario::displaySelect();        
+        $data['tipoHorarioOptions'] = TipoHorario::displaySelect();
         //$data['servicioOptions'] = Servicio::displaySelect();
         //$data['upsOptions'] = Ups::displaySelect();
         //$data['departamentoOptions'] = DepartamentoHospital::displaySelect();
@@ -44,24 +44,24 @@ class CommonController extends Controller
         //$data['consultorioOptions'] = Consultorio::displaySelect();
         return response()->json($data);
     }
-    
+
     public function getMetaSelectVisorForm($request)
     {
         $data['servicioOptions'] = Servicio::displaySelect();
         $data['upsDepartamentoHospitalOptions'] = UpsDepartamentoHospital::displaySelect();
         $data['departamentoOptions'] = DepartamentoHospital::displaySelect();
-        $data['periodoOptions'] = PeriodoProgramacion::displaySelect();     
-        $data['medicoOptions'] = Medico::displaySelect();     
+        $data['periodoOptions'] = PeriodoProgramacion::displaySelect();
+        $data['medicoOptions'] = Medico::displaySelect();
 
         return response()->json($data);
     }
-    
+
     public function getMetaSelectProgramacionForm($request)
     {
         // $data['turnoOptions'] = Turno::displaySelect();
         $data['turnoOptions'] = Turno::where([['Estado', 1]])->DisplaySelect();
         $data['medicoOptions'] = Medico::displaySelect();
-        $data['consultorioOptions'] = Consultorio::displaySelect();     
+        $data['consultorioOptions'] = Consultorio::displaySelect();
         return response()->json($data);
     }
     public function getMetaReporteProg($request){

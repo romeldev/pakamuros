@@ -1,7 +1,7 @@
 export default {
     icon: "mdi-file-document",
     clave: "ARCHIVO CLINICO",
-    title: "Archivo clínico",
+    title: "Archivo Clínico",
     color: "",
     items: [
         {
@@ -13,7 +13,7 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "Movimientos",
+            title: "Movimientos de HC",
             to: { name: "hc.movimientos" },
             clave: "ID_HCSOLICPORSERV",
             color: "",

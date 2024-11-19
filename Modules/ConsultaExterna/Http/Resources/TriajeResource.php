@@ -15,7 +15,7 @@ class TriajeResource extends JsonResource
     public function toArray($request)
     {
         // $datosAdicionales = $this->Atencion->DatosAdicionales;
-        
+
         return [
             'IdAtencion' => $this->idAtencion,
             'NroHistoriaClinica' => $this->NroHistoriaClinica,
