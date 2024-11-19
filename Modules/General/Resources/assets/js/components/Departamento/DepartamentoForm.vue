@@ -87,7 +87,7 @@ export default {
   data() {
     return {
       icon: 'mdi-domain',
-      title: 'Hospital Departamentos',
+      title: 'DEPARTAMENTO HOSPITAL',
       apiResource: '/common/departamentos',
       dialog: false,
       saving: false,

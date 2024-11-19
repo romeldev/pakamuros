@@ -86,7 +86,7 @@ export default {
   data() {
     return {
         icon: 'mdi-cards',
-      title: 'Caja Tipo de Comprobante',
+      title: 'CAJA TIPO DE COMPROBANTE',
       apiResource: '/common/tipocomprobante',
       dialog: false,
       saving: false,

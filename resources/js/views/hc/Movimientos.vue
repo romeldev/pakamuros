@@ -11,18 +11,14 @@
       >
        <template slot="filters" slot-scope="{ meta }">
         <!-- <template #body.append > -->
-          <v-col cols="4" sm="4" md="2" style="font-size: 14px;" >
+          <v-col cols="12" sm="12" md="12" style="font-size: 13px;" class="mb-n2">
             <input type="checkbox" v-model="filters.todos" /> TODOS
-          </v-col>
-
-          <v-col cols="4" sm="4" md="2" style="font-size: 14px;">
+            &nbsp; &nbsp;
             <input   type="checkbox" v-model="filters.vencidos" />
            VENCIDOS
-          </v-col>
-
-         <v-col cols="4" sm="4" md="8" style="font-size: 14px; " >
+           &nbsp; &nbsp;
             <input   type="checkbox" v-model="filters.sinRetorno" />
-           SIN/DEVOLUCIÓN
+           SIN DEVOLUCIÓN
          </v-col>
          <v-col cols="12" sm="6" md="4">
             <v-autocomplete

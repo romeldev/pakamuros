@@ -87,7 +87,7 @@ export default {
   data() {
     return {
       icon: 'mdi-apple-safari',
-      title: 'Caja Turno',
+      title: 'CAJA DE TURNO',
       apiResource: '/common/cajaturno',
       dialog: false,
       saving: false,

@@ -41,7 +41,7 @@
                             {{ item.ApellidosNombres | capitalize}}
                         </template>
                         <template #actions="{ item }">
-                            <v-btn @click="selected(item)" style="width: 20px; height: 20px;" fab dark color="primary">
+                            <v-btn @click="selected(item)" style="width: 24px; height: 24px;" fab dark color="primary">
                                 <v-icon small>mdi-plus</v-icon>
                             </v-btn>
                         </template>

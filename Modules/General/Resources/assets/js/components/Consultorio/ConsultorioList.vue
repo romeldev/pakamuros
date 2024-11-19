@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title >
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('CatalogoBienes', 'Agregar')"
@@ -16,27 +16,7 @@
         <v-card-text>
 
             <v-row dense>
-
-                <v-col cols="4" sm="4" md="2">
-                    <v-text-field dense outlined
-                        type="search" clearable
-                        label="Código"
-                        v-model="form.Codigo"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="8" sm="8" md="4">
-                    <v-text-field dense outlined
-                        type="search" clearable
-                        label="Nombre"
-                        v-model="form.Nombre"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-
-                <v-col cols="10" sm="10" md="4">
+                <v-col cols="12" sm="6" md="4">
                     <v-select dense outlined clearable
                         :items="tiposServicios"
                         label="Tipo de servicio"
@@ -45,7 +25,26 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="2" sm="2" md="2" class="text-left">
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Nombre"
+                        v-model="form.Nombre"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="10" sm="6" md="3">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Código"
+                        v-model="form.Codigo"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+
+                <v-col cols="2" sm="2" md="1" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mb-2 mt-2">

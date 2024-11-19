@@ -87,7 +87,7 @@ export default {
   data() {
     return {
       icon: 'mdi-file-export',
-      title: 'Caja Tipo de Orden',
+      title: 'CAJA TIPO DE ORDEN',
       apiResource: '/common/tiposorden', //referencia a mi Routes/web.php
       dialog: false,
       saving: false,

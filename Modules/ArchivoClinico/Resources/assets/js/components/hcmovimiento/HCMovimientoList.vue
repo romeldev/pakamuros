@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
 
             <v-btn v-if="$canItem('MovimientoHistoria', 'Agregar')" class="ml-1"
                     small icon color="primary" @click="clickCrud()">
@@ -132,7 +132,7 @@ export default {
     data() {
         return {
             icon: "mdi-folder-move",
-            title: "Movimiento - Historia Clínica",
+            title: "MOVIMIENTO - HISTORIA CLÍNICA",
             loading: false,
             form: new Form({
                 nroHistoria: null,

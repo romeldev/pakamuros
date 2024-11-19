@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
             >
@@ -24,15 +24,7 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col> -->
-                <v-col cols="12" sm="6" md="3">
-                    <v-text-field dense outlined
-                        type="search" clearable
-                        label="Descripción"
-                        v-model="form.Descripcion"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
+
                 <v-col cols="12" sm="6" md="3">
                     <v-select dense outlined
                         clearable
@@ -44,19 +36,28 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="10" sm="10" md="4">
+                <v-col cols="12" sm="6" md="4">
                     <v-autocomplete
-                        label="Estado Cuenta"
+                        label="Estado Cuenta" hide-details
                         dense outlined clearable
                         :items="meta.generaPago"
                         v-model="form.GeneraPago"
                         @change="getData()"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="2" md="2" sm="2" class="text-left">
+                <v-col cols="10" sm="6" md="4">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Descripción"
+                        v-model="form.Descripcion"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="2" md="1" sm="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
-                <v-col cols="12" class="mb-2 mt-n5">
+                <v-col cols="12" class="mb-2 mt-2">
                     <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded" density="compact">
                         <template v-slot:[`item.actions`]="{ item }">
@@ -118,7 +119,7 @@ export default {
     data() {
         return {
             icon: "mdi-package",
-            title: "Producto / Plan",
+            title: "PRODUCTO / PLAN",
             loading: false,
             form: new Form({
                 IdTipoFinanciamiento: null,

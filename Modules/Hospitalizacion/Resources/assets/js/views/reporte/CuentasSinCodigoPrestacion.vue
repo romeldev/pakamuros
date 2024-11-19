@@ -2,7 +2,7 @@
     <v-card >
         <v-card-title>
             <v-icon left>mdi-file</v-icon>
-            Cuentas de hospitalización sin código de prestación
+            CUENTAS DE HOSPITALIZACIÓN SIN CÓDIGO DE PRESTACIÓN
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>

@@ -1,7 +1,8 @@
 <template>
     <v-card>
         <v-card-title>
-            <b>Reporte: Información de Hospitalización y Emergencia</b>
+            <v-icon left>mdi-file</v-icon>
+            REPORTE: INFORMACIÓN DE HOSPITALIZACIÓN Y EMERGENCIA
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>

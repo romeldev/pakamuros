@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
                     <v-icon left>{{ icon }}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
+                    <b>{{ title }}</b>
                     <v-spacer></v-spacer>
                     <!-- <v-btn color="primary" small rounded @click="getData()">
                         <v-icon left>mdi-magnify</v-icon>
@@ -133,7 +133,7 @@ export default {
     data() {
         return {
             icon: "mdi-folder-lock",
-            title: "Cupos Ocupados",
+            title: "CUPOS OCUPADOS",
             loading: false,
             form: new Form({
                 Fecha: null,

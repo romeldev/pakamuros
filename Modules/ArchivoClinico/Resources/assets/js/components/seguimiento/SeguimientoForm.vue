@@ -197,7 +197,7 @@ export default {
     data() {
         return {
             icon: "mdi-compare",
-            title: "Historia Clínica Individual",
+            title: "HISTORIA CLÍNICA INDIVIDUAL",
             loading: false,
             form: new Form({
                 PacienteId: null,

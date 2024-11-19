@@ -87,7 +87,7 @@ export default {
   data() {
     return {
         icon: 'mdi-marker-check',
-        title: 'Caja Estado de Comprobante',
+        title: 'CAJA ESTADO DE COMPROBANTE',
         apiResource: '/common/estadocomprobante',
         dialog: false,
         saving: false,

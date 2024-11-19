@@ -86,7 +86,7 @@ export default {
   data() {
     return {
         icon: "mdi-shopping-outline",
-      title: "Gestión - Ups",
+      title: "GESTIÓN DE UPS",
       dialog: false,
       saving: false,
       loading: false,

@@ -41,9 +41,7 @@
                     <v-col cols="2" sm="2" md="2" class="text-left">
                         <v-btn fab small class="primary" @click="getRecords()" :loading="form.busy"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
-                </v-row>
-                <v-row>
-                    <v-col cols="12">
+                    <v-col cols="12" class="mt-2">
                         <v-data-table :headers="headers" :items="records" :loading="form.busy" dense disable-sort
                             loading-text="Consultando items..." class="elevation-1" disable-pagination
                             :hide-default-footer="true">
@@ -54,19 +52,17 @@
                                 {{ `${item.unidad_medida != null ? item.unidad_medida.ABREVIATURA : ""}` }}
                             </template>
                             <template v-slot:item.actions="{ item }">
-                                <v-btn color="primary" icon x-small dark @click="addItem(item)">
-                                    <v-icon>mdi-plus</v-icon>
+                                <v-btn style="width: 24px; height: 24px;" fab dark color="primary" @click="addItem(item)">
+                                    <v-icon small>mdi-plus</v-icon>
                                 </v-btn>
                             </template>
                         </v-data-table>
                     </v-col>
-                </v-row>
-                <v-row>
                     <v-col cols="12">
                         <div style="width='20rem;'">
                             <v-pagination :disabled="form.busy" @current-change="getRecords(false)"
                                 @input="handlePageChange" v-model="pagination.current_page"
-                                :length="pagination.last_page" total-visible="7">
+                                :length="pagination.last_page" total-visible="5">
                             </v-pagination>
                         </div>
                     </v-col>

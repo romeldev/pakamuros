@@ -11,8 +11,8 @@
                         </v-btn> -->
                         <!-- <v-spacer></v-spacer> -->
                         <template v-if="$vuetify.breakpoint.xsOnly">
-                                <v-btn color="primary" dark fab x-small @click="$emit('click:crud')">
-                                    <v-icon>mdi-plus</v-icon>
+                                <v-btn color="primary" style="width: 24px; height: 24px;" dark fab @click="$emit('click:crud')">
+                                    <v-icon small>mdi-plus</v-icon>
                                 </v-btn>
                             </template>
                             <template v-else>
@@ -23,9 +23,9 @@
                             </template>
                         <v-tooltip bottom>
                             <template v-slot:activator="{ on, attrs }">
-                                <v-btn color="warning" v-bind="attrs" v-on="on" small fab dark @click="$refs.printerFixForm.openForm()"
+                                <v-btn color="warning" v-bind="attrs" v-on="on" x-small fab dark @click="$refs.printerFixForm.openForm()"
                                     :loading="form.busy">
-                                    <v-icon>mdi-printer-pos-wrench</v-icon>
+                                    <v-icon small>mdi-printer-pos-wrench</v-icon>
                                 </v-btn>
                             </template>
                             <span>RECONECTAR IMPRESORA</span>

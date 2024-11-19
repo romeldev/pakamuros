@@ -10,7 +10,7 @@
         <template v-slot:body>
             <v-card-text class="pt-1">
 
-                        <v-row>
+                        <v-row dense>
                             <!-- Codigo -->
                             <v-col cols="12" md="4" sm="4">
                                 <v-text-field dense outlined
@@ -63,23 +63,23 @@
                              <!-- Botón para abrir BienInsumo -->
                             <template v-if="showFarmBtnI && form.IdPuntoCarga === 5">
                                 <v-col cols="2" md="2" sm="3" class="text-left" >
-                                    <v-btn color="primary" @click="openBuscarInsumo" fab small
+                                    <v-btn color="primary" @click="openBuscarInsumo" fab small hide-details
                                     :disabled="!form.IdPuntoCarga">
                                         <v-icon>mdi-magnify</v-icon>
                                     </v-btn>
 
-                                    <BuscarInsumo ref="BuscarInsumo" @select="handleBuscarInsumo"
+                                    <BuscarInsumo ref="BuscarInsumo" @select="handleBuscarInsumo" hide-details
                                     :closeAfterSelect="false" :insumospuntocarga="form.insumospuntocarga" />
                                 </v-col>
                             </template>
                             <template v-if="showFarmBtn && [2, 3, 11, 20, 21, 22, 23, 2040].includes(form.IdPuntoCarga)">
                                 <v-col cols="2" md="2" sm="2" class="text-left" >
-                                    <v-btn color="primary" @click="openBuscarServicio" fab small
+                                    <v-btn color="primary" @click="openBuscarServicio" fab small hide-details
                                     :disabled="!form.IdPuntoCarga">
                                         <v-icon>mdi-magnify</v-icon>
                                     </v-btn>
 
-                                    <BuscarServicio ref="BuscarServicio" @select="handleBuscarServicio"
+                                    <BuscarServicio ref="BuscarServicio" @select="handleBuscarServicio" hide-details
                                     :closeAfterSelect="false" :serviciospuntocarga="form.serviciospuntocarga"
                                     :IdPuntoCarga="form.IdPuntoCarga"/>  <!--  -->
                                 </v-col>

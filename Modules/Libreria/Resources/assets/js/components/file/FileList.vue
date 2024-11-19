@@ -42,9 +42,9 @@
                 :filters="form" @dblclick:row="verReporte($event)">
                 <template #Etiquetas="{ item }">
                     <div v-if="item.Etiquetas.length > 0">
-                        <v-chip v-for="(etiqueta, index) in item.Etiquetas" :key="index" color="primary"
-                            class="mr-2 mt-1" small label outlined>
-                            <v-icon left>mdi-label</v-icon>
+                        <v-chip v-for="(etiqueta, index) in item.Etiquetas" :key="index" color="info" dark rounded
+                            class="mr-2 mt-1" small label>
+                            <!-- <v-icon left small color="">mdi-label</v-icon> -->
                             {{ etiqueta }}
                         </v-chip>
                     </div>
@@ -54,7 +54,7 @@
                     <CDataActionsDial :hiddeDelete="item.Enviado" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
                         <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="OFICIO"
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
                                 @click="verReporte(item)">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
@@ -76,7 +76,7 @@ export default {
     },
     data: () => ({
         apiUrl: "/libreria/file",
-        title: "LIBRERIA",
+        title: "LIBRERÍA",
         icon: "mdi-library",
         permissions: "Libreria",
         form: new Form({

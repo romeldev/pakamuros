@@ -188,7 +188,7 @@ export default {
   data() {
     return {
       icon: "mdi-clipboard-check",
-      title: "Turnos",
+      title: "GESTIÓN - TURNOS",
       dialog: false,
       saving: false,
       loading: false,

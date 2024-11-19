@@ -436,7 +436,7 @@ export default {
     data() {
         return {
             icon: 'mdi-folder-account-outline',
-            title: 'Paciente',
+            title: 'PACIENTE',
             dialog: false,
             saving: false,
             loading: false,

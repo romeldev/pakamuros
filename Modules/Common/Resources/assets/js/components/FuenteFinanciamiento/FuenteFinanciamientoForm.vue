@@ -173,9 +173,9 @@
                                     <v-btn
                                         @click="addTarifas()"
                                         :disabled="readonly"
-                                        text fab small
+                                        fab dark x-small color="primary"
                                     >
-                                    <v-icon color="primary">mdi-plus</v-icon>
+                                    <v-icon>mdi-plus</v-icon>
                                     </v-btn>
                                 </v-col>
 
@@ -254,7 +254,7 @@ export default {
     return {
       apiResource: '/common/fuente-financiamiento',
       icon: "mdi-cash-multiple",
-      title: "Fuente Financiamiento",
+      title: "FUENTE DE FINANCIAMIENTO",
       dialog: false,
       saving: false,
       loading: false,

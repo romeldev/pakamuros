@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
             >
@@ -14,19 +14,19 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="6" sm="6" md="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-autocomplete label="Departamento" :items="meta.departamentosHospitalOptions" v-model="form.IdDepartamento"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
                 </v-col>
-                <v-col cols="6" sm="6" md="3">
-                    <v-autocomplete label="Catálogo Servicio" :items="meta.servicioCatalogoOptions" v-model="form.IdServicioCatalogo"
+                <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete label="Categoría de Servicio" :items="meta.servicioCatalogoOptions" v-model="form.IdServicioCatalogo"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
                 </v-col>
-                <!-- <v-col cols="6" sm="6" md="3">
-                    <v-autocomplete label="TipoServicio" :items="meta.tipoServicioOptions" v-model="form.IdTipoServicio"
+                <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete label="Tipo de Servicio" :items="meta.tipoServicioOptions" v-model="form.IdTipoServicio"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
-                </v-col> -->
-                <v-col cols="10" sm="10" md="3">
+                </v-col>
+                <v-col cols="10" sm="5" md="2">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Descripción"
@@ -35,7 +35,7 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="2" sm="2" md="2" class="text-left">
+                <v-col cols="2" sm="1" md="1" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mb-2 ">
@@ -106,7 +106,7 @@ export default {
     data() {
         return {
             icon: "mdi-store-cog-outline",
-            title: "Servicios",
+            title: "GESTIÓN DE SERVICIOS",
             loading: false,
             form: new Form({
                 IdServicio: null,
@@ -128,7 +128,8 @@ export default {
             headers: [
                 { text: "ID", value: "IdServicio", width: 100, align: "center" },
                 { text: "Descripción", value: "Nombre" },
-                { text: "Servicio", value: "NombreServicio" },
+                { text: "Tipo de Servicio", value: "NombreTipoServicio", align: "center" },
+                { text: "Categoría de Servicio", value: "NombreServicio" },
                 { text: "Departamento", value: "NombreDepartamento", align: "center" },
                 { text: "Estado", value: "Estado", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },

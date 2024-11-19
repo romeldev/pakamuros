@@ -2,7 +2,7 @@
     <v-card outlined>
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
+                    <b>{{ title }}</b>
                     <v-btn small icon color="primary" class="ml-1"
                         @click="clickCrud()">
                         <v-icon>mdi-plus</v-icon>
@@ -101,7 +101,7 @@ export default {
     data() {
         return {
             icon: "mdi-shopping-outline",
-            title: "Gestión de Ups",
+            title: "GESTIÓN DE UPS",
             loading: false,
             form: new Form({
                 IdUpsDepartamentosHospital: null,

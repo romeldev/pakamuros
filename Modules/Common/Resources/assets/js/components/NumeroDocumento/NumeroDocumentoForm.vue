@@ -152,7 +152,7 @@ export default {
     data() {
         return {
             icon: 'mdi-note-text',
-            title: 'Número de Documento',
+            title: 'N° DE DOCUMENTO',
             apiResource: '/common/numerodocumento',
             dialog: false,
             saving: false,

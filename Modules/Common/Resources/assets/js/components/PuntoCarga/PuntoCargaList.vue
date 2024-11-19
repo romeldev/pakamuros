@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
             >
@@ -12,20 +12,40 @@
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-
         <v-card-text>
             <v-row dense>
-                <!-- <v-col cols="12" sm="2">
+                <v-col cols="3" sm="3" md="2">
                     <v-text-field dense outlined
                         type="number"
                         label="ID"
-                        placeholder="ID"
+                        min="1"
                         v-model="form.IdPuntoCarga"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
-                </v-col> -->
-                <v-col cols="12" sm="6" md="4">
+                </v-col>
+
+                <v-col cols="9" sm="9" md="3">
+                    <v-autocomplete  dense outlined
+                        clearable
+                        :items="meta.upsOptions"
+                        type="search"
+                        label="UPS"
+                        v-model="form.IdUPS"
+                        hide-details
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete dense outlined
+                        label="Consultorio" hide-details
+                        clearable type="search"
+                        :items="meta.servicioOptions"
+                        v-model="form.idServicio"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="10" sm="5" md="3">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Descripción"
@@ -34,30 +54,10 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6" md="3">
-                    <v-autocomplete  dense outlined
-                        clearable
-                        :items="meta.upsOptions"
-                        type="search"
-                        label="Ups"
-                        v-model="form.IdUPS"
-                        hide-details
-                        @change="getData()"
-                    ></v-autocomplete >
-                </v-col>
-                <v-col cols="10" sm="10" md="3">
-                    <v-autocomplete dense outlined
-                        label="Consultorio"
-                        clearable
-                        :items="meta.servicioOptions"
-                        v-model="form.idServicio"
-                        @change="getData()"
-                    ></v-autocomplete>
-                </v-col>
-                <v-col cols="2" sm="2" md="2" class="text-left">
+                <v-col cols="2" sm="1" md="1" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
-                <v-col cols="12" class="mb-2 mt-n5">
+                <v-col cols="12" class="mb-2 mt-2">
                     <v-data-table dense :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded">
 
@@ -126,7 +126,7 @@ export default {
     data() {
         return {
             icon: "mdi-package-up",
-            title: "Punto de Carga",
+            title: "PUNTO DE CARGA",
             loading: false,
             form: new Form({
                 IdPuntoCarga: null,
@@ -145,7 +145,7 @@ export default {
                 { text: "Tipo", value: "TipoPunto", align: "center" },
                 { text: "UPS", value: "ups.Denominacion", align: "center" },
                 { text: "Servicio", value: "servicio.Nombre", align: "center" },
-                { text: "Orden Médica", value: "GeneraOrdenMedica" , width: 120, align: "center"},
+                { text: "Genera Orden Médica", value: "GeneraOrdenMedica" , width: 120, align: "center"},
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
 

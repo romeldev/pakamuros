@@ -11,7 +11,7 @@
             </v-card-title>
             <v-divider class="ma-0 mb-4"></v-divider>
             <v-card-text>
-                <v-row>
+                <v-row dense>
                     <v-col cols="12" sm="4" md="4">
                         <v-text-field dense outlined label="Código" v-model="form.CodigoDet" hide-details="auto" clearable
                             @keyup.enter="getData()"></v-text-field>

@@ -119,7 +119,7 @@ export default {
     data(){
         return {
             icon: 'mdi-account-convert',
-            title: 'Actualizar Paciente NN',
+            title: 'ACTUALIZAR PACIENTE NN',
             form: new Form({
                 IdCuentaAtencion: null,
                 Paciente: null,

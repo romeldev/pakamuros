@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()">
                 <v-icon>mdi-plus</v-icon>
@@ -106,7 +106,7 @@
     data() {
     return {
       icon: 'mdi-apple-safari',
-      title: 'Caja de Turno',
+      title: 'CAJA DE TURNOS',
       apiResource: '/common/cajaturno', //referencia a mi Routes/web.php
       loading: false,
       headers: [

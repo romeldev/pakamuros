@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
                     <v-icon left>{{ icon }}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
+                    <b>{{ title }}</b>
                     <v-btn color="primary" icon small class="ml-1"
                         @click="clickCrud()"
                     >
@@ -124,7 +124,7 @@ export default {
     data() {
         return {
             icon: "mdi-account-box",
-            title: "Gestión Archivero",
+            title: "GESTIÓN ARCHIVERO",
             loading: false,
             form: new Form({
                 DNI: null,

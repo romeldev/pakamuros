@@ -1,8 +1,8 @@
 <template>
     <v-card>
-        <v-card-title class="d-flex py-3">
+        <v-card-title>
             <v-icon left>mdi-text-box-search</v-icon>
-                    <b class="mt-1">Reportes de Caja Diario</b>
+            REPORTES DE CAJA DIARIO
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>

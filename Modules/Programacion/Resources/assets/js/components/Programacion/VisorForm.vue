@@ -120,7 +120,7 @@ export default {
   data() {
     return {
       icon: "mdi-clipboard-check",
-      title: "Visor - Programación",
+      title: "VISOR - PROGRAMACIÓN",
       dialog: false,
       saving: false,
       loading: false,

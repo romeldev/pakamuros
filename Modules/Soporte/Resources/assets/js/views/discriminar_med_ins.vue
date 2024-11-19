@@ -1,5 +1,5 @@
 <template>
-    <v-card>
+    <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
@@ -94,7 +94,7 @@ export default {
     data() {
         return {
             icon: 'mdi-pill',
-            title: 'Catálogo Medicamentos e Insumos',
+            title: 'CATÁLOGO MEDICAMENTOS E INSUMOS',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,

@@ -37,8 +37,8 @@
                         <v-col cols="auto">
                             <!-- <v-spacer></v-spacer> -->
                             <template v-if="$vuetify.breakpoint.xsOnly">
-                                <v-btn color="primary" dark fab x-small @click="$emit('click:create')">
-                                    <v-icon>mdi-plus</v-icon>
+                                <v-btn color="primary" dark fab style="width: 24px; height: 24px;" @click="$emit('click:create')">
+                                    <v-icon small>mdi-plus</v-icon>
                                 </v-btn>
                             </template>
                             <template v-else>

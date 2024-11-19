@@ -2,7 +2,7 @@
     <v-card>
         <v-card-title>
             <v-icon left>mdi-bed</v-icon>
-            Relación de camas en hospitalización
+            RELACIÓN DE CAMAS EN HOSPITALIZACIÓN
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>

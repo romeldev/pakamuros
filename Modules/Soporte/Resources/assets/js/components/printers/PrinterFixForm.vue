@@ -10,7 +10,10 @@
                     FORMULARIO DE RECONECCIÓN DE IMPRESORA
                 </template>
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
+                <!-- <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn> -->
+                <v-btn dark x-small fab absolute right @click="close()" color="error" style="right: 20px;top: 16px;" title="Cerrar">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>

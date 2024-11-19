@@ -37,7 +37,7 @@
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" sm="12" md="12">
-                        <v-autocomplete :loading="loadingMeta" :items="_servicioCatalogoOptions" label="Servicio"
+                        <v-autocomplete :loading="loadingMeta" :items="_servicioCatalogoOptions" label="Categoría de Servicio"
                             hide-details="auto" v-model="form.IdServicioCatalogo"
                             :error="form.errors.has('IdServicioCatalogo')" clearable
                             :error-messages="form.errors.get('IdServicioCatalogo')"
@@ -155,7 +155,7 @@ export default {
     data() {
         return {
             icon: "mdi-store-cog-outline",
-            title: "Servicios",
+            title: "GESTIÓN DE SERVICIOS",
             dialog: false,
             saving: false,
             loading: false,

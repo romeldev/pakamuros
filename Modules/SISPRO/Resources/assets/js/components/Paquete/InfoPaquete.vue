@@ -18,14 +18,14 @@
                             <v-card-subtitle>
                                 <b>{{ form.Nombre }}</b>
 
-                                <v-btn icon small
-                                    :loading="generando"
+                                <v-btn style="width: 24px; height: 24px;" fab dark
+                                    :loading="generando" color="success"
                                     @click="onGenerarte()"
                                     title="Construir paquete zip"
                                     class="mr-1 ml-3"
                                     v-if="form.IdPaquete"
                                 >
-                                    <v-icon small>mdi-wrench</v-icon>
+                                    <v-icon x-small>mdi-wrench</v-icon>
                                 </v-btn>
 
                                 <v-chip x-small :color="`#${form.Estado.Color}`" dark v-if="form.Estado">

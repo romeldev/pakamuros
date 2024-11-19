@@ -13,7 +13,7 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- PaqueteAuto -->
-                    <v-col cols="3" sm="2">
+                    <v-col cols="4" sm="2">
                         <v-switch dense outlined inset
                             class="mt-0"
                             label="Auto"
@@ -25,7 +25,7 @@
                     </v-col>
 
                     <!-- IdPeriodo -->
-                    <v-col cols="9" sm="4">
+                    <v-col cols="8" sm="4">
                         <v-select dense outlined
                             :items="meta.periodos"
                             item-value="IdPeriodo"

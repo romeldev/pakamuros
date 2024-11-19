@@ -2,7 +2,7 @@
     <v-card>
       <v-card-title>
             <v-icon left>mdi-file</v-icon>
-            <b>Imprime Formato HIS</b>
+            IMPRIME FORMATO HIS
             <v-spacer></v-spacer>
         </v-card-title>
       <v-divider class="ma-0"></v-divider>

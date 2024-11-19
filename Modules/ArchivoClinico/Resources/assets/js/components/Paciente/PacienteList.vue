@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn icon color="primary" small class="ml-1"
                 @click="clickCrud('create', null, null)"
                 v-if="!selector && $canItem('PacienteCE', 'Agregar')"

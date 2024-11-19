@@ -2,7 +2,7 @@
     <v-card outlined>
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>

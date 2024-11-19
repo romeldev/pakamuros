@@ -1,6 +1,6 @@
 <template>
-    <v-row justify="center">
-        <v-dialog v-model="showModal" persistent max-width="850px">
+        <v-dialog v-model="showModal" scrollable persistent
+            :fullscreen="$vuetify.breakpoint.smAndDown" max-width="850px">
             <v-card>
                 <v-card-title><v-icon left>mdi-account-search</v-icon>
                     <h4>Buscar paciente</h4>
@@ -23,8 +23,7 @@
                                 item-value="id"
                                 item-text="nombre"
                                 persistent-hint
-                                return-object
-                                class="pr-4"
+                                return-object hide-details
                             ></v-select>
                         </v-col>
                         <v-col cols="9" sm="5" md="5">
@@ -33,7 +32,7 @@
                                 :error-messages="errors.IdPaciente"
                                 :rules="reglaNull" clearable
                                 label="Buscar" dense outlined
-                                v-model="paramBusPac"
+                                v-model="paramBusPac" hide-details
                                 v-on:keyup.enter="search()"
                             ></v-text-field>
                         </v-col>
@@ -43,26 +42,22 @@
                             </v-btn>
                         </v-col>
 
-                        <v-col cols="12" sm="12" md="12" class="mt-n5">
+                        <v-col cols="12" sm="12" md="12" class="mt-2 mb-2">
                             <v-data-table dense
                                 :headers="headers"
                                 :items="items"
                                 disable-sort
                                 :loading="loading"
                                 loading-text="Consultando pacientes..."
-                                class="mt-2 mb-2 elevation-2 rounded"
+                                class="elevation-2 rounded"
                                 disable-pagination
                                 :hide-default-footer="true"
                             >
                                 <template v-slot:item.actions="{ item }">
-                                    <v-btn
-                                        color="primary"
-                                        fab
-                                        x-small
-                                        dark
+                                    <v-btn style="width: 24px; height: 24px;" fab dark color="primary"
                                         @click="addDiagnostic(item)"
                                     >
-                                        <v-icon>mdi-plus</v-icon>
+                                        <v-icon small>mdi-plus</v-icon>
                                     </v-btn>
                                 </template>
                             </v-data-table
@@ -82,7 +77,7 @@
                             <v-pagination
                                 v-model="page" dense
                                 :length="totalPages"
-                                total-visible="7"
+                                total-visible="5"
                                 next-icon="mdi-menu-right"
                                 prev-icon="mdi-menu-left"
                                 @input="handlePageChange"
@@ -97,7 +92,6 @@
                 </v-card-actions> -->
             </v-card>
         </v-dialog>
-    </v-row>
 </template>
 
 <script>
@@ -107,8 +101,8 @@ export default {
         page: 1,
         totalPages: 0,
         loading: false,
-        pageSize: 6,
-        pageSizes: [3, 6, 9],
+        pageSize: 5,
+        pageSizes: [5, 10, 20, 50],
         items: [],
         headers: [],
         footerProps: [],

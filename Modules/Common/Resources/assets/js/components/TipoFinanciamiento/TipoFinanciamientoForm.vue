@@ -216,7 +216,7 @@ export default {
     return {
       apiResource: '/common/producto-plan',
       icon: "mdi-package",
-      title: "Producto / Plan",
+      title: "PRODUCTO / PLAN",
       dialog: false,
       saving: false,
       loading: false,

@@ -80,7 +80,7 @@
                 <v-col cols="4" sm="4" md="4">
                     <v-checkbox dense outlined
                         v-model="form.GeneraOrdenMedica"
-                        label="Orden Medica" class="custom-checkbox"
+                        label="Orden Médica" class="custom-checkbox"
                         hide-details="auto"
                         :error="form.errors.has('GeneraOrdenMedica')"
                         :error-messages="form.errors.get('GeneraOrdenMedica')"
@@ -152,7 +152,7 @@ export default {
     return {
       apiResource: '/common/punto-carga',
       icon: "mdi-package-up",
-      title: "Punto Carga",
+      title: "PUNTO DE CARGA",
       dialog: false,
       saving: false,
       loading: false,

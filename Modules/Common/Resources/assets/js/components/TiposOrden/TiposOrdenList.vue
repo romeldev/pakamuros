@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
                     <v-icon left>{{ icon }}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
+                    <b>{{ title }}</b>
                     <v-btn small icon color="primary" class="ml-1"
                         @click="clickCrud()">
                         <v-icon>mdi-plus</v-icon>
@@ -109,7 +109,7 @@
     data() {
     return {
         icon: 'mdi-file-export',
-      title: 'Caja Tipo de Orden',
+      title: 'CAJA TIPOS DE ORDEN',
       apiResource: '/common/tiposorden', //referencia a mi Routes/web.php
       loading: false,
       headers: [

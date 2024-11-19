@@ -2,7 +2,7 @@
     <v-card outlined class="elevation-2">
       <v-card-title>
         <v-icon left>mdi-file</v-icon>
-        Imprime Formato HIS - CE
+        IMPRIME FORMATO HIS - CE
         <v-spacer></v-spacer>
       </v-card-title>
       <v-divider class="ma-0"></v-divider>
@@ -15,7 +15,7 @@
               dense clearable
               :items="meta.medicos"
               v-model="form.IdMedico"
-              label="Médico"
+              label="Profesional de la Salud"
               hide-details="auto"
               :error="form.errors.has('IdMedico')"
               :error-messages="form.errors.get('IdMedico')"
@@ -29,7 +29,7 @@
               dense clearable
               :items="meta.servicios"
               v-model="form.IdServicio"
-              label="Servicio CE"
+              label="Consultorio CE"
               hide-details="auto"
               :error="form.errors.has('IdServicio')"
               :error-messages="form.errors.get('IdServicio')"

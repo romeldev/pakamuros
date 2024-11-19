@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('CatalogoEspecialidades', 'Agregar')"
@@ -102,7 +102,7 @@ export default {
     data() {
         return {
             icon: 'mdi-note-text',
-            title: 'N° de Documento',
+            title: 'N° DE DOCUMENTO',
             apiResource: '/common/numerodocumento',
             loading: false,
 

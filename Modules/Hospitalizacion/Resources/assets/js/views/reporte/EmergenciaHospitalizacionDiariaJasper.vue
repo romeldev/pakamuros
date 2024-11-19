@@ -2,7 +2,7 @@
     <v-card>
             <v-card-title>
                 <v-icon left>mdi-file</v-icon>
-                <b>Ingresos por emergencia / hospitalización diarios</b>
+                INGRESOS POR HOSPITALIZACIÓN / EMERGENCIA DIARIOS
                 <v-spacer></v-spacer>
             </v-card-title>
             <v-divider class="ma-0"></v-divider>

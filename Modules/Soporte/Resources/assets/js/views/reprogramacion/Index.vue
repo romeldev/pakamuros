@@ -1,8 +1,8 @@
 <template>
     <v-card>
             <v-card-title>
-                <v-icon class="mr-1">mdi-calendar-clock</v-icon>
-                Corrección de reprogramación de citas
+                <v-icon left>mdi-calendar-clock</v-icon>
+                CORRECCIÓN DE REPROGRAMACIÓN DE CITAS
             </v-card-title>
             <v-divider class="ma-0"></v-divider>
             <v-card-text>

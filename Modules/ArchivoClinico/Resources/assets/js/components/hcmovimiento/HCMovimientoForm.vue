@@ -322,7 +322,7 @@ export default {
       },
       apiResource: '/archivoclinico/movimiento-hc',
       icon: "mdi-folder-move",
-      title: "Movimiento Historia Clínica",
+      title: "MOVIMIENTO HISTORIA CLÍNICA",
       dialog: false,
       saving: false,
       loading: false,

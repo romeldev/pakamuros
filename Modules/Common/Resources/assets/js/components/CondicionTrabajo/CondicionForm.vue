@@ -73,7 +73,7 @@ export default {
   data() {
     return {
         icon: 'mdi-account-tie',
-      title: 'Condición de Trabajo',
+      title: 'CONDICIÓN DE TRABAJO',
       apiResource: '/common/condiciontrabajo',
       dialog: false,
       saving: false,

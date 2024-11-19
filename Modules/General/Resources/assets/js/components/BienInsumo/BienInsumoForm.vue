@@ -19,7 +19,7 @@
 
                 <v-row>
                     <v-col cols="12" sm="6">
-                        <v-row>
+                        <v-row dense>
                             <!-- Codigo -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
@@ -88,7 +88,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Concentracion -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="12" sm="12" md="6">
                                 <v-text-field dense outlined
                                     label="Concentración" clearable
                                     v-model="form.Concentracion"
@@ -98,7 +98,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- FormaFarmaceutica -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="12" sm="12" md="6">
                                 <v-text-field dense outlined
                                     label="Forma Farmaceutica"
                                     v-model="form.FormaFarmaceutica"
@@ -222,7 +222,7 @@
                         </v-row>
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <v-row>
+                        <v-row dense>
                             <!-- Precios -->
                             <v-col cols="12">
                                 <v-card outlined>

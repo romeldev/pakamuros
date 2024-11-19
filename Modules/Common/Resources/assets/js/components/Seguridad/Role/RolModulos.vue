@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-text>
-            <v-row>
+            <v-row dense>
                 <v-col cols="12" sm="6" v-show="!readonly">
                     <v-autocomplete dense outlined clearable
                         class="custom-autocomplete"
@@ -31,7 +31,7 @@
                         </label>
                     </div>
 
-                    <v-btn style="width: 20px; height: 20px;" fab dark color="primary" class="ml-1" @click="addItem()">
+                    <v-btn style="width: 24px; height: 24px;" fab dark color="primary" class="ml-1" @click="addItem()">
                         <v-icon small>mdi-plus</v-icon>
                     </v-btn>
                     <!-- <v-btn small icon color="red" @click="resetItemForm()">
@@ -46,7 +46,7 @@
                         disable-filtering
                         disable-pagination
                         disable-sort
-
+                        class="elevation-2 rounded"
                         height="300"
                     >
                         <template v-slot:[`item.Agregar`]="{ item }" >

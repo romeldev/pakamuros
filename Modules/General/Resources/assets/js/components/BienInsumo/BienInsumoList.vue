@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('CatalogoBienes', 'Agregar')"
@@ -64,9 +64,9 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>&nbsp;&nbsp;
-                <v-col cols="6" sm="4" md="2" class="mt-n3">
+                <v-col cols="8" sm="5" md="3" class="mt-n3">
                     <v-switch dense inset
-                        label="Financiamiento"
+                        label="Tiene Financiamiento"
                         true-value="1"
                         false-value="0"
                         v-model="form.TieneFinanciamiento"

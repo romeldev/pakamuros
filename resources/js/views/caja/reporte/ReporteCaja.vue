@@ -10,7 +10,7 @@
                                     hidden-details outlined></v-text-field>
                             </v-col>
                             <v-col cols="12" sm="6">
-                                <v-autocomplete v-model="cajaSelected" :items="cajas" label="Seelccione Caja" item-text="Descripcion" item-value="IdCaja" dense
+                                <v-autocomplete v-model="cajaSelected" :items="cajas" label="Seleccione Caja" item-text="Descripcion" item-value="IdCaja" dense
                                     hidden-details outlined clearable></v-autocomplete>
                             </v-col>
                         </v-row>

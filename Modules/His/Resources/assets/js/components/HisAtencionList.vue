@@ -7,8 +7,8 @@
                     <v-row dense>
                         <v-col>
                             <v-chip small label outlined>
-                                <v-icon left>{{ icon }}</v-icon>
-                                Atenciones Hiseadas
+                                <v-icon left small>{{ icon }}</v-icon>
+                                ATENCIONES HISEADAS
                             </v-chip>
                             <v-btn text small class="font-weight-bold font-custom control-label"
                                 :color="isVisible ? 'error' : 'primary'"

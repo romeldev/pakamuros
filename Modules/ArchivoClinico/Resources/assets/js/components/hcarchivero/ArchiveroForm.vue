@@ -155,7 +155,7 @@ export default {
     return {
       apiResource: '/archivoclinico/archivero-hc',
       icon: "mdi-account-box",
-      title: "Registro - Archivero",
+      title: "REGISTRO - ARCHIVERO",
       dialog: false,
       saving: false,
       loading: false,

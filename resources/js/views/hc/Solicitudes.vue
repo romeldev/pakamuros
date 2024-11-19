@@ -4,7 +4,7 @@
             <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS" @click:search="getData()" filter enableDownload>
                 <template #body.append>
                     <v-col cols="12" sm="7" md="4">
-                        <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
+                        <v-text-field dense outlined clearable type="search" label="Buscar filtro"
                             v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
                             :error-messages="form.errors.get('BuscarTexto')" @keyup.enter="getData()">
                             <!--  @search="getData()" -->
@@ -12,13 +12,15 @@
 
                                 <v-select dense outlined
                                     style="min-width: 150px; transform: translateY(-8px);"
-                                    :items="filtros" placeholder="Filtro" v-model="form.BuscarPor" hide-details="auto"
+                                    :items="filtros" label="Filtro" v-model="form.BuscarPor" hide-details="auto"
                                     :error="form.errors.has('BuscarPor')" :error-messages="form.errors.get('BuscarPor')"
                                     @search="getData()"></v-select>
 
                             </template>
                         </v-text-field>
                     </v-col>
+                    <!-- ESTA LINEA SERÁ PARA COMPROBAR
+                    SI ES QUE SE DETECTA EL CONFLICTO -->
                     <!-- </div> -->
                     <v-col cols="12" sm="5" md="4" >
                         <v-autocomplete outlined dense :items="especialidades" label="Servicios"
@@ -59,23 +61,17 @@
                     <!-- <v-spacer></v-spacer> -->
                 </template>
                 <template #footer.append>
-                    <div class="d-flex">
-                        <v-btn color="error" class="mr-2" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit">
+                    <div class="text-right">
+                        <v-btn color="error" class="mr-2" :block="$vuetify.breakpoint.xsOnly" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit">
                                 <v-icon left>mdi-file-pdf-box </v-icon>Exportar PDF
                         </v-btn>
-                        <v-btn color="#107D42" class="mr-2" dark small  @click.prevent="clickDownload('excel')"
+                        <v-btn color="#107D42" class="mr-2" :block="$vuetify.breakpoint.xsOnly" dark small  @click.prevent="clickDownload('excel')"
                                 :loading="loading_submit">
                                 <v-icon left> mdi-microsoft-excel </v-icon>Exportar
                         </v-btn>
 
                         <!-- Botón en la misma fila para pantallas medianas y grandes -->
-                        <v-btn v-if="$vuetify.breakpoint.mdAndUp" color="#48c155" @click.prevent="clickDownload('excel-tec-enfermeria')" :loading="loading_submit" dark small>
-                            <v-icon left>mdi-microsoft-excel</v-icon>Exportar (TEC. ENFERMERIA)
-                        </v-btn>
-                    </div>
-                    <!-- Botón en una fila aparte para pantallas pequeñas y más pequeñas -->
-                    <div v-if="$vuetify.breakpoint.smAndDown" class="d-flex justify-center mt-2">
-                        <v-btn color="#48c155" @click.prevent="clickDownload('excel-tec-enfermeria')" :loading="loading_submit" dark small>
+                        <v-btn color="#48c155" class="mr-2" :block="$vuetify.breakpoint.xsOnly" @click.prevent="clickDownload('excel-tec-enfermeria')" :loading="loading_submit" dark small>
                             <v-icon left>mdi-microsoft-excel</v-icon>Exportar (TEC. ENFERMERIA)
                         </v-btn>
                     </div>

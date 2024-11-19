@@ -1,12 +1,14 @@
 <template>
     <v-card>
-        <v-card-subtitle>
-            <h3>REPORTE DE PRODUCCIÓN POR ÁREA</h3>
-        </v-card-subtitle>
+        <v-card-title>
+            <v-icon left>mdi-file-chart-check-outline</v-icon>
+            REPORTE DE PRODUCCIÓN POR ÁREA
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
                 <v-col cols="12">
-                    <v-select dense hide-details auto-select-first label="Seleccione el area" outlined
+                    <v-select dense hide-details auto-select-first label="Seleccione el área" outlined
                         v-model="form.idArea" :items="meta['areas']">
                     </v-select>
                 </v-col>
@@ -16,7 +18,7 @@
                 </v-col>
                 <v-col cols="12">
                     <v-btn depressed class="btn btn-outline-secondary mb-2" block color="primary" type="submit"
-                        :loading="form.busy" @click="generarReporte()">
+                        :loading="form.busy" @click="generarReporte()"><v-icon>mdi-file</v-icon>
                         GENERAR REPORTE
                     </v-btn>
                 </v-col>

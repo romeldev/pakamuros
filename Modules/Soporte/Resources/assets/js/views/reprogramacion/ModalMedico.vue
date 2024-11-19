@@ -20,7 +20,7 @@
                                 item-value="id"
                                 item-text="nombre"
                                 persistent-hint
-                                return-object
+                                return-object hide-details
                                 outlined dense
                             ></v-select>
                         </v-col>
@@ -28,7 +28,7 @@
                             <v-text-field
                                 outlined dense
                                 label="Buscar" clearable
-                                :rules="reglaNull"
+                                :rules="reglaNull" hide-details
                                 v-model="parametroBusqueda"
                                 v-on:keyup.enter="search()"
                             ></v-text-field>
@@ -36,7 +36,7 @@
                         <v-col cols="2" sm="2" md="2">
                             <v-btn class="primary right" fab small @click="search()"><v-icon>mdi-magnify</v-icon></v-btn>
                         </v-col>
-                        <v-col cols="12" sm="12" md="12" class="mb-2 mt-n5">
+                        <v-col cols="12" sm="12" md="12" class="mb-2 ">
                             <v-data-table dense
                                 :headers="headers"
                                 :items="items"
@@ -48,10 +48,10 @@
                                 :hide-default-footer="true"
                             >
                                 <template v-slot:item.actions="{ item }">
-                                    <v-btn icon
+                                    <v-btn style="width: 24px; height: 24px;" fab dark color="primary"
                                         @click="addDiagnostic(item)"
                                     >
-                                        <v-icon color="primary">mdi-plus</v-icon>
+                                        <v-icon small>mdi-plus</v-icon>
                                     </v-btn>
                                 </template>
                             </v-data-table>

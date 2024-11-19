@@ -1,7 +1,7 @@
 <template>
   <v-dialog
     v-model="dialog"
-    width="380"
+    width="450"
     scrollable
     persistent
     :fullscreen="$vuetify.breakpoint.smAndDown"
@@ -71,7 +71,7 @@ export default {
   data() {
     return {
       icon: "mdi-calendar",
-      title: "Gestión - Periodos",
+      title: "GESTIÓN - PERIODOS",
       dialog: false,
       saving: false,
       loading: false,

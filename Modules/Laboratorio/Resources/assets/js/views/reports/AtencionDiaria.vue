@@ -30,7 +30,7 @@
                 </template>
             </CDataFilter>
         </v-card-title>
-        <v-card-text class="py-1">
+        <v-card-text>
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="filters">
             </CDataTable>

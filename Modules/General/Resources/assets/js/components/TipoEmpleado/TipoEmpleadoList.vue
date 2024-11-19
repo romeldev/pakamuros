@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('TiposEmpleado', 'Agregar')"
@@ -16,7 +16,7 @@
         <v-card-text>
 
             <v-row dense>
-                <v-col cols="10" sm="10" md="6">
+                <v-col cols="10" sm="6" md="6">
                     <v-text-field dense outlined
                         label="Descripción" clearable
                         v-model="form.Descripcion"

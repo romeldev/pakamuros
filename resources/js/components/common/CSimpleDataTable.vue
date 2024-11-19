@@ -20,7 +20,7 @@
         </v-col>
         <v-col cols="12" sm="10" md="10">
             <v-pagination :disabled="loading_submit" @current-change="getRecords" @input="handlePageChange"
-                v-model="pagination.current_page" :length="pagination.last_page" total-visible="7"></v-pagination>
+                v-model="pagination.current_page" :length="pagination.last_page" total-visible="5"></v-pagination>
         </v-col>
     </v-row>
 </template>

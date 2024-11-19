@@ -2,7 +2,7 @@
     <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('FacturacionCatalogoServicios', 'Agregar')"
@@ -15,24 +15,6 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="4" sm="4" md="3">
-                    <v-text-field dense outlined
-                        type="search" clearable
-                        label="Código"
-                        v-model="form.Codigo"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="8" sm="8" md="4">
-                    <v-text-field dense outlined
-                        type="search" clearable
-                        label="Descripción"
-                        v-model="form.Descripcion"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
                 <v-col cols="12" sm="6" md="5">
                     <v-select dense outlined
                         clearable
@@ -44,6 +26,25 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
+                <v-col cols="4" sm="6" md="3">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Código"
+                        v-model="form.Codigo"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="8" sm="6" md="4">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Descripción"
+                        v-model="form.Descripcion"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+
                 <!-- <v-col cols="9" sm="3" md="3">
                     <v-checkbox dense class="custom-checkbox"
                         label="Tiene Financiamiento"
@@ -54,9 +55,9 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col> -->
-                <v-col cols="10" sm="4" md="3" class="mt-n3">
+                <v-col cols="8" sm="5" md="3" class="mt-n3">
                     <v-switch dense inset
-                        label="Financiamiento"
+                        label="Tiene Financiamiento"
                         true-value="1"
                         false-value="0"
                         v-model="form.TieneFinanciamiento"
@@ -64,7 +65,7 @@
                         @change="getData()"
                     ></v-switch>
                 </v-col>
-                <v-col cols="2" md="2" sm="2" class="text-left">
+                <v-col cols="2" md="2" sm="1" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mb-2">

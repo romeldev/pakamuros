@@ -57,7 +57,7 @@
                     {{ item.ApellidosNombres | capitalize}}
                     </template>
                     <template v-slot:item.actions="{ item }">
-                    <v-btn style="width: 20px; height: 20px;" fab dark color="primary" @click="addPaciente(item)"
+                    <v-btn style="width: 24px; height: 24px;" fab dark color="primary" @click="addPaciente(item)"
                     >
                         <v-icon small>mdi-plus</v-icon>
                     </v-btn>

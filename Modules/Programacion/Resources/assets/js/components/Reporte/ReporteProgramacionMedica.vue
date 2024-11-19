@@ -1,5 +1,5 @@
 <template>
-    <v-card>
+    <v-card class="elevation-0">
         <v-card-subtitle>
             <fieldset>
                 <legend class="full-width">
@@ -132,7 +132,7 @@ import CBuscadorMedico from '../../../../../../../resources/js/components/common
   export default {
     data: () => ({
         icon: "mdi-clipboard-account",
-        title: "Disponibilidad de Citas",
+        title: "DISPONIBILIDAD DE CITAS",
         loading: false,
         apiReport: "/programacion/prog-medica",
         urlPowerBi: "https://app.powerbi.com/view?r=eyJrIjoiMzhmODA4N2EtMmJlOS00N2ViLTgyOTctYzNmZjg4NTcxOTkyIiwidCI6ImQ1NjU3MDA4LTBlYzItNDA3MS04YjZmLTNjYjg0MDUzYjAwMiJ9&pageName=ReportSectionf6d8bfd6b565e694e799",

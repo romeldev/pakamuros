@@ -8,7 +8,7 @@
                     <v-row dense no-gutters justify="space-between">
                         <v-col cols="auto">
                             <v-chip small label outlined>
-                                <v-icon left>{{ icon }}</v-icon>
+                                <v-icon small left>{{ icon }}</v-icon>
                                 {{ title }}
                             </v-chip>
                             <v-btn text class="font-weight-bold font-custom control-label"
@@ -89,12 +89,12 @@
                             hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="9" sm="6" md="4">
+                    <v-col cols="10" sm="6" md="4">
                         <v-autocomplete label="Examen" :items="meta['examenes']" v-model="form.IdExamenPlantilla"
                             hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="3" sm="3" md="2" small class="text-left">
+                    <v-col cols="2" sm="2" md="2" small class="text-left">
                         <v-btn class="primary" small fab @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                     </v-col>
                 </v-row>
@@ -102,7 +102,7 @@
             </v-card-subtitle>
             <v-card-text>
                 <v-data-table :headers="headers" :items="items" :loading="form.busy" dense disable-sort
-                    :items-per-page="pagination.per_page" class="mt-2 elevation-2 rounded" @update:page="handlePageChange"
+                    :items-per-page="pagination.per_page" class="elevation-2 rounded" @update:page="handlePageChange"
                     @update:items-per-page="handlePageSizeChange" :server-items-length="pagination.total"
                     :loading-text="'Consultando items...'">
                     <template slot="item.IdOrdenLaboratorio" slot-scope="{ item }">

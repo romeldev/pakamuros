@@ -1,5 +1,5 @@
 <template>
-    <v-card>
+    <v-card class="elevation-0">
         <v-card-subtitle>
             <fieldset>
                 <legend class="full-width">
@@ -50,7 +50,7 @@
                     </v-text-field>
                 </v-col>
                 <!-- IdMedico -->
-                <v-col cols="8" sm="9" md="5">
+                <v-col cols="12" sm="6" md="4">
                     <v-autocomplete dense outlined clearable
                         :items="medicos"
                         label="Profesional de la Salud"
@@ -61,17 +61,16 @@
                         @change="getData()"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="4" sm="3" md="2">
-                    <v-checkbox dense clearable outlined
-                        true-value="1" class="custom-checkbox"
-                        false-value="0"
-                        label="Con Orden"
-                        v-model="form.SoloConOrdenes"
+                <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete dense outlined clearable
+                        :items="ordenOpt"
+                        label="Ordenar por"
+                        v-model="form.OrdenarPor"
                         hide-details="auto"
-                        :error="form.errors.has('SoloConOrdenes')"
-                        :error-messages="form.errors.get('SoloConOrdenes')"
+                        :error="form.errors.has('OrdenarPor')"
+                        :error-messages="form.errors.get('OrdenarPor')"
                         @change="getData()"
-                    ></v-checkbox>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- DesdeFecha -->
                 <v-col cols="6" sm="6" md="3">
@@ -98,16 +97,29 @@
                     ></v-text-field>
                 </v-col>
 
-                <v-col cols="10" sm="6" md="3">
-                    <v-autocomplete dense outlined clearable
-                        :items="ordenOpt"
-                        label="Ordenar por"
-                        v-model="form.OrdenarPor"
+
+                <v-col cols="7" sm="4" md="3">
+                    <!-- <v-checkbox dense clearable outlined
+                        true-value="1" class="custom-checkbox"
+                        false-value="0"
+                        label="Solo Con Orden"
+                        v-model="form.SoloConOrdenes"
                         hide-details="auto"
-                        :error="form.errors.has('OrdenarPor')"
-                        :error-messages="form.errors.get('OrdenarPor')"
+                        :error="form.errors.has('SoloConOrdenes')"
+                        :error-messages="form.errors.get('SoloConOrdenes')"
                         @change="getData()"
-                    ></v-autocomplete>
+                    ></v-checkbox> -->
+                    <v-switch inset dense
+                        true-value="1"
+                        false-value="0"
+                        class="custom-checkbox ml-1 mt-1"
+                        label="Solo Con Orden"
+                        v-model="form.SoloConOrdenes"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloConOrdenes')"
+                        :error-messages="form.errors.get('SoloConOrdenes')"
+                        @change="getData()"
+                    ></v-switch>
                 </v-col>
                 <v-col cols="2" sm="2" md="2">
                     <v-btn fab small @click="getData()" :loading="loading" class="primary">
@@ -197,18 +209,18 @@ export default {
             }),
 
             headers: [
-                { text: "N° Cuenta", value: "IdCuentaAtencion", align: "center" },
-                { text: "N° Archivo", value: "NumeroArchivo", align: "center" },
-                { text: "N° Historia", value: "NumeroHistoria", align: "center" },
+                { text: "N° Cuenta", value: "IdCuentaAtencion", align: "center", width: "80" },
+                { text: "N° Archivo", value: "NumeroArchivo", align: "center", width: "80" },
+                { text: "N° Historia", value: "NumeroHistoria", align: "center", width: "80" },
                 { text: "Paciente", value: "Paciente", align: "center" },
                 { text: "Consultorio Ingreso", value: "ServicioIngreso", align: "center" },
                 { text: "Médico Ingreso", value: "MedicoIngreso", align: "center" },
-                { text: "Fecha Consulta", value: "FechaIngreso", align: "center" },
-                { text: "Interconsultas", value: "Interconsultas", align: "center" },
+                { text: "Fecha Consulta", value: "FechaIngreso", align: "center", width: "120" },
+                { text: "Interconsultas", value: "Interconsultas", align: "center", width: "120" },
                 { text: "Solicitudes", value: "Recetas", align: "center" },
-                { text: "Destino", value: "DestinoAtencion", align: "center" },
+                { text: "Destino", value: "DestinoAtencion", align: "center", width: "150" },
                 { text: "Observacion", value: "Observaciones", align: "center" },
-                { text: "Acciones", align: "center", value: "actions", with: "50px" },
+                { text: "Acciones", align: "center", value: "actions", with: "50" },
             ],
 
 

@@ -75,7 +75,7 @@ export default {
   data() {
     return {
       icon: "mdi-clipboard-check",
-      title: "Gestión - Programación",
+      title: "GESTIÓN - PROGRAMACIÓN",
       dialog: false,
       saving: false,
       loading: false,

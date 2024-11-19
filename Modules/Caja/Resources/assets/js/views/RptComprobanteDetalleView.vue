@@ -11,7 +11,7 @@
                             EXPORTAR
                         </v-btn>
                         <v-btn color="error" dark small @click="print()" :loading="form.busy">
-                            <v-icon left>di-file-pdf-box</v-icon>
+                            <v-icon left>mdi-file-pdf-box</v-icon>
                             EXPORTAR
                         </v-btn>
                     </v-col>
@@ -66,14 +66,14 @@
 </template>
 
 <script>
-import ModalChartLine from "./ModalChartLine";
+import ModalChartLine from "./ModalChartLine.vue";
 export default {
     components: {
         ModalChartLine
     },
     data: () => ({
         icon: "mdi-file-document",
-        title: "Comprobante Detallado",
+        title: " COMPROBANTE DETALLADO",
         apiUrl: "/caja/comprobante/detalle",
         meta: {},
         form: new Form({

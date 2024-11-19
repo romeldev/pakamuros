@@ -6,8 +6,8 @@
                 <v-row>
                     <v-col>
                         <v-chip small label outlined>
-                            <v-icon left>{{ icon }}</v-icon>
-                            Hisear Atenciones
+                            <v-icon left small>{{ icon }}</v-icon>
+                            HISEAR ATENCIONES
                         </v-chip>
                         <v-btn small text class="font-weight-bold font-custom control-label"
                             :color="isVisible ? 'error' : 'primary'"

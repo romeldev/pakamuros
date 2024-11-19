@@ -9,7 +9,7 @@
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
-        <template v-slot:title> Ingresos Diarios</template>
+        <template v-slot:title> INGRESOS DIARIOS</template>
         <template slot="filters" slot-scope="{ meta }">
             <v-col cols="12" sm="4" md="3">
             <v-autocomplete
@@ -128,7 +128,7 @@
         </template>
       </c-basic-filters>
     </v-card-title>
-    <v-card-text class="py-1">
+    <v-card-text>
       <c-simple-data-table
         :apiResource="apiResource"
         :headers="headers"

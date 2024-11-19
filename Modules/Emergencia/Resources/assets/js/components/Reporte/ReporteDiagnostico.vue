@@ -6,7 +6,7 @@
                 <v-row dense>
                     <v-col cols="auto">
                         <v-chip small label outlined>
-                            <v-icon left>{{ icon }}</v-icon>
+                            <v-icon left small>{{ icon }}</v-icon>
                                 {{ title }}
                         </v-chip>
                         <v-btn text small class="font-weight-bold font-custom control-label"
@@ -107,7 +107,7 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="5" sm="4" md="4">
+                <v-col cols="12" sm="4" md="4">
                     <v-text-field v-model="form.fecha_desde" type="date" clearable
                         value-format="yyyy-MM-dd"
                         format="dd/MM/yyyy"
@@ -117,7 +117,7 @@
                         @keyup.enter="getData()"
                         ></v-text-field>
                 </v-col>
-                <v-col cols="5" sm="4" md="4">
+                <v-col cols="10" sm="4" md="4">
                     <v-text-field v-model="form.fecha_hasta" type="date" clearable
                         value-format="yyyy-MM-dd"
                         format="dd/MM/yyyy"
@@ -139,7 +139,7 @@
             <v-row>
                 <v-col cols="12" sm="12" md="12">
                     <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering dense
-                        hide-default-footer :items-per-page="itemsPerPage" class="mt-2 elevation-2 rounded">
+                        hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded">
 
                         <template v-slot:[`item.ApellidosNombre`]="{ item }">
                             {{ item.ApellidosNombre | capitalize }}
@@ -244,7 +244,7 @@ export default {
         ],
     }),
     mounted() {
-        this.title = this.tipo == 'H' ? "Hospitalización Diagnóstico" :  "Emergencia Diagnóstico"
+        this.title = this.tipo == 'H' ? "HOSPITALIZACIÓN DIAGNÓSTICO" :  "EMERGENCIA DIAGNÓSTICO"
         this.form.tipoServicio = this.tipo ? this.tipo : 'E'
         this.getMeta()
         this.getData()
