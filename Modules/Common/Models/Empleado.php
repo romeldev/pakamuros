@@ -5,6 +5,7 @@ namespace Modules\Common\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
@@ -159,6 +160,11 @@ class Empleado extends ModelSIGH
     public function tipoSexo()
     {
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
+    public function paiss()
+    {
+        return $this->belongsTo(Pais::class, 'pais', 'IdPais');
     }
 
     public function syncImage()

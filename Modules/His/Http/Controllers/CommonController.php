@@ -5,9 +5,11 @@ namespace Modules\His\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Pais;
+use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Http\Request;
 use Modules\ConsultaExterna\Models\HisLab;
 use Modules\His\Models\HisFinanciador;
@@ -40,6 +42,8 @@ class CommonController extends Controller
         $data['financiadores'] = HisFinanciador::DisplaySelect();
         $data['tiposSexo'] = TipoSexo::DisplaySelect();
         $data['paises'] = Pais::DisplaySelect();
+        $data['condicionesTrabajo'] = CondicionTrabajo::DisplaySelect();
+        $data['tiposEmpleado'] = TipoEmpleado::DisplaySelect();
         return response()->json($data);
     }
 }

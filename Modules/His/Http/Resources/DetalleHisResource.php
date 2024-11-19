@@ -7,15 +7,10 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class DetalleHisResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
+
     public function toArray($request)
     {   
-    
+        $PersonalAtiendeRegistra = $this->PersonalAtiendeRegistra;
         return [
             'Id'            => $this->Id,
             'IdAtencion'    => $this->IdAtencion,
@@ -23,7 +18,7 @@ class DetalleHisResource extends JsonResource
             'IdServicio'    => $this->IdServicio,
             'IdMedico'      => $this->IdMedico,
             'IdPaciente'    => $this->IdPaciente,
-            'Actividades'      => $this->actividades(),
+            'Actividades'   => $this->actividades(),
             'Paciente'      => $this->ApellidosNombres,
             'IdTipoDoc'     => $this->IdTipoDoc,
             'NroDocumento'  => $this->NroDocumento,
@@ -43,14 +38,43 @@ class DetalleHisResource extends JsonResource
             'Hb'            => $this->Hb,
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio,
             'IdTipoCondicionALEstab' => $this->IdTipoCondicionALEstab,
-            'PesonalAtiende'        => $this->UsuarioCrea,
-            
-            'Numeroafiliacion' => $this->Atencion->DatosAdicionales->sisFiliacion->NroAfiliacion,
-            'FechaAtencion' => $this->FechaIngreso,
-            'EstadoRegistro' => "A",//
-            'IdUps'         => $this->Servicio->Especialidad->IdUps,
-            'Establecimiento' => Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO')),
+            'PersonalAtiende'    => [
+                                            'IdEmpleado' => $this->PersonalAtiendeRegistra->IdEmpleadoAt ?? null,
+                                            'Empleado'  => $this->PersonalAtiendeRegistra->empleadoAtiende->ApellidosNombres ?? null,
+                                            'IdSexo'    => $this->PersonalAtiendeRegistra->empleadoAtiende->sexo ?? null,
+                                            'NumeroDocumento' => $this->PersonalAtiendeRegistra->NroDocumentoAt ?? null,
+                                            'IdTipoDocumento' => $this->PersonalAtiendeRegistra->IdTipoDocumentoAt ?? null,
+                                            'IdPais'            => $this->PersonalAtiendeRegistra->IdPaisAt ?? null,
+                                            'IdTipoEmpleado'    => $this->PersonalAtiendeRegistra->IdTipoEmpleadoAt ?? null,
+                                            'IdCondicion'       => $this->PersonalAtiendeRegistra->IdCondicionAt ?? null,
+            ],
+                                    
 
+            'PersonalRegistra'   =>  [
+                                            'IdEmpleado' => $this->PersonalAtiendeRegistra->IdEmpleadoAt ?? null,
+                                            'Empleado'  => $this->PersonalAtiendeRegistra->empleadoRegistra->ApellidosNombres ?? null,
+                                            'IdSexo'    => $this->PersonalAtiendeRegistra->empleadoRegistra->sexo ?? null,
+                                            'NumeroDocumento' => $this->PersonalAtiendeRegistra->NroDocumentoAt ?? null,
+                                            'IdTipoDocumento' => $this->PersonalAtiendeRegistra->IdTipoDocumentoAt ?? null,
+                                            'IdPais'            => $this->PersonalAtiendeRegistra->IdPaisAt ?? null,
+                                            'IdTipoEmpleado'    => $this->PersonalAtiendeRegistra->IdTipoEmpleadoAt ?? null,
+                                            'IdCondicion'       => $this->PersonalAtiendeRegistra->IdCondicionAt ?? null,
+            ],
+
+                                    
+            'NumeroAfiliacion' => $this->NumeroAfiliacion,//$this->Atencion->DatosAdicionales->sisFiliacion->NroAfiliacion,
+            'FechaAtencion' => $this->FechaIngreso,
+            'EstadoRegistro' => $this->EstadoRegistro,
+            'IdUps'         => $this->IdUps, //$this->Servicio->Especialidad->IdUps,
+            'IdEstablecimiento' => $this->IdEstablecimiento,
+            'IdEstablecimientoPaciente' => $this->IdEstablecimientoPaciente,
+            'Establecimiento' => Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO')),
+            'Fgdiag' => $this->Fgdiag,
+            'Componente' => $this->Componente,
+            'FechaUltimaRegla' => $this->FechaUltimaRegla,
+            'IdCondicionGestante' => $this->IdCondicionGestante,
+            'IdPais' => $this->IdPais,
+            'IdFlag' => $this->IdFlag,
 
             
         ];
@@ -69,6 +93,8 @@ class DetalleHisResource extends JsonResource
                 'Lab2'      =>  $dx->HisLab2->Valor ?? '',
                 'Lab3'      =>  $dx->HisLab3->Valor ?? '',
                 'Codigo'    =>  $dx->Diagnostico->codigoCIEsinPto ,//$dx->Diagnostico->Codigo,
+                'TipoItem'    =>  $dx->TipoItem,
+                'CodigoLote'  =>  $dx->CodigoLote,
             ];
             $detalles->push($item);
         }
@@ -87,6 +113,8 @@ class DetalleHisResource extends JsonResource
                 'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
                 'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
                 'Codigo'        => $procedimiento->Producto->Codigo,
+                'TipoItem'    =>  $procedimiento->TipoItem,
+                'CodigoLote'  =>  $procedimiento->CodigoLote,
             ];
             $detalles->push($item);
         }

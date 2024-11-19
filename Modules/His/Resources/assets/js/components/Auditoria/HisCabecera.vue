@@ -244,113 +244,90 @@
                 </v-card-subtitle>
                 <v-card-text>
                     <v-row>
+                        <v-col cols="12" sm="8">
+                            <v-text-field dense outlined
+                                label="Apellidos y Nombres"
+                                v-model="form.PersonalAtiende.Empleado"
+                                hide-details="auto"
+                                :error="form.errors.has('PersonalAtiende.Empleado')"
+                                :error-messages="form.errors.get('PersonalAtiende.Empleado')"
+                                readonly
+                            ></v-text-field>
+                        </v-col>
                         <v-col cols="12" sm="4">
+                            <v-select dense outlined
+                                :items="meta.tiposSexo"
+                                label="Sexo"
+                                v-model="form.PersonalAtiende.IdSexo"
+                                hide-details="auto"
+                                :error="form.errors.has('PersonalAtiende.IdSexo')"
+                                :error-messages="form.errors.get('PersonalAtiende.IdSexo')"
+                                :readonly="readonly"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6">
                             <v-select dense outlined
                                 :items="meta.tiposDocumento"
                                 label="Tipo Doc."
-                                v-model="form.IdTipoDocumento"
+                                v-model="form.PersonalAtiende.IdTipoDocumento"
                                 hide-details="auto"
-                                :error="form.errors.has('IdTipoDocumento')"
-                                :error-messages="form.errors.get('IdTipoDocumento')"
+                                :error="form.errors.has('PersonalAtiende.IdTipoDocumento')"
+                                :error-messages="form.errors.get('PersonalAtiende.IdTipoDocumento')"
                                 :readonly="readonly"
                                 @change="changeTipoDoc"
                             ></v-select>
                         </v-col>
-                        <v-col cols="12" sm="4">
+                        <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 label="N° Documento"
-                                v-model="form.NumeroDocumento"
+                                v-model="form.PersonalAtiende.NumeroDocumento"
                                 hide-details="auto"
-                                :error="form.errors.has('NumeroDocumento')"
-                                :error-messages="form.errors.get('NumeroDocumento')"
+                                :error="form.errors.has('PersonalAtiende.NumeroDocumento')"
+                                :error-messages="form.errors.get('PersonalAtiende.NumeroDocumento')"
                                 :readonly="readonly"
                             ></v-text-field>
-                        </v-col>
-                        <v-col cols="12" sm="4">
-                            <v-text-field dense outlined
-                                label="N° Historia"
-                                v-model="form.NumeroHistoria"
-                                hide-details="auto"
-                                :error="form.errors.has('NumeroHistoria')"
-                                :error-messages="form.errors.get('NumeroHistoria')"
-                                :readonly="readonly"
-                            ></v-text-field>
-                        </v-col>
-                        <v-col cols="12" sm="4">
-                            <v-select dense outlined
-                                :items="meta.sexos"
-                                label="Sexo"
-                                v-model="form.IdSexo"
-                                hide-details="auto"
-                                :error="form.errors.has('IdSexo')"
-                                :error-messages="form.errors.get('IdSexo')"
-                                :readonly="readonly"
-                            ></v-select>
-                        </v-col>
-
-                        <v-col cols="12" sm="8">
-                            <v-text-field dense outlined
-                                label="Apellidos y Nombres"
-                                v-model="form.ApellidosNombres"
-                                hide-details="auto"
-                                :error="form.errors.has('PrimerNombre')"
-                                :error-messages="form.errors.get('PrimerNombre')"
-                                readonly
-                            ></v-text-field>
-                        </v-col>
+                        </v-col>                       
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 type="date"
                                 label="F.Nacimiento"
-                                v-model="form.FechaNacimiento"
+                                v-model="form.PersonalAtiende.FechaNacimiento"
                                 hide-details="auto"
-                                :error="form.errors.has('FechaNacimiento')"
-                                :error-messages="form.errors.get('FechaNacimiento')"
+                                :error="form.errors.has('PersonalAtiende.FechaNacimiento')"
+                                :error-messages="form.errors.get('PersonalAtiende.FechaNacimiento')"
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.etnias"
-                                label="Etnia"
-                                v-model="form.IdEtnia"
-                                hide-details="auto"
-                                :error="form.errors.has('IdEtnia')"
-                                :error-messages="form.errors.get('IdEtnia')"
-                                :readonly="readonly"
-                            ></v-select>
-                        </v-col>
-                        <v-col cols="12" sm="6">
-                            <v-select dense outlined
-                                :items="meta.etnias"
+                                :items="meta.paises"
                                 label="País"
-                                v-model="form.IdEtnia"
+                                v-model="form.PersonalAtiende.IdPais"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEtnia')"
-                                :error-messages="form.errors.get('IdEtnia')"
+                                :error="form.errors.has('PersonalAtiende.IdPais')"
+                                :error-messages="form.errors.get('PersonalAtiende.IdPais')"
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.etnias"
+                                :items="meta.tiposEmpleado"
                                 label="Profesión"
-                                v-model="form.IdEtnia"
+                                v-model="form.PersonalAtiende.IdTipoEmpleado"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEtnia')"
-                                :error-messages="form.errors.get('IdEtnia')"
+                                :error="form.errors.has('PersonalAtiende.IdTipoEmpleado')"
+                                :error-messages="form.errors.get('PersonalAtiende.IdTipoEmpleado')"
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.etnias"
+                                :items="meta.condicionesTrabajo"
                                 label="Condición"
-                                v-model="form.IdEtnia"
+                                v-model="form.PersonalAtiende.IdCondicion"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEtnia')"
-                                :error-messages="form.errors.get('IdEtnia')"
+                                :error="form.errors.has('PersonalAtiende.IdCondicion')"
+                                :error-messages="form.errors.get('PersonalAtiende.IdCondicion')"
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
@@ -367,114 +344,90 @@
                 </v-card-subtitle>
                 <v-card-text>
                     <v-row>
+                        <v-col cols="12" sm="8">
+                            <v-text-field dense outlined
+                                label="Apellidos y Nombres"
+                                v-model="form.PersonalRegistra.Empleado"
+                                hide-details="auto"
+                                :error="form.errors.has('PersonalRegistra.Empleado')"
+                                :error-messages="form.errors.get('PersonalRegistra.Empleado')"
+                                readonly
+                            ></v-text-field>
+                        </v-col>
                         <v-col cols="12" sm="4">
+                            <v-select dense outlined
+                                :items="meta.tiposSexo"
+                                label="Sexo"
+                                v-model="form.PersonalRegistra.IdSexo"
+                                hide-details="auto"
+                                :error="form.errors.has('PersonalRegistra.IdSexo')"
+                                :error-messages="form.errors.get('PersonalRegistra.IdSexo')"
+                                :readonly="readonly"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6">
                             <v-select dense outlined
                                 :items="meta.tiposDocumento"
                                 label="Tipo Doc."
-                                v-model="form.IdTipoDocumento"
+                                v-model="form.PersonalRegistra.IdTipoDocumento"
                                 hide-details="auto"
-                                :error="form.errors.has('IdTipoDocumento')"
-                                :error-messages="form.errors.get('IdTipoDocumento')"
+                                :error="form.errors.has('PersonalRegistra.IdTipoDocumento')"
+                                :error-messages="form.errors.get('PersonalRegistra.IdTipoDocumento')"
                                 :readonly="readonly"
                                 @change="changeTipoDoc"
                             ></v-select>
                         </v-col>
-                        <v-col cols="12" sm="4">
+                        <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 label="N° Documento"
-                                v-model="form.NumeroDocumento"
+                                v-model="form.PersonalRegistra.NumeroDocumento"
                                 hide-details="auto"
-                                :error="form.errors.has('NumeroDocumento')"
-                                :error-messages="form.errors.get('NumeroDocumento')"
+                                :error="form.errors.has('PersonalRegistra.NumeroDocumento')"
+                                :error-messages="form.errors.get('PersonalRegistra.NumeroDocumento')"
                                 :readonly="readonly"
                             ></v-text-field>
-                        </v-col>
-                        <v-col cols="12" sm="4">
-                            <v-text-field dense outlined
-                                label="N° Historia"
-                                v-model="form.NumeroHistoria"
-                                hide-details="auto"
-                                :error="form.errors.has('NumeroHistoria')"
-                                :error-messages="form.errors.get('NumeroHistoria')"
-                                :readonly="readonly"
-                            ></v-text-field>
-                        </v-col>
-                        <v-col cols="12" sm="4">
-                            <v-select dense outlined
-                                :items="meta.sexos"
-                                label="Sexo"
-                                v-model="form.IdSexo"
-                                hide-details="auto"
-                                :error="form.errors.has('IdSexo')"
-                                :error-messages="form.errors.get('IdSexo')"
-                                :readonly="readonly"
-                            ></v-select>
-                        </v-col>
-
-                         <v-col cols="12" sm="8">
-                            <v-text-field dense outlined
-                                label="Apellidos y Nombres"
-                                v-model="form.ApellidosNombres"
-                                hide-details="auto"
-                                :error="form.errors.has('PrimerNombre')"
-                                :error-messages="form.errors.get('PrimerNombre')"
-                                readonly
-                            ></v-text-field>
-                        </v-col>
-
+                        </v-col>                       
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 type="date"
                                 label="F.Nacimiento"
-                                v-model="form.FechaNacimiento"
+                                v-model="form.PersonalRegistra.FechaNacimiento"
                                 hide-details="auto"
-                                :error="form.errors.has('FechaNacimiento')"
-                                :error-messages="form.errors.get('FechaNacimiento')"
+                                :error="form.errors.has('PersonalRegistra.FechaNacimiento')"
+                                :error-messages="form.errors.get('PersonalRegistra.FechaNacimiento')"
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.etnias"
-                                label="Etnia"
-                                v-model="form.IdEtnia"
-                                hide-details="auto"
-                                :error="form.errors.has('IdEtnia')"
-                                :error-messages="form.errors.get('IdEtnia')"
-                                :readonly="readonly"
-                            ></v-select>
-                        </v-col>
-                        <v-col cols="12" sm="6">
-                            <v-select dense outlined
-                                :items="meta.etnias"
+                                :items="meta.paises"
                                 label="País"
-                                v-model="form.IdEtnia"
+                                v-model="form.PersonalRegistra.IdPais"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEtnia')"
-                                :error-messages="form.errors.get('IdEtnia')"
+                                :error="form.errors.has('PersonalRegistra.IdPais')"
+                                :error-messages="form.errors.get('PersonalRegistra.IdPais')"
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.etnias"
+                                :items="meta.tiposEmpleado"
                                 label="Profesión"
-                                v-model="form.IdEtnia"
+                                v-model="form.PersonalRegistra.IdTipoEmpleado"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEtnia')"
-                                :error-messages="form.errors.get('IdEtnia')"
+                                :error="form.errors.has('PersonalRegistra.IdTipoEmpleado')"
+                                :error-messages="form.errors.get('PersonalRegistra.IdTipoEmpleado')"
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.etnias"
+                                :items="meta.condicionesTrabajo"
                                 label="Condición"
-                                v-model="form.IdEtnia"
+                                v-model="form.PersonalRegistra.IdCondicion"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEtnia')"
-                                :error-messages="form.errors.get('IdEtnia')"
+                                :error="form.errors.has('PersonalRegistra.IdCondicion')"
+                                :error-messages="form.errors.get('PersonalRegistra.IdCondicion')"
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
@@ -509,31 +462,12 @@ export default {
     },
 
     mounted(){
-        console.log('form::'+JSON.stringify(this.form.Establecimiento))
+        console.log('estable::'+JSON.stringify(this.form.Establecimiento))
         
     },
 
     computed: {
-        _ApellidosNombres() {
-            if(this.form.PrimerNombre){
-                return `${this.form.ApellidoPaterno} ${this.form.ApellidoMaterno} ${this.form.PrimerNombre} ${this.form.OtrosNombres}`
-            }
-            return null
-        },
 
-        _Ipress() {
-            if(this.form.IpressRenaes){
-                return `${this.form.IpressRenaes} - ${this.form.IpressNombre}`
-            }
-            return null
-        },
-
-        _Afiliacion() {
-            if(this.form.AfiliacionDisa){
-                return `${this.form.AfiliacionDisa} - ${this.form.AfiliacionTipoFormato} - ${this.form.AfiliacionNroFormato}`
-            }
-            return null
-        }
     },
 
     methods: {
@@ -567,11 +501,6 @@ export default {
             this.form.DestinoRef = `${data.Codigo} - ${data.Nombre}`
         },
 
-        changeModalidadAtencion() {
-            if( [2,3,6].includes(this.form.IdModalidadAtencion) ){
-
-            }
-        }
     }
 }
 </script>

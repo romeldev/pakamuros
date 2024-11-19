@@ -6,26 +6,31 @@ use Illuminate\Support\Facades\Schema;
 
 class CreatePersonalAtiendeRegistraTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+
     public function up()
     {
-        Schema::create('PersonalAtiendeRegistra', function (Blueprint $table) {
-            $table->unsignedBigInteger('IdHisAtencion')->primary();
-            //$table->bigInteger('IdEmple')
+        Schema::create('HisPersonalAtiendeRegistra', function (Blueprint $table) {
+            $table->unsignedInteger('IdHis')->primary();
+            $table->unsignedInteger('IdEmpleadoAt');
+            $table->unsignedInteger('IdTipoDocumentoAt');
+            $table->string('NroDocumentoAt',12);
+            $table->string('IdPaisAt',3);
+            $table->unsignedInteger('IdTipoEmpleadoAt');
+            $table->unsignedInteger('IdCondicionAt');
+
+            $table->unsignedInteger('IdEmpleadoReg');
+            $table->unsignedInteger('IdTipoDocumentoReg');
+            $table->string('NroDocumentoReg',12);
+            $table->string('IdPaisReg',3);
+            $table->unsignedInteger('IdTipoEmpleadoReg');
+            $table->unsignedInteger('IdCondicionReg');
+
+            $table->foreign('IdHis')->references('Id')->on('HisAtenciones')->onDelete('cascade');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
-        Schema::dropIfExists('PersonalAtiendeRegistra');
+        Schema::dropIfExists('HisPersonalAtiendeRegistra');
     }
 }

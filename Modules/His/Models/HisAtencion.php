@@ -4,13 +4,13 @@ namespace Modules\His\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\Edad;
-use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Common\Models\Empleado;
 
@@ -120,6 +120,16 @@ class HisAtencion extends ModelBase
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
+    }
+
+    public function medico()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico');
+    }
+
+    public function personalAtiendeRegistra()
+    {
+        return $this->hasOne(HisPersonalAtiendeRegistra::class, 'Id','IdHis');
     }
 
     public function usuarioCrea()

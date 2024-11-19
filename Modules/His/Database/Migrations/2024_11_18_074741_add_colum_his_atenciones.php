@@ -10,18 +10,18 @@ class AddColumHisAtenciones extends Migration
     public function up()
     {
         Schema::table('HisAtenciones', function(Blueprint $table){
-            $table->string('Numeroafiliacion',15)->nullable()->after('HoraIngreso');
-            $table->string('Estadoregistro',1)->nullable();
-            $table->string('IdUps',12)->nullable()->after('IdTipoServicio');
-            $table->string('IdEstablecimiento',12)->nullable()->after('IdUps');
-            $table->string('Fgdiag',12)->nullable()->after('IdAtencion');
-            $table->string('Componente')->nullable()->after('Fgdiag');
-            $table->date('FechaUltimaRegla')->nullable()->after('IdSexo');
-            $table->integer('IdCondicionGestante')->nullable()->after('FechaUltimaRegla');
+            $table->string('NumeroAfiliacion',15)->nullable();
+            $table->string('EstadoRegistro',1)->nullable();
+            $table->string('IdUps',12)->nullable();
+            $table->string('IdEstablecimiento',12)->nullable();
+            $table->string('Fgdiag',12)->nullable();
+            $table->string('Componente')->nullable();
+            $table->date('FechaUltimaRegla')->nullable();
+            $table->integer('IdCondicionGestante')->nullable();
 
-            $table->string('IdPais',3)->nullable()->after('NroArchivo');
-            $table->string('PacienteIdEstablecimiento',12)->nullable()->after('FechaNacimiento');
-            $table->string('IdFlag',12)->nullable()->after('IdTipoCondicionALEstab');
+            $table->integer('IdPais')->nullable();
+            $table->string('IdEstablecimientoPaciente',12)->nullable();
+            $table->string('IdFlag',12)->nullable();
 
         });
     }
@@ -30,8 +30,8 @@ class AddColumHisAtenciones extends Migration
     public function down()
     {
         Schema::table('HisAtenciones', function(Blueprint $table){
-            $table->dropColumn('Numeroafiliacion');
-            $table->dropColumn('Estadoregistro');
+            $table->dropColumn('NumeroAfiliacion');
+            $table->dropColumn('EstadoRegistro');
             $table->dropColumn('IdUps');
             $table->dropColumn('IdEstablecimiento');
             $table->dropColumn('Fgdiag');

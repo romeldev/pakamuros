@@ -175,11 +175,6 @@
             </v-card-actions>
         </v-card>
 
-        <!--FuaObservaciones
-            ref="FuaObservaciones"
-            :items="form.Observaciones"
-            :IdFua="form.IdFua"
-        /-->
     </v-dialog>
 </template>
 
@@ -239,25 +234,32 @@ export default {
                 Hb: null,
                 IdTipoCondicionAlServicio: null,
                 IdTipoCondicionALEstab: null,
-                PesonalAtiende: null,
+                PersonalAtiende: {
+                    IdEmpleado: null,
+                    Empleado: null,
+                    IdSexo: null,
+                    NumeroDocumento: null,
+                    IdTipoDocumento: null,
+                    IdPais: null,
+                    IdTipoEmpleado: null,
+                    IdCondicion: null,
+                },
+                PersonalRegistra: {
+                    IdEmpleado: null,
+                    Empleado: null,
+                    IdSexo: null,
+                    NumeroDocumento: null,
+                    IdTipoDocumento: null,
+                    IdPais: null,
+                    IdTipoEmpleado: null,
+                    IdCondicion: null,
+                },
                 
                 Numeroafiliacion: null,
                 FechaAtencion: null,
                 //EstadoRegistro: null,
                 IdUps: null,
                 Establecimiento: null,
-
-                Atiende: {
-                    IdEmpleado: null,
-                    IdTipoDocumento: null,
-                    NumeroDocumento: null,
-                    IdTipoPersonal: null,
-                    IdEspecialidad: null,
-                    EsEgresado: null, // 1: No egresado, 0: Egresado
-                    Colegiatura: null,
-                    Rne: null,
-                    ApellidosNombres: null,
-                },
 
 
 
@@ -272,6 +274,8 @@ export default {
                 financiadores: [],
                 tiposSexo: [],
                 paises: [],
+                condicionesTrabajo: [],
+                tiposEmpleado: []
             },
             loadingMeta: false,
             loadedMeda: false,
