@@ -122,7 +122,7 @@ export default {
 
     computed:{
         _sortedItems() {
-            return this.items.slice().sort((a, b) => new Date(b.FechaApertura) - new Date(a.FechaApertura))
+            return this.items.slice().sort((a, b) => new Date(a.FechaApertura) - new Date(b.FechaApertura))
         }
     },
 
@@ -141,7 +141,6 @@ export default {
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
                 this.itemsLoaded = true
-                console.log('items::'+JSON.stringify(this.items))
                 
             } catch (error) {
                 console.error(error.message)
@@ -159,7 +158,8 @@ export default {
                 const index = this.items.findIndex(x => x.IdBalanceHidrico==item)
                 this.items.splice(index, 1)
             }else{
-                this.items.push(item)
+                this.items.unshift(item)
+                //this.items.push(item)
                 //this.getData()
             }
         },
