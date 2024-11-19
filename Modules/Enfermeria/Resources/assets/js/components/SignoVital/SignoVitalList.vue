@@ -134,7 +134,7 @@ export default {
     methods: {
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
-                item = [...this.items].sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
+                item = [...this.items].filter(sv => sv.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
                 // item = {
                 //     IdAtencion: this.IdAtencion,
                 //     Sato2: this.IdAtencion,
