@@ -262334,7 +262334,13 @@ var render = function render() {
         staticStyle: {
           "font-size": ".83rem"
         }
-      }, [_c("td", [_vm._v(" " + _vm._s(diagnostico.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.ciex_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.tipo))])]);
+      }, [_c("v-chip", {
+        staticClass: "success",
+        attrs: {
+          "x-small": "",
+          oulined: ""
+        }
+      }, [_vm._v(_vm._s(diagnostico.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.ciex_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.tipo))])], 1);
     }), 0)]);
   }), 0)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {

@@ -90,22 +90,7 @@
                                                 </v-row>
                                             </v-expansion-panel-header>
                                             <v-expansion-panel-content>
-                                                <!-- <table class="table table-sm" style="font-size: .68rem">
-                                                    <tbody>
-                                                        <tr v-for="(entry, index) in apiAtencionData" :key="entry.id"
-                                                            class="custom-list-item">
-                                                            <td>
-                                                                <div class="d-flex align-center">
-                                                                    <v-icon sma ll class="mr-1">mdi-circle</v-icon>
-                                                            <td v-for="diagnostico in entry.diagnosticos"
-                                                                :key="diagnostico.id">
-                                                                {{ diagnostico.ciex_nombre }}
-                                                            </td>
-                                                            </div>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table> -->
+                                              
                                                 <v-card-text>
                                                     <table  v-for="(entry5, index) in apiAtencionData" :key="entry5.id" class="table table-sm" style="font-size: .78rem">
                                                         <thead>
@@ -120,7 +105,8 @@
                                                         </thead>
                                                         <tbody>
                                                             <tr v-for="diagnostico in entry5.diagnosticos" :key="diagnostico.id" style="font-size: .83rem">
-                                                                <td > {{diagnostico.ciex_codigo}}</td>
+                                                                <!-- <td > {{diagnostico.ciex_codigo}}</td> -->
+                                                                <v-chip x-small class="success" oulined>{{diagnostico.ciex_codigo}}</v-chip>
                                                                 <td> {{ diagnostico.ciex_nombre }}</td>
                                                                 <td> {{ diagnostico.tipo }}</td>
                                                              
