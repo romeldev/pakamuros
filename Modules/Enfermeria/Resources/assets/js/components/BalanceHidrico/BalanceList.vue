@@ -15,7 +15,7 @@
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="_sortedItems"
                 disable-filtering
                 disable-pagination
                 disable-sort
@@ -120,6 +120,12 @@ export default {
         this.getData()
     },
 
+    computed:{
+        _sortedItems() {
+            return this.items.slice().sort((a, b) => new Date(b.FechaApertura) - new Date(a.FechaApertura))
+        }
+    },
+
     methods: {
         clickCrud(action='create', item=null){
             this.$emit('click:crud', {action, item})
@@ -135,6 +141,8 @@ export default {
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
                 this.itemsLoaded = true
+                console.log('items::'+JSON.stringify(this.items))
+                
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -148,7 +156,11 @@ export default {
                 const index = this.items.findIndex(x => x.IdBalanceHidrico==item.IdBalanceHidrico)
                 this.items.splice(index, 1, item)                                
             } else if(action=='delete'){
+                console.log('item::'+item);
+                
                 const index = this.items.findIndex(x => x.IdBalanceHidrico==item)
+                console.log('index::'+index)
+                
                 this.items.splice(index, 1)
             }else{
                 this.items.push(item)
