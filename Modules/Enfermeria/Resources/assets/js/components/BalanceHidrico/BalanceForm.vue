@@ -284,7 +284,7 @@ export default {
                     this.$toast("info", "Balance eliminado");
                     this.$emit("submited", {
                         action: this.action,
-                        IdBalanceHidrico: this.balance.IdBalanceHidrico,
+                        item: this.balance.IdBalanceHidrico,
                     });
                     this.dialog = false
                 }
