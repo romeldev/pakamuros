@@ -245,14 +245,15 @@
                 <v-card-text>
                     <v-row>
                         <v-col cols="12" sm="8">
-                            <v-text-field dense outlined
+                            <BuscadorMedico @selected="selected" />
+                            <!--v-text-field dense outlined
                                 label="Apellidos y Nombres"
                                 v-model="form.PersonalAtiende.Empleado"
                                 hide-details="auto"
                                 :error="form.errors.has('PersonalAtiende.Empleado')"
                                 :error-messages="form.errors.get('PersonalAtiende.Empleado')"
                                 readonly
-                            ></v-text-field>
+                            ></v-text-field-->
                         </v-col>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
@@ -443,6 +444,7 @@
 
 <script>
 
+import BuscadorMedico from '../Common/BuscadorMedico.vue';
 import HisResponsable from './HisResponsable.vue'
 
 export default {
@@ -454,6 +456,7 @@ export default {
 
     components: {
         HisResponsable,
+        BuscadorMedico
     },
 
     data() {
@@ -500,6 +503,12 @@ export default {
             this.form.DestinoRefRenaes = data.Codigo
             this.form.DestinoRef = `${data.Codigo} - ${data.Nombre}`
         },
+
+        selected(data){
+            console.log(JSON.stringify(data))
+            
+            this.form.PersonalAtiende = data.Empleado
+        }
 
     }
 }

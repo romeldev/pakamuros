@@ -35,6 +35,26 @@ class Medico extends ModelSIGH
         });
     }
 
+    public function scopeDisplaySelectHis($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdMedico,
+                'text'  => $item->DatoMedico,     
+                'Empleado'=>[
+                    'IdEmpleado' => $item->Empleado->IdEmpleado,
+                    'Empleado' => $item->Empleado->ApellidosNombres,
+                    'IdSexo' => $item->Empleado->Sexo,
+                    'NumeroDocumento' => $item->Empleado->NroDocumento,
+                    'IdTipoDocumento' => $item->Empleado->idTipoDocumento,
+                    'IdPais' => $item->Empleado->pais,
+                    'IdTipoEmpleado' => $item->Empleado->IdTipoEmpleado,
+                    'IdCondicion' => $item->Empleado->IdCondicionTrabajo,
+                ],           
+            ];
+        });
+    }
+
     public function empleado()
     {
         return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
