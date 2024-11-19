@@ -156,11 +156,7 @@ export default {
                 const index = this.items.findIndex(x => x.IdBalanceHidrico==item.IdBalanceHidrico)
                 this.items.splice(index, 1, item)                                
             } else if(action=='delete'){
-                console.log('item::'+item);
-                
                 const index = this.items.findIndex(x => x.IdBalanceHidrico==item)
-                console.log('index::'+index)
-                
                 this.items.splice(index, 1)
             }else{
                 this.items.push(item)
