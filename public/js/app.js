@@ -137135,6 +137135,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       controlestadoabierto: null,
       controlestadocerrado: null,
       headers: [{
+        text: 'ID',
+        value: 'IdNota'
+      }, {
         text: 'Fecha Apertura',
         value: 'FechaApertura'
       }, {
@@ -137167,6 +137170,38 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     //     console.log("hola fecha");
     //     return moment(fecha).format('DD/MM/YYYY HH:mm');
     // },
+    clickCrud: function clickCrud() {
+      var _this = this;
+      var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
+      var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      var index = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+      if (action == 'create') {
+        item = _toConsumableArray(this.items).filter(function (ne) {
+          return ne.IdAtencion == _this.IdAtencion;
+        }).sort(function (a, b) {
+          return b.IdNota - a.IdNota;
+        })[0] || {
+          IdAtencion: this.IdAtencion
+        };
+        // item = {
+        //     IdAtencion: this.IdAtencion,
+        //     Sato2: this.IdAtencion,
+        //     Talla: this.IdAtencion,
+        // }
+      }
+
+      var ingreso = {
+        IdTipoEdad: this.Atencion.IdTipoEdad,
+        Edad: this.Atencion.Edad,
+        IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
+      };
+      this.$emit('click:crud', {
+        action: action,
+        item: item,
+        index: index,
+        ingreso: ingreso
+      });
+    },
     reabrirItem: function reabrirItem(item) {
       item.Estado = 'Abierto';
       // Actualizar el contador de estados
@@ -137186,74 +137221,49 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       console.log("hola fecha");
       return moment__WEBPACK_IMPORTED_MODULE_0___default()(fecha).format('DD/MM/YYYY HH:mm');
     },
-    clickCrud: function clickCrud() {
-      var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
-      var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
-      var index = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
-      // console.log('action==>',action)
-      // console.log('item==>',item)
-      // console.log('index==>',index)
-      var mensaje = '';
-      if (action == 'create') {
-        item = _toConsumableArray(this.items).sort(function (a, b) {
-          return b.IdSignoVital - a.IdSignoVital;
-        })[0] || {
-          IdAtencion: this.IdAtencion
-        };
-        mensaje = 'Desea abrir una nueva nota de enfermería para el paciente';
-      } else if (action === 'delete') {
-        mensaje = 'Desea eliminar esta nota de enfermería del paciente';
-      }
-      this.$emit('click:crud', {
-        action: action,
-        item: item,
-        index: index,
-        mensaje: mensaje
-      });
-    },
     getData: function getData() {
-      var _this = this;
+      var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _this$Atencion$EmerHo, params, _yield$_this$form$get, data, countAbierto, countCerrado;
+        var _this2$Atencion$EmerH, params, _yield$_this2$form$ge, data, countAbierto, countCerrado;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
-              _this.loading = true;
+              _this2.loading = true;
               params = {
-                IdAtencion: _this.IdAtencion,
-                IdEmerHosp: (_this$Atencion$EmerHo = _this.Atencion.EmerHosp) === null || _this$Atencion$EmerHo === void 0 ? void 0 : _this$Atencion$EmerHo.Atencion.IdAtencion
+                IdAtencion: _this2.IdAtencion,
+                IdEmerHosp: (_this2$Atencion$EmerH = _this2.Atencion.EmerHosp) === null || _this2$Atencion$EmerH === void 0 ? void 0 : _this2$Atencion$EmerH.Atencion.IdAtencion
               };
               _context.next = 5;
-              return _this.form.get(_this.apiResource, {
+              return _this2.form.get(_this2.apiResource, {
                 params: params
               });
             case 5:
-              _yield$_this$form$get = _context.sent;
-              data = _yield$_this$form$get.data;
-              _this.items = data.data;
-              _this.itemsLoaded = true;
+              _yield$_this2$form$ge = _context.sent;
+              data = _yield$_this2$form$ge.data;
+              _this2.items = data.data;
+              _this2.itemsLoaded = true;
               countAbierto = 0;
               countCerrado = 0;
-              _this.items.forEach(function (item) {
+              _this2.items.forEach(function (item) {
                 if (item.Estado.toLowerCase() === "abierto") {
                   countAbierto++;
                 } else if (item.Estado.toLowerCase() === "cerrado") {
                   countCerrado++;
                 }
               });
-              _this.controlestadoabierto = countAbierto;
-              _this.controlestadocerrado = countCerrado;
+              _this2.controlestadoabierto = countAbierto;
+              _this2.controlestadocerrado = countCerrado;
               _context.next = 20;
               break;
             case 16:
               _context.prev = 16;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
-              _this.$toast('error', _context.t0.message);
+              _this2.$toast('error', _context.t0.message);
             case 20:
               _context.prev = 20;
-              _this.loading = false;
+              _this2.loading = false;
               return _context.finish(20);
             case 23:
             case "end":

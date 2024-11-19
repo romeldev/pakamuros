@@ -110,6 +110,7 @@ export default {
             controlestadoabierto: null,
             controlestadocerrado: null,
             headers: [
+                { text: 'ID', value: 'IdNota' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
                 { text: 'Responsable', value: 'IdResponsable' },
                 { text: 'Estado', value: 'Estado' },
@@ -134,6 +135,24 @@ export default {
         //     console.log("hola fecha");
         //     return moment(fecha).format('DD/MM/YYYY HH:mm');
         // },
+        clickCrud(action='create', item=null, index=null){
+            if(action=='create') {
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion }
+                // item = {
+                //     IdAtencion: this.IdAtencion,
+                //     Sato2: this.IdAtencion,
+                //     Talla: this.IdAtencion,
+                // }
+            }
+
+            const ingreso = {
+                IdTipoEdad: this.Atencion.IdTipoEdad,
+                Edad: this.Atencion.Edad,
+                IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
+            }
+
+            this.$emit('click:crud', {action, item, index, ingreso})
+        },
         reabrirItem(item) {
             item.Estado = 'Abierto';
             // Actualizar el contador de estados
@@ -152,22 +171,6 @@ export default {
 
             console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
-        },
-        clickCrud(action = 'create', item = null, index = null) {
-            // console.log('action==>',action)
-            // console.log('item==>',item)
-            // console.log('index==>',index)
-            let mensaje = ''
-            if (action == 'create') {
-                item = [...this.items].sort((a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
-                mensaje = 'Desea abrir una nueva nota de enfermería para el paciente'
-            }
-            else if (action === 'delete') {
-
-                mensaje = 'Desea eliminar esta nota de enfermería del paciente'
-            }
-
-            this.$emit('click:crud', { action, item, index, mensaje })
         },
 
         async getData() {
