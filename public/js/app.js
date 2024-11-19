@@ -38161,34 +38161,18 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       return state.appname;
     },
     GET_ESTANCIA_ACTUAL: function GET_ESTANCIA_ACTUAL(state) {
-      var estancias = state.estancias.filter(function (estancia) {
-        return estancia.IdAtencion === state.IdAtencion;
-      });
-      return _toConsumableArray(estancias).sort(function (a, b) {
+      return _toConsumableArray(state.estancias).sort(function (a, b) {
         return b.Secuencia - a.Secuencia;
       }).at(0) || {};
-      //return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
     },
-
     GET_EVOLUCION_ACTUAL: function GET_EVOLUCION_ACTUAL(state) {
-      var evoluciones = state.evoluciones.filter(function (evo) {
-        return evo.IdAtencion === state.IdAtencion;
-      });
-      return evoluciones.at(0) || {};
-      //return state.evoluciones.at(0) ||{}
+      return state.evoluciones.at(0) || {};
     },
-
     GET_EVOLUCION_CERO: function GET_EVOLUCION_CERO(state) {
-      var evoluciones = state.evoluciones.filter(function (evo) {
-        return evo.IdAtencion === state.IdAtencion;
-      });
-      return evoluciones.at(-1) || {};
+      return state.evoluciones.at(-1) || {};
     },
     GET_ESTANCIA_INGRESO: function GET_ESTANCIA_INGRESO(state) {
-      var estancias = state.estancias.filter(function (estancia) {
-        return estancia.IdAtencion === state.IdAtencion;
-      });
-      return estancias.at(-1) || {};
+      return state.estancias.at(-1) || {};
     }
   },
   mutations: {
@@ -137164,7 +137148,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         value: 'FechaCierre'
       }, {
         text: 'Servicio',
-        value: 'Servicio'
+        value: 'NombreServicio'
       }, {
         text: 'Acciones',
         value: 'actions'
@@ -137941,11 +137925,14 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   methods: {
     clickCrud: function clickCrud() {
+      var _this = this;
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
       var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
       var index = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
       if (action == 'create') {
-        item = _toConsumableArray(this.items).sort(function (a, b) {
+        item = _toConsumableArray(this.items).filter(function (sv) {
+          return sv.IdAtencion == _this.IdAtencion;
+        }).sort(function (a, b) {
           return b.IdSignoVital - a.IdSignoVital;
         })[0] || {
           IdAtencion: this.IdAtencion
@@ -137970,37 +137957,37 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       });
     },
     getData: function getData() {
-      var _this = this;
+      var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _this$Atencion$EmerHo, params, _yield$_this$form$get, data;
+        var _this2$Atencion$EmerH, params, _yield$_this2$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
-              _this.loading = true;
+              _this2.loading = true;
               params = {
-                IdAtencion: _this.IdAtencion,
-                IdEmerHosp: (_this$Atencion$EmerHo = _this.Atencion.EmerHosp) === null || _this$Atencion$EmerHo === void 0 ? void 0 : _this$Atencion$EmerHo.Atencion.IdAtencion
+                IdAtencion: _this2.IdAtencion,
+                IdEmerHosp: (_this2$Atencion$EmerH = _this2.Atencion.EmerHosp) === null || _this2$Atencion$EmerH === void 0 ? void 0 : _this2$Atencion$EmerH.Atencion.IdAtencion
               };
               _context.next = 5;
-              return _this.form.get(_this.apiResource, {
+              return _this2.form.get(_this2.apiResource, {
                 params: params
               });
             case 5:
-              _yield$_this$form$get = _context.sent;
-              data = _yield$_this$form$get.data;
-              _this.items = data.data;
-              _this.itemsLoaded = true;
+              _yield$_this2$form$ge = _context.sent;
+              data = _yield$_this2$form$ge.data;
+              _this2.items = data.data;
+              _this2.itemsLoaded = true;
               _context.next = 15;
               break;
             case 11:
               _context.prev = 11;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
-              _this.$toast('error', _context.t0.message);
+              _this2.$toast('error', _context.t0.message);
             case 15:
               _context.prev = 15;
-              _this.loading = false;
+              _this2.loading = false;
               return _context.finish(15);
             case 18:
             case "end":
@@ -139071,12 +139058,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_Egreso24_Index_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./../../components/Egreso24/Index.vue */ "./Modules/Enfermeria/Resources/assets/js/components/Egreso24/Index.vue");
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
-function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -139097,7 +139078,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     };
   },
   mounted: function mounted() {
-    this.estanciasX = this.estancias;
+    this.estanciasX = structuredClone(this.estancias);
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_2__["mapState"])({
     atencion: function atencion(state) {
@@ -139115,12 +139096,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   })), {}, {
     _estancias: function _estancias() {
-      var _this = this;
       if (this.emerHosp) {
-        var _this$estanciasX;
-        (_this$estanciasX = this.estanciasX).push.apply(_this$estanciasX, _toConsumableArray(this.emerHosp.Estancias.filter(function (item) {
-          return !_this.estanciasX.includes(item);
-        })));
+        //this.estanciasCopy.push(...this.emerHosp.Estancias.filter( item => !estancias.includes(item)))
         this.estanciasX.sort(function (a, b) {
           return b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia;
         });

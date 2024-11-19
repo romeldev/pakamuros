@@ -114,7 +114,7 @@ export default {
                 { text: 'Responsable', value: 'IdResponsable' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Fecha Cierre', value: 'FechaCierre' },
-                { text: 'Servicio', value: 'Servicio' },
+                { text: 'Servicio', value: 'NombreServicio' },
                 { text: 'Acciones', value: 'actions' },
                 
             ],

@@ -176,6 +176,8 @@ class NotaEnfermeriaController extends Controller
 
         // Formatear la fecha de cierre
         $NotaEnfermeria->FechaCierre = $fechacierre ? Carbon::create($fechacierre)->format('d/m/Y H:i:s') : null;
+        
+        // $NotaEnfermeria->FechaCierre = $fechacierre;
 
         // Asignar el ID del médico que cierra la nota
         $NotaEnfermeria->IdMedico = $idmedico;

@@ -77,6 +77,7 @@ class NotaEnfermeriaResource extends JsonResource
             'IdNota' => $this->IdNota,
             'IdAtencion' => $this->IdAtencion,
             'IdServicio' => $this->IdServicio,
+            'NombreServicio' => $this->servicio ->Nombre,  // Nombre del servicio
             'SecEstancia' => $this->SecEstancia,
             'IdResponsable' => $this->Responsable->ApellidosNombres,
             'FechaApertura' => $this->FechaApertura,
