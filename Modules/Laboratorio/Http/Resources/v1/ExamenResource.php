@@ -51,7 +51,7 @@ class ExamenResource extends JsonResource
                 'ApellidosNombres'  => $this->Valido->ApellidosNombres ?? null,
             ],
             "Childs"                => ExamenResource::collection($this->Childs),
-            "Pruebas"               =>  PruebaResource::collection($this->Pruebas),
+            "Pruebas"               => PruebaResource::collection($this->Pruebas),
             "Automatico"            => $this->Plantilla->automatico,
         ];
         return parent::toArray($request);

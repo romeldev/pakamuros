@@ -89,7 +89,8 @@ class SolicitadoController extends Controller
         $time_end = $request['time_end'];
         $especialidadId = $request['especialidadId'];
         $columns = [
-            DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
+            // DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
+            DB::raw("CONVERT(varchar, c.Fecha, 105) AS Fecha"),
             "c.HoraInicio",
             "c.IdAtencion",
             "at.IdCuentaAtencion",
@@ -154,13 +155,34 @@ class SolicitadoController extends Controller
             });
         }
 
-        isset($serviciosId) && $query->whereIn("c.IdServicio", $serviciosId);
+        // isset($serviciosId) && $query->whereIn("c.IdServicio", $serviciosId);
+        isset($serviciosId) && $query->where("c.IdServicio", $serviciosId);
         isset($medicoId) && $query->where("c.IdMedico",  $medicoId);
         isset($especialidadId) && $query->where("c.IdEspecialidad",  $especialidadId);
         isset($time_start) && isset($time_end) && $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
-        isset($request['hc']) && $query->where("p.NroHistoriaClinica",  $request['hc']);
-        isset($request['idCuenta']) && $query->where("at.IdCuentaAtencion",  $request['idCuenta']);
-        isset($request['nro_documento']) && $query->where("p.NroDocumento",  $request['nro_documento']);
+        // isset($request['hc']) && $query->where("p.NroHistoriaClinica",  $request['hc']);
+        // isset($request['idCuenta']) && $query->where("at.IdCuentaAtencion",  $request['idCuenta']);
+
+
+
+        $query->when($request['BuscarPor'] == 'NroCuenta' && !empty($request['BuscarTexto']), function($query) use ($request) {
+                $query->where('at.IdCuentaAtencion', $request['BuscarTexto']);
+        });
+        $query->when($request['BuscarPor'] == 'NumeroHistoria' && !empty($request['BuscarTexto']), function($query) use ($request) {
+            $query->where('p.NroDocumento', $request['BuscarTexto']);
+        });
+    
+        $query->when($request['BuscarPor'] == 'NumeroArchivo' && !empty($request['BuscarTexto']), function($query) use ($request) {
+                $query->where('p.NroHistoriaClinica', $request['BuscarTexto']);
+        
+        });
+        $query->when($request['BuscarPor'] == 'ApellidosNombres' && !empty($request['BuscarTexto']), function($query) use ($request) {
+            $name = str_replace(' ', '', trim($request['BuscarTexto']));
+                $query->whereRaw("RTRIM(CONCAT(p.ApellidoPaterno, p.ApellidoMaterno, p.PrimerNombre, p.SegundoNombre)) like '%$name%'");
+         
+        });
+        
+        // isset($request['nro_documento']) && $query->where("p.NroDocumento",  $request['nro_documento']);
         // dd($query->toSql());
 
         return $query;

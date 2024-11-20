@@ -35,15 +35,15 @@ class NotaIngresoShowResource extends JsonResource
             'IdTipoConcepto'        => $this->idTipoConcepto,
             //
             'DocumentoIdTipo'       => $this->DocumentoIdtipo,
-            'DocumentoOrigenId'     => $notaIngreso->OrigenIdTipo,
+            'DocumentoOrigenId'     => $notaIngreso->DocumentoOrigenId,
             'TipoCompraId'          => $notaIngreso->idTipoCompra,
             'Observaciones'         => $this->Observaciones,
             //
             'DocumentoNumero'       => $this->DocumentoNumero,
-            'DocumentoOrigenNumero' => $notaIngreso->OrigenNumero,
+            'DocumentoOrigenNumero' => $notaIngreso->DocumentoOrigenNumero,
             'TipoProcesoId'         => $notaIngreso->idTipoProceso,
-            'FechaRecepcion'        => $notaIngreso->DocumentoFechaRecepcion ? $notaIngreso->DocumentoFechaRecepcion->format('Y-m-d') : null,
-            'FechaDocOrigen'        => $notaIngreso->OrigenFecha ? $notaIngreso->OrigenFecha->format('Y-m-d') : null,
+            'FechaRecepcion'        => optional($notaIngreso->DocumentoFechaRecepcion)->format('Y-m-d'),
+            'FechaDocOrigen'        => optional($notaIngreso->DocumentoOrigenFecha)->format('Y-m-d'),
             'NroProceso'            => $notaIngreso->NumeroProceso,
             //
             'RUC'                   => null,

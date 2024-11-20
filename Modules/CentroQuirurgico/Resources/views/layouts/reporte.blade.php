@@ -7,7 +7,8 @@
         <title>CQX</title>
 
        {{-- Laravel Mix - CSS File --}}
-       <link rel="stylesheet" href="{{ asset('/css/cqx.css') }}">
+       {{-- <link rel="stylesheet" href="{{ asset('/css/cqx.css') }}"> --}}
+       {!! cssInLine('/css/cqx.css') !!}
 
     </head>
     <body>

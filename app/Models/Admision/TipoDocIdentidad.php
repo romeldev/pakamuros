@@ -10,6 +10,22 @@ class TipoDocIdentidad extends ModelSIGH
     protected $table = 'TiposDocIdentidad';
     protected $primaryKey = 'IdDocIdentidad';
 
+    protected $fillable = [
+        'Descripcion',
+        'CodigoSUNASA',
+        'CodigoHIS',
+        'CodigoSIS',
+        'CodigoRefcon',
+        'CodigoDiabetes',
+    ];
+
+    protected $casts = [
+        'IdDocIdentidad' => 'integer',
+        'CodigoSIS' => 'integer',
+        'CodigoRefcon' => 'integer',
+        'CodigoDiabetes' => 'integer',
+    ];
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

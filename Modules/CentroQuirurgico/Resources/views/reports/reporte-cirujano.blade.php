@@ -6,7 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>{{ $title }}</title>
 
-    <link rel="stylesheet" href="{{ asset('/css/reporte-cqx.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('/css/reporte-cqx.css') }}"> --}}
+    {!! cssInLine('/css/reporte-cqx.css') !!}
 
 </head>
 <body>
@@ -16,7 +17,7 @@
         $paciente = $atencion->Paciente;
 
         $reporteAnestesiologo = $programacion->ReporteAnestesiologo;
-        
+
         $diagnosticosPostSop = $reporteCirujano->ReporteCirujanoDiagnosticos;
         $cirugiasRealizadas = $reporteCirujano->ReporteCirujanoProcedimientos;
 
@@ -28,7 +29,7 @@
         $tipoCirugia = $esEmergencia===null? 'DIAP': ($esEmergencia===true? 'EMER' : 'ELEC');
 
     @endphp
-    
+
     <table border="0">
         <tr>
             <td width="12%"></td>
@@ -219,7 +220,7 @@
                 {{ $reporteCirujano->Observaciones }}
             </td>
         </tr>
-      
+
     </table>
 </body>
 </html>

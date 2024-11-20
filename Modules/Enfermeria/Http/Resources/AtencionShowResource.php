@@ -2,6 +2,7 @@
 
 namespace Modules\Enfermeria\Http\Resources;
 
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
@@ -16,7 +17,8 @@ class AtencionShowResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {
+    {   
+        $emerHosp = $this->EmerHosp ? ($this->IdTipoServicio == TipoServicio::EMERGENCIA ? $this->EmerHosp->AtencionH : $this->EmerHosp->AtencionE) : null;
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
@@ -110,6 +112,12 @@ class AtencionShowResource extends JsonResource
                 'Servicio' => $this->EstanciaActual->Servicio->Nombre,
                 'IdEstancia' => $this->EstanciaActual->IdEstanciaHospitalaria,
             ],
+
+            'EmerHosp' => $emerHosp ? [
+                'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
+                'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
+                //'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+            ] : null
         ];
     }
 }

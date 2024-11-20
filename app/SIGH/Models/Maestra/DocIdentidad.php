@@ -13,6 +13,7 @@ class DocIdentidad extends ModelSIGH {
 
     const DNI = 1;
     const CARNET_EXT = 2;
+    const SIN_DOCUMENTO = 0;
 
     protected $fillable = [
         'Descripcion',
@@ -20,6 +21,7 @@ class DocIdentidad extends ModelSIGH {
         'CodigoHIS',
         'CodigoSIS',
         'CodigoRefcon',
+        'CodigoDiabetes',
     ];
 
     protected $casts = [

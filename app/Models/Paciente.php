@@ -12,6 +12,7 @@ use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class Paciente extends Model
 {
@@ -32,7 +33,7 @@ class Paciente extends Model
         'IdPaisProcedencia' => 'integer',
         'IdTipoOcupacion'   => 'integer',
         'IdTipoSexo'        => 'integer',
-        'NroHistoriaClinica'=> 'integer',
+        'NroHistoriaClinica' => 'integer',
         'FechaNacimiento'   => 'datetime:d-m-Y'
     ];
 
@@ -64,22 +65,35 @@ class Paciente extends Model
         ]));
     }
 
-    public function getEtapaVidaAttribute(){
+    public function getEtapaVidaAttribute()
+    {
         $edad = $this->Edad;
-        if($edad->IdTipoEdad == 1){
-            if($edad->Edad >= 60){
+        if ($edad->IdTipoEdad == 1) {
+            if ($edad->Edad >= 60) {
                 return 'ADULTO MAYOR';
-            }else{
+            } else {
                 return 'ADULTO';
             }
-        }else if($edad->IdTipoEdad == 2){
-            if($edad->Edad >= 12){
+        } else if ($edad->IdTipoEdad == 2) {
+            if ($edad->Edad >= 12) {
                 return 'ADOLESCENTE';
-            }else{
+            } else {
                 return 'NIÑO';
             }
-        }else{
+        } else {
             return 'NEONATO';
+        }
+    }
+
+    public function getEtapaVidaLaboratorioAttribute()
+    {
+        $edadInYears = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->y;
+        if ($edadInYears >= self::adulto) {
+            return 'adulto';
+        } else if ($edadInYears >= self::niño) {
+            return 'niño';
+        } else {
+            return 'neonato';
         }
     }
 
@@ -204,14 +218,15 @@ class Paciente extends Model
                 ->where('ol.IdOrdenLaboratorio', $id)->first();
 
             if ($paciente == NULL) {
-                $temp = OrdenLaboratorio::select('Sexo', 'ApellidosNombres')->where('IdOrdenLaboratorio', $id)->firstOrFail();
+                $temp = Orden::select('Sexo', 'ApellidosNombres')->where('IdOrdenLaboratorio', $id)->firstOrFail();
                 $paciente = ['id' => 0, 'sexo' => $temp->Sexo, 'edad' => 0, 'fechNac' => 0, 'categoria' => 'INDEFINIDO', 'nombre' => $temp->ApellidosNombres];
             }
         }
         return $paciente;
     }
 
-    public function ultimoMovimiento(){
+    public function ultimoMovimiento()
+    {
         return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
     }
 }

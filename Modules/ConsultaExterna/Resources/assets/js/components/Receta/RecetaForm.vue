@@ -8,6 +8,7 @@
                 <BuscadorServMed class="ml-3"
                     :TienePaquetes="true"
                     :IdFarmacia="IdFarmacia"
+                    :IdServicio="IdServicio"
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
@@ -20,6 +21,7 @@
                     ref="SelectorPaqueteFarmacia"
                     :IdPuntoCarga="5"
                     :IdFarmacia="8"
+                    :IdServicio="IdServicio"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     :diagnosticos="diagnosticos"
                     @click:select="handleSelectPack"
@@ -31,7 +33,7 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="pa-0">
-                
+
                 <v-row class="ma-0">
                     <!-- Productos -->
                     <v-col cols="12">
@@ -73,12 +75,12 @@
                                             ></option>
                                         </select>
                                     </td>
-        
+
                                     <!-- NOMBRE -->
                                     <td>
                                         {{item.Nombre}}
                                     </td>
-        
+
                                     <!-- VIA -->
                                     <td>
                                         <select
@@ -141,7 +143,7 @@
                                                     v-html="x.Descripcion"
                                                 ></option>
                                             </select>
-        
+
                                             <input v-if="item.IdFrecuencia==1"
                                                 v-model="item.Observaciones"
                                                 :class="{
@@ -219,10 +221,10 @@
                                             ></option>
                                         </select>
                                     </td>
-        
+
                                     <!-- NOMBRE -->
                                     <td colspan="6">{{item.Nombre}}</td>
-        
+
                                     <!-- CANTIDAD -->
                                     <td>
                                         <input type="number"
@@ -235,7 +237,7 @@
                                             :disabled="readonly"
                                         >
                                     </td>
-        
+
                                     <!-- HAY -->
                                     <td class="text-center">
                                         <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
@@ -341,6 +343,7 @@ export default {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdFarmacia: { type: Number },
+        IdServicio: { type: Number },
         enablePrescriptor: { type: Boolean, default: false },
     },
 
@@ -535,7 +538,7 @@ export default {
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)
 
-                    this.$refs.BuscadorServMed.clearData()
+                    // this.$refs.BuscadorServMed.clearData()
                     this.$refs.BuscadorServMed.$refs.search.focus()
                 }
             }

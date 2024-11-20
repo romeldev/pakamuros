@@ -8,6 +8,8 @@
         $area = null;
         $paciente = App\Models\Paciente::parametros($orden->IdOrdenLaboratorio);
     @endphp
+
+
     @foreach ($items as $key => $examenes)
         @foreach ($examenes as $examen)
             @php

@@ -9,6 +9,8 @@ use Modules\Enfermeria\Models\NotaDiagnostico;
 use Modules\Enfermeria\Models\NotaIntervencion;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use App\SIGH\Models\Maestra\TipoServicio;
+
 
 
 class NotaEnfermeriaResource extends JsonResource
@@ -69,11 +71,13 @@ class NotaEnfermeriaResource extends JsonResource
               'Descripcion' => $diagnostico->Descripcion,
                ];
              }
-               
+             $emerHosp = $this->EmerHosp ? ($this->IdTipoServicio == TipoServicio::EMERGENCIA ? $this->EmerHosp->AtencionH : $this->EmerHosp->AtencionE) : null;
+
         return [
             'IdNota' => $this->IdNota,
             'IdAtencion' => $this->IdAtencion,
             'IdServicio' => $this->IdServicio,
+            'NombreServicio' => $this->servicio ->Nombre,  // Nombre del servicio
             'SecEstancia' => $this->SecEstancia,
             'IdResponsable' => $this->Responsable->ApellidosNombres,
             'FechaApertura' => $this->FechaApertura,
@@ -90,8 +94,10 @@ class NotaEnfermeriaResource extends JsonResource
            'notaEvaluacion' => $notaEvaluacionArray,
            'notaIntervencion' => $notaIntervencionArray,
            'notaDiagnostico' => $notaDiagnosticoArray,
-
-       
+           
+           'Usuario' => $this->Responsable->UserAbrev,
+           'Servicio' => $this->Estancia->Servicio->Nombre ?? '',
+          //  'IdEstancia' => $this->IdEstanciaHospitalaria,
 
         ];
     }

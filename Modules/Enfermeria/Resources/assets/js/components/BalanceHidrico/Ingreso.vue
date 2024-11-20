@@ -16,7 +16,7 @@
                 <tr class="text-center">
                     <td class="vertical-text bg-grey" rowspan="3"> Vía Oral / <br> Enteral</td>
                     <td colspan="2">DIETA</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.DIET[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.DIET[index]"
@@ -43,7 +43,7 @@
 
                 <tr class="text-center">
                     <td colspan="2">HIDRATACIÓN</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.HIDR[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.HIDR[index]"
@@ -70,7 +70,7 @@
 
                 <tr class="text-center">
                     <td colspan="2">TRATAMIENTO</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.TRATVOE[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.TRATVOE[index]"
@@ -99,7 +99,7 @@
                     <td rowspan="12" class="vertical-text text-center bg-grey">Vía Parenteral</td>
                     <td rowspan="5" class="vertical-text text-center bg-grey">Soluciones</td>
                     <td>Cloruro de Sodio al 0.9%</td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.NACL[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.NACL[index]"
@@ -126,7 +126,7 @@
 
                 <tr>
                     <td>Dextrosa</td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.DEXT[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.DEXT[index]"
@@ -161,7 +161,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.SOL01[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.SOL01"
                                 :return-value.sync="form.SOL01[index]"
@@ -196,7 +196,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.SOL02[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.SOL02"
                                 :return-value.sync="form.SOL02[index]"
@@ -231,7 +231,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.SOL03[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.SOL03"
                                 :return-value.sync="form.SOL03[index]"
@@ -258,7 +258,7 @@
                 <tr>
                     <td rowspan="5" class="vertical-text text-center bg-grey">Hemoderivados</td>
                     <td>Paquete Globular</td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.PG[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.PG[index]"
@@ -285,7 +285,7 @@
 
                 <tr>
                     <td>Plasma Fresco Congelado</td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.PFC[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.PFC[index]"
@@ -320,7 +320,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.HEM01[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.HEM01"
                                 :return-value.sync="form.HEM01[index]"
@@ -355,7 +355,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.HEM02[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.HEM02"
                                 :return-value.sync="form.HEM02[index]"
@@ -390,7 +390,7 @@
                             }"
                         >
                     </td>
-                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center" :style="{ color: colorTurno(item) }">
                         <div :class="form.HEM03[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.HEM03"
                                 :return-value.sync="form.HEM03[index]"
@@ -416,7 +416,7 @@
 
                 <tr class="text-center">
                     <td colspan="2">TRATAMIENTO</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.TRATVPA[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.TRATVPA[index]"
@@ -443,7 +443,7 @@
 
                 <tr class="text-center">
                     <td colspan="2">NUTRICIÓN</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.NUTR[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.NUTR[index]"
@@ -469,8 +469,24 @@
                 </tr>
 
                 <tr class="text-center">
-                    <td colspan="3">AGUA DE OXIDACIÓN</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td colspan="3">AGUA DE OXIDACIÓN 
+                        <v-switch v-for="(item, index) in turno" :key="index" 
+                            v-model="oxidacion[item]"
+                            :label="item"
+                            :disabled="action !='edit'"
+                            v-if="paciente.EsAdulto"  
+                            hide-details="auto" 
+                            class="inline-switch" 
+                            @change="handleOxidacion(16, item)">
+                        </v-switch>
+                        <!--v-checkbox v-for="(item, index) in turno" :key="index"
+                            class="inline-switch ml-2" 
+                            hide-details="auto" 
+                            :label="item" >
+                        </v-checkbox-->
+                    </td>
+                    <!--td v-for="(item, index) in turno" :style="{ color: colorTurno(item) }">{{ form.H2OX[index] }}</td-->
+                    <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.H2OX[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.H2OX[index]"
@@ -497,9 +513,9 @@
 
                 <tr class="text-center">
                     <td colspan="3"><strong>TOTAL DE INGRESOS</strong></td>
-                    <td>{{ totalesTurno[0]?.toFixed(2) }}</td>
-                    <td>{{ totalesTurno[1]?.toFixed(2) }}</td>
-                    <td>{{ totalesTurno[2]?.toFixed(2) }}</td> 
+                    <td :style="{ color: colorTurno('M') }">{{ totalesTurno[0]?.toFixed(2) }}</td>
+                    <td :style="{ color: colorTurno('T') }">{{ totalesTurno[1]?.toFixed(2) }}</td>
+                    <td :style="{ color: colorTurno('N') }">{{ totalesTurno[2]?.toFixed(2) }}</td> 
                     <td>{{ totalIngreso?.toFixed(2) }}</td> 
                 </tr>
 
@@ -514,9 +530,10 @@
 
 export default {
     props: {
-        IdAtencion: { type: Number },
+        atencion: { type: Object },
         balance: { type: Object },
         detalle: { type: Array, default: () => []},
+        turnos: { type: Array, default: () => []},
         action: { type: String}
     },
     components: {
@@ -558,28 +575,28 @@ export default {
             
             turno: ['M','T','N'], 
             historial: [],
-            style: 'd-inline-flex align-center'
+            style: 'd-inline-flex align-center',
+            oxidacion: []
         }
     },
 
     mounted(){
 
-        if(this.detalle.length>0) this.poblarDatos(this.detalle);
+        if(this.detalle.length>0) this.poblarDatos(this.detalle)
+        if(this.existeIdParametro(16)){
+            this.turno.forEach((value,index) => {
+                this.oxidacion[value] = this.form.H2OX[index]
+            })           
+        }       
     },
 
     watch: {
-
-        detalle: {
-
-            handler(newVal) {
-
-                this.clearForm();
-                if (newVal.length > 0) {
-                    this.poblarDatos(newVal);
-                }
-            },
-            //deep: true,
-        },
+        detalle(newVal){
+            this.clearForm()
+            if (newVal.length > 0) {
+                this.poblarDatos(newVal)
+            }
+        }
     },
 
     computed: {
@@ -606,7 +623,11 @@ export default {
 
         totalIngreso(){
             return Object.values(this.totalesTurno).reduce((acc, value) => acc + value, 0);
-        }
+        },
+
+        paciente(){
+            return this.atencion.Paciente
+        },
 
     },
 
@@ -628,8 +649,8 @@ export default {
             
             try {
                 this.saving = true
-                const { data } = await axios.post("/enfermeria/balance-hidrico/detalle", {
-                    IdAtencion: this.IdAtencion,
+                const { data } = await axios.post("/enfermeria/bHDetalle", {
+                    IdAtencion: this.atencion.IdAtencion,
                     Valor : valor,
                     Turno: index,
                     IdParametro: IdParametro,
@@ -646,9 +667,6 @@ export default {
             } finally {
                 this.saving = false
             }
-        },
-
-        cancel() {
         },
 
         poblarDatos(data) {
@@ -670,7 +688,7 @@ export default {
                     IdBalanceHidrico: this.balance.IdBalanceHidrico,
                     Turno: Turno
                 }
-                const {data} = await axios.get("/enfermeria/balance-hidrico/historial",{params})
+                const {data} = await axios.get("/enfermeria/parametroBh/historial-turno",{params})
                 this.$emit('historial', data.data)
                 
             } catch (error) {
@@ -681,6 +699,41 @@ export default {
                 //this.$refs.historial.loading = false
             }
         },
+
+        colorTurno(codigo){
+            let turno = this.turnos.find(turno => turno.Codigo == codigo)
+            return turno?.Color
+        },
+
+        async handleOxidacion(IdParametro, turno=null){
+            
+            if(this.oxidacion[turno]){
+                await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'I', turno)
+
+            }else await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'I', turno, 'delete')
+            
+        },
+
+        async detalleParametroAction(IdParametro, IdBalanceHidrico, tipo, turno, action='create'){
+            try {
+                const params = {
+                    IdParametro: IdParametro,
+                    IdBalanceHidrico: IdBalanceHidrico,
+                    Peso: this.balance.Peso,
+                    Tipo: tipo,
+                    Turno: turno
+                }
+                let ruta = action == 'create' ? 'save' : 'delete';
+                const {data} = await axios.get("/enfermeria/parametroBh/"+ruta,{params})
+                this.$emit('update:detalle', data.data, tipo)
+                this.dialog = false
+                this.$toast('success', action == 'create' ? 'Valor registrado' : 'Registro eliminado')
+                
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al eliminar registro')
+            }
+        }
        
     }
 
@@ -697,7 +750,7 @@ export default {
         transform: rotate(180deg);
     }
     .form-celda {
-        width: 15%;
+        width: 12%;
     }
 
     .input-cell {
@@ -711,6 +764,17 @@ export default {
     }
     .bg-grey {
         background: rgb(188, 188, 188);
+    }
+    .inline-switch {
+        display: inline-flex;
+        align-items: center; 
+        margin: 0px;
+        margin-left: 2px;
+        padding: 0px;
+    }
+
+    .inline-switch >>> label{
+        margin: 0px;
     }
 
 </style>

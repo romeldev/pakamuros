@@ -6,6 +6,7 @@
             :IdAtencion="IdAtencion"
             :Atencion="Atencion"
             :readMode="readMode"
+            @submited="submited"
         />
     </div>
 </template>
@@ -26,5 +27,13 @@ export default {
         ResourceForm,
         ResourceList,
     },
+
+    methods:{
+
+        submited(event){
+            this.$emit('submited', { item: event.item, action : event.action })
+        }
+        
+    }
 }
 </script>

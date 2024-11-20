@@ -76,6 +76,10 @@ class MovimientoHistoriaClinica extends Model
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente');
     }
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
 
 
     public function origen()

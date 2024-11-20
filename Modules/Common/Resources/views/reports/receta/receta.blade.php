@@ -7,7 +7,7 @@
     <title>Receta</title>
 
     <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
     <style>
         .firma {
             min-width: 220px;
@@ -184,6 +184,6 @@
 
 
 
-   
+
 </body>
 </html>

@@ -14,6 +14,7 @@ class Departamento extends ModelSIGH {
         'IdDepartamento',
         'Nombre',
         'idReniec',
+        'CodigoEpidemio',
     ];
 
     public function scopeDisplaySelect($builder)

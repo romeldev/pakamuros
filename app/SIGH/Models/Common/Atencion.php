@@ -21,6 +21,7 @@ use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
 use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Epidemio\Models\EpiPaciente;
 use Modules\Farmacia\Models\FarmPreVenta;
 use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Facturacion\PuntoCarga;
@@ -57,7 +58,6 @@ use Modules\Emergencia\Models\EvolucionActual;
 
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
-use Modules\Refcon\Models\Referencia;
 
 class Atencion extends ModelSIGH
 {
@@ -72,6 +72,9 @@ class Atencion extends ModelSIGH
     const TC_REINGRESANTE = 2;
 
     const TC_CONTINUADOR = 3;
+
+    const INTRA_MURAL = "I";
+    const EXTRA_MURAL = "E";
 
     protected $fillable = [
         'IdCuentaAtencion',
@@ -117,6 +120,10 @@ class Atencion extends ModelSIGH
 
         // (new)
         'IdFua',
+        'IdCuentaOrigen',
+        'IdTriajeIngreso',
+        'IntraExtraMural',
+        'Interconsulta'
     ];
 
     protected $casts = [
@@ -163,6 +170,11 @@ class Atencion extends ModelSIGH
         'AlturaUterina' => 'float',
         'CondicionMaterna' => 'integer',
         'OrdenExterna' => 'boolean',
+
+        // (new)
+        'IdCuentaOrigen' => 'integer',
+        'IdTriajeIngreso' => 'integer',
+        'Interconsulta' => 'boolean',
     ];
 
     protected $appends = [
@@ -304,6 +316,11 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
     }
 
+    public function atencionOrigen()
+    {
+        return $this->belongsTo(Atencion::class, 'IdCuentaOrigen', 'IdCuentaAtencion')->withDefault();
+    }
+
     // public function fua()
     // {
     //     return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -390,9 +407,14 @@ class Atencion extends ModelSIGH
         return $this->hasOne(TriajeCe::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
+    // public function triajeIngreso()
+    // {
+    //     return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    // }
+
     public function triajeIngreso()
     {
-        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+        return $this->belongsTo(Triaje::class, 'IdTriajeIngreso', 'IdTriaje')->withDefault();
     }
 
     public function signosVitalesEnf()
@@ -403,6 +425,11 @@ class Atencion extends ModelSIGH
     public function ultimosSignosVitalesEnf()
     {
         return $this->hasOne(SignoVital::class, 'IdAtencion', 'IdAtencion')->latest('Fecha')->withDefault();
+    }
+
+    public function primerSignosVitalesEnf()
+    {
+        return $this->hasOne(SignoVital::class, 'IdAtencion', 'IdAtencion')->oldest('Fecha')->withDefault();
     }
 
     public function origen()
@@ -435,7 +462,7 @@ class Atencion extends ModelSIGH
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
     }
 
-    // public function solicitudesProcedimientosCab()
+    // public function solici tudesProcedimientosCab()
     // {
     //     return $this->hasMany(SolicitudProcedimientoCab::class, 'IdCuenta', 'IdCuentaAtencion');
     // }
@@ -515,6 +542,11 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
+    public function epiPaciente(): BelongsTo
+    {
+        return $this->belongsTo(EpiPaciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
+    }
+
     // TODO: deprecated
     public function cuentaAtencion(): BelongsTo
     {
@@ -564,6 +596,7 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA);
     }
+    
     public function atencionDiagnosticosEgreso(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA);
@@ -899,6 +932,16 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionAlServicio', 'IdTipoCondicionPaciente');
     }
 
+    public function emerHosp()
+    {   
+        if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
+        }
+        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
+        }
+    }
+
     public function getTieneAltaAttribute()
     {
         return !!$this->FechaEgreso;
@@ -916,6 +959,7 @@ class Atencion extends ModelSIGH
 
     public function getFechaHoraIngresoAttribute()
     {
+        if ( !$this->FechaIngreso) return null;
         $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y') . ' ' . $this->HoraIngreso);
         return $fechaHora;
     }
@@ -1060,6 +1104,8 @@ class Atencion extends ModelSIGH
         $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
         $this->FechaEgreso = $fechaHoraEgreso->format('Y-m-d');
         $this->HoraEgreso = $fechaHoraEgreso->format('H:i');
+        $this->IdMedicoEgreso = $this->IdMedicoIngreso;
+        $this->IdServicioEgreso = $this->IdServicioIngreso;
         $this->IdDestinoAtencion = $request->IdDestinoAtencion;
         $this->save();
 
@@ -1114,6 +1160,8 @@ class Atencion extends ModelSIGH
     {
         $this->FechaEgreso = null;
         $this->HoraEgreso = null;
+        $this->IdMedicoEgreso = null;
+        $this->IdServicioEgreso = null;
         $this->IdDestinoAtencion = null;
         $this->save();
 

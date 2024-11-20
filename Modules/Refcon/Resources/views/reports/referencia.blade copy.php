@@ -105,7 +105,8 @@
         </tr>
         <tr>
             <td colspan="4" class="nb">
-                <img src="{{ url('img/logo-minsa.png') }}" alt="" width="100%">
+                <!-- <img src="{{ url('img/logo-minsa.png') }}" alt="" width="100%"> -->
+                <img src="{{ imgInLine('img/logo-minsa.png') }}" alt="" width="100%">
             </td>
             <td colspan="13" class="text-bold text-center nb">
                 <div class="title" style="margin-left: 200px">
@@ -184,7 +185,7 @@
             <td colspan="6">{{ $referencia->Paciente->ApellidoPaterno }}</td>
             <td colspan="4">{{ $referencia->Paciente->ApellidoMaterno }}</td>
         </tr>
-     
+
         <tr>
             <td colspan="3" class="bg-yellow text-bold">FECHA NACIMIENTO</td>
             <td colspan="3" class="text-center">{{ $referencia->Paciente->FechaNacimiento->format('d/m/Y') }}</td>
@@ -199,7 +200,7 @@
             <td colspan="2" class="bg-yellow text-bold">PROVINCIA</td>
             <td colspan="2" class="bg-yellow text-bold">DISTRITO</td>
         </tr>
-       
+
         <tr>
             <td colspan="10">
                 {{ $referencia->Paciente->Direccion }}
@@ -252,7 +253,7 @@
             $imagenes = $referencia->ReferenciaProcedimientos->where('Grupo', 'I');
 
             $tratamientos = $referencia->ReferenciaTratamientos()->with('Medicamento')->get();
-         
+
         @endphp
         <tr>
             <td colspan="2" rowspan="2" class="bg-yellow text-bold text-center">EXÁMENES AUXILIARES</td>

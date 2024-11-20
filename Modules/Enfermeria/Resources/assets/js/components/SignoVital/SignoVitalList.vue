@@ -70,6 +70,7 @@
 
 <script>
 import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
+import {mapState} from 'vuex'
 export default {
     props: {
         IdAtencion: { type: Number },
@@ -99,6 +100,8 @@ export default {
                 { text: 'Sato2', value: 'Sato2' },
                 { text: 'Peso', value: 'Peso' },
                 { text: 'Talla', value: 'Talla' },
+                { text: 'Pab', value: 'Pab' },
+                { text: 'Servicio', value: 'Servicio' },
                 { text: 'Usuario', value: 'Usuario' },
                 // { text: 'Evolucion', value: 'IdEvolucion' },
                 { text: '', value: 'actions' },
@@ -131,7 +134,7 @@ export default {
     methods: {
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
-                item = [...this.items].sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
+                item = [...this.items].filter(sv => sv.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
                 // item = {
                 //     IdAtencion: this.IdAtencion,
                 //     Sato2: this.IdAtencion,
@@ -152,11 +155,12 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
-                this.itemsLoaded = true
+                this.itemsLoaded = true     
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -177,9 +181,11 @@ export default {
         updateItem({action, item, index}){
             if(action=='create'){
                 this.items.unshift(item)
+                this.$emit('submited', { item: item, action : action })
             } else if(action=='delete'){
                 const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
                 this.items.splice(foundIndex, 1)
+                this.$emit('submited', { item: item, action : action })
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
                 this.items.splice(foundIndex, 1, item)

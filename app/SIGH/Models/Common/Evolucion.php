@@ -4,9 +4,11 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Awobaz\Compoships\Compoships;
 use Modules\Common\Models\Interconsulta;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\Emergencia\Models\EvolucionIndicacion;
 use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {
@@ -49,6 +51,7 @@ class Evolucion extends ModelBase {
         'Prescripcion',
         'Extras',
         'GeneraNuevoIngreso',
+        'SeHospitaliza',
     ];
 
     protected $casts = [
@@ -61,6 +64,7 @@ class Evolucion extends ModelBase {
         'IdSignoVital' => 'integer',
         'Extras' => 'array',
         'GeneraNuevoIngreso' => 'boolean',
+        'SeHospitaliza' => 'boolean',
     ];
 
     public function getExamenFisicoAttribute()
@@ -122,6 +126,11 @@ class Evolucion extends ModelBase {
     public function signoVital()
     {
         return $this->belongsTo(SignoVital::class, 'IdSignoVital', 'IdSignoVital')->withDefault();
+    }
+
+    public function evolucionIndicaciones()
+    {
+        return $this->hasMany(EvolucionIndicacion::class, 'IdEvolucion', 'IdEvolucion');
     }
 
     public function evolucionRecetasFarmDetalles()
@@ -309,6 +318,8 @@ class Evolucion extends ModelBase {
         $extras['Transfusiones'] = $request->Transfusiones;
         $this->Extras = $extras;
 
+        $this->SeHospitaliza = $request->SeHospitaliza == 'SI' ? true : false;
+
         $this->save();
 
         if($isNew) {
@@ -345,7 +356,7 @@ class Evolucion extends ModelBase {
         $atencionEmergencia->Evolucion = $this->Evolucion;
         $atencionEmergencia->save();
 
-        $this->update(['Subjetivo' => $this->Motivo]);
+        if($this->atencion->IdTipoServicio == TipoServicio::EMERGENCIA)$this->update(['Subjetivo' => $this->Motivo]);
         // dd('atencionEmergencia', $atencionEmergencia->toArray());
     }
 

@@ -56,7 +56,7 @@ class NotaReporteController extends Controller
             ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
             ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
             ->first();
-        $tiposeguro = Estancia::select('ff.descripcion')
+        $tiposeguro = Estancia::select('ff.descripcion','AtencionesEstanciaHospitalaria.IdCama')
             ->join('Atenciones as ate', 'AtencionesEstanciaHospitalaria.IdAtencion', '=', 'ate.IdAtencion')
             ->join('FuentesFinanciamiento as ff', 'ate.IdFuenteFinanciamiento', '=', 'ff.IdFuenteFinanciamiento')
             // ->join('UPServicios as us', 'us.IdUPS', '=', 'e.IdUps')

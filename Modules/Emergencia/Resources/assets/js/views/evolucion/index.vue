@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="4">
+        <v-col cols="3">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>mdi-chart-line-variant</v-icon>
@@ -9,6 +9,8 @@
                     <v-btn rounded class="ml-3 info" x-small
                         @click="openNuevaEvolucion()"
                         v-if="evoluciones.length && !ateEmTieneAlta"
+                        :disabled="evolucionActual.SeHospitaliza=='SI'"
+                        
                     >
                         <v-icon small left>mdi-plus</v-icon> NUEVA
                     </v-btn>
@@ -17,7 +19,7 @@
                         @click="openNuevaEvolucion()"
                         v-if="evoluciones.length==0 && !ateEmTieneAlta"
                     >
-                        <v-icon small left>mdi-folder-open</v-icon> HISTORIA
+                        <v-icon small left>mdi-folder-open</v-icon> {{ esHospi ? 'EVOLUCIÓN' :  'HISTORIA'}}
                     </v-btn>
 
 
@@ -30,8 +32,8 @@
                         active-class="primary lighten-4"
                     >
                         <template v-for="estancia in items">
-                            <v-subheader :key="`sh-${estancia.Secuencia}`">{{ estancia.Servicio }}</v-subheader>
-                            <v-divider :key="`divider-${estancia.Secuencia}`" class="ma-0"></v-divider>
+                            <v-subheader :key="`sh-${estancia.IdEstancia}-${estancia.Secuencia}`">{{ estancia.Servicio }}</v-subheader>
+                            <v-divider :key="`divider-${estancia.IdEstancia}-${estancia.Secuencia}`" class="ma-0"></v-divider>
 
                             <template v-for="evolucion in estancia.evoluciones">
                                 <v-card :key="`card-${evolucion.IdEvolucion}`" :loading="navigationLoading && navigationIdEvolucion==evolucion.IdEvolucion" tile flat>
@@ -46,7 +48,7 @@
                                             <v-list-item-title class="d-flex">
                                                 {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm') }}
                                                 <v-spacer></v-spacer>
-                                                <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==evolucionCero.IdEvolucion">Historia</v-chip>
+                                                <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==evolucionCero.IdEvolucion && !esHospi">Historia</v-chip>
                                             </v-list-item-title>
                                             <v-list-item-subtitle class="text--primary">
                                                 ID: {{ evolucion.IdEvolucion }}
@@ -68,7 +70,7 @@
         </v-col>
 
         <!-- actions and content -->
-        <v-col cols="8">
+        <v-col cols="9">
             <v-row>
                 <!-- Menu Evolucion -->
                 <v-col cols="12">
@@ -120,16 +122,16 @@ export default {
     data() {
         return {
             selectedGroups: null,
-
+            // comentario
             btnNav: null,
 
             menus: [
                 { title: 'Atencion', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
                 { title: 'Diagnosticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
                 { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
-                { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
+                { title: 'Indicaciones', name: 'prescripcion', icon: 'mdi-prescription' },
+                { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },  
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
             ],
         }
@@ -138,7 +140,7 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
-        
+        this.addEmerHosp()   
     },
 
     computed: {
@@ -154,24 +156,40 @@ export default {
 
             navigationLoading: state => state.config.navigationLoading,
             navigationIdEvolucion: state => state.config.navigationIdEvolucion,
+            //emerhospi: state => state.emergencia.atencion.atencion.EmerHosp,
+            estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
+            evolucionesEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Evoluciones
         }),
 
         ...mapGetters({
             evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
+            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
 
         items() {
+
             return this.estancias.map(estancia => {
+                return {
+                    ...estancia,
+                    evoluciones: this.evoluciones.filter(x => x.SecuenciaEstancia == estancia.Secuencia && x.IdAtencion == estancia.IdAtencion)
+                }
+            })
+
+            /*return this.estancias.map(estancia => {
                 return {
                     ...estancia,
                     evoluciones: this.evoluciones.filter(x => x.SecuenciaEstancia == estancia.Secuencia)
                 }
-            })
+            })*/
         },
 
         hasEvoluciones() {
             return this.evoluciones.length > 0
         },
+
+        esHospi(){
+            return this.estanciaActual.IdTipoServicio === 3
+        }
     },
 
     methods: {
@@ -216,6 +234,21 @@ export default {
                 }
             }
             this.$router.replace(config)
+        },
+
+        addEmerHosp(){
+            if(this.estanciasEmerH){
+                this.estancias.push(...this.estanciasEmerH.filter(
+                    (item) => !this.estancias.includes(item)
+                ))
+                this.estancias.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
+            } 
+            if(this.evolucionesEmerH){
+                this.evoluciones.push(...this.evolucionesEmerH.filter(
+                    (item) => !this.evoluciones.includes(item)
+                ))
+                this.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion);
+            } 
         }
     }
 }

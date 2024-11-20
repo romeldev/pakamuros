@@ -7,6 +7,7 @@ use App\SIGH\Models\Maestra\Especialidad;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Modules\Common\Models\CatalogoEspecialidad;
+use Modules\Common\Models\HisColegio;
 
 class Medico extends ModelSIGH {
 
@@ -63,5 +64,10 @@ class Medico extends ModelSIGH {
     public function especialidad()
     {
         return $this->belongsTo(CatalogoEspecialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
+    }
+
+    public function colegio()
+    {
+        return $this->belongsTo(HisColegio::class, 'idColegioHIS', 'IdColegio')->withDefault();
     }
 }

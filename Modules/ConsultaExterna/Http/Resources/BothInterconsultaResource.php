@@ -30,7 +30,7 @@ class BothInterconsultaResource extends JsonResource
                 'IdAtencion'                => $value->IdAtencion,
                 'IdEvolucion'               => $value->IdEvolucion, // new
                 'IdEspecialidad'            => $value->IdEspecialidad ?? $value->IdEspecialidadSolicitada,
-                'EspecialidadSolicitada'    => $old ? $value->Especialidad->Nombre : $value->EspecialidadSolicitada->Nombre,
+                'EspecialidadSolicitada'    => $old ? ($value->Especialidad->Nombre ?? '---') : $value->EspecialidadSolicitada->Nombre,
                 'IdDiagnostico'             => $value->IdDiagnostico,
                 'IdEstado'                  => $value->IdEstado ?? $value->Estado,
                 'EstadoItem'                => $value->EstadoItem,

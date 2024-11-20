@@ -31,7 +31,6 @@ class AtencionAlta extends ModelSIGH
         'FechaIngreso' => 'date',
     ];
 
-    
     public function getRecomendacionesAttribute()
     {
         return $this->attributes['RecomendacionesyTratamiento'];
@@ -51,7 +50,6 @@ class AtencionAlta extends ModelSIGH
     {
         $this->attributes['ProcQuirurgicos'] = $value;
     }
-
 
     public function atencion()
     {
@@ -121,6 +119,9 @@ class AtencionAlta extends ModelSIGH
         // 5. Dar el alta medica a la cuenta
         $this->Atencion->Cuenta->IdEstado = EstadoCuenta::ALTA_MEDICA;
         $this->Atencion->Cuenta->save();
+
+        $this->Atencion->ultimaEvolucion->SeHospitaliza = true;
+        $this->Atencion->ultimaEvolucion->save();
 
         return $this;
     }

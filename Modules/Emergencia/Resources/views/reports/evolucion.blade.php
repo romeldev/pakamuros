@@ -7,8 +7,8 @@
     <title>Evolucion</title>
 
     {{-- importar hce.css --}}
-    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
-    {!! cssInline('css/oficio.css') !!}
+    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
 </head>
 <body>
     @php
@@ -199,6 +199,7 @@
             </ul>
         </div>
         {{-- Medicamentos --}}
+        {{--
         <div>
             <div class="text-bold">Medicamentos:</div>
             <ul class="list">
@@ -209,6 +210,7 @@
                 @endforeach
             </ul>
         </div>
+        --}}
         {{-- Examenes auxiliares --}}
         <div>
             <div class="text-bold">Examenes auxiliares:</div>
@@ -239,6 +241,17 @@
 
     </div>
 
+    <!-- DESTINO -->
+    @if ($esUltimaEvolucion && $atencion->FechaEgreso)
+    <br>
+    <div>
+        <span class="text-bold">DESTINO DE EGRESADO: </span> {{ $atencion->DestinoAtencion->Descripcion }}
+        <br>
+        <span class="text-bold">FECHA ALTA: </span> {{ $atencion->FechaEgreso? $atencion->FechaHoraEgreso->format('d/m/Y H:i') : '' }}
+    </div>
+    @endif
+    
+    <br>
     {{-- <div class="page-break"></div> --}}
     <!-- RESPONSABLE -->
     {{-- <div class="text-center" style="margin-top: 80px;">

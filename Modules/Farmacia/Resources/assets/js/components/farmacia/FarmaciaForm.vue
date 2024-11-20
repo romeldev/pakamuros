@@ -32,9 +32,13 @@
                         :error-messages="form.errors.get('CodigoSISMED')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="3">
                     <v-checkbox v-model="form.IdEstado" :label="form.IdEstado ? 'ACTIVO' : 'INACTIVO'" dense
                         :color="form.IdEstado ? 'success' : 'error'" class="custom-checkbox" hide-details></v-checkbox>
+                </v-col>
+                <v-col cols="3">
+                    <v-checkbox v-model="form.EsFarmacia" label="Es Farmacia" dense
+                    :color="form.EsFarmacia ? 'success' : 'error'" class="custom-checkbox" hide-details></v-checkbox>
                 </v-col>
                 <v-col cols="12">
                     <v-card outlined>
@@ -104,6 +108,7 @@ export default {
             RegenerarDias: null,
             RegenerarHora: null,
             RegenerarEstado: null,
+            EsFarmacia: false,
         }),
     }),
     computed: {

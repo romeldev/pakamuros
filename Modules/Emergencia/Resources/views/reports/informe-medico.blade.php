@@ -8,6 +8,7 @@
 
     {{-- importar hce.css --}}
     <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
     <style>
         .ml{
             margin-left: 18px

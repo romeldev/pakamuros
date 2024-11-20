@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
+use Modules\Laboratorio\Models\v1\Area;
 use Ramsey\Uuid\Uuid;
 
 class LaboratorioController extends Controller

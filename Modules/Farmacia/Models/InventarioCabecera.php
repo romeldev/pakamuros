@@ -6,9 +6,10 @@ use App\Models\ModelSIGH;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\Inventario;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Carbon\Carbon;
 use Modules\Farmacia\Models\InventarioCabeceraDetalle;
 use Modules\Farmacia\Http\Requests\InventarioCabeceraRequest;
-use Carbon\Carbon;
+
 
 
 /*El servio es un alias vinculado a la tabla especialidades */
@@ -57,20 +58,7 @@ class InventarioCabecera  extends ModelSIGH
     {
         return $this->belongsTo(InventarioCabeceraDetalle::class, 'idInventario', 'idInventario');
     }
-    // public function inventario()
-    // {
-    //     return $this->belongsTo(Inventario::class, 'idInventario', 'idInventario');
-    // }
 
-    // public function scopeDisplaySelect($builder)
-    // {
-    //     return $builder->get()->transform(function ($item) {
-    //         return [
-    //             'value' => $item->idTipoInventario,
-    //             'text'  => $item->Cantidad,
-    //         ];
-    //     });
-    // }
     public function storeDetalles($detalles)
     {
         if (count($detalles) == 0) {

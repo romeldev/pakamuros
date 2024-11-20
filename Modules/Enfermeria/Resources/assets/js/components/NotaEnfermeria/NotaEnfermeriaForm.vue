@@ -16,12 +16,12 @@
                 <v-row>
                     <v-col cols="12" sm="6">
                         <v-text-field label="Fecha" type="date" v-model="form.FechaApertura"
-                        style="background-color: white; margin-right: 20px;"   :disabled="action !='create'">
+                        style="background-color: white; margin-right: 20px;"   >
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
                         <v-text-field label="Hora" type="time" v-model="form.HoraApertura" 
-                            style="background-color: white;" :disabled="action !='create'"  >
+                            style="background-color: white;"   >
                         </v-text-field>
                     </v-col>
                     <v-row>
@@ -285,28 +285,17 @@ export default {
                 this.form.clear()
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
-                // console.log('method',method);
-                // console.log("hola",this.action)
-                // console.log("url",url)
-                // return
+             
                 if (this.action == 'create') {
                 // Realizar la petición GET
-                        const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
-                        // Imprimir la respuesta completa en la consola
+                 // const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
+                    const idAtencion = this.form.IdAtencion; // Asegúrate de tener el IdAtencion en tu formulario
+                    const response = await axios.get(`/enfermeria/obtenerultimafecha_apertura/${idAtencion}`);
 
-                     //   const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
-                     //   const fechaUltima = moment(response.data.FechaCierre); 
-                      //  const fechaActual = moment();  // Captura la fecha y hora actual del sistema
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
                     const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
                     const fechaActual = moment();  // Captura la fecha y hora actual del sistema
 
-                        // if (fechaFormulario.isAfter(fechaUltima) && fechaFormulario.isBefore(fechaActual)) {
-                        //     // La fecha del formulario es mayor o igual, proceder con el registro
-                        //     const { data } = await this.form.submit(method, url);
-                        //     this.$toast('success', 'Nota del paciente registrada!');
-                        //     this.$emit('submited', { action: this.action, item: data.data, index: this.index });
-                        //     this.close(); // Cierra el modal o componente
                     if ((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual)) {
                         // La fecha del formulario es mayor o igual, proceder con el registro
                         const { data } = await this.form.submit(method, url);
@@ -319,8 +308,6 @@ export default {
                             return; // Detiene la ejecución para evitar el registro
                         }
                                         
-                    
-                
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
      
@@ -331,10 +318,16 @@ export default {
                     }
                     this.saving = true;
                     try {
-                        const response = await axios.get(`/enfermeria/notas-enfermeria/cerrar-nota/${this.idnota}/${this.form.FechaApertura}/${this.form.HoraApertura}/${this.form.IdMedico}`);
+                        const response = await axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
+                            idnota: this.idnota,
+                            FechaApertura: this.form.FechaApertura,
+                            HoraApertura: this.form.HoraApertura,
+                            IdMedico: this.form.IdMedico
+                        });
+
+                        // Mostrar mensaje de éxito y emitir evento si la solicitud es exitosa
                         this.$toast('success', response.data.message);
                         this.$emit('submited', { action: this.action, item: response.data, index: this.index });
-                        // Solo cierra el formulario si la llamada a la API es exitosa
                         this.close();
                     } catch (error) {
                         this.$toast('error', error.message);
