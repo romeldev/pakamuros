@@ -19,6 +19,11 @@ class MovSalida extends FarmMovimiento
         });
     }
 
+    public function notaIngreso()
+    {
+        return $this->hasOne(NotaIngreso::class, 'MovNumero', 'MovOrigenNumero');
+    }
+
     /**
      * USE IN: VentaFarm, NotaSalidaFarm
      */

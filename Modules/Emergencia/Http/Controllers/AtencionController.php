@@ -582,6 +582,9 @@ class AtencionController extends Controller
 
     public function recibirPaciente(Request $request, Atencion $atencion)
     {
+        $request->validate([
+            'IdMedico' => 'required'
+        ]);
         DB::connection('sigh')->beginTransaction();
         try {
             $estancia = Estancia::find($request->IdEstancia);
