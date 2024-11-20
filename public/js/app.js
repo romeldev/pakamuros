@@ -110914,6 +110914,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loading: false,
       dialog: false,
       tabdos: 0,
+      tabtres: 0,
       tab: 0,
       // Inicia en la primera pestaña
       documento_paciente: null,
@@ -262296,22 +262297,7 @@ var render = function render() {
     domProps: {
       innerHTML: _vm._s(_vm.dynamicTabContent)
     }
-  })])])], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pt-3 pa-0"
-  }, [_c("v-tabs", {
-    staticClass: "pa-0",
-    attrs: {
-      "background-color": "#fcb32c",
-      dark: ""
-    },
-    model: {
-      value: _vm.tab,
-      callback: function callback($$v) {
-        _vm.tab = $$v;
-      },
-      expression: "tab"
-    }
-  })], 1), _vm._v(" "), _c("v-tabs-items", {
+  })])])], 1), _vm._v(" "), _c("v-tabs-items", {
     model: {
       value: _vm.tab,
       callback: function callback($$v) {
@@ -262321,18 +262307,29 @@ var render = function render() {
     }
   }, [_c("v-tab-item", [_c("v-card-text", {
     staticClass: "pl-0"
-  }, [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "4"
+  }, [_c("v-card", {
+    staticClass: "ma-4"
+  }, [_c("v-tabs", {
+    model: {
+      value: _vm.tabtres,
+      callback: function callback($$v) {
+        _vm.tabtres = $$v;
+      },
+      expression: "tabtres"
     }
-  }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
-    staticClass: "pt-1"
-  }, [_c("v-col", {
+  }, [_c("v-tab", [_vm._v("SERVICIOS")]), _vm._v(" "), _c("v-tab", [_vm._v("DIAGNOSTICOS ")]), _vm._v(" "), _c("v-tab", [_vm._v("PROCEDIMIENTOS")])], 1), _vm._v(" "), _c("v-tabs-items", {
+    model: {
+      value: _vm.tabtres,
+      callback: function callback($$v) {
+        _vm.tabtres = $$v;
+      },
+      expression: "tabtres"
+    }
+  }, [_c("v-tab-item", [_c("v-card-text", [_c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_c("strong", [_vm._v(" SERVICIOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [[_c("v-card", _vm._l(_vm.apiAtencionData, function (entry, index) {
+  }, [[_c("v-card", _vm._l(_vm.apiAtencionData, function (entry, index) {
     return _c("v-list-item", {
       key: entry.id
     }, [_c("v-list-item-content", [_c("v-list-item-title", {
@@ -262345,21 +262342,10 @@ var render = function render() {
       }
     }, [_vm._v(_vm._s(entry.nombre_establecimiento))])], 1), _vm._v(" "), _c("v-list-item-subtitle", {
       staticClass: "text--primary"
-    }, [_vm._v("\n                                                                    " + _vm._s(entry.fecha_hora) + "\n                                                                ")]), _vm._v(" "), _c("v-list-item-subtitle")], 1)], 1);
+    }, [_vm._v("\n                                                                " + _vm._s(entry.fecha_hora) + "\n                                                            ")]), _vm._v(" "), _c("v-list-item-subtitle")], 1)], 1);
   }), 1), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
-  })]], 2)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "4"
-    }
-  }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
-    staticClass: "pt-1"
-  }, [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("strong", [_vm._v(" DIAGNOSTICOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry5, index) {
+  })]], 2)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry5, index) {
     return _c("table", {
       key: entry5.id,
       staticClass: "table table-sm",
@@ -262384,18 +262370,7 @@ var render = function render() {
         }
       }, [_vm._v(_vm._s(diagnostico.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.ciex_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.tipo))])], 1);
     }), 0)]);
-  }), 0)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "4"
-    }
-  }, [_c("v-expansion-panels", [_c("v-expansion-panel", [_c("v-expansion-panel-header", [_c("v-row", {
-    staticClass: "pt-1"
-  }, [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("strong", [_vm._v(" PROCEDIMIENTOS")])])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
+  }), 0)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("table", {
     staticClass: "table table-sm",
     staticStyle: {
       "font-size": ".68rem"
@@ -262414,7 +262389,7 @@ var render = function render() {
     }, [_vm._v("mdi-circle")]), _vm._v(" "), _vm._l(entry.procedimientos, function (procedimiento) {
       return _c("td", {
         key: procedimiento.id
-      }, [_vm._v("\n                                                            " + _vm._s(procedimiento.cpms_nombre) + "\n                                                        ")]);
+      }, [_vm._v("\n                                                        " + _vm._s(procedimiento.cpms_nombre) + "\n                                                    ")]);
     })], 2)])]);
   }), 0)])])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -262499,7 +262474,7 @@ var render = function render() {
         }
       }, [_c("td", [_vm._v(" " + _vm._s(procedimiento.cpms_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(procedimiento.cpms_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(procedimiento.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(procedimiento.resultado))])]);
     }), 0)]);
-  }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_vm._v("\n                                          Contenido de OTROS\n                                        ")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
+  }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_vm._v("\n                                          Contenido de OTROS\n                                        ")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
     staticClass: "pl-0"
   }, [_c("v-timeline", {
     attrs: {
