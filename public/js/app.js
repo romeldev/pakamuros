@@ -110926,10 +110926,37 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       dynamicTabContent: "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>",
       // Valor inicial
       controlgenerarAtencion: 0,
-      timeoutId: null // Aquí se define timeoutId en data
+      timeoutId: null,
+      // Aquí se define timeoutId en data
+      menus: [{
+        text: 'Filiacíon',
+        icon: 'mdi-card-account-details-outline'
+      }, {
+        text: 'Consulta',
+        icon: 'mdi-clipboard-text-outline'
+      }, {
+        text: 'Diagnósticos',
+        icon: 'mdi-loupe'
+      }, {
+        text: 'Procedimientos',
+        icon: 'mdi-hammer-screwdriver'
+      }, {
+        text: 'Ordenes/Solicitudes',
+        icon: 'mdi-file-sign'
+      }, {
+        text: 'Odonto',
+        icon: 'mdi-tooth-outline'
+      }, {
+        text: 'Egreso',
+        icon: 'mdi-door-open'
+      },
+      // { text: 'Historial', path: 'externa.atencion.historial', icon: 'mdi-history' },
+      {
+        text: 'Impresión',
+        icon: 'mdi-printer'
+      }]
     };
   },
-
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
       return state.externa.atencion.atencion;
@@ -262269,7 +262296,22 @@ var render = function render() {
     domProps: {
       innerHTML: _vm._s(_vm.dynamicTabContent)
     }
-  })])])], 1), _vm._v(" "), _c("v-tabs-items", {
+  })])])], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3 pa-0"
+  }, [_c("v-tabs", {
+    staticClass: "pa-0",
+    attrs: {
+      "background-color": "#fcb32c",
+      dark: ""
+    },
+    model: {
+      value: _vm.tab,
+      callback: function callback($$v) {
+        _vm.tab = $$v;
+      },
+      expression: "tab"
+    }
+  })], 1), _vm._v(" "), _c("v-tabs-items", {
     model: {
       value: _vm.tab,
       callback: function callback($$v) {

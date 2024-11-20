@@ -10,6 +10,7 @@
                 </v-btn>
             </v-card-title>
             <v-divider class="ma-0"></v-divider>
+       
 
             <v-card-text class="pt-3 pa-0">
                 <v-tabs v-model="tab" background-color="#fcb32c" dark class="pa-0">
@@ -33,6 +34,11 @@
                         </div>
                     </v-tab>
                 </v-tabs>
+            <v-card-text class="pt-3 pa-0"  >
+                <v-tabs v-model="tab" background-color="#fcb32c" dark class="pa-0">
+               
+            </v-tabs>
+            </v-card-text>
                 <!-- Contenido de las pestañas -->
                 <v-tabs-items v-model="tab">
                     <!-- Contenido Tab 1: Resumen -->
@@ -468,22 +474,7 @@
                         </v-card-text>
                     </v-tab-item>
 
-                    <!-- Contenido Tab 3: ID, FECHA CREACIÓN, TIEMPO RESTANTE -->
-                    <!-- <v-tab-item>
-                        <v-card-text>
-                            <div v-if="apiData">
-                                <p>ID: {{ apiData.id }}</p>
-                                <p>Tipo: {{ apiData.tipo }}</p>
-                                <p>Estado: {{ apiData.estado }}</p>
-                                <p>Creado: {{ apiData.created_at }}</p>
-                                <p>Expira: {{ apiData.expires_at }}</p>
-                                <p>Fecha HOra: {{ apiData.fecha_hora }}</p>
-                            </div>
-                            <div v-else>
-                                <p>Cargando datos...</p>
-                            </div>
-                        </v-card-text>
-                    </v-tab-item> -->
+                   
                 </v-tabs-items>
 
             </v-card-text>
@@ -524,6 +515,17 @@ export default {
             dynamicTabContent: "ID: <br>FECHA CREACIÓN: <br>TIEMPO RESTANTE: <br>", // Valor inicial
             controlgenerarAtencion: 0,
             timeoutId: null, // Aquí se define timeoutId en data
+            menus: [
+                { text: 'Filiacíon',  icon: 'mdi-card-account-details-outline' },
+                { text: 'Consulta',  icon: 'mdi-clipboard-text-outline' },
+                { text: 'Diagnósticos', icon: 'mdi-loupe' },
+                { text: 'Procedimientos',icon: 'mdi-hammer-screwdriver' },
+                { text: 'Ordenes/Solicitudes', icon: 'mdi-file-sign' },
+                { text: 'Odonto', icon: 'mdi-tooth-outline' },
+                { text: 'Egreso',  icon: 'mdi-door-open' },
+                // { text: 'Historial', path: 'externa.atencion.historial', icon: 'mdi-history' },
+                { text: 'Impresión', icon: 'mdi-printer' },
+            ],
         }
     },
 
