@@ -5,7 +5,7 @@ export default {
     items: [
         {
             icon: "mdi-clipboard-edit-outline",
-            title: "Ordenes",
+            title: "Órdenes",
             to: { name: "laboratorio.orden.index" },
             clave: "OrdenesPatologia",
         },
@@ -17,7 +17,7 @@ export default {
         // },
         {
             icon: "mdi-clipboard-check-outline",
-            title: "Examenes",
+            title: "Exámenes",
             to: { name: "lab.plantilla.examen" },
             clave: "LabPlantillas",
         },

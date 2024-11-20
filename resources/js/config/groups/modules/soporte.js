@@ -5,7 +5,7 @@ export default {
     items: [
         {
             icon: "mdi-calendar",
-            title: "Reprog. citas",
+            title: "Reprogramación citas",
             to: { name: "soporte.reprogramacion" },
             clave: "SORC",
         },

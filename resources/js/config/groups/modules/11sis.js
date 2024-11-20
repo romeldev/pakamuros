@@ -55,7 +55,7 @@ export default {
             icon: "mdi-layers-triple",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Fua Masivo",
+            title: "FUA Masivo",
             to: { name: "sis.masivo" },
             clave: "SisMasivo",
         },

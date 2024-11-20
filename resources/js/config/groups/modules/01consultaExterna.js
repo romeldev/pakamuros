@@ -13,6 +13,14 @@ export default {
             clave: "AdmisionCE",
         },
         {
+            icon: "mdi-heart-pulse",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Triajes",
+            to: {name: "ce.triajes"},
+            clave: "AtencionesTriaje",
+        },
+        {
             icon: "mdi-clipboard-account-outline",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
@@ -26,13 +34,6 @@ export default {
         //     to: {name: "ce.odonto"},
         //     clave: "AtencionesCE",
         // },
-        {
-            icon: "mdi-heart-pulse",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Triajes",
-            to: {name: "ce.triajes"},
-            clave: "AtencionesTriaje",
-        },
+
     ],
 };

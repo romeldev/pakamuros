@@ -644141,22 +644141,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "AdmisionCE"
   }, {
-    icon: "mdi-clipboard-account-outline",
-    // icon: "mdi-checkbox-blank-circle-outline",
-    // icon: "mdi-check-bold",
-    title: "Atenciones",
-    to: {
-      name: "externa.atenciones"
-    },
-    clave: "AtencionesCE"
-  },
-  // {
-  //     icon: "mdi-tooth-outline",
-  //     title: "Odontología",
-  //     to: {name: "ce.odonto"},
-  //     clave: "AtencionesCE",
-  // },
-  {
     icon: "mdi-heart-pulse",
     // icon: "mdi-checkbox-blank-circle-outline",
     // icon: "mdi-check-bold",
@@ -644165,7 +644149,23 @@ __webpack_require__.r(__webpack_exports__);
       name: "ce.triajes"
     },
     clave: "AtencionesTriaje"
-  }]
+  }, {
+    icon: "mdi-clipboard-account-outline",
+    // icon: "mdi-checkbox-blank-circle-outline",
+    // icon: "mdi-check-bold",
+    title: "Atenciones",
+    to: {
+      name: "externa.atenciones"
+    },
+    clave: "AtencionesCE"
+  }
+  // {
+  //     icon: "mdi-tooth-outline",
+  //     title: "Odontología",
+  //     to: {name: "ce.odonto"},
+  //     clave: "AtencionesCE",
+  // },
+  ]
 });
 
 /***/ }),
@@ -644419,7 +644419,7 @@ __webpack_require__.r(__webpack_exports__);
   title: "Laboratorio",
   items: [{
     icon: "mdi-clipboard-edit-outline",
-    title: "Ordenes",
+    title: "Órdenes",
     to: {
       name: "laboratorio.orden.index"
     },
@@ -644433,7 +644433,7 @@ __webpack_require__.r(__webpack_exports__);
   // },
   {
     icon: "mdi-clipboard-check-outline",
-    title: "Examenes",
+    title: "Exámenes",
     to: {
       name: "lab.plantilla.examen"
     },
@@ -644990,7 +644990,7 @@ __webpack_require__.r(__webpack_exports__);
     icon: "mdi-layers-triple",
     // icon: "mdi-checkbox-blank-circle-outline",
     // icon: "mdi-check-bold",
-    title: "Fua Masivo",
+    title: "FUA Masivo",
     to: {
       name: "sis.masivo"
     },
@@ -645558,7 +645558,7 @@ __webpack_require__.r(__webpack_exports__);
   title: "Soporte",
   items: [{
     icon: "mdi-calendar",
-    title: "Reprog. citas",
+    title: "Reprogramación citas",
     to: {
       name: "soporte.reprogramacion"
     },
