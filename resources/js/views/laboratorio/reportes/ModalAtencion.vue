@@ -2,7 +2,7 @@
     <v-row justify="center">
         <v-dialog v-model="showModal" persistent max-width="70rem">
             <v-card>
-                <v-card-title class="d-flex align-center">
+                <v-card-title>
                     <v-icon left>mdi-account-search</v-icon>
                     Listado de Atenciones &nbsp;&nbsp;
 
@@ -13,7 +13,7 @@
                         <!-- style="height: 50px;" -->
                     </v-text-field>
                     <v-spacer></v-spacer>
-                    <v-btn dark fab x-small color="error" @click="close()">
+                    <v-btn dark fab x-small absolute right color="error" style="right: 20px;top: 16px;" @click="close()">
                         <v-icon >mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
@@ -31,14 +31,10 @@
                         class="elevation-1"
                     >
                         <template v-slot:item.actions="{ item }">
-                            <v-btn
-                                color="primary"
-                                fab
-                                x-small
-                                dark
+                            <v-btn color="primary" fab style="width: 24px; height: 24px;" x-small dark
                                 @click="addAtencion(item)"
                             >
-                                <v-icon>mdi-plus</v-icon>
+                                <v-icon small>mdi-plus</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>

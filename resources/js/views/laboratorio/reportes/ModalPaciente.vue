@@ -3,7 +3,7 @@
             :fullscreen="$vuetify.breakpoint.smAndDown" max-width="850px">
             <v-card>
                 <v-card-title><v-icon left>mdi-account-search</v-icon>
-                    <h4>Buscar paciente</h4>
+                    Buscar paciente
 
                     <v-spacer></v-spacer>
                     <v-btn dark fab x-small color="error" @click="close()">

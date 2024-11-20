@@ -107,7 +107,7 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="12" sm="4" md="4">
+                <v-col cols="12" sm="4" md="3">
                     <v-text-field v-model="form.fecha_desde" type="date" clearable
                         value-format="yyyy-MM-dd"
                         format="dd/MM/yyyy"
@@ -117,7 +117,7 @@
                         @keyup.enter="getData()"
                         ></v-text-field>
                 </v-col>
-                <v-col cols="10" sm="4" md="4">
+                <v-col cols="10" sm="4" md="3">
                     <v-text-field v-model="form.fecha_hasta" type="date" clearable
                         value-format="yyyy-MM-dd"
                         format="dd/MM/yyyy"

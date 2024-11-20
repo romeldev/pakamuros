@@ -1,5 +1,5 @@
 <template>
-    <v-card>
+    <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>mdi-file-chart-check-outline</v-icon>
             REPORTE DE PRODUCCIÓN POR ÁREA
@@ -13,11 +13,11 @@
                     </v-select>
                 </v-col>
                 <v-col cols="12">
-                    <v-date-picker v-model="form.fecha" full-width color="green lighten-1" type="month"
-                        class="mt-4" min="2021-04" :max="new Date().toISOString().substr(0, 7)"></v-date-picker>
+                    <v-date-picker v-model="form.fecha" full-width color="green lighten-1" type="month" outlined
+                        class="mt-4 elevation-2" min="2021-04" :max="new Date().toISOString().substr(0, 7)"></v-date-picker>
                 </v-col>
-                <v-col cols="12">
-                    <v-btn depressed class="btn btn-outline-secondary mb-2" block color="primary" type="submit"
+                <v-col cols="12" class="text-right mt-2">
+                    <v-btn depressed :block="$vuetify.breakpoint.xsOnly" color="primary" type="submit"
                         :loading="form.busy" @click="generarReporte()"><v-icon>mdi-file</v-icon>
                         GENERAR REPORTE
                     </v-btn>

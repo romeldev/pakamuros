@@ -11,7 +11,7 @@
           <!-- IdMedico -->
           <v-col cols="12" sm="6" md="5">
             <v-autocomplete
-              outlined dense clearble
+              outlined dense clearable
               :items="meta.medicos"
               v-model="form.IdMedico"
               label="Profesional de la Salud"
@@ -24,7 +24,7 @@
           <!-- IdServicio -->
           <v-col cols="12" sm="6" md="5">
             <v-autocomplete
-              outlined dense clearble
+              outlined dense clearable
               :items="meta.servicios"
               v-model="form.IdServicio"
               label="Consultorio CE"
@@ -37,7 +37,7 @@
           <!-- Turno -->
           <v-col cols="5" sm="6" md="2">
             <v-select
-              outlined dense clearble
+              outlined dense
               :items="turnos"
               v-model="form.Turno"
               label="Turno"
@@ -50,7 +50,7 @@
           <!-- Fecha -->
           <v-col cols="7" sm="6" md="4">
             <v-text-field
-              outlined dense clearble
+              outlined dense clearable
               type="datetime-local"
               v-model="form.FechaInicio"
               label="Fecha Inicio"
@@ -61,7 +61,7 @@
           </v-col>
           <v-col cols="7" sm="6" md="4">
             <v-text-field
-              outlined dense clearble
+              outlined dense clearable
               type="datetime-local"
               v-model="form.FechaFin"
               label="Fecha Fin"
@@ -90,7 +90,7 @@
           </v-col>
           <v-col cols="12" sm="12" md="12" class="d-flex justify-end">
             <v-btn class="primary" :block="$vuetify.breakpoint.smAndDown" @click="generateReport()">
-                <v-icon>mdi-file</v-icon>Reporte
+                <v-icon>mdi-file</v-icon>GENERAR
             </v-btn>
           </v-col>
         </v-row>

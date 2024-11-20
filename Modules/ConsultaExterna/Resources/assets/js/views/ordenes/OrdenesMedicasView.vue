@@ -6,7 +6,7 @@
                 <v-row>
                     <v-col cols="auto">
                         <v-chip small label outlined>
-                            <v-icon left>{{ icon }}</v-icon>
+                            <v-icon left small>{{ icon }}</v-icon>
                             {{ title }}
                         </v-chip>
                         <v-btn small text class="font-weight-bold font-custom control-label"
@@ -194,7 +194,7 @@ export default {
         return {
             loading: false,
             icon: "mdi-file-document",
-            title: "ORDENES MÉDICAS - CE",
+            title: "ÓRDENES MÉDICAS - CE",
             apiResource: "/ce/atencion/ordenes-medicas/records",
             isVisible: true,  //Controla la visibilidad
 

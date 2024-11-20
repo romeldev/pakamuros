@@ -35,8 +35,22 @@
             >
             </v-autocomplete>
          </v-col>
-
          <v-col cols="12" sm="6" md="4">
+            <v-autocomplete
+              :items="serviciosDestino"
+              dense
+              outlined
+              hide-details
+              clearable
+              label="Consultorio Destino"
+              multiple
+              v-model="servDestSelected"
+               @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
+                class="search-field-spacing"
+            >
+            </v-autocomplete>
+         </v-col>
+         <v-col cols="12" sm="12" md="4">
             <v-autocomplete
               :items="empleados"
               outlined
@@ -49,21 +63,6 @@
                @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
                 class="search-field-spacing"
               v-model="empleadosSelected"
-            >
-            </v-autocomplete>
-         </v-col>
-         <v-col cols="12" sm="12" md="4">
-            <v-autocomplete
-              :items="serviciosDestino"
-              dense
-              outlined
-              hide-details
-              clearable
-              label="Consultorio Destino"
-              multiple
-              v-model="servDestSelected"
-               @change="$refs.seleccionfiltersref.getRecordsByFilter(true)"
-                class="search-field-spacing"
             >
             </v-autocomplete>
          </v-col>

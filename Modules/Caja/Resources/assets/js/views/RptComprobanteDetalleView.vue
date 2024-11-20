@@ -22,7 +22,7 @@
                             hide-details clearable>
                         </v-select>
                     </v-col>
-                    <v-col cols="6" sm="6" md="2">
+                    <v-col cols="6" sm="6" md="3">
                         <v-select dense outlined :items="meta.estados_comprobante" v-model="form.estadoId"
                             label="Estado Comprobante" hide-details clearable>
                         </v-select>

@@ -1,5 +1,5 @@
 <template>
-    <v-card :loading="loading" class="elevation-0">
+    <v-card :loading="loadingMeta" class="elevation-0">
         <v-card-subtitle >
                 <!-- class="pa-3 ml-2 mr-2 mt-1" -->
             <fieldset>
@@ -117,7 +117,8 @@
             <v-card-text>
                 <v-row>
                     <v-col cols="12" sm="12" md="12">
-                        <v-data-table v-if="items.length > 0" :headers="headers" :items="items" disable-sort disable-filtering dense
+                        <!-- <v-data-table v-if="items.length > 0"  -->
+                        <v-data-table :headers="headers" :items="items" disable-sort disable-filtering dense
                             hide-default-footer :items-per-page="itemsPerPage" density="compact" class="mt-2 elevation-2 rounded">
 
                             <template v-slot:[`item.FechaIngreso`]="{ item }">
@@ -309,6 +310,7 @@ export default {
     async getData(resetPage=true){
       if(resetPage) this.page = 1
       try{
+        this.loadingMeta = true;
         const params = {
           ...this.form.data(),
           page: this.page,

@@ -95,7 +95,7 @@
           </v-col>
           <v-col cols="12" sm="12" md="12" class="d-flex justify-end">
             <v-spacer></v-spacer>
-            <v-btn class="primary" :block="$vuetify.breakpoint.smAndDown" @click="generateReport()"><v-icon left>mdi-file</v-icon>Reporte</v-btn>
+            <v-btn class="primary" :block="$vuetify.breakpoint.smAndDown" @click="generateReport()"><v-icon left>mdi-file</v-icon>GENERAR</v-btn>
           </v-col>
         </v-row>
       </v-card-text>
