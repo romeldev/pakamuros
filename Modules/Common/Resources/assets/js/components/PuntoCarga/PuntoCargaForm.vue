@@ -18,7 +18,7 @@
         <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text class="pt-3" ref="form">
             <v-row>
-            <v-col cols="4" sm="3" md="3">
+            <v-col cols="4" sm="4" md="3">
                 <v-text-field
                 v-model="form.IdPuntoCarga"
                 type="number"
@@ -33,7 +33,7 @@
                 </v-text-field>
             </v-col>
 
-            <v-col cols="8" sm="9" md="9">
+            <v-col cols="8" sm="8" md="9">
                 <v-text-field
                 v-model="form.Descripcion"
                 label="Descripción"
@@ -46,7 +46,7 @@
                 >
                 </v-text-field>
             </v-col>
-            <v-col cols="4" sm="3" md="3">
+            <v-col cols="4" sm="4" md="3">
                 <v-text-field
                 label="Tipo punto"
                 hide-details="auto"
@@ -58,12 +58,12 @@
                 >
                 </v-text-field>
             </v-col>
-                <v-col cols="8" sm="5" md="5">
+                <v-col cols="8" sm="8" md="5">
                     <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions" clearable
                         label="Departamento" hide-details="auto" v-model="form.IdDepartamento" dense outlined>
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="4" md="4">
+                <v-col cols="12" sm="6" md="4">
                     <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="UPS"
                         :error="upsMsg ? '' :  form.errors.has('IdUPS')" clearable
                         :error-messages="upsMsg ? 'Seleccione Ups' : form.errors.get('IdUPS')"
@@ -71,13 +71,13 @@
                     </v-autocomplete>
                 </v-col>
 
-                <v-col cols="8" sm="8" md="8">
+                <v-col cols="12" sm="6" md="8">
                     <v-autocomplete :loading="loadingMeta" :items="_servicioDepartamento" label="Consultorio" clearable
                         hide-details="auto" v-model="form.idServicio" dense outlined>
                     </v-autocomplete>
                 </v-col>
 
-                <v-col cols="4" sm="4" md="4">
+                <v-col cols="7" sm="6" md="4">
                     <v-checkbox dense outlined
                         v-model="form.GeneraOrdenMedica"
                         label="Genera Orden Médica" class="custom-checkbox"
@@ -305,5 +305,8 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>
