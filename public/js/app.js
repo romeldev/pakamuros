@@ -101808,7 +101808,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: "ups.Denominacion",
         align: "center"
       }, {
-        text: "Servicio",
+        text: "Consultorio",
         value: "servicio.Nombre",
         align: "center"
       }, {
@@ -254174,7 +254174,7 @@ var render = function render() {
     attrs: {
       loading: _vm.loadingMeta,
       items: _vm._upsDepartamentoOptions,
-      label: "Ups",
+      label: "UPS",
       error: _vm.upsMsg ? "" : _vm.form.errors.has("IdUPS"),
       clearable: "",
       "error-messages": _vm.upsMsg ? "Seleccione Ups" : _vm.form.errors.get("IdUPS"),
@@ -254199,7 +254199,7 @@ var render = function render() {
     attrs: {
       loading: _vm.loadingMeta,
       items: _vm._servicioDepartamento,
-      label: "Servicio",
+      label: "Consultorio",
       clearable: "",
       "hide-details": "auto",
       dense: "",
@@ -254223,7 +254223,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "Orden Médica",
+      label: "Genera Orden Médica",
       "hide-details": "auto",
       error: _vm.form.errors.has("GeneraOrdenMedica"),
       "error-messages": _vm.form.errors.get("GeneraOrdenMedica")

@@ -144,7 +144,7 @@ export default {
                 { text: "Descripción", value: "Descripcion" },
                 { text: "Tipo", value: "TipoPunto", align: "center" },
                 { text: "UPS", value: "ups.Denominacion", align: "center" },
-                { text: "Servicio", value: "servicio.Nombre", align: "center" },
+                { text: "Consultorio", value: "servicio.Nombre", align: "center" },
                 { text: "Genera Orden Médica", value: "GeneraOrdenMedica" , width: 120, align: "center"},
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],

@@ -64,7 +64,7 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="4" md="4">
-                    <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
+                    <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="UPS"
                         :error="upsMsg ? '' :  form.errors.has('IdUPS')" clearable
                         :error-messages="upsMsg ? 'Seleccione Ups' : form.errors.get('IdUPS')"
                         hide-details="auto" v-model="form.IdUPS" dense outlined>
@@ -72,7 +72,7 @@
                 </v-col>
 
                 <v-col cols="8" sm="8" md="8">
-                    <v-autocomplete :loading="loadingMeta" :items="_servicioDepartamento" label="Servicio" clearable
+                    <v-autocomplete :loading="loadingMeta" :items="_servicioDepartamento" label="Consultorio" clearable
                         hide-details="auto" v-model="form.idServicio" dense outlined>
                     </v-autocomplete>
                 </v-col>
@@ -80,7 +80,7 @@
                 <v-col cols="4" sm="4" md="4">
                     <v-checkbox dense outlined
                         v-model="form.GeneraOrdenMedica"
-                        label="Orden Médica" class="custom-checkbox"
+                        label="Genera Orden Médica" class="custom-checkbox"
                         hide-details="auto"
                         :error="form.errors.has('GeneraOrdenMedica')"
                         :error-messages="form.errors.get('GeneraOrdenMedica')"
