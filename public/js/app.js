@@ -257111,7 +257111,7 @@ var render = function render() {
   }, [_c("v-col", {
     attrs: {
       cols: "12",
-      sm: "7",
+      sm: "12",
       md: "6"
     }
   }, [_c("v-text-field", {
@@ -257137,7 +257137,7 @@ var render = function render() {
       fn: function fn() {
         return [_c("div", {
           staticStyle: {
-            width: "180px"
+            width: "150px"
           }
         }, [_c("v-select", {
           attrs: {
@@ -257176,15 +257176,16 @@ var render = function render() {
     staticClass: "mt-n3",
     attrs: {
       cols: "6",
-      sm: "3",
-      md: "2"
+      sm: "4",
+      md: "3",
+      lg: "2"
     }
   }, [_c("v-switch", {
     staticClass: "custom-checkbox",
     attrs: {
       outlined: "",
       inset: "",
-      label: "Médicos",
+      label: "Solo Médicos",
       "true-value": 1,
       "false-value": 0,
       "hide-details": "auto",
@@ -257208,7 +257209,7 @@ var render = function render() {
     attrs: {
       cols: "2",
       sm: "1",
-      md: "2"
+      md: "1"
     }
   }, [_c("v-btn", {
     staticClass: "primary",

@@ -22,7 +22,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="12" sm="7" md="6">
+                <v-col cols="12" sm="12" md="6">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Buscar filtro"
@@ -34,7 +34,7 @@
                         class="input-prepend"
                     >
                         <template #prepend>
-                            <div style="width: 180px;">
+                            <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
                                     label="Filtro"
@@ -61,11 +61,11 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col> -->
-                <v-col cols="6" sm="3" md="2" class="mt-n3">
+                <v-col cols="6" sm="4" md="3" lg="2" class="mt-n3">
                     <v-switch
                         outlined inset
                         class="custom-checkbox"
-                        label="Médicos"
+                        label="Solo Médicos"
                         :true-value="1"
                         :false-value="0"
                         v-model="form.SoloMedicos"
@@ -75,7 +75,7 @@
                         @change="getData()"
                     ></v-switch>
                 </v-col>
-                <v-col cols="2" sm="1" md="2" class="text-left">
+                <v-col cols="2" sm="1" md="1" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" sm="12" md="12" class="mb-2">
