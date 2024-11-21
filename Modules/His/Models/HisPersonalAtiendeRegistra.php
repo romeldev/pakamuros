@@ -14,6 +14,7 @@ class HisPersonalAtiendeRegistra extends ModelBase
     protected $table = 'HisPersonalAtiendeRegistra';
     protected $primaryKey   = "IdHis";
     public $timestamps      = false;
+    public $incrementing = false;
 
     protected $fillable = [
         "IdEmpleadoAt",
@@ -40,6 +41,9 @@ class HisPersonalAtiendeRegistra extends ModelBase
         'IdTipoDocumentoReg' => 'integer',
         'IdTipoEmpleadoAt' => 'integer',
         'IdTipoEmpleadoReg' => 'integer',
+        'IdPaisAt' => 'integer',
+        'IdPaisReg' => 'integer',
+
     ];
 
     public function empleadoAtiende()

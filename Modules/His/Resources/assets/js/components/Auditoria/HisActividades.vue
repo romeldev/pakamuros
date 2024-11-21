@@ -3,6 +3,10 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
+            <v-btn class="ml-3" color="info" dark rounded x-small @click="$refs.ActividadForm.open({})">
+                <v-icon left>mdi-plus</v-icon>
+                Nueva
+            </v-btn>
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
@@ -21,9 +25,40 @@
                     <v-icon @click="moveItem('down', item, index)" :disabled="index+1>=items.length">mdi-arrow-down-thin</v-icon>
                 </template>
 
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                <!--template v-slot:[`item.TipoItem`]="{ item, index }" >
+                    <select
+                        v-model="item.TipoItem"
+                        
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`Actividades.${index}.TipoItem`)
+                        }"
+                    >
+                        <option
+                            v-for="(x, key) in tiposDx"
+                            :key="key"
+                            :value="x.value"
+                        >
+                            {{ x.text }}
+                        </option>
+                    </select>
+                </template-->
+
+                <template v-slot:[`item.IdHisLab`]="{ item }" >
+                    {{ getValorHis(item.IdHisLab) }}
                 </template>
+
+                <template v-slot:[`item.IdHisLab2`]="{ item }" >
+                    {{ getValorHis(item.IdHisLab2) }}
+                </template>
+
+                <template v-slot:[`item.IdHisLab3`]="{ item }" >
+                    {{ getValorHis(item.IdHisLab3) }}
+                </template>
+
+                <!--template v-slot:[`item.Fecha`]="{ item }" >
+                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                </template-->
 
                 <template v-slot:[`item.Actions`]="{ item, index }">
                     <v-btn small icon v-if="!readonly">
@@ -34,11 +69,18 @@
 
             <error-message :message="form.errors.get('Diagnosticos')" class="ml-2" />
         </v-card-text>
+        <ActividadForm ref="ActividadForm" :IdHis="form.Id" @selected="selected" :meta="meta" :tiposDx="tiposDx" />
     </v-card>
 </template>
 
 <script>
+import ActividadForm from '../Common/ActividadForm.vue';
+import { mapState } from 'vuex'
 export default {
+
+    components:{
+        ActividadForm
+    },
 
     props: {
         items: { type: Array, default: () => [] },
@@ -54,14 +96,43 @@ export default {
 
             headers: [
                 { text: 'Ordenar', value: 'Sort', width: 100, align: 'center' },
-                { text: 'Numero', value: 'NumeroDx', width: 100, align: 'center' },
-                { text: 'Codigo', value: 'CodigoDx', width: 100, align: 'center' },
-                { text: 'Descripcion', value: 'Descripcion' },
-                { text: 'Tipo', value: 'TipoDPR', width: 100, align: 'center' },
-                { text: 'I/E', value: 'TipoIE', width: 100, align: 'center' },
+                { text: 'Orden', value: 'Orden', width: 100, align: 'center' },
+                { text: 'Tipo', value: 'TipoItem', width: 100, align: 'center' },
+                { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
+                { text: 'Actividad', value: 'Descripcion' },
+                { text: 'Tipo Dx', value: 'TipoDx', width: 100, align: 'center' },
+                { text: 'Lab 01', value: 'IdHisLab', width: 100, align: 'center' },
+                { text: 'Lab 02', value: 'IdHisLab2', width: 100, align: 'center' },
+                { text: 'Lab 03', value: 'IdHisLab3', width: 100, align: 'center' },
                 { text: '', value: 'Actions', width: 60, align: 'center' },
             ],
+
+            meta: {
+                hisLab: [],
+            },
+            action: 'edit'
         }
+    },
+
+    mounted(){
+        this.getMeta()
+    },
+
+    computed:{
+        ...mapState({
+            SubClasificacionesDx: state => state.repo.maestras.subclasificacionesDx,
+        }),
+
+        tiposDx(){
+            return this.SubClasificacionesDx.filter( sub => sub.IdClasificacionDx == 1 ).map(sub =>{
+                return {
+                    value: sub.Codigo,
+                    text: sub.Descripcion
+                }
+                    
+            })
+        },
+
     },
 
     methods: {
@@ -71,24 +142,65 @@ export default {
         },
 
         moveItem(action, item, index) {
-            // action: up | down
-            // console.log('moveItem', action, item, index, this.items)
 
             if (action === 'up' && index > 0) {
                 // Move item up
-                this.form.Diagnosticos.splice(index - 1, 0, item)
-                this.form.Diagnosticos.splice(index + 1, 1)
+                this.form.Actividades.splice(index - 1, 0, item)
+                this.form.Actividades.splice(index + 1, 1)
             } else if (action === 'down' && index < this.items.length - 1) {
                 // Move item down
-                this.form.Diagnosticos.splice(index + 2, 0, item)
-                this.form.Diagnosticos.splice(index, 1)
+                this.form.Actividades.splice(index + 2, 0, item)
+                this.form.Actividades.splice(index, 1)
             }
 
             // calcular nuevo orden dx
-            this.form.Diagnosticos.forEach((dx, key) => {
-                dx.NumeroDx = key + 1
+            this.form.Actividades.forEach((act, key) => {
+                act.Orden = key + 1
             })
-        }
+        },
+
+        selected(data){
+            const actividad = this.items.find(item => item.Codigo === data.Codigo)
+            if(actividad) {
+                this.$toast('warning', `La actividad ${actividad.Descripcion} ya esta agregada.`)
+                return
+            }
+            this.items.push({
+                Orden: this.items.length +1,
+                TipoItem: data.TipoItem,
+                Codigo: data.Codigo,
+                Descripcion: data.Descripcion,
+                TipoDx: data.TipoDx,
+                IdHisLab: data.IdHisLab,
+                IdHisLab2: data.IdHisLab2,
+                IdHisLab3: data.IdHisLab3,
+            })
+            console.log('data::'+JSON.stringify(data))
+            
+        },
+
+        getValorHis(Id){
+            const lab =  this.meta.hisLab.find(lab => lab.value == Id);
+            if(lab){
+                return lab.valor
+            }
+            return ''
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = {service: "getMetaLabList"};
+                const { data } = await this.form.get("/externa/common", { params });
+                this.meta = data;
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false
+                this.loadedMeta = false
+            }
+        },
     }
 }
 </script>

@@ -124,11 +124,11 @@
                     {{ item.FechaCrea | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
-                <!--template v-slot:[`item.Estado`]="{ item }" >
+                <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small dark
                         :color="item.Estado.Color"
                     >{{item.Estado.Descripcion}}</v-chip>
-                </template-->
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <!--v-menu offset-y>

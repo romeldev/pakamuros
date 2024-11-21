@@ -49,7 +49,7 @@
 
                             <v-col cols="12" sm="3" md="3">
                                 <v-select dense outlined
-                                    :items="meta.estadosFua"
+                                    :items="meta.hisEstados"
                                     label="ESTADO"
                                     v-model="form.IdEstado"
                                     hide-details="auto"
@@ -62,7 +62,7 @@
                                     </template>
 
                                     <template v-slot:selection="{ item  }">
-                                        <v-chip :color="item.Color" small dark>
+                                        <v-chip :color="item.color" small dark>
                                             {{ item.text }}
                                         </v-chip>
                                     </template>
@@ -101,7 +101,7 @@
 
                         <v-tabs-items v-model="tab">
                             <v-tab-item>
-                                <HisCabecera ref="FuaCabecera"
+                                <HisCabecera ref="HisCabecera"
                                     :form="form"
                                     :meta="meta"
                                     :readonly="readonly"
@@ -110,7 +110,7 @@
 
                             <v-tab-item>
                                 <HisActividades
-                                    :items="form.Diagnosticos"
+                                    :items="form.Actividades"
                                     :form="form"
                                     form-key="Diagnosticos"
                                     :readonly="readonly"
@@ -209,24 +209,29 @@ export default {
 
             form: new Form({
                 Id: null,
+                IdEstado: null,
                 IdAtencion: null,
-                Cuenta:null,
                 IdServicio: null,
                 IdMedico: null,
                 IdPaciente: null,
-                Actividades: [],
-                Paciente: {},
+                FechaIngreso: null,
+                HoraIngreso: null,
+                IdTipoServicio: null,
+                ApellidoPaterno: null,
+                ApellidoMaterno: null,
+                PrimerNombre: null,
+                SegundoNombre: null,
+                FechaNacimiento: null,
                 IdTipoDoc: null,
                 NroDocumento: null,
                 NroArchivo: null,
-
-                FechaNacimiento: null,
-                IdFinanciador: null,
+                IdDistritoProcedencia: null,
+                IdCentroPobladoProcedencia: null,
+                IdFinanciamiento: null,
                 IdEtnia: null,
                 Edad: null,
                 IdEdad: null,
                 IdSexo: null,
-                IdPais: null,
                 Pc: null,
                 Pab: null,
                 Peso: null,
@@ -234,6 +239,21 @@ export default {
                 Hb: null,
                 IdTipoCondicionAlServicio: null,
                 IdTipoCondicionALEstab: null,
+
+                NumeroAfiliacion: null,
+                EstadoRegistro: null,
+                IdUps: null,
+                IdEstablecimiento: null,
+                FgDiag: null,
+                Componente: null,
+                FechaUltimaRegla: null,
+                IdCondicionGestante: null,
+                IdPais: null,
+                IdEstablecimientoPaciente: null,
+                IdFlag: null,
+                Cuenta:null,
+                Actividades: [],
+                Paciente: {},
                 PersonalAtiende: {
                     IdEmpleado: null,
                     Empleado: null,
@@ -243,6 +263,7 @@ export default {
                     IdPais: null,
                     IdTipoEmpleado: null,
                     IdCondicion: null,
+                    FechaNacimiento: null,
                 },
                 PersonalRegistra: {
                     IdEmpleado: null,
@@ -253,15 +274,10 @@ export default {
                     IdPais: null,
                     IdTipoEmpleado: null,
                     IdCondicion: null,
+                    FechaNacimiento: null,
                 },
                 
-                Numeroafiliacion: null,
-                FechaAtencion: null,
-                //EstadoRegistro: null,
-                IdUps: null,
                 Establecimiento: null,
-
-
 
             }),
 
@@ -275,7 +291,8 @@ export default {
                 tiposSexo: [],
                 paises: [],
                 condicionesTrabajo: [],
-                tiposEmpleado: []
+                tiposEmpleado: [],
+                hisEstados: [],
             },
             loadingMeta: false,
             loadedMeda: false,
@@ -291,15 +308,6 @@ export default {
         readonly() {
             return ['show', 'delete'].includes(this.action)
         },
-
-        /*_nroFormatoDisa() {
-            if(this.action!=='create'){
-                return `${this.form.FuaDisa}-${this.form.Lote}-${this.form.Correlativo}`
-            }else {
-                return 'AUTO'
-            }
-        },*/
-
 
         readonly() {
             return ['show', 'delete', 'preview'].includes(this.action)
@@ -346,7 +354,10 @@ export default {
         },
 
         async open({action, item, payload}){
-            //console.log('item::'+JSON.stringify(item));
+
+            if (this.$refs.HisCabecera) {
+                this.$refs.HisCabecera.clearBuscadorMedico();
+            } 
             
             this.form.clear()
             this.form.reset()
@@ -363,7 +374,7 @@ export default {
                 await this.getItem(item.Id)
             }
 
-            this.getCodigosPrestacionalesPorAtencion()
+            //this.getCodigosPrestacionalesPorAtencion()
         },
 
         close(){
@@ -430,10 +441,9 @@ export default {
 
         fillItem(data){
             data.FechaNacimiento = this.$moment(data.FechaNacimiento).format('YYYY-MM-DD')
-            data.FechaAtencion = this.$moment(data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
-            /*data.FechaParto = data.FechaParto? this.$moment(data.FechaParto).format('YYYY-MM-DD'): null
-            data.FechaCorteAdmin = data.FechaCorteAdmin? this.$moment(data.FechaCorteAdmin).format('YYYY-MM-DD'): null
-            data.FechaFallecimiento = data.FechaFallecimiento? this.$moment(data.FechaFallecimiento).format('YYYY-MM-DD'): null*/
+            data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DDTHH:mm')
+            data.PersonalAtiende.FechaNacimiento = this.$moment(data.PersonalAtiende.FechaNacimiento).format('YYYY-MM-DD')
+            data.PersonalRegistra.FechaNacimiento = this.$moment(data.PersonalRegistra.FechaNacimiento).format('YYYY-MM-DD')
             this.form.fill(data)
         },
 
@@ -443,17 +453,17 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdFua}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.Id}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'FUA Generado!')
+                    this.$toast('success', 'His Generado!')
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'FUA Actualizado!')
+                    this.$toast('success', 'His Actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'FUA Eliminado!')
+                    this.$toast('info', 'His Eliminado!')
                     this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
                 this.close()
@@ -472,7 +482,7 @@ export default {
         },
 
 
-        async getCodigosPrestacionalesPorAtencion() {
+        /*async getCodigosPrestacionalesPorAtencion() {
             try {
                 this.loadingCodigosPrestacionales = true
                 const params = {
@@ -487,12 +497,24 @@ export default {
             } finally {
                 this.loadingCodigosPrestacionales = false
             }
+        },*/
+
+        errorTab(validationErrors){
+            for (const [field, messages] of Object.entries(validationErrors)) {
+                if(field == 'IdRecetaV' || field == 'IdEmpleadoPrueba'){
+                    this.tab = 0
+                    return
+                }
+                if(field.substring(0,4) == 'Acti'){
+                    this.tab = 2
+                    return
+                }
+                if(field.substring(0,4) == 'Proc'){
+                    this.tab = 2
+                    return
+                }
+            }
         },
-
-
-        onPrint() {
-            window.open(`/sis/fuas/${this.form.IdFua}/pdf`, '_blank')
-        }
     }
 }
 </script>

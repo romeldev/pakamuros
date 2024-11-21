@@ -16,6 +16,7 @@ use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
@@ -49,10 +50,10 @@ class HisController extends Controller
     }
 
     public function store(Request $request)
-    {   
+    {   //dd($request->all());
         DB::beginTransaction();
         try {
-            $data = (new HisAtencion())->saveData($request);
+            $data = (new HisAtencion())->saveHis($request);
             DB::commit();
             //return new OtraActividadResource($data);
         } catch (\Exception $e) {
@@ -62,11 +63,12 @@ class HisController extends Controller
         
     }
 
-    public function update(Request $request ,HisAtencion $his)
-    {
+    public function update(HisRequest $request ,HisAtencion $his)
+    {   //dd($request->all());
         DB::beginTransaction();
         try {
-            $data = $his->saveData($request);
+            //dd($his);
+            $data = $his->saveHis($request);
             DB::commit();
             //return new OtraActividadResource($data);
         } catch (\Exception $e) {
@@ -278,5 +280,11 @@ class HisController extends Controller
                                     ->paginate($request->itemsPerPage ?? 10);
 
         return ActividadResource::collection($data);
+    }
+
+    public function send(HisAtencion $his){
+
+        dd($his);
+
     }
 }

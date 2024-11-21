@@ -25,6 +25,7 @@ export default {
     props:{
         error: { type: Boolean },
         errorMessages: { type: String },
+        medico: { type: Array, default: [] },
     },
 
     data() {
@@ -33,6 +34,13 @@ export default {
             medicoId: null,
 
             loading: false,
+        }
+    },
+
+    watch: {
+        medico(newData) {
+            this.medicos = newData;
+            this.medicoId =  this.medicos.length > 0 ? this.medicos[0].value : null
         }
     },
 
@@ -64,6 +72,11 @@ export default {
             this.$emit('selected',event)
             
         },
+
+        clear(){
+            this.medicos = []
+            this.medicoId = null
+        }
 
     }
 }

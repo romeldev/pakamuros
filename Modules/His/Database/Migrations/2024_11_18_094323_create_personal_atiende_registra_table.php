@@ -14,14 +14,14 @@ class CreatePersonalAtiendeRegistraTable extends Migration
             $table->unsignedInteger('IdEmpleadoAt');
             $table->unsignedInteger('IdTipoDocumentoAt');
             $table->string('NroDocumentoAt',12);
-            $table->string('IdPaisAt',3);
+            $table->unsignedInteger('IdPaisAt')->nullable();
             $table->unsignedInteger('IdTipoEmpleadoAt');
             $table->unsignedInteger('IdCondicionAt');
 
             $table->unsignedInteger('IdEmpleadoReg');
             $table->unsignedInteger('IdTipoDocumentoReg');
             $table->string('NroDocumentoReg',12);
-            $table->string('IdPaisReg',3);
+            $table->unsignedInteger('IdPaisReg')->nullable();
             $table->unsignedInteger('IdTipoEmpleadoReg');
             $table->unsignedInteger('IdCondicionReg');
 

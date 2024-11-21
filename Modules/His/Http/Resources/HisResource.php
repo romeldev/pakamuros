@@ -27,6 +27,7 @@ class HisResource extends JsonResource
             'UsuarioCrea'       => $this->UsuarioCrea->ApellidosNombres,
             'Cuenta'            => $this->Atencion->Cuenta->IdCuentaAtencion,
             'Servicio'          => $this->Servicio->Nombre,
+            'Estado'            => $this->Estado,
         ];
     }
 }

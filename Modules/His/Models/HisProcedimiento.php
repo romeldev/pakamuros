@@ -15,17 +15,18 @@ class HisProcedimiento extends ModelBase
     protected $fillable = [
         "IdHis",
         "Codigo",
-        "IdSubclasificacionDx",
+        //"IdSubclasificacionDx",
         "TipoDx",
         "Orden",
         "IdHisLab",
         "IdHisLab2",
-        "IdHisLab3"
+        "IdHisLab3",
+        "TipoItem",
     ];
 
     public $casts = [
         'IdHis'     => 'integer',
-        'IdSubclasificacionDx' => 'integer',
+        //'IdSubclasificacionDx' => 'integer',
         'Orden'     => 'integer',
         'IdHisLab'  => 'integer',
         'IdHisLab2' => 'integer',

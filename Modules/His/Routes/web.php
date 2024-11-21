@@ -30,6 +30,8 @@ Route::prefix('his')->group(function() {
 
     Route::prefix('buscar')->group(function() {
         Route::post('medico', 'BuscarController@buscarMedico');
+        Route::post('empleado', 'BuscarController@buscarEmpleado');
+        Route::get('actividad', 'BuscarController@buscarActividad');
     });
 
 });

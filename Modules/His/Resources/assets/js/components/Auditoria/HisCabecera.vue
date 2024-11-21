@@ -12,7 +12,7 @@
                         <v-col cols="12" md="6">
                             <v-text-field dense outlined
                                 label="Establecimiento"
-                                v-model="form?.Establecimiento.Nombre"
+                                v-model="form.Establecimiento"
                                 hide-details="auto"
                                 :error="form.errors.has('IpressRenaes')"
                                 :error-messages="form.errors.get('IpressRenaes')"
@@ -23,20 +23,20 @@
                             <v-text-field dense outlined
                                 type="datetime-local"
                                 label="Fecha Atencion"
-                                v-model="form.FechaAtencion"
+                                v-model="form.FechaIngreso"
                                 hide-details="auto"
-                                :error="form.errors.has('FechaAtencion')"
-                                :error-messages="form.errors.get('FechaAtencion')"
+                                :error="form.errors.has('FechaIngreso')"
+                                :error-messages="form.errors.get('FechaIngreso')"
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" md="3">
                             <v-text-field dense outlined
                                 label="Numero Afiliación"
-                                v-model="form.Numeroafiliacion"
+                                v-model="form.NumeroAfiliacion"
                                 hide-details="auto"
-                                :error="form.errors.has('Numeroafiliacion')"
-                                :error-messages="form.errors.get('Numeroafiliacion')"
+                                :error="form.errors.has('NumeroAfiliacion')"
+                                :error-messages="form.errors.get('NumeroAfiliacion')"
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
@@ -66,10 +66,10 @@
                             <v-select dense outlined
                                 label="Financiador"
                                 :items="meta.financiadores"
-                                v-model="form.IdFinanciador"
+                                v-model="form.IdFinanciamiento"
                                 hide-details="auto"
-                                :error="form.errors.has('IdFinanciador')"
-                                :error-messages="form.errors.get('IdFinanciador')"
+                                :error="form.errors.has('IdFinanciamiento')"
+                                :error-messages="form.errors.get('IdFinanciamiento')"
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
@@ -224,7 +224,7 @@
                         <v-col cols="12" md="9">
                             <v-text-field dense outlined
                                 label="Establecimiento"
-                                v-model="form?.Establecimiento.Nombre"
+                                v-model="form.Establecimiento"
                                 hide-details="auto"
                                 :error="form.errors.has('IpressRenaes')"
                                 :error-messages="form.errors.get('IpressRenaes')"
@@ -245,15 +245,7 @@
                 <v-card-text>
                     <v-row>
                         <v-col cols="12" sm="8">
-                            <BuscadorMedico @selected="selected" />
-                            <!--v-text-field dense outlined
-                                label="Apellidos y Nombres"
-                                v-model="form.PersonalAtiende.Empleado"
-                                hide-details="auto"
-                                :error="form.errors.has('PersonalAtiende.Empleado')"
-                                :error-messages="form.errors.get('PersonalAtiende.Empleado')"
-                                readonly
-                            ></v-text-field-->
+                            <BuscadorMedico @selected="selectedAtiende" ref="buscadorMedico" :medico="dataAtiende" />
                         </v-col>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
@@ -346,14 +338,7 @@
                 <v-card-text>
                     <v-row>
                         <v-col cols="12" sm="8">
-                            <v-text-field dense outlined
-                                label="Apellidos y Nombres"
-                                v-model="form.PersonalRegistra.Empleado"
-                                hide-details="auto"
-                                :error="form.errors.has('PersonalRegistra.Empleado')"
-                                :error-messages="form.errors.get('PersonalRegistra.Empleado')"
-                                readonly
-                            ></v-text-field>
+                            <BuscadorEmpleado ref="BuscadorEmpleado" @selected="selectedRegistra" :empleado="dataRegistra"/>
                         </v-col>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
@@ -444,6 +429,7 @@
 
 <script>
 
+import BuscadorEmpleado from '../Common/BuscadorEmpleado.vue';
 import BuscadorMedico from '../Common/BuscadorMedico.vue';
 import HisResponsable from './HisResponsable.vue'
 
@@ -456,7 +442,8 @@ export default {
 
     components: {
         HisResponsable,
-        BuscadorMedico
+        BuscadorMedico,
+        BuscadorEmpleado
     },
 
     data() {
@@ -471,6 +458,13 @@ export default {
 
     computed: {
 
+        dataAtiende(){
+            return [ {value: this.form.PersonalAtiende.IdEmpleado , text: this.form.PersonalAtiende.Empleado}]
+        },
+
+        dataRegistra(){
+            return [ {value: this.form.PersonalRegistra.IdEmpleado , text: this.form.PersonalRegistra.Empleado}]
+        }
     },
 
     methods: {
@@ -504,11 +498,33 @@ export default {
             this.form.DestinoRef = `${data.Codigo} - ${data.Nombre}`
         },
 
-        selected(data){
-            console.log(JSON.stringify(data))
+        selectedAtiende(data){
+            if (data) {
+                data.Empleado.FechaNacimiento = this.$moment(data.Empleado.FechaNacimiento).format('YYYY-MM-DD')
+                this.form.PersonalAtiende.fill(data.Empleado)
+            }
             
-            this.form.PersonalAtiende = data.Empleado
+        },
+
+        selectedRegistra(data){
+            if(data){
+                data.Empleado.FechaNacimiento = this.$moment(data.Empleado.FechaNacimiento).format('YYYY-MM-DD')
+                this.form.PersonalRegistra.fill(data.Empleado)
+            }
+            
+        },
+
+        clearBuscadorMedico(){
+            //this.$nextTick(() => {
+            if(this.$refs.BuscadorMedico){
+                this.$refs.BuscadorMedico.clear()
+                this.$refs.BuscadorEmpleado.clear()
+            }
+                
+            //})
+            
         }
+
 
     }
 }

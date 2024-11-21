@@ -10,7 +10,7 @@
                 <v-col cols="12" sm="3">
                     <v-text-field dense outlined
                         label="Peso"
-                        v-model="form.NumeroDocumento"
+                        v-model="form.Peso"
                         hide-details="auto"
                         :error="form.errors.has('Peso')"
                         :error-messages="form.errors.get('Peso')"
@@ -20,17 +20,17 @@
                 <v-col cols="12" sm="3">
                     <v-text-field dense outlined
                         label="Talla"
-                        v-model="form.NumeroDocumento"
+                        v-model="form.Talla"
                         hide-details="auto"
-                        :error="form.errors.has('Peso')"
-                        :error-messages="form.errors.get('Peso')"
+                        :error="form.errors.has('Talla')"
+                        :error-messages="form.errors.get('Talla')"
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="Hemoglobina"
-                        v-model="form.NumeroDocumento"
+                        v-model="form.Hb"
                         hide-details="auto"
                         :error="form.errors.has('Hb')"
                         :error-messages="form.errors.get('Hb')"
@@ -40,7 +40,7 @@
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="Perímetro Cefálico"
-                        v-model="form.NumeroDocumento"
+                        v-model="form.Pc"
                         hide-details="auto"
                         :error="form.errors.has('Pc')"
                         :error-messages="form.errors.get('Pc')"
@@ -50,7 +50,7 @@
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="Perímetro Abdominal"
-                        v-model="form.NumeroDocumento"
+                        v-model="form.Pab"
                         hide-details="auto"
                         :error="form.errors.has('Pab')"
                         :error-messages="form.errors.get('Pab')"

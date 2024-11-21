@@ -44,12 +44,13 @@ class Medico extends ModelSIGH
                 'Empleado'=>[
                     'IdEmpleado' => $item->Empleado->IdEmpleado,
                     'Empleado' => $item->Empleado->ApellidosNombres,
-                    'IdSexo' => $item->Empleado->Sexo,
+                    'IdSexo' => $item->Empleado->IdTipoSexo,
                     'NumeroDocumento' => $item->Empleado->NroDocumento,
                     'IdTipoDocumento' => $item->Empleado->idTipoDocumento,
                     'IdPais' => $item->Empleado->pais,
                     'IdTipoEmpleado' => $item->Empleado->IdTipoEmpleado,
                     'IdCondicion' => $item->Empleado->IdCondicionTrabajo,
+                    'FechaNacimiento' => $item->Empleado->FechaNacimiento,
                 ],           
             ];
         });
