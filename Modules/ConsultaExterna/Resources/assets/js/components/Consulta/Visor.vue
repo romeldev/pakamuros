@@ -46,7 +46,7 @@
                                 <v-tabs v-model="tabtres">
                                   <v-tab>SERVICIOS</v-tab>
                                   <v-tab>DIAGNOSTICOS </v-tab>
-                                  <v-tab>PROCEDIMIENTOS</v-tab>
+                                  <v-tab>ANTECEDENTES</v-tab>
                                 </v-tabs>
                                 <!-- Tabs Content -->
                                 <v-tabs-items v-model="tabtres">
@@ -80,33 +80,29 @@
                                   </v-tab-item>
                                   <v-tab-item>
                                     <v-card-text>
-                                        <!-- <v-col cols="12">  -->
-                                            <v-card-text>
+                                  
                                                 <table  v-for="(entry5, index) in apiAtencionData" :key="entry5.id" class="table table-sm" style="font-size: .78rem">
                                                     <thead>
                                                         <tr 
                                                             style="background-color: #f1f1f1">
-                                                            <th>CÓDIGO</th>
-                                                            <th>NOMBRE</th>
-                                                            <th>TIPO DX</th>
+                                                            <th style="width: 10%;">CÓDIGO</th>
+                                                            <th style="width: 60%;">NOMBRE</th>
+                                                            <th style="width: 30%;">TIPO DX</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr v-for="diagnostico in entry5.diagnosticos" :key="diagnostico.id" style="font-size: .83rem">
-                                                            <v-chip x-small class="success" oulined>{{diagnostico.ciex_codigo}}</v-chip>
-                                                             <!-- <td>{{diagnostico.ciex_codigo}}</td> -->
+                                                            <td> <v-chip x-small class="success" oulined>{{diagnostico.ciex_codigo}}</v-chip></td>
                                                             <td> {{ diagnostico.ciex_nombre }}</td>
                                                             <td> {{ diagnostico.tipo }}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
-                                            </v-card-text>
-                                        <!-- </v-col> -->
+                                    
                                     </v-card-text>
                                   </v-tab-item>
-                                  <v-tab-item>
+                                  <!-- <v-tab-item>
                                     <v-card-text>
-                                        <!-- <v-col cols="12" >  -->
                                             <table class="table table-sm" style="font-size: .68rem">
                                                 <tbody>
                                                     <tr v-for="(entry, index) in apiAtencionData" :key="entry.id"
@@ -123,9 +119,8 @@
                                                     </tr>
                                                 </tbody>
                                             </table>
-                                        <!-- </v-col> -->
                                     </v-card-text>
-                                  </v-tab-item>
+                                  </v-tab-item> -->
                                  
                                 </v-tabs-items>
                               </v-card>
@@ -268,7 +263,7 @@
                                         <!-- Tabs Content -->
                                         <v-tabs-items v-model="tabdos">
                                           <v-tab-item>
-                                            <v-card-text>
+                                            <!-- <v-card-text>
                                            
                                                   <table  v-for="(entry, index) in apiAtencionData" :key="entry.id" class="table table-sm" style="font-size: .78rem">
                                                     <thead>
@@ -291,13 +286,45 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
-                                            </v-card-text>
+                                            </v-card-text> -->
+                                            <v-card-text>
+                                                <!-- <template  > -->
+                                                  <table  v-for="(entry, index) in apiAtencionData" :key="entry.id"  v-if="entry.solicitudes && entry.solicitudes.length > 0"
+                                                    class="table table-sm" 
+                                                    style="font-size: .78rem">
+                                                    <thead>
+                                                      <tr style="background-color: #f1f1f1">
+                                                        <th>CÓDIGO</th>
+                                                        <th>NOMBRE</th>
+                                                        <th>TIPO</th>
+                                                      </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                      <tr 
+                                                        v-for="solicitud in entry.solicitudes" :key="solicitud.id" 
+                                                        style="font-size: .83rem">
+                                                        <td>{{ solicitud.cpms_codigo }}</td>
+                                                        <td>{{ solicitud.cpms_nombre }}</td>
+                                                        <td>{{ solicitud.tipo }}</td>
+                                                      </tr>
+                                                    </tbody>
+                                                  </table>
+                                                <!-- </template> -->
+                                              </v-card-text>
                                           </v-tab-item>
+                                          
                                           <v-tab-item>
                                             <v-card-text>
-                                                <table  v-for="(entry1, index) in apiAtencionData" :key="entry1.id" class="table table-sm" style="font-size: .78rem">
+                                                <table  v-for="(entry1, index) in apiAtencionData" :key="entry1.id"   v-if="entry1.solicitudes && entry1.solicitudes.length > 0"
+                                                class="table table-sm" style="font-size: .78rem">
                                                     <thead>
-                                                      
+                                                        <!-- <tr v-for="solicitud in entry1.solicitudes" :key="solicitud.id">
+                                                            <td colspan="7" class="text-center"
+                                                                style="border: none;">
+                                                                <em>{{solicitud.nombre_puntocarga}}</em>
+                                                            </td>
+                                                        </tr> -->
+                                                  
                                                         <tr 
                                                             style="background-color: #f1f1f1">
                                                             <th>CÓDIGO</th>
@@ -321,7 +348,8 @@
                                           <v-tab-item>
                                             <v-card-text>
                                             
-                                                  <table  v-for="(entry2, index) in apiAtencionData" :key="entry2.id" class="table table-sm" style="font-size: .78rem">
+                                                  <table  v-for="(entry2, index) in apiAtencionData" :key="entry2.id"  v-if="entry2.procedimientos && entry2.procedimientos.length > 0"
+                                                  class="table table-sm" style="font-size: .78rem">
                                                     <thead>
                                                       
                                                         <tr 
@@ -346,7 +374,7 @@
                                           </v-tab-item>
                                           <v-tab-item>
                                             <v-card-text>
-                                              Contenido de OTROS
+                                              
                                             </v-card-text>
                                           </v-tab-item>
                                         </v-tabs-items>
@@ -775,4 +803,5 @@ export default {
     white-space: nowrap;
     text-align-last: left;
 }
+
 </style>

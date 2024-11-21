@@ -192,7 +192,6 @@ class AuthController extends Controller
                 // $cpmsCodigo = $item['cpms_codigo'];
                 // Se obtiene el código `cpms_codigo` del primer elemento en 'solicitudes'
                 $cpmsCodigo = null;
-
                 if (isset($item['solicitudes']) && is_array($item['solicitudes'])) {
                     // Obtiene el primer valor de 'cpms_codigo' dentro de 'solicitudes'
                     $firstSolicitud = reset($item['solicitudes']);
@@ -240,6 +239,35 @@ class AuthController extends Controller
                 } else {
                     $item['solicitudes'] = []; // Asegura que 'solicitudes' sea un array
                 }
+                //punto carga
+                if (isset($item['solicitudes']) && is_array($item['solicitudes'])) {
+                    // Itera sobre cada solicitud en el array
+                    $item['solicitudes'] = array_map(function ($solicitud) {
+                        $cpmsCodigo = $solicitud['cpms_codigo'] ?? null;
+            
+                        // Si `cpms_codigo` está definido, realiza la consulta
+                        if ($cpmsCodigo) {
+                            $pcQuery = DB::connection('sqlsrv_sigh')->table('RecetaCabecera as rc')
+                            ->join('FactPuntosCarga as fc', 'fc.IdPuntoCarga', '=', 'rc.IdPuntoCarga')
+                                ->where('rc.idReceta', $cpmsCodigo)
+                                ->select('fc.Descripcion')
+                                ->first();
+            
+                            if ($pcQuery) {
+                                $solicitud['nombre_puntocarga'] = $pcQuery->Descripcion;
+                            } else {
+                                $solicitud['nombre_puntocarga'] = 'No disponible'; // Si no se encuentra el dato
+                            }
+                        } else {
+                            $solicitud['nombre_puntocarga'] = 'No disponible'; // Si 'cpms_codigo' no está presente
+                        }
+            
+                        return $solicitud;
+                    }, $item['solicitudes']); // Aplica la transformación a cada solicitud
+                } else {
+                    $item['solicitudes'] = []; // Asegura que 'solicitudes' sea un array
+                }
+                
                 
 
                 if ($query) {

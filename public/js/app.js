@@ -262317,7 +262317,7 @@ var render = function render() {
       },
       expression: "tabtres"
     }
-  }, [_c("v-tab", [_vm._v("SERVICIOS")]), _vm._v(" "), _c("v-tab", [_vm._v("DIAGNOSTICOS ")]), _vm._v(" "), _c("v-tab", [_vm._v("PROCEDIMIENTOS")])], 1), _vm._v(" "), _c("v-tabs-items", {
+  }, [_c("v-tab", [_vm._v("SERVICIOS")]), _vm._v(" "), _c("v-tab", [_vm._v("DIAGNOSTICOS ")]), _vm._v(" "), _c("v-tab", [_vm._v("ANTECEDENTES")])], 1), _vm._v(" "), _c("v-tabs-items", {
     model: {
       value: _vm.tabtres,
       callback: function callback($$v) {
@@ -262345,7 +262345,7 @@ var render = function render() {
     }, [_vm._v("\n                                                                " + _vm._s(entry.fecha_hora) + "\n                                                            ")]), _vm._v(" "), _c("v-list-item-subtitle")], 1)], 1);
   }), 1), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
-  })]], 2)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry5, index) {
+  })]], 2)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry5, index) {
     return _c("table", {
       key: entry5.id,
       staticClass: "table table-sm",
@@ -262356,42 +262356,33 @@ var render = function render() {
       staticStyle: {
         "background-color": "#f1f1f1"
       }
-    }, [_c("th", [_vm._v("CÓDIGO")]), _vm._v(" "), _c("th", [_vm._v("NOMBRE")]), _vm._v(" "), _c("th", [_vm._v("TIPO DX")])])]), _vm._v(" "), _c("tbody", _vm._l(entry5.diagnosticos, function (diagnostico) {
+    }, [_c("th", {
+      staticStyle: {
+        width: "10%"
+      }
+    }, [_vm._v("CÓDIGO")]), _vm._v(" "), _c("th", {
+      staticStyle: {
+        width: "60%"
+      }
+    }, [_vm._v("NOMBRE")]), _vm._v(" "), _c("th", {
+      staticStyle: {
+        width: "30%"
+      }
+    }, [_vm._v("TIPO DX")])])]), _vm._v(" "), _c("tbody", _vm._l(entry5.diagnosticos, function (diagnostico) {
       return _c("tr", {
         key: diagnostico.id,
         staticStyle: {
           "font-size": ".83rem"
         }
-      }, [_c("v-chip", {
+      }, [_c("td", [_c("v-chip", {
         staticClass: "success",
         attrs: {
           "x-small": "",
           oulined: ""
         }
-      }, [_vm._v(_vm._s(diagnostico.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.ciex_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.tipo))])], 1);
+      }, [_vm._v(_vm._s(diagnostico.ciex_codigo))])], 1), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.ciex_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(diagnostico.tipo))])]);
     }), 0)]);
-  }), 0)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("table", {
-    staticClass: "table table-sm",
-    staticStyle: {
-      "font-size": ".68rem"
-    }
-  }, [_c("tbody", _vm._l(_vm.apiAtencionData, function (entry, index) {
-    return _c("tr", {
-      key: entry.id,
-      staticClass: "custom-list-item"
-    }, [_c("td", [_c("div", {
-      staticClass: "d-flex align-center"
-    }, [_c("v-icon", {
-      staticClass: "mr-1",
-      attrs: {
-        small: ""
-      }
-    }, [_vm._v("mdi-circle")]), _vm._v(" "), _vm._l(entry.procedimientos, function (procedimiento) {
-      return _c("td", {
-        key: procedimiento.id
-      }, [_vm._v("\n                                                        " + _vm._s(procedimiento.cpms_nombre) + "\n                                                    ")]);
-    })], 2)])]);
-  }), 0)])])], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+  }), 0)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -262418,7 +262409,7 @@ var render = function render() {
       expression: "tabdos"
     }
   }, [_c("v-tab-item", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry, index) {
-    return _c("table", {
+    return entry.solicitudes && entry.solicitudes.length > 0 ? _c("table", {
       key: entry.id,
       staticClass: "table table-sm",
       staticStyle: {
@@ -262434,10 +262425,10 @@ var render = function render() {
         staticStyle: {
           "font-size": ".83rem"
         }
-      }, [_c("td", [_vm._v(" " + _vm._s(solicitud.cpms_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.cpms_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.tipo))])]);
-    }), 0)]);
+      }, [_c("td", [_vm._v(_vm._s(solicitud.cpms_codigo))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(solicitud.cpms_nombre))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(solicitud.tipo))])]);
+    }), 0)]) : _vm._e();
   }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry1, index) {
-    return _c("table", {
+    return entry1.solicitudes && entry1.solicitudes.length > 0 ? _c("table", {
       key: entry1.id,
       staticClass: "table table-sm",
       staticStyle: {
@@ -262454,9 +262445,9 @@ var render = function render() {
           "font-size": ".83rem"
         }
       }, [_c("td", [_vm._v(" " + _vm._s(solicitud.cpms_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.nombre_fact))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(solicitud.cantidad_solicitada))])]);
-    }), 0)]);
+    }), 0)]) : _vm._e();
   }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", _vm._l(_vm.apiAtencionData, function (entry2, index) {
-    return _c("table", {
+    return entry2.procedimientos && entry2.procedimientos.length > 0 ? _c("table", {
       key: entry2.id,
       staticClass: "table table-sm",
       staticStyle: {
@@ -262473,8 +262464,8 @@ var render = function render() {
           "font-size": ".83rem"
         }
       }, [_c("td", [_vm._v(" " + _vm._s(procedimiento.cpms_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(procedimiento.cpms_nombre))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(procedimiento.ciex_codigo))]), _vm._v(" "), _c("td", [_vm._v(" " + _vm._s(procedimiento.resultado))])]);
-    }), 0)]);
-  }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_vm._v("\n                                          Contenido de OTROS\n                                        ")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
+    }), 0)]) : _vm._e();
+  }), 0)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text")], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", {
     staticClass: "pl-0"
   }, [_c("v-timeline", {
     attrs: {
@@ -407314,7 +407305,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n[data-v-29a0c4d6] .v-tabs-bar {\r\n    border-radius: inherit !important;\r\n    height: 70px !important;\n}\n.v-tab[data-v-29a0c4d6] {\r\n    white-space: pre-line;\r\n    /* Permite el uso de <br> */\r\n    line-height: 1.4;\r\n    /* Ajusta la altura de línea para que el texto sea más espaciado si es necesario */\n}\n.v-btn:not(.v-btn--round).v-size--default[data-v-29a0c4d6] {\r\n    height: 36px;\r\n    min-width: 64px;\r\n    padding: 0 16px;\r\n    left: 350px !important;\n}\n.no-wrap[data-v-29a0c4d6] {\r\n    white-space: nowrap;\r\n    -moz-text-align-last: left;\r\n         text-align-last: left;\n}\r\n", ""]);
+exports.push([module.i, "\n[data-v-29a0c4d6] .v-tabs-bar {\r\n    border-radius: inherit !important;\r\n    height: 70px !important;\n}\n.v-tab[data-v-29a0c4d6] {\r\n    white-space: pre-line;\r\n    /* Permite el uso de <br> */\r\n    line-height: 1.4;\r\n    /* Ajusta la altura de línea para que el texto sea más espaciado si es necesario */\n}\n.v-btn:not(.v-btn--round).v-size--default[data-v-29a0c4d6] {\r\n    height: 36px;\r\n    min-width: 64px;\r\n    padding: 0 16px;\r\n    left: 350px !important;\n}\n.no-wrap[data-v-29a0c4d6] {\r\n    white-space: nowrap;\r\n    -moz-text-align-last: left;\r\n         text-align-last: left;\n}\r\n\r\n", ""]);
 
 // exports
 
