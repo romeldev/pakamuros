@@ -377397,12 +377397,16 @@ var render = function render() {
     }
   }, [_c("v-card", [_c("v-btn", {
     staticClass: "btn-close",
+    staticStyle: {
+      height: "24px",
+      width: "24px"
+    },
     attrs: {
       elevation: "0",
-      small: "",
       color: "error",
       title: "Cerrar",
       fab: "",
+      dark: "",
       right: "",
       top: "",
       absolute: ""
@@ -377414,7 +377418,7 @@ var render = function render() {
     }
   }, [_c("v-icon", {
     attrs: {
-      color: "white"
+      small: ""
     }
   }, [_vm._v("mdi-close")])], 1), _vm._v(" "), _c("PDFViewer", {
     attrs: {
@@ -419217,7 +419221,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\r\n/* .btn-container{\r\n    display: flex;\r\n    flex-direction: row-reverse;\r\n} */\n.btn-close[data-v-516420e1] {\r\n    /* position: fixed; */\r\n    z-index: 10000;\r\n    top: 0px !important;\r\n    right: 0px !important;\n}\r\n", ""]);
+exports.push([module.i, "\n/* .btn-container{\n    display: flex;\n    flex-direction: row-reverse;\n} */\n.btn-close[data-v-516420e1] {\n    /* position: fixed; */\n    z-index: 10000;\n    top: 4px !important;\n    right: 4px !important;\n}\n", ""]);
 
 // exports
 

@@ -89,6 +89,7 @@ use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
+use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Farmacia\Almacen;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
@@ -117,6 +118,7 @@ use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RptIndicador;
+use Modules\Common\Models\TiposDocHIS;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\His\Models\HisDiagnostico;
 use Modules\Refcon\Models\CondicionPacienteCon;
@@ -154,8 +156,8 @@ class CommonController extends Controller
     private function getMetaTipoDocumentoForm(Request $request)
     {
         // Obtener y formatear los tipos de comprobante, ordenados por descripción            Falta tabla
-        $data['CodHIS'] = HisDiagnostico::displaySelect();
-        $data['CodSIS'] = CondicionPacienteCon::displaySelect();
+        $data['CodHIS'] = TiposDocHIS::displaySelect();
+        $data['CodSIS'] = TiposDocHIS::displaySelect();
         $data['CodRef'] = ModelsTipoDocumento::displaySelect();
 
         // Devolver los datos en formato JSON
