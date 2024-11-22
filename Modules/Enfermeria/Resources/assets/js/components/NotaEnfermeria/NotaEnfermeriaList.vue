@@ -155,6 +155,7 @@ export default {
         },
         reabrirItem(item) {
             item.Estado = 'Abierto';
+         
             // Actualizar el contador de estados
             this.controlestadoabierto++;
             this.controlestadocerrado--;
@@ -163,7 +164,11 @@ export default {
             if (this.controlestadocerrado === 0) {
                 this.mostrarBotonCrear = false;
             }
+            // Emitir un evento con el item actualizado
+            this.$emit('itemReabierto', item);
+            console.log('Evento recibido:', item);
         },
+     
         formatFecha(fecha) {
             if (!fecha) {
                 return ''; // Retorna una cadena vacía si la fecha es null o undefined

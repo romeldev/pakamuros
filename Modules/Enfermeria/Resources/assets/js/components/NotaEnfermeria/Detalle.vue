@@ -394,11 +394,12 @@ export default {
                 IdNotaDiagnostico: null,
                 IdNotaPlan: null,
                 IdNota: null,
-              //  FechaRegistroInter: this.getTodayDate(),
-                FechaRegistroInter: this.$moment().format('YYYY-MM-DD'),
-                // FechaRegistroEvol: this.getTodayDate(),
-                FechaRegistroEvol: this.$moment().format('YYYY-MM-DD'),
-                HoraApertura: this.obtenghoraactual(),
+               FechaRegistroInter: this.getTodayDate(),
+                // FechaRegistroInter: this.$moment().format('YYYY-MM-DD'),
+                FechaRegistroEvol: this.getTodayDate(),
+                // FechaRegistroEvol: this.$moment().format('YYYY-MM-DD'),
+                // HoraApertura: this.obtenghoraactual(),
+                HoraApertura: null,
                 
                 horaintervencion: this.obtenghoraactual(),
                 horaevaluacion: this.obtenghoraactual(),
@@ -458,10 +459,18 @@ export default {
     },
 
     methods: {
+        
         getTodayDate() {
             const today = new Date();
-            return new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear();
+            return `${year}-${month}-${day}`;
         },
+        // getTodayDate() {
+        //     const today = new Date();
+        //     return new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        // },
         formatDate(date) {
             return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
         },
@@ -622,22 +631,23 @@ export default {
         },
 
         validarhora() {
-            let fechaApertura = moment(`${this.form.FechaApertura} ${this.form.horaapertura}`, "YYYY-MM-DD HH:mm");
+            let fechaApertura = moment(`${this.form.FechaApertura} ${this.form.HoraApertura}`, "YYYY-MM-DD HH:mm");
             let fechaIngreso = moment(`${this.form.FechaRegistroInter} ${this.form.horaintervencion}`, "YYYY-MM-DD HH:mm");
             let fechaActual = moment(); // Obtiene la fecha y hora actual del sistema
+             // Imprime las fechas y horas en consola
+             console.log("Hora de Apertura:", this.form.HoraApertura);
+            console.log("Fecha de Apertura:", fechaApertura.format("YYYY-MM-DD HH:mm:ss"));
+            console.log("Fecha de Apertura:", fechaApertura.format("YYYY-MM-DD HH:mm:ss"));
+            console.log("Fecha de Ingreso:", fechaIngreso.format("YYYY-MM-DD HH:mm:ss"));
+            console.log("Fecha Actual:", fechaActual.format("YYYY-MM-DD HH:mm:ss"));
 
             if (!fechaApertura.isValid() || !fechaIngreso.isValid()) {
                 this.$toast('error', 'Por favor seleccione las fechas y horas correctamente.');
                 this.form.horaintervencion = '';
                 return;
             }
-            // if (!fechaIngreso.isAfter(fechaApertura)) {
-            //     this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
-            //     this.form.horaintervencion = '';
-            //     return;
-            // }
                  if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
-                this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
+                this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de aperturaaa.');
                 this.form.horaintervencion = '';
                 return;
             }
@@ -1286,6 +1296,7 @@ export default {
 
             console.log('editoooooo==>', item)
             this.form.FechaApertura = item.FechaApertura
+            this.form.HoraApertura = item.HoraApertura
             this.form.DatosSubjetivos = item.DatosSubjetivos;
             this.form.DatosObjetivos = item.DatosObjetivos;
             this.form.IdNota = item.IdNota;

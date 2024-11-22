@@ -135159,11 +135159,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdNotaDiagnostico: null,
         IdNotaPlan: null,
         IdNota: null,
-        //  FechaRegistroInter: this.getTodayDate(),
-        FechaRegistroInter: this.$moment().format('YYYY-MM-DD'),
-        // FechaRegistroEvol: this.getTodayDate(),
-        FechaRegistroEvol: this.$moment().format('YYYY-MM-DD'),
-        HoraApertura: this.obtenghoraactual(),
+        FechaRegistroInter: this.getTodayDate(),
+        // FechaRegistroInter: this.$moment().format('YYYY-MM-DD'),
+        FechaRegistroEvol: this.getTodayDate(),
+        // FechaRegistroEvol: this.$moment().format('YYYY-MM-DD'),
+        // HoraApertura: this.obtenghoraactual(),
+        HoraApertura: null,
         horaintervencion: this.obtenghoraactual(),
         horaevaluacion: this.obtenghoraactual()
 
@@ -135222,8 +135223,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: {
     getTodayDate: function getTodayDate() {
       var today = new Date();
-      return new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      var day = String(today.getDate()).padStart(2, '0');
+      var month = String(today.getMonth() + 1).padStart(2, '0');
+      var year = today.getFullYear();
+      return "".concat(year, "-").concat(month, "-").concat(day);
     },
+    // getTodayDate() {
+    //     const today = new Date();
+    //     return new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    // },
     formatDate: function formatDate(date) {
       return "".concat(date.getFullYear(), "-").concat(String(date.getMonth() + 1).padStart(2, '0'), "-").concat(String(date.getDate()).padStart(2, '0'));
     },
@@ -135376,22 +135384,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     validarhora: function validarhora() {
-      var fechaApertura = moment__WEBPACK_IMPORTED_MODULE_1___default()("".concat(this.form.FechaApertura, " ").concat(this.form.horaapertura), "YYYY-MM-DD HH:mm");
+      var fechaApertura = moment__WEBPACK_IMPORTED_MODULE_1___default()("".concat(this.form.FechaApertura, " ").concat(this.form.HoraApertura), "YYYY-MM-DD HH:mm");
       var fechaIngreso = moment__WEBPACK_IMPORTED_MODULE_1___default()("".concat(this.form.FechaRegistroInter, " ").concat(this.form.horaintervencion), "YYYY-MM-DD HH:mm");
       var fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()(); // Obtiene la fecha y hora actual del sistema
-
+      // Imprime las fechas y horas en consola
+      console.log("Hora de Apertura:", this.form.HoraApertura);
+      console.log("Fecha de Apertura:", fechaApertura.format("YYYY-MM-DD HH:mm:ss"));
+      console.log("Fecha de Apertura:", fechaApertura.format("YYYY-MM-DD HH:mm:ss"));
+      console.log("Fecha de Ingreso:", fechaIngreso.format("YYYY-MM-DD HH:mm:ss"));
+      console.log("Fecha Actual:", fechaActual.format("YYYY-MM-DD HH:mm:ss"));
       if (!fechaApertura.isValid() || !fechaIngreso.isValid()) {
         this.$toast('error', 'Por favor seleccione las fechas y horas correctamente.');
         this.form.horaintervencion = '';
         return;
       }
-      // if (!fechaIngreso.isAfter(fechaApertura)) {
-      //     this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
-      //     this.form.horaintervencion = '';
-      //     return;
-      // }
       if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
-        this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
+        this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de aperturaaa.');
         this.form.horaintervencion = '';
         return;
       }
@@ -136344,6 +136352,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               }
               console.log('editoooooo==>', item);
               _this16.form.FechaApertura = item.FechaApertura;
+              _this16.form.HoraApertura = item.HoraApertura;
               _this16.form.DatosSubjetivos = item.DatosSubjetivos;
               _this16.form.DatosObjetivos = item.DatosObjetivos;
               _this16.form.IdNota = item.IdNota;
@@ -136405,7 +136414,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this16.validofechaaperturaevolucion();
               _this16.sortIntervenciones();
               _this16.sortEvoluciones();
-            case 29:
+            case 30:
             case "end":
               return _context16.stop();
           }
@@ -136619,7 +136628,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       contenido: '',
       today: this.getTodayDate(),
       // current: this.getCurrentTime(), // Variable para almacenar la hora actual
-
       form: new Form({
         FechaApertura: this.getTodayDate(),
         FechaCierre: this.getTodayDate(),
@@ -136667,10 +136675,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return this.loadingMeta || this.loading;
     }
   }),
-  //     mounted() {
-  //     console.log('Componente montado. Obteniendo hora actual...');
-  //     this.currentTime = this.getCurrentTime();
-  // },
   mounted: function mounted() {
     // Llama al método cuando el componente se monte
     var id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
@@ -136684,13 +136688,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var year = today.getFullYear();
       return "".concat(year, "-").concat(month, "-").concat(day);
     },
-    //     getCurrentTime() {
-    //     const now = new Date();
-    //     const hours = String(now.getHours()).padStart(2, '0');
-    //     const minutes = String(now.getMinutes()).padStart(2, '0');
-    //     const seconds = String(now.getSeconds()).padStart(2, '0');
-    //     return `${hours}:${minutes}:${seconds}`;
-    // },
     getData: function getData() {
       this.$refs.dataTable.getRecords();
     },
@@ -136728,21 +136725,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this.form.reset();
               _this.dialog = true;
               _this.action = action;
-              //  this.ingreso = ingreso
               _this.contenido = mensaje;
+              horaActual = _this.obtenghoraactual(); // Obtiene la hora actual
               if (action === 'create') {
-                _this.form.HoraApertura = _this.obtenghoraactual();
-                _this.form.HoraCierre = _this.obtenghoraactual();
-              } else if (action === 'cerrarnota') {
-                horaActual = _this.obtenghoraactual();
                 _this.form.HoraApertura = horaActual;
                 _this.form.HoraCierre = horaActual;
-
-                // this.HoraCierre = item.HoraCierre
+              } else if (action === 'cerrarnota') {
+                _this.form.HoraApertura = horaActual;
+                _this.form.HoraCierre = horaActual;
               }
-              _context.next = 9;
+              _context.next = 10;
               return _this.getMeta();
-            case 9:
+            case 10:
               if (action === 'create') {
                 _this.idnota = item.IdNota;
                 _this.form.IdAtencion = item.IdAtencion;
@@ -136750,13 +136744,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this.FechaApertura = item.FechaApertura;
                 // this.HoraApertura = item.HoraApertura
                 _this.title = 'APERTURA - NOTA DE ENFERMERIA';
-              }
-              // if(!this.loadedMeta) await this.getMeta()
-              else if (action === 'cerrarnota') {
+              } else if (action === 'cerrarnota') {
                 _this.title = 'CIERRE - NOTA DE ENFERMERIA';
                 _this.idnota = item.IdNota;
                 _this.FechaApertura = item.FechaCierre;
-                // this.HoraCierre = item.HoraCierre
+                // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
+                // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
               } else {
                 //action eliminar
                 _this.idnota = item.IdNota;
@@ -136767,7 +136760,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
                 }
               }
-            case 10:
+            case 11:
             case "end":
               return _context.stop();
           }
@@ -136810,7 +136803,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     onSubmit: function onSubmit() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var method, url, idAtencion, response, fechaFormulario, fechaUltima, fechaActual, _yield$_this3$form$su, data, _response;
+        var method, url, idAtencion, response, fechaFormulario, fechaUltima, fechaActual, _yield$_this3$form$su, data, _fechaFormulario, fechaCierre, _fechaActual, _response;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
@@ -136856,11 +136849,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');
               return _context3.abrupt("return");
             case 25:
-              _context3.next = 63;
+              _context3.next = 75;
               break;
             case 27:
               if (!(_this3.action == 'cerrarnota')) {
-                _context3.next = 50;
+                _context3.next = 62;
                 break;
               }
               console.log('-===->', _this3.form);
@@ -136873,16 +136866,40 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
               return _context3.abrupt("return");
             case 32:
+              // Convertir la fecha de apertura y cierre a objetos moment
+              // Convertir la fecha de apertura y cierre a objetos moment
+              _fechaFormulario = moment__WEBPACK_IMPORTED_MODULE_1___default()(_this3.form.FechaApertura + ' ' + _this3.form.HoraCierre);
+              fechaCierre = moment__WEBPACK_IMPORTED_MODULE_1___default()(_this3.form.FechaApertura + ' ' + _this3.form.HoraCierre); // Asegúrate de que este campo esté presente
+              _fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()(); // Captura la fecha y hora actual
+              console.log("Fecha de apertura:", _fechaFormulario.format('YYYY-MM-DD HH:mm:ss'));
+              console.log("Fecha de apertura:", fechaCierre.format('YYYY-MM-DD HH:mm:ss'));
+              console.log("Fecha y hora actual:", _fechaActual.format('YYYY-MM-DD HH:mm:ss'));
+
+              // Validación: Asegurarse de que la fecha de cierre sea posterior a la fecha de apertura
+              if (fechaCierre.isAfter(fechaApertura)) {
+                _context3.next = 41;
+                break;
+              }
+              _this3.$toast('error', 'La fecha de cierre debe ser posterior a la fecha de apertura.');
+              return _context3.abrupt("return");
+            case 41:
+              if (!fechaCierre.isAfter(_fechaActual)) {
+                _context3.next = 44;
+                break;
+              }
+              _this3.$toast('error', 'La fecha de cierre no puede ser posterior a la fecha y hora actual.');
+              return _context3.abrupt("return");
+            case 44:
               _this3.saving = true;
-              _context3.prev = 33;
-              _context3.next = 36;
+              _context3.prev = 45;
+              _context3.next = 48;
               return axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
                 idnota: _this3.idnota,
                 FechaApertura: _this3.form.FechaApertura,
                 HoraApertura: _this3.form.HoraApertura,
                 IdMedico: _this3.form.IdMedico
               });
-            case 36:
+            case 48:
               _response = _context3.sent;
               // Mostrar mensaje de éxito y emitir evento si la solicitud es exitosa
               _this3.$toast('success', _response.data.message);
@@ -136892,26 +136909,26 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 index: _this3.index
               });
               _this3.close();
-              _context3.next = 45;
+              _context3.next = 57;
               break;
-            case 42:
-              _context3.prev = 42;
-              _context3.t0 = _context3["catch"](33);
+            case 54:
+              _context3.prev = 54;
+              _context3.t0 = _context3["catch"](45);
               _this3.$toast('error', _context3.t0.message);
-            case 45:
-              _context3.prev = 45;
+            case 57:
+              _context3.prev = 57;
               _this3.saving = false;
-              return _context3.finish(45);
-            case 48:
-              _context3.next = 63;
+              return _context3.finish(57);
+            case 60:
+              _context3.next = 75;
               break;
-            case 50:
+            case 62:
               if (!(_this3.action == 'delete')) {
-                _context3.next = 63;
+                _context3.next = 75;
                 break;
               }
-              _context3.prev = 51;
-              _context3.next = 54;
+              _context3.prev = 63;
+              _context3.next = 66;
               return axios.get("/enfermeria/notas-enfermeria/eliminar-nota/".concat(_this3.idnota)).then(function (response) {
                 _this3.$toast('success', response.data.message);
                 _this3.$emit('submited', {
@@ -136920,55 +136937,41 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   index: _this3.index
                 });
               });
-            case 54:
+            case 66:
               _this3.close();
-              _context3.next = 60;
+              _context3.next = 72;
               break;
-            case 57:
-              _context3.prev = 57;
-              _context3.t1 = _context3["catch"](51);
+            case 69:
+              _context3.prev = 69;
+              _context3.t1 = _context3["catch"](63);
               _this3.$toast('error', _context3.t1.message);
-            case 60:
-              _context3.prev = 60;
+            case 72:
+              _context3.prev = 72;
               _this3.saving = false;
-              return _context3.finish(60);
-            case 63:
-              _context3.next = 68;
+              return _context3.finish(72);
+            case 75:
+              _context3.next = 80;
               break;
-            case 65:
-              _context3.prev = 65;
+            case 77:
+              _context3.prev = 77;
               _context3.t2 = _context3["catch"](0);
               _this3.$toast('error', _context3.t2.message);
-            case 68:
-              _context3.prev = 68;
+            case 80:
+              _context3.prev = 80;
               _this3.saving = false;
-              return _context3.finish(68);
-            case 71:
+              return _context3.finish(80);
+            case 83:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 65, 68, 71], [33, 42, 45, 48], [51, 57, 60, 63]]);
+        }, _callee3, null, [[0, 77, 80, 83], [45, 54, 57, 60], [63, 69, 72, 75]]);
       }))();
     },
-    // validofecha() {
-    //     let fechaval = this.form.FechaApertura; //obtengo lo que escribo de la fecha
-    //     if (fechaval != this.getTodayDate()) { //valido que no se ingrese la fecha diferente a la del sistema
-    //         this.form.FechaApertura = this.getTodayDate();
-    //     };
-    // },
     validofechaApertura: function validofechaApertura() {
       // Usar Moment.js para manejar fechas
       if (this.form.HoraApertura !== "") {
         this.form.HoraApertura = '';
       }
-
-      // Validar que las fechas no sean nulas o indefinidas
-      // if (!this.form.FechaCierre || !this.form.FechaApertura) {
-      //     console.error("Las fechas de cierre o apertura no están definidas.");
-      //     this.$toast('error', 'Las fechas de cierre y apertura deben estar definidas.');
-      //     return;
-      // }
-
       var fechaCierre = moment__WEBPACK_IMPORTED_MODULE_1___default()(this.form.FechaCierre, "YYYY-MM-DD");
       var fechaApertura = moment__WEBPACK_IMPORTED_MODULE_1___default()(this.form.FechaApertura, "YYYY-MM-DD");
       var fechaSistema = moment__WEBPACK_IMPORTED_MODULE_1___default()().startOf('day'); // Compara solo la fecha sin la hora
@@ -137217,6 +137220,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     },
     reabrirItem: function reabrirItem(item) {
       item.Estado = 'Abierto';
+
       // Actualizar el contador de estados
       this.controlestadoabierto++;
       this.controlestadocerrado--;
@@ -137225,6 +137229,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       if (this.controlestadocerrado === 0) {
         this.mostrarBotonCrear = false;
       }
+      // Emitir un evento con el item actualizado
+      this.$emit('itemReabierto', item);
+      console.log('Evento recibido:', item);
     },
     formatFecha: function formatFecha(fecha) {
       if (!fecha) {
