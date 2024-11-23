@@ -149,6 +149,24 @@ export default {
         this.obtengonombrepaciente(id);
     },
     methods: {
+        clickCrud(action='create', item=null, index=null){
+            if(action=='create') {
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion }
+                // item = {
+                //     IdAtencion: this.IdAtencion,
+                //     Sato2: this.IdAtencion,
+                //     Talla: this.IdAtencion,
+                // }
+            }
+
+            const ingreso = {
+                IdTipoEdad: this.Atencion.IdTipoEdad,
+                Edad: this.Atencion.Edad,
+                IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
+            }
+
+            this.$emit('click:crud', {action, item, index, ingreso})
+        },
   
         getTodayDate() {
             const today = new Date();
@@ -159,8 +177,36 @@ export default {
         },
 
      
-        getData() {
-            this.$refs.dataTable.getRecords();
+        // getData() {
+        //     this.$refs.dataTable.getRecords();
+        // },
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+                }
+                const { data } = await this.form.get(this.apiResource, { params })
+                this.items = data.data
+                this.itemsLoaded = true
+                // let countAbierto = 0;
+                // let countCerrado = 0;
+                // this.items.forEach(item => {
+                //     if (item.Estado.toLowerCase() === "abierto") {
+                //         countAbierto++;
+                //     } else if (item.Estado.toLowerCase() === "cerrado") {
+                //         countCerrado++;
+                //     }
+                // });
+                // this.controlestadoabierto = countAbierto
+                // this.controlestadocerrado = countCerrado
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
         },
         rangeStr(vn) {
             let range = this.rangeArr(vn)
@@ -294,49 +340,50 @@ export default {
                                         
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
-     
-                    // Verifica si IdMedico está presente
-                    if (!this.form.IdMedico) {
+                 // Verifica si IdMedico está presente
+                 if (!this.form.IdMedico) {
                         this.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
                         return; // Detiene la ejecución si no se ha elegido IdMedico
                     }
-                    // Convertir la fecha de apertura y cierre a objetos moment
-                    // Convertir la fecha de apertura y cierre a objetos moment
-                        const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraCierre);
-                        const fechaCierre = moment(this.form.FechaApertura + ' ' + this.form.HoraCierre);  // Asegúrate de que este campo esté presente
-                        const fechaActual = moment(); // Captura la fecha y hora actual
-
-                        console.log("Fecha de apertura:", fechaFormulario.format('YYYY-MM-DD HH:mm:ss'));
-                        console.log("Fecha de apertura:", fechaCierre.format('YYYY-MM-DD HH:mm:ss'));
-                        console.log("Fecha y hora actual:", fechaActual.format('YYYY-MM-DD HH:mm:ss'));
-
-                                        // Validación: Asegurarse de que la fecha de cierre sea posterior a la fecha de apertura
-                        if (!fechaCierre.isAfter(fechaApertura)) {
-                            this.$toast('error', 'La fecha de cierre debe ser posterior a la fecha de apertura.');
-                            return; // Detiene la ejecución si la fecha de cierre es anterior a la de apertura
-                        }
-
-                        // Validación: Asegurarse de que la fecha de cierre no sea mayor que la fecha y hora actuales
-                        if (fechaCierre.isAfter(fechaActual)) {
-                            this.$toast('error', 'La fecha de cierre no puede ser posterior a la fecha y hora actual.');
-                            return; // Detiene la ejecución si la fecha de cierre es posterior a la actual
-                        }
-                        
                     this.saving = true;
                     try {
+                        // Obtén la fecha de apertura antes de proceder
+                        const idAtencion = this.form.IdNota; // Asegúrate de tener el IdAtencion en tu formulario
+                        const fechaAperturaResponse = await axios.get(`/enfermeria/fechaapertura/${this.idnota}`);
+                        const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura) : null;
+                        console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+
+                        if (!fechaApertura) {
+                            this.$toast('error', 'No se pudo obtener la fecha de apertura.');
+                            return;
+                        }
+                        const fechaCierre = moment(`${this.form.FechaApertura} ${this.form.HoraApertura}`, "YYYY-MM-DD HH:mm");
+                        const fechaActual = moment();
+
+                        // Validación: La fecha de cierre debe ser posterior a la fecha de apertura
+                        if (!fechaCierre.isAfter(fechaApertura)) {
+                            this.$toast('error', 'La fecha de cierre debe ser posterior a la fecha de apertura.');
+                            return; // Detiene la ejecución
+                        }
+
+                        // Validación: La fecha de cierre no puede ser posterior a la fecha actual
+                        if (fechaCierre.isAfter(fechaActual)) {
+                            this.$toast('error', 'La fecha de cierre no puede ser posterior a la fecha y hora actuales.');
+                            return; // Detiene la ejecución
+                        }
+                        // Si las validaciones pasan, realiza la solicitud POST
                         const response = await axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
                             idnota: this.idnota,
                             FechaApertura: this.form.FechaApertura,
                             HoraApertura: this.form.HoraApertura,
                             IdMedico: this.form.IdMedico,
-                          
                         });
 
                         // Mostrar mensaje de éxito y emitir evento si la solicitud es exitosa
                         this.$toast('success', response.data.message);
                         this.$emit('submited', { action: this.action, item: response.data, index: this.index });
                         this.close();
-                    } catch (error) {
+                    }  catch (error) {
                         this.$toast('error', error.message);
                     } finally {
                         this.saving = false;

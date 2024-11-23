@@ -172,15 +172,40 @@ class NotaEnfermeriaController extends Controller
     //     // Retornar respuesta de éxito
     //     return response()->json(['success' => true, 'message' => "Nota cerrada correctamente"]);
     // }
-    public function getNotaEnfermeria($id)
-    {
-        $nota = NotaEnfermeria::findOrFail($id);
+    // public function obtenerFechaApertura($idAtencion)
+    // {
 
-        return response()->json([
-            'FechaApertura' => $nota->FechaApertura ? $nota->FechaApertura->format('Y-m-d') : null,
-            'HoraApertura' => $nota->FechaApertura ? $nota->FechaApertura->format('H:i') : null,
-            'OtrosDatos' => $nota->DatosObjetivos,
-        ]);
+    //     // Realiza la consulta para obtener la última nota de enfermería asociada a IdAtencion
+    //     $nota = NotaEnfermeria::where('IdAtencion', $idAtencion)
+    //         ->orderBy('FechaApertura', 'desc') // Ordenamos por FechaApertura para obtener la más reciente
+    //         ->first();
+    //     $fechaApertura = $nota->FechaApertura ? $nota->FechaApertura . ' ' . $nota->HoraApertura : null;
+
+    //     $fechacierre = $nota->FechaApertura ? $nota->FechaApertura . ' ' . $nota->HoraApertura : null;
+
+    //     // Devuelve la respuesta en formato JSON con los campos que necesitamos
+    //     return response()->json([
+    //         'FechaApertura' => $fechaApertura, // No formateamos, devolvemos tal cual como está
+    //         'HoraApertura' => $nota->HoraApertura, // Solo la hora de apertura
+    //         'FechaCierre' => $fechacierre,  // Fecha completa de cierre sin formatear
+    //         'OtrosDatos' => $nota->DatosObjetivos,
+    //     ]);
+    // }
+    public function obtenerNotaEnfermeria($idAtencion)
+    {
+        if (is_null($idAtencion)) {
+            return response()->json(['error' => 'IdAtencion no está definido.'], 400);
+        }
+
+        $nota = NotaEnfermeria::where('IdNota', $idAtencion)
+            ->orderBy('FechaApertura', 'desc')
+            ->first();
+
+        if (!$nota) {
+            return response()->json(['message' => 'No se encontraron notas de enfermería.'], 404);
+        }
+
+        return response()->json($nota);
     }
 
 

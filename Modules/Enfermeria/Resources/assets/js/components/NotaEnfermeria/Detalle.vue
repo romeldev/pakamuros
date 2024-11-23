@@ -394,12 +394,13 @@ export default {
                 IdNotaDiagnostico: null,
                 IdNotaPlan: null,
                 IdNota: null,
+                IdAtencion: null,
                FechaRegistroInter: this.getTodayDate(),
                 // FechaRegistroInter: this.$moment().format('YYYY-MM-DD'),
                 FechaRegistroEvol: this.getTodayDate(),
                 // FechaRegistroEvol: this.$moment().format('YYYY-MM-DD'),
-                // HoraApertura: this.obtenghoraactual(),
-                HoraApertura: null,
+                HoraApertura: this.obtenghoraactual(),
+                // HoraApertura: null,
                 
                 horaintervencion: this.obtenghoraactual(),
                 horaevaluacion: this.obtenghoraactual(),
@@ -457,9 +458,29 @@ export default {
             return (this.loadingMeta || this.loading);
         },
     },
+    mounted() {
+    },
 
     methods: {
         
+        async obtenerNotaEnfermeria(idAtencion) {
+            try {
+                // Realiza la solicitud GET, ajustando la URL si es necesario
+                const response = await axios.get(`/enfermeria/fechaapertura/${idAtencion}`);
+
+                // Aquí manejas la respuesta del backend
+                console.log("Respuesta completa:", response); // Muestra toda la respuesta
+                console.log("Datos:", response.data); // Solo los datos
+
+                // Asigna la fecha y hora de apertura al formulario
+                this.form.FechaApertura = response.data.FechaApertura;
+                this.form.HoraApertura = response.data.HoraApertura;
+
+                // Si necesitas manipular la fecha y hora, puedes hacerlo aquí
+            } catch (error) {
+                console.error("Hubo un error al obtener la nota de enfermería:", error);
+            }
+        },
         getTodayDate() {
             const today = new Date();
             const day = String(today.getDate()).padStart(2, '0');
@@ -629,64 +650,81 @@ export default {
                 console.log("Las fechas son válidas.");
             }
         },
-
         validarhora() {
-            let fechaApertura = moment(`${this.form.FechaApertura} ${this.form.HoraApertura}`, "YYYY-MM-DD HH:mm");
-            let fechaIngreso = moment(`${this.form.FechaRegistroInter} ${this.form.horaintervencion}`, "YYYY-MM-DD HH:mm");
-            let fechaActual = moment(); // Obtiene la fecha y hora actual del sistema
-             // Imprime las fechas y horas en consola
-             console.log("Hora de Apertura:", this.form.HoraApertura);
-            console.log("Fecha de Apertura:", fechaApertura.format("YYYY-MM-DD HH:mm:ss"));
-            console.log("Fecha de Apertura:", fechaApertura.format("YYYY-MM-DD HH:mm:ss"));
-            console.log("Fecha de Ingreso:", fechaIngreso.format("YYYY-MM-DD HH:mm:ss"));
-            console.log("Fecha Actual:", fechaActual.format("YYYY-MM-DD HH:mm:ss"));
-
-            if (!fechaApertura.isValid() || !fechaIngreso.isValid()) {
-                this.$toast('error', 'Por favor seleccione las fechas y horas correctamente.');
-                this.form.horaintervencion = '';
-                return;
-            }
-                 if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
-                this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de aperturaaa.');
-                this.form.horaintervencion = '';
-                return;
-            }
-            
-            if (fechaIngreso.isAfter(fechaActual)) {
-                this.$toast('error', 'La fecha y hora de ingreso no deben ser mayores a la fecha y hora actual.');
-                this.form.horaintervencion = '';
-                return;
-            }
-            console.log('Fecha y hora válidas');
-            // Aquí puedes agregar el resto de tu lógica si las fechas y horas son válidas
+            const idAtencion = this.form.IdNota; // Asegúrate de tener el IdAtencion en tu formulario
+            axios.get(`/enfermeria/fechaapertura/${idAtencion}`)
+                .then(response => {
+                    let fechaApertura = response.data.FechaApertura ? moment(response.data.FechaApertura) : null;
+                    let fechaIngreso = moment(`${this.form.FechaRegistroInter} ${this.form.horaintervencion}`, "YYYY-MM-DD HH:mm");
+                    let fechaActual = moment();  // Captura la fecha y hora actual del sistema
+                    // Imprimir fechas para depuración
+                    console.log("Fecha de Apertura (backend):", fechaApertura.format("YYYY-MM-DD HH:mm"));
+                    console.log("Fecha de Ingreso:", fechaIngreso.format("YYYY-MM-DD HH:mm"));
+                    console.log("Fecha Actual:", fechaActual.format("YYYY-MM-DD HH:mm"));
+                    // Validar que las fechas sean correctas
+                    if (!fechaApertura.isValid() || !fechaIngreso.isValid()) {
+                        this.$toast('error', 'Por favor seleccione las fechas y horas correctamente.');
+                        this.form.horaintervencion = ''; // Limpiar el campo
+                        return;
+                    }
+                    // Validar que la fecha y hora de intervención no sea menor a la fecha de apertura
+                    if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
+                        this.$toast('error', 'La fecha y hora de ingreso debe ser posterior o igual a la fecha y hora de apertura.');
+                        this.form.horaintervencion = ''; // Limpiar el campo
+                        return;
+                    }
+                    // Validar que la fecha y hora de intervención no sea mayor a la fecha y hora actual
+                    if (fechaIngreso.isAfter(fechaActual)) {
+                        this.$toast('error', 'La fecha y hora de intervención no deben ser mayores a la fecha y hora actual.');
+                        this.form.horaintervencion = ''; // Limpiar el campo
+                        return;
+                    }
+                    console.log('Fecha y hora válidas');
+                    // Aquí puedes agregar el resto de tu lógica si las fechas y horas son válidas
+                })
+                .catch(error => {
+                    console.error("Error al obtener la fecha de apertura desde el backend:", error);
+                    this.$toast('error', 'Hubo un problema al obtener la fecha de apertura.');
+                });
         },
-        validarhoraEvolucion() {
-            let fechaApertura = moment(`${this.form.FechaApertura} ${this.form.horaapertura}`, "YYYY-MM-DD HH:mm");
-            let fechaIngreso = moment(`${this.form.FechaRegistroEvol} ${this.form.horaevaluacion}`, "YYYY-MM-DD HH:mm");
-            let fechaActual = moment(); // Obtiene la fecha y hora actual del sistema
 
-            if (!fechaApertura.isValid() || !fechaIngreso.isValid()) {
-                this.$toast('error', 'Por favor seleccione las fechas y horas correctamente.');
-                this.form.horaevaluacion = '';
-                return;
-            }
-            // if (!fechaIngreso.isAfter(fechaApertura)) {
-            //     this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
-            //     this.form.horaevaluacion = '';
-            //     return;
-            // }
-               if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
-                this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
-                this.form.horaevaluacion = '';
-                return;
-            }
-            if (fechaIngreso.isAfter(fechaActual)) {
-                this.$toast('error', 'La fecha y hora de ingreso no deben ser mayores a la fecha y hora actual.');
-                this.form.horaevaluacion = '';
-                return;
-            }
-            console.log('Fecha y hora válidas');
-            // Aquí puedes agregar el resto de tu lógica si las fechas y horas son válidas
+        validarhoraEvolucion() {
+        
+            const idAtencion = this.form.IdNota; // Asegúrate de tener el IdAtencion en tu formulario
+            axios.get(`/enfermeria/fechaapertura/${idAtencion}`)
+                .then(response => {
+                    let fechaApertura = response.data.FechaApertura ? moment(response.data.FechaApertura) : null;
+                    let fechaIngreso = moment(`${this.form.FechaRegistroEvol} ${this.form.horaevaluacion}`, "YYYY-MM-DD HH:mm");
+                    let fechaActual = moment();  // Captura la fecha y hora actual del sistema
+                    // Imprimir fechas para depuración
+                    console.log("Fecha de Apertura (backend):", fechaApertura.format("YYYY-MM-DD HH:mm"));
+                    console.log("Fecha de Ingreso:", fechaIngreso.format("YYYY-MM-DD HH:mm"));
+                    console.log("Fecha Actual:", fechaActual.format("YYYY-MM-DD HH:mm"));
+                    // Validar que las fechas sean correctas
+                    if (!fechaApertura.isValid() || !fechaIngreso.isValid()) {
+                        this.$toast('error', 'Por favor seleccione las fechas y horas correctamente.');
+                        this.form.horaevaluacion = ''; // Limpiar el campo
+                        return;
+                    }
+                    // Validar que la fecha y hora de intervención no sea menor a la fecha de apertura
+                    if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
+                        this.$toast('error', 'La fecha y hora de ingreso debe ser posterior o igual a la fecha y hora de apertura.');
+                        this.form.horaevaluacion = ''; // Limpiar el campo
+                        return;
+                    }
+                    // Validar que la fecha y hora de intervención no sea mayor a la fecha y hora actual
+                    if (fechaIngreso.isAfter(fechaActual)) {
+                        this.$toast('error', 'La fecha y hora de intervención no deben ser mayores a la fecha y hora actual.');
+                        this.form.horaevaluacion = ''; // Limpiar el campo
+                        return;
+                    }
+                    console.log('Fecha y hora válidas');
+                    // Aquí puedes agregar el resto de tu lógica si las fechas y horas son válidas
+                })
+                .catch(error => {
+                    console.error("Error al obtener la fecha de apertura desde el backend:", error);
+                    this.$toast('error', 'Hubo un problema al obtener la fecha de apertura.');
+                });
 
         },
 
