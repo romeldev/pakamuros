@@ -6,11 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 class AddColumTipoActividadInDxCatalogoServicios extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+
     public function up()
     {
         Schema::connection('sigh')->table('Diagnosticos', function (Blueprint $table) {
@@ -21,15 +17,14 @@ class AddColumTipoActividadInDxCatalogoServicios extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
+
     public function down()
     {
-        Schema::connection('sigh')->table('dx_catalogo_servicios', function (Blueprint $table) {
-
+        Schema::connection('sigh')->table('Diagnosticos', function (Blueprint $table) {
+            $table->dropColumn('IdTipoActividad');
+        });
+        Schema::connection('sigh')->table('FactCatalogoServicios', function (Blueprint $table) {
+            $table->dropColumn('IdTipoActividad');
         });
     }
 }

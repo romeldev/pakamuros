@@ -109,6 +109,7 @@ export default {
 
             meta: {
                 hisLab: [],
+                TiposActividad: []
             },
             action: 'edit'
         }
@@ -159,7 +160,7 @@ export default {
             })
         },
 
-        selected(data){
+        selected(data){            
             const actividad = this.items.find(item => item.Codigo === data.Codigo)
             if(actividad) {
                 this.$toast('warning', `La actividad ${actividad.Descripcion} ya esta agregada.`)
@@ -175,7 +176,6 @@ export default {
                 IdHisLab2: data.IdHisLab2,
                 IdHisLab3: data.IdHisLab3,
             })
-            console.log('data::'+JSON.stringify(data))
             
         },
 
@@ -191,7 +191,7 @@ export default {
             try {
                 this.loadingMeta = true;
                 const params = {service: "getMetaLabList"};
-                const { data } = await this.form.get("/externa/common", { params });
+                const { data } = await this.form.get("/his/common", { params });
                 this.meta = data;
                 this.loadedMeta = true
             } catch (error) {

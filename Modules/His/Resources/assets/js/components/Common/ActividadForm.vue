@@ -16,11 +16,11 @@
                     <v-col cols="12">
                         <v-select dense outlined
                                 label="Tipo Actividad"
-                                :items="tipos"
-                                v-model="form.TipoItem"
+                                :items="meta.TiposActividad"
+                                v-model="form.IdTipoActividad"
                                 hide-details="auto"
-                                :error="form.errors.has('TipoItem')"
-                                :error-messages="form.errors.get('TipoItem')"
+                                :error="form.errors.has('IdTipoActividad')"
+                                :error-messages="form.errors.get('IdTipoActividad')"
                                 :readonly="readonly"
                         ></v-select>
                     </v-col>
@@ -31,7 +31,7 @@
                             :error-messages="form.errors.get('IdDiagnostico')"
                             ref="SelectActividad"
                             :disabled="action != 'create'"
-                            :Tipo="form.TipoItem"
+                            :IdTipoActividad="form.IdTipoActividad"
                             @change="changeDiagnostico"
                             return-object
                         />
@@ -165,13 +165,14 @@ export default {
 
             form: new Form({
                 IdHis: null,
-                TipoItem: 'CX',
+                IdTipoActividad: null,
                 Codigo: null,
                 TipoDx: null,
                 Descripcion: null,
                 IdHisLab: null,
                 IdHisLab2: null,
                 IdHisLab3: null,
+                TipoItem: null,
 
                 Orden: null, 
 
@@ -181,10 +182,10 @@ export default {
 
             loadedDx: false,
 
-            tipos : [
+            /*tipos : [
                     { value : 'CP', text:'Procedimiento'},
                     { value : 'CX', text:'Diagnóstico'}
-                ],
+                ],*/
 
             loadedMeta: false,
         }
@@ -228,14 +229,15 @@ export default {
     methods: {
 
         changeDiagnostico(data) {
-            //console.log(JSON.stringify(data))
-            
+
             if(data) {
                 this.form.Codigo = data.Codigo
-                this.form.Descripcion = data.Nombre 
+                this.form.Descripcion = data.Nombre
+                this.form.TipoItem = data.Tipo.Tipo 
             }else {
                 this.form.Codigo = null
-                his.form.Descripcion = null
+                this.form.Descripcion = null
+                this.form.TipoItem = null
             }
         },
 

@@ -10,6 +10,7 @@ use Illuminate\Routing\Controller;
 use Modules\Common\Models\Empleado;
 use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\ItemResource;
+use Modules\His\Models\HisActividad;
 use Modules\Programacion\Models\Medico;
 
 class BuscarController extends Controller
@@ -45,8 +46,28 @@ class BuscarController extends Controller
     }
 
     public function buscarActividad(Request $request){
-        $tipo = $request->Tipo;
-        if($tipo == 'CX'){ // diagnosticos
+        $tipo = $request->IdTipoActividad;
+        //dd($tipo);
+        $data = HisActividad::query()
+            ->when($request->search, function($q) use($request) {
+                $q->where(function($q) use($request) {
+                    $q->where('Codigo', 'like', "{$request->search}%");
+                    $q->orWhere('Descripcion', 'like', "%{$request->search}%");
+                });
+            })
+            ->when($tipo, function($q, $value){
+                //dd($value);
+                $q->where('IdTipoActividad',$value);
+            })
+            ->where('Estado', true)
+            //->select('IdDiagnostico as IdItem','Descripcion as Nombre','CodigoSis','codigoCIEsinPto as CodigoX')
+            ->orderBy('Codigo')
+            //->orderBy('Descripcion')
+            ->paginate($request->itemsPerPage?? 10);
+
+            return ItemResource::collection($data);
+
+        /*if($tipo == 'CX'){ // diagnosticos
 
             $data = Diagnostico::query()
             ->when($request->IdDiagnostico, function($q) use($request) {
@@ -79,7 +100,7 @@ class BuscarController extends Controller
                                     ->orderBy('Nombre')
                                     ->paginate($request->itemsPerPage ?? 10);
             return ItemResource::collection($data);
-        }
+        }*/
         
     }
 

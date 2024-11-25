@@ -349,8 +349,9 @@ export default {
 
             try {
                 const { data } = await axios.post(`${this.apiResource}/${item.Id}/send`)
-                if(data.success){
+                if(data.estado == 'OK'){
                     this.$toast("success", 'Envío exitoso!! Cita:'+data.idCita);
+                    this.updateItem('edit',data.His)
                 }else this.$toast("error", data.message);
 
             } catch (error) {

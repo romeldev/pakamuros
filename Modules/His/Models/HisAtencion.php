@@ -81,7 +81,8 @@ class HisAtencion extends ModelBase
         //"IdUsuarioModifica",
         "FechaCrea",
         //"FechaModifica",
-        "IdEstado"
+        "IdEstado",
+        "IdCitaMinsa",
     ];
 
     public $casts = [
@@ -417,7 +418,7 @@ class HisAtencion extends ModelBase
         $arCp = [];
         foreach ($data as $key => $actividad) {
             
-            if($actividad['TipoItem'] == 'CX'){
+            if( in_array($actividad['TipoItem'], ['CX','EX'])){
                 $cx['IdHis'] = $this->Id;
                 $cx['Codigo'] = $actividad['Codigo'];
                 //$cx['CodigoLote'] = $actividad['CodigoLote'];
@@ -429,7 +430,7 @@ class HisAtencion extends ModelBase
                 $cx['TipoItem'] = $actividad['TipoItem'];
                 array_push($arCx, new HisDiagnostico($cx));
             }
-            if($actividad['TipoItem'] == 'CP'){
+            if(in_array($actividad['TipoItem'], ['CP','PL'])){
                 $cp['IdHis'] = $this->Id;
                 $cp['Codigo'] = $actividad['Codigo'];
                 //$cp['CodigoLote'] = $actividad['CodigoLote'];

@@ -15,11 +15,17 @@ class ItemResource extends JsonResource
     public function toArray($request)
     {   
        
-        return [
+        /*return [
             'IdItem' => $this->IdItem,
             'Codigo' => $this->CodigoX,
             'Nombre' => $this->Nombre,
             'Tipo'   => $request->Tipo,
+        ];*/
+        return [
+            //'IdItem' => $this->IdItem,
+            'Codigo' => $this->Codigo ?? '',
+            'Nombre' => $this->Descripcion,
+            'Tipo'   => $this->TipoActividad,
         ];
     }
 }

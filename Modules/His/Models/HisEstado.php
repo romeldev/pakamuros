@@ -18,6 +18,8 @@ class HisEstado extends ModelBase
     public $casts = [
     ];
 
+    const ENVIADO = 3;
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

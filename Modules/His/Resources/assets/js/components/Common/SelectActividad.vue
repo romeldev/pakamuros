@@ -50,7 +50,7 @@ export default {
         readonly: { type: Boolean },
         clearable: { type: Boolean },
         disabled: { type: Boolean },
-        Tipo: { type: String},
+        IdTipoActividad: { type: Number},
     },
 
     data() {
@@ -128,15 +128,15 @@ export default {
                 const params = {
                     search: this.search,
                     page: this.page,
-                    Tipo: this.Tipo,
+                    IdTipoActividad: this.IdTipoActividad,
                 }
                 const {data} = await axios.get(this.apiResource, {params})
                 this.items = data.data.map(item => ({
                     ...item,
-                    value: item.IdItem,
+                    value: item.Codigo,
                     text: this.search,
                 }))
-                //console.log('item::'+JSON.stringify(this.items))
+                console.log('item::'+JSON.stringify(this.items))
                 
                 this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {

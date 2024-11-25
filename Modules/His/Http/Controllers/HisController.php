@@ -21,6 +21,7 @@ use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
+use Modules\His\Models\HisEstado;
 use Modules\His\Models\HisSend;
 
 class HisController extends Controller
@@ -290,6 +291,12 @@ class HisController extends Controller
             
             $resp = ServicioHisMinsa::enviarTrama($trama);
             $resp['trama'] = $trama;
+            if($resp['estado'] == 'OK'){
+                $his->IdCitaMinsa = $resp['idCita'];
+                $his->IdEstado = HisEstado::ENVIADO;
+                $his->save();
+                $resp['His'] = new HisResource($his);
+            }
             return response()->json($resp);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);

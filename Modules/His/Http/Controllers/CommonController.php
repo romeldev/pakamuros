@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Modules\ConsultaExterna\Models\HisLab;
 use Modules\His\Models\HisEstado;
 use Modules\His\Models\HisFinanciador;
+use Modules\His\Models\HisTipoActividad;
 use Modules\Maestro\Models\TipoEdad;
 use Modules\Maestro\Models\TipoSexo;
 
@@ -31,6 +32,7 @@ class CommonController extends Controller
 
     public function getMetaLabList(){
         $meta['hisLab']       = HisLab::where('Estado','1')->displaySelect();
+        $meta['TiposActividad'] = HisTipoActividad::displaySelect();
         return response()->json($meta);
     }
 

@@ -25,14 +25,14 @@ class ServicioHisMinsa
 			$data = $res->json();
 			if($res->status()==200){
 				return [
-					'success' => true,
+					'estado' => $data['estado'],
 					//'estado' => $data['estado'],
 					'descripcion' => $data['descripcion'],
 					'idCita' => $data['idCita'],
 				];
 			}else {
 				return [
-					'success' => false,
+					'estado' => $data['estado'],
 					//'estado' => $data['estado'],
 					//'descripcion' => $data['descripcion'],
 					'code' => $res->status(),
@@ -41,7 +41,7 @@ class ServicioHisMinsa
 			}
 		} catch (\Exception $e) {
 			return [
-				'success' => false,
+				'estado' => 'ERROR',
 				'code' => $e->getCode(),
 				'message' => 'Exception '.$e->getMessage()
 			];
