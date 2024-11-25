@@ -72,7 +72,7 @@
                                     </v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item   @click="reabrirItem(item)">
+                                <v-list-item v-if="controlestadoabierto ===0"  @click="reabrirItem(item)">
                                     <v-list-item-icon>
                                         <v-icon color="primary">mdi-reload</v-icon>
                                     </v-list-item-icon>
@@ -153,8 +153,21 @@ export default {
 
             this.$emit('click:crud', {action, item, index, ingreso})
         },
-        reabrirItem(item) {
-            item.Estado = 'Abierto';
+        async reabrirItem(item) {
+
+
+            //  traer por consulta si existe algun estado abierto
+            //si es si
+   
+            const response = await axios.post('/enfermeria/actualizar_notasdatossubjetivos_null/'+item.IdNota, {
+                            campo: 'Estado', 
+                            DatosObjetivos: '0',
+                        });
+
+            console.log('Respuesta del servidor:', response);
+
+           // Llamar a this.getData() después de recibir una respuesta exitosa
+            await this.getData();
          
             // Actualizar el contador de estados
             this.controlestadoabierto++;

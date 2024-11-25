@@ -63,17 +63,16 @@ class NotaEnfermeriaController extends Controller
     {
         return new NotaEnfermeriaResource($notaEnefermeria);
     }
-
+ 
     public function obtenerultimafecha_apertura($idAtencion)
     {
         // Verifica si se pasó el IdAtencion
-        if (is_null($idAtencion)) {
-            return response()->json(['error' => 'IdAtencion no está definido.'], 400);
-        }
+        // if (is_null($idAtencion)) {
+        //     return response()->json(['error' => 'IdAtencion no está definido.'], 400);
+        // }
 
         // Realiza la consulta
-        $notaDiag = NotaEnfermeria::where('IdAtencion', $idAtencion)
-            ->orderBy('FechaCierre', 'desc')
+        $notaDiag = NotaEnfermeria::orderBy('FechaCierre', 'desc')
             ->first();
 
         // Verifica si se encontraron resultados

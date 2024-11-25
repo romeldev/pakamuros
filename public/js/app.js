@@ -136958,8 +136958,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _context4.next = 27;
                 break;
               }
-              // Realizar la petición GET
-              // const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
               idAtencion = _this5.form.IdAtencion; // Asegúrate de tener el IdAtencion en tu formulario
               _context4.next = 9;
               return axios.get("/enfermeria/obtenerultimafecha_apertura/".concat(idAtencion));
@@ -136987,7 +136985,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context4.next = 25;
               break;
             case 23:
-              // La fecha del formulario es menor, mostrar mensaje de error
               _this5.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');
               return _context4.abrupt("return");
             case 25:
@@ -136999,7 +136996,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 break;
               }
               console.log('-===->', _this5.form);
-              // Verifica si IdMedico está presente
               if (_this5.form.IdMedico) {
                 _context4.next = 32;
                 break;
@@ -137009,7 +137005,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 32:
               _this5.saving = true;
               _context4.prev = 33;
-              // Obtén la fecha de apertura antes de proceder
               _idAtencion = _this5.form.IdNota; // Asegúrate de tener el IdAtencion en tu formulario
               _context4.next = 37;
               return axios.get("/enfermeria/fechaapertura/".concat(_this5.idnota));
@@ -137025,7 +137020,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context4.abrupt("return");
             case 43:
               fechaCierre = moment__WEBPACK_IMPORTED_MODULE_1___default()("".concat(_this5.form.FechaApertura, " ").concat(_this5.form.HoraApertura), "YYYY-MM-DD HH:mm");
-              _fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()(); // Validación: La fecha de cierre debe ser posterior a la fecha de apertura
+              _fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()();
               if (fechaCierre.isAfter(fechaApertura)) {
                 _context4.next = 48;
                 break;
@@ -137049,7 +137044,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               });
             case 53:
               _response = _context4.sent;
-              // Mostrar mensaje de éxito y emitir evento si la solicitud es exitosa
               _this5.$toast('success', _response.data.message);
               _this5.$emit('submited', {
                 action: _this5.action,
@@ -137367,19 +137361,42 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       });
     },
     reabrirItem: function reabrirItem(item) {
-      item.Estado = 'Abierto';
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var response;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.next = 2;
+              return axios.post('/enfermeria/actualizar_notasdatossubjetivos_null/' + item.IdNota, {
+                campo: 'Estado',
+                DatosObjetivos: '0'
+              });
+            case 2:
+              response = _context.sent;
+              console.log('Respuesta del servidor:', response);
 
-      // Actualizar el contador de estados
-      this.controlestadoabierto++;
-      this.controlestadocerrado--;
+              // Llamar a this.getData() después de recibir una respuesta exitosa
+              _context.next = 6;
+              return _this2.getData();
+            case 6:
+              // Actualizar el contador de estados
+              _this2.controlestadoabierto++;
+              _this2.controlestadocerrado--;
 
-      // Si no hay items en estado "Cerrado", ocultar el botón "Crear"
-      if (this.controlestadocerrado === 0) {
-        this.mostrarBotonCrear = false;
-      }
-      // Emitir un evento con el item actualizado
-      this.$emit('itemReabierto', item);
-      console.log('Evento recibido:', item);
+              // Si no hay items en estado "Cerrado", ocultar el botón "Crear"
+              if (_this2.controlestadocerrado === 0) {
+                _this2.mostrarBotonCrear = false;
+              }
+              // Emitir un evento con el item actualizado
+              _this2.$emit('itemReabierto', item);
+              console.log('Evento recibido:', item);
+            case 11:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
     },
     formatFecha: function formatFecha(fecha) {
       if (!fecha) {
@@ -137390,54 +137407,54 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       return moment__WEBPACK_IMPORTED_MODULE_0___default()(fecha).format('DD/MM/YYYY HH:mm');
     },
     getData: function getData() {
-      var _this2 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _this2$Atencion$EmerH, params, _yield$_this2$form$ge, data, countAbierto, countCerrado;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var _this3$Atencion$EmerH, params, _yield$_this3$form$ge, data, countAbierto, countCerrado;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              _context.prev = 0;
-              _this2.loading = true;
+              _context2.prev = 0;
+              _this3.loading = true;
               params = {
-                IdAtencion: _this2.IdAtencion,
-                IdEmerHosp: (_this2$Atencion$EmerH = _this2.Atencion.EmerHosp) === null || _this2$Atencion$EmerH === void 0 ? void 0 : _this2$Atencion$EmerH.Atencion.IdAtencion
+                IdAtencion: _this3.IdAtencion,
+                IdEmerHosp: (_this3$Atencion$EmerH = _this3.Atencion.EmerHosp) === null || _this3$Atencion$EmerH === void 0 ? void 0 : _this3$Atencion$EmerH.Atencion.IdAtencion
               };
-              _context.next = 5;
-              return _this2.form.get(_this2.apiResource, {
+              _context2.next = 5;
+              return _this3.form.get(_this3.apiResource, {
                 params: params
               });
             case 5:
-              _yield$_this2$form$ge = _context.sent;
-              data = _yield$_this2$form$ge.data;
-              _this2.items = data.data;
-              _this2.itemsLoaded = true;
+              _yield$_this3$form$ge = _context2.sent;
+              data = _yield$_this3$form$ge.data;
+              _this3.items = data.data;
+              _this3.itemsLoaded = true;
               countAbierto = 0;
               countCerrado = 0;
-              _this2.items.forEach(function (item) {
+              _this3.items.forEach(function (item) {
                 if (item.Estado.toLowerCase() === "abierto") {
                   countAbierto++;
                 } else if (item.Estado.toLowerCase() === "cerrado") {
                   countCerrado++;
                 }
               });
-              _this2.controlestadoabierto = countAbierto;
-              _this2.controlestadocerrado = countCerrado;
-              _context.next = 20;
+              _this3.controlestadoabierto = countAbierto;
+              _this3.controlestadocerrado = countCerrado;
+              _context2.next = 20;
               break;
             case 16:
-              _context.prev = 16;
-              _context.t0 = _context["catch"](0);
-              console.error(_context.t0.message);
-              _this2.$toast('error', _context.t0.message);
+              _context2.prev = 16;
+              _context2.t0 = _context2["catch"](0);
+              console.error(_context2.t0.message);
+              _this3.$toast('error', _context2.t0.message);
             case 20:
-              _context.prev = 20;
-              _this2.loading = false;
-              return _context.finish(20);
+              _context2.prev = 20;
+              _this3.loading = false;
+              return _context2.finish(20);
             case 23:
             case "end":
-              return _context.stop();
+              return _context2.stop();
           }
-        }, _callee, null, [[0, 16, 20, 23]]);
+        }, _callee2, null, [[0, 16, 20, 23]]);
       }))();
     },
     openForm: function openForm() {
@@ -294253,7 +294270,7 @@ var render = function render() {
             left: "",
             color: "blue"
           }
-        }, [_vm._v("mdi mdi-printer theme--light")]), _vm._v("\n                                    Imprimir\n                                ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+        }, [_vm._v("mdi mdi-printer theme--light")]), _vm._v("\n                                    Imprimir\n                                ")], 1)], 1), _vm._v(" "), _vm.controlestadoabierto === 0 ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.reabrirItem(item);
@@ -294263,7 +294280,7 @@ var render = function render() {
           attrs: {
             color: "primary"
           }
-        }, [_vm._v("mdi-reload")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reabrir")])], 1)]], 2)], 1)];
+        }, [_vm._v("mdi-reload")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reabrir")])], 1) : _vm._e()]], 2)], 1)];
       }
     }], null, true)
   })], 1)], 1);

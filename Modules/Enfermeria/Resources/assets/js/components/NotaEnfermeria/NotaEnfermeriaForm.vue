@@ -167,6 +167,7 @@ export default {
 
             this.$emit('click:crud', {action, item, index, ingreso})
         },
+     
   
         getTodayDate() {
             const today = new Date();
@@ -315,10 +316,8 @@ export default {
                 this.form.clear()
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
-             
+
                 if (this.action == 'create') {
-                // Realizar la petición GET
-                 // const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
                     const idAtencion = this.form.IdAtencion; // Asegúrate de tener el IdAtencion en tu formulario
                     const response = await axios.get(`/enfermeria/obtenerultimafecha_apertura/${idAtencion}`);
 
@@ -327,27 +326,23 @@ export default {
                     const fechaActual = moment();  // Captura la fecha y hora actual del sistema
 
                     if ((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual)) {
-                        // La fecha del formulario es mayor o igual, proceder con el registro
                         const { data } = await this.form.submit(method, url);
                         this.$toast('success', 'Nota del paciente registrada!');
                         this.$emit('submited', { action: this.action, item: data.data, index: this.index });
                         this.close(); // Cierra el modal o componente
-                        } else {
-                            // La fecha del formulario es menor, mostrar mensaje de error
-                            this.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');
-                            return; // Detiene la ejecución para evitar el registro
-                        }
-                                        
+                    } else {
+                        this.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');
+                        return; // Detiene la ejecución para evitar el registro
+                    }
+
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
-                 // Verifica si IdMedico está presente
-                 if (!this.form.IdMedico) {
+                    if (!this.form.IdMedico) {
                         this.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
                         return; // Detiene la ejecución si no se ha elegido IdMedico
                     }
                     this.saving = true;
                     try {
-                        // Obtén la fecha de apertura antes de proceder
                         const idAtencion = this.form.IdNota; // Asegúrate de tener el IdAtencion en tu formulario
                         const fechaAperturaResponse = await axios.get(`/enfermeria/fechaapertura/${this.idnota}`);
                         const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura) : null;
@@ -359,14 +354,10 @@ export default {
                         }
                         const fechaCierre = moment(`${this.form.FechaApertura} ${this.form.HoraApertura}`, "YYYY-MM-DD HH:mm");
                         const fechaActual = moment();
-
-                        // Validación: La fecha de cierre debe ser posterior a la fecha de apertura
                         if (!fechaCierre.isAfter(fechaApertura)) {
                             this.$toast('error', 'La fecha de cierre debe ser posterior a la fecha de apertura.');
                             return; // Detiene la ejecución
                         }
-
-                        // Validación: La fecha de cierre no puede ser posterior a la fecha actual
                         if (fechaCierre.isAfter(fechaActual)) {
                             this.$toast('error', 'La fecha de cierre no puede ser posterior a la fecha y hora actuales.');
                             return; // Detiene la ejecución
@@ -378,12 +369,10 @@ export default {
                             HoraApertura: this.form.HoraApertura,
                             IdMedico: this.form.IdMedico,
                         });
-
-                        // Mostrar mensaje de éxito y emitir evento si la solicitud es exitosa
                         this.$toast('success', response.data.message);
                         this.$emit('submited', { action: this.action, item: response.data, index: this.index });
                         this.close();
-                    }  catch (error) {
+                    } catch (error) {
                         this.$toast('error', error.message);
                     } finally {
                         this.saving = false;
