@@ -11,7 +11,9 @@ use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Sexo;
+use Carbon\Carbon;
 use Modules\Common\Models\Empleado;
 
 class HisAtencion extends ModelBase
@@ -19,6 +21,18 @@ class HisAtencion extends ModelBase
     protected $table = 'HisAtenciones';
     protected $primaryKey   = "Id";
     public $timestamps      = false;
+
+    const TURNOS = [
+            'Mañana' => ['Inicio' => '07:30', 'Fin' => '13:59', 'Codigo' => 'M'],
+            'Tarde'  => ['Inicio' => '14:00', 'Fin' => '23:59', 'Codigo' => 'T'],
+            //'Noche'  => ['inicio' => '22:00', 'fin' => '05:59'],
+    ];
+
+    const TC_NUEVO = 1;
+
+    const TC_REINGRESANTE = 2;
+
+    const TC_CONTINUADOR = 3;
 
     protected $fillable = [
         "IdAtencion",
@@ -55,7 +69,7 @@ class HisAtencion extends ModelBase
         "EstadoRegistro",
         "IdUps",
         "IdEstablecimiento",
-        "FgDiag",
+        "Fgdiag",
         "Componente",
         "FechaUltimaRegla",
         "IdCondicionGestante",
@@ -92,7 +106,39 @@ class HisAtencion extends ModelBase
         'FechaCrea'         => 'datetime',
         //'FechaModifica'     => 'datetime',
         'IdEstado' => 'integer',
+        'IdCondicionGestante' => 'integer',
+        'IdPais' => 'integer',
     ];
+
+    public static function tiposCondicion()
+    {
+        return collect([
+            (object)['value' => self::TC_NUEVO, 'text' => 'Nuevo', 'abrev' => 'N'],
+            (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
+            (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
+        ]);
+    }
+
+    public function getTipoCondicionALEstabAttribute()
+    {
+        $condicion = self::tiposCondicion()->firstWhere('value', $this->IdTipoCondicionALEstab);
+        return $condicion;
+    }
+
+    public function getTipoCondicionAlServicioAttribute()
+    {
+        $condicion = self::tiposCondicion()->firstWhere('value', $this->IdTipoCondicionAlServicio);
+        return $condicion;
+    }
+
+    public function getNombresAttribute()
+    {
+        return trim(implode(" ", [
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+            //$this->TercerNombre,
+        ]));
+    }
 
     public function getApellidosNombresAttribute()
     {
@@ -169,6 +215,116 @@ class HisAtencion extends ModelBase
         return $this->belongsTo(Servicio::class, 'IdServicio','IdServicio'); 
     }
 
+    public function pais()
+    {
+        return $this->belongsTo(Pais::class, 'IdPais', 'IdPais');
+    }
+
+    /*public function getActividadesAttribute()
+    {   
+        //dd($this->procedimientos->toArray());
+        return  array_merge($this->diagnosticos->toArray(), $this->procedimientos->toArray());
+    }*/
+
+    public function getEdadTextAttribute()
+    {
+        $IdTipoEdad = $this->IdTipoEdad;
+        $Edad = $this->Edad;
+
+        if ($IdTipoEdad == Edad::YEARS) {
+            return "$Edad años";
+        } else if ($IdTipoEdad == Edad::MONTHS) {
+            return "$Edad meses";
+        } else if ($IdTipoEdad == Edad::DAYS) {
+            return "$Edad dias";
+        } else if ($IdTipoEdad == Edad::HOURS) {
+            return "$Edad horas";
+        }
+        return null;
+    }
+
+    public function getEdadDescripcionAttribute()
+    {
+        $edad = Edad::find($this->IdTipoEdad);
+        return $edad->Codigo . '-' . $edad->Descripcion;
+    }
+
+
+    public function getIdTipoEdadAttribute()
+    {
+        if (!$this->FechaNacimiento) return null;
+        $years = $this->FechaNacimiento->diff(now())->format('%y');
+        if ($years > 0) {
+            return Edad::YEARS;
+        } else {
+            $months = $this->FechaNacimiento->diff(now())->format('%m');
+            if ($months > 0) {
+                return Edad::MONTHS;
+            } else {
+                $days = $this->FechaNacimiento->diff(now())->format('%d');
+                if ($days > 0) {
+                    return Edad::DAYS;
+                } else {
+                    return Edad::HOURS;
+                }
+            }
+        }
+    }
+
+    public function getEdadAttribute()
+    {
+        if (!$this->FechaNacimiento) return null;
+
+        $IdTipoEdad = $this->IdTipoEdad;
+
+        if ($IdTipoEdad == Edad::YEARS) {
+            return $this->FechaNacimiento->diff(now())->format('%y');
+        } else if ($IdTipoEdad == Edad::MONTHS) {
+            return $this->FechaNacimiento->diff(now())->format('%m');
+        } else if ($IdTipoEdad == Edad::DAYS) {
+            return $this->FechaNacimiento->diff(now())->format('%d');
+        } else if ($IdTipoEdad == Edad::HOURS) {
+            return $this->FechaNacimiento->diff(now())->format('%h');
+        }
+
+        return null;
+    }
+
+    public function getEdadPorTipo($tipoEad){
+        if (!$this->FechaNacimiento) return null;
+
+        $IdTipoEdad = $tipoEad;
+
+        if ($IdTipoEdad == Edad::YEARS) {
+            return $this->FechaNacimiento->diff(now())->format('%y');
+        } else if ($IdTipoEdad == Edad::MONTHS) {
+            return $this->FechaNacimiento->diffInMonths(now());
+        } else if ($IdTipoEdad == Edad::DAYS) {
+            return $this->FechaNacimiento->diffInDays(now());
+        } else if ($IdTipoEdad == Edad::HOURS) {
+            return $this->FechaNacimiento->diffInHours(now());;
+        }
+
+        return null;
+
+    }
+
+    public function getTurnoAttribute(){
+
+        $hora = Carbon::createFromFormat('H:i', $this->HoraIngreso);
+        foreach ( HisAtencion::TURNOS as $nombreTurno => $turno) {
+            $inicio =  Carbon::createFromFormat('H:i', $turno['Inicio']);
+            $fin =  Carbon::createFromFormat('H:i', $turno['Fin']);
+
+            if($hora->between($inicio, $fin)){
+                return (Object)[
+                    'Nombre' => $nombreTurno,
+                    'Codigo' => $turno['Codigo']    
+                ];
+            }
+        }
+    }
+
 
     public function saveHis($request, $fill=false){
         //dd($request->all());
@@ -203,6 +359,7 @@ class HisAtencion extends ModelBase
         $this->IdTipoCondicionALEstab   = $request->IdTipoCondicionALEstab;
         $this->FechaIngreso     = $request->FechaIngreso;
         $this->HoraIngreso      = $request->HoraIngreso;
+        $this->IdPais           = $request->IdPais;
 
         if(!$this->Id){
             $this->IdUsuarioCrea    = auth()->id();
@@ -221,6 +378,8 @@ class HisAtencion extends ModelBase
         $this->savePersonalAtiendeRegistra($request->PersonalAtiende, $request->PersonalRegistra);
         //$this->saveDiagnosticos($request->Diagnosticos);
         //$this->saveProcedimientos($request->Procedimientos);
+
+        return $this;
         
     }
 

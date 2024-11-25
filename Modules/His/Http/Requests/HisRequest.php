@@ -36,7 +36,7 @@ class HisRequest extends FormRequest
             //'IdUps' => 'required'
             //'FechaUltimaRegla' => 'required', no obligatorio
             //'IdCondicionGestante' => 'required|integer'
-            //'IdPais' => 'required'// opcional
+            'IdPais' => 'required',// opcional
             //'IdEstablecimiento' => 'required', ----
             //'IdEstablecimientoPaciente' => 'required', ----
 
@@ -46,14 +46,14 @@ class HisRequest extends FormRequest
             'PersonalAtiende.IdEmpleado' => 'required',
             'PersonalAtiende.IdTipoDocumento' => 'required',
             'PersonalAtiende.NumeroDocumento' => 'required',
-            //'PersonalAtiende.IdPais' => 'required', // opcional
+            'PersonalAtiende.IdPais' => 'required', // opcional
             'PersonalAtiende.IdTipoEmpleado' => 'required',
             'PersonalAtiende.IdCondicion' => 'required',
 
             'PersonalRegistra.IdEmpleado' => 'required',
             'PersonalRegistra.IdTipoDocumento' => 'required',
             'PersonalRegistra.NumeroDocumento' => 'required',
-            //'PersonalRegistra.IdPais' => 'required', // opcional
+            'PersonalRegistra.IdPais' => 'required', // opcional
             'PersonalRegistra.IdTipoEmpleado' => 'required',
             'PersonalRegistra.IdCondicion' => 'required',
 

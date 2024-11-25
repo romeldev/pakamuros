@@ -3,6 +3,7 @@
 namespace Modules\His\Http\Controllers;
 
 use App\Models\Authorization\Rol;
+use App\Services\ServicioHisMinsa;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\EstadoAtencion;
@@ -20,6 +21,7 @@ use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
+use Modules\His\Models\HisSend;
 
 class HisController extends Controller
 {
@@ -64,13 +66,13 @@ class HisController extends Controller
     }
 
     public function update(HisRequest $request ,HisAtencion $his)
-    {   //dd($request->all());
+    {
         DB::beginTransaction();
         try {
             //dd($his);
             $data = $his->saveHis($request);
             DB::commit();
-            //return new OtraActividadResource($data);
+            return new HisResource($data);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e,500);
@@ -282,9 +284,15 @@ class HisController extends Controller
         return ActividadResource::collection($data);
     }
 
-    public function send(HisAtencion $his){
-
-        dd($his);
-
+    public function send(HisSend $his){
+        try {
+            $trama = $his->sendHis();
+            
+            $resp = ServicioHisMinsa::enviarTrama($trama);
+            $resp['trama'] = $trama;
+            return response()->json($resp);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

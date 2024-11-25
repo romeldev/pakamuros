@@ -130,36 +130,14 @@
                     >{{item.Estado.Descripcion}}</v-chip>
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <!--v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                                :loading="synchronizing.includes(item.IdFua)"
-                            >
-                                 <v-icon>mdi-update</v-icon>
-                            </v-btn>
-                        </template>
-                        <v-list dense class="py-0">
-                            <v-list-item @click="onSyncFua(item.IdFua, 'diagnosticos')">
-                                <v-list-item-title>
-                                    Diágnosticos
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="onSyncFua(item.IdFua, 'farmacia')">
-                                <v-list-item-title>
-                                    Farmacia
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="onSyncFua(item.IdFua, 'procedimientos')">
-                                <v-list-item-title>
-                                    Procedimientos
-                                </v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu-->
+                <template v-slot:[`item.Send`]="{ item }">
+                    <v-btn icon small @click="send(item)" v-if="item.Estado.Id == '2'">
+                        <v-icon>mdi-file-send</v-icon>
+                    </v-btn>
+                </template>
+                
 
+                <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -170,12 +148,7 @@
                             </v-btn>
                         </template>
                         <v-list dense class="py-0">
-                            <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-file</v-icon>
-                                    Reporte
-                                </v-list-item-title>
-                            </v-list-item>
+                            
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Fuas', 'Consultar')">
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
@@ -257,6 +230,7 @@ export default {
                 { text: 'Digitador', value: 'UsuarioCrea' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Cuenta', value: 'Cuenta' },
+                { text: '', value: 'Send', width: 100, align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -311,13 +285,17 @@ export default {
         },
 
         updateItem({ action, item }){
+            console.log('item'+JSON.stringify(item))
+            console.log('action::'+action)
+            
+            
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdFua == item.IdFua)
+                const index = this.items.findIndex(x => x.Id == item.Id)
                 this.items.splice(index, 1)
             } else if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdFua == item.IdFua)
+                const index = this.items.findIndex(x => x.Id == item.Id)
                 this.items.splice(index, 1, item)
             }
         },
@@ -365,7 +343,22 @@ export default {
         selected(IdEmpleado){
             this.form.IdDigitador = IdEmpleado
             this.getData()
-        }
+        },
+
+        async send(item) {
+
+            try {
+                const { data } = await axios.post(`${this.apiResource}/${item.Id}/send`)
+                if(data.success){
+                    this.$toast("success", 'Envío exitoso!! Cita:'+data.idCita);
+                }else this.$toast("error", data.message);
+
+            } catch (error) {
+                this.$toast('error', error)
+            } finally {
+                this.form.busy = false
+            }
+        },
     }
 }
 </script>

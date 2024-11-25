@@ -12,6 +12,7 @@ class CondicionTrabajo extends ModelSIGH {
 
     protected $fillable = [
         'Descripcion',
+        'IdCondicionHis',
     ];
 
     public function scopeDisplaySelect($builder)

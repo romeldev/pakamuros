@@ -469,7 +469,7 @@ export default {
                 this.close()
             } catch (error) {
 
-                if(this.form.errors.has('NoTieneConsumos'))  this.$toast('error', 'No tiene consumos registrados (Medicamentos, Insumos, Procedimientos)');
+                if(this.form.errors.has('Actividades'))  this.$toast('error', 'No tiene actividades registradas');
 
                 if(error.response && error.response.status == 422){
                     if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))

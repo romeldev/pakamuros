@@ -18,6 +18,9 @@ Route::prefix('his')->group(function() {
     Route::apiResource('/atenciones-his', 'HisController')->parameters([
         'atenciones-his' => 'his'
     ]);
+
+    Route::post('atenciones-his/{his}/send', 'HisController@send');
+    
     Route::post('registrar', 'HisController@registrar');
     Route::get('config', 'HisController@hisearAtencion');
     Route::get('atencion', 'HisController@atencion');
@@ -33,5 +36,7 @@ Route::prefix('his')->group(function() {
         Route::post('empleado', 'BuscarController@buscarEmpleado');
         Route::get('actividad', 'BuscarController@buscarActividad');
     });
+
+    Route::get('actividad', 'BuscarController@buscarActividad');
 
 });
