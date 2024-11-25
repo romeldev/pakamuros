@@ -132,7 +132,6 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('FechaIngreso')"
                                                     :error-messages="form.errors.get('FechaIngreso')"
-                                                    disabled
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- HoraInicio -->
@@ -170,6 +169,7 @@
                                                     :error-messages="form.errors.get('IdProductoCita')"
                                                 ></v-select>
                                             </v-col>
+                                            
                                             <!-- Edad -->
                                             <!--v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
@@ -450,6 +450,39 @@
                                                     color="indigo"
                                                 ></v-checkbox>
                                             </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+                             <!-- DATOS SOLICITANTE -->
+                             <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        <b>DATOS SOLICITANTE</b>
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text >
+                                        <v-row class="align-center">
+                                            <v-col cols="12"  >
+                                                <v-text-field dense outlined
+                                                    label="Nombres Completos"
+                                                    v-model="form.NombreSolicitante"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('NombreSolicitante')"
+                                                    :error-messages="form.errors.get('NombreSolicitante')"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <v-col cols="12"  >
+                                                <v-text-field dense outlined
+                                                    label="Teléfono"
+                                                    v-model="form.Telefono"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Telefono')"
+                                                    :error-messages="form.errors.get('Telefono')"
+                                                ></v-text-field>
+                                            </v-col>
+                                    
+                                           
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -796,6 +829,8 @@ export default {
                 FechaIngreso: null,
                 HoraInicio: null,
                 HoraFin: null,
+                NombreSolicitante: null,
+                Telefono: null,
                 IdTipoEdad: null,
                 Edad: null,
                 IdFua: null, // (new)
@@ -1129,6 +1164,8 @@ export default {
                 this.form.IdMedicoIngreso = programacion.IdMedico
                 this.form.FechaIngreso =  this.$moment(programacion.Fecha).format('YYYY-MM-DD')
                 this.form.HoraInicio = item.HoraInicio
+                this.form.NombreSolicitante = item.NombreSolicitante
+                this.form.Telefono = item.Telefono
                 this.form.HoraFin = item.HoraFin
                 this.form.EsCitaAdicional = false
                 this.form.IdOrigenAtencion = 10 // CE - Domicilio

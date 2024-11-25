@@ -65,6 +65,9 @@ class AdmisionRequest extends FormRequest
             'IdEstadoCita' => 'required',
             'IdProductoCita' => 'required',
 
+            'NombreSolicitante' => 'required',
+            'Telefono' => 'required',
+
             'EsCitaAdicional' => 'nullable|boolean',
 
             'IntraExtraMural' => 'required',
