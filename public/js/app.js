@@ -107166,7 +107166,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-medication-outline',
-      title: 'Tipo de Diagnóstico',
+      title: 'TIPO DE DIAGNÓTICO',
       apiResource: '/common/tipodiagnostico',
       dialog: false,
       saving: false,
@@ -107302,7 +107302,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-medication-outline',
-      title: 'Tipo de Diagnóstico',
+      title: 'TIPO DE DIAGNÓTICO',
       apiResource: '/common/tipodiagnostico',
       //referencia a mi Routes/web.php
       loading: false,
@@ -107452,7 +107452,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-card-account-details-outline',
-      title: 'Tipo de Documento',
+      title: 'TIPO DE DOCUMENTO',
       apiResource: '/common/tipodocumento',
       dialog: false,
       saving: false,
@@ -107647,7 +107647,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-card-account-details-outline',
-      title: 'Tipo de Documento',
+      title: 'TIPO DE DOCUMENTO',
       apiResource: '/common/tipodocumento',
       //referencia a mi Routes/web.php
       loading: false,
@@ -328526,9 +328526,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", {
-    staticClass: "mt-1"
-  }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _vm.$canItem("Diagnosticos", "Agregar") ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _vm.$canItem("Diagnosticos", "Agregar") ? _c("v-btn", {
     staticClass: "ml-3",
     attrs: {
       small: "",
@@ -419221,7 +419219,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n/* .btn-container{\n    display: flex;\n    flex-direction: row-reverse;\n} */\n.btn-close[data-v-516420e1] {\n    /* position: fixed; */\n    z-index: 10000;\n    top: 4px !important;\n    right: 4px !important;\n}\n", ""]);
+exports.push([module.i, "\r\n/* .btn-container{\r\n    display: flex;\r\n    flex-direction: row-reverse;\r\n} */\n.btn-close[data-v-516420e1] {\r\n    /* position: fixed; */\r\n    z-index: 10000;\r\n    top: 4px !important;\r\n    right: 4px !important;\n}\r\n", ""]);
 
 // exports
 

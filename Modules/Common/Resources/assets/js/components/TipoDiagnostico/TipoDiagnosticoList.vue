@@ -99,7 +99,7 @@
     data() {
     return {
         icon: 'mdi-medication-outline',
-        title: 'Tipo de Diagnóstico',
+        title: 'TIPO DE DIAGNÓTICO',
         apiResource: '/common/tipodiagnostico', //referencia a mi Routes/web.php
         loading: false,
         headers: [

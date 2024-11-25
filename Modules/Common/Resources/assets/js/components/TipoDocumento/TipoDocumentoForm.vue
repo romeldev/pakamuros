@@ -157,7 +157,7 @@ export default {
     data() {
         return {
             icon: 'mdi-card-account-details-outline',
-            title: 'Tipo de Documento',
+            title: 'TIPO DE DOCUMENTO',
             apiResource: '/common/tipodocumento',
             dialog: false,
             saving: false,

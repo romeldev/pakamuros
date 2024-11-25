@@ -52,7 +52,7 @@ export default {
     data() {
         return {
             icon: 'mdi-medication-outline',
-            title: 'Tipo de Diagnóstico',
+            title: 'TIPO DE DIAGNÓTICO',
             apiResource: '/common/tipodiagnostico',
             dialog: false,
             saving: false,

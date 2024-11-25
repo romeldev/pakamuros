@@ -107,7 +107,7 @@
     data() {
     return {
         icon: 'mdi-card-account-details-outline',
-        title: 'Tipo de Documento',
+        title: 'TIPO DE DOCUMENTO',
         apiResource: '/common/tipodocumento', //referencia a mi Routes/web.php
         loading: false,
         headers: [

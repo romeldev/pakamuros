@@ -2,7 +2,7 @@
     <v-card outlined>
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
                 v-if="$canItem('Diagnosticos', 'Agregar')"
