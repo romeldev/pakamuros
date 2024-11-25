@@ -132,6 +132,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('FechaIngreso')"
                                                     :error-messages="form.errors.get('FechaIngreso')"
+                                                    disabled
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- HoraInicio -->
@@ -458,7 +459,7 @@
                              <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
-                                        <b>DATOS SOLICITANTE</b>
+                                        <b>SOLICITANTE</b>
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text >
@@ -470,10 +471,12 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('NombreSolicitante')"
                                                     :error-messages="form.errors.get('NombreSolicitante')"
+                                                     @input="validateLetters"
                                                 ></v-text-field>
                                             </v-col>
                                             <v-col cols="12"  >
                                                 <v-text-field dense outlined
+                                                    type="number"
                                                     label="Teléfono"
                                                     v-model="form.Telefono"
                                                     hide-details="auto"
@@ -1004,6 +1007,10 @@ export default {
             if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
             Echo.leave("cita");
             Echo.leave("cupo");
+        },
+        validateLetters(value) {
+            this.form.NombreSolicitante = value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '');
+            // Permite solo letras, espacios y caracteres especiales para nombres en español
         },
 
         goHojaFiliacion(IdPaciente) {

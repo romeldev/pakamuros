@@ -108599,6 +108599,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee);
       }))();
     },
+    validateLetters: function validateLetters(value) {
+      this.form.NombreSolicitante = value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '');
+      // Permite solo letras, espacios y caracteres especiales para nombres en español
+    },
     goHojaFiliacion: function goHojaFiliacion(IdPaciente) {
       window.open("/archivoclinico/pacientes/".concat(IdPaciente, "/hoja-filiacion"), '_blank');
     },
@@ -261708,7 +261712,8 @@ var render = function render() {
       label: "Fecha",
       "hide-details": "auto",
       error: _vm.form.errors.has("FechaIngreso"),
-      "error-messages": _vm.form.errors.get("FechaIngreso")
+      "error-messages": _vm.form.errors.get("FechaIngreso"),
+      disabled: ""
     },
     model: {
       value: _vm.form.FechaIngreso,
@@ -262117,7 +262122,7 @@ var render = function render() {
     }
   }, [_c("v-card-subtitle", {
     staticClass: "d-flex py-2"
-  }, [_c("b", [_vm._v("DATOS SOLICITANTE")])]), _vm._v(" "), _c("v-divider", {
+  }, [_c("b", [_vm._v("SOLICITANTE")])]), _vm._v(" "), _c("v-divider", {
     staticClass: "my-0"
   }), _vm._v(" "), _c("v-card-text", [_c("v-row", {
     staticClass: "align-center"
@@ -262134,6 +262139,9 @@ var render = function render() {
       error: _vm.form.errors.has("NombreSolicitante"),
       "error-messages": _vm.form.errors.get("NombreSolicitante")
     },
+    on: {
+      input: _vm.validateLetters
+    },
     model: {
       value: _vm.form.NombreSolicitante,
       callback: function callback($$v) {
@@ -262149,6 +262157,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
+      type: "number",
       label: "Teléfono",
       "hide-details": "auto",
       error: _vm.form.errors.has("Telefono"),
