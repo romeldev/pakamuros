@@ -3,6 +3,7 @@
 namespace Modules\Common\Http\Requests\Seguridad;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class EmpleadoRequest extends FormRequest
 {
@@ -48,8 +49,16 @@ class EmpleadoRequest extends FormRequest
             // $rules['Medico.LoteHis'] = "required";
             $rules['Medico.IdColegioHis'] = "required";
 
-            if($this['Medico.IdColegioHis']!='00'){
-                $rules['Medico.Colegiatura'] = "required|unique:sigh.Medicos,Colegiatura,$idMedico,IdMedico";
+            // if($this['Medico.IdColegioHis']!='00'){
+            //     $rules['Medico.Colegiatura'] = "required|unique:sigh.Medicos,Colegiatura,$idMedico,IdMedico";
+            // }
+            if ($this['Medico.IdColegioHis'] != '00') {
+                $rules['Medico.Colegiatura'] = [
+                    'required',
+                    Rule::unique('sigh.Medicos', 'Colegiatura')
+                        ->where('IdColegioHis', $this['Medico.IdColegioHis']) // Verifica que sea el mismo colegio
+                        ->ignore($idMedico, 'IdMedico') // Ignora el registro actual
+                ];
             }
 
         }
