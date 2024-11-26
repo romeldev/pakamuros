@@ -262173,7 +262173,13 @@ var render = function render() {
       },
       expression: "form.Telefono"
     }
-  })], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_vm.form.GeneraOrden ? _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("div", {
+    staticClass: "alert alert-info"
+  }, [_vm._v("\n                                                Aviso: Los datos ingresados serán verificados y auditados regularmente. \n                                                Proporcionar información falsa podría derivar en sanciones.\n                                            ")])])], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_vm.form.GeneraOrden ? _c("v-col", {
     attrs: {
       cols: "12"
     }

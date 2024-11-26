@@ -483,6 +483,13 @@
                                                     :error="form.errors.has('Telefono')"
                                                     :error-messages="form.errors.get('Telefono')"
                                                 ></v-text-field>
+                                             
+                                            </v-col>
+                                            <v-col cols="12"  >
+                                                <div class="alert alert-info">
+                                                    Aviso: Los datos ingresados serán verificados y auditados regularmente. 
+                                                    Proporcionar información falsa podría derivar en sanciones.
+                                                </div>
                                             </v-col>
                                     
                                            
