@@ -65,10 +65,36 @@ class AdmisionRequest extends FormRequest
             'IdEstadoCita' => 'required',
             'IdProductoCita' => 'required',
 
+            
             'EsCitaAdicional' => 'nullable|boolean',
-
             'IntraExtraMural' => 'required',
+            
+            'Telefono' => [
+                'required',
+                'regex:/^\d{7,9}$/',  // Permitir solo números de 7 a 9 dígitos
+                'min:7', // Longitud mínima de 7
+                'max:9', // Longitud máxima de 9
+            ],
+
+            'NombreSolicitante' => [
+                'required',
+                'string',
+                'min:2',
+                'max:50',
+                function ($attribute, $value, $fail) {
+                    $blockedNames = ['AAA', 'NNN', 'DESCONOCIDO', 'XXXX', 'ZZZZ'];
+                    if (in_array(strtoupper($value), $blockedNames)) {
+                        $fail('Este nombre es incorrecto.');
+                    }
+                    if (preg_match('/^([a-zA-Z])\1+$/', $value)) {
+                        $fail('Este nombre no puede contener caracteres repetidos.');
+                    }
+                },
+                'regex:/^[a-zA-Z\s]+$/',
+            ],
+
         ];
+        
 
         if($this->IdTipoFinanciamiento== TipoFinanciamiento::SIS) {
             $rules['Filiacion.IdSiaSis'] = 'required';
@@ -132,9 +158,23 @@ class AdmisionRequest extends FormRequest
         return [
             'Filiacion.FechaCaducidad.after_or_equal' => 'La fecha de caducidad debe ser mayor o igual a la fecha de ingreso',
             'IdReferenciaOrigen.required' => 'El ID de referencia REFCON es requerido',
+
+            'NombreSolicitante.required' => 'El nombre es obligatorio.',
+            'NombreSolicitante.min' => 'El nombre debe tener al menos 2 caracteres.',
+            'NombreSolicitante.max' => 'El nombre no puede tener más de 50 caracteres.',
+            'NombreSolicitante.regex' => 'El nombre solo puede contener letras y espacios.',
+            
         ];
     }
-
+    public function prepareForValidation()
+    {
+        $this->merge([
+            'Telefono' => preg_replace('/\D/', '', $this->Telefono), // Elimina todos los caracteres no numéricos
+            'NombreSolicitante' => preg_replace('/\s+/', ' ', trim($this->NombreSolicitante)),
+            'NombreSolicitante' => trim($this->input('NombreSolicitante'))
+        ]);
+    }
+    
     public function withValidator($validator)
     {
         if( !$validator->fails() ) {

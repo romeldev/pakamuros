@@ -245,6 +245,8 @@ class Admision extends Atencion
         $this->Cita->EsCitaAdicional = $request->EsCitaAdicional?? false;
         $this->Cita->FechaReferencia = $request->FechaReferencia? Carbon::create($request->FechaReferencia)->format('d/m/Y'): null;
         $this->Cita->EsCitaAdicional = $request->EsCitaAdicional?? false;
+        $this->Cita->NombreSolicitante = $request->NombreSolicitante;
+        $this->Cita->Telefono = $request->Telefono;
         $this->Cita->save();
         // dd('cita', $this->Cita->toArray());
     }
