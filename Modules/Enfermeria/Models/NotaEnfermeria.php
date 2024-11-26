@@ -42,6 +42,8 @@ class NotaEnfermeria extends ModelBase
     protected $casts = [
         'IdAtencion' => 'integer',
         'IdServicio' => 'integer',
+        'FechaCierre' => 'datetime',
+        'FechaApertura' => 'datetime'
         // 'Fecha' => 'datetime',
     ];
 
@@ -53,16 +55,31 @@ class NotaEnfermeria extends ModelBase
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
     }
+    // public function estancia()
+    // {
+    //     return $this->belongsTo(
+    //         Estancia::class,
+    //         'IdAtencion',
+    //         'IdAtencion',
+    //         ['IdAtencion', 'Secuencia'],
+    //         ['IdAtencion', 'SecuenciaEstancia'],
+    //     );
+    // }
+    public function ultimaEstancia()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+    }
+
+    public function estancias()
+    {
+        return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
+   
+    }
     public function estancia()
     {
-        return $this->belongsTo(
-            Estancia::class,
-            'IdAtencion',
-            'IdAtencion',
-            ['IdAtencion', 'Secuencia'],
-            ['IdAtencion', 'SecuenciaEstancia'],
-        );
+        return $this->belongsTo(Estancia::class, 'IdEstanciaHospitalaria');
     }
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
@@ -96,6 +113,7 @@ class NotaEnfermeria extends ModelBase
     }
 
   
+  
     public function saveData($request)
     {
 
@@ -118,23 +136,20 @@ class NotaEnfermeria extends ModelBase
         }
         $idSignoVital = $signoVital->IdSignoVital;
 
-        // date_default_timezone_set('America/Lima');
-        // $horaActual = date('H:i:s'); // Obtiene la hora actual en formato HH:MM:SS
-
         date_default_timezone_set('America/Lima');
         $fechahoraapertura =  $request->FechaApertura . ' ' . $request->HoraApertura;
-        // $fechacierre = $fecha . ' ' . $hora;//aqui se concadena la fecha y hora
-        // $fechahoracierre =  $request->FechaCierre;
 
         // Crear una nueva instancia de EnfNotas y asignar los valores
         $nota = new NotaEnfermeria();
         $nota->IdAtencion = $request->IdAtencion;
         $nota->IdServicio = $idServicio;
+        // $nota->IdServicio = $request->IdServicio;
         $nota->SecEstancia = $secuencia;
         $nota->IdSignoVital = $idSignoVital;
         $nota->IdResponsable = auth()->id();
         // $nota->FechaApertura = $fechahoraapertura;
-        $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
+        // $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
+        $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura) : null;
         $nota->DatosSubjetivos = $request->DatosSubjetivos;
         $nota->DatosObjetivos = $request->DatosObjetivos;
         $nota->Observacion = $request->Observacion;
@@ -145,6 +160,7 @@ class NotaEnfermeria extends ModelBase
         // Devolver la respuesta
         return $nota;
     }
+
 
     public function deleteData()
     {

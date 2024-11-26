@@ -567,7 +567,7 @@ export default {
         IdAtencion: null,
         PacienteNombre: null,
         FormaPago: {},
-        FechaCita: Moment().format("YYYY-MM-DD"),
+        FechaCita: Moment().format("DD-MM-YYYY HH:mm"),
         UltimoMovimiento: {},
         Servicio: {}
       };
