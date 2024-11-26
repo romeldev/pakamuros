@@ -47,8 +47,8 @@ class BuscarController extends Controller
 
     public function buscarActividad(Request $request){
         $tipo = $request->IdTipoActividad;
-        //dd($tipo);
-        $data = HisActividad::query()
+        $data = HisActividad::where('Estado','1')
+            ->where('IdTipoActividad', '<>', null)
             ->when($request->search, function($q) use($request) {
                 $q->where(function($q) use($request) {
                     $q->where('Codigo', 'like', "{$request->search}%");
@@ -56,52 +56,15 @@ class BuscarController extends Controller
                 });
             })
             ->when($tipo, function($q, $value){
-                //dd($value);
                 $q->where('IdTipoActividad',$value);
             })
             ->where('Estado', true)
-            //->select('IdDiagnostico as IdItem','Descripcion as Nombre','CodigoSis','codigoCIEsinPto as CodigoX')
             ->orderBy('Codigo')
             //->orderBy('Descripcion')
             ->paginate($request->itemsPerPage?? 10);
 
             return ItemResource::collection($data);
 
-        /*if($tipo == 'CX'){ // diagnosticos
-
-            $data = Diagnostico::query()
-            ->when($request->IdDiagnostico, function($q) use($request) {
-                $q->where('IdDiagnostico', $request->IdDiagnostico);
-            }, function($q) use($request) {
-
-                $q->where(function($q) use($request) {
-                    $q->where('CodigoCIE10', 'like', "{$request->search}%");
-                    $q->orWhere('Descripcion', 'like', "%{$request->search}%");
-                });
-
-            })
-            ->where('EsActivo', true)
-            ->select('IdDiagnostico as IdItem','Descripcion as Nombre','CodigoSis','codigoCIEsinPto as CodigoX')
-            ->orderBy('CodigoCIE10')
-            ->orderBy('Descripcion')
-            ->paginate($request->itemsPerPage?? 10);
-
-            return ItemResource::collection($data);
-
-        }else if($tipo == 'CP'){ //procedimientos
-
-            $data = CatalogoServicio::where('EsCPT', 1)
-                                    ->where('idEstado',1)
-                                    ->where(function ($q) use ($request) {
-                                        $q->where('Nombre', 'like', "%{$request->search}%")
-                                        ->orWhere('Codigo','like', "%{$request->search}%");
-                                    })
-                                    ->select('IdProducto as IdItem','Codigo as CodigoX','Nombre')
-                                    ->orderBy('Nombre')
-                                    ->paginate($request->itemsPerPage ?? 10);
-            return ItemResource::collection($data);
-        }*/
-        
     }
 
     

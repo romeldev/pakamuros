@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use Modules\Facturacion\Models\CatalogoServicioSubGrupo;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\His\Models\HisTipoActividad;
 
 class CatalogoServicio extends ModelSIGH {
 
@@ -37,6 +38,7 @@ class CatalogoServicio extends ModelSIGH {
 
         // (new)
         'CodigoCpt',
+        'IdTipoActividad',
     ];
 
     protected $casts = [
@@ -51,6 +53,7 @@ class CatalogoServicio extends ModelSIGH {
         'CodMINSAnoActualiza' => 'boolean',
         'NoCubreSIS' => 'boolean',
         'EsCPT' => 'integer',
+        'IdTipoActividad' => 'integer'
     ];
 
     public $appends = [
@@ -86,6 +89,11 @@ class CatalogoServicio extends ModelSIGH {
     public function puntos()
     {
         return $this->hasMany(CatalogoServicioPto::class, 'idProducto', 'IdProducto');
+    }
+
+    public function tipoActividad()
+    {
+        return $this->belongsTo(HisTipoActividad::class, 'IdTipoActividad', 'Id')->withDefault();
     }
 
     public function tiposFinanciamiento()

@@ -130,14 +130,19 @@
                     >{{item.Estado.Descripcion}}</v-chip>
                 </template>
 
-                <template v-slot:[`item.Send`]="{ item }">
+                <!--template v-slot:[`item.Send`]="{ item }">
                     <v-btn icon small @click="send(item)" v-if="item.Estado.Id == '2'">
                         <v-icon>mdi-file-send</v-icon>
                     </v-btn>
-                </template>
+                </template-->
                 
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
+                    <template>
+                        <v-btn icon small @click="sendConfirm(item)" v-if="item.Estado.Id == '2'">
+                            <v-icon>mdi-file-send</v-icon>
+                        </v-btn>
+                    </template>
                     <v-menu offset-y v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -190,7 +195,12 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
-
+    <v-overlay :value="isSending" relative>
+        <div>
+            <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
+            <p>Enviando trama...</p>
+        </div>
+    </v-overlay>
     </v-card>
 </template>
 
@@ -228,9 +238,10 @@ export default {
                 { text: 'Asegurado', value: 'Paciente' },
                 { text: 'F.Creación', value: 'FechaCrea' },
                 { text: 'Digitador', value: 'UsuarioCrea' },
-                { text: 'Estado', value: 'Estado' },
                 { text: 'Cuenta', value: 'Cuenta' },
-                { text: '', value: 'Send', width: 100, align: 'center' },
+                { text: 'IdCita Minsa', value: 'IdCitaMinsa'},
+                { text: 'Estado', value: 'Estado' },
+                //{ text: '', value: 'Send', width: 100, align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -251,25 +262,17 @@ export default {
                 { text: 'ID', value: 'IdFua' },
             ],
 
-            /*fuaEstados: [
-                { text: 'ABIERTO', value: 1 },
-                { text: 'CERRADO', value: 2 },
-                { text: 'EMPAQUETADO', value: 3 },
-                { text: 'ENVIADO', value: 4 },
-                { text: 'OBSERVADO', value: 5 },
-            ],*/
-
             loadingMeta: false,
             meta:{
                 mServicios: [],
                 fuaEstados: [],
-            }
+            },
+            isSending: false,
 
         }
     },
 
     mounted() {
-
 
         if(this.$route.query.IdCuenta) {
             this.form.IdCuenta = this.$route.query.IdCuenta
@@ -285,10 +288,7 @@ export default {
         },
 
         updateItem({ action, item }){
-            console.log('item'+JSON.stringify(item))
-            console.log('action::'+action)
-            
-            
+
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
@@ -345,19 +345,32 @@ export default {
             this.getData()
         },
 
+        sendConfirm(item){
+            const message = `Está seguro de realziar el envío a HISMINSA ?`
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: message,
+                    callback: () => {
+                        this.send(item)
+                    },
+                });
+        },
+
         async send(item) {
 
             try {
+                this.isSending = true
                 const { data } = await axios.post(`${this.apiResource}/${item.Id}/send`)
                 if(data.estado == 'OK'){
                     this.$toast("success", 'Envío exitoso!! Cita:'+data.idCita);
-                    this.updateItem('edit',data.His)
+                    this.updateItem({action: 'edit', item: data.His})
                 }else this.$toast("error", data.message);
 
             } catch (error) {
                 this.$toast('error', error)
             } finally {
                 this.form.busy = false
+                this.isSending = false
             }
         },
     }

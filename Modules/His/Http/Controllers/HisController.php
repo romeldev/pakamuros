@@ -35,10 +35,11 @@ class HisController extends Controller
 
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico;
-
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
 
+        if($fechaInicio->format('H:i') === '00:00') $fechaInicio->setTime(00, 01);
+        if($fechaFin->format('H:i') === '00:00') $fechaFin->setTime(23, 59); 
         $his = HisAtencion::with(['usuarioCrea'])
                                 ->when($request->IdServicio, function($q, $value){
                                     $q->where('IdServicio', $value);
@@ -128,12 +129,6 @@ class HisController extends Controller
         $fechaFin = Carbon::create($request->FechaFin);
 
         $atenciones = Atencion::with(['HisAtencion'])->where('Atenciones.IdServicioIngreso', $IdServicio)
-            /*->whereNotExists(function ($query) {
-                $query->select(DB::raw(1))
-                        ->from('HisAtenciones')
-                        ->whereColumn('IdAtencion', 'Atenciones.IdAtencion');
-            })*/
-            //->doesntHave('HisAtencion')
             ->where('Atenciones.idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->whereNotNull('Atenciones.FechaEgreso')
             ->where('Atenciones.IdMedicoIngreso', $IdMedico)
@@ -142,17 +137,20 @@ class HisController extends Controller
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.Diagnostico.TipoActividad',
                 'AtencionDiagnosticos.HisLab',
                 'AtencionDiagnosticos.HisLab2',
                 'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
 
-                'Procedimientos',
+                'Procedimientos.Producto',
+                'Procedimientos.Producto.TipoActividad',
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3',
 
                 'OtrasActividades.Producto',
+                'OtrasActividades.Producto.TipoActividad',
                 'OtrasActividades.HisLab',
                 'OtrasActividades.HisLab2',
                 'OtrasActividades.HisLab3',
@@ -288,16 +286,9 @@ class HisController extends Controller
     public function send(HisSend $his){
         try {
             $trama = $his->sendHis();
-            
             $resp = ServicioHisMinsa::enviarTrama($trama);
-            $resp['trama'] = $trama;
-            if($resp['estado'] == 'OK'){
-                $his->IdCitaMinsa = $resp['idCita'];
-                $his->IdEstado = HisEstado::ENVIADO;
-                $his->save();
-                $resp['His'] = new HisResource($his);
-            }
-            return response()->json($resp);
+            $response = $his->saveResponse($resp, $trama);  
+            return response()->json($response);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }

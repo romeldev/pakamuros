@@ -11,6 +11,7 @@ use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
@@ -203,7 +204,7 @@ class HisAtencion extends ModelBase
 
     public function atencionCe()
     {
-        return $this->hasOne(AtencionCe::class, 'idAtencion','IdAtencion');// revisar relacion; 
+        return $this->hasOne(AtencionCe::class, 'idAtencion','IdAtencion');
     }
 
     public function atencion()
@@ -219,6 +220,10 @@ class HisAtencion extends ModelBase
     public function pais()
     {
         return $this->belongsTo(Pais::class, 'IdPais', 'IdPais');
+    }
+
+    public function respuesta(){
+        return $this->hasOne(HisRespuesta::class, 'Id', 'Id')->withDefault();
     }
 
     /*public function getActividadesAttribute()
@@ -326,11 +331,15 @@ class HisAtencion extends ModelBase
         }
     }
 
+    public function getEstablecimientoAttribute(){
+        return Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
+    }
+
 
     public function saveHis($request, $fill=false){
         //dd($request->all());
-        //if(HisAtencion::where('IdAtencion',$request['IdAtencion'])->first()) return;
         if($fill) $request = $this->fillRequest($request);
+        //dd($request->all());
         $this->IdAtencion       = $request->IdAtencion;
         $this->IdPaciente       = $request->IdPaciente;
         $this->IdServicio       = $request->IdServicio;
@@ -362,6 +371,8 @@ class HisAtencion extends ModelBase
         $this->HoraIngreso      = $request->HoraIngreso;
         $this->IdPais           = $request->IdPais;
 
+        
+
         if(!$this->Id){
             $this->IdUsuarioCrea    = auth()->id();
             $this->FechaCrea        = now();
@@ -372,24 +383,23 @@ class HisAtencion extends ModelBase
         $this->IdFlag = $request->IdPaciente; // identificador de aplicatico
         $this->FgDiag = $this->Id; //flag del sistema
         $this->EstadoRegistro = "A";
+        $this->IdEstablecimiento = $this->Establecimiento->IdEstablecimiento;
+        $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
 
         $this->save();
 
+        //dd($this);
+
         $this->saveActividades($request->Actividades);
         $this->savePersonalAtiendeRegistra($request->PersonalAtiende, $request->PersonalRegistra);
-        //$this->saveDiagnosticos($request->Diagnosticos);
-        //$this->saveProcedimientos($request->Procedimientos);
 
         return $this;
         
     }
 
     public function savePersonalAtiendeRegistra($personalAtiende, $personalRegistra){
-        //dd($personalRegistra);
-        //dd($this->Id);
-        //dd($this->PersonalAtiendeRegistra);
+
         $this->PersonalAtiendeRegistra->IdHis = $this->Id;
-        //dd($this->personalAtiendeRegistra->IdHis);
         
         $this->PersonalAtiendeRegistra->IdEmpleadoAt = $personalAtiende['IdEmpleado'];
         $this->PersonalAtiendeRegistra->IdTipoDocumentoAt = $personalAtiende['IdTipoDocumento'];
@@ -405,11 +415,7 @@ class HisAtencion extends ModelBase
         $this->PersonalAtiendeRegistra->IdTipoEmpleadoReg = $personalRegistra['IdTipoEmpleado'];
         $this->PersonalAtiendeRegistra->IdCondicionReg = $personalRegistra['IdCondicion'];
 
-        //dd($this->PersonalAtiendeRegistra);
-
         $this->PersonalAtiendeRegistra->save();
-
-
     }
 
     public function saveActividades($data){
@@ -417,8 +423,8 @@ class HisAtencion extends ModelBase
         $arCx = [];
         $arCp = [];
         foreach ($data as $key => $actividad) {
-            
-            if( in_array($actividad['TipoItem'], ['CX','EX'])){
+            $tipo = $actividad['TipoAct'] ?? 'X';
+            if( in_array($actividad['TipoItem'], ['CX','EX']) || $tipo =='DX'){
                 $cx['IdHis'] = $this->Id;
                 $cx['Codigo'] = $actividad['Codigo'];
                 //$cx['CodigoLote'] = $actividad['CodigoLote'];
@@ -430,7 +436,7 @@ class HisAtencion extends ModelBase
                 $cx['TipoItem'] = $actividad['TipoItem'];
                 array_push($arCx, new HisDiagnostico($cx));
             }
-            if(in_array($actividad['TipoItem'], ['CP','PL'])){
+            if(in_array($actividad['TipoItem'], ['CP','PL']) || $tipo == 'PRO'){
                 $cp['IdHis'] = $this->Id;
                 $cp['Codigo'] = $actividad['Codigo'];
                 //$cp['CodigoLote'] = $actividad['CodigoLote'];
@@ -444,7 +450,7 @@ class HisAtencion extends ModelBase
 
             }
         }
-
+        
         $this->diagnosticos()->delete();
         $this->diagnosticos()->saveMany($arCx);
 
@@ -452,50 +458,8 @@ class HisAtencion extends ModelBase
         $this->procedimientos()->saveMany($arCp);
     }
 
-    /*public function saveDiagnosticos($data){
-        $diagnosticos = collect($data)->map(function($dx, $key){
-            $tipoDx = $dx['TipoP'] == 'X' ? 'P' : ($dx['TipoD'] == 'X' ? 'D' : 'R');
-            $datos['IdHis'] = $this->Id;
-            $datos['Codigo'] = $dx['Codigo'];
-            $datos['IdSubclasificacionDx'] = $dx['IdSubclasificacionDx'];
-            $datos['TipoDx'] = $tipoDx;
-            $datos['Orden'] = $key+1;
-            $datos['IdHisLab'] = $dx['IdLab1'];
-            $datos['IdHisLab2'] = $dx['IdLab2'];
-            $datos['IdHisLab3'] = $dx['IdLab3'];
-            return new HisDiagnostico($datos);
-        });
-        $this->diagnosticos()->delete();
-        $this->diagnosticos()->saveMany($diagnosticos);
-    }
-
-    public function saveProcedimientos($data){
-        $procedimientos = collect($data)->map(function($dx, $key){
-            $tipoDx = $dx['TipoP'] == 'X' ? 'P' : ($dx['TipoD'] == 'X' ? 'D' : 'R');
-            $datos['IdHis'] = $this->Id;
-            $datos['Codigo'] = $dx['Codigo'];
-            $datos['IdSubclasificacionDx'] = $dx['IdSubclasificacionDx'];
-            $datos['TipoDx'] = $tipoDx;
-            $datos['Orden'] = $key+1;
-            $datos['IdHisLab'] = $dx['IdLab1'];
-            $datos['IdHisLab2'] = $dx['IdLab2'];
-            $datos['IdHisLab3'] = $dx['IdLab3'];
-            return new HisProcedimiento($datos);
-        });
-        $this->procedimientos()->delete();
-        $this->procedimientos()->saveMany($procedimientos);
-    }*/
-
     public function fillRequest($request){
-        
-        $detalle = collect($request['Detalles']);
-        $dx = $detalle->filter(function($det){
-            return $det['TipoAct'] == 'DX';
-        });
-        $proc = $detalle->filter(function($det){
-            return $det['TipoAct'] == 'PRO';
-        });
-        
+        //dd($request['Actividades']);
         return (Object)[
             'IdAtencion'       => $request['IdAtencion'],
             'IdPaciente'       => $request['IdPaciente'],
@@ -526,10 +490,27 @@ class HisAtencion extends ModelBase
             'IdTipoCondicionALEstab'   => $request['IdTipoCondicionALEstab'],
             'FechaIngreso'     => $request['FechaIngreso'],
             'HoraIngreso'      => $request['HoraIngreso'],
-            'Diagnosticos'    => $dx,
-            'Procedimientos'  => $proc,
+            'IdPais'           => $request['Paciente']['IdPaisDomicilio'],
+            'IdEstado'         => HisEstado::ABIERTO,
+            'IdFlag'           => $request['Paciente']['IdPaciente'],
+            'Actividades'      => $request['Actividades'],
+            'PersonalAtiende'  => $request['PersonalAtiende'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']),
+            'PersonalRegistra' => $request['PersonalRegistra'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']), 
         ];
 
+    }
+
+    public function getPersonalAtiende($IdMedico){
+        $this->IdMedico = $IdMedico;
+        $empleado = $this->Medico->Empleado;
+        return [
+            'IdEmpleado' => $empleado->IdEmpleado,
+            'NumeroDocumento' => $empleado->NroDocumento,
+            'IdTipoDocumento' => $empleado->idTipoDocumento,
+            'IdPais' => $empleado->pais,
+            'IdTipoEmpleado' => $empleado->IdTipoEmpleado,
+            'IdCondicion' => $empleado->IdCondicionTrabajo,
+        ];
     }
 
 }

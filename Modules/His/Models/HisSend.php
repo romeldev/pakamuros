@@ -4,6 +4,7 @@ namespace Modules\His\Models;
 
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Establecimiento;
+use Modules\His\Http\Resources\HisResource;
 
 class HisSend extends HisAtencion
 {   
@@ -94,7 +95,7 @@ class HisSend extends HisAtencion
             'fechanacimiento' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->FechaNacimiento->format('Ymd'),
             'idsexo' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->TipoSexo->CodigoHis,
             'idpais' => (string) $this->PersonalAtiendeRegistra->PaisReg->Codigo,
-            'idestablecimiento' => $this->codigoEstablecimiento,
+            //'idestablecimiento' => $this->codigoEstablecimiento,
             'idcondicion' => (string) $this->PersonalAtiendeRegistra->CondicionReg->IdCondicionHis,
             'idprofesion' => (string) $this->PersonalAtiendeRegistra->TipoEmpleadoReg->TipoEmpleadoHIS,
         ];
@@ -112,7 +113,7 @@ class HisSend extends HisAtencion
             'fechanacimiento' => (string) $this->PersonalAtiendeRegistra->EmpleadoAtiende->FechaNacimiento->format('Ymd'),
             'idsexo' => (string) $this->PersonalAtiendeRegistra->EmpleadoAtiende->TipoSexo->CodigoHis,
             'idpais' => (string) $this->PersonalAtiendeRegistra->PaisAt->Codigo,
-            'idestablecimiento' => $this->codigoEstablecimiento,
+            //'idestablecimiento' => $this->codigoEstablecimiento,
             'idcondicion' => (string) $this->PersonalAtiendeRegistra->CondicionAt->IdCondicionHis,
             'idprofesion' => (string) $this->PersonalAtiendeRegistra->TipoEmpleadoAt->TipoEmpleadoHIS,
         ];
@@ -177,6 +178,22 @@ class HisSend extends HisAtencion
         });
 
         return array_merge($dx->toArray(),$cp->toArray());
+    }
+
+    public function saveResponse($response, $trama){
+        $this->Respuesta->Id = $this->Id;
+        $this->Respuesta->Trama = json_encode($trama);
+        $this->Respuesta->Respuesta = json_encode($response);
+        $this->Respuesta->save();
+
+        if($response['estado'] == 'OK'){
+            $this->IdCitaMinsa = $response['idCita'];
+            $this->IdEstado = HisEstado::ENVIADO;
+            $this->save();
+            $response['His'] = new HisResource($this);
+        }
+        
+        return $response;
     }
 
 }

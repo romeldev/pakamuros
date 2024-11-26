@@ -84,6 +84,7 @@ class DetalleHisResource extends JsonResource
             'IdPais' => $this->IdPais,
             'IdFlag' => $this->IdFlag,
             'IdEstado' => $this->IdEstado,
+            'IdCitaMinsa' => $this->IdCitaMinsa,
  
         ];
     }
@@ -94,9 +95,6 @@ class DetalleHisResource extends JsonResource
             $item = (object) [
                 'Orden'         => $dx->Orden,
                 'Descripcion'   => $dx->Diagnostico->Descripcion,
-                /*'TipoP'       =>  $dx->TipoDx=='P'? 'X': '',
-                'TipoD'         =>  $dx->TipoDx=='D'? 'X': '',
-                'TipoR'         =>  $dx->TipoDx=='R'? 'X': '',*/
                 'TipoDx'        =>  $dx->TipoDx,
                 'IdHisLab'      =>  $dx->IdHisLab,
                 'IdHisLab2'     =>  $dx->IdHisLab2,
@@ -110,9 +108,7 @@ class DetalleHisResource extends JsonResource
 
         foreach ($this->Procedimientos as $procedimiento) {
 
-            //$tipoDx = $procedimiento->TipoDx;
-
-            $item = (object) [
+             $item = (object) [
                 'Orden' => $procedimiento->Orden,
                 'Descripcion'   => $procedimiento->Producto->Nombre,
                 'TipoDx'        => $procedimiento->TipoDx,

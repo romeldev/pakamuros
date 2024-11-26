@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Edad;
+use Modules\His\Models\HisTipoActividad;
 
 class Diagnostico extends ModelSIGH {
 
@@ -38,6 +39,7 @@ class Diagnostico extends ModelSIGH {
         'Validado',
         'ValidadoEdad',
         'CodigoSinPto',
+        'IdTipoActividad',
     ];
 
     protected $casts = [
@@ -53,6 +55,7 @@ class Diagnostico extends ModelSIGH {
         'Morbilidad' => 'boolean',
         'Intrahospitalario' => 'boolean',
         'Restriccion' => 'boolean',
+        'IdTipoActividad' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -75,6 +78,11 @@ class Diagnostico extends ModelSIGH {
     public function getCodigoAttribute()
     {
         return trim($this->CodigoCIE10);
+    }
+
+    public function tipoActividad()
+    {
+        return $this->belongsTo(HisTipoActividad::class, 'IdTipoActividad', 'Id')->withDefault();
     }
 
     public function validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)

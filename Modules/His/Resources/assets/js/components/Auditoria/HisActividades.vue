@@ -44,6 +44,18 @@
                     </select>
                 </template-->
 
+                <template v-slot:[`item.TipoItem`]="{ item, index }" >
+                    <input
+                        v-model="item.TipoItem"
+                        :readonly="true"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`Actividades.${index}.TipoItem`)
+                        }"
+                    >
+                    </input>
+                </template>
+
                 <template v-slot:[`item.IdHisLab`]="{ item }" >
                     {{ getValorHis(item.IdHisLab) }}
                 </template>
@@ -205,6 +217,10 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .input-invalid {
+        border: solid;
+        border-width: 1px !important;
+        border-color: red !important
+    }
 </style>

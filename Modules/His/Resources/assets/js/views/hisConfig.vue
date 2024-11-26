@@ -125,7 +125,7 @@
                       </v-btn>
                     </td>
                 </tr>
-                <tr v-for="(det, indexDet) in item.Detalles" :key="indexDet" class="hover-row">
+                <tr v-for="(det, indexDet) in item.Actividades" :key="indexDet" class="hover-row">
                   <td class="text-left pl-1" style="width: 1000px;">
                     <!--input
                         :class="{
@@ -136,9 +136,9 @@
                       -->
                       {{ det.Descripcion }}
                   </td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoP }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoD }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoR }}</td>
+                  <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
+                  <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'D' ? 'X' : '' }}</td>
+                  <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'R' ? 'X' : ''}}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab1 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>

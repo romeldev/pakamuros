@@ -27,10 +27,9 @@
                         <v-row>
                             <v-col cols="12" sm="3" md="2">
                                 <v-text-field dense outlined
-                                    label="Número"
+                                    label="Cita Minsa"
                                     hide-details="auto"
-                                    :error="form.errors.has('NroFormato')"
-                                    :error-messages="form.errors.get('NroFormato')"
+                                    v-model="form.IdCitaMinsa"
                                     readonly
                                 ></v-text-field>
                             </v-col>
@@ -92,11 +91,11 @@
                                 <v-icon left v-else>mdi-file-outline</v-icon>
                                 EXÁMEN FÍSICO
                             </v-tab>
-                            <v-tab>
+                            <!--v-tab>
                                 <v-icon left color="error" v-if="errorObservacion">mdi-file-document-remove</v-icon>
                                 <v-icon left v-else>mdi-file-outline</v-icon>
                                 OBSERVACIÓN
-                            </v-tab>
+                            </v-tab-->
                         </v-tabs>
 
                         <v-tabs-items v-model="tab">
@@ -126,12 +125,12 @@
                                 />
                             </v-tab-item>
 
-                            <v-tab-item>
+                            <!--v-tab-item>
                                 <HisObservacion
                                     :form="form"
                                     :readonly="readonly"
                                 />
-                            </v-tab-item>
+                            </v-tab-item-->
                         </v-tabs-items>
 
                     </v-col>
@@ -209,6 +208,7 @@ export default {
 
             form: new Form({
                 Id: null,
+                IdCitaMinsa: null,
                 IdEstado: null,
                 IdAtencion: null,
                 IdServicio: null,
@@ -472,7 +472,8 @@ export default {
                 if(this.form.errors.has('Actividades'))  this.$toast('error', 'No tiene actividades registradas');
 
                 if(error.response && error.response.status == 422){
-                    if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
+                    this.$toast('error', 'Existen campos obligatorios')
+                    //if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
                 }else {
                     this.$toast('error', error.message)
                 }
