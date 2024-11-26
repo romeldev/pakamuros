@@ -471,7 +471,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('NombreSolicitante')"
                                                     :error-messages="form.errors.get('NombreSolicitante')"
-                                                     @input="validateLetters"
+                                                     @keypress="onlyLetters"
                                                 ></v-text-field>
                                             </v-col>
                                             <v-col cols="12"  >
@@ -1008,9 +1008,12 @@ export default {
             Echo.leave("cita");
             Echo.leave("cupo");
         },
-        validateLetters(value) {
-            this.form.NombreSolicitante = value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '');
-            // Permite solo letras, espacios y caracteres especiales para nombres en español
+        onlyLetters(event) {
+            const char = String.fromCharCode(event.keyCode);
+            const pattern = /^[A-Za-z\s]+$/; // Permite solo letras y espacios
+            if (!pattern.test(char)) {
+            event.preventDefault(); // Evita que se ingrese cualquier otro carácter
+            }
         },
 
         goHojaFiliacion(IdPaciente) {

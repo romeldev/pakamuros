@@ -108599,9 +108599,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee);
       }))();
     },
-    validateLetters: function validateLetters(value) {
-      this.form.NombreSolicitante = value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '');
-      // Permite solo letras, espacios y caracteres especiales para nombres en español
+    onlyLetters: function onlyLetters(event) {
+      var _char = String.fromCharCode(event.keyCode);
+      var pattern = /^[A-Za-z\s]+$/; // Permite solo letras y espacios
+      if (!pattern.test(_char)) {
+        event.preventDefault(); // Evita que se ingrese cualquier otro carácter
+      }
     },
     goHojaFiliacion: function goHojaFiliacion(IdPaciente) {
       window.open("/archivoclinico/pacientes/".concat(IdPaciente, "/hoja-filiacion"), '_blank');
@@ -262140,7 +262143,7 @@ var render = function render() {
       "error-messages": _vm.form.errors.get("NombreSolicitante")
     },
     on: {
-      input: _vm.validateLetters
+      keypress: _vm.onlyLetters
     },
     model: {
       value: _vm.form.NombreSolicitante,
