@@ -9,11 +9,12 @@
                 <v-icon left>{{ icon }}</v-icon>
                 {{ _title.toUpperCase() }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <div v-if="cama" class="text-center">
                     La cama esta ocupada por el paciente <b>{{ cama.Paciente.ApellidosNombres }}</b>. <br>
                     ¿Desea desocupar la cama?

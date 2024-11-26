@@ -415,7 +415,7 @@ export default {
 </script>
 <style scoped>
 .drawer-open {
-    margin-left: 20px; /* Margen cuando la barra lateral está abierta */
+    margin-left: 10px; /* Margen cuando la barra lateral está abierta */
 }
 
 .drawer-closed {

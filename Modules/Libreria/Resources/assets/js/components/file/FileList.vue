@@ -10,10 +10,10 @@
                             label="ETIQUETAS" outlined :error-messages="form.errors.get('EtiquetasIds')" multiple
                             @change="getData()" @keydown.enter="getData()">
                             <template v-slot:selection="{ item, index }">
-                                <v-chip label outlined color="primary" class="mt-1">
-                                    <v-icon left>mdi-label</v-icon>
+                                <v-chip label outlined color="primary" class="mt-1" small rounded>
+                                    <!-- <v-icon left>mdi-label</v-icon> -->
                                     <span>{{ item.text }}</span>
-                                    <v-icon right color="error" @click="rmTag(index)">mdi-close-circle</v-icon>
+                                    <v-icon right color="error" @click="rmTag(index)" small>mdi-close-circle</v-icon>
                                 </v-chip>
                             </template>
                         </v-autocomplete>
@@ -32,8 +32,8 @@
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
-                    </v-col> -->
-                    <v-spacer></v-spacer>
+                    </v-col>
+                    <v-spacer></v-spacer>-->
                 </template>
             </CDataFilter>
         </v-card-subtitle>
