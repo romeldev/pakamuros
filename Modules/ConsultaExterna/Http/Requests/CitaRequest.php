@@ -34,6 +34,7 @@ class CitaRequest extends FormRequest
             'HoraInicio' => 'required|date_format:H:i',
             'HoraFin' => 'required|date_format:H:i',
             'Edad' => 'required|integer|gte:0',
+            'Telefono' => 'required|digits:9',
             'IdTipoEdad' => 'required|integer|exists:sigh.TiposEdad,IdTipoEdad',
             'IdFuenteFinanciamiento' => 'required|integer|exists:sigh.FuentesFinanciamiento,IdFuenteFinanciamiento',
             'IdTipoFinanciamiento' => 'required|integer|exists:sigh.TiposFinanciamiento,IdTipoFinanciamiento',
@@ -63,5 +64,12 @@ class CitaRequest extends FormRequest
 
             });
         }
+    }
+    public function prepareForValidation()
+    {
+        // Limpiar el campo 'Telefono' eliminando todo lo que no sean números
+        $this->merge([
+            'Telefono' => preg_replace('/\D/', '', $this->Telefono),
+        ]);
     }
 }

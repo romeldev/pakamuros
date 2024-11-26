@@ -108599,11 +108599,46 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee);
       }))();
     },
-    onlyLetters: function onlyLetters(event) {
-      var _char = String.fromCharCode(event.keyCode);
-      var pattern = /^[A-Za-z\s]+$/; // Permite solo letras y espacios
-      if (!pattern.test(_char)) {
-        event.preventDefault(); // Evita que se ingrese cualquier otro carácter
+    cleanNumbers: function cleanNumbers(event) {
+      // Eliminar los números del texto ingresado
+      this.form.NombreSolicitante = this.form.NombreSolicitante.replace(/[0-9]/g, '');
+      this.form.NombreSolicitante = this.form.NombreSolicitante.trim();
+    },
+    cleanPhoneInput: function cleanPhoneInput() {
+      // Eliminar caracteres no numéricos (como - o +)
+      this.form.Telefono = this.form.Telefono.replace(/[^0-9]/g, '');
+    },
+    validatePhone: function validatePhone(value) {
+      var invalidNumbers = ["0000000",
+      // Fijo
+      "1234567",
+      // Fijo
+      "1111111",
+      // Fijo
+      "9999999",
+      // Fijo
+      "2222222", "3333333", "4444444", "5555555", "6666666", "7777777", "8888888", "000000000",
+      // Móvil
+      "123456789",
+      // Móvil
+      "111111111",
+      // Móvil
+      "999999999" // Móvil
+      ];
+      // Limpiar cualquier carácter no numérico
+      var cleanedValue = value.replace(/[^0-9]/g, '');
+
+      // Verificar si el número está en la lista de números inválidos
+      if (invalidNumbers.includes(cleanedValue)) {
+        this.form.Telefono = ''; // Resetea si el número es inválido
+        return;
+      }
+
+      // Validar que el número tenga entre 7 y 9 caracteres
+      if (cleanedValue.length && cleanedValue.length) {
+        this.form.Telefono = cleanedValue; // Asignar el número limpio si es válido
+      } else {
+        this.form.Telefono = ''; // Limpiar el campo si el número no es válido
       }
     },
     goHojaFiliacion: function goHojaFiliacion(IdPaciente) {
@@ -262137,13 +262172,14 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
+      type: "text",
       label: "Nombres Completos",
       "hide-details": "auto",
       error: _vm.form.errors.has("NombreSolicitante"),
       "error-messages": _vm.form.errors.get("NombreSolicitante")
     },
     on: {
-      keypress: _vm.onlyLetters
+      input: _vm.cleanNumbers
     },
     model: {
       value: _vm.form.NombreSolicitante,
@@ -262164,7 +262200,11 @@ var render = function render() {
       label: "Teléfono",
       "hide-details": "auto",
       error: _vm.form.errors.has("Telefono"),
-      "error-messages": _vm.form.errors.get("Telefono")
+      "error-messages": _vm.form.errors.get("Telefono"),
+      maxlength: "9"
+    },
+    on: {
+      input: _vm.validatePhone
     },
     model: {
       value: _vm.form.Telefono,
@@ -262177,9 +262217,18 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("div", {
-    staticClass: "alert alert-info"
-  }, [_vm._v("\n                                                Aviso: Los datos ingresados serán verificados y auditados regularmente. \n                                                Proporcionar información falsa podría derivar en sanciones.\n                                            ")])])], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_vm.form.GeneraOrden ? _c("v-col", {
+  }, [_c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "warning--text py-2"
+  }, [_c("v-icon", {
+    staticClass: "mr-2",
+    attrs: {
+      color: "warning"
+    }
+  }, [_vm._v("mdi-alert")]), _vm._v(" "), _c("b", [_vm._v("  Aviso: Los datos ingresados serán verificados y auditados regularmente. \n                                                        Proporcionar información falsa podría derivar en sanciones.")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_vm.form.GeneraOrden ? _c("v-col", {
     attrs: {
       cols: "12"
     }

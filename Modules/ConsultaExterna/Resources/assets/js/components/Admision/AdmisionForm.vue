@@ -466,12 +466,13 @@
                                         <v-row class="align-center">
                                             <v-col cols="12"  >
                                                 <v-text-field dense outlined
+                                                   type="text"
                                                     label="Nombres Completos"
                                                     v-model="form.NombreSolicitante"
                                                     hide-details="auto"
                                                     :error="form.errors.has('NombreSolicitante')"
                                                     :error-messages="form.errors.get('NombreSolicitante')"
-                                                     @keypress="onlyLetters"
+                                                    @input="cleanNumbers"
                                                 ></v-text-field>
                                             </v-col>
                                             <v-col cols="12"  >
@@ -482,17 +483,20 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('Telefono')"
                                                     :error-messages="form.errors.get('Telefono')"
+                                                     maxlength="9"
+                                                     @input="validatePhone"
                                                 ></v-text-field>
                                              
                                             </v-col>
                                             <v-col cols="12"  >
-                                                <div class="alert alert-info">
-                                                    Aviso: Los datos ingresados serán verificados y auditados regularmente. 
-                                                    Proporcionar información falsa podría derivar en sanciones.
-                                                </div>
+                                                <v-card outlined>
+                                                    <v-card-subtitle class="warning--text py-2">
+                                                        <v-icon color="warning" class="mr-2">mdi-alert</v-icon>
+                                                        <b>  Aviso: Los datos ingresados serán verificados y auditados regularmente. 
+                                                            Proporcionar información falsa podría derivar en sanciones.</b>
+                                                    </v-card-subtitle>
+                                                </v-card>
                                             </v-col>
-                                    
-                                           
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -1015,11 +1019,49 @@ export default {
             Echo.leave("cita");
             Echo.leave("cupo");
         },
-        onlyLetters(event) {
-            const char = String.fromCharCode(event.keyCode);
-            const pattern = /^[A-Za-z\s]+$/; // Permite solo letras y espacios
-            if (!pattern.test(char)) {
-            event.preventDefault(); // Evita que se ingrese cualquier otro carácter
+    
+        cleanNumbers(event) {
+            // Eliminar los números del texto ingresado
+            this.form.NombreSolicitante = this.form.NombreSolicitante.replace(/[0-9]/g, '');
+            this.form.NombreSolicitante = this.form.NombreSolicitante.trim();
+        },
+        cleanPhoneInput() {
+            // Eliminar caracteres no numéricos (como - o +)
+            this.form.Telefono = this.form.Telefono.replace(/[^0-9]/g, '');
+        },
+        
+        validatePhone(value) {
+            const invalidNumbers = [
+                "0000000", // Fijo
+                "1234567", // Fijo
+                "1111111", // Fijo
+                "9999999", // Fijo
+                "2222222",
+                "3333333",
+                "4444444",
+                "5555555",
+                "6666666",
+                "7777777",
+                "8888888",
+                "000000000", // Móvil
+                "123456789", // Móvil
+                "111111111", // Móvil
+                "999999999", // Móvil
+            ];
+            // Limpiar cualquier carácter no numérico
+            let cleanedValue = value.replace(/[^0-9]/g, '');
+
+            // Verificar si el número está en la lista de números inválidos
+            if (invalidNumbers.includes(cleanedValue)) {
+                this.form.Telefono = ''; // Resetea si el número es inválido
+                return;
+            }
+
+            // Validar que el número tenga entre 7 y 9 caracteres
+            if (cleanedValue.length  && cleanedValue.length ) {
+                this.form.Telefono = cleanedValue; // Asignar el número limpio si es válido
+            } else {
+                this.form.Telefono = ''; // Limpiar el campo si el número no es válido
             }
         },
         goHojaFiliacion(IdPaciente) {
