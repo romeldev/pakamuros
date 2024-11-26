@@ -1015,7 +1015,6 @@ export default {
             event.preventDefault(); // Evita que se ingrese cualquier otro carácter
             }
         },
-
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
