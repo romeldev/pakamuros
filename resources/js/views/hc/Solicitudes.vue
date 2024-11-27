@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS" @click:search="getData()" filter enableDownload>
+            <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS" @click:search="getData()" enableDownload>
                 <template #body.append>
                     <v-col cols="12" sm="7" md="4">
                         <v-text-field dense outlined clearable type="search" label="Buscar filtro"
@@ -63,7 +63,7 @@
                 <template #footer.append>
                     <div class="text-right">
                         <v-btn color="error" class="mr-2" :block="$vuetify.breakpoint.xsOnly" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit">
-                                <v-icon left>mdi-file-pdf-box </v-icon>Exportar PDF
+                                <v-icon left>mdi-file-pdf-box </v-icon>Exportar
                         </v-btn>
                         <v-btn color="#107D42" class="mr-2" :block="$vuetify.breakpoint.xsOnly" dark small  @click.prevent="clickDownload('excel')"
                                 :loading="loading_submit">

@@ -1,10 +1,10 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters  iconTag="gif-cita" textTag="ADMISIÓN" :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
+            <c-basic-filters  iconTag="gif-cita" textTag="ADMISIÓN" :form.sync="filters" :resource="apiResource" filtros :donwload.sync="donwload" :pdf="false"
                 :excel="false" @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
                 @crudClicked="$refs.seleccionformref.openForm($event)">
-                <template v-slot:title> ADMISION </template>
+                <template v-slot:title> ADMISIÓN </template>
                 <template slot="filters" slot-scope="{ meta }">
                     <div class="col-md-4 col-lg-2">
                         <v-autocomplete label="Admisionista" v-model="filters.admisionista_id" :items="meta.admisionistas"

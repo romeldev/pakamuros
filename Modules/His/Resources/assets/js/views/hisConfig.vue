@@ -9,12 +9,12 @@
                             <v-icon left small>{{ icon }}</v-icon>
                             HISEAR ATENCIONES
                         </v-chip>
-                        <v-btn small text class="font-weight-bold font-custom control-label"
+                        <!-- <v-btn small text class="font-weight-bold font-custom control-label"
                             :color="isVisible ? 'error' : 'primary'"
                             @click="toggleVisibility"
                             dark>
                             <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
-                        </v-btn>
+                        </v-btn> -->
                     </v-col>
                 </v-row>
             </legend>

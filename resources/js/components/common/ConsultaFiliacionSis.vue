@@ -66,7 +66,7 @@
                                     :error-messages="form.errors.get('PorDocumento')"
                                 ></v-radio>
                                 <v-radio
-                                    label="Por Filiacion"
+                                    label="Por Filiación"
                                     value="PorFiliacion"
                                     :error="form.errors.has('PorFiliacion')"
                                     :error-messages="form.errors.get('PorFiliacion')"

@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-title>
             <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable crud>
+                @click:clean="clearForm()" clearable crud>
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>
@@ -73,7 +73,7 @@ export default {
     },
     data: () => ({
         icon: "mdi-file-document",
-        title: " COMPROBANTE DETALLADO",
+        title: "REPORTE DETALLADO",
         apiUrl: "/caja/comprobante/detalle",
         meta: {},
         form: new Form({

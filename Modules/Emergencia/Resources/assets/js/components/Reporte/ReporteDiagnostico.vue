@@ -9,13 +9,13 @@
                             <v-icon left small>{{ icon }}</v-icon>
                                 {{ title }}
                         </v-chip>
-                        <v-btn text small class="font-weight-bold font-custom control-label"
+                        <!-- <v-btn text small class="font-weight-bold font-custom control-label"
                             :color="isVisible ? 'error' : 'primary'"
                             @click="toggleVisibility"
                             dark>
 
                             <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
-                        </v-btn>
+                        </v-btn> -->
                     </v-col>
                     <v-spacer></v-spacer>
                         <v-col cols="auto" class="d-flex flex-column flex-sm-row">
@@ -191,7 +191,7 @@ export default {
         apiReport: "/emergencia/reporte/atencion-diagnostico",
         headers: [],
         pacientes: [],
-        isVisible: false,  //Controla la visibilidad
+        isVisible: true,  //Controla la visibilidad
         form : new Form({
             filtroFecha: 'I',
             archivo: null,

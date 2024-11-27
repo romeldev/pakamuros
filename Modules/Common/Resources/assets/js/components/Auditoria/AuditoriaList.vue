@@ -99,7 +99,7 @@
                     <v-pagination
                         v-model="page"
                         :length="pageCount"
-                        total-visible="6"
+                        total-visible="5"
                         @input="getData(false)"
                     ></v-pagination>
                 </v-col>

@@ -11,12 +11,12 @@
                                 <v-icon small left>{{ icon }}</v-icon>
                                 {{ title }}
                             </v-chip>
-                            <v-btn text class="font-weight-bold font-custom control-label"
+                            <!-- <v-btn text class="font-weight-bold font-custom control-label"
                                 :color="isVisible ? 'error' : 'primary'"
                                 @click="toggleVisibility"
                                 dark>
                                 <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
-                            </v-btn>
+                            </v-btn> -->
                             <!-- <v-spacer></v-spacer> -->
 
                         </v-col>
@@ -28,7 +28,7 @@
                             </v-btn>
                             <v-btn depressed small class="ml-2" color="error" :loading="form.busy" @click="generarReporte()">
                                 <v-icon left>mdi-file-pdf-box</v-icon>
-                                EXPORTAR
+                                GENERAR PDF CONSOLIDADO
                                 <!-- PDF CONSOLIDADO -->
                             </v-btn>
                         </v-col>

@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters iconTag="gif-cita" textTag="SOLICITUD DE HOSPITALIZACIÓN" :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
+            <c-basic-filters iconTag="gif-cita" textTag="SOLICITUD DE HOSPITALIZACIÓN" :form.sync="filters" filtros :resource="apiResource" :donwload.sync="donwload" :pdf="false"
                 :excel="false" create @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
                 @crudClicked="$refs.frmRef.openForm($event)">
                 <template v-slot:title> SOLICITUD DE HOSPITALIZACIÓN </template>

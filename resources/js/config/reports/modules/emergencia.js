@@ -6,7 +6,7 @@ export default {
     items: [
         {
             icon: "mdi-file-document",
-            title: "Ingresos diarios",
+            title: "Ingresos diarios detallado",
             to: {
                 name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria",
             },

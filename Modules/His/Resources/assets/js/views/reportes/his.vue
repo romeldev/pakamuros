@@ -9,7 +9,7 @@
       <v-card-text>
         <v-row>
           <!-- IdMedico -->
-          <v-col cols="12" sm="6" md="5">
+          <v-col cols="12" sm="12" md="12">
             <v-autocomplete
               outlined dense clearable
               :items="meta.medicos"
@@ -22,7 +22,7 @@
             ></v-autocomplete>
           </v-col>
           <!-- IdServicio -->
-          <v-col cols="12" sm="6" md="5">
+          <v-col cols="12" sm="12" md="12">
             <v-autocomplete
               outlined dense clearable
               :items="meta.servicios"
@@ -35,7 +35,7 @@
             ></v-autocomplete>
           </v-col>
           <!-- Turno -->
-          <v-col cols="5" sm="6" md="2">
+          <v-col cols="12" sm="12" md="12">
             <v-select
               outlined dense
               :items="turnos"
@@ -48,7 +48,7 @@
             ></v-select>
           </v-col>
           <!-- Fecha -->
-          <v-col cols="7" sm="6" md="4">
+          <v-col cols="12" sm="12" md="6">
             <v-text-field
               outlined dense clearable
               type="datetime-local"
@@ -59,7 +59,7 @@
               :error-messages="form.errors.get('FechaInicio')"
             ></v-text-field>
           </v-col>
-          <v-col cols="7" sm="6" md="4">
+          <v-col cols="12" sm="12" md="6">
             <v-text-field
               outlined dense clearable
               type="datetime-local"
@@ -82,8 +82,8 @@
                         v-model="form.ordenes">
             </v-checkbox>
           </v-col-->
-          <v-col cols="5" sm="6" md="4">
-            <v-checkbox label="Triaje" dense
+          <v-col cols="12" sm="6" md="4">
+            <v-checkbox label="Agregar Triaje" dense
                     hide-details="auto"
                     v-model="form.triaje">
             </v-checkbox>

@@ -9,21 +9,21 @@
                             <v-icon left small>{{ icon }}</v-icon>
                             {{ title }}
                         </v-chip>
-                        <v-btn small text class="font-weight-bold font-custom control-label"
+                        <!-- <v-btn small text class="font-weight-bold font-custom control-label"
                             :color="isVisible ? 'error' : 'primary'"
                             @click="toggleVisibility"
                             dark>
                             <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
-                        </v-btn>
+                        </v-btn> -->
 
                     </v-col>
                     <v-spacer></v-spacer>
                     <v-col class="text-right">
-                        <v-btn color="orange lighten-2" class="" small :block="$vuetify.breakpoint.xsOnly" :href="urlPowerBi" target="_blank" style="text-decoration: none;">
+                        <v-btn color="orange lighten-2" class="" small :href="urlPowerBi" target="_blank" style="text-decoration: none;">
                             <img src="./img/powerbi_icon.svg" alt="Power BI" style="width: 24px; height: 24px;"/>
                             Power BI
                         </v-btn>
-                        <v-btn color="#107D42" small dark :block="$vuetify.breakpoint.xsOnly" @click="exportExcel()">
+                        <v-btn color="#107D42" small dark @click="exportExcel()">
                             <v-icon left> mdi-microsoft-excel </v-icon>Exportar
                         </v-btn>
                     </v-col>

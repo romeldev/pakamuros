@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <CDataFilter iconTag="gif-cita" textTag="REPORTE DE CITAS" @click:search="getData()" filter enableDownload>
+            <CDataFilter iconTag="gif-cita" textTag="REPORTE DE CITAS" @click:search="getData()" enableDownload>
                 <template #body.append>
 
                     <!-- <div class="col-md-3 col-lg-3"> -->

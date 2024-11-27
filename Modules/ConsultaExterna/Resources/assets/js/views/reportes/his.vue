@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined class="elevation-2">
+    <v-card outlined class="elevation-2 d-flex justify-center" width="50rem">
       <v-card-title>
         <v-icon left>mdi-file</v-icon>
         IMPRIME FORMATO HIS - CE
@@ -9,7 +9,7 @@
       <v-card-text>
         <v-row dense>
           <!-- IdMedico -->
-          <v-col cols="12" sm="12" md="6">
+          <v-col cols="12" sm="12" md="12">
             <v-autocomplete
               outlined
               dense clearable
@@ -23,7 +23,7 @@
             ></v-autocomplete>
           </v-col>
           <!-- IdServicio -->
-          <v-col cols="6" sm="6" md="6">
+          <v-col cols="12" sm="12" md="12">
             <v-autocomplete
               outlined
               dense clearable
@@ -37,7 +37,7 @@
             ></v-autocomplete>
           </v-col>
           <!-- Turno -->
-          <v-col cols="6" sm="6" md="4">
+          <v-col cols="12" sm="12" md="12">
             <v-select
               outlined
               dense clearable
@@ -51,7 +51,7 @@
             ></v-select>
           </v-col>
           <!-- Fecha -->
-          <v-col cols="12" sm="6" md="4">
+          <v-col cols="12" sm="6" md="6">
             <v-text-field
               outlined
               dense clearable
@@ -63,7 +63,7 @@
               :error-messages="form.errors.get('FechaInicio')"
             ></v-text-field>
           </v-col>
-          <v-col cols="12" sm="6" md="4">
+          <v-col cols="12" sm="6" md="6">
             <v-text-field
               outlined
               dense clearable
@@ -75,20 +75,20 @@
               :error-messages="form.errors.get('FechaFin')"
             ></v-text-field>
           </v-col>
-          <v-col cols="6" sm="4" md="4" class="d-flex justify-center">
-            <v-checkbox label="Procedimientos"
+          <v-col cols="12" sm="6" md="6" class="d-flex justify-center">
+            <v-checkbox label="Agregar Procedimientos"
                       hide-details="auto" class="custom-checkbox"
                       v-model="form.procedimientos">
             </v-checkbox>
           </v-col>
-          <v-col cols="6" sm="4" md="4" class="d-flex justify-center">
-            <v-checkbox label="Órdenes Médicas"
+          <v-col cols="12" sm="6" md="6" class="d-flex justify-center">
+            <v-checkbox label="Agregar Órdenes Médicas"
                         hide-details="auto" class="custom-checkbox"
                         v-model="form.ordenes">
             </v-checkbox>
           </v-col>
-          <v-col cols="12" sm="4" md="4" class="d-flex justify-center">
-            <v-checkbox label="Triaje"
+          <v-col cols="12" sm="12" md="12" class="d-flex justify-center">
+            <v-checkbox label="Agregar Triaje"
                     hide-details="auto" class="custom-checkbox"
                     v-model="form.triaje">
             </v-checkbox>

@@ -6,7 +6,7 @@ export default {
     items: [
         {
             icon: "mdi-file-document",
-            title: "Reporte caja diario",
+            title: "Reporte de caja",
             to: {
                 name: "caja-reporte",
             },

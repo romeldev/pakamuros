@@ -22,13 +22,15 @@
 
                                     <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
                                 </v-btn> -->
-                                <template v-if="!see_more">
+                                <template v-if="filtros">
+                                    <template v-if="!see_more">
                                     <v-btn text small color="primary" class="font-weight-bold font-custom control-label" @click="clickSeeMore"><strong>
                                             + Filtros</strong></v-btn>
                                 </template>
                                 <template v-else>
                                     <v-btn text small color="error" class="font-weight-bold font-custom control-label" @click="clickSeeMore"><strong>
                                             - Filtros</strong></v-btn>
+                                </template>
                                 </template>
                             </div>
                         </div>
@@ -114,9 +116,10 @@ export default {
         create: { type: Boolean, default: false },
         resource: { type: String, required: true },
         icon: { type: String, default: "mdi-label" },
+        filtros: { type: Boolean, default: false, },
     },
     data: () => ({
-        see_more: false,
+        see_more: true,
         loading_submit: false,
         meta: new Array(),
         records: new Array(),

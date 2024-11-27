@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <CDataFilter filter :iconTag="icon" :textTag="textTag" @click:search="getData()" crud>
+            <CDataFilter :iconTag="icon" :textTag="textTag" @click:search="getData()" crud>
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>

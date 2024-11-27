@@ -86092,7 +86092,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: "mdi-file-document",
-      title: " COMPROBANTE DETALLADO",
+      title: "REPORTE DETALLADO",
       apiUrl: "/caja/comprobante/detalle",
       meta: {},
       form: new Form({
@@ -129071,7 +129071,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       apiReport: "/emergencia/reporte/atencion-diagnostico",
       headers: [],
       pacientes: [],
-      isVisible: false,
+      isVisible: true,
       //Controla la visibilidad
       form: new Form({
         filtroFecha: 'I',
@@ -169988,15 +169988,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.updateDescripcion(event.target.value, idAtencion, detalle)
       }, 500);
     },
-      updateDescripcion(newDescripcion,idAtencion, detalle){
-        const orden = detalle.Orden
+     updateDescripcion(newDescripcion,idAtencion, detalle){
+       const orden = detalle.Orden
       const atencion = this.items.find(item => item.IdAtencion === idAtencion);
       if (!atencion) return;
       const index = atencion.Detalles.findIndex(detalle => detalle.Orden === orden);
       if(index !== -1){
         atencion.Detalles[index].Descripcion = newDescripcion
       }
-      },*/
+     },*/
     handleAccion: function handleAccion(accion, idAtencion, detalle) {
       var orden = detalle.Orden;
       if (accion == 'ELIMINAR') {
@@ -198804,11 +198804,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     icon: {
       type: String,
       "default": "mdi-label"
+    },
+    filtros: {
+      type: Boolean,
+      "default": false
     }
   },
   data: function data() {
     return {
-      see_more: false,
+      see_more: true,
       loading_submit: false,
       meta: new Array(),
       records: new Array(),
@@ -233142,7 +233146,6 @@ var render = function render() {
     attrs: {
       iconTag: _vm.icon,
       textTag: _vm.title,
-      filter: "",
       clearable: "",
       crud: ""
     },
@@ -243391,6 +243394,7 @@ var render = function render() {
       iconTag: "gif-cita",
       textTag: "SOLICITUD SALA DE OPERACIÓN",
       form: _vm.filters,
+      filtros: "",
       resource: _vm.apiResource,
       pdf: false,
       excel: false,
@@ -244649,7 +244653,7 @@ var render = function render() {
   }, [_c("v-pagination", {
     attrs: {
       length: _vm.pageCount,
-      "total-visible": "6"
+      "total-visible": "5"
     },
     on: {
       input: function input($event) {
@@ -260699,6 +260703,7 @@ var render = function render() {
       iconTag: "gif-cita",
       textTag: "SOLICITUD DE HOSPITALIZACIÓN",
       form: _vm.filters,
+      filtros: "",
       resource: _vm.apiResource,
       donwload: _vm.donwload,
       pdf: false,
@@ -275184,7 +275189,6 @@ var render = function render() {
     attrs: {
       iconTag: "gif-cita",
       textTag: "REPORTE DE CITAS",
-      filter: "",
       enableDownload: ""
     },
     on: {
@@ -275578,9 +275582,10 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
-    staticClass: "elevation-2",
+    staticClass: "elevation-2 d-flex justify-center",
     attrs: {
-      outlined: ""
+      outlined: "",
+      width: "50rem"
     }
   }, [_c("v-card-title", [_c("v-icon", {
     attrs: {
@@ -275596,7 +275601,7 @@ var render = function render() {
     attrs: {
       cols: "12",
       sm: "12",
-      md: "6"
+      md: "12"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -275619,9 +275624,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
-      sm: "6",
-      md: "6"
+      cols: "12",
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -275644,9 +275649,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "6",
-      sm: "6",
-      md: "4"
+      cols: "12",
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-select", {
     attrs: {
@@ -275675,7 +275680,7 @@ var render = function render() {
     attrs: {
       cols: "12",
       sm: "6",
-      md: "4"
+      md: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -275699,7 +275704,7 @@ var render = function render() {
     attrs: {
       cols: "12",
       sm: "6",
-      md: "4"
+      md: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -275722,14 +275727,14 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "d-flex justify-center",
     attrs: {
-      cols: "6",
-      sm: "4",
-      md: "4"
+      cols: "12",
+      sm: "6",
+      md: "6"
     }
   }, [_c("v-checkbox", {
     staticClass: "custom-checkbox",
     attrs: {
-      label: "Procedimientos",
+      label: "Agregar Procedimientos",
       "hide-details": "auto"
     },
     model: {
@@ -275742,14 +275747,14 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "d-flex justify-center",
     attrs: {
-      cols: "6",
-      sm: "4",
-      md: "4"
+      cols: "12",
+      sm: "6",
+      md: "6"
     }
   }, [_c("v-checkbox", {
     staticClass: "custom-checkbox",
     attrs: {
-      label: "Órdenes Médicas",
+      label: "Agregar Órdenes Médicas",
       "hide-details": "auto"
     },
     model: {
@@ -275763,13 +275768,13 @@ var render = function render() {
     staticClass: "d-flex justify-center",
     attrs: {
       cols: "12",
-      sm: "4",
-      md: "4"
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-checkbox", {
     staticClass: "custom-checkbox",
     attrs: {
-      label: "Triaje",
+      label: "Agregar Triaje",
       "hide-details": "auto"
     },
     model: {
@@ -285947,18 +285952,7 @@ var render = function render() {
       left: "",
       small: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                            " + _vm._s(_vm.title) + "\n                    ")], 1), _vm._v(" "), _c("v-btn", {
-    staticClass: "font-weight-bold font-custom control-label",
-    attrs: {
-      text: "",
-      small: "",
-      color: _vm.isVisible ? "error" : "primary",
-      dark: ""
-    },
-    on: {
-      click: _vm.toggleVisibility
-    }
-  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-col", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                            " + _vm._s(_vm.title) + "\n                    ")], 1)], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-col", {
     staticClass: "d-flex flex-column flex-sm-row",
     attrs: {
       cols: "auto"
@@ -334783,18 +334777,7 @@ var render = function render() {
       left: "",
       small: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                            ATENCIONES HISEADAS\n                        ")], 1), _vm._v(" "), _c("v-btn", {
-    staticClass: "font-weight-bold font-custom control-label",
-    attrs: {
-      text: "",
-      small: "",
-      color: _vm.isVisible ? "error" : "primary",
-      dark: ""
-    },
-    on: {
-      click: _vm.toggleVisibility
-    }
-  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                        ")])], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", [_c("v-col", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                            ATENCIONES HISEADAS\n                        ")], 1)], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
       sm: "5",
@@ -335757,18 +335740,7 @@ var render = function render() {
       left: "",
       small: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        HISEAR ATENCIONES\n                    ")], 1), _vm._v(" "), _c("v-btn", {
-    staticClass: "font-weight-bold font-custom control-label",
-    attrs: {
-      small: "",
-      text: "",
-      color: _vm.isVisible ? "error" : "primary",
-      dark: ""
-    },
-    on: {
-      click: _vm.toggleVisibility
-    }
-  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", [_c("v-col", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        HISEAR ATENCIONES\n                    ")], 1)], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
       sm: "5",
@@ -336219,8 +336191,8 @@ var render = function render() {
   }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
-      sm: "6",
-      md: "5"
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -336244,8 +336216,8 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "6",
-      md: "5"
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -336268,9 +336240,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "5",
-      sm: "6",
-      md: "2"
+      cols: "12",
+      sm: "12",
+      md: "12"
     }
   }, [_c("v-select", {
     attrs: {
@@ -336296,9 +336268,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "7",
-      sm: "6",
-      md: "4"
+      cols: "12",
+      sm: "12",
+      md: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -336320,9 +336292,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "7",
-      sm: "6",
-      md: "4"
+      cols: "12",
+      sm: "12",
+      md: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -336344,13 +336316,13 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "5",
+      cols: "12",
       sm: "6",
       md: "4"
     }
   }, [_c("v-checkbox", {
     attrs: {
-      label: "Triaje",
+      label: "Agregar Triaje",
       dense: "",
       "hide-details": "auto"
     },
@@ -337898,6 +337870,7 @@ var render = function render() {
       textTag: "ADMISIÓN",
       form: _vm.filters,
       resource: _vm.apiResource,
+      filtros: "",
       donwload: _vm.donwload,
       pdf: false,
       excel: false
@@ -337919,7 +337892,7 @@ var render = function render() {
     scopedSlots: _vm._u([{
       key: "title",
       fn: function fn() {
-        return [_vm._v(" ADMISION ")];
+        return [_vm._v(" ADMISIÓN ")];
       },
       proxy: true
     }, {
@@ -338432,7 +338405,7 @@ var render = function render() {
     scopedSlots: _vm._u([{
       key: "title",
       fn: function fn() {
-        return [_vm._v(" INGRESOS DETALLADOS DIARIOS")];
+        return [_vm._v(" INGRESOS DIARIOS DETALLADO")];
       },
       proxy: true
     }, {
@@ -344394,7 +344367,6 @@ var render = function render() {
     }
   }, [_c("v-card-title", [_c("CDataFilter", {
     attrs: {
-      filter: "",
       iconTag: _vm.icon,
       textTag: _vm.textTag,
       crud: ""
@@ -349901,18 +349873,7 @@ var render = function render() {
       left: "",
       small: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")], 1), _vm._v(" "), _c("v-btn", {
-    staticClass: "font-weight-bold font-custom control-label",
-    attrs: {
-      small: "",
-      text: "",
-      color: _vm.isVisible ? "error" : "primary",
-      dark: ""
-    },
-    on: {
-      click: _vm.toggleVisibility
-    }
-  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                    ")])], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-col", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")], 1)], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-col", {
     staticClass: "text-right"
   }, [_c("v-btn", {
     staticStyle: {
@@ -349921,7 +349882,6 @@ var render = function render() {
     attrs: {
       color: "orange lighten-2",
       small: "",
-      block: _vm.$vuetify.breakpoint.xsOnly,
       href: _vm.urlPowerBi,
       target: "_blank"
     }
@@ -349938,8 +349898,7 @@ var render = function render() {
     attrs: {
       color: "#107D42",
       small: "",
-      dark: "",
-      block: _vm.$vuetify.breakpoint.xsOnly
+      dark: ""
     },
     on: {
       click: function click($event) {
@@ -374079,7 +374038,7 @@ var render = function render() {
       width: "24",
       height: "24"
     }
-  }), _vm._v(" "), _vm._t("title")], 2), _vm._v(" "), !_vm.see_more ? [_c("v-btn", {
+  }), _vm._v(" "), _vm._t("title")], 2), _vm._v(" "), _vm.filtros ? [!_vm.see_more ? [_c("v-btn", {
     staticClass: "font-weight-bold font-custom control-label",
     attrs: {
       text: "",
@@ -374099,7 +374058,7 @@ var render = function render() {
     on: {
       click: _vm.clickSeeMore
     }
-  }, [_c("strong", [_vm._v("\n                                        - Filtros")])])]], 2)]), _vm._v(" "), _vm.create ? _c("div", {
+  }, [_c("strong", [_vm._v("\n                                        - Filtros")])])]] : _vm._e()], 2)]), _vm._v(" "), _vm.create ? _c("div", {
     staticClass: "col-md-4 text-right"
   }, [_vm._t("optButtons", function () {
     return [_c("v-btn", {
@@ -376984,17 +376943,7 @@ var render = function render() {
       icon: _vm.iconTag,
       color: _vm.iconColor
     }
-  }), _vm._v("\n            " + _vm._s(_vm.textTag) + "\n          ")], 1), _vm._v(" "), [_c("v-btn", {
-    staticClass: "font-weight-bold font-custom control-label",
-    attrs: {
-      color: _vm.see_more ? "primary" : "error",
-      small: "",
-      text: ""
-    },
-    on: {
-      click: _vm.clickSeeMore
-    }
-  }, [_c("strong", [_vm._v(" " + _vm._s(_vm.see_more ? "+ Filtros" : "- Filtros") + "\n                ")])])]], 2), _vm._v(" "), [_vm._t("downloads", function () {
+  }), _vm._v("\n            " + _vm._s(_vm.textTag) + "\n          ")], 1), _vm._v(" "), void 0], 2), _vm._v(" "), [_vm._t("downloads", function () {
     return [[_vm.pdf ? _c("v-btn", {
       attrs: {
         color: "error",
@@ -377834,7 +377783,7 @@ var render = function render() {
     }
   }), _vm._v(" "), _c("v-radio", {
     attrs: {
-      label: "Por Filiacion",
+      label: "Por Filiación",
       value: "PorFiliacion",
       error: _vm.form.errors.has("PorFiliacion"),
       "error-messages": _vm.form.errors.get("PorFiliacion")
@@ -384133,14 +384082,20 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-card", [_c("v-card-title", [_c("v-icon", {
+  return _c("v-card", {
+    staticClass: "elevation-0"
+  }, [_c("v-card-title", [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-text-box-search")]), _vm._v("\n        REPORTES DE CAJA DIARIO\n    ")], 1), _vm._v(" "), _c("v-divider", {
+  }, [_vm._v("mdi-text-box-search")]), _vm._v("\n        REPORTES DE CAJA\n    ")], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
-  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-tabs", {
-    staticClass: "mb-0",
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-tabs", {
+    staticClass: "mb-0 rounded elevation-2",
     attrs: {
       dense: "",
       "background-color": "#0c3d5b",
@@ -384154,7 +384109,7 @@ var render = function render() {
       },
       expression: "tab"
     }
-  }, [_c("v-tab", [_vm._v("REPORTE POR CAJERO")]), _vm._v(" "), _c("v-tab", [_vm._v("REPORTE POR CAJA")]), _vm._v(" "), _c("v-tab-item", [_c("reporte-cajero")], 1), _vm._v(" "), _c("v-tab-item", [_c("reporte-caja")], 1)], 1)], 1)], 1)], 1);
+  }, [_c("v-tab", [_vm._v("REPORTE POR CAJERO")]), _vm._v(" "), _c("v-tab", [_vm._v("REPORTE POR CAJA")]), _vm._v(" "), _c("v-tab-item", [_c("reporte-cajero")], 1), _vm._v(" "), _c("v-tab-item", [_c("reporte-caja")], 1)], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -385333,7 +385288,6 @@ var render = function render() {
     attrs: {
       iconTag: "gif-cita",
       textTag: "CITAS SOLICITADAS",
-      filter: "",
       enableDownload: ""
     },
     on: {
@@ -385660,7 +385614,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v("mdi-file-pdf-box ")]), _vm._v("Exportar PDF\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+        }, [_vm._v("mdi-file-pdf-box ")]), _vm._v("Exportar\n                    ")], 1), _vm._v(" "), _c("v-btn", {
           staticClass: "mr-2",
           attrs: {
             color: "#107D42",
@@ -389081,17 +389035,7 @@ var render = function render() {
       small: "",
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                            " + _vm._s(_vm.title) + "\n                        ")], 1), _vm._v(" "), _c("v-btn", {
-    staticClass: "font-weight-bold font-custom control-label",
-    attrs: {
-      text: "",
-      color: _vm.isVisible ? "error" : "primary",
-      dark: ""
-    },
-    on: {
-      click: _vm.toggleVisibility
-    }
-  }, [_c("strong", [_vm._v(_vm._s(_vm.isVisible ? "- " : "+ "))]), _vm._v("Filtros\n                        ")])], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n                            " + _vm._s(_vm.title) + "\n                        ")], 1)], 1), _vm._v(" "), _c("v-col", {
     staticClass: "text-right",
     attrs: {
       cols: "auto"
@@ -389130,7 +389074,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                            EXPORTAR\n                            ")], 1)], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", {
+  }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                            GENERAR PDF CONSOLIDADO\n                            ")], 1)], 1)], 1)], 1), _vm._v(" "), _vm.isVisible ? _c("v-row", {
     attrs: {
       dense: ""
     }
@@ -420610,7 +420554,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\ntable[data-v-20938868], td.nb[data-v-20938868] {\r\n    /*border: none !important;*/\r\n    border-color: #c5c5c3;\n}\n.hover-row[data-v-20938868]:hover {\r\n  background-color: #f1f1f1;\n}\n.input-cell[data-v-20938868] {\r\n  width: 100% !important;\r\n  outline: 0 !important;\n}\n.head[data-v-20938868]{\r\n  background-color: #124a71;\r\n  color: white;\n}\n.p-color[data-v-20938868]{\r\n  background-color: #e5e5e5;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\ntable[data-v-20938868], td.nb[data-v-20938868] {\n    /*border: none !important;*/\n    border-color: #c5c5c3;\n}\n.hover-row[data-v-20938868]:hover {\n  background-color: #f1f1f1;\n}\n.input-cell[data-v-20938868] {\n  width: 100% !important;\n  outline: 0 !important;\n}\n.head[data-v-20938868]{\n  background-color: #124a71;\n  color: white;\n}\n.p-color[data-v-20938868]{\n  background-color: #e5e5e5;\n}\n\n", ""]);
 
 // exports
 
@@ -422206,7 +422150,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nfieldset[data-v-5bdac635] {\r\n    display: block;\r\n    margin-inline-start: 2px !important;\r\n    margin-inline-end: 2px !important;\r\n    padding-block-start: 0.35em !important;\r\n    padding-inline-start: 0.75em !important;\r\n    padding-inline-end: 0.75em !important;\r\n    padding-block-end: 0.625em !important;\r\n    min-inline-size: -moz-min-content !important;\r\n    min-inline-size: min-content !important;\r\n    border-width: 1px !important;\r\n    border-style: groove !important;\r\n    border-color: threedface !important;\r\n    -o-border-image: initial !important;\r\n       border-image: initial !important;\r\n    width: 100%;\r\n    height: 100%;\n}\nlegend[data-v-5bdac635] {\r\n    font-size: 14px;\r\n    display: block !important;\r\n    padding-inline-start: 2px !important;\r\n    padding-inline-end: 2px !important;\r\n    border-width: initial !important;\r\n    border-style: none !important;\r\n    border-color: initial !important;\r\n    -o-border-image: initial !important;\r\n       border-image: initial !important;\n}\r\n", ""]);
+exports.push([module.i, "\nfieldset[data-v-5bdac635] {\n    display: block;\n    margin-inline-start: 2px !important;\n    margin-inline-end: 2px !important;\n    padding-block-start: 0.35em !important;\n    padding-inline-start: 0.75em !important;\n    padding-inline-end: 0.75em !important;\n    padding-block-end: 0.625em !important;\n    min-inline-size: -moz-min-content !important;\n    min-inline-size: min-content !important;\n    border-width: 1px !important;\n    border-style: groove !important;\n    border-color: threedface !important;\n    -o-border-image: initial !important;\n       border-image: initial !important;\n    width: 100%;\n    height: 100%;\n}\nlegend[data-v-5bdac635] {\n    font-size: 14px;\n    display: block !important;\n    padding-inline-start: 2px !important;\n    padding-inline-end: 2px !important;\n    border-width: initial !important;\n    border-style: none !important;\n    border-color: initial !important;\n    -o-border-image: initial !important;\n       border-image: initial !important;\n}\n", ""]);
 
 // exports
 
@@ -646013,7 +645957,7 @@ __webpack_require__.r(__webpack_exports__);
   color: "",
   items: [{
     icon: "mdi-file-document",
-    title: "Reporte caja diario",
+    title: "Reporte de caja",
     to: {
       name: "caja-reporte"
     },
@@ -646099,7 +646043,7 @@ __webpack_require__.r(__webpack_exports__);
   color: "",
   items: [{
     icon: "mdi-file-document",
-    title: "Ingresos diarios",
+    title: "Ingresos diarios detallado",
     to: {
       name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria"
     },

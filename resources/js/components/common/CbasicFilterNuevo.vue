@@ -14,11 +14,11 @@
                 <!-- <label class="control-label font-custom"> -->
                   <!-- <strong>Filtros de búsqueda</strong> -->
                   <template >
-                  <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'primary' : 'error'" small text
+                  <!-- <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'primary' : 'error'" small text
                     @click="clickSeeMore">
                     <strong> {{ see_more ? "+ Filtros" : "- Filtros" }}
                     </strong>
-                  </v-btn>
+                  </v-btn> -->
                 </template>
                 <!-- </label> -->
 

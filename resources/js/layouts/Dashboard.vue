@@ -399,10 +399,10 @@ export default {
             try {
                 this.saving = true
                 const data = await axios.get("/cache/clear")
-                this.$toast('info', 'Cache limpiado!')
+                this.$toast('info', 'Caché limpiado!')
             } catch (error) {
                 console.error(error.message);
-                this.$toast('error', 'Error al limpiar cache')
+                this.$toast('error', 'Error al limpiar caché')
             } finally {
                 this.saving = false
                 this.$router.replace({ query: null });
@@ -415,7 +415,7 @@ export default {
 </script>
 <style scoped>
 .drawer-open {
-    margin-left: 10px; /* Margen cuando la barra lateral está abierta */
+    margin-left: 9px; /* Margen cuando la barra lateral está abierta */
 }
 
 .drawer-closed {
