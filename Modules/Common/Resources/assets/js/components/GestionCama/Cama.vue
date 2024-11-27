@@ -82,7 +82,7 @@
                     small
                     icon
                     class="mr-2"
-                    title="Ir a la atención emergencia / hospitalización" 
+                    title="Ir a la atención médica" 
                     v-if="cama.Paciente.NumeroHistoria && cama.IdCuenta"
                     @click="goAtencionEmerHospi(cama.IdAtencion)"
                     >
