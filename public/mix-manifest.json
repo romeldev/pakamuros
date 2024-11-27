@@ -1,6 +1,10 @@
 {
 <<<<<<< HEAD
+    "/js/app.js": "/js/app.js?id=f6eba5377d8f7d453e1e",
+=======
+<<<<<<< HEAD
     "/js/app.js": "/js/app.js?id=4c34b30bbcf1294d2658",
+>>>>>>> bf4e15f806ba5fed38f5a4e82e4f92d4781b4cc8
     "/css/app.css": "/css/app.css?id=4590734a35d4d6c469cc",
 =======
     "/js/app.js": "/js/app.js?id=4d52ef8d4b1289b9a44e",
