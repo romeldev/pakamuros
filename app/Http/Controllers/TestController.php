@@ -9,6 +9,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Common\EstanciaActual2;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\RecetaFarm;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\AuditoriaReniec;
@@ -27,12 +28,37 @@ use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
 use Faker\Factory as Faker;
+use Modules\Firma\Models\Firma;
+use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        return $this->generateFakePatients(1000);
+
+        $recetaFarm = RecetaFarm::find(206906);
+
+        return $recetaFarm->reporteRecetaMedicamentosPdf();
+
+        dd($recetaFarm);
+
+        $reporte = new ReporteRecetaFarmacia(206906);
+        return $reporte->inline();
+    }
+
+    public function recetaUnicaMedicamentos()
+    {
+        $data = RecetaFarm::whereHas('Atencion', function($query) {
+            $query->where('IdTipoServicio', 1)
+                ->has('AtencionDiagnosticos', '>', 2);
+        })
+        ->has('Detalles', '>', 20)
+        ->orderBy('IdReceta', 'desc')
+        ->limit(5)
+        ->get();
+
+
+        dd($data->toArray());
     }
 
 

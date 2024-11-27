@@ -27,7 +27,7 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/receta-farms', 'RecetaFarmController');
     Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
     Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
-    Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@indicaciones');
+    Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@formatoIndicaciones');
     Route::get('/receta-farms/{recetaFarm}/receta', 'RecetaFarmController@receta');
 
     Route::get('/receta-psico/{codigo}', 'RecetaFarmController@reporteRecetaPsico');

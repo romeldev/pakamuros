@@ -112,6 +112,18 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="$showReport(`receta-farmacia/${item.IdReceta}`)">
+                                <v-list-item-title>
+                                    <v-icon left color="red darken-3">mdi-file-pdf-box</v-icon>
+                                    Receta
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="$showReport(`receta-indicaciones/${item.IdReceta}`)">
+                                <v-list-item-title>
+                                    <v-icon left color="red darken-3">mdi-file-pdf-box</v-icon>
+                                    Indicaciones
+                                </v-list-item-title>
+                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>
@@ -231,6 +243,10 @@ export default {
 
         generaPrescripcion(item) {
             window.open(`/common/receta-farms/${item.IdReceta}/prescripcion`,'_blank');
+        },
+
+        $showReport(resource) {
+            window.open(`/reporte/${resource}`,'_blank');
         },
     }
 }

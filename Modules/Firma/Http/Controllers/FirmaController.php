@@ -28,8 +28,10 @@ class FirmaController extends Controller
 
         $port = FirmaPeruService::PORT;
 
+        $baseUrl = $payload['meta']? $payload['meta']->origin: 'http://example.com';
+
         $param = [
-            "param_url" => $this->getBaseUrl()."/api/firma/param/{$token}",
+            "param_url" => "{$baseUrl}/api/firma/param/{$token}",
             "param_token" => "123456789",
             "document_extension" => "pdf"
         ];
@@ -50,13 +52,15 @@ class FirmaController extends Controller
         // Adjuntar token del firmador
         $param['token'] = FirmaPeruService::token();
 
+        $baseUrl = $payload['meta']? $payload['meta']->origin: 'http://example.com';
+
         // Adjuntar webhook de subida de archivos firmados
         if($param['uploadDocumentSigned']) {
-            $param['uploadDocumentSigned'] = $this->getBaseUrl()."/api/firma/upload/{$token}";
+            $param['uploadDocumentSigned'] = "{$baseUrl}/api/firma/upload/{$token}";
         }
 
         if($param['documentToSign'] === '_auto'){
-            $param['documentToSign'] = $this->getBaseUrl()."/api/firma/download/{$token}";
+            $param['documentToSign'] = "{$baseUrl}/api/firma/download/{$token}";
         }
 
         // dd($param);
@@ -191,6 +195,7 @@ class FirmaController extends Controller
             "time" => time(),
             "uuid" => \Str::uuid()->toString(),
             "user_id" => $user->id,
+            "origin" => $request->header('origin'),
         ];
 
         $customMeta = $request->meta?? [];
@@ -252,10 +257,10 @@ class FirmaController extends Controller
             "bachtOperation" => $bachtOperation,
             "oneByOne" => true,
             "signatureStyle" => 1,
-            "imageToStamp" => "http://pakamuros.test/logo/app-128.png",
+            "imageToStamp" => "{$meta['origin']}/logo/app-128.png",
             "stampTextSize" => 14,
             "stampWordWrap" => 37,
-            "role" => "Analista de Sistemas",
+            "role" => $user->TipoEmpleado->Descripcion,
             "stampPage" => 1,
             "positionx" => 20,
             "positiony" => 20,
@@ -270,6 +275,9 @@ class FirmaController extends Controller
             $param[$key] = $value;
         }
 
+
+        // dd($param);
+
         $token = JWTAuth::claims([
             'meta' => $meta,
             'param' => $param,
@@ -282,22 +290,34 @@ class FirmaController extends Controller
 
     public function processStart(Request $request)
     {
-        $user = auth()->user();
+        $token = $request->token;
+        $payload = JWTAuth::setToken($token)->getPayload();
+        $userId = $payload['meta']->user_id;
+        $user = User::find($userId);
+
         event(new SignatureProcess('signature.start', $user, $request->token));
         \Log::info("processStart", $request->all());
     }
 
     public function processOk(Request $request)
     {
-        $user = auth()->user();
+        $token = $request->token;
+        $payload = JWTAuth::setToken($token)->getPayload();
+        $userId = $payload['meta']->user_id;
+        $user = User::find($userId);
+
         event(new SignatureProcess('signature.ok', $user, $request->token));
         \Log::info("processOk", $request->all());
     }
 
     public function processCancel(Request $request)
     {
-        $user = auth()->user();
-        event(new SignatureProcess('signature.cancel', $user, $request->token));;
+        $token = $request->token;
+        $payload = JWTAuth::setToken($token)->getPayload();
+        $userId = $payload['meta']->user_id;
+        $user = User::find($userId);
+
+        event(new SignatureProcess('signature.cancel', $user, $token));;
         \Log::info("processCancel", $request->all());
     }
 

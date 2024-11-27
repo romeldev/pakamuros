@@ -3,9 +3,6 @@
 Route::prefix('firma')->group(function() {
 
 
-    Route::post('process/token', 'FirmaController@processToken');
-
-
     Route::get('config', 'FirmaController@config');
     Route::post('param/{token}', 'FirmaController@param');
     Route::get('param/{token}', 'FirmaController@param'); // solo para pruebas

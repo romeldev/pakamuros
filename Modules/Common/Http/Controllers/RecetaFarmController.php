@@ -115,7 +115,67 @@ class RecetaFarmController extends Controller
     public function prescripcion(Request $request, RecetaFarm $recetaFarm)
     {
         $receta = $recetaFarm;
-        $view = view('common::reports.receta.medicamentos', compact('receta'))->render();
+
+        $receta->load([
+            'Atencion.AtencionDiagnosticos.Diagnostico',
+            'Atencion.AtencionDiagnosticos.SubClasificacionDx',
+            'Detalles.Diagnostico',
+            'Detalles.Item',
+        ]);
+
+        $view = view('common::reports.receta-unica.index', compact('receta'))->render();
+        $header = view('common::reports.receta-unica.header', compact('receta'))->render();
+        $footer = view('common::reports.receta-unica.footer', compact('receta'))->render();
+
+        if($request->format=='html') return $view;
+
+        if($request->format=='html-header') return $header;
+        
+        if($request->format=='html-footer') return $footer;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '10mm');
+        $pdf->setOption('margin-right', '10mm');
+        $pdf->setOption('footer-line', false);
+        $pdf->setOption('margin-bottom', '40mm');
+        $pdf->setOption('header-html', $header);
+        $pdf->setOption('footer-html', $footer);
+        $pdf->loadHTML($view);
+        return $pdf->inline("RECETA.pdf");
+    }
+
+    public function formatoIndicaciones(Request $request, RecetaFarm $recetaFarm)
+    {
+        $receta  = $recetaFarm;
+        $receta->load([
+            'Detalles.Item',
+        ]);
+        $view = view('common::reports.receta-unica.indicaciones', compact('receta'))->render();
+
+        if($request->format=='html'){
+            return $view;
+        }
+        return TicketGenerator::make($view, 80, 90);
+    }
+
+    public function prescripcionOld(Request $request, RecetaFarm $recetaFarm)
+    {
+        $receta = $recetaFarm;
+
+
+        $receta->load([
+            'Atencion.AtencionDiagnosticos.Diagnostico',
+            'Atencion.AtencionDiagnosticos.SubClasificacionDx',
+        ]);
+
+        // dd($receta->toArray());
+
+
+
+        // $view = view('common::reports.receta.medicamentos', compact('receta'))->render();
+        // $view = view('common::reports.receta.receta-unica-medicamentos', compact('receta'))->render();
+        $view = view('common::reports.receta-unica.index', compact('receta'))->render();
         if($request->format=='html'){
             return $view;
         }

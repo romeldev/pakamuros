@@ -74504,7 +74504,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     FormAlmacen: function FormAlmacen() {
-      return __webpack_require__.e(/*! import() */ 3).then(__webpack_require__.bind(null, /*! ./FormAlmacen.vue */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue"));
+      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./FormAlmacen.vue */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue"));
     }
   },
   data: function data() {
@@ -82581,16 +82581,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ./form/PostulanteForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PostulanteForm.vue"));
     },
     ExamenPreDonacion: function ExamenPreDonacion() {
-      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./form/ExamenPreDonacion.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue"));
+      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./form/ExamenPreDonacion.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue"));
     },
     ExamenFisicoForm: function ExamenFisicoForm() {
-      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./form/ExamenFisicoForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenFisicoForm.vue"));
+      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./form/ExamenFisicoForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenFisicoForm.vue"));
     },
     CuestionarioExaminadorForm: function CuestionarioExaminadorForm() {
-      return __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./form/CuestionarioExaminadorForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/CuestionarioExaminadorForm.vue"));
+      return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ./form/CuestionarioExaminadorForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/CuestionarioExaminadorForm.vue"));
     },
     PrecalificacionForm: function PrecalificacionForm() {
-      return __webpack_require__.e(/*! import() */ 11).then(__webpack_require__.bind(null, /*! ./form/PrecalificacionForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue"));
+      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./form/PrecalificacionForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue"));
     }
   },
   data: function data() {
@@ -110902,6 +110902,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       });
     },
     onFirmar: function onFirmar() {
+      var originUrl = window.location.origin;
       var config = {
         onSignature: true,
         // Abre el formulario y se ejecuta la firma directamente
@@ -110909,8 +110910,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           meta: {
             docs: [{
               TipoReporte: 'FORMATO_CE',
-              IdReporte: 780077,
-              Source: "http://pakamuros.test/externa/reportes/".concat(this.IdAtencion, "/formato")
+              IdReporte: this.IdAtencion,
+              Source: "".concat(originUrl, "/externa/reportes/").concat(this.IdAtencion, "/formato")
             }
             // { TipoReporte: 'SAMPLE', IdReporte: 1, Source: 'https://pdfobject.com/pdf/sample.pdf' },
             // { TipoReporte: 'DUMMY', IdReporte: 1, Source: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
@@ -110918,11 +110919,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           },
 
           param: {
-            oneByOne: true // true: Firmar un documento a la vez (cuando hay varios documentos)
+            // oneByOne: true, // true: Firmar un documento a la vez (cuando hay varios documentos)
+            certificationSignature: true,
+            // Unico firmante
+
+            // para especificar la posicion de la firma visiblePosition debe ser false
+            visiblePosition: false,
+            positionx: 20,
+            positiony: 800,
+            stampWordWrap: 60
           }
         }
       };
-
       this.$refs.FirmaDigital.open(config);
     },
     onAnularFirma: function onAnularFirma() {
@@ -116214,6 +116222,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     generaPrescripcion: function generaPrescripcion(item) {
       window.open("/common/receta-farms/".concat(item.IdReceta, "/prescripcion"), '_blank');
+    },
+    $showReport: function $showReport(resource) {
+      window.open("/reporte/".concat(resource), '_blank');
     }
   }
 });
@@ -158403,7 +158414,7 @@ __webpack_require__.r(__webpack_exports__);
       return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! @common/CSimpleDataTable.vue */ "./resources/js/components/common/CSimpleDataTable.vue"));
     },
     notasalidafilters: function notasalidafilters() {
-      return __webpack_require__.e(/*! import() */ 13).then(__webpack_require__.bind(null, /*! ./components/NotaSalidaFilters.vue */ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue"));
+      return __webpack_require__.e(/*! import() */ 12).then(__webpack_require__.bind(null, /*! ./components/NotaSalidaFilters.vue */ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue"));
     }
   },
   data: function data() {
@@ -161541,7 +161552,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this2.destroyIframe();
               _this2.token = null;
               _context2.next = 6;
-              return axios.post('/api/firma/process/token', _this2.configToken);
+              return axios.post('/firma/process/token', _this2.configToken);
             case 6:
               _yield$axios$post = _context2.sent;
               data = _yield$axios$post.data;
@@ -216657,19 +216668,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     PrescripcionForm: function PrescripcionForm() {
-      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
+      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
     },
     PrescripcionDetalles: function PrescripcionDetalles() {
       return __webpack_require__.e(/*! import() */ 15).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
     },
     ContabilizarProdForm: function ContabilizarProdForm() {
-      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
+      return __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
     },
     FinalizarForm: function FinalizarForm() {
       return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! ./FinalizarForm.vue */ "./resources/js/views/oxigeno/produccion/FinalizarForm.vue"));
     },
     PrescripcionProductionReport: function PrescripcionProductionReport() {
-      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./PrescripcionProductionReport.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"));
+      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./PrescripcionProductionReport.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"));
     }
   },
   data: function data() {
@@ -270474,7 +270485,29 @@ var render = function render() {
             left: "",
             color: "error"
           }
-        }, [_vm._v("mdi-delete")]), _vm._v("\n                                Eliminar\n                            ")], 1)], 1) : _vm._e()], 1)], 1)];
+        }, [_vm._v("mdi-delete")]), _vm._v("\n                                Eliminar\n                            ")], 1)], 1) : _vm._e(), _vm._v(" "), _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.$showReport("receta-farmacia/".concat(item.IdReceta));
+            }
+          }
+        }, [_c("v-list-item-title", [_c("v-icon", {
+          attrs: {
+            left: "",
+            color: "red darken-3"
+          }
+        }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                                Receta\n                            ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.$showReport("receta-indicaciones/".concat(item.IdReceta));
+            }
+          }
+        }, [_c("v-list-item-title", [_c("v-icon", {
+          attrs: {
+            left: "",
+            color: "red darken-3"
+          }
+        }, [_vm._v("mdi-file-pdf-box")]), _vm._v("\n                                Indicaciones\n                            ")], 1)], 1)], 1)], 1)];
       }
     }], null, true)
   })], 1) : _vm._e()], 1);
@@ -646660,7 +646693,7 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/example",
   name: "example",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
+    return __webpack_require__.e(/*! import() */ 13).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
   }
 }]);
 
@@ -650824,8 +650857,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\pakamuros\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\pakamuros\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laravel\pakamuros\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laravel\pakamuros\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

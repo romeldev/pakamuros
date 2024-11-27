@@ -2,15 +2,20 @@
 
 namespace Modules\Firma\Models;
 
+use Modules\Firma\Traits\Uuid;
+
 class Doc extends BaseModel
 {
-    protected $table = 'docs';
+    use Uuid;
+
+    protected $table = 'Docs';
 
     protected $primaryKey = 'IdDoc';
 
-    protected $keyType = 'string';
+    const FORMATO_CE = 'FORMATO_CE';
 
-    public $incrementing = false;
+    const RECETA_FARMACIA = 'RECETA_FARMACIA';
+    const RECETA_INDICACIONES = 'RECETA_INDICACIONES';
 
     protected $fillable = [
         'TipoReporte',
@@ -34,5 +39,21 @@ class Doc extends BaseModel
         static::creating(function ($doc) {
             $doc->IdDoc = strtoupper(\Str::uuid()->toString());
         });
+    }
+
+    public function inline()
+    {
+        $contents = null;
+        if($this->Firmado){
+            $contents = base64_decode($this->Firmado);
+        }else if($this->Original) {
+            $contents = base64_decode($this->Original);
+        }
+
+        if($contents) {
+            return response($contents)->header('Content-Type', 'application/pdf');
+        }else {
+            return response('El documento no existe', 404);
+        }
     }
 }

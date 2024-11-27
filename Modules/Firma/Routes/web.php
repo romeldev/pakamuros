@@ -21,4 +21,6 @@ Route::prefix('firma')->group(function() {
     Route::get('workspace/{token}', 'FirmaController@workspace');
     Route::get('atenciones-historias', 'FirmaController@atenciones');
 
+    // Genera un token para el proceso de firmado
+    Route::post('process/token', 'FirmaController@processToken');
 });

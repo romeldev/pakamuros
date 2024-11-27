@@ -66,18 +66,26 @@ export default {
         },
 
         onFirmar() {
+            const originUrl = window.location.origin
             const config = {
                 onSignature: true, // Abre el formulario y se ejecuta la firma directamente
                 token: {
                     meta: {
                         docs: [
-                            { TipoReporte: 'FORMATO_CE', IdReporte: 780077, Source: `http://pakamuros.test/externa/reportes/${this.IdAtencion}/formato` },
+                            { TipoReporte: 'FORMATO_CE', IdReporte: this.IdAtencion, Source: `${originUrl}/externa/reportes/${this.IdAtencion}/formato` },
                             // { TipoReporte: 'SAMPLE', IdReporte: 1, Source: 'https://pdfobject.com/pdf/sample.pdf' },
                             // { TipoReporte: 'DUMMY', IdReporte: 1, Source: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
                         ]
                     },
                     param: {
-                        oneByOne: true, // true: Firmar un documento a la vez (cuando hay varios documentos)
+                        // oneByOne: true, // true: Firmar un documento a la vez (cuando hay varios documentos)
+                        certificationSignature: true, // Unico firmante
+
+                        // para especificar la posicion de la firma visiblePosition debe ser false
+                        visiblePosition : false,
+                        positionx: 20,
+                        positiony: 800,
+                        stampWordWrap: 60,
                     }
                 }
             }

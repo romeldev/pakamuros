@@ -14,12 +14,12 @@ class CreateFirmasTable extends Migration
     public function up()
     {
         Schema::connection('doc')->create('Firmas', function (Blueprint $table) {
-            $table->id('IdFirma');
+            $table->uuid('IdFirma')->primary();
             $table->uuid('IdDoc');
             $table->foreignId('IdEmpleado');
             $table->json('EmpleadoInfo');
             $table->json('Info')->nullable();
-            $table->foreign('IdDoc')->references('IdDoc')->on('Docs');
+            $table->foreign('IdDoc')->references('IdDoc')->on('Docs')->cascadeOnDelete();
         });
     }
 

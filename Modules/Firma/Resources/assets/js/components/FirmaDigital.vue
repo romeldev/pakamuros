@@ -166,7 +166,7 @@ export default {
                 this.loadingToken = true
                 this.destroyIframe()
                 this.token = null
-                const {data} = await axios.post('/api/firma/process/token', this.configToken)
+                const {data} = await axios.post('/firma/process/token', this.configToken)
                 this.token = data.token
             } catch (error) {
                 console.error(`getToken() -> ${error.message}`)
