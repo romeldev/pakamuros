@@ -378,7 +378,7 @@ class HisAtencion extends ModelBase
             $this->FechaCrea        = now();
         }
         
-        $this->IdEstado         = $request->IdEstado;
+        $this->IdEstado         = $request->IdEstado == HisEstado::ENVIADO ? $this->IdEstado : $request->IdEstado;
 
         $this->IdFlag = $request->IdPaciente; // identificador de aplicatico
         $this->FgDiag = $this->Id; //flag del sistema

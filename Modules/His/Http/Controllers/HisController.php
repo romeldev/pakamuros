@@ -18,6 +18,7 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Modules\His\Http\Requests\HisRequest;
+use Modules\His\Http\Requests\HisSendRequest;
 use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
@@ -283,7 +284,7 @@ class HisController extends Controller
         return ActividadResource::collection($data);
     }
 
-    public function send(HisSend $his){
+    public function send(HisSendRequest $request, HisSend $his){
         try {
             $trama = $his->sendHis();
             $resp = ServicioHisMinsa::enviarTrama($trama);

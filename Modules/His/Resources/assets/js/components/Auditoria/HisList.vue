@@ -362,12 +362,15 @@ export default {
                 this.isSending = true
                 const { data } = await axios.post(`${this.apiResource}/${item.Id}/send`)
                 if(data.estado == 'OK'){
-                    this.$toast("success", 'Envío exitoso!! Cita:'+data.idCita);
+                    this.$toast("success", 'Envío exitoso, cita generada:'+data.idCita);
                     this.updateItem({action: 'edit', item: data.His})
                 }else this.$toast("error", data.message);
 
             } catch (error) {
-                this.$toast('error', error)
+                if(error.response && error.response.status == 422){
+                    const errors = error.response.data.errors;
+                    this.$toast('error', errors.message[0])
+                }else this.$toast('error', error)
             } finally {
                 this.form.busy = false
                 this.isSending = false

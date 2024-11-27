@@ -15,12 +15,13 @@
                     {{ form.errors.get('IdAtencion') }}
                 </span>
                 <v-chip
-                v-if="this.form.errors.has('message')"
-                class="ma-2"
-                color="red"
-                text-color="white"
+                    v-if="this.form.errors.has('message')"
+                    class="ma-2"
+                    color="red"
+                    text-color="white"
+                    small
                 >
-                {{ this.form.errors.get('message')}}
+                    {{ this.form.errors.get('message')}}
                 </v-chip>
                 
                    
@@ -339,20 +340,8 @@ export default {
             return Object.keys(this.allErrors).some( error => regex.test(error));
         },
 
-        goHistoria(){
-            // const IdAtencion = this.form.IdCuentas[0]; no es el id de la cuenta
-            const IdAtencion = this.form.IdAtencion
-            window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
-        },
-
         openFuaObservaciones() {
             this.$refs.FuaObservaciones.open()
-        },
-
-        handleBuscadorIE(data) {
-            // console.log('handleBuscadorIE', data)|
-            this.form.CodigoIE = data.Codigo
-            this.form.IE = `${data.Codigo} - ${data.Nombre}`
         },
 
         async open({action, item, payload}){
@@ -370,13 +359,11 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create' || action=='preview'){
-                // console.error('manejar solo la primera atencion', item.IdAtenciones)
                 await this.buildItem(item.IdAtenciones, payload?.IdResponsableFinal)
             }else {
                 await this.getItem(item.Id)
             }
 
-            //this.getCodigosPrestacionalesPorAtencion()
         },
 
         close(){
@@ -396,7 +383,6 @@ export default {
                 }
                 const {data} = await axios.get(`/his/common`, {params})
                 this.meta = data
-                //console.log('meta::'+JSON.stringify(this.meta))
                 
                 this.loadedMeta = true
             } catch (error) {
@@ -407,7 +393,7 @@ export default {
             }
         },
 
-        async buildItem(IdAtenciones, IdResponsableFinal){
+        /*async buildItem(IdAtenciones, IdResponsableFinal){
             try {
                 this.loading = true
                 const params = {
@@ -416,21 +402,18 @@ export default {
                 }
                 const {data} = await this.form.get(`/sis/fuas/build/data`, {params})
                 this.fillItem(data.data)
-                // this.form.Manual = Manual
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos de la atencion')
             } finally {
                 this.loading = false
             }
-        },
+        },*/
 
         async getItem(IdHis) {
             try {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}/${IdHis}`)
-                //this.fillItem(data.data)
-                //data.data.FechaAtencion = this.$moment(data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
                 this.fillItem(data.data)
 
             } catch (error) {
@@ -475,7 +458,6 @@ export default {
 
                 if(error.response && error.response.status == 422){
                     this.$toast('error', 'Existen campos obligatorios')
-                    //if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
                 }else {
                     this.$toast('error', error.message)
                 }

@@ -452,7 +452,6 @@ export default {
     },
 
     mounted(){
-        console.log('estable::'+JSON.stringify(this.form.Establecimiento))
         
     },
 
