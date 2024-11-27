@@ -14,7 +14,16 @@
                 >
                     {{ form.errors.get('IdAtencion') }}
                 </span>
-
+                <v-chip
+                v-if="this.form.errors.has('message')"
+                class="ma-2"
+                color="red"
+                text-color="white"
+                >
+                {{ this.form.errors.get('message')}}
+                </v-chip>
+                
+                   
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -134,17 +143,10 @@
                         </v-tabs-items>
 
                     </v-col>
+                    
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-btn color="grey" dark
-                    @click="onPrint()"
-                    v-if="form.IdFua"
-                    title="Imprimir"
-                >
-                    <v-icon>mdi-printer</v-icon>
-                </v-btn>
-
                 <v-spacer></v-spacer>
                 <v-btn color="error"
                     @click="onSubmit()"

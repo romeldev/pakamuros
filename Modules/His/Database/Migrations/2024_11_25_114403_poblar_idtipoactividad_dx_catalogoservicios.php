@@ -11,19 +11,17 @@ class PoblarIdtipoactividadDxCatalogoservicios extends Migration
 
     public function up()
     {
-        // Ruta del archivo Excel
+        
         $filePath = storage_path('app/his/ACTIVIDADES_HIS.xlsx');
 
         if (!file_exists($filePath)) {
             throw new \Exception("El archivo Excel no existe en la ruta: {$filePath}");
         }
 
-        // Leer el archivo Excel
         $spreadsheet = IOFactory::load($filePath);
         $sheet = $spreadsheet->getActiveSheet();
         $rows = $sheet->toArray();
 
-        // Convertir datos del Excel a un array
         $data = [];
         foreach ($rows as $key => $row) {
             if ($key === 0) continue; // Omitir encabezados

@@ -20,6 +20,8 @@ class HisEstado extends ModelBase
 
     const ENVIADO = 3;
     const ABIERTO = 1;
+    const CERRADO = 2;
+    const OBSERVADO = 2;
 
     public function scopeDisplaySelect($builder)
     {
