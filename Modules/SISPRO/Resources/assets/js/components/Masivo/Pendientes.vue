@@ -124,15 +124,15 @@ export default {
         return {
             title: 'PENDIENTES',
             headers: [
-                { text: 'Cuenta', value: 'IdCuenta' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: 'N° Cuenta', value: 'IdCuenta', align: 'center' },
+                { text: 'Fecha', value: 'Fecha', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Archivo', value: 'NroArchivo' },
-                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'N° Archivo', value: 'NroArchivo', align: 'center' },
+                { text: 'N° Historia', value: 'NroHistoria', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Consultorio', value: 'Servicio' },
                 { text: 'Atiende', value: 'Medico' },
-                { text: 'FUA', value: 'IdFua' },
+                { text: 'FUA', value: 'IdFua', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center', width: '120px'},
             ],
 

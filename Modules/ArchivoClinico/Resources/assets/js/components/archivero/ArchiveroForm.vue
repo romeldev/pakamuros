@@ -57,7 +57,7 @@ import { mapActions, mapState } from "vuex";
 export default {
     data: () => ({
         title: "ARCHIVERO",
-        icon: "mdi-text-box-check-outline",
+        icon: "mdi-text-box-check",
         dialog: false,
         action: "create",
         apiUrl: "/archivoclinico/archivero",

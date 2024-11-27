@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined class="elevation-2 d-flex justify-center" width="50rem">
+    <v-card outlined class="mx-auto mt-5 elevation-2 justify-center" width="550">
       <v-card-title>
         <v-icon left>mdi-file</v-icon>
         IMPRIME FORMATO HIS - CE
@@ -75,19 +75,19 @@
               :error-messages="form.errors.get('FechaFin')"
             ></v-text-field>
           </v-col>
-          <v-col cols="12" sm="6" md="6" class="d-flex justify-center">
+          <v-col cols="12" sm="6" md="6" class="d-flex justify-start">
             <v-checkbox label="Agregar Procedimientos"
                       hide-details="auto" class="custom-checkbox"
                       v-model="form.procedimientos">
             </v-checkbox>
           </v-col>
-          <v-col cols="12" sm="6" md="6" class="d-flex justify-center">
+          <v-col cols="12" sm="6" md="6" class="d-flex justify-start">
             <v-checkbox label="Agregar Órdenes Médicas"
                         hide-details="auto" class="custom-checkbox"
                         v-model="form.ordenes">
             </v-checkbox>
           </v-col>
-          <v-col cols="12" sm="12" md="12" class="d-flex justify-center">
+          <v-col cols="12" sm="12" md="12" class="d-flex justify-start">
             <v-checkbox label="Agregar Triaje"
                     hide-details="auto" class="custom-checkbox"
                     v-model="form.triaje">

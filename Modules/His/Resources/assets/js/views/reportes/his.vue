@@ -1,5 +1,5 @@
 <template>
-    <v-card>
+    <v-card outlined class="mx-auto mt-5 elevation-2 justify-center" width="550">
       <v-card-title>
             <v-icon left>mdi-file</v-icon>
             IMPRIME FORMATO HIS
@@ -82,7 +82,7 @@
                         v-model="form.ordenes">
             </v-checkbox>
           </v-col-->
-          <v-col cols="12" sm="6" md="4">
+          <v-col cols="12" sm="12" md="12" class="d-flex justify-start">
             <v-checkbox label="Agregar Triaje" dense
                     hide-details="auto"
                     v-model="form.triaje">

@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card class="elevation-0">
 
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
@@ -54,13 +54,13 @@
                     <v-icon>mdi-magnify</v-icon>
                 </v-btn>
             </v-col>
-        </v-row>
 
-        <v-card tile flat>
+
+        <v-col cols="12" tile flat>
             <v-toolbar
                 color="#00609A"
                 dark
-                flat
+                flat class="mb-0 rounded"
                 dense
             >
                 <v-tabs v-model="tab">
@@ -76,10 +76,10 @@
                     </v-tab>
                 </v-tabs>
             </v-toolbar>
-        </v-card>
+        </v-col>
+    </v-row>
 
-
-        <v-card-text class="pa-0">
+        <v-card-text class="pa-0 mt-n2">
             <v-tabs-items v-model="tab">
                 <v-tab-item eager>
                     <Pendientes

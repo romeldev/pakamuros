@@ -1,15 +1,16 @@
 <template>
-    <v-card>
+    <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>mdi-file-document-edit</v-icon>
             MANTENIMIENTO DE ASEGURADOS (SIS)
             </v-card-title>
 
             <v-divider class="ma-0"></v-divider>
-            <v-card-text class="elevation-0 mt-n2">
-                <v-row dense>
-                    <v-col cols="12" class="elevation-0">
-                        <v-tabs background-color="#0c3d5b" dark>
+            <v-card-text>
+                <v-row>
+                    <v-col cols="12">
+                        <v-tabs class="mb-0 rounded elevation-2"
+                        background-color="#0c3d5b" dense dark lign-tabs="center">
                             <v-tab>BÚSQUEDA</v-tab>
                             <v-tab>MANTENIMIENTO</v-tab>
 

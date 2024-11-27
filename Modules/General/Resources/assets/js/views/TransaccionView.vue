@@ -1,10 +1,22 @@
 <template>
     <v-card elevation="0">
-        <v-card-subtitle>
+        <!-- <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" clearable
                 :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
             </CDataFilter>
-        </v-card-subtitle>
+        </v-card-subtitle> -->
+        <v-card-title>
+            <v-icon left>{{icon}}</v-icon>
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1"
+                @click="triggerEvent('create', null)"
+            >
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+
+            <v-spacer></v-spacer>
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
@@ -57,6 +69,13 @@ export default {
                 await this.getData();
             } catch (error) {
                 this.$toast2('error', error);
+            }
+        },
+        triggerEvent(event, item) {
+            if (event == 'delete') {
+                this.eliminar(item);
+            } else {
+                this.$emit('click:crud', event, item);
             }
         },
     },

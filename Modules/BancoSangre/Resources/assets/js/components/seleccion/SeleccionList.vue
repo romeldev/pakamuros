@@ -115,7 +115,7 @@ export default {
             nroDocumento: null,
             fechaInicio: Moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: Moment().format('YYYY-MM-DD'),
-            see_more: false,
+            see_more: true,
         }),
         headers: [
             { text: "Fecha Solicitud", sortable: false, value: "fechaSolicitud", align: 'center' },
