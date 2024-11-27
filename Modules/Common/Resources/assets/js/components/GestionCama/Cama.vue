@@ -82,12 +82,12 @@
                     small
                     icon
                     class="mr-2"
-                    title="Ir a la atención emergencia / hospitalizacion" 
+                    title="Ir a la atención emergencia / hospitalización" 
                     v-if="cama.Paciente.NumeroHistoria && cama.IdCuenta"
                     @click="goAtencionEmerHospi(cama.IdAtencion)"
                     >
                     <v-avatar size="32">
-                        <img src="/img/icon/ce.png">
+                        <img src="/img/icon/medico.png">
                     </v-avatar>
                 </v-btn>
                 
