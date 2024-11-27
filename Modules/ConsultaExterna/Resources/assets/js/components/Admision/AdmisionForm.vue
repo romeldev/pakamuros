@@ -477,7 +477,7 @@
                                             </v-col>
                                             <v-col cols="12"  >
                                                 <v-text-field dense outlined
-                                                    type="number"
+                                                    v-mask="'############'"
                                                     label="Teléfono"
                                                     v-model="form.Telefono"
                                                     hide-details="auto"
@@ -1057,12 +1057,13 @@ export default {
                 return;
             }
 
-            // Validar que el número tenga entre 7 y 9 caracteres
+            // // Validar que el número tenga entre 7 y 9 caracteres
             if (cleanedValue.length  && cleanedValue.length ) {
                 this.form.Telefono = cleanedValue; // Asignar el número limpio si es válido
             } else {
                 this.form.Telefono = ''; // Limpiar el campo si el número no es válido
             }
+         
         },
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')

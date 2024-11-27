@@ -108634,7 +108634,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return;
       }
 
-      // Validar que el número tenga entre 7 y 9 caracteres
+      // // Validar que el número tenga entre 7 y 9 caracteres
       if (cleanedValue.length && cleanedValue.length) {
         this.form.Telefono = cleanedValue; // Asignar el número limpio si es válido
       } else {
@@ -262193,10 +262193,15 @@ var render = function render() {
       cols: "12"
     }
   }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "############",
+      expression: "'############'"
+    }],
     attrs: {
       dense: "",
       outlined: "",
-      type: "number",
       label: "Teléfono",
       "hide-details": "auto",
       error: _vm.form.errors.has("Telefono"),

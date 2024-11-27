@@ -71,10 +71,12 @@ class AdmisionRequest extends FormRequest
             
             'Telefono' => [
                 'required',
-                'regex:/^\d{7,9}$/',  // Permitir solo números de 7 a 9 dígitos
+                // 'regex:/^\d{7,9}$/',  // Permitir solo números de 7 a 9 dígitos
+                'regex:/^\d{7}$|^\d{9}$/',  // Aceptar exactamente 7 o 9 dígitos
                 'min:7', // Longitud mínima de 7
                 'max:9', // Longitud máxima de 9
             ],
+            
 
             'NombreSolicitante' => [
                 'required',
@@ -89,8 +91,12 @@ class AdmisionRequest extends FormRequest
                     if (preg_match('/^([a-zA-Z])\1+$/', $value)) {
                         $fail('Este nombre no puede contener caracteres repetidos.');
                     }
+                    // Validación que permite solo letras (tildadas, ñ, ü) y espacios
+                    if (preg_match('/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/', $value)) {
+                        $fail('El nombre solo puede contener letras, espacios y caracteres especiales válidos como ñ, ü.');
+                    }
                 },
-                'regex:/^[a-zA-Z\s]+$/',
+                'regex:/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/',
             ],
 
         ];
@@ -163,6 +169,7 @@ class AdmisionRequest extends FormRequest
             'NombreSolicitante.min' => 'El nombre debe tener al menos 2 caracteres.',
             'NombreSolicitante.max' => 'El nombre no puede tener más de 50 caracteres.',
             'NombreSolicitante.regex' => 'El nombre solo puede contener letras y espacios.',
+            'Telefono.regex' => 'El número de teléfono debe tener exactamente 7 (fijo) o 9 (celular) dígitos.',
             
         ];
     }
