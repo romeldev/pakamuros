@@ -11,19 +11,23 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Nombres</th>
+                        <th width="110">Nombres</th>
                         <td>{{ paciente.ApellidosNombres }}</td>
                     </tr>
-                    <tr>
+                    <!-- <tr>
                         <th>{{ paciente.DocIdentidad }}</th>
                         <td>{{ paciente.NroDocumento }}</td>
+                    </tr> -->
+                    <tr>
+                        <th>N° Historia</th>
+                        <td>{{ paciente.NumeroHistoria }}</td>
                     </tr>
                     <tr>
-                        <th>Tel</th>
-                        <td>{{ paciente.Telefono }}</td>
+                        <th>N° Archivo</th>
+                        <td>{{ paciente.NumeroArchivo }}</td>
                     </tr>
                     <tr>
-                        <th>Nacimiento</th>
+                        <th>F. Nacimiento</th>
                         <td>{{ paciente.FechaNacimiento |moment('DD/MM/YYYY') }}</td>
                     </tr>
                     <tr>
@@ -33,6 +37,10 @@
                     <tr>
                         <th>Sexo</th>
                         <td>{{ paciente.Sexo }}</td>
+                    </tr>
+                    <tr>
+                        <th>Teléfono</th>
+                        <td>{{ paciente.Telefono }}</td>
                     </tr>
                 </tbody>
             </template>

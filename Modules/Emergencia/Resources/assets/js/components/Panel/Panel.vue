@@ -3,7 +3,9 @@
         <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
-
+                    <v-btn icon small class="mr-2" dark title="Volver" @click="$router.push('/spa/emergencia/atenciones')">
+                        <v-icon>mdi-arrow-left-bold</v-icon>
+                    </v-btn>
                      <v-chip class="mr-3"
                         color="white"
                         label
@@ -59,7 +61,7 @@
                         </v-btn>
                     </template>
                 </v-col>
-                <v-col cols="12" md="6">
+                <v-col cols="12" md="12">
                     <InfoLine
                         :atencion="atencion"
                         :paciente="paciente"

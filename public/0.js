@@ -1108,7 +1108,8 @@ var render = function render() {
           attrs: {
             fab: "",
             icon: "",
-            small: ""
+            small: "",
+            title: _vm.title
           }
         }, "v-btn", attrs, false), on), [_c("v-icon", {
           attrs: {
@@ -1177,7 +1178,8 @@ var render = function render() {
           attrs: {
             fab: "",
             icon: "",
-            small: ""
+            small: "",
+            title: "REPORTES"
           },
           on: {
             click: function click($event) {
@@ -1234,6 +1236,9 @@ var render = function render() {
               link: ""
             }
           }, "v-list-item", attrs, false), on), [_c("v-list-item-title", [_c("VueIcon", {
+            staticStyle: {
+              "font-size": "20px"
+            },
             attrs: {
               light: "",
               color: grupo.color,
@@ -1266,11 +1271,18 @@ var render = function render() {
           }
         }
       }, [_c("v-list-item-action", [_c("VueIcon", {
+        staticStyle: {
+          "font-size": "20px"
+        },
         attrs: {
           light: "",
           icon: item.icon
         }
-      })], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_c("div", {
+      })], 1), _vm._v(" "), _c("v-list-item-content", {
+        staticStyle: {
+          "margin-left": "-20px"
+        }
+      }, [_c("v-list-item-title", [_c("div", {
         staticClass: "text-wrap",
         staticStyle: {
           width: "6rem"
@@ -1932,7 +1944,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.drawer-open[data-v-533aa8e0] {\r\n    margin-left: 9px; /* Margen cuando la barra lateral está abierta */\n}\n.drawer-closed[data-v-533aa8e0] {\r\n    margin-left: 0; /* Sin margen cuando la barra lateral está cerrada */\n}\n.v-enter-active[data-v-533aa8e0],\r\n.v-leave-active[data-v-533aa8e0] {\r\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0],\r\n.v-leave-to[data-v-533aa8e0]\r\n\r\n/* .fade-leave-active below version 2.1.8 */\r\n    {\r\n    opacity: 0;\n}\n#footer-wrapper *[data-v-533aa8e0] {\r\n    display: none;\n}\n#footer-wrapper:hover *[data-v-533aa8e0] {\r\n    display: block;\n}\n.footer[data-v-533aa8e0] {\r\n    position: fixed; /* Mantiene el footer fijo en la parte inferior */\r\n    bottom: 0; /* Ancla el footer al fondo */\r\n    left: 0; /* Alinea el footer con el borde izquierdo */\r\n    width: 100%; /* Asegura que el footer ocupe todo el ancho */\r\n    background-color: #f9f9f9; /* Color de fondo del footer */\r\n    border-top: 1px solid #ddd; /* Borde superior opcional */\r\n    z-index: 10; /* Asegura que el footer esté detrás del contenido principal y el menú */\r\n    padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */\r\n    padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */\r\n    height: 35px; /* Ajusta la altura para hacerlo más delgado */\r\n    line-height: 4px; /* Ajusta el alineamiento del texto dentro del footer */\n}\n.footer-image[data-v-533aa8e0] {\r\n    margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */\n}\r\n\r\n /*  .v-navigation-drawer {\r\n    z-index: 20;\r\n    position: absolute;\r\n\r\n}*/\r\n", ""]);
+exports.push([module.i, "\n.drawer-open[data-v-533aa8e0] {\n    margin-left: 9px; /* Margen cuando la barra lateral está abierta */\n}\n.drawer-closed[data-v-533aa8e0] {\n    margin-left: 0; /* Sin margen cuando la barra lateral está cerrada */\n}\n.v-enter-active[data-v-533aa8e0],\n.v-leave-active[data-v-533aa8e0] {\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0],\n.v-leave-to[data-v-533aa8e0]\n\n/* .fade-leave-active below version 2.1.8 */\n    {\n    opacity: 0;\n}\n#footer-wrapper *[data-v-533aa8e0] {\n    display: none;\n}\n#footer-wrapper:hover *[data-v-533aa8e0] {\n    display: block;\n}\n.footer[data-v-533aa8e0] {\n    position: fixed; /* Mantiene el footer fijo en la parte inferior */\n    bottom: 0; /* Ancla el footer al fondo */\n    left: 0; /* Alinea el footer con el borde izquierdo */\n    width: 100%; /* Asegura que el footer ocupe todo el ancho */\n    background-color: #f9f9f9; /* Color de fondo del footer */\n    border-top: 1px solid #ddd; /* Borde superior opcional */\n    z-index: 10; /* Asegura que el footer esté detrás del contenido principal y el menú */\n    padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */\n    padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */\n    height: 35px; /* Ajusta la altura para hacerlo más delgado */\n    line-height: 4px; /* Ajusta el alineamiento del texto dentro del footer */\n}\n.footer-image[data-v-533aa8e0] {\n    margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */\n}\n\n /*  .v-navigation-drawer {\n    z-index: 20;\n    position: absolute;\n\n}*/\n", ""]);
 
 // exports
 

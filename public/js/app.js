@@ -281071,13 +281071,17 @@ var render = function render() {
           domProps: {
             innerHTML: _vm._s(_vm.atencion.CodigoAsegurado)
           }
-        }) : _vm._e()])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Servicio")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.estanciaIngreso.Servicio))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Fecha")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm._f("moment")(_vm.atencion.FechaHoraIngreso, "DD/MM/YYYY HH:mm a")))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Médico")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.estanciaIngreso.MedicoRecibe))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Motivo Emergencia")]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$atencion = _vm.atencion) === null || _vm$atencion === void 0 || (_vm$atencion = _vm$atencion.Triaje) === null || _vm$atencion === void 0 ? void 0 : _vm$atencion.MotivoConsulta))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Diagnósticos")]), _vm._v(" "), _c("td", [_c("ul", {
-          staticClass: "mb-0"
+        }) : _vm._e()])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Consultorio")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.estanciaIngreso.Servicio))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Fecha")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm._f("moment")(_vm.atencion.FechaHoraIngreso, "DD/MM/YYYY HH:mm a")))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Médico")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.estanciaIngreso.MedicoRecibe))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Motivo Emergencia")]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$atencion = _vm.atencion) === null || _vm$atencion === void 0 || (_vm$atencion = _vm$atencion.Triaje) === null || _vm$atencion === void 0 ? void 0 : _vm$atencion.MotivoConsulta))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Diagnósticos")]), _vm._v(" "), _c("td", [_c("ul", {
+          staticStyle: {
+            "padding-left": "0px",
+            "margin-bottom": "0",
+            "list-style-type": "none"
+          }
         }, _vm._l(_vm.diagnosticos, function (diagnostico, key) {
           return _c("li", {
             key: key,
             domProps: {
-              innerHTML: _vm._s("".concat(diagnostico.Codigo, " - ").concat(diagnostico.Diagnostico))
+              innerHTML: _vm._s("<b>".concat(diagnostico.Codigo, ":</b> ").concat(diagnostico.Diagnostico))
             }
           });
         }), 0)])])])];
@@ -281125,9 +281129,9 @@ var render = function render() {
           }
         }, [_vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("th", {
           attrs: {
-            width: "100"
+            width: "110"
           }
-        }, [_vm._v("Nombres")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.ApellidosNombres))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v(_vm._s(_vm.paciente.DocIdentidad))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.NroDocumento))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Tel")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.Telefono))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Nacimiento")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm._f("moment")(_vm.paciente.FechaNacimiento, "DD/MM/YYYY")))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Edad")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.EdadText))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Sexo")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.Sexo))])])])];
+        }, [_vm._v("Nombres")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.ApellidosNombres))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("N° Historia")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.NumeroHistoria))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("N° Archivo")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.NumeroArchivo))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("F. Nacimiento")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm._f("moment")(_vm.paciente.FechaNacimiento, "DD/MM/YYYY")))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Edad")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.EdadText))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Sexo")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.Sexo))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Teléfono")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.paciente.Telefono))])])])];
       },
       proxy: true
     }])
@@ -284877,11 +284881,11 @@ var render = function render() {
   }, [_vm._v("\n                mdi-face-woman\n            ")])], 1), _vm._v(" "), _c("span", {
     staticClass: "ml-2"
   }, [_vm._v("\n            " + _vm._s(_vm.paciente.ApellidosNombres) + " (" + _vm._s(_vm.paciente.EdadText) + ")\n        ")]), _vm._v(" "), _c("Alergias", {
-    staticClass: "ml-2",
+    staticClass: "ml-2 mr-2",
     attrs: {
       paciente: _vm.paciente
     }
-  })], 1), _vm._v("\n\n    " + _vm._s(_vm.estanciaActual.Servicio) + "\n    \n    "), (_vm$estanciaActual$Ca = _vm.estanciaActual.Cama) !== null && _vm$estanciaActual$Ca !== void 0 && _vm$estanciaActual$Ca.Codigo ? _c("v-chip", {
+  }), _vm._v("\n\n        " + _vm._s(_vm.estanciaActual.Servicio) + "\n\n        "), (_vm$estanciaActual$Ca = _vm.estanciaActual.Cama) !== null && _vm$estanciaActual$Ca !== void 0 && _vm$estanciaActual$Ca.Codigo ? _c("v-chip", {
     staticClass: "ml-2",
     attrs: {
       small: "",
@@ -284892,7 +284896,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-bed")]), _vm._v(" "), _c("b", [_vm._v(_vm._s((_vm$estanciaActual$Ca2 = _vm.estanciaActual.Cama) === null || _vm$estanciaActual$Ca2 === void 0 ? void 0 : _vm$estanciaActual$Ca2.Codigo))])], 1) : _vm._e()], 1);
+  }, [_vm._v("mdi-bed")]), _vm._v(" "), _c("b", [_vm._v(_vm._s((_vm$estanciaActual$Ca2 = _vm.estanciaActual.Cama) === null || _vm$estanciaActual$Ca2 === void 0 ? void 0 : _vm$estanciaActual$Ca2.Codigo))])], 1) : _vm._e()], 1)]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -284933,7 +284937,20 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("v-chip", {
+  }, [_c("v-btn", {
+    staticClass: "mr-2",
+    attrs: {
+      icon: "",
+      small: "",
+      dark: "",
+      title: "Volver"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.$router.push("/spa/emergencia/atenciones");
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-arrow-left-bold")])], 1), _vm._v(" "), _c("v-chip", {
     staticClass: "mr-3",
     attrs: {
       color: "white",
@@ -284991,7 +285008,7 @@ var render = function render() {
   })], 2), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      md: "6"
+      md: "12"
     }
   }, [_c("InfoLine", {
     attrs: {
@@ -418912,7 +418929,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\r\n/* Estilo para los encabezados de la tabla específica */\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-26f93510] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-26f93510] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-26f93510]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-26f93510]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
+exports.push([module.i, "\n/* Estilo para los encabezados de la tabla específica */\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-26f93510] {\n    background: #fff; /* Color de  124A71 fondo oscuro */\n    color: rgb(15, 14, 14) !important;\n}\n\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-26f93510] {\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\n    color: #333333; /* Color del texto de las celdas */\n}\n\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-26f93510]:nth-child(even) {\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-26f93510]:nth-child(odd) {\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\n", ""]);
 
 // exports
 
@@ -418931,7 +418948,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-59cd9e22] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-59cd9e22] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
+exports.push([module.i, "\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-59cd9e22] {\n    background: #fff; /* Color de  124A71 fondo oscuro */\n    color: rgb(15, 14, 14) !important;\n}\n\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-59cd9e22] {\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\n    color: #333333; /* Color del texto de las celdas */\n}\n\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(even) {\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-59cd9e22]:nth-child(odd) {\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\n", ""]);
 
 // exports
 

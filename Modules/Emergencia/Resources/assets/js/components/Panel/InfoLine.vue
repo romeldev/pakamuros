@@ -19,15 +19,15 @@
                 {{ paciente.ApellidosNombres }} ({{ paciente.EdadText }})
             </span>
 
-            <Alergias :paciente="paciente" class="ml-2"/>
-        </span>
+            <Alergias :paciente="paciente" class="ml-2 mr-2"/>
 
-        {{ estanciaActual.Servicio }}
-        
-        <v-chip v-if="estanciaActual.Cama?.Codigo" small class="ml-2" color="orange" dark>
-            <v-icon left>mdi-bed</v-icon>
-            <b>{{ estanciaActual.Cama?.Codigo }}</b>
-        </v-chip>
+            {{ estanciaActual.Servicio }}
+
+            <v-chip v-if="estanciaActual.Cama?.Codigo" small class="ml-2" color="orange" dark>
+                <v-icon left>mdi-bed</v-icon>
+                <b>{{ estanciaActual.Cama?.Codigo }}</b>
+            </v-chip>
+        </span>
     </div>
 </template>
 

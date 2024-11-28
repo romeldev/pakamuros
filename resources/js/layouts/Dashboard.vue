@@ -16,7 +16,7 @@
                 <v-menu bottom offset-y>
                     <template v-slot:activator="{ on, attrs }">
                         <!-- Botón para pantallas pequeñas (smAndDown) -->
-                        <v-btn v-if="$vuetify.breakpoint.smAndDown" v-bind="attrs" v-on="on" fab icon small class="ma-0 mr-n2">
+                        <v-btn v-if="$vuetify.breakpoint.smAndDown" v-bind="attrs" v-on="on" fab icon small class="ma-0 mr-n2" :title="title">
                             <v-icon dark>mdi-account-circle-outline</v-icon>
                         </v-btn>
 
@@ -53,7 +53,7 @@
                 <v-menu bottom offset-y :value="showReports">
                     <template v-slot:activator="{ on, attrs }">
                         <!-- Botón para pantallas extra pequeñas (xsOnly) -->
-                        <v-btn v-if="$vuetify.breakpoint.xsOnly" v-bind="attrs" v-on="on" @click="showReports = true" fab icon small class="ma-0 mr-n2">
+                        <v-btn v-if="$vuetify.breakpoint.xsOnly" v-bind="attrs" v-on="on" @click="showReports = true" fab icon small class="ma-0 mr-n2" title="REPORTES">
                             <v-icon dark>mdi-file-document</v-icon>
                         </v-btn>
 
@@ -71,7 +71,7 @@
                             <template v-slot:activator="{ on, attrs }">
                                 <v-list-item v-bind="attrs" v-on="on" link>
                                     <v-list-item-title>
-                                        <VueIcon light :color="grupo.color" :icon="grupo.icon" />
+                                        <VueIcon light :color="grupo.color" :icon="grupo.icon" style="font-size: 20px;"/>
                                         {{ grupo.title }}
                                     </v-list-item-title>
                                 </v-list-item>
@@ -80,9 +80,9 @@
                                 <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" link
                                     @click="showReports = false" router exact v-if="canReportItem(item.clave)">
                                     <v-list-item-action>
-                                        <VueIcon light :icon="item.icon" />
+                                        <VueIcon light :icon="item.icon" style="font-size: 20px;"/>
                                     </v-list-item-action>
-                                    <v-list-item-content>
+                                    <v-list-item-content style="margin-left: -20px;">
                                         <v-list-item-title>
                                             <div class="text-wrap" style="width: 6rem">
                                                 {{ item.title }}
