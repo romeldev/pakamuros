@@ -28,6 +28,8 @@ class AdmisionResource extends JsonResource
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'FechaIngreso' => $this->FechaIngreso,
             'HoraInicio' => $this->Cita->HoraInicio,
+            'NombreSolicitante' =>$this->Cita->NombreSolicitante,
+            'Telefono' =>$this->Cita->Telefono,
             'HoraFin' => $this->Cita->HoraFin,
             'IdTipoEdad' => $this->IdTipoEdad,
             'Edad' => $this->Edad,

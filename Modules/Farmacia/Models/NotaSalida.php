@@ -116,6 +116,7 @@ class NotaSalida extends MovSalida
             $detalle['DBSaldos'] = $detalle['DBSaldosNI'];
             return $detalle;
         })->toArray();
+        $newData['DesdeNotaSalida'] = true;
 
         //anular la nota de ingreso
         $notaIngreso = $mov->notaIngreso;

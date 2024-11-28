@@ -77,7 +77,19 @@
                     <v-avatar size="32">
                         <img src="/img/icon/enfermera.png">
                     </v-avatar>
-            </v-btn>
+                </v-btn>
+                <v-btn
+                    small
+                    icon
+                    class="mr-2"
+                    title="Ir a la atención médica" 
+                    v-if="cama.Paciente.NumeroHistoria && cama.IdCuenta"
+                    @click="goAtencionEmerHospi(cama.IdAtencion)"
+                    >
+                    <v-avatar size="32">
+                        <img src="/img/icon/medico.png">
+                    </v-avatar>
+                </v-btn>
                 
             </div>
             
@@ -105,6 +117,10 @@ export default {
 
         goAtencionEnf(IdAtencion) {
             window.open(`/spa/enfermeria/atencion/${IdAtencion}`, '_blank')
+        },
+
+        goAtencionEmerHospi(IdAtencion) {
+            window.open(`/spa/emergencia/atencion/${IdAtencion}`, '_blank')
         },
     }
 }
