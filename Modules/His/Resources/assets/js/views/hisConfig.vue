@@ -96,6 +96,7 @@
                     <td colspan="3" class="text-center" style="width: 68px;"> TIPO DE DX </td>
                     <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
                     <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
+                    <td rowspan="2" class="text-center" style="width: 60px;">TIPO</td>
                     <td colspan="2" rowspan="2" class="text-center" style="width: 60px;"></td>
                 </tr>
                 <tr class="head">
@@ -143,6 +144,10 @@
                   <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
                   <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
+                  <td class="text-center" style="width: 60px;">
+                    <v-chip v-if="det.TipoItem" class="ma-2" x-small>{{ det.TipoItem }}</v-chip>
+                    <v-chip v-else class="ma-2" color="red" text-color="white" x-small></v-chip>
+                  </td>
                   <td class="text-center" style="width: 30px;">
                       <v-btn v-if="indexDet != 0" small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
                         <v-icon small>
@@ -260,7 +265,7 @@ export default {
       if (accion == 'ELIMINAR') {
         const index = this.items.findIndex(item => item.IdAtencion == idAtencion)
         if (index !== -1) {
-          const detalles = this.items[index].Detalles
+          const detalles = this.items[index].Actividades
           const indexDetalle = detalles.findIndex(detalle => detalle.Orden == orden)
           if (indexDetalle !== -1)detalles.splice(indexDetalle, 1)
         }
@@ -269,10 +274,10 @@ export default {
       if (accion == 'SUBIR') {
         const atencion = this.items.find(item => item.IdAtencion === idAtencion);
         if (!atencion) return;
-        const index = atencion.Detalles.findIndex(detalle => detalle.Orden === orden);
+        const index = atencion.Actividades.findIndex(detalle => detalle.Orden === orden);
         if (index <= 0) return; // Si el detalle está en la primera posición o no se encuentra, salir
-        [atencion.Detalles[index].Orden, atencion.Detalles[index - 1].Orden] = [atencion.Detalles[index - 1].Orden, atencion.Detalles[index].Orden];
-        [atencion.Detalles[index], atencion.Detalles[index - 1]] = [atencion.Detalles[index - 1], atencion.Detalles[index]];
+        [atencion.Actividades[index].Orden, atencion.Actividades[index - 1].Orden] = [atencion.Actividades[index - 1].Orden, atencion.Actividades[index].Orden];
+        [atencion.Actividades[index], atencion.Actividades[index - 1]] = [atencion.Actividades[index - 1], atencion.Actividades[index]];
         this.$forceUpdate();
       }
 

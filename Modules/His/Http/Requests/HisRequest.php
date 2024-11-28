@@ -49,14 +49,14 @@ class HisRequest extends FormRequest
             'PersonalAtiende.IdTipoDocumento' => 'required',
             'PersonalAtiende.NumeroDocumento' => 'required',
             'PersonalAtiende.IdPais' => 'required', // opcional
-            'PersonalAtiende.IdTipoEmpleado' => 'required',
+            'PersonalAtiende.IdProfesion' => 'required',
             'PersonalAtiende.IdCondicion' => 'required',
 
             'PersonalRegistra.IdEmpleado' => 'required',
             'PersonalRegistra.IdTipoDocumento' => 'required',
             'PersonalRegistra.NumeroDocumento' => 'required',
             'PersonalRegistra.IdPais' => 'required', // opcional
-            'PersonalRegistra.IdTipoEmpleado' => 'required',
+            'PersonalRegistra.IdProfesion' => 'required',
             'PersonalRegistra.IdCondicion' => 'required',
 
             'Actividades' => 'required|array',
@@ -92,11 +92,11 @@ class HisRequest extends FormRequest
             $message = "El registro ya fue enviado a HISMINSA";
             $validator->errors()->add('message', $message);
             return false;
-        }else if($this->His->IdEstado == HisEstado::CERRADO){
-            $message = "El registro está cerrado";
+        }/*else if($this->His->IdEstado == HisEstado::CERRADO){
+            $message = "El registro ya está cerrado";
             $validator->errors()->add('message', $message);
             return false;
-        }
+        }*/
         return true;
     }
 }

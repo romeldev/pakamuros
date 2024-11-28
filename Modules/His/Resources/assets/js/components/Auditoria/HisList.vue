@@ -42,9 +42,9 @@
                 <!-- Estado -->
                 <v-col cols="12" sm="6" md="2">
                     <v-select dense outlined multiple
-                        :items="meta.fuaEstados"
+                        :items="meta.hisEstados"
                         label="Estado"
-                        v-model="form.Estado"
+                        v-model="form.IdEstado"
                         hide-details="auto"
                         :error="form.errors.has('Estado')"
                         :error-messages="form.errors.get('Estado')"
@@ -52,7 +52,7 @@
                     ></v-select>
                 </v-col>
 
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="5">
                     <v-text-field dense outlined
                         type="search"
                         placeholder="Buscar filtro"
@@ -64,7 +64,7 @@
                         class="input-prepend"
                     >
                         <template #prepend>
-                            <div style="width: 150px;">
+                            <div style="width: 200px;">
                                 <v-select dense outlined
                                     :items="filtros"
                                     placeholder="Filtro"
@@ -78,22 +78,9 @@
                         </template>
                     </v-text-field>
                 </v-col>
-
-                <!-- FormatoManual -->
-                <!--v-col cols="12" sm="6" md="2">
-                    <v-checkbox dense outlined
-                        true-value="1"
-                        false-value="0"
-                        label="Formato Manual"
-                        v-model="form.FormatoManual"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-checkbox>
-                </v-col-->
-
                 <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
                     <v-select dense outlined clearable
-                        :items="meta.mServicios"
+                        :items="meta.servicios"
                         label="Servicio"
                         v-model="form.IdServicio"
                         hide-details="auto"
@@ -104,7 +91,9 @@
                 </v-col>
 
                 <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
-                    <CBuscadorEmpleado @selected="selected" :label="'Digitador'" />
+                    <!--CBuscadorEmpleado @selected="selected" :label="'Digitador'" /-->
+                    <CBuscadorMedico @selected="selected" />
+
                 </v-col>
 
             </v-row>
@@ -143,7 +132,7 @@
                             <v-icon>mdi-file-send</v-icon>
                         </v-btn>
                     </template>
-                    <v-menu offset-y v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
+                    <v-menu offset-y v-if="auditorConsultar || auditorModificar || auditorEliminar">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
@@ -154,19 +143,19 @@
                         </template>
                         <v-list dense class="py-0">
                             
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Fuas', 'Consultar')">
+                            <v-list-item @click="clickCrud('show', item, index, meta )" v-if="auditorConsultar">
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Fuas', 'Modificar')">
+                            <v-list-item @click="clickCrud('edit', item, index, meta )" v-if="auditorModificar && !(item.IdEstado == 3 || item.IdCitaMinsa)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Fuas', 'Eliminar')">
+                            <v-list-item @click="clickCrud('delete', item, index, meta )" v-if="auditorEliminar && !(item.IdEstado == 3 || item.IdCitaMinsa)">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
@@ -225,7 +214,7 @@ export default {
                 BuscarTexto: null,
                 FechaInicio: null,
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
-                Estado: null,
+                IdEstado: null,
                 FormatoManual: 0,
                 IdServicio: null,
                 IdDigitador: null
@@ -255,18 +244,29 @@ export default {
 
             filtros: [
                 { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'Documento', value: 'NroDocumento' },
-                { text: 'Historia', value: 'NroHistoria' },
-                { text: 'Asegurado', value: 'Asegurado' },
-                { text: 'Correlativo', value: 'Correlativo' },
-                { text: 'ID', value: 'IdFua' },
+                { text: 'Nro Historia', value: 'NroHistoria' },
+                { text: 'Paciente', value: 'Paciente' },
+                { text: 'Cita Minsa', value: 'IdCitaMinsa' },
             ],
 
             loadingMeta: false,
-            meta:{
+            meta: {
+                servicios: [],
+                tiposDocumento: [],
+                etnias: [],
+                condiciones: [],
+                tiposEdad: [],
+                financiadores: [],
+                tiposSexo: [],
+                paises: [],
+                condicionesEmpleado: [],
+                profesiones: [],
+                hisEstados: [],
+            },
+            /*meta:{
                 mServicios: [],
                 fuaEstados: [],
-            },
+            },*/
             isSending: false,
 
         }
@@ -281,10 +281,24 @@ export default {
         this.getMeta()
     },
 
+    computed:{
+        auditorConsultar(){
+            return this.$canItem('HisAuditor', 'Consultar')
+        },
+
+        auditorModificar(){
+            return this.$canItem('HisAuditor', 'Modificar')
+        },
+
+        auditorEliminar(){
+            return this.$canItem('HisAuditor', 'Eliminar')
+        }
+    },
+
     methods: {
 
-        clickCrud(action='create', item=null, index=null) {
-            this.$emit('click:crud', { action, item, index })
+        clickCrud(action='create', item=null, index=null, meta=null) {
+            this.$emit('click:crud', { action, item, index, meta })
         },
 
         updateItem({ action, item }){
@@ -321,22 +335,23 @@ export default {
             }
         },
 
-
-        generaReporte(item) {
-            window.open(`/sis/fuas/${item.IdFua}/pdf`,'_blank');
-        },
-
         async getMeta() {
             try {
-                this.loadingMeta = true;
-                const params = {service: "getMetaFuaList"};
-                const { data } = await this.form.get("/sis/common", { params });
-                this.meta = data;
-                this.loadedMeta = true;
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaHisForm',
+                }
+                const {data} = await axios.get(`/his/common`, {params})
+                //console.log('data::'+JSON.stringify(data))
+                
+                this.meta = data
+                
+                this.loadedMeta = true
             } catch (error) {
-                this.$toast("error", error.message);
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos meta')
             } finally {
-                this.loadingMeta = false;
+                this.loadingMeta = false
             }
         },
 
@@ -346,7 +361,7 @@ export default {
         },
 
         sendConfirm(item){
-            const message = `Está seguro de realziar el envío a HISMINSA ?`
+            const message = `Está seguro de realizar el envío a HISMINSA ?`
                 this.$store.dispatch("SHOW_CONFIRM", {
                     title: "",
                     message: message,

@@ -245,7 +245,7 @@
                 <v-card-text>
                     <v-row>
                         <v-col cols="12" sm="8">
-                            <BuscadorMedico @selected="selectedAtiende" ref="buscadorMedico" :medico="dataAtiende" />
+                            <BuscadorMedico @selected="selectedAtiende" ref="buscadorMedico" :medico="dataAtiende" :disabled="readonly"/>
                         </v-col>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
@@ -304,18 +304,18 @@
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.tiposEmpleado"
+                                :items="meta.profesiones"
                                 label="Profesión"
-                                v-model="form.PersonalAtiende.IdTipoEmpleado"
+                                v-model="form.PersonalAtiende.IdProfesion"
                                 hide-details="auto"
-                                :error="form.errors.has('PersonalAtiende.IdTipoEmpleado')"
-                                :error-messages="form.errors.get('PersonalAtiende.IdTipoEmpleado')"
+                                :error="form.errors.has('PersonalAtiende.IdProfesion')"
+                                :error-messages="form.errors.get('PersonalAtiende.IdProfesion')"
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.condicionesTrabajo"
+                                :items="meta.condicionesEmpleado"
                                 label="Condición"
                                 v-model="form.PersonalAtiende.IdCondicion"
                                 hide-details="auto"
@@ -338,7 +338,7 @@
                 <v-card-text>
                     <v-row>
                         <v-col cols="12" sm="8">
-                            <BuscadorEmpleado ref="BuscadorEmpleado" @selected="selectedRegistra" :empleado="dataRegistra"/>
+                            <BuscadorEmpleado ref="BuscadorEmpleado" @selected="selectedRegistra" :empleado="dataRegistra" :disabled="readonly"/>
                         </v-col>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
@@ -397,18 +397,18 @@
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.tiposEmpleado"
+                                :items="meta.profesiones"
                                 label="Profesión"
-                                v-model="form.PersonalRegistra.IdTipoEmpleado"
+                                v-model="form.PersonalRegistra.IdProfesion"
                                 hide-details="auto"
-                                :error="form.errors.has('PersonalRegistra.IdTipoEmpleado')"
-                                :error-messages="form.errors.get('PersonalRegistra.IdTipoEmpleado')"
+                                :error="form.errors.has('PersonalRegistra.IdProfesion')"
+                                :error-messages="form.errors.get('PersonalRegistra.IdProfesion')"
                                 :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
-                                :items="meta.condicionesTrabajo"
+                                :items="meta.condicionesEmpleado"
                                 label="Condición"
                                 v-model="form.PersonalRegistra.IdCondicion"
                                 hide-details="auto"
@@ -452,6 +452,7 @@ export default {
     },
 
     mounted(){
+        console.log('readonly::'+this.readonly)
         
     },
 

@@ -50,10 +50,10 @@ class DetalleHisResource extends JsonResource
                                         'IdSexo'    => $this->PersonalAtiendeRegistra->empleadoAtiende->IdTipoSexo ?? $this->Medico->Empleado->IdTipoSexo,
                                         'FechaNacimiento'    => $this->PersonalAtiendeRegistra->empleadoAtiende->FechaNacimiento ?? $this->Medico->Empleado->FechaNacimiento,
                                         'NumeroDocumento' => $this->PersonalAtiendeRegistra->NroDocumentoAt ?? $this->Medico->Empleado->NroDocumento,
-                                        'IdTipoDocumento' => $this->PersonalAtiendeRegistra->IdTipoDocumentoAt ?? $this->Medico->Empleado->idTipoDocumento,
+                                        'IdTipoDocumento' => $this->PersonalAtiendeRegistra->IdTipoDocumentoAt ?? $this->Medico->Empleado->TipoDocumento->CodigoHis,
                                         'IdPais'            => $this->PersonalAtiendeRegistra->IdPaisAt ?? $this->Medico->Empleado->pais,
-                                        'IdTipoEmpleado'    => $this->PersonalAtiendeRegistra->IdTipoEmpleadoAt ?? $this->Medico->Empleado->IdTipoEmpleado,
-                                        'IdCondicion'       => $this->PersonalAtiendeRegistra->IdCondicionAt ?? $this->Medico->Empleado->IdCondicionTrabajo,
+                                        'IdProfesion'    => $this->PersonalAtiendeRegistra->IdProfesionAt ?? 1,
+                                        'IdCondicion'       => $this->PersonalAtiendeRegistra->IdCondicionAt ?? $this->Medico->Empleado->CondicionEmpleado->IdCondicionHis,
                                     ],
                                     
             'PersonalRegistra'   =>  [
@@ -62,10 +62,10 @@ class DetalleHisResource extends JsonResource
                                         'IdSexo'    => $this->PersonalAtiendeRegistra->empleadoRegistra->sexo ?? $this->Medico->Empleado->IdTipoSexo,
                                         'FechaNacimiento'    => $this->PersonalAtiendeRegistra->empleadoRegistra->FechaNacimiento ?? $this->Medico->Empleado->FechaNacimiento,
                                         'NumeroDocumento' => $this->PersonalAtiendeRegistra->NroDocumentoReg ?? $this->Medico->Empleado->NroDocumento,
-                                        'IdTipoDocumento' => $this->PersonalAtiendeRegistra->IdTipoDocumentoReg ?? $this->Medico->Empleado->idTipoDocumento,
+                                        'IdTipoDocumento' => $this->PersonalAtiendeRegistra->IdTipoDocumentoReg ?? $this->Medico->Empleado->TipoDocumento->CodigoHis,
                                         'IdPais'            => $this->PersonalAtiendeRegistra->IdPaisReg ?? $this->Medico->Empleado->pais,
-                                        'IdTipoEmpleado'    => $this->PersonalAtiendeRegistra->IdTipoEmpleadoReg ?? $this->Medico->Empleado->IdTipoEmpleado,
-                                        'IdCondicion'       => $this->PersonalAtiendeRegistra->IdCondicionReg ?? $this->Medico->Empleado->IdCondicionTrabajo,
+                                        'IdProfesion'    => $this->PersonalAtiendeRegistra->IdProfesionReg ?? intval($this->Medico->Empleado->TipoEmpleado->TipoEmpleadoHIS),
+                                        'IdCondicion'       => $this->PersonalAtiendeRegistra->IdCondicionReg ?? $this->Medico->Empleado->CondicionEmpleado->IdCondicionHis,
                                     ],
 
                                     

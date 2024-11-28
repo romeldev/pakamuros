@@ -67,7 +67,7 @@ class HisSend extends HisAtencion
     public function paciente(){
 
         return [
-            'idtipodoc' => (string) $this->IdTipoDoc, // revisar
+            'idtipodoc' => (string) $this->IdTipoDoc,
             'nrodocumento' => (string) $this->NroDocumento,
             'apepaterno' => (string) $this->ApellidoPaterno,
             'apematerno' => (string) $this->ApellidoMaterno,
@@ -76,7 +76,7 @@ class HisSend extends HisAtencion
             'idsexo'    => (string) $this->Sexo->CodigoHis,
             'idpais'    => (string) $this->Pais->Codigo,
             'idestablecimiento' => (string) $this->codigoEstablecimiento,
-            'idetnia' => (string) $this->Etnia->IdEtniaSis,
+            'idetnia' => (string) $this->IdEtnia,
             'nrohistoriaclinica' => (string) $this->NroArchivo,
             'idflag' => (string)$this->IdFlag,
 
@@ -87,7 +87,7 @@ class HisSend extends HisAtencion
     public function personalRegistra(){
 
         return [
-            'idtipodoc' => (string) $this->PersonalAtiendeRegistra->IdTipoDocumentoReg, // revisar
+            'idtipodoc' => (string) $this->PersonalAtiendeRegistra->IdTipoDocumentoReg,
             'nrodocumento' => (string) $this->PersonalAtiendeRegistra->NroDocumentoReg,
             'apepaterno' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->ApellidoPaterno,
             'apematerno' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->ApellidoMaterno, // OPCIONAL
@@ -96,8 +96,8 @@ class HisSend extends HisAtencion
             'idsexo' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->TipoSexo->CodigoHis,
             'idpais' => (string) $this->PersonalAtiendeRegistra->PaisReg->Codigo,
             //'idestablecimiento' => $this->codigoEstablecimiento,
-            'idcondicion' => (string) $this->PersonalAtiendeRegistra->CondicionReg->IdCondicionHis,
-            'idprofesion' => (string) $this->PersonalAtiendeRegistra->TipoEmpleadoReg->TipoEmpleadoHIS,
+            'idcondicion' => (string) $this->PersonalAtiendeRegistra->IdCondicionReg, 
+            'idprofesion' => (string) str_pad($this->PersonalAtiendeRegistra->IdProfesionReg, 2, '0', STR_PAD_LEFT),
         ];
         
     }
@@ -105,7 +105,7 @@ class HisSend extends HisAtencion
     public function personalAtiende(){
 
         return [
-            'idtipodoc' => (string) $this->PersonalAtiendeRegistra->IdTipoDocumentoAt, // revisar
+            'idtipodoc' => (string) $this->PersonalAtiendeRegistra->IdTipoDocumentoAt,
             'nrodocumento' => (string) $this->PersonalAtiendeRegistra->NroDocumentoAt,
             'apepaterno' => (string) $this->PersonalAtiendeRegistra->EmpleadoAtiende->ApellidoPaterno,
             'apematerno' => (string) $this->PersonalAtiendeRegistra->EmpleadoAtiende->ApellidoMaterno, // OPCIONAL
@@ -114,8 +114,8 @@ class HisSend extends HisAtencion
             'idsexo' => (string) $this->PersonalAtiendeRegistra->EmpleadoAtiende->TipoSexo->CodigoHis,
             'idpais' => (string) $this->PersonalAtiendeRegistra->PaisAt->Codigo,
             //'idestablecimiento' => $this->codigoEstablecimiento,
-            'idcondicion' => (string) $this->PersonalAtiendeRegistra->CondicionAt->IdCondicionHis,
-            'idprofesion' => (string) $this->PersonalAtiendeRegistra->TipoEmpleadoAt->TipoEmpleadoHIS,
+            'idcondicion' => (string) $this->PersonalAtiendeRegistra->IdCondicionAt,
+            'idprofesion' => (string) str_pad($this->PersonalAtiendeRegistra->IdProfesionAt, 2, '0', STR_PAD_LEFT),
         ];
         
     }

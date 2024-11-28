@@ -17,7 +17,7 @@
                 <v-chip
                     v-if="this.form.errors.has('message')"
                     class="ma-2"
-                    color="red"
+                    color="orange"
                     text-color="white"
                     small
                 >
@@ -264,7 +264,7 @@ export default {
                     NumeroDocumento: null,
                     IdTipoDocumento: null,
                     IdPais: null,
-                    IdTipoEmpleado: null,
+                    IdProfesion: null,
                     IdCondicion: null,
                     FechaNacimiento: null,
                 },
@@ -275,7 +275,7 @@ export default {
                     NumeroDocumento: null,
                     IdTipoDocumento: null,
                     IdPais: null,
-                    IdTipoEmpleado: null,
+                    IdProfesion: null,
                     IdCondicion: null,
                     FechaNacimiento: null,
                 },
@@ -293,8 +293,8 @@ export default {
                 financiadores: [],
                 tiposSexo: [],
                 paises: [],
-                condicionesTrabajo: [],
-                tiposEmpleado: [],
+                condicionesEmpleado: [],
+                profesiones: [],
                 hisEstados: [],
             },
             loadingMeta: false,
@@ -308,12 +308,13 @@ export default {
     },
 
     computed: {
-        readonly() {
-            return ['show', 'delete'].includes(this.action)
-        },
 
         readonly() {
-            return ['show', 'delete', 'preview'].includes(this.action)
+            let estado = this.form.IdEstado == 3 || this.form.IdCitaMinsa
+            if(this.action == 'edit'){
+                return estado
+            }else 
+                return ['show', 'delete'].includes(this.action)
         },
 
         allErrors() {
@@ -344,8 +345,12 @@ export default {
             this.$refs.FuaObservaciones.open()
         },
 
-        async open({action, item, payload}){
-
+        async open({action, item, meta, payload}){
+            //console.log('metaxxx::'+JSON.stringify(meta))
+            
+            this.meta = meta
+            //console.log('meta::'+JSON.stringify(meta));
+            
             if (this.$refs.HisCabecera) {
                 this.$refs.HisCabecera.clearBuscadorMedico();
             } 
@@ -356,7 +361,7 @@ export default {
             this.action=action
             this.tab = 0
 
-            if(!this.loadedMeta) this.getMeta()
+            if(!this.loadedMeta) //this.getMeta()
 
             if(action=='create' || action=='preview'){
                 await this.buildItem(item.IdAtenciones, payload?.IdResponsableFinal)
@@ -375,7 +380,7 @@ export default {
             this.codigosPrestacionales = []
         },
 
-        async getMeta() {
+        /*async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
@@ -391,7 +396,7 @@ export default {
             } finally {
                 this.loadingMeta = false
             }
-        },
+        },*/
 
         /*async buildItem(IdAtenciones, IdResponsableFinal){
             try {
@@ -448,8 +453,11 @@ export default {
                     this.$toast('success', 'His Actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'His Eliminado!')
-                    this.$emit('submited', {action: this.action, item: this.form.data() })
+                    if(data.success){
+                        this.$toast('success', data.message)
+                        this.$emit('submited', {action: this.action, item: this.form.data() })
+                    }
+                    
                 }
                 this.close()
             } catch (error) {
