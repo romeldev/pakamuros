@@ -14,7 +14,7 @@
                 <v-row>
                     <v-col class="d-flex" cols="12" md="12">
                         <v-autocomplete :loading="loadingMeta" :items="meta.tipoServicioOptions" label="Tipo de Servicio"
-                            hide-details="auto" v-model="form.IdTipoServicio" 
+                            hide-details="auto" v-model="form.IdTipoServicio"
                             :error="form.errors.has('IdTipoServicio')"
                             :error-messages="form.errors.get('IdTipoServicio')"
                             dense outlined>
@@ -24,7 +24,7 @@
                 <v-row>
                     <v-col class="d-flex" cols="6" md="6">
                         <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions"
-                            label="Departamento" hide-details="auto" v-model="form.IdDepartamento" 
+                            label="Departamento" hide-details="auto" v-model="form.IdDepartamento"
                             :error="form.errors.has('IdDepartamento')"
                             :error-messages="form.errors.get('IdDepartamento')"
                             dense outlined>
@@ -32,7 +32,7 @@
                     </v-col>
                     <v-col class="d-flex" cols="6" md="6">
                         <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
-                            hide-details="auto" v-model="form.IdUps" 
+                            hide-details="auto" v-model="form.IdUps"
                             :error="form.errors.has('IdUps')"
                             :error-messages="form.errors.get('IdUps')"
                             dense outlined>
@@ -40,11 +40,22 @@
                     </v-col>
                 </v-row>
                 <v-row>
-                    <v-col class="d-flex" cols="12" md="12">
+                    <v-col class="d-flex" cols="12" md="6">
                         <v-autocomplete :loading="loadingMeta" :items="_servicioCatalogoOptions" label="Servicio"
-                            hide-details="auto" v-model="form.IdServicioCatalogo" 
+                            hide-details="auto" v-model="form.IdServicioCatalogo"
                             :error="form.errors.has('IdServicioCatalogo')"
                             :error-messages="form.errors.get('IdServicioCatalogo')"
+                            dense outlined>
+                        </v-autocomplete>
+                    </v-col>
+                    <!-- Nombre del nuevo campo IdUpsHis -->
+                    <v-col class="d-flex" cols="12" md="6">
+                        <v-autocomplete :loading="loadingMeta" :items="meta.UpsHis" label="UPS HIS"
+                            hide-details="auto" v-model="form.IdUpsHis"
+                            :error="form.errors.has('IdUpsHis')"
+                            :error-messages="form.errors.get('IdUpsHis')"
+                            :item-value="'value'"
+                            :item-text="'text'"
                             dense outlined>
                         </v-autocomplete>
                     </v-col>
@@ -85,7 +96,7 @@
                             :error="form.errors.has('MedicoNoMedico')"
                             :error-messages="form.errors.get('MedicoNoMedico')"
                             dense outlined>
-                            
+
                         </v-select>
                     </v-col>
                     <!-- Tiempo Promedio Atención -->
@@ -112,7 +123,7 @@
                         <v-col cols="2" md="2">
                             <v-btn color="primary"  @click="$refs.ProductoForm.open('C')">
                                 <v-icon>mdi-plus</v-icon>
-                            
+
                             </v-btn>
                         </v-col>
                         <v-col cols="6" md="6">
@@ -144,9 +155,9 @@
                                 :error-messages="form.errors.get('EspecialidadCE.NombreProductoInterconsulta')"></v-text-field>
                         </v-col>
                     </v-row>
-                
+
                 </div>
-                
+
 
 
 
@@ -162,10 +173,10 @@
             </v-card-actions>
         </v-card>
         <ProductoForm ref="ProductoForm" @click:select="selectProducto" />
-    </v-dialog>   
-    
+    </v-dialog>
 
-</template>  
+
+</template>
 <script>
 import ProductoForm from './ProductoForm.vue';
 
@@ -173,7 +184,7 @@ export default {
     components:{
         ProductoForm,
     },
-   
+
     data() {
         return {
             icon: "mdi-clipboard-check",
@@ -191,6 +202,7 @@ export default {
                 MedicoNoMedico: null,
                 IdServicioCatalogo: null,
                 IdUps: null,
+                IdUpsHis: null, //nuevo campo para form
                 IdTipoServicio: null,
                 buscar:null,
                 //Tabla Especialidad CE
@@ -205,7 +217,7 @@ export default {
                     NombreProductoInterconsulta: null,
                 },
                 Piso: null,
-               
+
 
             }),
             meta: {
@@ -214,6 +226,7 @@ export default {
                 servicioCatalogoOptions: [],
                 tipoServicioOptions: [],
                 servicioMedicoOptions: [],
+                UpsHis: [], //nuevo autocomplete para meta
             },
 
             loadingMeta: false,
@@ -260,7 +273,7 @@ export default {
                     const especialidadCE = { ...this.form.EspecialidadCE }
                     this.form.fill(itemTemp);
                     if(itemTemp.EspecialidadCE == null) this.form.EspecialidadCE = especialidadCE
-                    //this.getData();           
+                    //this.getData();
                 } catch (error) {
                     console.log(error);
                     this.toast('error', 'No se pudo recuperar la informacion de turnos.')
@@ -270,7 +283,7 @@ export default {
             }
         },
 
-        seleccionaProcedimiento(){            
+        seleccionaProcedimiento(){
             if (this.$refs.ProductoForm) {
                 this.$refs.ProductoForm.open({
                     action:"select",
@@ -278,9 +291,9 @@ export default {
                 } else {
                 console.error("ProductoForm no está definido en $refs");
                 }
-                            
+
         },
-        
+
         selectProducto(tipo, item){
 
             if (tipo == 'C') {
@@ -391,7 +404,7 @@ export default {
     },
 };
 </script>
-  
+
 <style scoped>
     .custom-checkbox >>> .v-label {
         margin-bottom: 0 !important;
