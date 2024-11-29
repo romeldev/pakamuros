@@ -32,6 +32,8 @@ class CitaShowResource extends JsonResource
             'HoraSolicitud' => $this->HoraSolicitud,
             'EsCitaAdicional' => $this->EsCitaAdicional,
             'FechaReferencia' => $this->FechaReferencia? $this->FechaReferencia->format('Y-m-d') : null,
+            'NombreSolicitante' => $this->NombreSolicitante,
+            'Telefono' => $this->Telefono,
 
 
             //atencion

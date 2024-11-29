@@ -5,14 +5,11 @@ export default {
     items: [
         {
             icon: "mdi-file-document-edit-outline",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
             title: "Registro",
             to: { name: "his.auditoria.registro" },
 
-            clave: "Fuas",
+            clave: "HisAuditor",
         },
-
 
     ],
 };

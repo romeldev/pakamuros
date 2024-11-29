@@ -2,13 +2,9 @@
 
 namespace Modules\His\Http\Controllers;
 
-use App\Http\Resources\Buscar\DiagnosticosResource;
-use App\SIGH\Models\Common\Diagnostico;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Common\Models\Empleado;
-use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\ItemResource;
 use Modules\His\Models\HisActividad;
 use Modules\Programacion\Models\Medico;

@@ -10,8 +10,10 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
@@ -97,7 +99,7 @@ class HisAtencion extends ModelBase
         'IdDistritoProcedencia' => 'integer',
         'IdCentroPobladoProcedencia' => 'integer',
         'IdFinanciamiento'  => 'integer',
-        'IdEtnia'           => 'integer',
+        'IdEtnia'           => 'string',
         'IdEdad'            => 'integer',
         'IdSexo'            => 'integer',
         'IdTipoCondicionAlServicio' => 'integer',
@@ -159,7 +161,7 @@ class HisAtencion extends ModelBase
 
     public function etnia()
     {
-        return $this->belongsTo(Etnia::class, 'IdEtnia', 'codetni')->withDefault();
+        return $this->belongsTo(Etnia::class, 'IdEtnia', 'IdEtniaSis')->withDefault();
     }
 
     public function estado()
@@ -220,6 +222,16 @@ class HisAtencion extends ModelBase
     public function pais()
     {
         return $this->belongsTo(Pais::class, 'IdPais', 'IdPais');
+    }
+
+    public function fiananciador()
+    {
+        return $this->belongsTo(HisFinanciador::class,'IdFinanciamiento','IdCodigoFinancHis');
+    }
+
+    public function tipoDocumento()
+    {
+        return $this->belongsTo(HisTipoDocumento::class,'IdTipoDoc','IdDocHis');
     }
 
     public function respuesta(){
@@ -378,7 +390,7 @@ class HisAtencion extends ModelBase
             $this->FechaCrea        = now();
         }
         
-        $this->IdEstado         = $request->IdEstado;
+        $this->IdEstado         = $request->IdEstado == HisEstado::ENVIADO ? $this->IdEstado : $request->IdEstado;
 
         $this->IdFlag = $request->IdPaciente; // identificador de aplicatico
         $this->FgDiag = $this->Id; //flag del sistema
@@ -405,14 +417,14 @@ class HisAtencion extends ModelBase
         $this->PersonalAtiendeRegistra->IdTipoDocumentoAt = $personalAtiende['IdTipoDocumento'];
         $this->PersonalAtiendeRegistra->NroDocumentoAt = $personalAtiende['NumeroDocumento'];
         $this->PersonalAtiendeRegistra->IdPaisAt = $personalAtiende['IdPais'];
-        $this->PersonalAtiendeRegistra->IdTipoEmpleadoAt = $personalAtiende['IdTipoEmpleado'];
+        $this->PersonalAtiendeRegistra->IdProfesionAt = $personalAtiende['IdProfesion'];
         $this->PersonalAtiendeRegistra->IdCondicionAt = $personalAtiende['IdCondicion'];
 
         $this->PersonalAtiendeRegistra->IdEmpleadoReg = $personalRegistra['IdEmpleado'];
         $this->PersonalAtiendeRegistra->IdTipoDocumentoReg = $personalRegistra['IdTipoDocumento'];
         $this->PersonalAtiendeRegistra->NroDocumentoReg = $personalRegistra['NumeroDocumento'];
         $this->PersonalAtiendeRegistra->IdPaisReg = $personalRegistra['IdPais'];
-        $this->PersonalAtiendeRegistra->IdTipoEmpleadoReg = $personalRegistra['IdTipoEmpleado'];
+        $this->PersonalAtiendeRegistra->IdProfesionReg = $personalRegistra['IdProfesion'];
         $this->PersonalAtiendeRegistra->IdCondicionReg = $personalRegistra['IdCondicion'];
 
         $this->PersonalAtiendeRegistra->save();
@@ -506,10 +518,10 @@ class HisAtencion extends ModelBase
         return [
             'IdEmpleado' => $empleado->IdEmpleado,
             'NumeroDocumento' => $empleado->NroDocumento,
-            'IdTipoDocumento' => $empleado->idTipoDocumento,
+            'IdTipoDocumento' => $empleado->TipoDocumento->CodigoHIS,
             'IdPais' => $empleado->pais,
-            'IdTipoEmpleado' => $empleado->IdTipoEmpleado,
-            'IdCondicion' => $empleado->IdCondicionTrabajo,
+            'IdProfesion' => $empleado->TipoEmpleado->TipoEmpleadoHIS,
+            'IdCondicion' => $empleado->CondicionEmpleado->IdCondicionHis,
         ];
     }
 

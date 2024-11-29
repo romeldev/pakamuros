@@ -3,7 +3,10 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <v-btn class="ml-3" color="info" dark rounded x-small @click="$refs.ActividadForm.open({})">
+            <v-btn class="ml-3" color="info" dark rounded x-small 
+                @click="$refs.ActividadForm.open({})"
+                :disabled="readonly"
+                >
                 <v-icon left>mdi-plus</v-icon>
                 Nueva
             </v-btn>

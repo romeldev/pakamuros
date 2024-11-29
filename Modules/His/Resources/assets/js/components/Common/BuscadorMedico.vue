@@ -13,6 +13,7 @@
                     prepend-inner-icon="mdi-doctor"
                     :error="error"
                     :error-messages="errorMessages"
+                    :disabled="disabled"
                 >
         </v-autocomplete>
     </v-card>
@@ -26,6 +27,7 @@ export default {
         error: { type: Boolean },
         errorMessages: { type: String },
         medico: { type: Array, default: [] },
+        disabled: { type: Boolean, default: false },
     },
 
     data() {

@@ -14,7 +14,17 @@
                 >
                     {{ form.errors.get('IdAtencion') }}
                 </span>
-
+                <v-chip
+                    v-if="this.form.errors.has('message')"
+                    class="ma-2"
+                    color="orange"
+                    text-color="white"
+                    small
+                >
+                    {{ this.form.errors.get('message')}}
+                </v-chip>
+                
+                   
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -134,17 +144,10 @@
                         </v-tabs-items>
 
                     </v-col>
+                    
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-btn color="grey" dark
-                    @click="onPrint()"
-                    v-if="form.IdFua"
-                    title="Imprimir"
-                >
-                    <v-icon>mdi-printer</v-icon>
-                </v-btn>
-
                 <v-spacer></v-spacer>
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -261,7 +264,7 @@ export default {
                     NumeroDocumento: null,
                     IdTipoDocumento: null,
                     IdPais: null,
-                    IdTipoEmpleado: null,
+                    IdProfesion: null,
                     IdCondicion: null,
                     FechaNacimiento: null,
                 },
@@ -272,7 +275,7 @@ export default {
                     NumeroDocumento: null,
                     IdTipoDocumento: null,
                     IdPais: null,
-                    IdTipoEmpleado: null,
+                    IdProfesion: null,
                     IdCondicion: null,
                     FechaNacimiento: null,
                 },
@@ -290,8 +293,8 @@ export default {
                 financiadores: [],
                 tiposSexo: [],
                 paises: [],
-                condicionesTrabajo: [],
-                tiposEmpleado: [],
+                condicionesEmpleado: [],
+                profesiones: [],
                 hisEstados: [],
             },
             loadingMeta: false,
@@ -305,12 +308,13 @@ export default {
     },
 
     computed: {
-        readonly() {
-            return ['show', 'delete'].includes(this.action)
-        },
 
         readonly() {
-            return ['show', 'delete', 'preview'].includes(this.action)
+            let estado = this.form.IdEstado == 3 || this.form.IdCitaMinsa
+            if(this.action == 'edit'){
+                return estado
+            }else 
+                return ['show', 'delete'].includes(this.action)
         },
 
         allErrors() {
@@ -337,24 +341,16 @@ export default {
             return Object.keys(this.allErrors).some( error => regex.test(error));
         },
 
-        goHistoria(){
-            // const IdAtencion = this.form.IdCuentas[0]; no es el id de la cuenta
-            const IdAtencion = this.form.IdAtencion
-            window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
-        },
-
         openFuaObservaciones() {
             this.$refs.FuaObservaciones.open()
         },
 
-        handleBuscadorIE(data) {
-            // console.log('handleBuscadorIE', data)|
-            this.form.CodigoIE = data.Codigo
-            this.form.IE = `${data.Codigo} - ${data.Nombre}`
-        },
-
-        async open({action, item, payload}){
-
+        async open({action, item, meta, payload}){
+            //console.log('metaxxx::'+JSON.stringify(meta))
+            
+            this.meta = meta
+            //console.log('meta::'+JSON.stringify(meta));
+            
             if (this.$refs.HisCabecera) {
                 this.$refs.HisCabecera.clearBuscadorMedico();
             } 
@@ -365,16 +361,14 @@ export default {
             this.action=action
             this.tab = 0
 
-            if(!this.loadedMeta) this.getMeta()
+            if(!this.loadedMeta) //this.getMeta()
 
             if(action=='create' || action=='preview'){
-                // console.error('manejar solo la primera atencion', item.IdAtenciones)
                 await this.buildItem(item.IdAtenciones, payload?.IdResponsableFinal)
             }else {
                 await this.getItem(item.Id)
             }
 
-            //this.getCodigosPrestacionalesPorAtencion()
         },
 
         close(){
@@ -386,7 +380,7 @@ export default {
             this.codigosPrestacionales = []
         },
 
-        async getMeta() {
+        /*async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
@@ -394,7 +388,6 @@ export default {
                 }
                 const {data} = await axios.get(`/his/common`, {params})
                 this.meta = data
-                //console.log('meta::'+JSON.stringify(this.meta))
                 
                 this.loadedMeta = true
             } catch (error) {
@@ -403,9 +396,9 @@ export default {
             } finally {
                 this.loadingMeta = false
             }
-        },
+        },*/
 
-        async buildItem(IdAtenciones, IdResponsableFinal){
+        /*async buildItem(IdAtenciones, IdResponsableFinal){
             try {
                 this.loading = true
                 const params = {
@@ -414,21 +407,18 @@ export default {
                 }
                 const {data} = await this.form.get(`/sis/fuas/build/data`, {params})
                 this.fillItem(data.data)
-                // this.form.Manual = Manual
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos de la atencion')
             } finally {
                 this.loading = false
             }
-        },
+        },*/
 
         async getItem(IdHis) {
             try {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}/${IdHis}`)
-                //this.fillItem(data.data)
-                //data.data.FechaAtencion = this.$moment(data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
                 this.fillItem(data.data)
 
             } catch (error) {
@@ -463,8 +453,11 @@ export default {
                     this.$toast('success', 'His Actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'His Eliminado!')
-                    this.$emit('submited', {action: this.action, item: this.form.data() })
+                    if(data.success){
+                        this.$toast('success', data.message)
+                        this.$emit('submited', {action: this.action, item: this.form.data() })
+                    }
+                    
                 }
                 this.close()
             } catch (error) {
@@ -473,7 +466,6 @@ export default {
 
                 if(error.response && error.response.status == 422){
                     this.$toast('error', 'Existen campos obligatorios')
-                    //if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
                 }else {
                     this.$toast('error', error.message)
                 }

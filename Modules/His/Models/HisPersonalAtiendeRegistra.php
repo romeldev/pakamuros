@@ -8,6 +8,7 @@ use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\HisProfesion;
 
 class HisPersonalAtiendeRegistra extends ModelBase
 {
@@ -21,14 +22,14 @@ class HisPersonalAtiendeRegistra extends ModelBase
         "IdTipoDocumentoAt",
         "NroDocumentoAt",
         "IdPaisAt",
-        "IdTipoEmpleadoAt",
+        "IdProfesionAt",
         "IdCondicionAt",
 
         "IdEmpleadoReg",
         "IdTipoDocumentoReg",
         "NroDocumentoReg",
         "IdPaisReg",
-        "IdTipoEmpleadoReg",
+        "IdProfesionReg",
         "IdCondicionReg",
     ];
 
@@ -39,8 +40,8 @@ class HisPersonalAtiendeRegistra extends ModelBase
         'IdCondicionReg' => 'integer',
         'IdTipoDocumentoAt' => 'integer',
         'IdTipoDocumentoReg' => 'integer',
-        'IdTipoEmpleadoAt' => 'integer',
-        'IdTipoEmpleadoReg' => 'integer',
+        'IdProfesionAt' => 'integer',
+        'IdProfesionReg' => 'integer',
         'IdPaisAt' => 'integer',
         'IdPaisReg' => 'integer',
 
@@ -58,12 +59,12 @@ class HisPersonalAtiendeRegistra extends ModelBase
 
     public function tipoDocumentoAt()
     {
-        return $this->belongsTo(DocIdentidad::class, 'IdTipoDocumentoAt', 'IdDocIdentidad');
+        return $this->belongsTo(HisTipoDocumento::class, 'IdTipoDocumentoAt', 'IdDocHis');
     }
 
     public function tipoDocumentoReg()
     {
-        return $this->belongsTo(DocIdentidad::class, 'IdTipoDocumentoReg', 'IdDocIdentidad');
+        return $this->belongsTo(HisTipoDocumento::class, 'IdTipoDocumentoReg', 'IdDocHis');
     }
 
     public function paisAt()
@@ -76,24 +77,24 @@ class HisPersonalAtiendeRegistra extends ModelBase
         return $this->belongsTo(Pais::class, 'IdPaisReg', 'IdPais');
     }
 
-    public function tipoEmpleadoAt()
+    public function profesionAt()
     {
-        return $this->belongsTo(TipoEmpleado::class, 'IdTipoEmpleadoAt', 'IdTipoEmpleado');
+        return $this->belongsTo(HisProfesion::class, 'IdProfesionAt', 'IdProfesion');
     }
 
-    public function tipoEmpleadoReg()
+    public function profesionReg()
     {
-        return $this->belongsTo(TipoEmpleado::class, 'IdTipoEmpleadoReg', 'IdTipoEmpleado');
+        return $this->belongsTo(HisProfesion::class, 'IdProfesionReg', 'IdProfesion');
     }
 
     public function condicionAt()
     {
-        return $this->belongsTo(CondicionTrabajo::class, 'IdCondicionAt', 'IdCondicionTrabajo');
+        return $this->belongsTo(HisCondicion::class, 'IdCondicionAt', 'IdCondicion');
     }
 
     public function condicionReg()
     {
-        return $this->belongsTo(CondicionTrabajo::class, 'IdCondicionReg', 'IdCondicionTrabajo');
+        return $this->belongsTo(HisCondicion::class, 'IdCondicionReg', 'IdCondicion');
     }
 
 

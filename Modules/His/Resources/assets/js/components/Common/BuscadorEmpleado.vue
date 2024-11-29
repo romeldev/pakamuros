@@ -14,6 +14,7 @@
             prepend-inner-icon="mdi-account-search"
             :error="error"
             :error-messages="errorMessages"
+            :disabled="disabled"
         >
         </v-autocomplete>
     </v-card>
@@ -28,6 +29,7 @@ export default {
         error: { type: Boolean },
         errorMessages: { type: String },
         empleado: { type: Array, default: [] },
+        disabled: { type: Boolean, default: false },
     },
 
     data() {

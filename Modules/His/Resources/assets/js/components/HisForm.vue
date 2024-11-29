@@ -10,7 +10,15 @@
       <v-card-title>
         <v-icon left v-if="icon">{{ icon }}</v-icon>
         {{ title }}
-
+        <v-chip
+          v-if="this.form.errors.has('message')"
+          class="ma-2"
+          color="orange"
+          text-color="white"
+          small
+          >
+          {{ this.form.errors.get('message')}}
+        </v-chip>
         <v-spacer></v-spacer>
         <v-btn icon @click="close()">
           <v-icon>mdi-close</v-icon>
@@ -27,6 +35,7 @@
                     <td colspan="3" class="text-center" style="width: 60px;"> TIPO DE DX </td>
                     <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
                     <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
+                    <td rowspan="2" class="text-center" style="width: 60px;">TIPO</td>
                 </tr>
                 <tr class="head">
                   <td class="text-center" style="width: 20px;">P</td>
@@ -44,17 +53,21 @@
                       (*)FECHA DE NACIMIENTO: {{ $moment(item.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
                     </td>
                 </tr>
-                <tr v-for="(det, indexDet) in item.Detalles" :key="indexDet" class="hover-row">
+                <tr v-for="(det, indexDet) in item.Actividades" :key="indexDet" class="hover-row">
                   <td class="text-left pl-1" style="width: 1000px;">
                       {{ det.Orden }}. {{ det.Descripcion }}
                   </td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoP }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoD }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoR }}</td>
+                  <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
+                  <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'D' ? 'X' : '' }}</td>
+                  <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'R' ? 'X' : '' }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab1 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
                   <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
+                  <td class="text-center" style="width: 60px;">
+                    <v-chip v-if="det.TipoItem" class="ma-2" x-small>{{ det.TipoItem }}</v-chip>
+                    <v-chip v-else class="ma-2" color="red" text-color="white" x-small></v-chip>
+                  </td>
                 </tr>
               </tbody> 
             </table>
