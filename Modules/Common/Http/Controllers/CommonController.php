@@ -117,6 +117,7 @@ use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RptIndicador;
+use Modules\Common\Models\UpsHis;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
@@ -304,6 +305,7 @@ class CommonController extends Controller
         $meta['tipoServicioOptions'] = TipoServicio::displaySelect();
         $meta['servicioMedicoOptions'] = [['value' => 0, 'text' => 'No Medico'], ['value' => 1, 'text' => 'Medico']];
         $meta['catalogoServicioOptions'] = CatalogoServicio::displaySelect();
+        $meta['UpsHis'] = UpsHis::displaySelect(); // para cargar IdUpsHis de la nueva tabla
 
         return response()->json($meta);
     }
@@ -963,7 +965,7 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
-    
+
     public function getMetaSelectFormDepartamentos($request)
     {
         // $data['tipoSubsectorOptions'] = Subsector::displaySelect();
