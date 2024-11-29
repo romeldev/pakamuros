@@ -384,8 +384,8 @@ class CommonController extends Controller
     private function getMetaEmpleadoForm(Request $request)
     {
         $meta['tiposDocumentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->displaySelect();
-        $meta['condicionesTrabajo'] = CondicionTrabajo::displaySelect();
-        $meta['tiposEmpleados'] = TipoEmpleado::displaySelect();
+        $meta['condicionesTrabajo'] = CondicionTrabajo::orderBy('Descripcion')->displaySelect();
+        $meta['tiposEmpleados'] = TipoEmpleado::orderBy('Descripcion')->displaySelect();
         $meta['hisColegios'] = HisColegio::displaySelect();
         $meta['tiposDestacados'] = TipoDestacado::displaySelect();
         $meta['tiposSexo'] = TipoSexoMaestro::displaySelect();
@@ -397,7 +397,7 @@ class CommonController extends Controller
             ->with(['Especialidades' => function ($query) {
                 $query->orderBy('Nombre');
             }])
-            ->orderBy('IdDepartamento')
+            ->orderBy('Nombre')
             ->get();
 
         $meta['catalogoEspecialidades'] = CatalogoEspecialidad::orderBy('Descripcion')->displaySelect();
@@ -963,7 +963,7 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
-    
+
     public function getMetaSelectFormDepartamentos($request)
     {
         // $data['tipoSubsectorOptions'] = Subsector::displaySelect();

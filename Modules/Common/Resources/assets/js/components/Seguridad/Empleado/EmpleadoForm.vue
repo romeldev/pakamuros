@@ -104,12 +104,22 @@
                                             :readonly="readonly"
                                         ></v-text-field>
                                     </v-col>
+                                    <v-col cols="12" sm="12">
+                                        <v-text-field dense outlined
+                                            label="Pais"
+                                            v-model="form.pais"
+                                            hide-details="auto"
+                                            :error="form.errors.has('pais')"
+                                            :error-messages="form.errors.get('pais')"
+                                            :readonly="readonly"
+                                        ></v-text-field>
+                                    </v-col>
                                 </v-row>
                             </v-col>
                         </v-row>
                     </v-col>
 
-                    
+
 
                     <!-- Telefono -->
                     <v-col cols="12" sm="4">
@@ -348,6 +358,8 @@ export default {
                 IdTipoDestacado: null,
                 EsActivo: true,
 
+                pais: null,
+
                 //Usuario:
                 Usuario: null,
                 Password: null, // web(ClaveVWeb) y descktop(Clave)
@@ -435,6 +447,8 @@ export default {
                     this.form.ApellidoMaterno = data.data.ApellidoMaterno
                     this.form.FechaNacimiento = data.data.FechaNacimiento
 
+                    this.form.pais = data.data.pais
+
                     this.form.Firma = data.data.Firma
                     this.form.Imagen = data.data.Imagen
                     this.form.IdTipoSexo = data.data.IdTipoSexo
@@ -509,7 +523,7 @@ export default {
                 const {data} = await this.form.get(`${this.apiResource}/${id}`)
                 let item = data.data
                 if( item.FechaNacimiento ) item.FechaNacimiento = this.$moment(item.FechaNacimiento).format('YYYY-MM-DD')
-                this.form.fill(item)     
+                this.form.fill(item)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

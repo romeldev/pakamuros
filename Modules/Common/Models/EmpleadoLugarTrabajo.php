@@ -55,7 +55,7 @@ class EmpleadoLugarTrabajo extends ModelSIGH {
             (object) [ 'IdArea' => self::AREA_EMERGENCIA_CONSULTORIOS, 'Descripcion' => 'Especialidades de Emergencia - Consultorios' ],
 
             (object) [ 'IdArea' => self::AREA_TRAMITE_SEGUROS, 'Descripcion' => 'Area Tramita seguros' ],
-        ]);
+        ])->sortBy('Descripcion')->values();
     }
 
     public function getAreaAttribute()
@@ -130,7 +130,7 @@ class EmpleadoLugarTrabajo extends ModelSIGH {
         }
 
         if( $idArea == self::AREA_SEGUROS) {
-            $items = TipoFinanciamiento::where('esOficina', 1)->get()->map(function($item){
+            $items = TipoFinanciamiento::where('esOficina', 1)->orderBy('Descripcion')->get()->map(function($item){
                 return [
                     'IdSubArea' => $item->IdTipoFinanciamiento,
                     'Descripcion' => $item->Descripcion,

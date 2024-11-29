@@ -20,7 +20,7 @@ class PacienteIdentidadResource extends JsonResource
             'NroDocumento' => $this->NroDocumento,
             'ApellidoPaterno' => $this->ApellidoPaterno,
             'ApellidoMaterno' => $this->ApellidoMaterno,
-         
+
             'PrimerNombre' => $this->PrimerNombre,
             'SegundoNombre' => $this->SegundoNombre,
             'TercerNombre' => $this->TercerNombre,
@@ -31,7 +31,7 @@ class PacienteIdentidadResource extends JsonResource
             'EdadText' => $this->EdadText,
             'Edad' => $this->Edad,
             'DireccionDomicilio' => $this->DireccionDomicilio,
-           
+
         ];
     }
 }
