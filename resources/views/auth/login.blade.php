@@ -1,31 +1,54 @@
 @extends('layouts.app')
 
 @section('content')
-
     <div class="login-section">
 
+
         <div style="position: relative; top:35px;">
-            {{-- <img src="{{ asset('img/logo-pakamuros-s.png') }}" --}}
-            <img src="{{imgInLine('img/logo-pakamuros-s.png')}}"
+            <img src="{{ imgInLine('img/logo-pakamuros-s.png') }}"
                 style="display: block; margin: 0 auto 7px;transform: translateY(-27px); font-family: 'Montserrat', Roboto" />
             <h4
                 style="color: white; font-size: 15px; margin: 0; text-align: center; transform: translateY(-27px); font-family: 'Montserrat', sans-serif; ">
                 PAKAMUROS SOFT</h4>
-
             <p
                 style="color: rgb(124 221 252);font-size: 16px; font-family: 'Montserrat', Roboto; margin-top: 2px; transform: translateY(-27px) ">
-                <b>V. 8.0.0</b>
+                <b> V. <span id="version">Cargando...</span></b>
+
                 <b style="color: #1cd31c; ">✔</b>
             </p>
-
-            {{-- <h4 style="color: white; font-size: 15px; margin: 0; text-align: center;">PAKAMUROS SOFT</h4> --}}
         </div>
+        <form action="{{ route('system.update.version') }}" method="GET">
+            @csrf
+
+        </form>
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                // Realizar la solicitud GET a la ruta 'system.update.version'
+                axios.get("{{ route('system.update.version') }}")
+                    .then(function(response) {
+                        console.log(response); // Para ver la respuesta completa en la consola
+                        // Procesar el texto para obtener solo la parte principal de la versión
+                        let versionCompleta = response.data.trim();
+                        let versionPrincipal = versionCompleta.split('-')[0]; // Obtener solo "V. 8.2.0"
+
+                        // Asignar la versión procesada al elemento HTML
+                        document.getElementById('version').innerText = versionPrincipal;
+                    })
+                    .catch(function(error) {
+                        // Si ocurre un error, muestra un mensaje de error
+                        document.getElementById('version').innerText = "No disponible";
+                        console.error("Error al obtener la versión:", error);
+                    });
+            });
+        </script>
+
 
         <div style="margin-top:40px">
             <h4
                 style="color: white;font-size: 20px; margin: 0 auto -8px;font-family: 'Montserrat', sans-serif;transform: translateY(-15px) ">
                 Iniciar Sesión</h4>
-
             <p
                 style="color: white;font-size: 14px; font-family: 'Montserrat', sans-serif; margin-top: 15px; transform: translateY(-15px)">
                 Ingrese su usuario y contraseña</p>
@@ -47,12 +70,12 @@
                     <strong>{{ $message }}</strong>
                 </span>
             @enderror
-
-            <div class="form-group row" style="display: none;" >
+         
+            <div class="form-group row" style="display: none;">
                 <div class="col-md-12">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" name="remember" id="remember" checked>
-                        <label class="form-check-label" for="remember"  style="color: white">
+                        <label class="form-check-label" for="remember" style="color: white">
                             Recordar datos
                         </label>
                     </div>
@@ -75,12 +98,10 @@
                 Software de Gestión Hospitalaria
 
             </p>
-            {{-- <p style="color: white;font-size: 16px; font-family: 'Montserrat', Roboto; "> <b>V. 7.3.9</b> --}}
             </p>
             <p style="color: white;font-size: 13px; font-family: 'Montserrat', sans-serif; transform: translateY(5px);  ">
                 Desarrollado por: Hospital II - 2 General - Jaén
             </p>
-            {{-- <img src="{{ asset('img/copyy.png') }}" class="custom-logo"/>text-indent: 32px;  --}}
             <p
                 style="color: white; font-size: 11px; font-family: 'Montserrat', sans-serif;   transform: translateY(10px);   ">
                 © Hospital General de Jaén. Todos los derechos reservados.
@@ -117,71 +138,115 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" rel="stylesheet">
+
     <script>
         @if ($errors->any())
-        Swal.fire({
-        title: "<h3 style='font-size: 18px;'>Credenciales Incorrectas</h3>",,
-        iconHtml: `<div class="custom-icon">X</div>`,  // Usa un div con una clase personalizada para la "X"
-        width: '300px',    // Reduce el ancho del modal
-        padding: '1.5rem', // Reduce el padding interno
-        customClass: {
-        popup: 'small-swal-popup',  // Aplica estilos personalizados para reducir el alto
-        icon: 'no-icon',            // Clase personalizada para ocultar el ícono predeterminado
-        confirmButton: 'custom-confirm-button'  // Aplica una clase personalizada al botón de confirmación
+            Swal.fire({
+                title: "<h3 style='font-size: 20px; font-family: 'Montserrat', sans-serif;  '>Usuario y contraseña incorrecto</h3>",
+                html: "<p style='font-size: 14px; font-family: 'Montserrat', sans-serif; color: #555555;'>Intente nuevamente por favor. <br> Si el error persiste contacte con el administrador.</p>", // Texto más pequeño y color gris suave
+                iconHtml: `<i class="fas fa-times custom-icon"></i>`, // Usa Font Awesome para mostrar el ícono "X"
+                padding: '1.5rem', // Reduce el padding interno
+                customClass: {
+                    popup: 'small-swal-popup', // Aplica estilos personalizados para reducir el alto
+                    icon: 'no-icon', // Clase personalizada para ocultar el ícono predeterminado
+                    confirmButton: 'custom-confirm-button' // Aplica una clase personalizada al botón de confirmación
 
-        },
-    });
-
+                },
+            });
         @endif
     </script>
-
 @endsection
 
 <style scoped>
     .small-swal-popup {
-        font-size: 12px;  /* Tamaño de las letras */
-        height: auto;     /* Ajuste automático del alto */
-        max-height: 240px; /* Limita la altura máxima del modal */
+        font-size: 12px;
+        /* Tamaño de las letras */
+        height: auto;
+        /* Ajuste automático del alto */
+        max-height: 290px;
+        /* Limita la altura máxima del modal */
 
-    }
-    .swal2-icon {
-        width: 40px;      /* Ajusta el ancho del ícono */
-        height: 40px;     /* Ajusta el alto del ícono */
-          /* border: none; */
-    }
-
-
-    .no-icon .swal2-icon {
-        display: none; /* Oculta el ícono predeterminado */
-    }
-     .swal2-icon.swal2-error {
-        background: none; /* Elimina el fondo del círculo */
-        border: none;
-        box-shadow: none; /* Elimina cualquier sombra del círculo */
     }
 
     .custom-icon {
-        font-size: 40px;  /* Tamaño de la "X" */
-        color: #ff6f6f;   /* Color de la "X" */
-        font-weight: bold; /* Peso de la fuente */
-        display: flex;    /* Flex para centrar el ícono */
-        align-items: center; /* Alinea verticalmente */
-        justify-content: center; /* Centra horizontalmente */
-        height: 48px;    /* Ajusta la altura si es necesario */
-        width: 48px;     /* Ajusta el ancho si es necesario */
-        border-radius: 50%; /* Redondea el contenedor si es necesario, cámbialo a 0 para quitar el círculo */
+        font-size: 60px;
+        /* Tamaño del ícono */
+        color: #ff6f6f;
+        /* Color de la "X" */
+        font-weight: bold;
+        /* Peso de la fuente */
+        display: flex;
+        /* Flex para centrar el ícono */
+        align-items: center;
+        /* Alinea verticalmente */
+        justify-content: center;
+        /* Centra horizontalmente */
     }
+
     .custom-confirm-button {
-        background-color: #ff0000;  /* Color de fondo del botón */
-        color: #fff;                /* Color del texto del botón */
-        border: none;               /* Sin borde */
-        border-radius: 5px;         /* Bordes redondeados */
-        padding: 8px 16px;          /* Padding interno */
-        font-size: 12px;            /* Tamaño del texto */
+        background-color: #ff0000;
+        /* Color de fondo del botón */
+        color: #fff;
+        /* Color del texto del botón */
+        border: none;
+        /* Sin borde */
+        border-radius: 5px;
+        /* Bordes redondeados */
+        padding: 8px 16px;
+        /* Padding interno */
+        font-size: 12px;
+        /* Tamaño del texto */
     }
 
     /* Cambia el color del botón cuando se pasa el mouse por encima */
     .custom-confirm-button:hover {
-        background-color: #ff0000;  /* Color de fondo en estado hover */
+        background-color: #ff0000;
+        /* Color de fondo en estado hover */
+    }
+
+    .is-invalid {
+        border-color: #e3342f;
+        /* Color rojo para el borde del campo */
+    }
+
+    .invalid-feedback {
+        color: #e3342f;
+        font-size: 0.875rem;
+    }
+
+    /* Animación para el ícono */
+    @keyframes iconShake {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        25% {
+            transform: rotate(15deg);
+        }
+
+        50% {
+            transform: rotate(-15deg);
+        }
+
+        75% {
+            transform: rotate(10deg);
+        }
+
+        100% {
+            transform: rotate(0deg);
+        }
+    }
+
+    /* Animaciones para el modal y el ícono */
+    .swal2-popup {
+        animation: modalEnter 0.5s ease-out;
+        /* Animación del modal */
+    }
+
+    .swal2-icon {
+        animation: iconShake 0.5s ease-out;
+        /* Animación del ícono */
     }
 </style>
