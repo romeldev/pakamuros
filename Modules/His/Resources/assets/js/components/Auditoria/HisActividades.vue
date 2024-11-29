@@ -21,31 +21,11 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
-                height="300px"
             >
                 <template v-slot:[`item.Sort`]="{ item, index }" >
                     <v-icon @click="moveItem('up', item, index)" :disabled="index==0">mdi-arrow-up-thin</v-icon>
                     <v-icon @click="moveItem('down', item, index)" :disabled="index+1>=items.length">mdi-arrow-down-thin</v-icon>
                 </template>
-
-                <!--template v-slot:[`item.TipoItem`]="{ item, index }" >
-                    <select
-                        v-model="item.TipoItem"
-                        
-                        :class="{
-                            'input-cell': true,
-                            'input-invalid': form.errors.has(`Actividades.${index}.TipoItem`)
-                        }"
-                    >
-                        <option
-                            v-for="(x, key) in tiposDx"
-                            :key="key"
-                            :value="x.value"
-                        >
-                            {{ x.text }}
-                        </option>
-                    </select>
-                </template-->
 
                 <template v-slot:[`item.TipoItem`]="{ item, index }" >
                     <input
@@ -79,22 +59,30 @@
                     <v-btn small icon v-if="!readonly">
                         <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
                     </v-btn>
+                    <v-btn small icon v-if="action=='delete-actividad'">
+                        <v-icon @click="$refs.actividadEliminar.addItem(item, index)" small>mdi-delete-outline</v-icon>
+                    </v-btn>
                 </template>
             </v-data-table>
 
             <error-message :message="form.errors.get('Diagnosticos')" class="ml-2" />
+            <br>
+            <ActividadesEliminar ref="actividadEliminar" :meta="meta" :form="form"/>
         </v-card-text>
         <ActividadForm ref="ActividadForm" :IdHis="form.Id" @selected="selected" :meta="meta" :tiposDx="tiposDx" />
+
     </v-card>
 </template>
 
 <script>
 import ActividadForm from '../Common/ActividadForm.vue';
 import { mapState } from 'vuex'
+import ActividadesEliminar from './ActividadesEliminar.vue';
 export default {
 
     components:{
-        ActividadForm
+        ActividadForm,
+        ActividadesEliminar
     },
 
     props: {
@@ -102,6 +90,7 @@ export default {
         loading: { type: Boolean, default: false },
         form: { type: Object },
         readonly: { type: Boolean },
+        action: { type: String, default:null}
     },
 
     data() {
@@ -126,12 +115,11 @@ export default {
                 hisLab: [],
                 TiposActividad: []
             },
-            action: 'edit'
         }
     },
 
     mounted(){
-        this.getMeta()
+        this.getMeta()        
     },
 
     computed:{

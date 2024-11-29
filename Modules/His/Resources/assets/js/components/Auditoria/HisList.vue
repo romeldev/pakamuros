@@ -11,6 +11,19 @@
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn-->
+            <v-btn small color="primary" rounded class="ml-3"
+                @click="$refs.ListarPeriodos.open()"
+            >
+                <v-icon left>mdi-calendar-blank-multiple</v-icon>
+                Listar Periodos
+            </v-btn>
+            <v-btn small color="primary" rounded class="ml-3"
+                @click="consultarPeriodo()"
+            >
+                <v-icon left>mdi-calendar-outline</v-icon>
+                Consultar Periodo
+            </v-btn>
+
         </v-card-title>
         <v-card-text class="px-0 py-0">
             <v-row class="px-3">
@@ -81,7 +94,7 @@
                 <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
                     <v-select dense outlined clearable
                         :items="meta.servicios"
-                        label="Servicio"
+                        label="Consultorio"
                         v-model="form.IdServicio"
                         hide-details="auto"
                         :error="form.errors.has('ServicioId')"
@@ -131,6 +144,9 @@
                         <v-btn icon small @click="sendConfirm(item)" v-if="item.Estado.Id == '2'">
                             <v-icon>mdi-file-send</v-icon>
                         </v-btn>
+                        <!--v-btn icon small @click="clickCrud('delete-dx', item, index, meta )" v-if="auditorEliminar && item.Estado.Id == 3 && item.IdCitaMinsa">
+                            <v-icon>mdi-folder-remove</v-icon>
+                        </v-btn-->
                     </template>
                     <v-menu offset-y v-if="auditorConsultar || auditorModificar || auditorEliminar">
                         <template v-slot:activator="{ on, attrs }">
@@ -149,16 +165,22 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index, meta )" v-if="auditorModificar && !(item.IdEstado == 3 || item.IdCitaMinsa)">
+                            <v-list-item @click="clickCrud('edit', item, index, meta )" v-if="auditorModificar && !(item.Estado.Id == 3 || item.IdCitaMinsa)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index, meta )" v-if="auditorEliminar && !(item.IdEstado == 3 || item.IdCitaMinsa)">
+                            <v-list-item @click="clickCrud('delete', item, index, meta )" v-if="auditorEliminar && !(item.Estado.Id == 3 || item.IdCitaMinsa)">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete-actividad', item, index, meta )" v-if="auditorEliminar && item.Estado.Id == 3 && item.IdCitaMinsa">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-folder-remove</v-icon>
+                                    Eliminar Actividad
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -184,21 +206,25 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
-    <v-overlay :value="isSending" relative>
-        <div>
-            <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
-            <p>Enviando trama...</p>
-        </div>
-    </v-overlay>
+
+        <ListarPeriodosHis ref="ListarPeriodos" />
+        <v-overlay :value="isSending" relative>
+            <div>
+                <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
+                <p>Enviando trama...</p>
+            </div>
+        </v-overlay>
     </v-card>
 </template>
 
 <script>
+import ListarPeriodosHis from '../Common/ListarPeriodosHis.vue';
+
 
 
 export default {
     components: {
-
+        ListarPeriodosHis
     },
 
     data() {
@@ -223,7 +249,7 @@ export default {
             headers: [
                 { text: 'ID', value: 'Id' },
                 { text: 'Fecha Atención', value: 'FechaIngreso' },
-                { text: 'Servicio', value: 'Servicio' },
+                { text: 'Consultorio', value: 'Servicio' },
                 { text: 'Asegurado', value: 'Paciente' },
                 { text: 'F.Creación', value: 'FechaCrea' },
                 { text: 'Digitador', value: 'UsuarioCrea' },
@@ -389,6 +415,16 @@ export default {
             } finally {
                 this.form.busy = false
                 this.isSending = false
+            }
+        },
+
+        listarPeriodos(){
+            try {
+                
+            } catch (error) {
+                
+            } finally {
+
             }
         },
     }

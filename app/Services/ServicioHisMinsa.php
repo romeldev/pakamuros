@@ -9,19 +9,18 @@ use Modules\Common\Models\Parametro;
 class ServicioHisMinsa
 {
 
-	public static function http($method, $trama)
+	public static function http($URL, $method, $trama)
 	{	
-		$URL = 'http://dpidesalud.minsa.gob.pe:18080/mcs-sihce-hisminsa/integracion/v1.0/paquete/actualizar';//Parametro::findKey('MIGRACIONES.URL');
-
 		return Http::withHeaders([
 			'Content-Type' => 'application/json',
 		])->{$method}($URL, $trama);
 	}
 
-	public static function enviarTrama($trama)
+	public static function actualizarPaquete($trama)
 	{
 		try {
-			$res = self::http('POST', $trama);
+			$URL  = Parametro::findKey('HISMINSA.ACTUALIZARPAQUETE');
+			$res = self::http($URL, 'POST', $trama);
 			$data = $res->json();
 			if($res->status()==200){
 				return [
@@ -37,6 +36,33 @@ class ServicioHisMinsa
 					//'descripcion' => $data['descripcion'],
 					'code' => $res->status(),
 					'message' => $data['descripcion'] ?? 'Error ['.$res->status().']: \n'.$res->body(),
+				];
+			}
+		} catch (\Exception $e) {
+			return [
+				'estado' => 'ERROR',
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+		}
+	}
+
+	public static function listarPeriodos()
+	{
+		try {
+			$URL  = Parametro::findKey('HISMINSA.LISTARPERIODOS');
+			$res = self::http($URL, 'GET',null);
+			$data = $res->json();
+			//dd($data);
+			if($res->status()==200){
+				return [
+					'codigo' => $data['codigo'],
+					'periodos' => $data['periodos'],
+				];
+			}else {
+				return [
+					'codigo' => $data['codigo'],
+					'message' => 'Error ['.$res->status().']: \n'.$res->body(),
 				];
 			}
 		} catch (\Exception $e) {

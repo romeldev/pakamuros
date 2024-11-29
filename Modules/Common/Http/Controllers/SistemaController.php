@@ -223,4 +223,20 @@ class SistemaController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+    public function updateHisMinsa(Request $request)
+    {   
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveHisMinsa($request);
+            // return response()->json(['data' => $sistema->Arfsis]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->HisMinsa]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+
+    }
 }

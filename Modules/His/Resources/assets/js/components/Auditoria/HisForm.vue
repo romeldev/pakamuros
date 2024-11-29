@@ -122,6 +122,7 @@
                                     :items="form.Actividades"
                                     :form="form"
                                     form-key="Diagnosticos"
+                                    :action="action"
                                     :readonly="readonly"
                                 />
                             </v-tab-item>
@@ -167,6 +168,12 @@
                     v-if="action === 'create'"
                     :disabled="loading"
                 >Guardar</v-btn>
+                <v-btn color="primary"
+                    @click="deleteActividades()"
+                    :loading="saving"
+                    v-if="action === 'delete-actividad'"
+                    :disabled="loading"
+                >Eliminar actividades enviadas a HISMINSA</v-btn>
     
                 <v-chip label dark
                     color="#00609A"
@@ -281,6 +288,7 @@ export default {
                 },
                 
                 Establecimiento: null,
+                ItemsDelete: [],
 
             }),
 
@@ -314,7 +322,7 @@ export default {
             if(this.action == 'edit'){
                 return estado
             }else 
-                return ['show', 'delete'].includes(this.action)
+                return ['show', 'delete','delete-actividad'].includes(this.action)
         },
 
         allErrors() {
@@ -346,10 +354,8 @@ export default {
         },
 
         async open({action, item, meta, payload}){
-            //console.log('metaxxx::'+JSON.stringify(meta))
             
             this.meta = meta
-            //console.log('meta::'+JSON.stringify(meta));
             
             if (this.$refs.HisCabecera) {
                 this.$refs.HisCabecera.clearBuscadorMedico();
@@ -491,6 +497,10 @@ export default {
                 this.loadingCodigosPrestacionales = false
             }
         },*/
+
+        deleteActividades(){ // por construir
+
+        },
 
         errorTab(validationErrors){
             for (const [field, messages] of Object.entries(validationErrors)) {

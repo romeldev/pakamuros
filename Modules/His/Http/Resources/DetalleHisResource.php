@@ -10,7 +10,6 @@ class DetalleHisResource extends JsonResource
 
     public function toArray($request)
     {   
-        $PersonalAtiendeRegistra = $this->PersonalAtiendeRegistra;
         $establecimiento = Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
         return [
             'Id'            => $this->Id,
@@ -85,6 +84,7 @@ class DetalleHisResource extends JsonResource
             'IdFlag' => $this->IdFlag,
             'IdEstado' => $this->IdEstado,
             'IdCitaMinsa' => $this->IdCitaMinsa,
+            'ItemsDelete' => [],
  
         ];
     }

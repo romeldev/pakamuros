@@ -306,11 +306,20 @@ class HisController extends Controller
     public function send(HisSendRequest $request, HisSend $his){
         try {
             $trama = $his->sendHis();
-            $resp = ServicioHisMinsa::enviarTrama($trama);
+            $resp = ServicioHisMinsa::actualizarPaquete($trama);
             $response = $his->saveResponse($resp, $trama);  
             return response()->json($response);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function listarPeriodos(){
+        try {
+            $data = ServicioHisMinsa::listarPeriodos();
+            return response()->json($data);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(),500);
         }
     }
 }
