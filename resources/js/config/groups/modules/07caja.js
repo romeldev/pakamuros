@@ -16,7 +16,7 @@ export default {
             clave: "NotaCredito",
         },
         {
-            icon: "mdi-receipt",
+            icon: "mdi-note-check",
             title: "Fact control",
             to: { name: "caja.fact.control" },
             clave: "FactControl",

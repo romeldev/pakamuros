@@ -25,16 +25,15 @@
                 <hr>
             </div>
         </div>
-
         <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina > 0">
             <div class="col-5">
-                <v-text-field type="text" v-model="serie" label="Ingrese serie:" />
+                <v-text-field type="text" outlined dense clearable v-model="serie" label="Ingrese serie" />
             </div>
-            <div class="col-5">
-                <v-text-field type="number" v-model="correlativo" label="Ingrese correlativo:" />
+            <div class="col-5 pl-1">
+                <v-text-field type="number" outlined dense clearable v-model="correlativo" label="Ingrese correlativo" />
             </div>
-            <div class="col-2">
-                <v-btn :loading="loadingBuscarComprobante === 1" title="Ver detalle" color="primary" block dark
+            <div class="col-2 pl-1">
+                <v-btn :loading="loadingBuscarComprobante === 1" title="Ver detalle" color="primary" fab small dark
                     @click="buscarComprobante()">
                     <v-icon>mdi-layers-search-outline</v-icon>
                 </v-btn>

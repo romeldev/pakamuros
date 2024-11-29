@@ -1,24 +1,24 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION"
-                @click:search="$refs.dataTable.getRecords()" filter crud>
+            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACIÓN"
+                @click:search="$refs.dataTable.getRecords()" crud>
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="5" sm="4" md="2">
                         <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC"
                             @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="5" sm="4" md="2">
                         <VCheckbox3 v-model="form.procesado" valueTrue="1" valueFalse="0" label="PROCESADO"
                             @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>
-                        <v-btn color="success" small outlined @click="regenerate()" :loading="form.busy">
-                            <VueIcon icon="gif-bug" left></VueIcon>
+                        <v-btn color="success" small @click="regenerate()" :loading="form.busy">
+                            <VueIcon icon="mdi-compost" left></VueIcon>
                             REGENERAR
                         </v-btn>
                     </v-col>
@@ -62,16 +62,16 @@ export default {
             procesado: 0,
         }),
         headers: [
-            { text: '#', value: 'id' },
-            { text: 'Tipo', value: 'tipoComprobante' },
-            { text: 'Documento', value: 'documento' },
-            { text: 'Operacion', value: 'tipoOperacionText' },
-            { text: 'Sync', value: 'enviado' },
-            { text: 'Procesado', value: 'procesado' },
-            { text: 'Origen', value: 'origen' },
+            { text: '#', value: 'id', align: 'center' },
+            { text: 'Tipo', value: 'tipoComprobante', align: 'center' },
+            { text: 'Documento', value: 'documento', align: 'center' },
+            { text: 'Operación', value: 'tipoOperacionText', align: 'center' },
+            { text: 'Sync', value: 'enviado', align: 'center' },
+            { text: 'Procesado', value: 'procesado', align: 'center' },
+            { text: 'Origen', value: 'origen', align: 'center' },
             // { text: 'Respuesta', value: 'respuesta' },
-            { text: 'Fecha', value: 'fecha' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'Fecha', value: 'fecha', align: 'center' },
+            { text: '', value: 'actions', sortable: false, "width": "5rem", align: 'center' },
         ],
     }),
     computed: {

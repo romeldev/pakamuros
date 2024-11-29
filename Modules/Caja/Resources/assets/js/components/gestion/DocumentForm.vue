@@ -1,10 +1,10 @@
 <template>
-    <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="$vuetify.breakpoint.smAndDown"
+    <v-dialog v-model="showModal" scrollable :persistent="persistent" :fullscreen="$vuetify.breakpoint.smAndDown"
         :max-width="width">
         <v-card>
-            <v-card-title class="text-h5">
+            <v-card-title>
                 SERVICIOS
-                <div width="8rem" class="ml-2">
+                <div class="ml-2">
                     <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuentaAtencion"
                         @click:clear="clearAll()" @keydown:enter="searchCuenta()" @handleItem="handlerNroCuenta"
                         :errorMessages="form.errors.get('IdCuentaAtencion')" :loading="form.busy"
@@ -16,12 +16,12 @@
                         show-open-btn />
                 </div>
                 <v-spacer></v-spacer>
-                <v-btn elevation="0" x-small fab absolute right @click="close" color="error" title="Cerrar"
-                    style="right: 1px;top: 1px;">
-                    <v-icon color="white">mdi-close</v-icon>
+                <v-btn dark x-small fab absolute right @click="close" color="error" style="right: 20px;top: 16px;" title="Cerrar">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" md="6">
                         <v-row>
