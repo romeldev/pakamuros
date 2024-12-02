@@ -20,6 +20,9 @@
                     :items="items"
                     :loading="loading"
                 >
+                <template v-slot:[`item.mes`]="{ item }">
+                    {{ meses[item.mes] }}
+                </template>
                 </v-data-table>
             </v-card-text>
         </v-card>
@@ -46,7 +49,23 @@ export default {
             headers: [
                 { text: 'Año', value: 'anio' },
                 { text: 'Mes', value: 'mes' },
+                //{ text: 'Desc', value: 'des' },
             ],
+
+            meses: {
+                1 : 'Enero',
+                2 : 'Febrero',
+                3 : 'Marzo',
+                4 : 'Abril,',
+                5 : 'Mayo',
+                6 : 'Junio',
+                7 : 'Julio',
+                8 : 'Agostro',
+                9 : 'Setiembre',
+                10 : 'Octubre',
+                11 : 'Noviembre',
+                12 : 'Diciembre'
+            },
 
             dialog: false,
             loading: false,
@@ -57,6 +76,7 @@ export default {
     methods: {
 
        async open(){
+        this.items = []
         this.dialog = true
         await this.getData()
        },
@@ -64,21 +84,21 @@ export default {
         async getData(){
 
             try {
-
+                this.loading = true
                 const {data} = await axios.get(`${this.apiResource}`)
-                //console.log('data::'+JSON.stringify(data));
-                
                 if (data.codigo == '0000') {
                     this.items = data.periodos
+                    this.items.sort((a, b) => b.anio - a.anio || b.mes - a.mes);
+                    //console.log('data::'+JSON.stringify(this.items))
+                    
                 }
                 
             } catch (error) {
-                
+                this.$toast('error', error)
             }finally{
-                
+                this.loading = false
             }
-
-       }
+       },
 
 
     }

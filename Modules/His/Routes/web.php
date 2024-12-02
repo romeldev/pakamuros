@@ -42,6 +42,7 @@ Route::prefix('his')->group(function() {
     //Integracion minsa
     Route::prefix('HISMINSA')->group(function(){
         Route::get('listar-periodos', 'HisController@listarPeriodos');
+        Route::get('consultar-periodo', 'HisController@consultarPeriodo');
     });
     
 

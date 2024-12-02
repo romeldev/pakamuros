@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Parametro;
 
@@ -53,7 +52,7 @@ class ServicioHisMinsa
 			$URL  = Parametro::findKey('HISMINSA.LISTARPERIODOS');
 			$res = self::http($URL, 'GET',null);
 			$data = $res->json();
-			//dd($data);
+
 			if($res->status()==200){
 				return [
 					'codigo' => $data['codigo'],
@@ -68,6 +67,31 @@ class ServicioHisMinsa
 		} catch (\Exception $e) {
 			return [
 				'estado' => 'ERROR',
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+		}
+	}
+
+	public static function consultarPeriodo($fecha)
+	{
+		try {
+			$URL  = Parametro::findKey('HISMINSA.CONSULTARPERIODO');
+			$res = self::http($URL.$fecha, 'GET',null);
+			$data = $res->json();
+			//dd($data);
+			if($res->status()==200){
+				return [
+					'message' => $data['mensaje'],
+				];
+			}else {
+				return [
+					//'message' => $data['mensaje'],
+					'message' => 'Error ['.$res->status().']: \n'.$res->body(),
+				];
+			}
+		} catch (\Exception $e) {
+			return [
 				'code' => $e->getCode(),
 				'message' => 'Exception '.$e->getMessage()
 			];

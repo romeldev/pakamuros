@@ -29,11 +29,6 @@ class HisController extends Controller
 {
     public function index(Request $request)
     {   
-        $request->validate([
-            //'IdMedico' => 'required',
-            //'IdServicio' => 'required'
-        ]);
-
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
 
@@ -305,10 +300,16 @@ class HisController extends Controller
 
     public function send(HisSendRequest $request, HisSend $his){
         try {
-            $trama = $his->sendHis();
-            $resp = ServicioHisMinsa::actualizarPaquete($trama);
-            $response = $his->saveResponse($resp, $trama);  
-            return response()->json($response);
+            //$periodo = ServicioHisMinsa::consultarPeriodo($his->FechaIngreso->format('Ymd'));
+            //if($periodo['message'] == '1'){
+                $trama = $his->sendHis();
+                $resp = ServicioHisMinsa::actualizarPaquete($trama);
+                $response = $his->saveResponse($resp, $trama);  
+                return response()->json($response);
+            /*}else if($periodo['message'] == '0'){
+                return response()->json(['estado' => 'ERROR', 'message' => 'Periodo no esta habilitado']);
+            }*/
+            
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
@@ -321,5 +322,20 @@ class HisController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(),500);
         }
+    }
+
+    public function consultarPeriodo(Request $request){
+        $request->validate([
+            'Fecha' => 'required|date'
+        ]);
+
+        try {
+            $fecha = Carbon::create($request->Fecha);
+            $data = ServicioHisMinsa::consultarPeriodo($fecha->format('Ymd'));
+            return response()->json($data);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(),500);
+        }
+
     }
 }

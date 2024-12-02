@@ -18,7 +18,7 @@
                 Listar Periodos
             </v-btn>
             <v-btn small color="primary" rounded class="ml-3"
-                @click="consultarPeriodo()"
+                @click="$refs.ConsultarPeriodo.open()"
             >
                 <v-icon left>mdi-calendar-outline</v-icon>
                 Consultar Periodo
@@ -208,6 +208,7 @@
         </v-card-actions>
 
         <ListarPeriodosHis ref="ListarPeriodos" />
+        <ConsultarPeriodoHis ref="ConsultarPeriodo" />
         <v-overlay :value="isSending" relative>
             <div>
                 <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
@@ -218,13 +219,15 @@
 </template>
 
 <script>
+import ConsultarPeriodoHis from '../Common/ConsultarPeriodoHis.vue';
 import ListarPeriodosHis from '../Common/ListarPeriodosHis.vue';
 
 
 
 export default {
     components: {
-        ListarPeriodosHis
+        ListarPeriodosHis,
+        ConsultarPeriodoHis,
     },
 
     data() {

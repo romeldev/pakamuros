@@ -50,11 +50,7 @@
                 <template v-slot:[`item.IdHisLab3`]="{ item }" >
                     {{ getValorHis(item.IdHisLab3) }}
                 </template>
-
-                <!--template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
-                </template-->
-
+                
                 <template v-slot:[`item.Actions`]="{ item, index }">
                     <v-btn small icon v-if="!readonly">
                         <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
@@ -141,18 +137,15 @@ export default {
 
     methods: {
         removeItem(item, index) {
-            // const index = this.items.findIndex(x => x.CodigoDx == item.CodigoDx)
             this.items.splice(index, 1)
         },
 
         moveItem(action, item, index) {
 
             if (action === 'up' && index > 0) {
-                // Move item up
                 this.form.Actividades.splice(index - 1, 0, item)
                 this.form.Actividades.splice(index + 1, 1)
             } else if (action === 'down' && index < this.items.length - 1) {
-                // Move item down
                 this.form.Actividades.splice(index + 2, 0, item)
                 this.form.Actividades.splice(index, 1)
             }
