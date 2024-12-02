@@ -69,12 +69,9 @@ export default {
         },
 
         empleadoChange(event){
-            //let empleado = null
             if (!this.empleadoId) {
                 this.empleados = []
-            } /*else{
-                empleado = this.empleados.find(e => e.value == this.empleadoId)
-            }*/
+            }
             this.$emit('selected',event)
 
         },

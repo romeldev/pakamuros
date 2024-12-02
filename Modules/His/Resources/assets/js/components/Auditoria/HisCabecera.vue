@@ -422,8 +422,6 @@
             </v-card>
         </v-col>
 
-
-        <BuscarEstablecimiento ref="BuscarEstablecimiento" @click:select="handleBuscarEstablecimiento"/>
     </v-row>
 </template>
 
@@ -452,8 +450,6 @@ export default {
     },
 
     mounted(){
-        console.log('readonly::'+this.readonly)
-        
     },
 
     computed: {
@@ -473,29 +469,6 @@ export default {
             if(this.form.IdTipoDocumento===2) {
                 this.form.NumeroDocumento = null
             }
-        },
-        
-        openBuscarEstablecimiento() {
-            this.$refs.BuscarEstablecimiento.openForm()
-        },
-
-        handleBuscarEstablecimiento({item}){
-            // console.log('handleBuscarEstablecimiento', data)
-            this.form.DestinoRefRenaes = item.Codigo
-            this.form.DestinoRef = `${item.Codigo} - ${item.Nombre}`
-        },
-
-
-        handleBuscadorIPRESS(data){
-            // console.log('handleBuscadorIPRESS', data)
-            this.form.OrigenRefRenaes = data.Codigo
-            this.form.OrigenRef = `${data.Codigo} - ${data.Nombre}`
-        },
-
-        handleBuscadorIPRESSDestino(data){
-            console.log('handleBuscadorIPRESSDestino', data)
-            this.form.DestinoRefRenaes = data.Codigo
-            this.form.DestinoRef = `${data.Codigo} - ${data.Nombre}`
         },
 
         selectedAtiende(data){
@@ -524,7 +497,6 @@ export default {
             //})
             
         }
-
 
     }
 }

@@ -386,24 +386,6 @@ export default {
             this.codigosPrestacionales = []
         },
 
-        /*async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = {
-                    service: 'getMetaHisForm',
-                }
-                const {data} = await axios.get(`/his/common`, {params})
-                this.meta = data
-                
-                this.loadedMeta = true
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Error al obtener los datos meta')
-            } finally {
-                this.loadingMeta = false
-            }
-        },*/
-
         /*async buildItem(IdAtenciones, IdResponsableFinal){
             try {
                 this.loading = true
@@ -479,24 +461,6 @@ export default {
                 this.saving = false
             }
         },
-
-
-        /*async getCodigosPrestacionalesPorAtencion() {
-            try {
-                this.loadingCodigosPrestacionales = true
-                const params = {
-                    service: 'getCodigosPrestacionalesPorAtencion',
-                    IdAtenciones: this.form.IdAtenciones
-                }
-                const {data} = await axios.get(`/sis/common`, {params})
-                this.codigosPrestacionales = data
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Error al obtener los datos meta')
-            } finally {
-                this.loadingCodigosPrestacionales = false
-            }
-        },*/
 
         deleteActividades(){ // por construir
 

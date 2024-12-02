@@ -286,7 +286,8 @@ class HisController extends Controller
     }
 
     public function actividades(Request $request){
-        $data = CatalogoServicio::where('EsCPT', 1)
+        $data = CatalogoServicio::where('IdTipoActividad','<>', null)
+                                    //->where('EsCPT', 1)
                                     ->where('idEstado',1)
                                     ->where(function ($q) use ($request) {
                                         $q->where('Nombre', 'like', "%{$request->search}%")

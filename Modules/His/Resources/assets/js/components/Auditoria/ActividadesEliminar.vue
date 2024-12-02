@@ -70,8 +70,7 @@ export default {
     },
 
     mounted(){
-        //console.log('form::'+JSON.stringify(this.form.ItemsDelete));
-        
+ 
     },
 
     computed:{

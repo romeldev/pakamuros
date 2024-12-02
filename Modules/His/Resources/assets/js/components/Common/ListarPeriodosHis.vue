@@ -49,7 +49,6 @@ export default {
             headers: [
                 { text: 'Año', value: 'anio' },
                 { text: 'Mes', value: 'mes' },
-                //{ text: 'Desc', value: 'des' },
             ],
 
             meses: {
@@ -88,9 +87,7 @@ export default {
                 const {data} = await axios.get(`${this.apiResource}`)
                 if (data.codigo == '0000') {
                     this.items = data.periodos
-                    this.items.sort((a, b) => b.anio - a.anio || b.mes - a.mes);
-                    //console.log('data::'+JSON.stringify(this.items))
-                    
+                    this.items.sort((a, b) => b.anio - a.anio || b.mes - a.mes) 
                 }
                 
             } catch (error) {

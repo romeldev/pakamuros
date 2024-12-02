@@ -5,7 +5,6 @@
         </v-card-subtitle>
         <v-card-text>
             <v-row>
-                <!-- <pre>{{ form.Responsable }}</pre> -->
                 <!-- IdTipoDocumento -->
                 <v-col cols="12" sm="6" md="4">
                     <v-select dense outlined

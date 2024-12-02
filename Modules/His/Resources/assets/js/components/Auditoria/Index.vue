@@ -33,7 +33,6 @@ export default {
             /*if(action=='create'){
                 this.$refs.SeleccionarAtencion.open()
             }else{*/
-            //console.log('meta5555::'+JSON.stringify(meta))
             
                 this.$refs.ResourceForm.open({action, item, meta})
             //}

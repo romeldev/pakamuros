@@ -132,21 +132,11 @@
                     >{{item.Estado.Descripcion}}</v-chip>
                 </template>
 
-                <!--template v-slot:[`item.Send`]="{ item }">
-                    <v-btn icon small @click="send(item)" v-if="item.Estado.Id == '2'">
-                        <v-icon>mdi-file-send</v-icon>
-                    </v-btn>
-                </template-->
-                
-
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <template>
                         <v-btn icon small @click="sendConfirm(item)" v-if="item.Estado.Id == '2'">
                             <v-icon>mdi-file-send</v-icon>
                         </v-btn>
-                        <!--v-btn icon small @click="clickCrud('delete-dx', item, index, meta )" v-if="auditorEliminar && item.Estado.Id == 3 && item.IdCitaMinsa">
-                            <v-icon>mdi-folder-remove</v-icon>
-                        </v-btn-->
                     </template>
                     <v-menu offset-y v-if="auditorConsultar || auditorModificar || auditorEliminar">
                         <template v-slot:activator="{ on, attrs }">
@@ -259,7 +249,6 @@ export default {
                 { text: 'Cuenta', value: 'Cuenta' },
                 { text: 'IdCita Minsa', value: 'IdCitaMinsa'},
                 { text: 'Estado', value: 'Estado' },
-                //{ text: '', value: 'Send', width: 100, align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -292,10 +281,6 @@ export default {
                 profesiones: [],
                 hisEstados: [],
             },
-            /*meta:{
-                mServicios: [],
-                fuaEstados: [],
-            },*/
             isSending: false,
 
         }
@@ -371,8 +356,6 @@ export default {
                     service: 'getMetaHisForm',
                 }
                 const {data} = await axios.get(`/his/common`, {params})
-                //console.log('data::'+JSON.stringify(data))
-                
                 this.meta = data
                 
                 this.loadedMeta = true
@@ -421,15 +404,6 @@ export default {
             }
         },
 
-        listarPeriodos(){
-            try {
-                
-            } catch (error) {
-                
-            } finally {
-
-            }
-        },
     }
 }
 </script>

@@ -12,7 +12,8 @@ class PoblarIdtipoactividadDxCatalogoservicios extends Migration
     public function up()
     {
         
-        $filePath = storage_path('app/his/ACTIVIDADES_HIS.xlsx');
+        //$filePath = storage_path('app/his/ACTIVIDADES_HIS.xlsx');
+        $filePath = base_path('Modules/His/Database/Seeders/data/ACTIVIDADES_HIS.xlsx');
 
         if (!file_exists($filePath)) {
             throw new \Exception("El archivo Excel no existe en la ruta: {$filePath}");

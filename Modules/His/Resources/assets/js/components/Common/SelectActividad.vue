@@ -78,7 +78,6 @@ export default {
 
     methods: {
         initFocus() {
-            //console.log('pasar el cursor')
             this.$nextTick(() => {
                 this.$refs.autocomplete.focus()
             })
@@ -136,7 +135,6 @@ export default {
                     value: item.Codigo,
                     text: this.search,
                 }))
-                console.log('item::'+JSON.stringify(this.items))
                 
                 this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {

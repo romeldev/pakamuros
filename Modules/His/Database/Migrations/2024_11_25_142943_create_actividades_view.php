@@ -19,6 +19,7 @@ class CreateActividadesView extends Migration
         DB::connection('sigh')->statement("
             CREATE VIEW VActividades AS
             SELECT
+                'FactCatalogoServicios' AS Tabla,
                 cat.IdProducto as Id,
                 cat.IdTipoActividad, 
                 cat.Codigo COLLATE Modern_Spanish_CI_AS AS Codigo,
@@ -27,6 +28,7 @@ class CreateActividadesView extends Migration
             FROM dbo.FactCatalogoServicios as cat
             UNION All
             SELECT
+                'Diagnosticos' AS Tabla,
                 dx.IdDiagnostico as Id,
                 dx.IdTipoActividad, 
                 dx.codigoCIEsinPto COLLATE Modern_Spanish_CI_AS AS Codigo,

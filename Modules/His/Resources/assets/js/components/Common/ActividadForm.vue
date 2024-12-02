@@ -13,7 +13,7 @@
             </v-card-title>
             <v-card-text class="pt-1">
                 <v-row>
-                    <v-col cols="12">
+                    <!--v-col cols="12">
                         <v-select dense outlined
                                 label="Tipo Actividad"
                                 :items="meta.TiposActividad"
@@ -23,7 +23,7 @@
                                 :error-messages="form.errors.get('IdTipoActividad')"
                                 :readonly="readonly"
                         ></v-select>
-                    </v-col>
+                    </v-col-->
                     <!-- IdDiagnostico  -->
                     <v-col cols="12">
                         <SelectActividad
@@ -93,27 +93,13 @@
                         >
                         </v-autocomplete>
                     </v-col>
-
-                    <!-- Errores -->
-                    <v-col cols="12" v-if="form.errors.any()">
-                        <v-alert dense outlined color="error" class="mb-0">
-                            <ul style="margin: 0">
-                                <li v-for="(error, key) in formErrors"
-                                    :key="key"
-                                    v-html="error"
-                                ></li>
-                            </ul>
-                        </v-alert>
-                    </v-col>
-
-                    <v-col cols="12" v-if="_diagnosticosRelacionados.length">
+                    <!--v-col cols="12" v-if="_diagnosticosRelacionados.length">
                         <v-alert outlined type="warning" prominent border="left">
 
                             Ya existe diagnosticos asociados ({{ _diagnosticosRelacionados.map(x => x.Codigo).join(',') }})  al diagnostico ingresado. Verifique y elija solo uno de los diagnósticos. <br>
                             <span class="font-italic">Regla: Duplicidad de codigo SIS</span>
-                            <!-- {{  _diagnosticosRelacionados }} -->
                         </v-alert>
-                    </v-col>
+                    </v-col-->
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -181,12 +167,6 @@ export default {
             action: 'create',
 
             loadedDx: false,
-
-            /*tipos : [
-                    { value : 'CP', text:'Procedimiento'},
-                    { value : 'CX', text:'Diagnóstico'}
-                ],*/
-
             loadedMeta: false,
         }
     },
@@ -196,26 +176,10 @@ export default {
             return this.action =='delete'
         },
 
-        formErrors() {
-            if( !this.form.errors.any()) return []
-
-            const items = this.form.errors.all()
-
-            let messages = []
-            for (const key of Object.keys(items)) {
-                if(Array.isArray(items[key][0]) == false){
-                    messages.push(items[key][0])
-                }else {
-                    messages.push(...items[key][0])
-                }
-            }
-            return messages
-        },
-
-        _diagnosticosRelacionados() {
+        /*_diagnosticosRelacionados() {
             const diagnosticos = this.items.filter(x => x.IdDiagnostico!=this.form.IdDiagnostico && x.CodigoSis && (x.CodigoSis == this.form.CodigoSis) )
             return diagnosticos;
-        }
+        }*/
 
         
     },
@@ -270,40 +234,33 @@ export default {
         },
 
         onSubmit(){
+            this.form.clear()
+            if(this.validateForm()) return
             this.$emit('selected', this.form.data())
 
             this.dialog = false
 
         },
-        /*async onSubmit() {
 
-            this.form.IdHis = this.IdHis
-            try {
-                this.saving = true
-                this.form.clear()
+        validateForm(){
+            let message = false
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdAtencionDiagnostico}`
-                const {data} = await this.form.submit(method, url)
-                // return
-                if( this.action== 'create'){
-                    this.$toast('success', 'Diagnóstico registrado!')
-                    this.$emit('submited', {action: this.action, item: data.data })
-                }else if( this.action== 'edit'){
-                    this.$toast('success', 'Diagnóstico actualizado!')
-                    this.$emit('submited', {action: this.action, item: data.data })
-                }else if( this.action== 'delete'){
-                    this.$toast('info', 'Diagnóstico eliminado!')
-                    this.$emit('submited', {action: this.action, item: this.form.data() })
-                }
-                this.close()
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.saving = false
+            if(!this.form.Codigo){
+                this.form.errors.set('IdDiagnostico', 'El campo actividad es obligatorio');
+                message = true
             }
-        },*/
+            if(!this.form.Descripcion){
+                this.form.errors.set('IdDiagnostico', 'El campo actividad es obligatorio');
+                message = true
+            }
+            if(!this.form.TipoDx){
+                this.form.errors.set('TipoDx', 'El campo TipoDx es obligatorio');
+                message = true
+            }
+            return message
 
+        },
+        
     }
 }
 </script>
