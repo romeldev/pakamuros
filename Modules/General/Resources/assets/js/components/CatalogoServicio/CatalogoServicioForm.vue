@@ -32,6 +32,7 @@
                                     :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
+                            
                             <!-- Nombre -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
@@ -149,6 +150,18 @@
                                     :error-messages="form.errors.get('IdServicioSubSeccion')"
                                     :readonly="readonly"
                                 ></v-autocomplete>
+                            </v-col>
+
+                            <v-col cols="12">
+                                <v-select dense outlined
+                                    :items="meta.tiposActividad"
+                                    label="Tipo Actividad His"
+                                    v-model="form.IdTipoActividad"
+                                    hide-details="auto"
+                                    :error="form.errors.has('IdTipoActividad')"
+                                    :error-messages="form.errors.get('IdTipoActividad')"
+                                    :readonly="readonly"
+                                ></v-select>
                             </v-col>
                             
                         </v-row>
@@ -340,6 +353,7 @@ export default {
 
                 Precios: [],
                 Puntos: [],
+                IdTipoActividad: null,
             }),
 
             action: null,
@@ -354,6 +368,7 @@ export default {
                 centrosCosto: [],
                 tiposFinanciamiento: [],
                 puntosCarga: [],
+                tiposActividad: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -482,6 +497,8 @@ export default {
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.meta = data.data
+                console.log('tipo::'+this.meta.tiposActividad);
+                
                 this.loadedMeta = true
             } catch (error) {
                 console.error(error.message)

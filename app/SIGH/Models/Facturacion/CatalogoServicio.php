@@ -342,6 +342,7 @@ class CatalogoServicio extends ModelSIGH {
         $this->codigoSIS = $request->CodigoSis;
         // $this->NoCubreSIS = $request->NoCubreSis;
         // $this->CodigoCpt = $request->CodigoCpt;
+        $this->IdTipoActividad = $request->IdTipoActividad;
         $this->save();
 
         $this->savePrecios($request->Precios);
