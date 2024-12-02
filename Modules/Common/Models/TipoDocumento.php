@@ -33,6 +33,14 @@ class TipoDocumento extends ModelSIGH
     public $incrementing = false; // No es autoincrementable
     public $timestamps = false; // Si no estás usando timestamps
 
+    /**
+     * Mutador para asegurarse de que 'Codigo' siempre se guarde en mayúsculas.
+     */
+    public function setCodigoAttribute($value)
+    {
+        $this->attributes['Codigo'] = strtoupper($value);
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
