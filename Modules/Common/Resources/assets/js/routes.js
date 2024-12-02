@@ -1,5 +1,10 @@
 export default [
     {
+        path: "/spa/common/seguridad/tipoarea",
+        name: "common.seguridad.tipoarea",
+        component: require('./views/seguridad/tipoarea.vue').default,
+    },
+    {
         path: "/spa/common/seguridad/empleados",
         name: "common.seguridad.empleados",
         component: require('./views/seguridad/empleados.vue').default,

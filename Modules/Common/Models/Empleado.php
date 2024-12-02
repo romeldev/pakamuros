@@ -5,6 +5,7 @@ namespace Modules\Common\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
@@ -74,6 +75,8 @@ class Empleado extends ModelSIGH
         'esActivo' => 'boolean',
         'AccedeVWeb' => 'boolean',
 
+        'pais' => 'integer',
+
         'FechaIngreso' => 'datetime',
         'FechaAlta' => 'datetime',
         'FechaNacimiento' => 'datetime',
@@ -134,6 +137,11 @@ class Empleado extends ModelSIGH
     public function empleadoCargos()
     {
         return $this->hasMany(EmpleadoCargo::class, 'idEmpleado', 'IdEmpleado');
+    }
+
+    public function paisProcedencia()
+    {
+        return $this->belongsTo(Pais::class, 'pais', 'IdPais')->withDefault();
     }
 
     public function medico()
@@ -207,6 +215,7 @@ class Empleado extends ModelSIGH
         $this->Firma = $request->Firma;
         $this->Imagen = $request->Imagen;
         $this->IdTipoSexo = $request->IdTipoSexo;
+        $this->pais = $request->pais;
 
         // Configurar password
         if($isNew){

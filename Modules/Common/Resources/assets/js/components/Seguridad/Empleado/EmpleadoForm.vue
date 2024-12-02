@@ -105,14 +105,15 @@
                                         ></v-text-field>
                                     </v-col>
                                     <v-col cols="12" sm="12">
-                                        <v-text-field dense outlined
-                                            label="Pais"
+                                        <v-autocomplete dense outlined
+                                            label="Pais" clearable
+                                            :items="meta.paises"
                                             v-model="form.pais"
                                             hide-details="auto"
                                             :error="form.errors.has('pais')"
                                             :error-messages="form.errors.get('pais')"
                                             :readonly="readonly"
-                                        ></v-text-field>
+                                        ></v-autocomplete>
                                     </v-col>
                                 </v-row>
                             </v-col>
@@ -370,7 +371,7 @@ export default {
                 Roles: [],
                 Cargos: [],
                 LugaresTrabajo: [],
-
+                paises: [],
 
                 EsMedico: false,
                 Medico: {
@@ -447,7 +448,7 @@ export default {
                     this.form.ApellidoMaterno = data.data.ApellidoMaterno
                     this.form.FechaNacimiento = data.data.FechaNacimiento
 
-                    this.form.pais = data.data.pais
+                    this.form.pais = data.data.IdPaisNacimiento
 
                     this.form.Firma = data.data.Firma
                     this.form.Imagen = data.data.Imagen

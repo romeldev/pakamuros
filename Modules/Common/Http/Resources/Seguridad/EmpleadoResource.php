@@ -24,6 +24,7 @@ class EmpleadoResource extends JsonResource
             'IdTipoEmpleado' => $this->IdTipoEmpleado,
             'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
             'Activo' => $this->esActivo,
+            'pais' => $this->pais,
 
             //relaciones
             'TipoDocumento' => $this->TipoDocumento->Descripcion,

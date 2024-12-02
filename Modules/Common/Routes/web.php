@@ -79,6 +79,8 @@ Route::prefix('common')->group(function() {
         Route::get('empleados/reporte/general', 'EmpleadoController@reporteGeneral');
         Route::get('empleados/consulta/identidad', 'EmpleadoController@consultaIdentidad');
 
+        Route::apiResource('tipoarea','TipoAreaController')->parameters(['tipoarea' => 'tipoarea']);
+
     });
 
     Route::prefix('catalogo')->group(function() {

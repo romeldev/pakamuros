@@ -40,6 +40,7 @@ class EmpleadoShowResource extends JsonResource
             'Imagen' => $this->Imagen,
             'Firma' => $this->Firma,
 
+            'pais' => $this->pais,
             'IdTipoSexo' => $this->IdTipoSexo,
 
             'EsMedico' => $this->Medico->IdMedico != null,

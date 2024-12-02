@@ -401,6 +401,7 @@ class CommonController extends Controller
             ->get();
 
         $meta['catalogoEspecialidades'] = CatalogoEspecialidad::orderBy('Descripcion')->displaySelect();
+        $meta['paises'] = Pais::orderBy('Nombre')->displaySelect();
 
         return response()->json($meta);
     }

@@ -4,6 +4,14 @@ export default {
     title: "Seguridad",
     items: [
         {
+            icon: "mdi-home-group",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Tipo de Área",
+            to: { name: "common.seguridad.tipoarea" },
+            clave: "Empleado",
+        },
+        {
             icon: "mdi-account-group",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
