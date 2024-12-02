@@ -165125,7 +165125,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         DescripcionMINSA: null,
         codigoCIEsinPto: null,
         FechaInicioVigencia: null,
-        EsActivo: null,
+        EsActivo: true,
         CodigoSis: null,
         TipoDx: null
       }),
@@ -328593,7 +328593,7 @@ var render = function render() {
             small: "",
             color: "error"
           }
-        }, [_vm._v("mdi-check")])];
+        }, [_vm._v("mdi-cancel")])];
       }
     }, {
       key: "item.actions",

@@ -287,7 +287,7 @@ export default {
                 DescripcionMINSA: null,
                 codigoCIEsinPto: null,
                 FechaInicioVigencia: null,
-                EsActivo: null,
+                EsActivo: true,
                 CodigoSis: null,
                 TipoDx: null,
             }),

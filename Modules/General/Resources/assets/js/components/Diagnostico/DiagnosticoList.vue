@@ -35,7 +35,7 @@
                 </template>
                 <template v-slot:[`item.EsActivo`]="{ item }" >
                     <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
-                    <v-icon small color="error" v-else>mdi-check</v-icon>
+                    <v-icon small color="error" v-else>mdi-cancel</v-icon>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >

@@ -167,4 +167,9 @@ class Diagnostico extends ModelSIGH {
         // dd('dx', $this->toArray());
         return $this;
     }
+    public function deleteData()
+    {
+        $this->delete();
+        return true;
+    }
 }
