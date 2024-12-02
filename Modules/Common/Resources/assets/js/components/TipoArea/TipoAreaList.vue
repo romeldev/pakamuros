@@ -13,8 +13,8 @@
             <v-row dense>
                 <v-col cols="10" sm="6" md="5">
                     <v-text-field dense outlined
-                        label="Descripcion"
-                        v-model="form.descripcion"
+                        label="Descripción"
+                        v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -33,6 +33,10 @@
                         hide-default-footer
                         :loading="loading">
 
+                        <template v-slot:[`item.Estado`]="{ item }" >
+                            <v-icon small v-if="item.Estado" color="success">mdi-check</v-icon>
+                            <v-icon small v-else color="error">mdi-cancel</v-icon>
+                        </template>
                         <template v-slot:[`item.actions`]="{ item, index }" >
                                 <v-menu offset-y>
                                     <template v-slot:activator="{ on, attrs }">
@@ -87,104 +91,75 @@
 
 <script>
 
-  export default {
+export default {
     data() {
-    return {
-        icon: 'mdi-home-group',
-      title: 'Gestión - Tipo de Área',
-      apiResource: '/common/condiciontrabajo', //referencia a mi Routes/web.php
-      loading: false,
-      headers: [
-        { text: 'ID', value: 'idCondicion' },
-        { text: 'Descripción', value: 'descripcion' },
-        { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
-      ],
-      form: new Form({
-        idCondicion: null,
-        descripcion: null,
-      }),
-      items: [],
-        itemsPerPage: 10,
-        pageCount: 0,
-        page: 1,
+        return {
+            icon: 'mdi-home-group',
+            title: 'Gestión - Tipo de Área',
+            apiResource: '/common/seguridad/tipoarea', //referencia a mi Routes/web.php
+            loading: false,
+            headers: [
+                { text: 'ID', value: 'IdTipoArea', width: 80, align: 'center' },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
+            ],
+            form: new Form({
+                IdTipoArea: null,
+                Descripcion: null,
+            }),
+            items: [],
+                itemsPerPage: 10,
+                pageCount: 0,
+                page: 1,
 
-        // loadedMeta: false,
-        // loadingMeta: false,
-    };
-  },
-//   created() {
-//     this.getMeta()
-//   },
-  mounted() {
-    this.getData()
-  },
-//   watch: {
-//     items: {
-//       handler(newItems) {
-//         this.updateTable(newItems);
-//       },
-//       deep: true
-//     }
-//   },
-  methods: {
-    clickCrud(action = 'create', item = null) {
-      this.$emit('click:crud', { action, item })
+            // loadedMeta: false,
+            // loadingMeta: false,
+        };
     },
-    async getData(resetPage = true) {
-      if (resetPage) this.page = 1
-      try {
-        this.loading = true
-        const params = {
-          ...this.form.data(),
-          itemsPerPage: this.itemsPerPage,
-          page: this.page,
+    mounted() {
+        this.getData()
+    },
+
+    methods: {
+        clickCrud(action = 'create', item = null) {
+        this.$emit('click:crud', { action, item })
+        },
+        async getData(resetPage = true) {
+        if (resetPage) this.page = 1
+        try {
+            this.loading = true
+            const params = {
+            ...this.form.data(),
+            itemsPerPage: this.itemsPerPage,
+            page: this.page,
+            }
+            const {data} = await axios.get(`${this.apiResource}`, {params})
+                    this.items = data.data
+                    this.pageCount = data.data.length==0? 0: data.meta.last_page
+        } catch (error) {
+            this.$toast('error', error.message)
+        } finally {
+            this.loading = false
         }
-        const {data} = await axios.get(`${this.apiResource}`, {params})
-                this.items = data.data
-                this.pageCount = data.data.length==0? 0: data.meta.last_page
-      } catch (error) {
-        this.$toast('error', error.message)
-      } finally {
-        this.loading = false
-      }
-    },
+        },
 
 
     updateItem({ action, item }) {
       if (action === 'create') {
         this.items.unshift(item)
       } else if (action === 'delete') {
-        const foundIndex = this.items.findIndex(x => x.idCondicion === item.idCondicion)
+        const foundIndex = this.items.findIndex(x => x.IdTipoArea === item.IdTipoArea)
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1)
         // }
       } else if (action === 'edit') {
-        const foundIndex = this.items.findIndex(x => x.idCondicion === item.idCondicion);
+        const foundIndex = this.items.findIndex(x => x.IdTipoArea === item.IdTipoArea);
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1, item);
-        // }
-    //   } else {
-    //     this.getData();
       }
     },
 
-
-    // async getMeta() {
-    //   try {
-    //     this.loadingMeta = true;
-    //     const params = {
-    //       service: 'getMetaSelectForm',
-    //     };
-    //     const { data } = await this.form.get('/common', { params });
-    //     this.meta = data.data;
-    //     this.loadedMeta = true;
-    //   } catch (error) {
-    //     console.error(error.message);
-    //     this.$toast('error', 'Error al obtener los meta datos');
-    //   } finally {
-    //     this.loadingMeta = false;
-    //   }
-    // },
     } //revisado
   };
   </script>

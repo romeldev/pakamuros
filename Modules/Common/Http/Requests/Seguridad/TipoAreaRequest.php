@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Common\Http\Requests;
+namespace Modules\Common\Http\Requests\Seguridad;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -26,6 +26,7 @@ class TipoAreaRequest extends FormRequest
 
         $rules = [
             'Descripcion' => 'required|max:100|min:8|unique:sigh.TipoArea,Descripcion,'.$id.',IdTipoArea',
+            'Estado' => 'required|boolean'
         ];
 
         return $rules;

@@ -1,84 +1,94 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="700"
+      width="800"
       scrollable
       persistent
       :fullscreen="$vuetify.breakpoint.smAndDown"
     >
-      <v-card outlined>
-        <v-card-title>
-          <v-icon left v-if="icon">{{ icon }}</v-icon>
-          {{ title }}
-          <v-spacer></v-spacer>
-          <v-btn icon @click="close()">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </v-card-title>
-        <v-card-text class="pt-3">
-          <v-col cols="12" md="12">
-            <v-text-field
-              dense
-              outlined
-              type="text"
-              label="Descripcion"
-              v-model="form.descripcion"
-              hide-details="auto"
-              :error="form.errors.has('descripcion')"
-              :error-messages="form.errors.get('descripcion')"
-              :loading="loadingMeta"
-              :readonly="readonly"
-            ></v-text-field>
-          </v-col>
-        </v-card-text>
+        <v-card outlined>
+            <v-card-title>
+                <v-icon left v-if="icon">{{ icon }}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn fab dark x-small color="error" @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12" sm="8" md="8">
+                        <v-text-field
+                            dense outlined
+                            type="text"
+                            label="Descripción"
+                            v-model="form.Descripcion"
+                            hide-details="auto"
+                            :error="form.errors.has('Descripcion')"
+                            :error-messages="form.errors.get('Descripcion')"
+                            :loading="loadingMeta"
+                            :readonly="readonly"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="4" md="4">
+                        <v-switch class="mt-0"
+                            v-model="form.Estado"
+                            label="Estado"
+                            dense inset hide-details="auto"
+                        ></v-switch>
+                    </v-col>
+                </v-row>
+            </v-card-text>
 
 
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn
-            text color="primary"
-            v-if="action == 'create'"
-            @click="onSubmit()"
-            :loading="saving"
-          >
-            Guardar
-          </v-btn>
-          <v-btn
-            text color="success"
-            v-if="action == 'edit'"
-            @click="onSubmit()"
-            :loading="saving"
-          >
-            Actualizar
-          </v-btn>
-          <v-btn
-            text color="error"
-            v-if="action == 'delete'"
-            @click="onSubmit()"
-            :loading="saving"
-          >
-            Eliminar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn
+                    color="primary"
+                    v-if="action == 'create'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Crear
+                </v-btn>
+                <v-btn
+                    color="success"
+                    v-if="action == 'edit'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Actualizar
+                </v-btn>
+                <v-btn
+                    color="error"
+                    v-if="action == 'delete'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Eliminar
+                </v-btn>
+            </v-card-actions>
+        </v-card>
     </v-dialog>
-  </template>
+</template>
 
 <script>
 
 export default {
   data() {
     return {
-        icon: 'mdi-account-tie',
-      title: 'Gestión - Condición de Trabajo',
-      apiResource: '/common/condiciontrabajo',
+        icon: 'mdi-home-group',
+      title: 'Tipo de Área',
+      apiResource: '/common/seguridad/tipoarea',
       dialog: false,
       saving: false,
       loading: false,
 
       form: new Form({
-        idCondicion: null,
-        descripcion: null,
+        IdTipoArea: null,
+        Descripcion: null,
+        Estado: true,
       }),
       action: null,
       loadingMeta: false,
@@ -90,7 +100,7 @@ export default {
 
   computed: {
         readonly() {
-            return ['delelte', 'show'].includes(this.action)
+            return ['delete', 'show'].includes(this.action)
         }
     },
 
@@ -127,31 +137,31 @@ export default {
             :  this.action == 'delete'
             ? 'DELETE'
             : 'POST';
-          const url = 
+          const url =
             method=='POST'
               ? `${this.apiResource}`:
-              `${this.apiResource}/${this.form.idCondicion}`
+              `${this.apiResource}/${this.form.IdTipoArea}`
 
 
         const { data } = await this.form.submit(method, url)
 
         if (this.action == 'create') {
 
-          this.$toast('success', 'Condicion de Trabajo Registrado!')
+          this.$toast('success', 'Tipo de Área Registrada!')
           this.$emit('submited', {
             action: this.action,
             item: data.data,
             index: this.itemIndex,
           })
         } else if (this.action == 'edit') {
-          this.$toast('success', 'Condicion de Trabajo Actualizado!')
+          this.$toast('success', 'Tipo de Área Actualizada!')
           this.$emit('submited', {
             action: this.action,
             item: data.data,
             index: this.itemIndex,
           })
         } else if (this.action == 'delete') {
-          this.$toast('info', 'Condicion de Trabajo Eliminado!');
+          this.$toast('info', 'Tipo de Área Eliminada!');
           this.$emit('submited', {
             action: this.action,
             item: this.form.data(),

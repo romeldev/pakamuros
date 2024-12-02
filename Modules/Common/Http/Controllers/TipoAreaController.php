@@ -6,8 +6,8 @@ use Modules\Common\Models\TipoArea;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Modules\Common\Http\Requests\TipoAreaRequest;
-use Modules\Common\Http\Resources\TipoAreaResource;
+use Modules\Common\Http\Requests\Seguridad\TipoAreaRequest;
+use Modules\Common\Http\Resources\Seguridad\TipoAreaResource;
 
 class TipoAreaController extends Controller
 {
@@ -17,7 +17,7 @@ class TipoAreaController extends Controller
             ->when($request->Descripcion, function ($query, $value) {
                 return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->orderBy('IdTipoOrden')
+            ->orderBy('IdTipoArea')
             ->paginate($request->itemsPerPage?? 10);
 
         return TipoAreaResource::collection($data);
@@ -33,7 +33,7 @@ class TipoAreaController extends Controller
             $tipoarea = TipoArea::create($request->only('IdTipoOrden', 'Descripcion'));
 
             DB::connection('sigh')->commit();
-            return new TiposordenResource($tipoarea);
+            return new TipoAreaResource($tipoarea);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

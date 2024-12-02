@@ -106573,15 +106573,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: 'mdi-account-tie',
-      title: 'Gestión - Condición de Trabajo',
-      apiResource: '/common/condiciontrabajo',
+      icon: 'mdi-home-group',
+      title: 'Tipo de Área',
+      apiResource: '/common/seguridad/tipoarea',
       dialog: false,
       saving: false,
       loading: false,
       form: new Form({
-        idCondicion: null,
-        descripcion: null
+        IdTipoArea: null,
+        Descripcion: null,
+        Estado: true
       }),
       action: null,
       loadingMeta: false,
@@ -106590,7 +106591,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   computed: {
     readonly: function readonly() {
-      return ['delelte', 'show'].includes(this.action);
+      return ['delete', 'show'].includes(this.action);
     }
   },
   methods: {
@@ -106637,28 +106638,28 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this2.saving = true;
               _this2.form.clear();
               method = _this2.action == 'edit' ? 'PUT' : _this2.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this2.apiResource) : "".concat(_this2.apiResource, "/").concat(_this2.form.idCondicion);
+              url = method == 'POST' ? "".concat(_this2.apiResource) : "".concat(_this2.apiResource, "/").concat(_this2.form.IdTipoArea);
               _context2.next = 7;
               return _this2.form.submit(method, url);
             case 7:
               _yield$_this2$form$su = _context2.sent;
               data = _yield$_this2$form$su.data;
               if (_this2.action == 'create') {
-                _this2.$toast('success', 'Condicion de Trabajo Registrado!');
+                _this2.$toast('success', 'Tipo de Área Registrada!');
                 _this2.$emit('submited', {
                   action: _this2.action,
                   item: data.data,
                   index: _this2.itemIndex
                 });
               } else if (_this2.action == 'edit') {
-                _this2.$toast('success', 'Condicion de Trabajo Actualizado!');
+                _this2.$toast('success', 'Tipo de Área Actualizada!');
                 _this2.$emit('submited', {
                   action: _this2.action,
                   item: data.data,
                   index: _this2.itemIndex
                 });
               } else if (_this2.action == 'delete') {
-                _this2.$toast('info', 'Condicion de Trabajo Eliminado!');
+                _this2.$toast('info', 'Tipo de Área Eliminada!');
                 _this2.$emit('submited', {
                   action: _this2.action,
                   item: _this2.form.data(),
@@ -106711,15 +106712,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       icon: 'mdi-home-group',
       title: 'Gestión - Tipo de Área',
-      apiResource: '/common/condiciontrabajo',
+      apiResource: '/common/seguridad/tipoarea',
       //referencia a mi Routes/web.php
       loading: false,
       headers: [{
         text: 'ID',
-        value: 'idCondicion'
+        value: 'IdTipoArea',
+        width: 80,
+        align: 'center'
       }, {
         text: 'Descripción',
-        value: 'descripcion'
+        value: 'Descripcion'
+      }, {
+        text: 'Estado',
+        value: 'Estado',
+        align: 'center'
       }, {
         text: 'Acciones',
         value: 'actions',
@@ -106727,8 +106734,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         align: 'center'
       }],
       form: new Form({
-        idCondicion: null,
-        descripcion: null
+        IdTipoArea: null,
+        Descripcion: null
       }),
       items: [],
       itemsPerPage: 10,
@@ -106739,20 +106746,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       // loadingMeta: false,
     };
   },
-  //   created() {
-  //     this.getMeta()
-  //   },
   mounted: function mounted() {
     this.getData();
   },
-  //   watch: {
-  //     items: {
-  //       handler(newItems) {
-  //         this.updateTable(newItems);
-  //       },
-  //       deep: true
-  //     }
-  //   },
   methods: {
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
@@ -106811,37 +106807,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.items.unshift(item);
       } else if (action === 'delete') {
         var foundIndex = this.items.findIndex(function (x) {
-          return x.idCondicion === item.idCondicion;
+          return x.IdTipoArea === item.IdTipoArea;
         });
         // if (foundIndex !== -1) {
         this.items.splice(foundIndex, 1);
         // }
       } else if (action === 'edit') {
         var _foundIndex = this.items.findIndex(function (x) {
-          return x.idCondicion === item.idCondicion;
+          return x.IdTipoArea === item.IdTipoArea;
         });
         // if (foundIndex !== -1) {
         this.items.splice(_foundIndex, 1, item);
-        // }
-        //   } else {
-        //     this.getData();
       }
-    } // async getMeta() {
-    //   try {
-    //     this.loadingMeta = true;
-    //     const params = {
-    //       service: 'getMetaSelectForm',
-    //     };
-    //     const { data } = await this.form.get('/common', { params });
-    //     this.meta = data.data;
-    //     this.loadedMeta = true;
-    //   } catch (error) {
-    //     console.error(error.message);
-    //     this.$toast('error', 'Error al obtener los meta datos');
-    //   } finally {
-    //     this.loadingMeta = false;
-    //   }
-    // },
+    }
   } //revisado
 });
 
@@ -259586,7 +259564,7 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("v-dialog", {
     attrs: {
-      width: "700",
+      width: "800",
       scrollable: "",
       persistent: "",
       fullscreen: _vm.$vuetify.breakpoint.smAndDown
@@ -259606,44 +259584,70 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n      " + _vm._s(_vm.title) + "\n      "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
-      icon: ""
+      fab: "",
+      dark: "",
+      "x-small": "",
+      color: "error"
     },
     on: {
       click: function click($event) {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0"
+  }), _vm._v(" "), _c("v-card-text", {
     staticClass: "pt-3"
-  }, [_c("v-col", {
+  }, [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
-      md: "12"
+      sm: "8",
+      md: "8"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       type: "text",
-      label: "Descripcion",
+      label: "Descripción",
       "hide-details": "auto",
-      error: _vm.form.errors.has("descripcion"),
-      "error-messages": _vm.form.errors.get("descripcion"),
+      error: _vm.form.errors.has("Descripcion"),
+      "error-messages": _vm.form.errors.get("Descripcion"),
       loading: _vm.loadingMeta,
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.descripcion,
+      value: _vm.form.Descripcion,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "descripcion", $$v);
+        _vm.$set(_vm.form, "Descripcion", $$v);
       },
-      expression: "form.descripcion"
+      expression: "form.Descripcion"
     }
-  })], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      text: "",
+      cols: "12",
+      sm: "4",
+      md: "4"
+    }
+  }, [_c("v-switch", {
+    staticClass: "mt-0",
+    attrs: {
+      label: "Estado",
+      dense: "",
+      inset: "",
+      "hide-details": "auto"
+    },
+    model: {
+      value: _vm.form.Estado,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Estado", $$v);
+      },
+      expression: "form.Estado"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+    attrs: {
       color: "primary",
       loading: _vm.saving
     },
@@ -259652,9 +259656,8 @@ var render = function render() {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("\n        Guardar\n      ")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
+  }, [_vm._v("\n                Crear\n            ")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
     attrs: {
-      text: "",
       color: "success",
       loading: _vm.saving
     },
@@ -259663,9 +259666,8 @@ var render = function render() {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("\n        Actualizar\n      ")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
+  }, [_vm._v("\n                Actualizar\n            ")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
     attrs: {
-      text: "",
       color: "error",
       loading: _vm.saving
     },
@@ -259674,7 +259676,7 @@ var render = function render() {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("\n        Eliminar\n      ")]) : _vm._e()], 1)], 1)], 1);
+  }, [_vm._v("\n                Eliminar\n            ")]) : _vm._e()], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -259730,7 +259732,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "Descripcion",
+      label: "Descripción",
       "hide-details": ""
     },
     on: {
@@ -259740,11 +259742,11 @@ var render = function render() {
       }
     },
     model: {
-      value: _vm.form.descripcion,
+      value: _vm.form.Descripcion,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "descripcion", $$v);
+        _vm.$set(_vm.form, "Descripcion", $$v);
       },
-      expression: "form.descripcion"
+      expression: "form.Descripcion"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -259781,19 +259783,35 @@ var render = function render() {
       loading: _vm.loading
     },
     scopedSlots: _vm._u([{
-      key: "item.actions",
+      key: "item.Estado",
       fn: function fn(_ref) {
-        var item = _ref.item,
-          index = _ref.index;
+        var item = _ref.item;
+        return [item.Estado ? _c("v-icon", {
+          attrs: {
+            small: "",
+            color: "success"
+          }
+        }, [_vm._v("mdi-check")]) : _c("v-icon", {
+          attrs: {
+            small: "",
+            color: "error"
+          }
+        }, [_vm._v("mdi-cancel")])];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref2) {
+        var item = _ref2.item,
+          index = _ref2.index;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref2) {
-              var on = _ref2.on,
-                attrs = _ref2.attrs;
+            fn: function fn(_ref3) {
+              var on = _ref3.on,
+                attrs = _ref3.attrs;
               return [_vm.$canItem("Servicios", "Consultar") || _vm.$canItem("Servicios", "Modificar") || _vm.$canItem("Servicios", "Eliminar") ? _c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
