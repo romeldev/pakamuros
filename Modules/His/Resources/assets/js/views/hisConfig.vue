@@ -165,7 +165,7 @@
                 </tr>
               </tbody> 
             </table>
-            <v-btn v-if="items.length>0" color="primary" small rounded @click="confirmar()">
+            <v-btn v-if="items.length>0 && getActividadesSinTipo.length == 0" color="primary" small rounded @click="confirmar()">
                 Registrar
             </v-btn>
           </v-col>
@@ -231,6 +231,15 @@ export default {
     await this.getMeta();
     this.autoSelectMedico();
     this.autoSelectTurno();
+  },
+
+  computed:{
+
+    getActividadesSinTipo(){
+      return  this.items.filter(item =>
+        item.Actividades.some(actividad => actividad.TipoItem === null)
+      );
+    }
   },
 
   methods: {
@@ -383,6 +392,10 @@ export default {
         const { data } = await this.form.get("/his/config",{ params });
         this.items = data.data
         if(data.data.length == 0) this.$toast('info', 'Sin Atenciones por Hisear')
+        console.log('data::')
+        
+        console.log('tipo::'+this.getActividadesSinTipo.length)
+         
       }catch (error) {
         if (error.response && error.response.status != 422) {
           this.$toast("error", error.message);

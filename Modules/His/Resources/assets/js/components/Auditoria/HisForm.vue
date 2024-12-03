@@ -129,7 +129,6 @@
 
                             <v-tab-item>
                                 <HisExamenFisico
-                                    :items="form.Diagnosticos"
                                     :form="form"
                                     form-key="Diagnosticos"
                                     :readonly="readonly"
@@ -454,6 +453,7 @@ export default {
 
                 if(error.response && error.response.status == 422){
                     this.$toast('error', 'Existen campos obligatorios')
+                    this.errorTab(error.response.data.errors)
                 }else {
                     this.$toast('error', error.message)
                 }
@@ -468,16 +468,16 @@ export default {
 
         errorTab(validationErrors){
             for (const [field, messages] of Object.entries(validationErrors)) {
-                if(field == 'IdRecetaV' || field == 'IdEmpleadoPrueba'){
+                if(field.substring(0,4) == 'Acti'){
+                    this.tab = 1
+                    return
+                }
+                if(field.substring(0,8) == 'Personal'){
                     this.tab = 0
                     return
                 }
-                if(field.substring(0,4) == 'Acti'){
-                    this.tab = 2
-                    return
-                }
-                if(field.substring(0,4) == 'Proc'){
-                    this.tab = 2
+                else{
+                    this.tab = 0
                     return
                 }
             }
