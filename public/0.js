@@ -303,6 +303,9 @@ __webpack_require__.r(__webpack_exports__);
     },
     goAtencionEnf: function goAtencionEnf(IdAtencion) {
       window.open("/spa/enfermeria/atencion/".concat(IdAtencion), '_blank');
+    },
+    goAtencionEmerHospi: function goAtencionEmerHospi(IdAtencion) {
+      window.open("/spa/emergencia/atencion/".concat(IdAtencion), '_blank');
     }
   }
 });
@@ -1732,6 +1735,26 @@ var render = function render() {
   }, [_c("img", {
     attrs: {
       src: "/img/icon/enfermera.png"
+    }
+  })])], 1) : _vm._e(), _vm._v(" "), _vm.cama.Paciente.NumeroHistoria && _vm.cama.IdCuenta ? _c("v-btn", {
+    staticClass: "mr-2",
+    attrs: {
+      small: "",
+      icon: "",
+      title: "Ir a la atención médica"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.goAtencionEmerHospi(_vm.cama.IdAtencion);
+      }
+    }
+  }, [_c("v-avatar", {
+    attrs: {
+      size: "32"
+    }
+  }, [_c("img", {
+    attrs: {
+      src: "/img/icon/medico.png"
     }
   })])], 1) : _vm._e()], 1)])], 1);
 };

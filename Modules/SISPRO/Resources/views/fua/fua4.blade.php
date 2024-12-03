@@ -97,9 +97,18 @@
         <td colspan="11" class="bbr bold dark" style='font-weight: bold !important;'>NOMBRE DE LA IPRESS A LA QUE SE REFIERE / CONTRAREFIERE</td>
         <td colspan="5" class="bbr bold dark" style='font-weight: bold !important;'>HOJA REFER/ CONTRAREF.</td>
     </tr>
-    <tr>
-        <td colspan="5" class="bbrl" style='font-size: 11pt; padding: 1px;'>{{ $DestinoRefRenaes }}</td>
-        <td colspan="11" class="bbr" style='font-size: 11pt; padding: 1px;'>{{ $DestinoRefEstab }}</td>
-        <td colspan="5" class="bbr" style='font-size: 11pt; padding: 1px;'>{{ $DestinoRefNumero }}</td>
-    </tr>
+
+    @if ($esManual)
+        <tr>
+            <td colspan="5" class="bbrl" style='font-size: 11pt; padding: 1px;'>&nbsp;</td>
+            <td colspan="11" class="bbr" style='font-size: 11pt; padding: 1px;'>&nbsp;</td>
+            <td colspan="5" class="bbr" style='font-size: 11pt; padding: 1px;'>&nbsp;</td>
+        </tr>
+    @else
+        <tr>
+            <td colspan="5" class="bbrl" style='font-size: 11pt; padding: 1px;'>{{ $DestinoRefRenaes }}</td>
+            <td colspan="11" class="bbr" style='font-size: 11pt; padding: 1px;'>{{ $DestinoRefEstab }}</td>
+            <td colspan="5" class="bbr" style='font-size: 11pt; padding: 1px;'>{{ $DestinoRefNumero }}</td>
+        </tr>
+    @endif
 </table>

@@ -81193,7 +81193,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdAtencion: null,
         PacienteNombre: null,
         FormaPago: {},
-        FechaCita: Moment().format("YYYY-MM-DD"),
+        FechaCita: Moment().format("DD-MM-YYYY HH:mm"),
         UltimoMovimiento: {},
         Servicio: {}
       };
@@ -108413,6 +108413,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         FechaIngreso: null,
         HoraInicio: null,
         HoraFin: null,
+        NombreSolicitante: null,
+        Telefono: null,
         IdTipoEdad: null,
         Edad: null,
         IdFua: null,
@@ -108597,6 +108599,48 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee);
       }))();
     },
+    cleanNumbers: function cleanNumbers(event) {
+      // Eliminar los números del texto ingresado
+      this.form.NombreSolicitante = this.form.NombreSolicitante.replace(/[0-9]/g, '');
+      this.form.NombreSolicitante = this.form.NombreSolicitante.trim();
+    },
+    cleanPhoneInput: function cleanPhoneInput() {
+      // Eliminar caracteres no numéricos (como - o +)
+      this.form.Telefono = this.form.Telefono.replace(/[^0-9]/g, '');
+    },
+    validatePhone: function validatePhone(value) {
+      var invalidNumbers = ["0000000",
+      // Fijo
+      "1234567",
+      // Fijo
+      "1111111",
+      // Fijo
+      "9999999",
+      // Fijo
+      "2222222", "3333333", "4444444", "5555555", "6666666", "7777777", "8888888", "000000000",
+      // Móvil
+      "123456789",
+      // Móvil
+      "111111111",
+      // Móvil
+      "999999999" // Móvil
+      ];
+      // Limpiar cualquier carácter no numérico
+      var cleanedValue = value.replace(/[^0-9]/g, '');
+
+      // Verificar si el número está en la lista de números inválidos
+      if (invalidNumbers.includes(cleanedValue)) {
+        this.form.Telefono = ''; // Resetea si el número es inválido
+        return;
+      }
+
+      // // Validar que el número tenga entre 7 y 9 caracteres
+      if (cleanedValue.length && cleanedValue.length) {
+        this.form.Telefono = cleanedValue; // Asignar el número limpio si es válido
+      } else {
+        this.form.Telefono = ''; // Limpiar el campo si el número no es válido
+      }
+    },
     goHojaFiliacion: function goHojaFiliacion(IdPaciente) {
       window.open("/archivoclinico/pacientes/".concat(IdPaciente, "/hoja-filiacion"), '_blank');
     },
@@ -108761,7 +108805,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _this7.getMeta();
             case 11:
               if (!(action === 'create')) {
-                _context3.next = 34;
+                _context3.next = 36;
                 break;
               }
               _context3.next = 14;
@@ -108777,6 +108821,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this7.form.IdMedicoIngreso = programacion.IdMedico;
               _this7.form.FechaIngreso = _this7.$moment(programacion.Fecha).format('YYYY-MM-DD');
               _this7.form.HoraInicio = item.HoraInicio;
+              _this7.form.NombreSolicitante = item.NombreSolicitante;
+              _this7.form.Telefono = item.Telefono;
               _this7.form.HoraFin = item.HoraFin;
               _this7.form.EsCitaAdicional = false;
               _this7.form.IdOrigenAtencion = 10; // CE - Domicilio
@@ -108787,18 +108833,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (_this7._tiposConsulta.length > 0) {
                 _this7.form.IdProductoCita = _this7._tiposConsulta[0].value;
               }
-              _context3.next = 41;
+              _context3.next = 43;
               break;
-            case 34:
-              _context3.next = 36;
-              return _this7.getAdmision(item.IdAtencion);
             case 36:
+              _context3.next = 38;
+              return _this7.getAdmision(item.IdAtencion);
+            case 38:
               admision = _context3.sent;
               admision.FechaIngreso = admision.FechaIngreso ? _this7.$moment(admision.FechaIngreso).format('YYYY-MM-DD') : null;
               admision.FechaReferencia = admision.FechaReferencia ? _this7.$moment(admision.FechaReferencia).format('YYYY-MM-DD') : null;
               _this7.form.fill(admision);
               _this7.getHistorial(_this7.form.Paciente.IdPaciente);
-            case 41:
+            case 43:
             case "end":
               return _context3.stop();
           }
@@ -262104,7 +262150,90 @@ var render = function render() {
       },
       expression: "form.Interconsulta"
     }
-  }) : _vm._e()], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_vm.form.GeneraOrden ? _c("v-col", {
+  }) : _vm._e()], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_c("b", [_vm._v("SOLICITANTE")])]), _vm._v(" "), _c("v-divider", {
+    staticClass: "my-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    staticClass: "align-center"
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "text",
+      label: "Nombres Completos",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("NombreSolicitante"),
+      "error-messages": _vm.form.errors.get("NombreSolicitante")
+    },
+    on: {
+      input: _vm.cleanNumbers
+    },
+    model: {
+      value: _vm.form.NombreSolicitante,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "NombreSolicitante", $$v);
+      },
+      expression: "form.NombreSolicitante"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "############",
+      expression: "'############'"
+    }],
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "Teléfono",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Telefono"),
+      "error-messages": _vm.form.errors.get("Telefono"),
+      maxlength: "9"
+    },
+    on: {
+      input: _vm.validatePhone
+    },
+    model: {
+      value: _vm.form.Telefono,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Telefono", $$v);
+      },
+      expression: "form.Telefono"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "warning--text py-2"
+  }, [_c("v-icon", {
+    staticClass: "mr-2",
+    attrs: {
+      color: "warning"
+    }
+  }, [_vm._v("mdi-alert")]), _vm._v(" "), _c("b", [_vm._v("  Aviso: Los datos ingresados serán verificados y auditados regularmente. \n                                                        Proporcionar información falsa podría derivar en sanciones.")])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_vm.form.GeneraOrden ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -262882,7 +263011,7 @@ var render = function render() {
       color: _vm.esDeNuestroEstab ? "blue lighten-5" : "red lighten-5",
       outlined: ""
     }
-  }, [_vm.info.IdSiaSis ? _c("v-card-text", [_vm._v("\n        Codigo: " + _vm._s(_vm.info.CodigoAsegurado)), _c("br"), _vm._v("\n        Estab: " + _vm._s("".concat(_vm.info.CodigoEstab, " - ").concat(_vm.info.DescripcionEstab))), _c("br"), _vm._v("\n        Ubicacion: " + _vm._s(_vm.info.UbicacionEstab) + "\n\n        "), _vm.info.FechaCaducidad ? _c("span", [_c("br"), _vm._v("\n            F.Caducidad: " + _vm._s(_vm.info.FechaCaducidad ? this.$moment(_vm.info.FechaCaducidad).format("DD/MM/YYYY") : "") + "\n        ")]) : _vm._e()]) : _vm._e()], 1);
+  }, [_vm._v("\n    " + _vm._s(_vm.info.CodigoEstab + " " + _vm.config.CodigoEstablecimiento) + "\n\n    "), _vm.info.IdSiaSis ? _c("v-card-text", [_vm._v("\n        Codigo: " + _vm._s(_vm.info.CodigoAsegurado)), _c("br"), _vm._v("\n        Estab: " + _vm._s("".concat(_vm.info.CodigoEstab, " - ").concat(_vm.info.DescripcionEstab))), _c("br"), _vm._v("\n        Ubicacion: " + _vm._s(_vm.info.UbicacionEstab) + "\n\n        "), _vm.info.FechaCaducidad ? _c("span", [_c("br"), _vm._v("\n            F.Caducidad: " + _vm._s(_vm.info.FechaCaducidad ? this.$moment(_vm.info.FechaCaducidad).format("DD/MM/YYYY") : "") + "\n        ")]) : _vm._e()]) : _vm._e()], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
