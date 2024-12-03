@@ -16,7 +16,7 @@ class CreateTipoAreaTable extends Migration
         Schema::connection('sigh')->create('TipoArea', function (Blueprint $table) {
             $table->id('IdTipoArea');
             $table->string('Descripcion')->unique(); // Nombre único para el tipo de área
-            $table->boolean('Estado')->default(true); // Campo booleano
+            $table->boolean('Estado'); // Campo booleano
             $table->timestamps();
         });
     }

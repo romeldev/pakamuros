@@ -53,7 +53,7 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="3">
                     <v-checkbox dense outlined class="custom-checkbox"
                         label="Solo médicos"
                         :true-value="1"
@@ -65,6 +65,22 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col>
+                <v-col cols="12" md="3">
+                    <v-autocomplete label="Tipo de área"
+                        :items="meta.TipoArea"
+                        v-model="form.IdTipoArea"
+                        hide-details dense outlined
+                        clearable @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" md="3">
+                    <v-autocomplete label="Área Específica"
+                        :items="meta.AreaTrabajo"
+                        v-model="form.IdAreaTrabajo"
+                        hide-details dense outlined
+                        clearable @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
             </v-row>
 
             <v-data-table
@@ -75,7 +91,7 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
-            >   
+            >
                 <template v-slot:[`item.ApellidosNombres`]="{ item}">
                     {{ item.ApellidosNombres | capitalize }}
                 </template>
@@ -114,7 +130,7 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                   
+
                         </v-list>
                     </v-menu>
                 </template>
@@ -152,6 +168,8 @@ export default {
            form: new Form({
                 BuscarPor: 'NroDocumento',
                 BuscarTexto: null,
+                IdTipoArea: null,
+                IdAreaTrabajo: null,
                 // BuscarTexto: '44477551', // oliva
                 SoloMedicos: 0,
             }),
@@ -161,6 +179,10 @@ export default {
                 { text: 'Apellidos', value: 'Apellidos' },
                 { text: 'Nombres', value: 'Nombres' },
             ],
+            meta:{
+                TipoArea:[],
+                AreaTrabajo:[],
+            },
 
             headers: [
                 // { text: 'C.Planilla', value: 'CodigoPlanilla' },
@@ -168,6 +190,7 @@ export default {
                 { text: 'Nombre', value: 'ApellidosNombres' },
                 { text: 'Tipo Empleado', value: 'TipoEmpleado' },
                 { text: 'Condición Trabajo', value: 'CondicionTrabajo' },
+                { text: 'Área de Trabajo', value: 'NombreAreaTrabajo', align: 'center' },
                 { text: 'Activo', value: 'Activo', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
@@ -181,6 +204,7 @@ export default {
     },
 
     mounted() {
+        if (!this.loadedMeta) this.getMeta();
         this.getData()
     },
 
@@ -219,6 +243,22 @@ export default {
                 this.$toast('error', 'Error al consultar el listado')
             } finally {
                 this.loading = false
+            }
+        },
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaEmpleadoForm',
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.meta = data
+                // this.filteredAreas = this.meta.AreaTrabajo
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
             }
         },
     }

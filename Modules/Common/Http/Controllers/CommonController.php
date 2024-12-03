@@ -116,7 +116,9 @@ use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
+use Modules\Common\Models\Organigrama;
 use Modules\Common\Models\RptIndicador;
+use Modules\Common\Models\TipoArea;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
@@ -144,6 +146,16 @@ class CommonController extends Controller
     private function getMetaTipoEmpleadoForm(Request $request)
     {
         $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaOrganigramaForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['TiposArea'] = TipoArea::displaySelect();
+        $data['TipoPadre'] = Organigrama::displaySelect();
+
+        // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
     }
 
@@ -402,6 +414,19 @@ class CommonController extends Controller
 
         $meta['catalogoEspecialidades'] = CatalogoEspecialidad::orderBy('Descripcion')->displaySelect();
         $meta['paises'] = Pais::orderBy('Nombre')->displaySelect();
+        $meta['TipoArea'] = TipoArea::where('Estado', true)->orderBy('Descripcion')->displaySelect();
+        // Filtrar las áreas de acuerdo con el tipo seleccionado, si se pasa el tipo de área
+        $tipoAreaSeleccionado = $this->form->IdTipoArea ?? null;  // Asumimos que el tipo de área viene de la solicitud
+        $meta['AreaTrabajo'] = Organigrama::displaySelect($tipoAreaSeleccionado);
+
+        return response()->json($meta);
+    }
+    private function getMetaEmpleadoAreaForm(Request $request)
+    {
+        $meta['TipoArea'] = TipoArea::where('Estado', true)->orderBy('Descripcion')->displaySelect();
+        // Filtrar las áreas de acuerdo con el tipo seleccionado, si se pasa el tipo de área
+        $tipoAreaSeleccionado = $this->form->IdTipoArea ?? null;  // Asumimos que el tipo de área viene de la solicitud
+        $meta['AreaTrabajo'] = Organigrama::displaySelect($tipoAreaSeleccionado);
 
         return response()->json($meta);
     }

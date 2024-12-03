@@ -25,11 +25,14 @@ class EmpleadoResource extends JsonResource
             'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
             'Activo' => $this->esActivo,
             'pais' => $this->pais,
+            'IdAreaTrabajo' => $this->IdAreaTrabajo,
+            'NombreAreaTrabajo' => $this->organigrama->Nombre ?? null,
 
             //relaciones
             'TipoDocumento' => $this->TipoDocumento->Descripcion,
             'CondicionTrabajo' => $this->CondicionEmpleado->Descripcion,
             'TipoEmpleado' => $this->TipoEmpleado->Descripcion,
+
         ];
     }
 }

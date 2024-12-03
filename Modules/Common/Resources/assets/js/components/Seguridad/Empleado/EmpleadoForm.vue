@@ -120,8 +120,31 @@
                         </v-row>
                     </v-col>
 
+                    <v-col cols="12" sm="6">
+                        <v-autocomplete dense outlined
+                            label="Tipo de Área" clearable
+                            :items="meta.TipoArea"
+                            v-model="form.IdTipoArea"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTipoArea')"
+                            :error-messages="form.errors.get('IdTipoArea')"
+                            :readonly="readonly"
+                            @change="onTipoAreaChange"
+                        ></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <!-- :items="meta.AreaTrabajo" -->
+                        <v-autocomplete dense outlined
+                            label="Área Específica" clearable
 
-
+                            :items="filteredAreas"
+                            v-model="form.IdAreaTrabajo"
+                            hide-details="auto"
+                            :error="form.errors.has('IdAreaTrabajo')"
+                            :error-messages="form.errors.get('IdAreaTrabajo')"
+                            :readonly="readonly"
+                        ></v-autocomplete>
+                    </v-col>
                     <!-- Telefono -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
@@ -360,6 +383,8 @@ export default {
                 EsActivo: true,
 
                 pais: null,
+                IdTipoArea: null, //nuevo
+                IdAreaTrabajo: null, //nuevo
 
                 //Usuario:
                 Usuario: null,
@@ -372,6 +397,7 @@ export default {
                 Cargos: [],
                 LugaresTrabajo: [],
                 paises: [],
+
 
                 EsMedico: false,
                 Medico: {
@@ -403,7 +429,11 @@ export default {
                 areas: [],
                 departamentos: [],
                 catalogoEspecialidades: [],
+
+                TipoArea: [],
+                AreaTrabajo: [],
             },
+            filteredAreas: [],
             loadingMeta: false,
             loadedMeta: false,
 
@@ -502,14 +532,23 @@ export default {
             this.action = null
         },
 
+        onTipoAreaChange() {
+            // Filtrar las áreas según el tipo de área seleccionado
+            if (this.form.IdTipoArea) {
+                this.filteredAreas = this.meta.AreaTrabajo.filter(area => area.IdTipoArea === this.form.IdTipoArea);
+            } else {
+                this.filteredAreas = this.meta.AreaTrabajo;  // Si no hay tipo de área, mostrar todas
+            }
+        },
         async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
-                    service: 'getMetaEmpleadoForm',
+                    service: 'getMetaEmpleadoAreaForm',
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.meta = data
+                this.filteredAreas = this.meta.AreaTrabajo
                 this.loadedMeta = true
             } catch (error) {
                 this.$toast('error', error.message)

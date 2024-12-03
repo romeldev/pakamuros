@@ -25,8 +25,8 @@ class TipoAreaRequest extends FormRequest
         $id = ($model = $this->route('tipoarea')) ? $model->IdTipoArea : null;
 
         $rules = [
-            'Descripcion' => 'required|max:100|min:8|unique:sigh.TipoArea,Descripcion,'.$id.',IdTipoArea',
-            'Estado' => 'required|boolean'
+            'Descripcion' => 'required|max:100|min:5|unique:sigh.TipoArea,Descripcion,'.$id.',IdTipoArea',
+            'Estado' => 'required'
         ];
 
         return $rules;

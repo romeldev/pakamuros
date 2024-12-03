@@ -35,7 +35,11 @@
                         <v-switch class="mt-0"
                             v-model="form.Estado"
                             label="Estado"
+                            :false-value="false"
+                            :true-value="true"
                             dense inset hide-details="auto"
+                            :error="form.errors.has('Estado')"
+                            :error-messages="form.errors.get('Estado')"
                         ></v-switch>
                     </v-col>
                 </v-row>
@@ -79,7 +83,7 @@ export default {
   data() {
     return {
         icon: 'mdi-home-group',
-      title: 'Tipo de Área',
+      title: 'Nivel de Área',
       apiResource: '/common/seguridad/tipoarea',
       dialog: false,
       saving: false,

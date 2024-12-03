@@ -12,6 +12,14 @@ export default {
             clave: "Empleado",
         },
         {
+            icon: "mdi-family-tree",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Organigrama",
+            to: { name: "common.seguridad.organigrama" },
+            clave: "Empleado",
+        },
+        {
             icon: "mdi-account-group",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",

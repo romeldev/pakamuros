@@ -5,6 +5,11 @@ export default [
         component: require('./views/seguridad/tipoarea.vue').default,
     },
     {
+        path: "/spa/common/seguridad/organigrama",
+        name: "common.seguridad.organigrama",
+        component: require('./views/seguridad/organigrama.vue').default,
+    },
+    {
         path: "/spa/common/seguridad/empleados",
         name: "common.seguridad.empleados",
         component: require('./views/seguridad/empleados.vue').default,

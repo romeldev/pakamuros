@@ -30,7 +30,7 @@ class TipoAreaController extends Controller
 
         try {
             // Crear el nuevo registro con el ID especificado manualmente
-            $tipoarea = TipoArea::create($request->only('IdTipoOrden', 'Descripcion'));
+            $tipoarea = (new TipoArea())->saveData($request);
 
             DB::connection('sigh')->commit();
             return new TipoAreaResource($tipoarea);

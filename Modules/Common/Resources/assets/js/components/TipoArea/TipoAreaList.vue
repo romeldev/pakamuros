@@ -95,7 +95,7 @@ export default {
     data() {
         return {
             icon: 'mdi-home-group',
-            title: 'Gestión - Tipo de Área',
+            title: 'Gestión - Nivel de Área',
             apiResource: '/common/seguridad/tipoarea', //referencia a mi Routes/web.php
             loading: false,
             headers: [

@@ -61,6 +61,8 @@ class Empleado extends ModelSIGH
 
         'NroDocumento', // (new)
         'api_token', // (new)
+
+        'IdAreaTrabajo' // nuevo campo para Organigrama
     ];
 
     protected $casts = [
@@ -88,6 +90,8 @@ class Empleado extends ModelSIGH
         'idArea' => 'integer',
 
         'IdTipoSexo' => 'integer',
+
+        'IdAreaTrabajo' => 'integer', // nuevo campo para Organigrama
     ];
 
     public function scopeDisplaySelect($builder)
@@ -118,6 +122,15 @@ class Empleado extends ModelSIGH
     // {
     //     $this->attributes['DNI'] = $value;
     // }
+    public function organigrama()
+    {
+        return $this->belongsTo(Organigrama::class, 'IdAreaTrabajo', 'IdNodo');  // Relación con Organigrama
+    }
+    // Relación con la tabla TipoArea a través de Organigrama
+    public function tipoArea()
+    {
+        return $this->hasOneThrough(TipoArea::class, Organigrama::class, 'IdNodo', 'IdTipoArea', 'IdAreaTrabajo', 'IdNodo');
+    }
 
     public function tipoEmpleado()
     {
@@ -216,6 +229,7 @@ class Empleado extends ModelSIGH
         $this->Imagen = $request->Imagen;
         $this->IdTipoSexo = $request->IdTipoSexo;
         $this->pais = $request->pais;
+        $this->IdAreaTrabajo = $request->IdAreaTrabajo;
 
         // Configurar password
         if($isNew){

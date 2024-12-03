@@ -39,7 +39,21 @@ class EmpleadoController extends Controller
                 $search = str_replace(' ', '', $request->BuscarTexto);
                 $q->where("Nombres", "like", "%$search%");
             })
+            // Filtro por Tipo de Área
+            ->when($request->IdTipoArea, function ($q) use ($request) {
+                $q->whereHas('organigrama', function ($query) use ($request) {
+                    $query->whereHas('tipoArea', function ($subQuery) use ($request) {
+                        $subQuery->where('IdTipoArea', $request->IdTipoArea);
+                    });
+                });
+            })
+            ->when($request->IdAreaTrabajo, function($q) use($request){
+                // Filtrar por área de trabajo específica
+                $q->where('IdAreaTrabajo', $request->IdAreaTrabajo);
+            })
+
             ->where('IdEmpleado','<>',738)
+            ->orderBy('esActivo', 'desc')
             ->orderBy('ApellidoPaterno')
             ->orderBy('ApellidoMaterno')
             ->orderBy('Nombres')

@@ -80,6 +80,7 @@ Route::prefix('common')->group(function() {
         Route::get('empleados/consulta/identidad', 'EmpleadoController@consultaIdentidad');
 
         Route::apiResource('tipoarea','TipoAreaController')->parameters(['tipoarea' => 'tipoarea']);
+        Route::apiResource('organigrama','OrganigramaController')->parameters(['organigrama' => 'organigrama']);
 
     });
 
