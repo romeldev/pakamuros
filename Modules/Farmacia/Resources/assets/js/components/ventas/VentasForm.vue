@@ -274,7 +274,7 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
-import BuscadorServMed from "./BuscadorServMed.vue";
+import BuscadorServMed from "./BuscadorMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";

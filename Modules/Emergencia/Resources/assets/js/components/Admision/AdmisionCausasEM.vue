@@ -184,6 +184,12 @@ export default {
         }
     },
 
+    watch:{
+        'form.Causas.IdCausaExternaMorbilidad'(newVal){
+            this.loadDataSelects()
+        }
+    },
+
     methods: {
         resetCombos() {
             this.lugar_evento_show = false
@@ -218,9 +224,9 @@ export default {
             this.loadDataSelects()
         },
 
-        loadDataSelects() {
+        loadDataSelects() { 
             let causaEM = this.form.Causas.IdCausaExternaMorbilidad
-
+            
             this.metaRequire = []
 
             this.lugar_evento_show = false

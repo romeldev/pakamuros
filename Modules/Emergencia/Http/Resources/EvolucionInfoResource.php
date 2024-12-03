@@ -80,6 +80,7 @@ class EvolucionInfoResource extends JsonResource
             'Indicaciones' => EvolucionIndicacionResource::collection($this->EvolucionIndicaciones),
 
             //'GeneraEnfermedadActual' => $this->GeneraEnfermedadActual,
+            'SeHospitaliza' => $this->SeHospitaliza ? 'SI' : 'NO',
         ];
     }
 }

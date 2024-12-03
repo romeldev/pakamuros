@@ -429,18 +429,20 @@ class AtencionAdmin extends Atencion {
     {
 
         if($request->IdTipoServicio == TipoServicio::EMERGENCIA) {
-            $this->AtencionEmergencia->IdCausaExternaMorbilidad = $request->IdCausaExternaMorbilidad;
-            $this->AtencionEmergencia->IdClaseAccidente = $request->IdClaseAccidente;
-            $this->AtencionEmergencia->IdGrupoOcupacionalALAB = $request->IdGrupoOcupacionalALAB;
-            $this->AtencionEmergencia->IdLugarEvento = $request->IdLugarEvento;
-            $this->AtencionEmergencia->IdPosicionLesionadoALAB = $request->IdPosicionLesionadoALAB;
-            $this->AtencionEmergencia->IdRelacionAgresorVictima = $request->IdRelacionAgresorVictima;
-            $this->AtencionEmergencia->IdSeguridad = $request->IdSeguridad;
-            $this->AtencionEmergencia->IdTipoAgenteAGAN = $request->IdTipoAgenteAGAN;
-            $this->AtencionEmergencia->IdTipoEvento = $request->IdTipoEvento;
-            $this->AtencionEmergencia->IdTipoTransporte = $request->IdTipoTransporte;
-            $this->AtencionEmergencia->IdTipoVehiculo = $request->IdTipoVehiculo;
-            $this->AtencionEmergencia->IdUbicacionLesionado = $request->IdUbicacionLesionado;
+            //$causas = (Object) $this->Causas;
+            //dd($causas->IdCausaExternaMorbilidad);
+            $this->AtencionEmergencia->IdCausaExternaMorbilidad = $request->Causas['IdCausaExternaMorbilidad'];
+            $this->AtencionEmergencia->IdClaseAccidente = $request->Causas['IdClaseAccidente'];
+            $this->AtencionEmergencia->IdGrupoOcupacionalALAB = $request->Causas['IdGrupoOcupacionalALAB'];
+            $this->AtencionEmergencia->IdLugarEvento = $request->Causas['IdLugarEvento'];
+            $this->AtencionEmergencia->IdPosicionLesionadoALAB = $request->Causas['IdPosicionLesionadoALAB'];
+            $this->AtencionEmergencia->IdRelacionAgresorVictima = $request->Causas['IdRelacionAgresorVictima'];
+            $this->AtencionEmergencia->IdSeguridad = $request->Causas['IdSeguridad'];
+            $this->AtencionEmergencia->IdTipoAgenteAGAN = $request->Causas['IdTipoAgenteAGAN'];
+            $this->AtencionEmergencia->IdTipoEvento = $request->Causas['IdTipoEvento'];
+            $this->AtencionEmergencia->IdTipoTransporte = $request->Causas['IdTipoTransporte'];
+            $this->AtencionEmergencia->IdTipoVehiculo = $request->Causas['IdTipoVehiculo'];
+            $this->AtencionEmergencia->IdUbicacionLesionado = $request->Causas['IdUbicacionLesionado'];
         }else {
             $this->AtencionEmergencia->IdCausaExternaMorbilidad = null;
             $this->AtencionEmergencia->IdClaseAccidente = null;
@@ -548,8 +550,10 @@ class AtencionAdmin extends Atencion {
 
     // OK
     public function copySvToEnfermeria($sv)
-    {
-        $signoVital = new SignoVital();
+    {   
+        if($this->PrimerSignosVitalesEnf) $signoVital = $this->PrimerSignosVitalesEnf;
+        else $signoVital = new SignoVital();
+
         $signoVital->IdAtencion = $this->IdAtencion;
         $signoVital->FechaCreacion = $sv->FechaCreacion;
         $signoVital->Fecha = $sv->FechaCreacion;
@@ -562,6 +566,8 @@ class AtencionAdmin extends Atencion {
         $signoVital->Sato2 = $sv->Sato2;
         $signoVital->Fc = $sv->Fc;
         $signoVital->Fr = $sv->Fr;
+        $signoVital->Pab = $sv->Pab; //add
+        $signoVital->IdEstanciaHospitalaria = $this->EstanciaInicial->IdEstanciaHospitalaria; //add
         $signoVital->save();
     }
 

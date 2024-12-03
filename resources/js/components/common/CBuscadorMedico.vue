@@ -10,6 +10,8 @@
                     @keyup="buscarMedico($event)"
                     @change="medicoChange()"
                     prepend-inner-icon="mdi-doctor"
+                    :error="error"
+                    :error-messages="errorMessages"
                 >
         </v-autocomplete>
     </v-card>
@@ -18,6 +20,12 @@
 <script>
 
 export default {
+
+    props:{
+        error: { type: Boolean },
+        errorMessages: { type: String },
+    },
+
     data() {
         return {
             medicos: [],

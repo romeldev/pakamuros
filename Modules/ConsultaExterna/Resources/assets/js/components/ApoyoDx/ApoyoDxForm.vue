@@ -153,6 +153,7 @@ export default {
     props: {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
+        IdServicio: { type: Number, default: null },
     },
 
     components: {
@@ -251,9 +252,13 @@ export default {
             this.$refs.ResultadoImagenologia.open(this.form.IdReceta, item.IdItem)
         },
 
-        generateTicket(item) {
+        /*generateTicket(item) {
             const url = `/emergencia/solicitud-procedimientos/ticket?IdCuenta=${this.IdCuenta}`
             window.open(url, '_blank')
+        },*/
+
+        generateTicket(item) {
+            window.open(`/common/receta-servs/${this.form.IdReceta}/ticket`,'_blank');
         },
 
         async handleBuscar({item, isPack}) {

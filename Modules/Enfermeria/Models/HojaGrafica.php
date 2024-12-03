@@ -64,8 +64,8 @@ class HojaGrafica extends Atencion {
         // ultima fecha de toma de signos vitales
 
         
-        $fechaInicio = $this->RegistrosSv->min('Fecha');
-        $fechaFin = $this->RegistrosSv->max('Fecha');
+        $fechaInicio = $this->RegistrosSv->min('Fecha') ?? Carbon::now();
+        $fechaFin = $this->RegistrosSv->max('Fecha') ?? Carbon::now()->addDays(6);
 
         //si el primer turno es turno noche del siguiente dia, restamos un dia a la fecha de inicio
         if(self::getTurnoNocheSiguienteDia($this->RegistrosSv)) $fechaInicio = $fechaInicio->subDay();
@@ -521,7 +521,7 @@ class HojaGrafica extends Atencion {
     }
 
     public static function getTurnoNocheSiguienteDia($data){
-
+        if(count($data)==0) return false;
         $firstToma = $data->sortBy('Fecha')->first();        
         $turno = Turno::calculaTurnoPorFecha($firstToma->Fecha);
         return $turno->DiaAnterior;

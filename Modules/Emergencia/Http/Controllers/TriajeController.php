@@ -167,4 +167,37 @@ class TriajeController extends Controller
         $triaje->load(['triajeDiagnosticos.diagnostico','ingreso']);
         return new TriajeAdmisionResource($triaje);
     }
+
+    public function test(Request $request, Triaje $triaje)
+    {
+        $validator = Validator::make($request->all(), [
+            'format' => 'required|in:pdf,html',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $format = $request->format?? 'pdf';
+
+        $autoPrint = $request->autoPrint?? false;
+
+        if($autoPrint == 'true' || $autoPrint=='1'){
+            $url = $request->url().'?format=pdf';
+            $printer = Impresora::firstWhere('Nombre', 'emergencia.triaje');
+            $status = $printer->send($url);
+            return response()->json(['status' => $status]);
+        }
+
+        $triaje->load(['servicio', 'usuario', 'triajeDiagnosticos.diagnostico']);
+
+        $view = view('emergencia::reports.triaje.ficha_ticket', compact('triaje'));
+
+        // return $view;
+
+        if($format=="html"){
+            return $view;
+        }
+
+        if($format=="pdf"){
+            return $this->generarConDomPdf($view, $triaje);
+        }
+    }
 }

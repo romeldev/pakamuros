@@ -16,6 +16,7 @@ use Modules\ArchivoClinico\Models\Gestion;
 use Modules\ArchivoClinico\Models\MotivoHCNoUbicada;
 use Modules\ArchivoClinico\Models\MotivoMovimientoHistoria;
 use Modules\Common\Models\Parametro;
+use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Hospitalizacion\Entities\TipoServicio;
 use Modules\Programacion\Models\Consultorio;
 
@@ -153,28 +154,45 @@ class CommonController extends Controller
         return new AtencionShowResource($atencion);
     }
 
-    public function getMetaMovimientoHCForm(){
+    public function getMetaMovimientoHCForm()
+    {
         $meta['motivoMovimiento']       = MotivoMovimientoHistoria::displaySelect();
-        $meta['servicios']               = Consultorio::where('idEstado',1)->displaySelect();
+        $meta['servicios']               = Consultorio::where('idEstado', 1)->displaySelect();
         $meta['empleado']               = [
-                                            [
-                                                'value' => auth()->user()->IdEmpleado,
-                                                'text' => auth()->user()->ApellidoPaterno . ' ' . auth()->user()->ApellidoMaterno .' '.auth()->user()->Nombres,
-                                            ]
-                                          ];
+            [
+                'value' => auth()->user()->IdEmpleado,
+                'text' => auth()->user()->ApellidoPaterno . ' ' . auth()->user()->ApellidoMaterno . ' ' . auth()->user()->Nombres,
+            ]
+        ];
 
-        $meta['idArchivoClinico']         = Parametro::where('Tipo','ID')
-                                                    ->where('Codigo','ARCHIVO_CLINICO')
-                                                    ->select('ValorInt')
-                                                    ->first();
-                                                    
+        $meta['idArchivoClinico']         = Parametro::where('Tipo', 'ID')
+            ->where('Codigo', 'ARCHIVO_CLINICO')
+            ->select('ValorInt')
+            ->first();
+
         return response()->json($meta);
     }
 
-   public function getMetaArchiveroHCForm(){
-        $meta['servicioOptions']               = Consultorio::where('idEstado',1)->displaySelect();
+    public function getMetaArchiveroHCForm()
+    {
+        $meta['servicioOptions']               = Consultorio::where('idEstado', 1)->displaySelect();
         $meta['tipoServicioOptions']           = TipoServicio::displaySelect();
         return response()->json($meta);
     }
 
+    public function crudRepoInfResultados()
+    {
+        $meta['puntosCarga'] = PuntoCarga::where('ShowInRepoInf', 1)->get();
+        return response()->json($meta);
+    }
+
+    public function findServiciosByPtoCarga($request)
+    {
+        $meta['servicios'] = \App\SIGH\Models\Facturacion\CatalogoServicio::whereHas('puntosCarga', function ($q) use ($request) {
+            $q->where('FactPuntosCarga.IdPuntoCarga', $request->IdPuntoCarga);
+        })
+        ->where('idEstado',1)
+        ->get(['IdProducto', 'Nombre']);
+        return response()->json($meta);
+    }
 }

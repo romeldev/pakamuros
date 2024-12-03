@@ -191,6 +191,8 @@ class EvolucionController extends Controller
     public function reporte(Request $request, Evolucion $evolucion)
     {
         $atencion = $evolucion->atencion;
+        $ultimaEvolucion = $evolucion->atencion->UltimaEvolucion;
+        $esUltimaEvolucion = $evolucion->IdEvolucion == $ultimaEvolucion->IdEvolucion;
 
         $evolucion->load([
             'EvolucionDiagnosticos.Diagnostico',
@@ -210,7 +212,7 @@ class EvolucionController extends Controller
 
         // dd($evolucion->toArray());
 
-        $view = view('emergencia::reports.evolucion', compact('title', 'atencion', 'evolucion'))->render();
+        $view = view('emergencia::reports.evolucion', compact('title', 'atencion', 'evolucion','esUltimaEvolucion'))->render();
 
         if($request->format=='html') return $view;
         

@@ -72,7 +72,7 @@
                                     </v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item   @click="reabrirItem(item)">
+                                <v-list-item v-if="controlestadoabierto ===0"  @click="reabrirItem(item)">
                                     <v-list-item-icon>
                                         <v-icon color="primary">mdi-reload</v-icon>
                                     </v-list-item-icon>
@@ -110,11 +110,12 @@ export default {
             controlestadoabierto: null,
             controlestadocerrado: null,
             headers: [
+                { text: 'ID', value: 'IdNota' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
                 { text: 'Responsable', value: 'IdResponsable' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Fecha Cierre', value: 'FechaCierre' },
-                { text: 'Servicio', value: 'Servicio' },
+                { text: 'Servicio', value: 'NombreServicio' },
                 { text: 'Acciones', value: 'actions' },
                 
             ],
@@ -134,8 +135,40 @@ export default {
         //     console.log("hola fecha");
         //     return moment(fecha).format('DD/MM/YYYY HH:mm');
         // },
-        reabrirItem(item) {
-            item.Estado = 'Abierto';
+        clickCrud(action='create', item=null, index=null){
+            if(action=='create') {
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion }
+                // item = {
+                //     IdAtencion: this.IdAtencion,
+                //     Sato2: this.IdAtencion,
+                //     Talla: this.IdAtencion,
+                // }
+            }
+
+            const ingreso = {
+                IdTipoEdad: this.Atencion.IdTipoEdad,
+                Edad: this.Atencion.Edad,
+                IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
+            }
+
+            this.$emit('click:crud', {action, item, index, ingreso})
+        },
+        async reabrirItem(item) {
+
+
+            //  traer por consulta si existe algun estado abierto
+            //si es si
+   
+            const response = await axios.post('/enfermeria/actualizar_notasdatossubjetivos_null/'+item.IdNota, {
+                            campo: 'Estado', 
+                            DatosObjetivos: '0',
+                        });
+
+            console.log('Respuesta del servidor:', response);
+
+           // Llamar a this.getData() después de recibir una respuesta exitosa
+            await this.getData();
+         
             // Actualizar el contador de estados
             this.controlestadoabierto++;
             this.controlestadocerrado--;
@@ -144,7 +177,11 @@ export default {
             if (this.controlestadocerrado === 0) {
                 this.mostrarBotonCrear = false;
             }
+            // Emitir un evento con el item actualizado
+            this.$emit('itemReabierto', item);
+            console.log('Evento recibido:', item);
         },
+     
         formatFecha(fecha) {
             if (!fecha) {
                 return ''; // Retorna una cadena vacía si la fecha es null o undefined
@@ -152,22 +189,6 @@ export default {
 
             console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
-        },
-        clickCrud(action = 'create', item = null, index = null) {
-            // console.log('action==>',action)
-            // console.log('item==>',item)
-            // console.log('index==>',index)
-            let mensaje = ''
-            if (action == 'create') {
-                item = [...this.items].sort((a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
-                mensaje = 'Desea abrir una nueva nota de enfermería para el paciente'
-            }
-            else if (action === 'delete') {
-
-                mensaje = 'Desea eliminar esta nota de enfermería del paciente'
-            }
-
-            this.$emit('click:crud', { action, item, index, mensaje })
         },
 
         async getData() {

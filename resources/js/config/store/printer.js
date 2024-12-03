@@ -98,7 +98,8 @@ export default {
                     files.push({
                         url: ticket.url,
                         printer_name: printer.Conexion,
-                        print_settings: ['check-printer', 'scale=shrink', copies]
+                        print_settings: ['check-printer', 'scale=shrink', copies],
+                        authorization: store.getters.GET_API_TOKEN || ''
                     });
                 });
             }
@@ -109,7 +110,8 @@ export default {
                     files.push({
                         url: oficio.url,
                         printer_name: printer.Conexion,
-                        print_settings: ['check-printer', 'scale=shrink', copies]
+                        print_settings: ['check-printer', 'scale=shrink', copies],
+                        authorization: store.getters.GET_API_TOKEN || ''
                     });
                 });
             }
@@ -147,7 +149,8 @@ export default {
             let body = {
                 url: new URL(data.Url, window.location.origin).href,
                 printer_name: printer.Conexion,
-                print_settings: ['check-printer', 'scale=shrink']
+                print_settings: ['check-printer', 'scale=shrink'],
+                authorization: store.getters.GET_API_TOKEN || ''
             }
             const options = {
                 // credentials: "omit",

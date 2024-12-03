@@ -56,6 +56,7 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\DietaConsistencia;
@@ -578,6 +579,11 @@ class CommonController extends Controller
         $data['departamentos'] = DepartamentoHospital::displaySelect();
         $data['especialidades']= Especialidad::displaySelect();
         $data['servicios']= Consultorio::DisplaySelectPc();
+        return response()->json($data);
+    }
+
+    public function getMetaRecibirPaciente(){
+        $data['ParametroRecibirPaciente'] = Parametro::findKey('EMER_HOSPI.RECIBIR_PACIENTE');
         return response()->json($data);
     }
 

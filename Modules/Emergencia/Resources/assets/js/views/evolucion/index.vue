@@ -9,6 +9,8 @@
                     <v-btn rounded class="ml-3 info" x-small
                         @click="openNuevaEvolucion()"
                         v-if="evoluciones.length && !ateEmTieneAlta"
+                        :disabled="evolucionActual.SeHospitaliza=='SI'"
+                        
                     >
                         <v-icon small left>mdi-plus</v-icon> NUEVA
                     </v-btn>
@@ -138,8 +140,7 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
-        this.addEmerHosp()
-        
+        this.addEmerHosp()   
     },
 
     computed: {
@@ -162,6 +163,7 @@ export default {
 
         ...mapGetters({
             evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
+            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
 
         items() {

@@ -62,7 +62,7 @@ export default {
     data() {
         return {
             icon: 'mdi-chart-line-variant',
-            title: 'NUEVA EVOLUCION',
+            title: 'NUEVA EVOLUCIÓN',
             dialog: false,
             saving: false,
             form: new Form({

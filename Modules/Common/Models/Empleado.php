@@ -59,6 +59,7 @@ class Empleado extends ModelSIGH
         'IdTipoSexo',
 
         'NroDocumento', // (new)
+        'api_token', // (new)
     ];
 
     protected $casts = [
@@ -211,6 +212,7 @@ class Empleado extends ModelSIGH
         if($isNew){
             $this->esActivo = true;
             $this->AccedeVWeb = true;
+            $this->api_token = Str::random(60);
             $this->FechaIngreso = now();
             $this->FechaAlta = now();
 

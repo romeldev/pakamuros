@@ -310,11 +310,14 @@
 
     <br>
     <!-- DESTINO -->
+    @if ($countEvoluciones == 0)
     <div>
         <span class="text-bold">DESTINO DE EGRESADO: </span> {{ $atencion->DestinoAtencion->Descripcion }}
         <br>
         <span class="text-bold">FECHA ALTA: </span> {{ $atencion->FechaEgreso? $atencion->FechaHoraEgreso->format('d/m/Y H:i') : '' }}
     </div>
+    @endif
+    
     <br>
 
     <!-- RESPONSABLE -->

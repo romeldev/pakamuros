@@ -94,7 +94,7 @@ trait FuaBuilder
 
         // Datos del asegurado/Usuario
         $this->IdTipoDocumento = $this->Atencion->Paciente->DocIdentidad->CodigoSIS == DocIdentidad::SIN_DOCUMENTO ? TipoDocumento::SIN_DNI : $this->Atencion->Paciente->DocIdentidad->CodigoSIS; // add
-        $this->NumeroDocumento = TipoDocumento::SIN_DNI ? '' : $this->Atencion->Paciente->NroDocumento; // add
+        $this->NumeroDocumento = $this->IdTipoDocumento == TipoDocumento::SIN_DNI ? '' : $this->Atencion->Paciente->NroDocumento; // add
         $this->NumeroHistoria = $this->Atencion->Paciente->NroDocumento;
         $this->ApellidoPaterno = $this->Atencion->Paciente->ApellidoPaterno;
         $this->ApellidoMaterno = $this->Atencion->Paciente->ApellidoMaterno;
