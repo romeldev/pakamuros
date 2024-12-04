@@ -136,6 +136,16 @@
                                                     :error-messages="form.errors.get('GeneraFuaEnBuzon')"
                                                 ></v-checkbox>
                                             </v-col>
+                                            <v-col cols="12">
+                                                <v-checkbox dense outlined
+                                                    class="custom-checkbox"
+                                                    label="Ruptura de adscripción"
+                                                    v-model="form.GeneraFuaEnBuzon"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraFuaEnBuzon')"
+                                                    :error-messages="form.errors.get('GeneraFuaEnBuzon')"
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
