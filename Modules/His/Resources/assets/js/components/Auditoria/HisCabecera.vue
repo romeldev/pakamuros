@@ -19,9 +19,9 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12" md="3">
+                        <v-col cols="12" md="3"><!-- datetime-local -->
                             <v-text-field dense outlined
-                                type="datetime-local"
+                                type="date" 
                                 label="Fecha Atencion"
                                 v-model="form.FechaIngreso"
                                 hide-details="auto"

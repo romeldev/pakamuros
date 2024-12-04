@@ -28,7 +28,7 @@ class HisLab extends ModelSIGH
             return [
                 'value' => $item->Id,
                 'text'  => '['.$item->Valor.'] '.$item->Descripcion,
-                'valor' => $item->Valor,
+                'data' => $item,
             ];
         });
     } 

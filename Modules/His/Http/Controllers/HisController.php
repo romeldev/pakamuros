@@ -65,19 +65,19 @@ class HisController extends Controller
         return HisResource::collection($his);
     }
 
-    public function store(Request $request)
+    /*public function store(Request $request)
     {   
         DB::beginTransaction();
         try {
             $data = (new HisAtencion())->saveHis($request);
             DB::commit();
-            //return new OtraActividadResource($data);
+            //return new HisResource($data);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e,500);
         }
         
-    }
+    }*/
 
     public function update(HisRequest $request ,HisAtencion $his)
     {

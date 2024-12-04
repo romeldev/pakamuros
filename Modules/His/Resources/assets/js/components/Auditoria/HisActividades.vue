@@ -39,7 +39,7 @@
                     </input>
                 </template>
 
-                <template v-slot:[`item.IdHisLab`]="{ item }" >
+                <!--template v-slot:[`item.IdHisLab`]="{ item }" >
                     {{ getValorHis(item.IdHisLab) }}
                 </template>
 
@@ -49,7 +49,7 @@
 
                 <template v-slot:[`item.IdHisLab3`]="{ item }" >
                     {{ getValorHis(item.IdHisLab3) }}
-                </template>
+                </template-->
                 
                 <template v-slot:[`item.Actions`]="{ item, index }">
                     <v-btn small icon v-if="!readonly">
@@ -101,9 +101,9 @@ export default {
                 { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
                 { text: 'Actividad', value: 'Descripcion' },
                 { text: 'Tipo Dx', value: 'TipoDx', width: 100, align: 'center' },
-                { text: 'Lab 01', value: 'IdHisLab', width: 100, align: 'center' },
-                { text: 'Lab 02', value: 'IdHisLab2', width: 100, align: 'center' },
-                { text: 'Lab 03', value: 'IdHisLab3', width: 100, align: 'center' },
+                { text: 'Lab 01', value: 'Lab1.Valor', width: 100, align: 'center' },
+                { text: 'Lab 02', value: 'Lab2.Valor', width: 100, align: 'center' },
+                { text: 'Lab 03', value: 'Lab3.Valor', width: 100, align: 'center' },
                 { text: '', value: 'Actions', width: 60, align: 'center' },
             ],
 
@@ -169,18 +169,20 @@ export default {
                 Descripcion: data.Descripcion,
                 TipoDx: data.TipoDx,
                 IdHisLab: data.IdHisLab,
+                Lab1: this.getLab(data.IdHisLab),
                 IdHisLab2: data.IdHisLab2,
+                Lab2: this.getLab(data.IdHisLab2),
                 IdHisLab3: data.IdHisLab3,
+                Lab3: this.getLab(data.IdHisLab3),
             })
             
         },
 
-        getValorHis(Id){
-            const lab =  this.meta.hisLab.find(lab => lab.value == Id);
-            if(lab){
-                return lab.valor
-            }
-            return ''
+        getLab(Id){
+            if(!Id) return null
+            const lab =  this.meta.hisLab.find(lab => lab.value == Id)            
+            if(lab) return lab.data
+            return null
         },
 
         async getMeta() {

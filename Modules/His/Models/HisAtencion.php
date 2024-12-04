@@ -10,10 +10,8 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Distrito;
-use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Establecimiento;
-use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
@@ -238,11 +236,42 @@ class HisAtencion extends ModelBase
         return $this->hasOne(HisRespuesta::class, 'Id', 'Id')->withDefault();
     }
 
-    /*public function getActividadesAttribute()
+    public function getActividadesAttribute()
     {   
-        //dd($this->procedimientos->toArray());
-        return  array_merge($this->diagnosticos->toArray(), $this->procedimientos->toArray());
-    }*/
+        return $this->diagnosticos->map(function($dx){
+            return (Object)[
+                'Orden'         => $dx->Orden,
+                'Descripcion'   => $dx->Diagnostico->Descripcion,
+                'TipoDx'        => $dx->TipoDx,
+                'IdHisLab'      => $dx->IdHisLab,
+                'IdHisLab2'     => $dx->IdHisLab2,
+                'IdHisLab3'     => $dx->IdHisLab3,
+                'Lab1'          => $dx->HisLab,
+                'Lab2'          => $dx->HisLab2,
+                'Lab3'          => $dx->HisLab3,
+                'Codigo'        => $dx->Codigo,
+                'TipoItem'      => $dx->TipoItem,
+                'CodigoLote'    => $dx->CodigoLote,
+            ];
+        })->concat($this->procedimientos->map(function($procedimiento){
+            return (Object)[
+                'Orden' => $procedimiento->Orden,
+                'Descripcion'   => $procedimiento->Producto->Nombre,
+                'TipoDx'        => $procedimiento->TipoDx,
+                'IdHisLab'      => $procedimiento->IdHisLab,
+                'IdHisLab2'     => $procedimiento->IdHisLab2,
+                'IdHisLab3'     => $procedimiento->IdHisLab3,
+                'Lab1'          => $procedimiento->HisLab,
+                'Lab2'          => $procedimiento->HisLab2,
+                'Lab3'          => $procedimiento->HisLab3,
+                'Codigo'        => $procedimiento->Codigo,
+                'TipoItem'      => $procedimiento->TipoItem,
+                'CodigoLote'    => $procedimiento->CodigoLote,
+            ];
+        }))
+        ->sortBy('Orden')
+        ->values();
+    }
 
     public function getEdadTextAttribute()
     {
@@ -349,9 +378,9 @@ class HisAtencion extends ModelBase
 
 
     public function saveHis($request, $fill=false){
-        //dd($request->all());
+
         if($fill) $request = $this->fillRequest($request);
-        //dd($request->all());
+
         $this->IdAtencion       = $request->IdAtencion;
         $this->IdPaciente       = $request->IdPaciente;
         $this->IdServicio       = $request->IdServicio;
@@ -383,8 +412,6 @@ class HisAtencion extends ModelBase
         $this->HoraIngreso      = $request->HoraIngreso;
         $this->IdPais           = $request->IdPais;
 
-        
-
         if(!$this->Id){
             $this->IdUsuarioCrea    = auth()->id();
             $this->FechaCrea        = now();
@@ -399,8 +426,6 @@ class HisAtencion extends ModelBase
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
 
         $this->save();
-
-        //dd($this);
 
         $this->saveActividades($request->Actividades);
         $this->savePersonalAtiendeRegistra($request->PersonalAtiende, $request->PersonalRegistra);
@@ -471,7 +496,7 @@ class HisAtencion extends ModelBase
     }
 
     public function fillRequest($request){
-        //dd($request['Actividades']);
+
         return (Object)[
             'IdAtencion'       => $request['IdAtencion'],
             'IdPaciente'       => $request['IdPaciente'],

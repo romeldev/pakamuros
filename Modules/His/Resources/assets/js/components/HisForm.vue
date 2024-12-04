@@ -60,9 +60,9 @@
                   <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
                   <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'D' ? 'X' : '' }}</td>
                   <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'R' ? 'X' : '' }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab1 }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
+                  <td class="text-center" style="width: 30px;">{{ det.Lab1?.Valor }}</td>
+                  <td class="text-center" style="width: 30px;">{{ det.Lab2?.Valor }}</td>
+                  <td class="text-center" style="width: 30px;">{{ det.Lab3?.Valor }}</td>
                   <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
                   <td class="text-center" style="width: 60px;">
                     <v-chip v-if="det.TipoItem" class="ma-2" x-small>{{ det.TipoItem }}</v-chip>

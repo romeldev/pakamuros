@@ -418,7 +418,8 @@ export default {
 
         fillItem(data){
             data.FechaNacimiento = this.$moment(data.FechaNacimiento).format('YYYY-MM-DD')
-            data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DDTHH:mm')
+            data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DD')
+            //data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DDTHH:mm')
             data.PersonalAtiende.FechaNacimiento = this.$moment(data.PersonalAtiende.FechaNacimiento).format('YYYY-MM-DD')
             data.PersonalRegistra.FechaNacimiento = this.$moment(data.PersonalRegistra.FechaNacimiento).format('YYYY-MM-DD')
             this.form.fill(data)

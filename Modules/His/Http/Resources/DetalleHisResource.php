@@ -19,7 +19,7 @@ class DetalleHisResource extends JsonResource
             'IdServicio'    => $this->IdServicio,
             'IdMedico'      => $this->IdMedico,
             'IdPaciente'    => $this->IdPaciente,
-            'Actividades'   => $this->actividades(),
+            'Actividades'   => $this->Actividades,
             'ApellidoPaterno' => $this->ApellidoPaterno,
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'PrimerNombre'    => $this->PrimerNombre,
@@ -89,39 +89,4 @@ class DetalleHisResource extends JsonResource
         ];
     }
 
-    public function actividades(){
-        $detalles = collect([]);
-        foreach ($this->Diagnosticos as $dx) {
-            $item = (object) [
-                'Orden'         => $dx->Orden,
-                'Descripcion'   => $dx->Diagnostico->Descripcion,
-                'TipoDx'        =>  $dx->TipoDx,
-                'IdHisLab'      =>  $dx->IdHisLab,
-                'IdHisLab2'     =>  $dx->IdHisLab2,
-                'IdHisLab3'     =>  $dx->IdHisLab3,
-                'Codigo'        =>  $dx->Diagnostico->codigoCIEsinPto ,//$dx->Diagnostico->Codigo,
-                'TipoItem'      =>  $dx->TipoItem,
-                'CodigoLote'    =>  $dx->CodigoLote,
-            ];
-            $detalles->push($item);
-        }
-
-        foreach ($this->Procedimientos as $procedimiento) {
-
-             $item = (object) [
-                'Orden' => $procedimiento->Orden,
-                'Descripcion'   => $procedimiento->Producto->Nombre,
-                'TipoDx'        => $procedimiento->TipoDx,
-                'IdHisLab'      => $procedimiento->IdHisLab,
-                'IdHisLab2'     => $procedimiento->IdHisLab2,
-                'IdHisLab3'     => $procedimiento->IdHisLab3,
-                'Codigo'        => $procedimiento->Producto->Codigo,
-                'TipoItem'      => $procedimiento->TipoItem,
-                'CodigoLote'    => $procedimiento->CodigoLote,
-            ];
-            $detalles->push($item);
-        }
-
-        return $detalles->sortBy('Orden')->values();
-    }
 }
