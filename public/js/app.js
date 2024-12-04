@@ -137000,7 +137000,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _context4.next = 32;
                 break;
               }
-              _this5.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
+              _this5.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
               return _context4.abrupt("return");
             case 32:
               _this5.saving = true;
@@ -294012,72 +294012,48 @@ var render = function render() {
       },
       expression: "form.HoraApertura"
     }
-  })], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+  })], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_c("div", {
-    staticClass: "message-box elevation-5",
-    staticStyle: {
-      color: "white"
-    }
-  }, [_c("div", {
-    staticClass: "message-content elevation-5",
-    staticStyle: {
-      "text-align": "center",
-      background: "linear-gradient(to right, #FFD1DC, #FFF5F7)",
-      color: "#4B4B4B"
-    }
-  }, [_c("span", {
-    staticClass: "content-text"
-  }, [_vm._v("¿" + _vm._s(_vm.contenido))]), _vm._v(" "), _c("strong", {
-    staticClass: "patient-text"
-  }, [_vm._v(_vm._s(_vm.paciente))]), _vm._v("?\n                            ")])])])], 1), _vm._v(" "), _vm.action == "cerrarnota" ? _c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("div", {
-    staticClass: "message-box elevation-5",
-    staticStyle: {
-      width: "70%",
-      "max-width": "600px",
-      margin: "auto",
-      padding: "50px",
-      background: "linear-gradient(to right, #FFD1DC, #FFF5F7)"
-    }
-  }, [_c("div", {
-    staticClass: "message-content elevation-5",
-    staticStyle: {
-      "text-align": "center",
-      "margin-bottom": "10px",
-      width: "140%",
-      "max-width": "600px"
-    }
-  }, [_vm._v("\n                              Ingresar "), _c("strong", [_vm._v("LICENCIADA(O)")]), _vm._v(" que releva.\n                            ")]), _vm._v(" "), _c("v-col", {
-    staticClass: "text-center elevation-5",
-    attrs: {
-      cols: "12",
-      sm: "16"
-    }
-  }, [_vm.action == "cerrarnota" ? _c("v-autocomplete", {
+  }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
-      clearable: "",
-      items: _vm.meta.enfermeros,
-      label: "Licenciado(a)",
+      label: "Nivel de Riesgo",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdMedico"),
-      "error-messages": _vm.form.errors.get("IdMedico")
+      items: _vm.meta["tiposRiesgos"],
+      error: _vm.form.errors.has("IdTipoRiesgo"),
+      "error-messages": _vm.form.errors.get("IdTipoRiesgo"),
+      readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.IdMedico,
+      value: _vm.form.IdTipoRiesgo,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdMedico", $$v);
+        _vm.$set(_vm.form, "IdTipoRiesgo", $$v);
       },
-      expression: "form.IdMedico"
+      expression: "form.IdTipoRiesgo"
     }
-  }) : _vm._e()], 1)], 1)])], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("VueSwitch", {
+    attrs: {
+      label: "Es nota de enfermería final"
+    },
+    model: {
+      value: _vm.form.Apto,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Apto", $$v);
+      },
+      expression: "form.Apto"
+    }
+  })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     attrs: {
       color: "primary",
       loading: _vm.saving,

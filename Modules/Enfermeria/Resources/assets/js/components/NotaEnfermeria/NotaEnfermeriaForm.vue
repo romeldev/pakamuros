@@ -25,18 +25,16 @@
                         </v-text-field>
                     </v-col>
                     
-                    <v-row>
+                    <!-- <v-row>
                         <v-col cols="12">
                             <div class="message-box elevation-5" style=" color: white;">
                                 <div class="message-content elevation-5" style="text-align: center; background: linear-gradient(to right, #FFD1DC, #FFF5F7); color: #4B4B4B;">
-                                    <!-- {{ form.ApellidosNombres }}  -->
-                                    <!-- ¿{{ contenido }} <strong>{{ paciente }}?</strong> -->
                                     <span class="content-text">¿{{ contenido }}</span> <strong class="patient-text">{{ paciente }}</strong>?
                                 </div>
                             </div>
                         </v-col>
-                    </v-row>
-                    <v-row v-if="action == 'cerrarnota'" >
+                    </v-row> -->
+                    <!-- <v-row v-if="action == 'cerrarnota'" >
                         <v-col cols="12" >
                             <div  class="message-box elevation-5" style=" width: 70%; max-width: 600px; margin: auto; padding: 50px; background: linear-gradient(to right, #FFD1DC, #FFF5F7);">
                                 <div class="message-content elevation-5" style="text-align: center; margin-bottom: 10px;   width: 140%; max-width: 600px; ">
@@ -51,7 +49,28 @@
                                 </v-col>
                             </div>
                         </v-col>
-                    </v-row>
+                    </v-row> -->
+                    <v-card-text>
+                        <v-row dense>
+                          <v-col cols="12">
+                            <v-select
+                              dense
+                              outlined
+                              label="Nivel de Riesgo"
+                              hide-details="auto"
+                              :items="meta['tiposRiesgos']"
+                              v-model="form.IdTipoRiesgo"
+                              :error="form.errors.has('IdTipoRiesgo')"
+                              :error-messages="form.errors.get('IdTipoRiesgo')"
+                              :readonly="readonly"
+                            />
+                          </v-col>
+                          <v-col cols="12">
+                              <VueSwitch v-model="form.Apto" label="Es nota de enfermería final" />
+                          </v-col>
+                        </v-row>
+                      </v-card-text>
+
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -338,7 +357,7 @@ export default {
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
                     if (!this.form.IdMedico) {
-                        this.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
+                        this.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
                         return; // Detiene la ejecución si no se ha elegido IdMedico
                     }
                     this.saving = true;
