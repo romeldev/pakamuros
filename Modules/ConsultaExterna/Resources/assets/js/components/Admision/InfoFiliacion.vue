@@ -1,5 +1,7 @@
 <template>
     <v-card  :color="esDeNuestroEstab?'blue lighten-5': 'red lighten-5'" outlined>
+        {{ info.CodigoEstab +' '+ config.CodigoEstablecimiento}}
+
         <v-card-text v-if="info.IdSiaSis">
             <!--ID: {{ info.IdSiaSis }}<br> -->
             Codigo: {{ info.CodigoAsegurado }}<br>
@@ -32,6 +34,7 @@ export default {
 
         esDeNuestroEstab() {
             return this.info.CodigoEstab == this.config.CodigoEstablecimiento
+
         }
     },
 }
