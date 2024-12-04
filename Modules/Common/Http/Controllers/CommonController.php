@@ -417,7 +417,7 @@ class CommonController extends Controller
         $meta['TipoArea'] = TipoArea::where('Estado', true)->orderBy('Descripcion')->displaySelect();
         // Filtrar las áreas de acuerdo con el tipo seleccionado, si se pasa el tipo de área
         $tipoAreaSeleccionado = $this->form->IdTipoArea ?? null;  // Asumimos que el tipo de área viene de la solicitud
-        $meta['AreaTrabajo'] = Organigrama::displaySelect($tipoAreaSeleccionado);
+        $meta['AreaTrabajo'] = Organigrama::orderBy('Nombre')->displaySelect($tipoAreaSeleccionado);
 
         return response()->json($meta);
     }
@@ -426,7 +426,7 @@ class CommonController extends Controller
         $meta['TipoArea'] = TipoArea::where('Estado', true)->orderBy('Descripcion')->displaySelect();
         // Filtrar las áreas de acuerdo con el tipo seleccionado, si se pasa el tipo de área
         $tipoAreaSeleccionado = $this->form->IdTipoArea ?? null;  // Asumimos que el tipo de área viene de la solicitud
-        $meta['AreaTrabajo'] = Organigrama::displaySelect($tipoAreaSeleccionado);
+        $meta['AreaTrabajo'] = Organigrama::orderBy('Nombre')->displaySelect($tipoAreaSeleccionado);
 
         return response()->json($meta);
     }

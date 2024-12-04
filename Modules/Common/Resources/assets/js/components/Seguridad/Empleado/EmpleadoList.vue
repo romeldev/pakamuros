@@ -66,7 +66,7 @@
                     ></v-checkbox>
                 </v-col>
                 <v-col cols="12" md="3">
-                    <v-autocomplete label="Tipo de área"
+                    <v-autocomplete label="Nivel de área"
                         :items="meta.TipoArea"
                         v-model="form.IdTipoArea"
                         hide-details dense outlined

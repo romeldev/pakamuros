@@ -122,7 +122,7 @@
 
                     <v-col cols="12" sm="6">
                         <v-autocomplete dense outlined
-                            label="Tipo de Área" clearable
+                            label="Nivel de Área" clearable
                             :items="meta.TipoArea"
                             v-model="form.IdTipoArea"
                             hide-details="auto"
@@ -544,7 +544,7 @@ export default {
             try {
                 this.loadingMeta = true
                 const params = {
-                    service: 'getMetaEmpleadoAreaForm',
+                    service: 'getMetaEmpleadoForm',
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.meta = data
