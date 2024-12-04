@@ -86,6 +86,7 @@ export default {
     methods: {
 
        async open(){
+        this.message = {}
         this.dialog = true
        },
 

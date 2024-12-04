@@ -110,13 +110,14 @@
 
               </thead>
               <tbody>
-                <tr>
+                <tr :class="sinActividad.includes(item.IdAtencion) ? 'custom-row' : ''">
                     <td class="text-left pl-1 p-color">APELLIDOS Y NOMBRE : 
                       <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong> | 
                       <v-chip x-small color="teal" text-color="white">
                         {{ item.IdAtencion }}
                       </v-chip>  
                       {{ $moment(item.FechaIngreso).format('DD/MM/YYYY') }}
+                      <span v-if="sinActividad.includes(item.IdAtencion)" class="red--text">Atención sin actividades</span>
                     </td>
                     <td colspan="9" class="text-left"> (*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento/*, "YYYY-MM-DD"*/).format('DD/MM/YYYY') }} 
                       <v-btn small icon @click="updateAtencion(item.IdAtencion)">
@@ -137,14 +138,14 @@
                       -->
                       {{ det.Descripcion }}
                   </td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'D' ? 'X' : '' }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoDx == 'R' ? 'X' : ''}}</td>
+                  <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
+                  <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'D' ? 'X' : '' }}</td>
+                  <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'R' ? 'X' : ''}}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab1 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
-                  <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
-                  <td class="text-center" style="width: 60px;">
+                  <td :class="[!det.Codigo ? 'custom-row': '' , 'text-center']" style="width: 60px;">{{ det.Codigo }}</td>
+                  <td :class="[!det.TipoItem ? 'custom-row': '' , 'text-center']" style="width: 60px;">
                     <v-chip v-if="det.TipoItem" class="ma-2" x-small>{{ det.TipoItem }}</v-chip>
                     <v-chip v-else class="ma-2" color="red" text-color="white" x-small></v-chip>
                   </td>
@@ -165,7 +166,7 @@
                 </tr>
               </tbody> 
             </table>
-            <v-btn v-if="items.length>0 && getActividadesSinTipo.length == 0" color="primary" small rounded @click="confirmar()">
+            <v-btn v-if="items.length>0" color="primary" small rounded @click="confirmar()">
                 Registrar
             </v-btn>
           </v-col>
@@ -211,6 +212,7 @@ export default {
         FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
         FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
       }),
+      sinActividad: [],
 
       meta: {
         servicios: [],
@@ -235,11 +237,6 @@ export default {
 
   computed:{
 
-    getActividadesSinTipo(){
-      return  this.items.filter(item =>
-        item.Actividades.some(actividad => actividad.TipoItem === null)
-      );
-    }
   },
 
   methods: {
@@ -293,7 +290,15 @@ export default {
     },
 
     confirmar(){
-
+      const actividades = this.validarData()
+      this.sinActividad = actividades.filter(actividad => !actividad.Actividades || actividad.Actividades.length === 0 )
+                                      .map(item => item.IdAtencion)
+      console.log('sin::'+JSON.stringify(this.sinActividad))
+      
+      if(actividades.length > 0){
+        this.$toast("info", "Existen actividades sin información requerida")
+        return 
+      }
       const message = `¿Desea continuar?`
       this.$store.dispatch("SHOW_CONFIRM", {
           title: "",
@@ -325,6 +330,14 @@ export default {
         this.isSending = false
       }
 
+    },
+
+    validarData(){
+      return  this.items.filter(item =>
+        !item.Actividades ||
+        item.Actividades.length === 0 ||
+        item.Actividades.some(actividad => !actividad.TipoItem || !actividad.Codigo || !actividad.TipoDx)
+      );
     },
 
     autoSelectMedico() {
@@ -392,10 +405,8 @@ export default {
         const { data } = await this.form.get("/his/config",{ params });
         this.items = data.data
         if(data.data.length == 0) this.$toast('info', 'Sin Atenciones por Hisear')
-        console.log('data::')
-        
-        console.log('tipo::'+this.getActividadesSinTipo.length)
-         
+        //console.log('data::'+JSON.stringify(this.items))
+           
       }catch (error) {
         if (error.response && error.response.status != 422) {
           this.$toast("error", error.message);
@@ -428,8 +439,7 @@ export default {
 
 <style scoped>
 table, td.nb {
-    /*border: none !important;*/
-    border-color: #c5c5c3;
+  border-color: #c5c5c3;
 }
 .hover-row:hover {
   background-color: #f1f1f1;
@@ -446,5 +456,7 @@ table, td.nb {
 .p-color{
   background-color: #e5e5e5;
 }
-
+.custom-row {
+  border: 1px solid red;
+}
 </style>
