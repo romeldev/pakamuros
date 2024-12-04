@@ -136685,6 +136685,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loadingMeta: false,
       apiResource: '/enfermeria/notas-enfermeria',
       contenido: '',
+      IdResponsable: null,
       today: this.getTodayDate(),
       // current: this.getCurrentTime(), // Variable para almacenar la hora actual
       form: new Form({
@@ -136738,6 +136739,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     // Llama al método cuando el componente se monte
     var id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
     this.obtengonombrepaciente(id);
+    this.fetchResponsable();
   },
   methods: {
     clickCrud: function clickCrud() {
@@ -136772,6 +136774,36 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         ingreso: ingreso
       });
     },
+    fetchResponsable: function fetchResponsable() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var response, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _context.next = 3;
+              return fetch("/enfermeria/getMetaEnfermeroForm");
+            case 3:
+              response = _context.sent;
+              _context.next = 6;
+              return response.json();
+            case 6:
+              data = _context.sent;
+              _this2.IdResponsable = data.IdResponsable; // Ajusta según el formato de tu respuesta
+              _context.next = 13;
+              break;
+            case 10:
+              _context.prev = 10;
+              _context.t0 = _context["catch"](0);
+              console.error("Error al obtener el responsable:", _context.t0);
+            case 13:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 10]]);
+      }))();
+    },
     getTodayDate: function getTodayDate() {
       var today = new Date();
       var day = String(today.getDate()).padStart(2, '0');
@@ -136783,27 +136815,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     //     this.$refs.dataTable.getRecords();
     // },
     getData: function getData() {
-      var _this2 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _this2$Atencion$EmerH, params, _yield$_this2$form$ge, data;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var _this3$Atencion$EmerH, params, _yield$_this3$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              _context.prev = 0;
-              _this2.loading = true;
+              _context2.prev = 0;
+              _this3.loading = true;
               params = {
-                IdAtencion: _this2.IdAtencion,
-                IdEmerHosp: (_this2$Atencion$EmerH = _this2.Atencion.EmerHosp) === null || _this2$Atencion$EmerH === void 0 ? void 0 : _this2$Atencion$EmerH.Atencion.IdAtencion
+                IdAtencion: _this3.IdAtencion,
+                IdEmerHosp: (_this3$Atencion$EmerH = _this3.Atencion.EmerHosp) === null || _this3$Atencion$EmerH === void 0 ? void 0 : _this3$Atencion$EmerH.Atencion.IdAtencion
               };
-              _context.next = 5;
-              return _this2.form.get(_this2.apiResource, {
+              _context2.next = 5;
+              return _this3.form.get(_this3.apiResource, {
                 params: params
               });
             case 5:
-              _yield$_this2$form$ge = _context.sent;
-              data = _yield$_this2$form$ge.data;
-              _this2.items = data.data;
-              _this2.itemsLoaded = true;
+              _yield$_this3$form$ge = _context2.sent;
+              data = _yield$_this3$form$ge.data;
+              _this3.items = data.data;
+              _this3.itemsLoaded = true;
               // let countAbierto = 0;
               // let countCerrado = 0;
               // this.items.forEach(item => {
@@ -136815,22 +136847,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               // });
               // this.controlestadoabierto = countAbierto
               // this.controlestadocerrado = countCerrado
-              _context.next = 15;
+              _context2.next = 15;
               break;
             case 11:
-              _context.prev = 11;
-              _context.t0 = _context["catch"](0);
-              console.error(_context.t0.message);
-              _this2.$toast('error', _context.t0.message);
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
+              console.error(_context2.t0.message);
+              _this3.$toast('error', _context2.t0.message);
             case 15:
-              _context.prev = 15;
-              _this2.loading = false;
-              return _context.finish(15);
+              _context2.prev = 15;
+              _this3.loading = false;
+              return _context2.finish(15);
             case 18:
             case "end":
-              return _context.stop();
+              return _context2.stop();
           }
-        }, _callee, null, [[0, 11, 15, 18]]);
+        }, _callee2, null, [[0, 11, 15, 18]]);
       }))();
     },
     rangeStr: function rangeStr(vn) {
@@ -136855,65 +136887,65 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return "".concat(año, "-").concat(mes, "-").concat(dia);
     },
     open: function open(_ref) {
-      var _this3 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
         var _ref$action, action, _ref$item, item, _ref$index, index, _ref$mensaje, mensaje, horaActual;
-        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, _ref$mensaje = _ref.mensaje, mensaje = _ref$mensaje === void 0 ? null : _ref$mensaje;
               // console.log('Acciooooon:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
-              _this3.form.clear();
-              _this3.form.reset();
-              _this3.dialog = true;
-              _this3.action = action;
-              _this3.contenido = mensaje;
-              horaActual = _this3.obtenghoraactual(); // Obtiene la hora actual
+              _this4.form.clear();
+              _this4.form.reset();
+              _this4.dialog = true;
+              _this4.action = action;
+              _this4.contenido = mensaje;
+              horaActual = _this4.obtenghoraactual(); // Obtiene la hora actual
               if (action === 'create') {
-                _this3.form.HoraApertura = horaActual;
-                _this3.form.HoraCierre = horaActual;
+                _this4.form.HoraApertura = horaActual;
+                _this4.form.HoraCierre = horaActual;
               } else if (action === 'cerrarnota') {
-                _this3.form.HoraApertura = horaActual;
-                _this3.form.HoraCierre = horaActual;
+                _this4.form.HoraApertura = horaActual;
+                _this4.form.HoraCierre = horaActual;
               }
-              _context2.next = 10;
-              return _this3.getMeta();
+              _context3.next = 10;
+              return _this4.getMeta();
             case 10:
               if (action === 'create') {
-                _this3.idnota = item.IdNota;
-                _this3.form.IdAtencion = item.IdAtencion;
-                _this3.form.IdSignoVital = item.IdSignoVital;
-                _this3.FechaApertura = item.FechaApertura;
+                _this4.idnota = item.IdNota;
+                _this4.form.IdAtencion = item.IdAtencion;
+                _this4.form.IdSignoVital = item.IdSignoVital;
+                _this4.FechaApertura = item.FechaApertura;
                 // this.HoraApertura = item.HoraApertura
-                _this3.title = 'APERTURA - NOTA DE ENFERMERIA';
+                _this4.title = 'APERTURA - NOTA DE ENFERMERIA';
               } else if (action === 'cerrarnota') {
-                _this3.title = 'CIERRE - NOTA DE ENFERMERIA';
-                _this3.idnota = item.IdNota;
-                _this3.FechaApertura = item.FechaCierre;
+                _this4.title = 'CIERRE - NOTA DE ENFERMERIA';
+                _this4.idnota = item.IdNota;
+                _this4.FechaApertura = item.FechaCierre;
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
               } else {
                 //action eliminar
-                _this3.idnota = item.IdNota;
-                _this3.title = 'ELIMINAR - NOTA DE ENFERMERIA';
-                console.log("fecha", _this3.convertirFecha(item.FechaApertura));
-                _this3.form.FechaApertura = _this3.convertirFecha(item.FechaApertura);
+                _this4.idnota = item.IdNota;
+                _this4.title = 'ELIMINAR - NOTA DE ENFERMERIA';
+                console.log("fecha", _this4.convertirFecha(item.FechaApertura));
+                _this4.form.FechaApertura = _this4.convertirFecha(item.FechaApertura);
                 if (item) {
-                  _this3.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
+                  _this4.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
                 }
               }
             case 11:
             case "end":
-              return _context2.stop();
+              return _context3.stop();
           }
-        }, _callee2);
+        }, _callee3);
       }))();
     },
     obtengonombrepaciente: function obtengonombrepaciente(id) {
-      var _this4 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
-          while (1) switch (_context3.prev = _context3.next) {
+      var _this5 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
             case 0:
               axios.get("/enfermeria/get_nombre_paciente/".concat(id)).then(function (response) {
                 var rpta = response.data[0].paciente;
@@ -136921,16 +136953,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 var tercernombre = rpta.TercerNombre != null ? rpta.TercerNombre : '';
                 var nombrepaciente = rpta.ApellidoPaterno + ' ' + rpta.ApellidoMaterno + ' ' + rpta.PrimerNombre + ' ' + segundonombre + ' ' + tercernombre;
                 console.log('nombrepaciente===>', nombrepaciente); // Puedes imprimir la respuesta del servidor en la consola
-                _this4.paciente = nombrepaciente;
+                _this5.paciente = nombrepaciente;
               })["catch"](function (error) {
                 // Manejar errores en la solicitud
                 console.error('Error al eliminar detalle:', error);
               });
             case 1:
             case "end":
-              return _context3.stop();
+              return _context4.stop();
           }
-        }, _callee3);
+        }, _callee4);
       }))();
     },
     close: function close() {
@@ -136943,170 +136975,170 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.ingreso = {};
     },
     onSubmit: function onSubmit() {
-      var _this5 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var method, url, idAtencion, response, fechaFormulario, fechaUltima, fechaActual, _yield$_this5$form$su, data, _idAtencion, fechaAperturaResponse, fechaApertura, fechaCierre, _fechaActual, _response;
-        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        var method, url, idAtencion, response, fechaFormulario, fechaUltima, fechaActual, _yield$_this6$form$su, data, _idAtencion, fechaAperturaResponse, fechaApertura, fechaCierre, _fechaActual, _response;
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
             case 0:
-              _context4.prev = 0;
-              _this5.saving = true;
-              _this5.form.clear();
-              method = _this5.action == 'edit' ? 'PUT' : _this5.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this5.apiResource) : "".concat(_this5.apiResource, "/").concat(_this5.form.IdNota);
-              if (!(_this5.action == 'create')) {
-                _context4.next = 27;
+              _context5.prev = 0;
+              _this6.saving = true;
+              _this6.form.clear();
+              method = _this6.action == 'edit' ? 'PUT' : _this6.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this6.apiResource) : "".concat(_this6.apiResource, "/").concat(_this6.form.IdNota);
+              if (!(_this6.action == 'create')) {
+                _context5.next = 27;
                 break;
               }
-              idAtencion = _this5.form.IdAtencion; // Asegúrate de tener el IdAtencion en tu formulario
-              _context4.next = 9;
+              idAtencion = _this6.form.IdAtencion; // Asegúrate de tener el IdAtencion en tu formulario
+              _context5.next = 9;
               return axios.get("/enfermeria/obtenerultimafecha_apertura/".concat(idAtencion));
             case 9:
-              response = _context4.sent;
-              fechaFormulario = moment__WEBPACK_IMPORTED_MODULE_1___default()(_this5.form.FechaApertura + ' ' + _this5.form.HoraApertura);
+              response = _context5.sent;
+              fechaFormulario = moment__WEBPACK_IMPORTED_MODULE_1___default()(_this6.form.FechaApertura + ' ' + _this6.form.HoraApertura);
               fechaUltima = response.data.FechaCierre ? moment__WEBPACK_IMPORTED_MODULE_1___default()(response.data.FechaCierre) : null;
               fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()(); // Captura la fecha y hora actual del sistema
               if (!((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual))) {
-                _context4.next = 23;
+                _context5.next = 23;
                 break;
               }
-              _context4.next = 16;
-              return _this5.form.submit(method, url);
+              _context5.next = 16;
+              return _this6.form.submit(method, url);
             case 16:
-              _yield$_this5$form$su = _context4.sent;
-              data = _yield$_this5$form$su.data;
-              _this5.$toast('success', 'Nota del paciente registrada!');
-              _this5.$emit('submited', {
-                action: _this5.action,
+              _yield$_this6$form$su = _context5.sent;
+              data = _yield$_this6$form$su.data;
+              _this6.$toast('success', 'Nota del paciente registrada!');
+              _this6.$emit('submited', {
+                action: _this6.action,
                 item: data.data,
-                index: _this5.index
+                index: _this6.index
               });
-              _this5.close(); // Cierra el modal o componente
-              _context4.next = 25;
+              _this6.close(); // Cierra el modal o componente
+              _context5.next = 25;
               break;
             case 23:
-              _this5.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');
-              return _context4.abrupt("return");
+              _this6.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');
+              return _context5.abrupt("return");
             case 25:
-              _context4.next = 80;
+              _context5.next = 80;
               break;
             case 27:
-              if (!(_this5.action == 'cerrarnota')) {
-                _context4.next = 67;
+              if (!(_this6.action == 'cerrarnota')) {
+                _context5.next = 67;
                 break;
               }
-              console.log('-===->', _this5.form);
-              if (_this5.form.IdMedico) {
-                _context4.next = 32;
+              console.log('-===->', _this6.form);
+              if (_this6.form.IdMedico) {
+                _context5.next = 32;
                 break;
               }
-              _this5.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
-              return _context4.abrupt("return");
+              _this6.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
+              return _context5.abrupt("return");
             case 32:
-              _this5.saving = true;
-              _context4.prev = 33;
-              _idAtencion = _this5.form.IdNota; // Asegúrate de tener el IdAtencion en tu formulario
-              _context4.next = 37;
-              return axios.get("/enfermeria/fechaapertura/".concat(_this5.idnota));
+              _this6.saving = true;
+              _context5.prev = 33;
+              _idAtencion = _this6.form.IdNota; // Asegúrate de tener el IdAtencion en tu formulario
+              _context5.next = 37;
+              return axios.get("/enfermeria/fechaapertura/".concat(_this6.idnota));
             case 37:
-              fechaAperturaResponse = _context4.sent;
+              fechaAperturaResponse = _context5.sent;
               fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaAperturaResponse.data.FechaApertura) : null;
               console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               if (fechaApertura) {
-                _context4.next = 43;
+                _context5.next = 43;
                 break;
               }
-              _this5.$toast('error', 'No se pudo obtener la fecha de apertura.');
-              return _context4.abrupt("return");
+              _this6.$toast('error', 'No se pudo obtener la fecha de apertura.');
+              return _context5.abrupt("return");
             case 43:
-              fechaCierre = moment__WEBPACK_IMPORTED_MODULE_1___default()("".concat(_this5.form.FechaApertura, " ").concat(_this5.form.HoraApertura), "YYYY-MM-DD HH:mm");
+              fechaCierre = moment__WEBPACK_IMPORTED_MODULE_1___default()("".concat(_this6.form.FechaApertura, " ").concat(_this6.form.HoraApertura), "YYYY-MM-DD HH:mm");
               _fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()();
               if (fechaCierre.isAfter(fechaApertura)) {
-                _context4.next = 48;
+                _context5.next = 48;
                 break;
               }
-              _this5.$toast('error', 'La fecha de cierre debe ser posterior a la fecha de apertura.');
-              return _context4.abrupt("return");
+              _this6.$toast('error', 'La fecha de cierre debe ser posterior a la fecha de apertura.');
+              return _context5.abrupt("return");
             case 48:
               if (!fechaCierre.isAfter(_fechaActual)) {
-                _context4.next = 51;
+                _context5.next = 51;
                 break;
               }
-              _this5.$toast('error', 'La fecha de cierre no puede ser posterior a la fecha y hora actuales.');
-              return _context4.abrupt("return");
+              _this6.$toast('error', 'La fecha de cierre no puede ser posterior a la fecha y hora actuales.');
+              return _context5.abrupt("return");
             case 51:
-              _context4.next = 53;
+              _context5.next = 53;
               return axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
-                idnota: _this5.idnota,
-                FechaApertura: _this5.form.FechaApertura,
-                HoraApertura: _this5.form.HoraApertura,
-                IdMedico: _this5.form.IdMedico
+                idnota: _this6.idnota,
+                FechaApertura: _this6.form.FechaApertura,
+                HoraApertura: _this6.form.HoraApertura,
+                IdMedico: _this6.form.IdMedico
               });
             case 53:
-              _response = _context4.sent;
-              _this5.$toast('success', _response.data.message);
-              _this5.$emit('submited', {
-                action: _this5.action,
+              _response = _context5.sent;
+              _this6.$toast('success', _response.data.message);
+              _this6.$emit('submited', {
+                action: _this6.action,
                 item: _response.data,
-                index: _this5.index
+                index: _this6.index
               });
-              _this5.close();
-              _context4.next = 62;
+              _this6.close();
+              _context5.next = 62;
               break;
             case 59:
-              _context4.prev = 59;
-              _context4.t0 = _context4["catch"](33);
-              _this5.$toast('error', _context4.t0.message);
+              _context5.prev = 59;
+              _context5.t0 = _context5["catch"](33);
+              _this6.$toast('error', _context5.t0.message);
             case 62:
-              _context4.prev = 62;
-              _this5.saving = false;
-              return _context4.finish(62);
+              _context5.prev = 62;
+              _this6.saving = false;
+              return _context5.finish(62);
             case 65:
-              _context4.next = 80;
+              _context5.next = 80;
               break;
             case 67:
-              if (!(_this5.action == 'delete')) {
-                _context4.next = 80;
+              if (!(_this6.action == 'delete')) {
+                _context5.next = 80;
                 break;
               }
-              _context4.prev = 68;
-              _context4.next = 71;
-              return axios.get("/enfermeria/notas-enfermeria/eliminar-nota/".concat(_this5.idnota)).then(function (response) {
-                _this5.$toast('success', response.data.message);
-                _this5.$emit('submited', {
-                  action: _this5.action,
+              _context5.prev = 68;
+              _context5.next = 71;
+              return axios.get("/enfermeria/notas-enfermeria/eliminar-nota/".concat(_this6.idnota)).then(function (response) {
+                _this6.$toast('success', response.data.message);
+                _this6.$emit('submited', {
+                  action: _this6.action,
                   item: response.data,
-                  index: _this5.index
+                  index: _this6.index
                 });
               });
             case 71:
-              _this5.close();
-              _context4.next = 77;
+              _this6.close();
+              _context5.next = 77;
               break;
             case 74:
-              _context4.prev = 74;
-              _context4.t1 = _context4["catch"](68);
-              _this5.$toast('error', _context4.t1.message);
+              _context5.prev = 74;
+              _context5.t1 = _context5["catch"](68);
+              _this6.$toast('error', _context5.t1.message);
             case 77:
-              _context4.prev = 77;
-              _this5.saving = false;
-              return _context4.finish(77);
+              _context5.prev = 77;
+              _this6.saving = false;
+              return _context5.finish(77);
             case 80:
-              _context4.next = 85;
+              _context5.next = 85;
               break;
             case 82:
-              _context4.prev = 82;
-              _context4.t2 = _context4["catch"](0);
-              _this5.$toast('error', _context4.t2.message);
+              _context5.prev = 82;
+              _context5.t2 = _context5["catch"](0);
+              _this6.$toast('error', _context5.t2.message);
             case 85:
-              _context4.prev = 85;
-              _this5.saving = false;
-              return _context4.finish(85);
+              _context5.prev = 85;
+              _this6.saving = false;
+              return _context5.finish(85);
             case 88:
             case "end":
-              return _context4.stop();
+              return _context5.stop();
           }
-        }, _callee4, null, [[0, 82, 85, 88], [33, 59, 62, 65], [68, 74, 77, 80]]);
+        }, _callee5, null, [[0, 82, 85, 88], [33, 59, 62, 65], [68, 74, 77, 80]]);
       }))();
     },
     validofechaApertura: function validofechaApertura() {
@@ -137172,75 +137204,75 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       ;
     },
     getMeta: function getMeta() {
-      var _this6 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
-        var params, _yield$_this6$form$ge, data;
-        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
-          while (1) switch (_context5.prev = _context5.next) {
-            case 0:
-              _context5.prev = 0;
-              _this6.loadingMeta = true;
-              params = {
-                service: 'getMetaEnfermeroForm'
-              };
-              _context5.next = 5;
-              return _this6.form.get('/common', {
-                params: params
-              });
-            case 5:
-              _yield$_this6$form$ge = _context5.sent;
-              data = _yield$_this6$form$ge.data;
-              if (data.enfermeros) {
-                _this6.meta.enfermeros = data.enfermeros;
-                // this.loadedMeta = true;
-              } else {
-                console.error('Error fetching enfermeros:', data);
-                _this6.$toast('error', 'Error al obtener los meta datos');
-              }
-              // this.loadedMeta = true;
-              _context5.next = 14;
-              break;
-            case 10:
-              _context5.prev = 10;
-              _context5.t0 = _context5["catch"](0);
-              console.error(_context5.t0.message);
-              _this6.$toast('error', 'Error al obtener los meta datos');
-            case 14:
-              _context5.prev = 14;
-              _this6.loadingMeta = false;
-              return _context5.finish(14);
-            case 17:
-            case "end":
-              return _context5.stop();
-          }
-        }, _callee5, null, [[0, 10, 14, 17]]);
-      }))();
-    },
-    fnenegermeros: function fnenegermeros() {
       var _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
-        var medicoId, params, _yield$_this7$form$ge, data;
+        var params, _yield$_this7$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee6$(_context6) {
           while (1) switch (_context6.prev = _context6.next) {
             case 0:
-              medicoId = _this7.form.IdMedico;
+              _context6.prev = 0;
+              _this7.loadingMeta = true;
+              params = {
+                service: 'getMetaEnfermeroForm'
+              };
+              _context6.next = 5;
+              return _this7.form.get('/common', {
+                params: params
+              });
+            case 5:
+              _yield$_this7$form$ge = _context6.sent;
+              data = _yield$_this7$form$ge.data;
+              if (data.enfermeros) {
+                _this7.meta.enfermeros = data.enfermeros;
+                // this.loadedMeta = true;
+              } else {
+                console.error('Error fetching enfermeros:', data);
+                _this7.$toast('error', 'Error al obtener los meta datos');
+              }
+              // this.loadedMeta = true;
+              _context6.next = 14;
+              break;
+            case 10:
+              _context6.prev = 10;
+              _context6.t0 = _context6["catch"](0);
+              console.error(_context6.t0.message);
+              _this7.$toast('error', 'Error al obtener los meta datos');
+            case 14:
+              _context6.prev = 14;
+              _this7.loadingMeta = false;
+              return _context6.finish(14);
+            case 17:
+            case "end":
+              return _context6.stop();
+          }
+        }, _callee6, null, [[0, 10, 14, 17]]);
+      }))();
+    },
+    fnenegermeros: function fnenegermeros() {
+      var _this8 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
+        var medicoId, params, _yield$_this8$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee7$(_context7) {
+          while (1) switch (_context7.prev = _context7.next) {
+            case 0:
+              medicoId = _this8.form.IdMedico;
               params = {
                 service: "getMetaEnfermeroForm",
                 medicoId: medicoId
               };
-              _context6.next = 4;
-              return _this7.form.get("/enfermeria/getMetaEnfermeroForm", {
+              _context7.next = 4;
+              return _this8.form.get("/enfermeria/getMetaEnfermeroForm", {
                 params: params
               });
             case 4:
-              _yield$_this7$form$ge = _context6.sent;
-              data = _yield$_this7$form$ge.data;
-              _this7.meta.enfermeros = data;
+              _yield$_this8$form$ge = _context7.sent;
+              data = _yield$_this8$form$ge.data;
+              _this8.meta.enfermeros = data;
             case 7:
             case "end":
-              return _context6.stop();
+              return _context7.stop();
           }
-        }, _callee6);
+        }, _callee7);
       }))();
     }
   }
@@ -294012,7 +294044,7 @@ var render = function render() {
       },
       expression: "form.HoraApertura"
     }
-  })], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+  })], 1), _vm._v(" "), _c("v-card-text", [_vm.action == "cerrarnota" ? _c("v-row", {
     attrs: {
       dense: ""
     }
@@ -294020,40 +294052,37 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
+  }, [_c("strong", [_vm._v("Paciente:")]), _vm._v(" "), _c("span", {
+    staticClass: "patient-text"
+  }, [_vm._v(_vm._s(_vm.paciente))])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("strong", [_vm._v("Enfermero(a) de turno:")]), _vm._v(" "), _c("span", {
+    staticClass: "patient-text"
+  }, [_vm._v("\n                                " + _vm._s(_vm.IdResponsable) + "\n                              ")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
   }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
-      label: "Nivel de Riesgo",
+      label: "Enfermero(a) de turno",
       "hide-details": "auto",
-      items: _vm.meta["tiposRiesgos"],
-      error: _vm.form.errors.has("IdTipoRiesgo"),
-      "error-messages": _vm.form.errors.get("IdTipoRiesgo"),
+      items: _vm.meta.enfermeros,
+      error: _vm.form.errors.has("IdMedico"),
+      "error-messages": _vm.form.errors.get("IdMedico"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.IdTipoRiesgo,
+      value: _vm.form.IdMedico,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdTipoRiesgo", $$v);
+        _vm.$set(_vm.form, "IdMedico", $$v);
       },
-      expression: "form.IdTipoRiesgo"
+      expression: "form.IdMedico"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("VueSwitch", {
-    attrs: {
-      label: "Es nota de enfermería final"
-    },
-    model: {
-      value: _vm.form.Apto,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Apto", $$v);
-      },
-      expression: "form.Apto"
-    }
-  })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+  })], 1)], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     attrs: {
       color: "primary",
       loading: _vm.saving,

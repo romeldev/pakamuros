@@ -51,26 +51,36 @@
                         </v-col>
                     </v-row> -->
                     <v-card-text>
-                        <v-row dense>
+                        <v-row dense v-if="action == 'cerrarnota'" >
+                            <v-col cols="12">
+                                        <strong >Paciente:</strong>
+                                        <span class="patient-text">{{ paciente }}</span>
+                            </v-col>
+                            <v-col cols="12">
+                                <strong >Enfermero(a) de turno:</strong>
+                                <span class="patient-text" >
+                                    {{ IdResponsable }}
+                                  </span>
+                            </v-col>
+                          
                           <v-col cols="12">
                             <v-select
                               dense
                               outlined
-                              label="Nivel de Riesgo"
+                              label="Enfermero(a) de turno"
                               hide-details="auto"
-                              :items="meta['tiposRiesgos']"
-                              v-model="form.IdTipoRiesgo"
-                              :error="form.errors.has('IdTipoRiesgo')"
-                              :error-messages="form.errors.get('IdTipoRiesgo')"
+                              :items="meta.enfermeros"
+                              v-model="form.IdMedico"
+                              :error="form.errors.has('IdMedico')"
+                              :error-messages="form.errors.get('IdMedico')"
                               :readonly="readonly"
                             />
                           </v-col>
-                          <v-col cols="12">
+                          <!-- <v-col cols="12">
                               <VueSwitch v-model="form.Apto" label="Es nota de enfermería final" />
-                          </v-col>
+                          </v-col> -->
                         </v-row>
                       </v-card-text>
-
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -111,6 +121,7 @@ export default {
             loadingMeta:false,
             apiResource: '/enfermeria/notas-enfermeria',
             contenido: '',
+            IdResponsable: null,
             today: this.getTodayDate(),
 
             // current: this.getCurrentTime(), // Variable para almacenar la hora actual
@@ -127,6 +138,7 @@ export default {
             }),
             meta: {
                 enfermeros: [],
+                
             },
             index: null,
             action: null,
@@ -166,6 +178,7 @@ export default {
         // Llama al método cuando el componente se monte
         const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
         this.obtengonombrepaciente(id);
+        this.fetchResponsable();
     },
     methods: {
         clickCrud(action='create', item=null, index=null){
@@ -186,6 +199,16 @@ export default {
 
             this.$emit('click:crud', {action, item, index, ingreso})
         },
+        async fetchResponsable() {
+      try {
+        // Reemplaza esta URL con la ruta de tu API
+        const response = await fetch("/enfermeria/getMetaEnfermeroForm");
+        const data = await response.json();
+        this.IdResponsable = data.IdResponsable; // Ajusta según el formato de tu respuesta
+      } catch (error) {
+        console.error("Error al obtener el responsable:", error);
+      }
+    },
      
   
         getTodayDate() {
