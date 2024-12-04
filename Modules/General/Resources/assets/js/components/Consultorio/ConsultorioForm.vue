@@ -140,10 +140,10 @@
                                                 <v-checkbox dense outlined
                                                     class="custom-checkbox"
                                                     label="Ruptura de adscripción"
-                                                    v-model="form.GeneraFuaEnBuzon"
+                                                    v-model="form.RupturaAdscripcion"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('GeneraFuaEnBuzon')"
-                                                    :error-messages="form.errors.get('GeneraFuaEnBuzon')"
+                                                    :error="form.errors.has('RupturaAdscripcion')"
+                                                    :error-messages="form.errors.get('RupturaAdscripcion')"
                                                 ></v-checkbox>
                                             </v-col>
                                         </v-row>
@@ -475,6 +475,7 @@ export default {
                 Color:null,
                 RegistraCondicionMaterna: null,
                 UsaModuloOdontologico: null,
+                RupturaAdscripcion: null,
 
                 SincronizaLab:null,
 

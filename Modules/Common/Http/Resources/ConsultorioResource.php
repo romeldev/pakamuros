@@ -41,6 +41,7 @@ class ConsultorioResource extends JsonResource
             'EsTriajeEmer' => $this->EsTriajeEmer,
             'EsTopicoEmer' => $this->EsTopicoEmer,
             'EsObservacionEmer' => $this->EsObservacionEmer,
+            'RupturaAdscripcion'=> $this->RupturaAdscripcion,
 
             'CodigoRenaes' => $this->CodigoRenaes,
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,

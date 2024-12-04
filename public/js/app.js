@@ -162945,6 +162945,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Color: null,
         RegistraCondicionMaterna: null,
         UsaModuloOdontologico: null,
+        RupturaAdscripcion: null,
         SincronizaLab: null,
         ServiciosSis: [],
         GeneraFuaEnBuzon: false,
@@ -324663,15 +324664,15 @@ var render = function render() {
       outlined: "",
       label: "Ruptura de adscripción",
       "hide-details": "auto",
-      error: _vm.form.errors.has("GeneraFuaEnBuzon"),
-      "error-messages": _vm.form.errors.get("GeneraFuaEnBuzon")
+      error: _vm.form.errors.has("RupturaAdscripcion"),
+      "error-messages": _vm.form.errors.get("RupturaAdscripcion")
     },
     model: {
-      value: _vm.form.GeneraFuaEnBuzon,
+      value: _vm.form.RupturaAdscripcion,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "GeneraFuaEnBuzon", $$v);
+        _vm.$set(_vm.form, "RupturaAdscripcion", $$v);
       },
-      expression: "form.GeneraFuaEnBuzon"
+      expression: "form.RupturaAdscripcion"
     }
   })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
