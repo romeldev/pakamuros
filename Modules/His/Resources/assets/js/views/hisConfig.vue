@@ -292,9 +292,7 @@ export default {
     confirmar(){
       const actividades = this.validarData()
       this.sinActividad = actividades.filter(actividad => !actividad.Actividades || actividad.Actividades.length === 0 )
-                                      .map(item => item.IdAtencion)
-      console.log('sin::'+JSON.stringify(this.sinActividad))
-      
+                                      .map(item => item.IdAtencion)      
       if(actividades.length > 0){
         this.$toast("info", "Existen actividades sin información requerida")
         return 
@@ -405,7 +403,6 @@ export default {
         const { data } = await this.form.get("/his/config",{ params });
         this.items = data.data
         if(data.data.length == 0) this.$toast('info', 'Sin Atenciones por Hisear')
-        //console.log('data::'+JSON.stringify(this.items))
            
       }catch (error) {
         if (error.response && error.response.status != 422) {
