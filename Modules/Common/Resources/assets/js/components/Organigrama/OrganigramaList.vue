@@ -102,7 +102,7 @@ export default {
                 { text: 'ID', value: 'IdNodo', width: 80, align: 'center' },
                 { text: 'Nombre', value: 'Nombre' },
                 { text: 'Nivel de Área', value: 'TipoArea', align: 'center' },
-                { text: 'Área', value: 'AreaPadre', align: 'center' },
+                { text: 'Área Superior', value: 'AreaPadre', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
             form: new Form({

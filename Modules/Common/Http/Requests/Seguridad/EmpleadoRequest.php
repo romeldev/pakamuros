@@ -40,7 +40,7 @@ class EmpleadoRequest extends FormRequest
             'Usuario' => "required",
             'IdProfesion' => "nullable|integer",
             'IdTipoSexo' => 'nullable|integer',
-            'IdAreaTrabajo' => 'required|integer'
+            'IdAreaTrabajo' => 'nullable|integer'
         ];
 
         if($this->EsMedico) {
