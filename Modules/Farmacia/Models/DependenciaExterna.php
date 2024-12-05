@@ -15,6 +15,7 @@ class DependenciaExterna  extends Almacen
     public function saveData($request)
     {
         $request->IdTipoLocales = 'X';
+        $request->EsFarmacia = 0;
         parent::saveData($request);
         return $this;
     }
