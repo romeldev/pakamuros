@@ -127,33 +127,43 @@ class AdmisionRequest extends FormRequest
             }
         }
 
-        if($this->IdTipoFinanciamiento==TipoFinanciamiento::SIS && $this['Filiacion.FechaCaducidad']) {
-            $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:FechaIngreso';
-        }
-
         $servicio = Servicio::find($this->IdServicioIngreso);
-        if($servicio->GeneraOrden){
-            
-            $rules['IdRecetaV'] = 'required';
-            if ($this->OrdenExterna == '1') {
 
-                $rules['IdRecetaV'] = 'nullable';
-                $rules = array_merge($rules,[
-                    'Diagnosticos' => 'required|array',
-                    'Diagnosticos.*.IdDiagnostico' => 'required',
-                    'Diagnosticos.*.IdSubClasificacionDx' => 'required',
-    
-                    'Procedimientos' => 'required|array',
-                    'Procedimientos.*.IdProducto' => 'required',
-                    'Procedimientos.*.IdDiagnostico' => 'required',
-                    'Procedimientos.*.Cantidad' => 'required',
-                ]);
+        if ($servicio) {
+            // Verificar el valor de RupturaAdscripcion
+            if ($servicio->RupturaAdscripcion == Servicio::RUPTURA_ACTIVA) {
+                // Reglas cuando la ruptura es activa
+                $rules['IdEstablecimientoOrigen'] = 'required';
+                $rules['NroReferenciaOrigen'] = 'required';
+            } elseif ($servicio->RupturaAdscripcion == Servicio::RUPTURA_INACTIVA) {
+                // Reglas cuando la ruptura es inactiva
+                unset($rules['IdEstablecimientoOrigen']);
+                unset($rules['NroReferenciaOrigen']);
             }
-        }
-        if($servicio->SincronizaLab == 1){
-
-            $rules['IdEmpleadoPrueba'] = 'required';
-            $rules['EsPrograma'] = 'required';
+        
+            // Verificar el valor de SincronizaLab
+            if ($servicio->SincronizaLab == 1) {
+                $rules['IdEmpleadoPrueba'] = 'required';
+                $rules['EsPrograma'] = 'required';
+            }
+        
+            // Verificar el campo GeneraOrden
+            if ($servicio->GeneraOrden) {
+                $rules['IdRecetaV'] = 'required';
+        
+                if ($this->OrdenExterna == '1') {
+                    $rules['IdRecetaV'] = 'nullable';
+                    $rules = array_merge($rules, [
+                        'Diagnosticos' => 'required|array',
+                        'Diagnosticos.*.IdDiagnostico' => 'required',
+                        'Diagnosticos.*.IdSubClasificacionDx' => 'required',
+                        'Procedimientos' => 'required|array',
+                        'Procedimientos.*.IdProducto' => 'required',
+                        'Procedimientos.*.IdDiagnostico' => 'required',
+                        'Procedimientos.*.Cantidad' => 'required',
+                    ]);
+                }
+            }
         }
 
         return $rules;
