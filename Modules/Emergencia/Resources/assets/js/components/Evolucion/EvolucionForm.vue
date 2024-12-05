@@ -38,7 +38,7 @@
         </v-row>
 
         <!-- Subjetivo -->
-        <v-row class="m-2" v-if="esEvolucionCero==false || esHospi">
+        <v-row class="m-2" v-if="esEvolucionCero==false || evolucion.IdTipoServicio == 3">
             <v-col cols="12">
                 <v-textarea dense rows="2" outlined
                     v-model="form.Subjetivo"
@@ -50,7 +50,7 @@
         </v-row>
 
         <!-- ANAMNESIS -->
-        <div v-if="esEvolucionCero && !esHospi">
+        <div v-if="esEvolucionCero && evolucion.IdTipoServicio != 3">
             <v-divider class="my-0"></v-divider>
             <v-card-subtitle>
                 <v-icon left>mdi-clipboard-edit-outline</v-icon>
@@ -182,7 +182,7 @@
                     ></v-radio>
                 </v-radio-group>
             </v-col>
-            <v-col cols="12" v-if="evolucion.SeHospitaliza == 'SI'" class="pt-0">
+            <v-col cols="12" v-if="(evolucion.SeHospitaliza == 'SI'  && evolucion.IdAtencion == this.estanciaActual.IdAtencion)" class="pt-0">
                 <v-alert dense
                     outlined
                     type="info"
@@ -198,7 +198,7 @@
 
         <v-card-actions class="mx-3" v-if="form.IdEvolucion">
             <v-btn
-                v-if="(form.IdEvolucion != evolucionCero.IdEvolucion || esHospi) && evolucion.SeHospitaliza=='NO'"
+                v-if="(form.IdEvolucion != evolucionCeroAtencion.IdEvolucion || evolucion.IdTipoServicio == 3) && (evolucion.SeHospitaliza=='NO' || evolucion.IdAtencion != estanciaActual.IdAtencion)"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
                 class="info"
@@ -228,7 +228,7 @@
             </v-btn>
 
             <v-btn
-                v-if="form.IdEvolucion == evolucionCero.IdEvolucion && !esHospi && evolucionCero.SeHospitaliza=='NO'"
+                v-if="form.IdEvolucion == evolucionCeroAtencion.IdEvolucion && evolucion.IdTipoServicio != 3 && evolucionCeroAtencion.SeHospitaliza=='NO'"
                 @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
@@ -268,7 +268,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     props: {
         evolucionCero: { type: Object, default: () => {} },
-        esEvolucionCero: { type: Boolean, default: false },
+        //esEvolucionCero: { type: Boolean, default: false },
         esEvolucionActual: { type: Boolean, default: false },
         readMode: { type: Boolean, default: false },
         evoluciones: { type: Array, default: () => [] },
@@ -342,6 +342,14 @@ export default {
         message(){ //add
             return `La Hoja de ${this.esEvolucionCero ? (this.esHospi ? 'Evolución' :'Historia Clínica ') : 'Evolución '} se imprimirá en la opción Egreso`
         },
+
+        evolucionCeroAtencion() {
+            return this.$store.getters['emergencia/atencion/GET_EVOLUCION_CERO_ATENCION'](this.form.IdAtencion);
+        },
+
+        esEvolucionCero(){
+            return this.evolucion.IdEvolucion == this.evolucionCeroAtencion.IdEvolucion
+        }
 
     },
 
