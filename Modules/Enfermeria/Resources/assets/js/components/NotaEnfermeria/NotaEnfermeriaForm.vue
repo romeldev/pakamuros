@@ -25,18 +25,16 @@
                         </v-text-field>
                     </v-col>
                     
-                    <v-row>
+                    <!-- <v-row>
                         <v-col cols="12">
                             <div class="message-box elevation-5" style=" color: white;">
                                 <div class="message-content elevation-5" style="text-align: center; background: linear-gradient(to right, #FFD1DC, #FFF5F7); color: #4B4B4B;">
-                                    <!-- {{ form.ApellidosNombres }}  -->
-                                    <!-- ¿{{ contenido }} <strong>{{ paciente }}?</strong> -->
                                     <span class="content-text">¿{{ contenido }}</span> <strong class="patient-text">{{ paciente }}</strong>?
                                 </div>
                             </div>
                         </v-col>
-                    </v-row>
-                    <v-row v-if="action == 'cerrarnota'" >
+                    </v-row> -->
+                    <!-- <v-row v-if="action == 'cerrarnota'" >
                         <v-col cols="12" >
                             <div  class="message-box elevation-5" style=" width: 70%; max-width: 600px; margin: auto; padding: 50px; background: linear-gradient(to right, #FFD1DC, #FFF5F7);">
                                 <div class="message-content elevation-5" style="text-align: center; margin-bottom: 10px;   width: 140%; max-width: 600px; ">
@@ -51,7 +49,38 @@
                                 </v-col>
                             </div>
                         </v-col>
-                    </v-row>
+                    </v-row> -->
+                    <v-card-text>
+                        <v-row dense v-if="action == 'cerrarnota'" >
+                            <v-col cols="12">
+                                        <strong >Paciente:</strong>
+                                        <span class="patient-text">{{ paciente }}</span>
+                            </v-col>
+                            <v-col cols="12">
+                                <strong >Enfermero(a) de turno:</strong>
+                                <span class="patient-text" >
+                                    {{ this.form.IdResponsable }}
+                                  </span>
+                            </v-col>
+                          
+                          <v-col cols="12">
+                            <v-select
+                              dense
+                              outlined
+                              label="Enfermero(a) de turno"
+                              hide-details="auto"
+                              :items="meta.enfermeros"
+                              v-model="form.IdMedico"
+                              :error="form.errors.has('IdMedico')"
+                              :error-messages="form.errors.get('IdMedico')"
+                              :readonly="readonly"
+                            />
+                          </v-col>
+                          <!-- <v-col cols="12">
+                              <VueSwitch v-model="form.Apto" label="Es nota de enfermería final" />
+                          </v-col> -->
+                        </v-row>
+                      </v-card-text>
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -108,6 +137,7 @@ export default {
             }),
             meta: {
                 enfermeros: [],
+                
             },
             index: null,
             action: null,
@@ -147,6 +177,7 @@ export default {
         // Llama al método cuando el componente se monte
         const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
         this.obtengonombrepaciente(id);
+ 
     },
     methods: {
         clickCrud(action='create', item=null, index=null){
@@ -167,6 +198,7 @@ export default {
 
             this.$emit('click:crud', {action, item, index, ingreso})
         },
+  
      
   
         getTodayDate() {
@@ -254,6 +286,7 @@ export default {
             else if (action === 'cerrarnota') {     
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
+                this.form.IdResponsable = item.IdResponsable;
         
             }
             await this.getMeta()
@@ -270,6 +303,8 @@ export default {
                 this.title = 'CIERRE - NOTA DE ENFERMERIA'
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
+                this.IdResponsable = item.IdResponsable
+                console.log('item---->',item)
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
@@ -338,7 +373,7 @@ export default {
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
                     if (!this.form.IdMedico) {
-                        this.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
+                        this.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
                         return; // Detiene la ejecución si no se ha elegido IdMedico
                     }
                     this.saving = true;

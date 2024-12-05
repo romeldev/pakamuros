@@ -771,7 +771,7 @@ export default {
 
         async cerrarnotaenfermeria() {
             console.log('Holacerrar')
-            console.log('DescripcionEvol:', this.form.DatosSubjetivos);
+            console.log('DescripcionEvol:', this.form);
             if (!this.form.DatosSubjetivos) {
                 this.$toast('error', 'Registrar Datos Subjetivos');
                 return; // Detiene la ejecución si no se ha ingresado DescripcionEvol
@@ -1149,6 +1149,25 @@ export default {
             let fecha = this.form.FechaRegistroInter;
             let hora = this.form.horaintervencion;
             let idnota = this.form.IdNota;
+
+
+
+
+            // Primero, validamos la fecha
+            const fechaValidada = await validofechaInter();
+            if (!fechaValidada) {
+                return; // Si la fecha no es válida, detenemos la ejecución
+            }
+
+            // Luego validamos la hora
+            const horaValidada = await validarhora();
+            if (!horaValidada) {
+                return; // Si la hora no es válida, detenemos la ejecución
+            }
+
+
+
+
             // Validar que la hora no esté vacía
             if (!hora) {
                 this.$toast('error', 'La hora de intervención es obligatoria');
@@ -1332,11 +1351,12 @@ export default {
                 this.validarbtnvereditar = false
             }
 
-            console.log('editoooooo==>', item)
+            console.log('editoooooo==>', item.IdResponsable)
             this.form.FechaApertura = item.FechaApertura
             this.form.HoraApertura = item.HoraApertura
             this.form.DatosSubjetivos = item.DatosSubjetivos;
             this.form.DatosObjetivos = item.DatosObjetivos;
+            this.form.IdResponsable = item.IdResponsable;
             this.form.IdNota = item.IdNota;
             // Datos de la Tabla EnfNotasEvaluaciones
             this.DescripcionEvolList = [];

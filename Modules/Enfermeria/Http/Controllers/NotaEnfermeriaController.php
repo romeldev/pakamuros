@@ -289,7 +289,7 @@ class NotaEnfermeriaController extends Controller
         $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
         // $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
         try {
-            $affectedRows = NotaEnfermeria::where('IdNota', $id)->update([$campo => $detalle]);
+            $affectedRows = NotaEnfermeria::where('IdNota', $id)->update([$campo => $detalle,'FechaCierre' => null ]);
 
             if ($affectedRows > 0) {
                 $msm = '';

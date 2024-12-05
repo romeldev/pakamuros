@@ -135540,7 +135540,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               console.log('Holacerrar');
-              console.log('DescripcionEvol:', _this4.form.DatosSubjetivos);
+              console.log('DescripcionEvol:', _this4.form);
               if (_this4.form.DatosSubjetivos) {
                 _context2.next = 5;
                 break;
@@ -136114,21 +136114,41 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     saveIntervenciones: function saveIntervenciones() {
       var _this14 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee12() {
-        var detalle, fecha, hora, idnota, data;
+        var detalle, fecha, hora, idnota, fechaValidada, horaValidada, data;
         return _regeneratorRuntime().wrap(function _callee12$(_context12) {
           while (1) switch (_context12.prev = _context12.next) {
             case 0:
               detalle = _this14.form.DescripcionInterv;
               fecha = _this14.form.FechaRegistroInter;
               hora = _this14.form.horaintervencion;
-              idnota = _this14.form.IdNota; // Validar que la hora no esté vacía
+              idnota = _this14.form.IdNota; // Primero, validamos la fecha
+              _context12.next = 6;
+              return validofechaInter();
+            case 6:
+              fechaValidada = _context12.sent;
+              if (fechaValidada) {
+                _context12.next = 9;
+                break;
+              }
+              return _context12.abrupt("return");
+            case 9:
+              _context12.next = 11;
+              return validarhora();
+            case 11:
+              horaValidada = _context12.sent;
+              if (horaValidada) {
+                _context12.next = 14;
+                break;
+              }
+              return _context12.abrupt("return");
+            case 14:
               if (hora) {
-                _context12.next = 7;
+                _context12.next = 17;
                 break;
               }
               _this14.$toast('error', 'La hora de intervención es obligatoria');
               return _context12.abrupt("return");
-            case 7:
+            case 17:
               if (detalle && fecha) {
                 data = {
                   'idnota': idnota,
@@ -136166,7 +136186,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   console.error('Error al eliminar detalle:', error);
                 });
               }
-            case 8:
+            case 18:
             case "end":
               return _context12.stop();
           }
@@ -136403,11 +136423,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               } else {
                 _this19.validarbtnvereditar = false;
               }
-              console.log('editoooooo==>', item);
+              console.log('editoooooo==>', item.IdResponsable);
               _this19.form.FechaApertura = item.FechaApertura;
               _this19.form.HoraApertura = item.HoraApertura;
               _this19.form.DatosSubjetivos = item.DatosSubjetivos;
               _this19.form.DatosObjetivos = item.DatosObjetivos;
+              _this19.form.IdResponsable = item.IdResponsable;
               _this19.form.IdNota = item.IdNota;
               // Datos de la Tabla EnfNotasEvaluaciones
               _this19.DescripcionEvolList = [];
@@ -136467,7 +136488,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this19.validofechaaperturaevolucion();
               _this19.sortIntervenciones();
               _this19.sortEvoluciones();
-            case 30:
+            case 31:
             case "end":
               return _context17.stop();
           }
@@ -136875,6 +136896,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               } else if (action === 'cerrarnota') {
                 _this3.form.HoraApertura = horaActual;
                 _this3.form.HoraCierre = horaActual;
+                _this3.form.IdResponsable = item.IdResponsable;
               }
               _context2.next = 10;
               return _this3.getMeta();
@@ -136890,6 +136912,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this3.title = 'CIERRE - NOTA DE ENFERMERIA';
                 _this3.idnota = item.IdNota;
                 _this3.FechaApertura = item.FechaCierre;
+                _this3.IdResponsable = item.IdResponsable;
+                console.log('item---->', item);
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
               } else {
@@ -137000,7 +137024,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _context4.next = 32;
                 break;
               }
-              _this5.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
+              _this5.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
               return _context4.abrupt("return");
             case 32:
               _this5.saving = true;
@@ -294012,63 +294036,36 @@ var render = function render() {
       },
       expression: "form.HoraApertura"
     }
-  })], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+  })], 1), _vm._v(" "), _c("v-card-text", [_vm.action == "cerrarnota" ? _c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_c("div", {
-    staticClass: "message-box elevation-5",
-    staticStyle: {
-      color: "white"
-    }
-  }, [_c("div", {
-    staticClass: "message-content elevation-5",
-    staticStyle: {
-      "text-align": "center",
-      background: "linear-gradient(to right, #FFD1DC, #FFF5F7)",
-      color: "#4B4B4B"
-    }
-  }, [_c("span", {
-    staticClass: "content-text"
-  }, [_vm._v("¿" + _vm._s(_vm.contenido))]), _vm._v(" "), _c("strong", {
+  }, [_c("strong", [_vm._v("Paciente:")]), _vm._v(" "), _c("span", {
     staticClass: "patient-text"
-  }, [_vm._v(_vm._s(_vm.paciente))]), _vm._v("?\n                            ")])])])], 1), _vm._v(" "), _vm.action == "cerrarnota" ? _c("v-row", [_c("v-col", {
+  }, [_vm._v(_vm._s(_vm.paciente))])]), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_c("div", {
-    staticClass: "message-box elevation-5",
-    staticStyle: {
-      width: "70%",
-      "max-width": "600px",
-      margin: "auto",
-      padding: "50px",
-      background: "linear-gradient(to right, #FFD1DC, #FFF5F7)"
-    }
-  }, [_c("div", {
-    staticClass: "message-content elevation-5",
-    staticStyle: {
-      "text-align": "center",
-      "margin-bottom": "10px",
-      width: "140%",
-      "max-width": "600px"
-    }
-  }, [_vm._v("\n                              Ingresar "), _c("strong", [_vm._v("LICENCIADA(O)")]), _vm._v(" que releva.\n                            ")]), _vm._v(" "), _c("v-col", {
-    staticClass: "text-center elevation-5",
+  }, [_c("strong", [_vm._v("Enfermero(a) de turno:")]), _vm._v(" "), _c("span", {
+    staticClass: "patient-text"
+  }, [_vm._v("\n                                " + _vm._s(this.form.IdResponsable) + "\n                              ")])]), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "16"
+      cols: "12"
     }
-  }, [_vm.action == "cerrarnota" ? _c("v-autocomplete", {
+  }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
-      clearable: "",
-      items: _vm.meta.enfermeros,
-      label: "Licenciado(a)",
+      label: "Enfermero(a) de turno",
       "hide-details": "auto",
+      items: _vm.meta.enfermeros,
       error: _vm.form.errors.has("IdMedico"),
-      "error-messages": _vm.form.errors.get("IdMedico")
+      "error-messages": _vm.form.errors.get("IdMedico"),
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.IdMedico,
@@ -294077,7 +294074,7 @@ var render = function render() {
       },
       expression: "form.IdMedico"
     }
-  }) : _vm._e()], 1)], 1)])], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+  })], 1)], 1) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     attrs: {
       color: "primary",
       loading: _vm.saving,
