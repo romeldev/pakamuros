@@ -1248,31 +1248,31 @@ export default {
             });
             this.form.horaintervencion = this.obtenghoraactual();
             this.form.horaevaluacion = this.obtenghoraactual();
-            this.validofechaaperturaintervenciones();
-            this.validofechaaperturaevolucion();
+            // this.validofechaaperturaintervenciones();
+            // this.validofechaaperturaevolucion();
             this.sortIntervenciones();
             this.sortEvoluciones();
 
         },
 
-        validofechaaperturaintervenciones() {
-            const dateTimeString = this.form.FechaApertura;
-            const [date, time] = dateTimeString.split(' ');
-            const [hour, minute] = time.split(':');
-            const timeWithoutSeconds = `${hour}:${minute}`;
-            this.dateintervencion = date;
-            this.horaintervencion = timeWithoutSeconds;
-            console.log('fecha', dateTimeString)
-        },
-        validofechaaperturaevolucion() {
-            const dateTimeString = this.form.FechaApertura;
-            const [date, time] = dateTimeString.split(' ');
-            const [hour, minute] = time.split(':');
-            const timeWithoutSeconds = `${hour}:${minute}`;
-            this.dateevolucion = date;
-            this.horaevaluacion = timeWithoutSeconds;
-            console.log('fecha', dateTimeString)
-        },
+        // validofechaaperturaintervenciones() {
+        //     const dateTimeString = this.form.FechaApertura;
+        //     const [date, time] = dateTimeString.split(' ');
+        //     const [hour, minute] = time.split(':');
+        //     const timeWithoutSeconds = `${hour}:${minute}`;
+        //     this.dateintervencion = date;
+        //     this.horaintervencion = timeWithoutSeconds;
+        //     console.log('fecha', dateTimeString)
+        // },
+        // validofechaaperturaevolucion() {
+        //     const dateTimeString = this.form.FechaApertura;
+        //     const [date, time] = dateTimeString.split(' ');
+        //     const [hour, minute] = time.split(':');
+        //     const timeWithoutSeconds = `${hour}:${minute}`;
+        //     this.dateevolucion = date;
+        //     this.horaevaluacion = timeWithoutSeconds;
+        //     console.log('fecha', dateTimeString)
+        // },
 
         close() {
             this.form.clear()
