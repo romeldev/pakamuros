@@ -621,8 +621,10 @@ export default {
                 this.$toast('error', 'La fecha de ingreso no debe ser mayor a la fecha del sistema.');
             } else {
                 console.log("Las fechas son válidas.");
+                // return true; // Retornar true si la validación pasa
             }
         },
+    
         validofechaEvolu() {
             // Usar Moment.js para manejar fechas
             if (this.form.horaevaluacion !== "") {
@@ -687,6 +689,8 @@ export default {
                     this.$toast('error', 'Hubo un problema al obtener la fecha de apertura.');
                 });
         },
+
+
 
         validarhoraEvolucion() {
         
@@ -1150,24 +1154,16 @@ export default {
             let hora = this.form.horaintervencion;
             let idnota = this.form.IdNota;
 
-
-
-
             // Primero, validamos la fecha
             const fechaValidada = await validofechaInter();
             if (!fechaValidada) {
                 return; // Si la fecha no es válida, detenemos la ejecución
             }
-
             // Luego validamos la hora
             const horaValidada = await validarhora();
             if (!horaValidada) {
                 return; // Si la hora no es válida, detenemos la ejecución
             }
-
-
-
-
             // Validar que la hora no esté vacía
             if (!hora) {
                 this.$toast('error', 'La hora de intervención es obligatoria');
