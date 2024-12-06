@@ -325,12 +325,14 @@ export default {
             else {
                 //action eliminar
                 this.idnota = item.IdNota
-                this.title = 'ELIMINAR - NOTA DE ENFERMERIA'
+                this.title = 'NOTA DE ENFERMERIA - ' + this.paciente
+                this.form.HoraApertura = horaActual;
+                this.form.HoraCierre = horaActual;
                 console.log("fecha", this.convertirFecha(item.FechaApertura))
-                this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
-                if (item) {
-                    this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
-                }
+                // this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
+                // if (item) {
+                //     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
+                // }
             }
 
         },
@@ -386,25 +388,7 @@ export default {
                 this.servicio = 'Error al cargar el servicio';
             }
         },
-        // async obtengoNombreUsuario(id) {
-        //     try {
-        //         console.log('Solicitando nombre del servicio para ID:', id);
-
-        //         const response = await axios.get(`/enfermeria/get_nombre_usuario/${id}`);
-        //         console.log('Respuesta del servidor:', response.data); // Inspecciona lo que devuelve el servidor
-
-        //         if (response.data && response.data.ApellidoPaterno) {
-        //             console.log('Nombre del servicio obtenido:', response.data.ApellidoPaterno);
-        //             this.empleado = response.data.ApellidoPaterno; // Asigna el nombre del servicio
-        //         } else {
-        //             console.warn('No se encontró el nombre del servicio.');
-        //             this.empleado = 'Servicio desconocido';
-        //         }
-        //     } catch (error) {
-        //         console.error('Error al obtener el nombre del servicio:', error);
-        //         this.empleado = 'Error al cargar el servicio';
-        //     }
-        // },
+    
         async obtenerNombreUsuario() {
             try {
                 // Realizar la solicitud al backend para obtener los datos del usuario

@@ -137038,12 +137038,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               } else {
                 //action eliminar
                 _this3.idnota = item.IdNota;
-                _this3.title = 'ELIMINAR - NOTA DE ENFERMERIA';
+                _this3.title = 'NOTA DE ENFERMERIA - ' + _this3.paciente;
+                _this3.form.HoraApertura = horaActual;
+                _this3.form.HoraCierre = horaActual;
                 console.log("fecha", _this3.convertirFecha(item.FechaApertura));
-                _this3.form.FechaApertura = _this3.convertirFecha(item.FechaApertura);
-                if (item) {
-                  _this3.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
-                }
+                // this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
+                // if (item) {
+                //     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
+                // }
               }
             case 11:
             case "end":
@@ -137129,23 +137131,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee4, null, [[0, 9]]);
       }))();
     },
-    // async obtengoNombreUsuario(id) {
-    //     try {
-    //         console.log('Solicitando nombre del servicio para ID:', id);
-    //         const response = await axios.get(`/enfermeria/get_nombre_usuario/${id}`);
-    //         console.log('Respuesta del servidor:', response.data); // Inspecciona lo que devuelve el servidor
-    //         if (response.data && response.data.ApellidoPaterno) {
-    //             console.log('Nombre del servicio obtenido:', response.data.ApellidoPaterno);
-    //             this.empleado = response.data.ApellidoPaterno; // Asigna el nombre del servicio
-    //         } else {
-    //             console.warn('No se encontró el nombre del servicio.');
-    //             this.empleado = 'Servicio desconocido';
-    //         }
-    //     } catch (error) {
-    //         console.error('Error al obtener el nombre del servicio:', error);
-    //         this.empleado = 'Error al cargar el servicio';
-    //     }
-    // },
     obtenerNombreUsuario: function obtenerNombreUsuario() {
       var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
@@ -294644,7 +294629,10 @@ var render = function render() {
             left: "",
             color: "blue"
           }
-        }, [_vm._v("mdi mdi-printer theme--light")]), _vm._v("\n                                    Imprimir\n                                ")], 1)], 1), _vm._v(" "), _vm.controlestadoabierto === 0 ? _c("v-list-item", {
+        }, [_vm._v("mdi mdi-printer theme--light")]), _vm._v("\n                                    Imprimir\n                                ")], 1)], 1), _vm._v(" "), _vm.controlestadoabierto === 0 && !_vm.readMode ? _c("v-list-item", {
+          attrs: {
+            disabled: String(item.IdResponsable) !== String(_vm.$user().IdEmpleado)
+          },
           on: {
             click: function click($event) {
               return _vm.reabrirItem(item);
