@@ -33,7 +33,8 @@
                         <v-col cols="12">
                             <strong>Enfermero(a) de turno:</strong>
                             <span class="patient-text">
-                                {{ this.form.IdResponsablee }}
+                                {{ empleado }}
+                               
                             </span>
                         </v-col>
                      </v-row>
@@ -114,6 +115,7 @@ export default {
             // idnota: '',
             paciente: '',
             servicio: '', 
+            empleado: '', 
             title: '',
             dialog: false,
             saving: false,
@@ -181,6 +183,7 @@ export default {
         // console.log('ID obtenido de la ruta:', id); // Verifica el ID en la consola
         this.obtengonombrepaciente(id);
         this.obtengoNombreServicio(id);
+        this.obtenerNombreUsuario();
  
     },
     methods: {
@@ -381,6 +384,45 @@ export default {
             } catch (error) {
                 console.error('Error al obtener el nombre del servicio:', error);
                 this.servicio = 'Error al cargar el servicio';
+            }
+        },
+        // async obtengoNombreUsuario(id) {
+        //     try {
+        //         console.log('Solicitando nombre del servicio para ID:', id);
+
+        //         const response = await axios.get(`/enfermeria/get_nombre_usuario/${id}`);
+        //         console.log('Respuesta del servidor:', response.data); // Inspecciona lo que devuelve el servidor
+
+        //         if (response.data && response.data.ApellidoPaterno) {
+        //             console.log('Nombre del servicio obtenido:', response.data.ApellidoPaterno);
+        //             this.empleado = response.data.ApellidoPaterno; // Asigna el nombre del servicio
+        //         } else {
+        //             console.warn('No se encontró el nombre del servicio.');
+        //             this.empleado = 'Servicio desconocido';
+        //         }
+        //     } catch (error) {
+        //         console.error('Error al obtener el nombre del servicio:', error);
+        //         this.empleado = 'Error al cargar el servicio';
+        //     }
+        // },
+        async obtenerNombreUsuario() {
+            try {
+                // Realizar la solicitud al backend para obtener los datos del usuario
+                const response = await axios.get('/enfermeria/get_nombre_usuario');
+
+                if (response.data && response.data.nombreCompleto) {
+                    // Asignar el nombre completo recibido del backend a la variable 'empleado'
+                    this.empleado = response.data.nombreCompleto;
+                    // this.empleado = {
+                    //     nombreCompleto: response.data.nombreCompleto
+                    // };
+                } else {
+                    console.warn('No se encontró la información del usuario.');
+                    this.empleado = null;
+                }
+            } catch (error) {
+                console.error('Error al obtener los datos del usuario:', error);
+                this.empleado = null;
             }
         },
 

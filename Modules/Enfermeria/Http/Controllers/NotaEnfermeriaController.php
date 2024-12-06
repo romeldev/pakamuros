@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Log;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
+use Illuminate\Support\Facades\Auth;
 use Modules\Enfermeria\Models\NotaPlan;
 use Illuminate\Support\Facades\Validator;
 use Modules\Enfermeria\Models\SignoVital;
@@ -561,10 +562,30 @@ class NotaEnfermeriaController extends Controller
     public function get_nombre_servicio($id)
     {
         $atencion = Atencion::with('servicioIngreso')->where('IdAtencion', $id)->first();
+
         if (!$atencion || !$atencion->servicioIngreso) {
             return response()->json(['Nombre' => null], 404);
         }
         return response()->json(['Nombre' => $atencion->servicioIngreso->Nombre]);
+    }
+
+    public function get_nombre_usuario()
+    {
+        // Obtener el usuario autenticado
+        $usuario = Auth::user();
+
+        if ($usuario) {
+            // Concatenar los datos del usuario (apellido paterno, apellido materno, y primer nombre)
+            $nombreCompleto = $usuario->Nombres . ' ' . $usuario->ApellidoPaterno . ' ' . $usuario->ApellidoMaterno;
+
+            // Retornar el nombre completo concatenado
+            return response()->json([
+                'nombreCompleto' => $nombreCompleto
+            ]);
+        } else {
+            // Si no hay usuario autenticado, retornar un error
+            return response()->json(['error' => 'No hay usuario autenticado'], 404);
+        }
     }
 
     public function getMetaEnfermeroForm($request)
