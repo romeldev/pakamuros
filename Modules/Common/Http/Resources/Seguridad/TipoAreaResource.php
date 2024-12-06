@@ -18,6 +18,7 @@ class TipoAreaResource extends JsonResource
             'IdTipoArea' => $this->IdTipoArea,
             'Descripcion' => $this->Descripcion,
             'Estado' => $this->Estado,
+            'Nivel' => $this->Nivel,
 
         ];
     }

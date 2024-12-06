@@ -181,6 +181,16 @@ class Empleado extends ModelSIGH
     {
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
     }
+     // Relación muchos a muchos con Organigrama
+    public function areasTrabajo()
+    {
+        // La relación muchos a muchos se define con belongsToMany
+        return $this->belongsToMany(Organigrama::class, 'EmpleadoLugarTrabajoArea', 'EmpleadoId', 'IdAreaTrabajo');
+    }
+    public function LugaresTrabajoArea()
+    {
+        return $this->hasMany(EmpleadoLugarTrabajoArea::class, 'EmpleadoId', 'IdEmpleado');
+    }
 
     public function syncImage()
     {
@@ -254,6 +264,7 @@ class Empleado extends ModelSIGH
         $this->saveRoles($request->Roles);
         $this->saveCargos($request->Cargos);
         $this->saveLugaresTrabajo($request->LugaresTrabajo);
+        $this->saveLugaresTrabajoArea($request->LugaresTrabajoArea); //nuevo areas de trabajo
 
         $this->saveMedico($request->EsMedico, $request->Medico);
         // dd('empleado', $this->toArray());
@@ -265,6 +276,7 @@ class Empleado extends ModelSIGH
         $this->Roles()->detach();
         $this->Cargos()->detach();
         $this->LugaresTrabajo()->delete();
+        $this->LugaresTrabajoArea()->delete();
 
         $this->Medico->Especialidades2()->detach();
         $this->Medico()->delete();
@@ -298,6 +310,19 @@ class Empleado extends ModelSIGH
 
         $this->LugaresTrabajo()->delete();
         $this->LugaresTrabajo()->saveMany($data);
+    }
+    public function saveLugaresTrabajoArea($data) //Nuevo area trabajo
+    {
+        // dd($data);
+        $data = collect($data)->map(function($item){
+            return new EmpleadoLugarTrabajoArea([
+                'IdNivelArea' => $item['IdTipoArea'],
+                'IdAreaTrabajo' => $item['IdNodo'],
+            ]);
+        });
+
+        $this->LugaresTrabajoArea()->delete();
+        $this->LugaresTrabajoArea()->saveMany($data);
     }
 
     public function saveMedico($esMedico, $data)

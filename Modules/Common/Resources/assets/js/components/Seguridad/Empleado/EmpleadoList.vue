@@ -66,9 +66,11 @@
                     ></v-checkbox>
                 </v-col>
                 <v-col cols="12" md="3">
-                    <v-autocomplete label="Nivel de área"
+                    <v-autocomplete label="Nivel de Área"
                         :items="meta.TipoArea"
-                        v-model="form.IdTipoArea"
+                        item-value="IdTipoArea"
+                        item-text="Descripcion"
+                        v-model="form.NivelArea"
                         hide-details dense outlined
                         clearable @change="getData()"
                     ></v-autocomplete>
@@ -76,9 +78,12 @@
                 <v-col cols="12" md="3">
                     <v-autocomplete label="Área Específica"
                         :items="meta.AreaTrabajo"
-                        v-model="form.IdAreaTrabajo"
+                        item-value="IdNodo"
+                        item-text="Descripcion"
+                        v-model="form.EspecificaArea"
                         hide-details dense outlined
                         clearable @change="getData()"
+                        return-object
                     ></v-autocomplete>
                 </v-col>
             </v-row>
@@ -95,7 +100,12 @@
                 <template v-slot:[`item.ApellidosNombres`]="{ item}">
                     {{ item.ApellidosNombres | capitalize }}
                 </template>
-
+                <!-- Slot para mostrar las áreas de trabajo -->
+                <template v-slot:[`item.AreasTrabajo`]="{ item }">
+                    <div v-for="lugar in item.LugaresTrabajo" :key="lugar.IdNodo">
+                        <strong>{{ lugar.TipoArea }}</strong>: {{ lugar.NombreArea }}
+                    </div>
+                </template>
                 <template v-slot:[`item.Activo`]="{ item }" >
                     <v-icon small v-if="item.Activo" color="success">mdi-check</v-icon>
                     <v-icon small v-else color="error">mdi-cancel</v-icon>
@@ -168,8 +178,8 @@ export default {
            form: new Form({
                 BuscarPor: 'NroDocumento',
                 BuscarTexto: null,
-                IdTipoArea: null,
-                IdAreaTrabajo: null,
+                NivelArea: null,
+                EspecificaArea: null,
                 // BuscarTexto: '44477551', // oliva
                 SoloMedicos: 0,
             }),
@@ -190,7 +200,8 @@ export default {
                 { text: 'Nombre', value: 'ApellidosNombres' },
                 { text: 'Tipo Empleado', value: 'TipoEmpleado' },
                 { text: 'Condición Trabajo', value: 'CondicionTrabajo' },
-                { text: 'Área de Trabajo', value: 'NombreAreaTrabajo', align: 'center' },
+                // { text: 'Área de Trabajo', value: 'NombreAreaTrabajo', align: 'center' },
+                { text: 'Áreas de Trabajo', value: 'AreasTrabajo', align: 'center' },
                 { text: 'Activo', value: 'Activo', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
@@ -228,6 +239,12 @@ export default {
 
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
+
+            // Asegúrate de que form.EspecificaArea solo contenga el valor de IdNodo
+            if (this.form.EspecificaArea && this.form.EspecificaArea.IdNodo) {
+                this.form.EspecificaArea = this.form.EspecificaArea.IdNodo;
+            }
+
             try {
                 this.loading = true
                 const params = {

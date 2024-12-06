@@ -38,6 +38,8 @@
                             label="Nivel de Área"
                             v-model="form.IdTipoArea"
                             hide-details="auto"
+                            item-value="IdTipoArea"
+                            item-text="Descripcion"
                             :error="form.errors.has('IdTipoArea')"
                             :error-messages="form.errors.get('IdTipoArea')"
                             :loading=loadingMeta
@@ -50,6 +52,8 @@
                             label="Área Padre"
                             v-model="form.IdPadre"
                             hide-details="auto"
+                            item-value="IdNodo"
+                            item-text="Descripcion"
                             :error="form.errors.has('IdPadre')"
                             :error-messages="form.errors.get('IdPadre')"
                             :loading="loadingMeta"
@@ -187,7 +191,10 @@ export default {
             const { data } = await this.form.submit(method, url)
 
             if (this.action == 'create') {
-
+                this.meta.TipoPadre.push({
+                    IdNodo: data.data.IdNodo,
+                    Descripcion: data.data.Nombre,
+                });
             this.$toast('success', 'Área Registrada!')
             this.$emit('submited', {
                 action: this.action,
@@ -195,15 +202,17 @@ export default {
                 index: this.itemIndex,
             })
 
-            // Actualizar dinámicamente la lista de áreas padres
-            const nuevoPadre = {
-                text: data.data.Nombre, // Asegúrate de que el backend retorne el nombre
-                value: data.data.IdNodo, // Asegúrate de que el backend retorne el ID
-            };
-            this.meta.TipoPadre.push(nuevoPadre); // Agregar el nuevo área a la lista
-
-
             } else if (this.action == 'edit') {
+                // Actualizar información del área editada en meta.TipoPadre
+            const index = this.meta.TipoPadre.findIndex(
+                (item) => item.IdNodo === data.data.IdNodo
+            );
+            if (index !== -1) {
+                this.meta.TipoPadre[index] = {
+                    IdNodo: data.data.IdNodo,
+                    Descripcion: data.data.Nombre,
+                };
+            }
             this.$toast('success', 'Área Actualizada!')
             this.$emit('submited', {
                 action: this.action,
@@ -211,6 +220,10 @@ export default {
                 index: this.itemIndex,
             })
             } else if (this.action == 'delete') {
+                // Remover área eliminada de meta.TipoPadre
+            this.meta.TipoPadre = this.meta.TipoPadre.filter(
+                (item) => item.IdNodo !== this.form.IdNodo
+            );
             this.$toast('info', 'Área Eliminada!');
             this.$emit('submited', {
                 action: this.action,

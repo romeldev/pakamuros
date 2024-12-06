@@ -14,7 +14,8 @@ class TipoArea extends ModelSIGH
     protected $fillable = [
 
         'Descripcion',
-        'Estado'
+        'Estado',
+        'Nivel'
     ];
 
     protected $casts = [
@@ -27,8 +28,8 @@ class TipoArea extends ModelSIGH
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdTipoArea,
-                'text'  => $item->Descripcion,
+                'IdTipoArea' => $item->IdTipoArea,
+                'Descripcion'  => $item->Descripcion,
             ];
         });
     }
@@ -37,6 +38,7 @@ class TipoArea extends ModelSIGH
         // Asigna la descripción al modelo
         $this->Descripcion = $request->Descripcion;
         $this->Estado = $request->Estado;
+        $this->Nivel = $request->Nivel;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();

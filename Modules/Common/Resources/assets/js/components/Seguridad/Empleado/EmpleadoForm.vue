@@ -119,7 +119,7 @@
                             </v-col>
                         </v-row>
                     </v-col>
-
+                    <!--
                     <v-col cols="12" sm="6">
                         <v-autocomplete dense outlined
                             label="Nivel de Área" clearable
@@ -133,7 +133,7 @@
                         ></v-autocomplete>
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <!-- :items="meta.AreaTrabajo" -->
+                        :items="meta.AreaTrabajo"
                         <v-autocomplete dense outlined
                             label="Área Específica" clearable
 
@@ -144,7 +144,7 @@
                             :error-messages="form.errors.get('IdAreaTrabajo')"
                             :readonly="readonly"
                         ></v-autocomplete>
-                    </v-col>
+                    </v-col>-->
                     <!-- Telefono -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
@@ -260,6 +260,7 @@
                                 <v-tab>Roles</v-tab>
                                 <v-tab>Cargos</v-tab>
                                 <v-tab>Lugares.T</v-tab>
+                                <v-tab>Área Trabajo</v-tab>
                                 <v-tab>Prof.Salud</v-tab>
                             </v-tabs>
 
@@ -285,6 +286,14 @@
                                         :form="form"
                                         :areas="meta.areas"
                                         ref="EmpleadoLugares"
+                                        :readonly="readonly"
+                                    />
+                                </v-tab-item>
+                                <v-tab-item eager>
+                                    <EmpleadoAreas
+                                        :form="form"
+                                        :nivelAreas="meta.nivelAreas"
+                                        ref="EmpleadoAreas"
                                         :readonly="readonly"
                                     />
                                 </v-tab-item>
@@ -343,6 +352,7 @@
 import EmpleadoRoles from './EmpleadoRoles.vue'
 import EmpleadoCargos from './EmpleadoCargos.vue'
 import EmpleadoLugares from './EmpleadoLugares.vue'
+import EmpleadoAreas from './EmpleadoAreas.vue'
 import MedicoEspecialidades from './MedicoEspecialidades.vue'
 import EmpleadoMedico from './EmpleadoMedico.vue'
 
@@ -351,6 +361,7 @@ export default {
         EmpleadoRoles,
         EmpleadoCargos,
         EmpleadoLugares,
+        EmpleadoAreas,
         MedicoEspecialidades,
         EmpleadoMedico,
     },
@@ -396,6 +407,7 @@ export default {
                 Roles: [],
                 Cargos: [],
                 LugaresTrabajo: [],
+                LugaresTrabajoArea: [],
                 paises: [],
 
 
@@ -431,6 +443,7 @@ export default {
                 catalogoEspecialidades: [],
 
                 TipoArea: [],
+                nivelAreas: [],
                 AreaTrabajo: [],
             },
             filteredAreas: [],
@@ -520,6 +533,7 @@ export default {
                 this.$refs.EmpleadoRoles.resetItemForm()
                 this.$refs.EmpleadoCargos.resetItemForm()
                 this.$refs.EmpleadoLugares.resetItemForm()
+                this.$refs.EmpleadoAreas.resetItemForm()
                 // this.$refs.EmpleadoRoles.resetItemForm()
             })
 

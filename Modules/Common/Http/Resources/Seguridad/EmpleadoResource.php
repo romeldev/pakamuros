@@ -33,6 +33,15 @@ class EmpleadoResource extends JsonResource
             'CondicionTrabajo' => $this->CondicionEmpleado->Descripcion,
             'TipoEmpleado' => $this->TipoEmpleado->Descripcion,
 
+            // Lugares de trabajo asociados
+            'LugaresTrabajo' => $this->LugaresTrabajoArea->map(function ($lugar) {
+                return [
+                    'IdTipoArea' => $lugar->IdNivelArea,
+                    'TipoArea' => $lugar->nivelTrabajoArea ? $lugar->nivelTrabajoArea->Descripcion : null,
+                    'IdNodo' => $lugar->IdAreaTrabajo,
+                    'NombreArea' => $lugar->lugarTrabajoArea ? $lugar->lugarTrabajoArea->Nombre : null,
+                ];
+            })->sortBy('TipoArea')->toArray(),
         ];
     }
 }

@@ -101,6 +101,7 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdTipoArea', width: 80, align: 'center' },
                 { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Nivel', value: 'Nivel', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],

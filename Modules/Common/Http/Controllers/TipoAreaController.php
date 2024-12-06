@@ -17,7 +17,8 @@ class TipoAreaController extends Controller
             ->when($request->Descripcion, function ($query, $value) {
                 return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->orderBy('IdTipoArea')
+            ->orderBy('Nivel')
+            ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage?? 10);
 
         return TipoAreaResource::collection($data);

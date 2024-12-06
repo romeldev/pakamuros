@@ -84,6 +84,15 @@ class EmpleadoShowResource extends JsonResource
                     "SubArea" => $item->SubArea->Descripcion,
                 ];
             }),
+            // AGREGAR CAMPO DEL NIVEL AREA PARA QUE FUNCINE MAS RAPIDO
+            'LugaresTrabajoArea' => $this->LugaresTrabajoArea->map(function($item) {
+                return [
+                    "IdTipoArea" => $item->IdNivelArea,
+                    "IdNodo" => $item->IdAreaTrabajo,
+                    "Area" => $item->nivelTrabajoArea ? $item->nivelTrabajoArea->Descripcion : null,  // Acceder al nombre del Nivel Area
+                    "SubArea" => $item->lugarTrabajoArea ? $item->lugarTrabajoArea->Nombre : null,  // Acceder al nombre de la SubArea
+                ];
+            }),
         ];
     }
 }

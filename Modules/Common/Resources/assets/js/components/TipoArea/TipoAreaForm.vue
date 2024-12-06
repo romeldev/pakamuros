@@ -18,7 +18,7 @@
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="8" md="8">
+                    <v-col cols="12" sm="12" md="12">
                         <v-text-field
                             dense outlined
                             type="text"
@@ -31,7 +31,18 @@
                             :readonly="readonly"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="4" md="4">
+                    <v-col cols="6" sm="8" md="8">
+                        <v-select
+                        dense outlined
+                        :items="niveles"
+                        label="Nivel Jerárquico"
+                        v-model="form.Nivel"
+                        hide-details="auto"
+                        :error="form.errors.has('Nivel')"
+                        :error-messages="form.errors.get('Nivel')"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="6" sm="4" md="4">
                         <v-switch class="mt-0"
                             v-model="form.Estado"
                             label="Estado"
@@ -93,7 +104,9 @@ export default {
         IdTipoArea: null,
         Descripcion: null,
         Estado: true,
+        Nivel: null,
       }),
+      niveles: [1, 2, 3, 4, 5, 6], // Valores estáticos para el select
       action: null,
       loadingMeta: false,
       loadedMeta: false,

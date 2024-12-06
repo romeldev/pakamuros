@@ -36,9 +36,9 @@ class Organigrama extends ModelSIGH
         // Devuelve la transformación de los datos
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdNodo,
-                'text'  => $item->Nombre,
-                'IdTipoArea' => $item->IdTipoArea,  // Asegúrate de incluir el IdTipoArea para el filtrado
+                'IdNodo' => $item->IdNodo,
+                'Descripcion'  => $item->Nombre,
+                // 'IdTipoArea' => $item->IdTipoArea,  // Asegúrate de incluir el IdTipoArea para el filtrado
             ];
         });
     }
@@ -87,5 +87,10 @@ class Organigrama extends ModelSIGH
     public function empleados()
     {
         return $this->hasMany(Empleado::class, 'IdAreaTrabajo', 'IdNodo');  // Relación inversa
+    }
+    // La relación muchos a muchos con Empleado
+    public function empleadosArea()
+    {
+        return $this->belongsToMany(Empleado::class, 'EmpleadoLugarTrabajoArea', 'IdAreaTrabajo', 'EmpleadoId');
     }
 }

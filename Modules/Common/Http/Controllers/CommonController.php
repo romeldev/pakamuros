@@ -414,6 +414,8 @@ class CommonController extends Controller
 
         $meta['catalogoEspecialidades'] = CatalogoEspecialidad::orderBy('Descripcion')->displaySelect();
         $meta['paises'] = Pais::orderBy('Nombre')->displaySelect();
+        $meta['nivelAreas'] = TipoArea::where('Estado', true)->orderBy('Descripcion')->displaySelect();
+
         $meta['TipoArea'] = TipoArea::where('Estado', true)->orderBy('Descripcion')->displaySelect();
         // Filtrar las áreas de acuerdo con el tipo seleccionado, si se pasa el tipo de área
         $tipoAreaSeleccionado = $this->form->IdTipoArea ?? null;  // Asumimos que el tipo de área viene de la solicitud
@@ -423,10 +425,9 @@ class CommonController extends Controller
     }
     private function getMetaEmpleadoAreaForm(Request $request)
     {
-        $meta['TipoArea'] = TipoArea::where('Estado', true)->orderBy('Descripcion')->displaySelect();
+        $tipoArea = $request->input('IdTipoArea');
         // Filtrar las áreas de acuerdo con el tipo seleccionado, si se pasa el tipo de área
-        $tipoAreaSeleccionado = $this->form->IdTipoArea ?? null;  // Asumimos que el tipo de área viene de la solicitud
-        $meta['AreaTrabajo'] = Organigrama::orderBy('Nombre')->displaySelect($tipoAreaSeleccionado);
+        $meta['subAreas'] = Organigrama::orderBy('Nombre')->displaySelect($tipoArea);
 
         return response()->json($meta);
     }
