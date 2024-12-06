@@ -5,7 +5,7 @@ namespace Modules\Enfermeria\Models;
 use Carbon\Carbon;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Empleado;
+// use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Validator;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Common\AtencionEmerHosp;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
+use Modules\Common\Models\Empleado;
+
 
 class NotaEnfermeria extends ModelBase
 {
@@ -37,13 +39,15 @@ class NotaEnfermeria extends ModelBase
         'IdSignoVital',
         'IdNota',
         'Estado',
+        'CierreFinal'
     ];
 
     protected $casts = [
         'IdAtencion' => 'integer',
         'IdServicio' => 'integer',
         'FechaCierre' => 'datetime',
-        'FechaApertura' => 'datetime'
+        'FechaApertura' => 'datetime',
+        // 'CierreFinal' => 'boolean'
         // 'Fecha' => 'datetime',
     ];
 
@@ -85,10 +89,17 @@ class NotaEnfermeria extends ModelBase
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
+    // public function responsable()
+    // {
+    //     return $this->belongsTo(Empleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
+    // }
     public function responsable()
     {
         return $this->belongsTo(Empleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
     }
+
+  
+
 
     public function evolucion()
     {
