@@ -89,6 +89,7 @@ Route::prefix('enfermeria')->group(function() {
     ]);
     Route::get('bHidrico/{bHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
     Route::post('bHidrico/{bHidrico}/cerrar', 'BalanceHidricoController@cerrarBalance');
+    Route::post('bHidrico/{bHidrico}/abrir', 'BalanceHidricoController@abrirBalance');
 
     // Balance Hidrico Detalle
     Route::apiResource('bHDetalle', 'BalanceHidricoDetalleController')->parameters([

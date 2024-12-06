@@ -48,7 +48,7 @@
                                             <v-list-item-title class="d-flex">
                                                 {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm') }}
                                                 <v-spacer></v-spacer>
-                                                <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==$store.getters['emergencia/atencion/GET_EVOLUCION_CERO_ATENCION'](evolucion.IdAtencion).IdEvolucion && evolucion.IdTipoServicio != 3">Historia</v-chip>
+                                                <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==$store.getters['emergencia/atencion/GET_EVOLUCION_CERO_ATENCION'](evolucion.IdAtencion).IdEvolucion && evolucion.IdTipoServicio != IdServicioHospi">Historia</v-chip>
                                             </v-list-item-title>
                                             <v-list-item-subtitle class="text--primary">
                                                 ID: {{ evolucion.IdEvolucion }}
@@ -134,6 +134,7 @@ export default {
                 { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },  
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
             ],
+            IdServicioHospi: 3,
         }
     },
 
@@ -188,7 +189,7 @@ export default {
         },
 
         esHospi(){
-            return this.estanciaActual.IdTipoServicio === 3
+            return this.estanciaActual.IdTipoServicio === this.IdServicioHospi
         }
     },
 
