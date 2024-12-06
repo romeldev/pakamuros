@@ -63,7 +63,7 @@
                               :false-value="false"
                             />
                           </v-col>
-                          <v-col cols="12">
+                          <!-- <v-col cols="12">
                             <v-select
                               dense
                               outlined
@@ -75,6 +75,20 @@
                               :error-messages="form.errors.get('IdMedico')"
                               :disabled="form.CierreFinal"
                             />
+                          </v-col> -->
+                          <v-col cols="12">
+                            <v-autocomplete
+                              dense
+                              outlined
+                              clearable
+                              label="Licenciado(a) que releva"
+                              hide-details="auto"
+                              :items="meta.enfermeros"
+                              v-model="form.IdMedico"
+                              :error="form.errors.has('IdMedico')"
+                              :error-messages="form.errors.get('IdMedico')"
+                              :disabled="form.CierreFinal"
+                            ></v-autocomplete>
                           </v-col>
                         </v-row>
                       </v-container>

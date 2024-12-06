@@ -294394,10 +294394,11 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("v-select", {
+  }, [_c("v-autocomplete", {
     attrs: {
       dense: "",
       outlined: "",
+      clearable: "",
       label: "Licenciado(a) que releva",
       "hide-details": "auto",
       items: _vm.meta.enfermeros,
