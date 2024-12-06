@@ -42,7 +42,7 @@
                                     </v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item  @click="clickCrud('edit', item, index)" v-if="!readMode" :disabled="item.IdResponsable !== $user().IdEmpleado">
+                                <v-list-item  @click="clickCrud('edit', item, index)" v-if="!readMode" :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
                                     <v-list-item-icon>
                                         <v-icon>mdi-pencil</v-icon>
                                     </v-list-item-icon>
@@ -50,7 +50,7 @@
                                 </v-list-item>
 
 
-                                <v-list-item  @click="clickCrud('delete', item, index)" v-if="!readMode" :disabled="item.IdResponsable !== $user().IdEmpleado">
+                                <v-list-item  @click="clickCrud('delete', item, index)" v-if="!readMode" :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
                                     <v-list-item-icon>
                                         <v-icon color="error">mdi-delete</v-icon>
                                     </v-list-item-icon>
@@ -112,7 +112,7 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdNota' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
-                { text: 'Responsable', value: 'IdResponsable' },
+                { text: 'Responsable', value: 'IdResponsablee' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Fecha Cierre', value: 'FechaCierre' },
                 { text: 'Servicio', value: 'NombreServicio' },
@@ -137,7 +137,10 @@ export default {
         // },
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
-                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion }
+                console.log('aaa',item)
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion , 
+                    IdServicio: this.ServicioIngreso
+                }
                 // item = {
                 //     IdAtencion: this.IdAtencion,
                 //     Sato2: this.IdAtencion,

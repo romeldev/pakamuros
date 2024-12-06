@@ -72,7 +72,7 @@ class NotaEnfermeriaController extends Controller
         // }
 
         // Realiza la consulta
-        $notaDiag = NotaEnfermeria::orderBy('FechaCierre', 'desc')
+        $notaDiag = NotaEnfermeria::where('IdAtencion',$idAtencion)->orderBy('FechaCierre', 'desc')
             ->first();
 
         // Verifica si se encontraron resultados

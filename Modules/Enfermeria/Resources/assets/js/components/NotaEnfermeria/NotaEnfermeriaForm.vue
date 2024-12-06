@@ -25,7 +25,7 @@
                         </v-text-field>
                     </v-col>
 
-                    <!-- <v-row>
+                    <v-row>
                         <v-col cols="12">
                             <div class="message-box elevation-5" style=" color: white;">
                                 <div class="message-content elevation-5" style="text-align: center; background: linear-gradient(to right, #FFD1DC, #FFF5F7); color: #4B4B4B;">
@@ -33,7 +33,16 @@
                                 </div>
                             </div>
                         </v-col>
-                    </v-row> -->
+                    </v-row> 
+                    <v-row>
+                        <v-col cols="12">
+                            <div class="message-box elevation-5" style=" color: white;">
+                                <div class="message-content elevation-5" style="text-align: center; background: linear-gradient(to right, #FFD1DC, #FFF5F7); color: #4B4B4B;">
+                                    <span class="content-text">¿{{ contenido }}</span> <strong class="patient-text">{{ servicio }}</strong>?
+                                </div>
+                            </div>
+                        </v-col>
+                    </v-row> 
                     <!-- <v-row v-if="action == 'cerrarnota'" >
                         <v-col cols="12" >
                             <div  class="message-box elevation-5" style=" width: 70%; max-width: 600px; margin: auto; padding: 50px; background: linear-gradient(to right, #FFD1DC, #FFF5F7);">
@@ -132,6 +141,7 @@ export default {
                 IdAtencion: null,
                 IdMedico: null,
                 CierreFinal: null,
+                IdServicio: null,
                 // HoraApertura: null,
                 HoraApertura: this.obtenghoraactual(),
                 HoraCierre: this.obtenghoraactual(),
@@ -283,6 +293,9 @@ export default {
             if (action === 'create') {
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
+                this.form.IdServicio = item.IdServicio;
+
+              console.log('item',item)
             }
             else if (action === 'cerrarnota') {     
                 this.form.HoraApertura = horaActual;
@@ -296,8 +309,10 @@ export default {
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdSignoVital = item.IdSignoVital
                 this.FechaApertura = item.FechaApertura
+                this.form.IdServicio = item.IdServicio
                 // this.HoraApertura = item.HoraApertura
-                this.title = 'APERTURA - NOTA DE ENFERMERIA'
+                this.title = 'APERTURA - ' + this.paciente
+                console.log('item',item)
             }
 
             else if (action === 'cerrarnota') {
@@ -360,6 +375,12 @@ export default {
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
                     const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
                     const fechaActual = moment();  
+                    console.log("response:", response.data);
+                    console.log("Fecha ultima:", fechaUltima ? fechaUltima.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                    console.log("Fecha actual:", fechaActual ? fechaActual.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                    console.log("Fecha formulario:", fechaFormulario ? fechaFormulario.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+
+
 
                     if ((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual)) {
                         const { data } = await this.form.submit(method, url);
