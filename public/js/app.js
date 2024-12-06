@@ -135504,12 +135504,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.form.horaintervencion = '';
       }
 
-      // Convertir las fechas a objetos Moment
-      var fechaIngreso = moment__WEBPACK_IMPORTED_MODULE_1___default()(this.form.FechaRegistroInter, "YYYY-MM-DD");
-      var fechaApertura = moment__WEBPACK_IMPORTED_MODULE_1___default()(this.form.FechaApertura, "YYYY-MM-DD");
-      var fechaSistema = moment__WEBPACK_IMPORTED_MODULE_1___default()().startOf('day'); // Asegurar que la fecha del sistema no tenga hora
+      // Convertir fechas a UTC para evitar problemas de zona horaria
+      var fechaIngreso = moment__WEBPACK_IMPORTED_MODULE_1___default.a.utc(this.form.FechaRegistroInter, "YYYY-MM-DD");
+      var fechaApertura = moment__WEBPACK_IMPORTED_MODULE_1___default.a.utc(this.form.FechaApertura, "YYYY-MM-DD");
+      var fechaSistema = moment__WEBPACK_IMPORTED_MODULE_1___default.a.utc().startOf('day'); // Fecha del sistema sin hora en UTC
 
-      // Verificar si las fechas son válidas
+      // Validar si las fechas son válidas
       if (!fechaIngreso.isValid() || !fechaApertura.isValid()) {
         this.$toast('error', 'Una de las fechas ingresadas no es válida.');
         return;

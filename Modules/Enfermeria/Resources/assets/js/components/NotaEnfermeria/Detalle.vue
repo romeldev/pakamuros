@@ -548,39 +548,39 @@ export default {
         //     }
         // },
         validofechaInter() {
-            // Asegurar que el campo horaintervencion esté vacío si existe
-            if (this.form.horaintervencion !== "") {
-                this.form.horaintervencion = '';
-            }
+    // Asegurar que el campo horaintervencion esté vacío si existe
+    if (this.form.horaintervencion !== "") {
+        this.form.horaintervencion = '';
+    }
 
-            // Convertir las fechas a objetos Moment
-            let fechaIngreso = moment(this.form.FechaRegistroInter, "YYYY-MM-DD");
-            let fechaApertura = moment(this.form.FechaApertura, "YYYY-MM-DD");
-            let fechaSistema = moment().startOf('day'); // Asegurar que la fecha del sistema no tenga hora
+    // Convertir fechas a UTC para evitar problemas de zona horaria
+    let fechaIngreso = moment.utc(this.form.FechaRegistroInter, "YYYY-MM-DD");
+    let fechaApertura = moment.utc(this.form.FechaApertura, "YYYY-MM-DD");
+    let fechaSistema = moment.utc().startOf('day'); // Fecha del sistema sin hora en UTC
 
-            // Verificar si las fechas son válidas
-            if (!fechaIngreso.isValid() || !fechaApertura.isValid()) {
-                this.$toast('error', 'Una de las fechas ingresadas no es válida.');
-                return;
-            }
+    // Validar si las fechas son válidas
+    if (!fechaIngreso.isValid() || !fechaApertura.isValid()) {
+        this.$toast('error', 'Una de las fechas ingresadas no es válida.');
+        return;
+    }
 
-            // Validar que FechaRegistroInter sea igual o mayor a FechaApertura
-            if (!fechaIngreso.isSameOrAfter(fechaApertura, 'day')) {
-                this.form.FechaRegistroInter = '';
-                console.log("La fecha de ingreso no es igual o mayor a la fecha de apertura.");
-                this.$toast('error', 'La fecha de ingreso debe ser igual o mayor a la fecha de apertura.');
-            }
-            // Validar que FechaRegistroInter no sea mayor a la fecha del sistema
-            else if (fechaIngreso.isAfter(fechaSistema, 'day')) {
-                this.form.FechaRegistroInter = '';
-                console.log("La fecha de ingreso no debe ser mayor a la fecha del sistema.");
-                this.$toast('error', 'La fecha de ingreso no debe ser mayor a la fecha del sistema.');
-            }
-            else {
-                console.log("Las fechas son válidas.");
-                // Aquí puedes proceder con la lógica adicional
-            }
-        },
+    // Validar que FechaRegistroInter sea igual o mayor a FechaApertura
+    if (!fechaIngreso.isSameOrAfter(fechaApertura, 'day')) {
+        this.form.FechaRegistroInter = '';
+        console.log("La fecha de ingreso no es igual o mayor a la fecha de apertura.");
+        this.$toast('error', 'La fecha de ingreso debe ser igual o mayor a la fecha de apertura.');
+    }
+    // Validar que FechaRegistroInter no sea mayor a la fecha del sistema
+    else if (fechaIngreso.isAfter(fechaSistema, 'day')) {
+        this.form.FechaRegistroInter = '';
+        console.log("La fecha de ingreso no debe ser mayor a la fecha del sistema.");
+        this.$toast('error', 'La fecha de ingreso no debe ser mayor a la fecha del sistema.');
+    } 
+    else {
+        console.log("Las fechas son válidas.");
+        // Aquí puedes proceder con la lógica adicional
+    }
+},
 
         // validofechaEvolu() {
         //     // Usar Moment.js para manejar fechas
