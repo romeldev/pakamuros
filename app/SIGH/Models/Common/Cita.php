@@ -31,7 +31,9 @@ class Cita extends ModelSIGH {
         'HoraSolicitud',
         'EsCitaAdicional',
         'FechaReferencia',
-        'IdEmpleadoPrueba'
+        'IdEmpleadoPrueba',
+        'NombreSolicitante',
+        'Telefono',
     ];
 
     protected $casts = [
@@ -189,6 +191,8 @@ class Cita extends ModelSIGH {
         $this->IdProducto = $request->IdProducto;
         $this->EsCitaAdicional = $request->EsCitaAdicional?? false;
         $this->FechaReferencia = $request->FechaReferencia? Carbon::create($request->FechaReferencia)->format('d/m/Y') : null;
+        $this->NombreSolicitante = $request->NombreSolicitante;
+        $this->Telefono = $request->Telefono;
         $this->save();
         // dd('cita', $this->toArray([
         //     'FechaSolicitud',
