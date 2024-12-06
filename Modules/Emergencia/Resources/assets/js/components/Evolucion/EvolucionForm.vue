@@ -38,7 +38,7 @@
         </v-row>
 
         <!-- Subjetivo -->
-        <v-row class="m-2" v-if="esEvolucionCero==false || evolucion.IdTipoServicio == 3">
+        <v-row class="m-2" v-if="esEvolucionCero==false || evolucion.IdTipoServicio == IdServicioHospi">
             <v-col cols="12">
                 <v-textarea dense rows="2" outlined
                     v-model="form.Subjetivo"
@@ -50,7 +50,7 @@
         </v-row>
 
         <!-- ANAMNESIS -->
-        <div v-if="esEvolucionCero && evolucion.IdTipoServicio != 3">
+        <div v-if="esEvolucionCero && evolucion.IdTipoServicio != IdServicioHospi">
             <v-divider class="my-0"></v-divider>
             <v-card-subtitle>
                 <v-icon left>mdi-clipboard-edit-outline</v-icon>
@@ -139,7 +139,7 @@
         </v-row>
 
 
-        <div v-if="esEvolucionCero==false || esHospi">
+        <div v-if="esEvolucionCero==false || evolucion.IdTipoServicio == IdServicioHospi">
             <v-divider class="mb-0"></v-divider>
             <v-row class="mx-2 mt-3">
                 <!-- Apreciacion -->
@@ -198,7 +198,7 @@
 
         <v-card-actions class="mx-3" v-if="form.IdEvolucion">
             <v-btn
-                v-if="(form.IdEvolucion != evolucionCeroAtencion.IdEvolucion || evolucion.IdTipoServicio == 3) && (evolucion.SeHospitaliza=='NO' || evolucion.IdAtencion != estanciaActual.IdAtencion)"
+                v-if="(form.IdEvolucion != evolucionCeroAtencion.IdEvolucion || evolucion.IdTipoServicio == IdServicioHospi) && (evolucion.SeHospitaliza=='NO' || evolucion.IdAtencion != estanciaActual.IdAtencion)"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
                 class="info"
@@ -228,7 +228,7 @@
             </v-btn>
 
             <v-btn
-                v-if="form.IdEvolucion == evolucionCeroAtencion.IdEvolucion && evolucion.IdTipoServicio != 3 && evolucionCeroAtencion.SeHospitaliza=='NO'"
+                v-if="form.IdEvolucion == evolucionCeroAtencion.IdEvolucion && evolucion.IdTipoServicio != IdServicioHospi && evolucionCeroAtencion.SeHospitaliza=='NO'"
                 @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
@@ -324,6 +324,7 @@ export default {
                 GeneraEnfermedadActual: false,
                 SeHospitaliza: 'NO', // add  
             }),
+            IdServicioHospi: 3,
         }
     },
 
@@ -336,7 +337,7 @@ export default {
         }),
 
         esHospi(){
-            return this.estanciaActual.IdTipoServicio === 3
+            return this.estanciaActual.IdTipoServicio === IdServicioHospi
         },
 
         message(){ //add

@@ -69,6 +69,12 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="confirmar(item)" v-if="!readMode && item.FechaCierre && item.IdBalanceHidrico== ultimoBalance.IdBalanceHidrico">
+                                <v-list-item-icon>
+                                    <v-icon>fa fa-folder-open</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Abrir Balance</v-list-item-title>
+                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>
@@ -122,7 +128,11 @@ export default {
 
     computed:{
         _sortedItems() {
-            return this.items.slice().sort((a, b) => new Date(a.FechaApertura) - new Date(b.FechaApertura))
+            return this.items.slice().sort((a, b) => new Date(b.FechaApertura) - new Date(a.FechaApertura))
+        },
+
+        ultimoBalance(){
+            return this.items.filter(item => item.IdAtencion = this.IdAtencion).at(0) || {};
         }
     },
 
@@ -161,6 +171,34 @@ export default {
                 this.items.unshift(item)
                 //this.items.push(item)
                 //this.getData()
+            }
+        },
+
+        confirmar(item){
+            const message = `Está seguro de abrir balance ¿Desea continuar?`
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: message,
+                    callback: () => {
+                        this.abrirBalance(item);
+                    },
+                });
+        },
+
+        async abrirBalance(item){
+            try {
+                this.saving = true
+                const { data } = await axios.post(`/enfermeria/bHidrico/${item.IdBalanceHidrico}/abrir`,)
+                this.updateItem({
+                    action: 'edit',
+                    item: data.data,
+                });
+                this.$toast('success','Balance aperturado')
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally{
+                this.dialog = false
+                this.saving = false
             }
         },
 
