@@ -31,11 +31,14 @@
                         </v-autocomplete>
                     </v-col>
                     <v-col class="d-flex" cols="6" md="6">
-                        <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
+                        <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="UPS Su Salud"
                             hide-details="auto" v-model="form.IdUps"
                             :error="form.errors.has('IdUps')"
                             :error-messages="form.errors.get('IdUps')"
                             dense outlined>
+                            <template v-slot:item="{ item }">
+                                <strong>{{ item.CodigoSuSalud }} - {{ item.text }}</strong>
+                            </template>
                         </v-autocomplete>
                     </v-col>
                 </v-row>

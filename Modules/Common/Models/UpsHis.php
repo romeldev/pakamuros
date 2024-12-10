@@ -20,10 +20,11 @@ class UpsHis extends ModelSIGH
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('Denominacion')->get()->transform(function ($item) {
             return [
                 'value' => $item->Id,
-                'text'  => $item->Denominacion,
+                // 'text'  => $item->Denominacion,
+                'text'  => $item->Codigo . ' - ' . $item->Denominacion,
             ];
         });
     }
