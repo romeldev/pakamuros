@@ -6,7 +6,7 @@
                 <v-col cols="12" sm="6" v-show="!readonly">
                     <v-autocomplete dense outlined
                         ref="autocomplete"
-                        :items="nivelAreas"
+                        :items="nivelAreas" clearable
                         item-value="IdTipoArea"
                         item-text="Descripcion"
                         label="Nivel de Área"
@@ -22,7 +22,7 @@
                 <v-col cols="12" sm="6" v-show="!readonly">
                     <v-autocomplete dense outlined
                         ref="autocomplete2"
-                        :items="subAreas"
+                        :items="subAreas" clearable
                         label="Área Específica"
                         item-value="IdNodo"
                         item-text="Descripcion"

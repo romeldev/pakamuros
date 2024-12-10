@@ -151,7 +151,7 @@ class CommonController extends Controller
 
     private function getMetaOrganigramaForm(Request $request)
     {
-        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        // Obtener
         $data['TiposArea'] = TipoArea::displaySelect();
         $data['TipoPadre'] = Organigrama::displaySelect();
 

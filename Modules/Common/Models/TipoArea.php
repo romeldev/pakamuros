@@ -21,7 +21,7 @@ class TipoArea extends ModelSIGH
     protected $casts = [
         'IdTipoArea' => 'integer',
         'Estado' => 'boolean',
-        // 'Descripcion'  => 'integer',
+        'Nivel'  => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
