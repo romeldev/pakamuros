@@ -401,7 +401,8 @@ class ReporteController extends Controller
                                     ');
                             } else {
                                 $q->leftjoin(
-                                    DB::raw('(SELECT TOP 1 * FROM SISJAEN.dbo.enf_signos_vitales AS enfsv1 WHERE enfsv1.IdAtencion = Atenciones.IdAtencion ORDER BY enfsv1.IdSignoVital DESC) AS enfsv'),
+                                    //DB::raw('(SELECT TOP 1 * FROM SISJAEN.dbo.enf_signos_vitales AS enfsv1 WHERE enfsv1.IdAtencion = Atenciones.IdAtencion ORDER BY enfsv1.IdSignoVital DESC) AS enfsv'),
+                                    DB::raw('(SELECT * FROM SISJAEN.dbo.enf_signos_vitales AS enfsv1 WHERE enfsv1.IdSignoVital = ( SELECT MAX(IdSignoVital)  FROM SISJAEN.dbo.enf_signos_vitales AS enfsv2 WHERE enfsv2.IdSignoVital = enfsv1.IdSignoVital )) AS enfsv'),
                                     'enfsv.IdAtencion', '=', 'Atenciones.IdAtencion'
                                 )
                                 ->selectRaw('
@@ -422,7 +423,9 @@ class ReporteController extends Controller
                             $q->whereDate($parametroFecha, '>=', $request->fecha_desde);
                         }else $q->whereDate($parametroFecha, '<=', $request->fecha_hasta);
                         
-                    });
+                    })
+                    ->orderBy('Atenciones.IdAtencion');
+
                     
         return $data;
     }
