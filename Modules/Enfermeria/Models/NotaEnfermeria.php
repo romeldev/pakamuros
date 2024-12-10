@@ -142,9 +142,9 @@ class NotaEnfermeria extends ModelBase
             ->orderBy('IdSignoVital', 'desc')
             ->first();
 
-        if (!$signoVital) {
-            throw new \Exception("No se encontró el registro de signos vitales para la atención proporcionada", 1);
-        }
+        // if (!$signoVital) {
+        //     throw new \Exception("No se encontró el registro de signos vitales para la atención proporcionada", 1);
+        // }
         $idSignoVital = $signoVital->IdSignoVital;
 
         date_default_timezone_set('America/Lima');

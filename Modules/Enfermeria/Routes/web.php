@@ -39,6 +39,8 @@ Route::prefix('enfermeria')->group(function() {
     Route::get('notas-enfermeria/eliminar-nota/{id}', 'NotaEnfermeriaController@eliminarnota');
     Route::get('notas-enfermeria/getMetaEnfermeroForm/', 'NotaEnfermeriaController@getMetaEnfermeroForm');
     Route::get('get_nombre_paciente/{id}', 'NotaEnfermeriaController@get_nombre_paciente');
+    Route::get('get_nombre_servicio/{id}', 'NotaEnfermeriaController@get_nombre_servicio');
+    Route::get('get_nombre_usuario', 'NotaEnfermeriaController@get_nombre_usuario');
     Route::post('actualizar_notas_null/{id}', 'NotaEnfermeriaController@updatenotasnull');
     Route::post('actualizar_notasdatossubjetivos_null/{id}', 'NotaEnfermeriaController@updatenotadatossubjetivossnull');
     Route::post('saveupdateEnfNotasDiagnosticos', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');

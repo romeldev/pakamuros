@@ -42,7 +42,7 @@
                                     </v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item  @click="clickCrud('edit', item, index)" v-if="!readMode" :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
+                                <v-list-item  @click="clickCrud('edit', item, index)" >
                                     <v-list-item-icon>
                                         <v-icon>mdi-pencil</v-icon>
                                     </v-list-item-icon>
@@ -50,7 +50,7 @@
                                 </v-list-item>
 
 
-                                <v-list-item  @click="clickCrud('delete', item, index)" v-if="!readMode" :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
+                                <v-list-item  @click="clickCrud('delete', item, index)">
                                     <v-list-item-icon>
                                         <v-icon color="error">mdi-delete</v-icon>
                                     </v-list-item-icon>
@@ -72,12 +72,16 @@
                                     </v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item v-if="controlestadoabierto ===0"  @click="reabrirItem(item)">
-                                    <v-list-item-icon>
-                                        <v-icon color="primary">mdi-reload</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Reabrir</v-list-item-title>
-                                </v-list-item>
+                                <v-list-item 
+                                v-if="controlestadoabierto === 0 && !readMode" 
+                                @click="reabrirItem(item)" 
+                                :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)"
+                              >
+                                <v-list-item-icon>
+                                  <v-icon color="primary">mdi-reload</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Reabrir</v-list-item-title>
+                              </v-list-item>
                          
 
                             </template>
