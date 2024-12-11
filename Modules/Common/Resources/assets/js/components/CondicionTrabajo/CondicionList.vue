@@ -24,7 +24,7 @@
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         label="Descripcion"
-                        v-model="form.descripcion"
+                        v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -41,8 +41,8 @@
         hide-default-footer
         :loading="loading">
 
-          <!-- <template v-slot:[`item.descripcion`]="{ item }">
-            {{ item.descripcion | capitalize }}
+          <!-- <template v-slot:[`item.Descripcion`]="{ item }">
+            {{ item.Descripcion | capitalize }}
           </template> -->
 
           <template v-slot:[`item.actions`]="{ item, index }" >
@@ -110,13 +110,14 @@
       apiResource: '/common/condiciontrabajo', //referencia a mi Routes/web.php
       loading: false,
       headers: [
-        { text: 'Id', value: 'idCondicion' },
-        { text: 'Descripción', value: 'descripcion' },
+        { text: 'Id', value: 'IdCondicionTrabajo' },
+        { text: 'Descripción', value: 'Descripcion' },
+        { text: 'Condición HIS', value: 'IdCondicionHis', align: 'center'  },
         { text: 'Operaciones', value: 'actions', width: 100, align: 'center' },
       ],
       form: new Form({
-        idCondicion: null,
-        descripcion: null,
+        IdCondicionTrabajo: null,
+        Descripcion: null,
       }),
       items: [],
         itemsPerPage: 10,
@@ -169,12 +170,12 @@
       if (action === 'create') {
         this.items.unshift(item)
       } else if (action === 'delete') {
-        const foundIndex = this.items.findIndex(x => x.idCondicion === item.idCondicion)
+        const foundIndex = this.items.findIndex(x => x.IdCondicionTrabajo === item.IdCondicionTrabajo)
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1)
         // }
       } else if (action === 'edit') {
-        const foundIndex = this.items.findIndex(x => x.idCondicion === item.idCondicion);
+        const foundIndex = this.items.findIndex(x => x.IdCondicionTrabajo === item.IdCondicionTrabajo);
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1, item);
         // }

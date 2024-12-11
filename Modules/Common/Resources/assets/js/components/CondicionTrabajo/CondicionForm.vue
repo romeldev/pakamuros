@@ -16,16 +16,30 @@
           </v-btn>
         </v-card-title>
         <v-card-text class="pt-3">
-          <v-col cols="12" md="12">
+          <v-col cols="12" md="8">
             <v-text-field
               dense
               outlined
               type="text"
               label="Descripcion"
-              v-model="form.descripcion"
+              v-model="form.Descripcion"
               hide-details="auto"
-              :error="form.errors.has('descripcion')"
-              :error-messages="form.errors.get('descripcion')"
+              :error="form.errors.has('Descripcion')"
+              :error-messages="form.errors.get('Descripcion')"
+              :loading="loadingMeta"
+              :readonly="readonly"
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-text-field
+              dense
+              outlined
+              type="text"
+              label="Condición HIS"
+              v-model="form.IdCondicionHis"
+              hide-details="auto" clearable
+              :error="form.errors.has('IdCondicionHis')"
+              :error-messages="form.errors.get('IdCondicionHis')"
               :loading="loadingMeta"
               :readonly="readonly"
             ></v-text-field>
@@ -77,8 +91,9 @@ export default {
       loading: false,
 
       form: new Form({
-        idCondicion: null,
-        descripcion: null,
+        IdCondicionTrabajo: null,
+        Descripcion: null,
+        IdCondicionHis: null,
       }),
       action: null,
       loadingMeta: false,
@@ -127,10 +142,10 @@ export default {
             :  this.action == 'delete'
             ? 'DELETE'
             : 'POST';
-          const url = 
+          const url =
             method=='POST'
               ? `${this.apiResource}`:
-              `${this.apiResource}/${this.form.idCondicion}`
+              `${this.apiResource}/${this.form.IdCondicionTrabajo}`
 
 
         const { data } = await this.form.submit(method, url)
