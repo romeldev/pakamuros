@@ -496,9 +496,7 @@ export default {
                     service: 'getMetaCatalogoServicioForm',
                 }
                 const {data} = await this.form.get('/common', {params})
-                this.meta = data.data
-                console.log('tipo::'+this.meta.tiposActividad);
-                
+                this.meta = data.data     
                 this.loadedMeta = true
             } catch (error) {
                 console.error(error.message)
