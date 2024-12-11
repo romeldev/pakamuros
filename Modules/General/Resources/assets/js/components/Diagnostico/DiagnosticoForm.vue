@@ -136,6 +136,17 @@
                             :error-messages="form.errors.get('Restriccion')"
                         ></v-checkbox>
                     </v-col>
+                    <!-- Tipo Actividad His-->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.tiposActividad"
+                            label="Tipo Actividad His"
+                            v-model="form.IdTipoActividad"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTipoActividad')"
+                            :error-messages="form.errors.get('IdTipoActividad')"
+                        ></v-autocomplete>
+                    </v-col>
 
                     <!-- Bloque Restriccion -->
                     <v-col cols="12">
@@ -279,6 +290,7 @@ export default {
                 FechaInicioVigencia: null,
                 EsActivo: null,
                 CodigoSis: null,
+                IdTipoActividad: null,
             }),
 
             action: null,
@@ -288,6 +300,7 @@ export default {
                 capitulos: [],
                 grupos: [],
                 categorias: [],
+                tiposActividad: [],
             },
             loadingMeta: false,
             loadedMeta: false,

@@ -153,7 +153,7 @@
                             </v-col>
 
                             <v-col cols="12">
-                                <v-select dense outlined
+                                <v-autocomplete dense outlined clearable
                                     :items="meta.tiposActividad"
                                     label="Tipo Actividad His"
                                     v-model="form.IdTipoActividad"
@@ -161,7 +161,7 @@
                                     :error="form.errors.has('IdTipoActividad')"
                                     :error-messages="form.errors.get('IdTipoActividad')"
                                     :readonly="readonly"
-                                ></v-select>
+                                ></v-autocomplete>
                             </v-col>
                             
                         </v-row>

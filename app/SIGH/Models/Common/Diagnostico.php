@@ -162,6 +162,7 @@ class Diagnostico extends ModelSIGH {
         $this->EsActivo = $request->EsActivo;
         $this->CodigoSis = $request->CodigoSis;
         $this->Validado = $request->Validado;
+        $this->IdTipoActividad = $request->IdTipoActividad;
         $this->save();
         // dd('dx', $this->toArray());
         return $this;
