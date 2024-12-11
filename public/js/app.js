@@ -136835,6 +136835,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    IdAtencion: {
+      type: Number
+    },
+    Atencion: {
+      type: Object
+    },
+    readMode: {
+      type: Boolean,
+      "default": false
+    }
+  },
   data: function data() {
     return {
       icon: 'notranslate mdi mdi-clipboard-edit-outline theme--lighte',

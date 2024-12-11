@@ -111,6 +111,13 @@ import { mapState } from 'vuex'
 import moment from "moment";
 
 export default {
+    props: {
+        IdAtencion: { type: Number },
+        Atencion: { type: Object },
+        readMode: { type: Boolean, default: false },
+    },
+
+  
     data() {
         return {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--lighte',
@@ -423,6 +430,9 @@ export default {
                         this.$toast('error', 'La fecha y hora apertura debe ser mayor o posterior a la última fecha de cierre registrada y no mayor a la fecha actual.');
                         return;
                     }
+        
+
+               
 
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)

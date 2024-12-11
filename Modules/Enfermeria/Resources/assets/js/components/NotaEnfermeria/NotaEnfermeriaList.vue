@@ -204,6 +204,7 @@ export default {
                 const params = {
                     IdAtencion: this.IdAtencion,
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+                  
                 }
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
@@ -216,6 +217,7 @@ export default {
                     } else if (item.Estado.toLowerCase() === "cerrado") {
                         countCerrado++;
                     }
+                    
                 });
                 this.controlestadoabierto = countAbierto
                 this.controlestadocerrado = countCerrado

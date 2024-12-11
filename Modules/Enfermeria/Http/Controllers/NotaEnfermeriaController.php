@@ -35,7 +35,6 @@ class NotaEnfermeriaController extends Controller
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
-        // $data = NotaEnfermeria::where('IdAtencion', $request->IdAtencion)
         $data = NotaEnfermeria::whereIn('IdAtencion', [$request->IdAtencion, $request->IdEmerHosp])
             ->orderBy('FechaApertura', 'DESC')
             ->orderBy('Estado', 'ASC')
@@ -62,7 +61,20 @@ class NotaEnfermeriaController extends Controller
         return new NotaEnfermeriaResource($notaEnefermeria);
     }
  
-    public function obtenerultimafecha_apertura($idAtencion)
+    // public function obtenerultimafecha_apertura($idAtencion)
+    // {
+    //     // Verifica si se pasó el IdAtencion
+    //     // if (is_null($idAtencion)) {
+    //     //     return response()->json(['error' => 'IdAtencion no está definido.'], 400);
+    //     // }
+    //     $notaDiag = NotaEnfermeria::where('IdAtencion',$idAtencion)->orderBy('FechaCierre', 'desc')
+    //         ->first();
+    //     if (!$notaDiag) {
+    //         return response()->json(['message' => 'No hay notas de enfermería previas. Puede crear una nueva nota.'], 200);
+    //     }
+    //     return response()->json($notaDiag);
+    // }
+     public function obtenerultimafecha_apertura($idAtencion)
     {
         // Verifica si se pasó el IdAtencion
         // if (is_null($idAtencion)) {
@@ -75,6 +87,9 @@ class NotaEnfermeriaController extends Controller
         }
         return response()->json($notaDiag);
     }
+     
+
+
 
     public function update(NotaEnfermeriaRequest $request, NotaEnfermeria $notaEnfermeria)
     {
@@ -123,6 +138,7 @@ class NotaEnfermeriaController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
 
     public function obtenerNotaEnfermeria($idAtencion)
     {
