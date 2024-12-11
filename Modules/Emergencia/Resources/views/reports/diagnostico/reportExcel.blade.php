@@ -86,115 +86,77 @@
         </thead>
         <tbody>
             @foreach ($atenciones as $key => $atencion)
-
+            
                 <tr>
                     <td>{{ $key+1 }}</td>
-                    <td>{{ $atencion->IdCuentaAtencion }}</td>
-                    <td>{{ $atencion->paciente->NroHistoriaClinica }}</td>
-                    <td>{{ $atencion->paciente->NroDocumento }}</td>
-                    <td>{{ $atencion->paciente->ApellidoPaterno }}</td>
-                    <td>{{ $atencion->paciente->ApellidoMaterno }}</td>
-                    <td>{{ $atencion->paciente->PrimerNombre }}</td>
-                    <td>{{ $atencion->paciente->sexo->Descripcion }}</td>
-                    <td>{{ $atencion->Edad }}</td>
-                    <td>{{ $atencion->TipoEdad->Codigo }}</td>
-                    <td>{{ $atencion->paciente->distritoDomicilio->provincia->departamento->Nombre }}</td>
-                    <td>{{ $atencion->paciente->distritoDomicilio->provincia->Nombre }}</td>
-                    <td>{{ $atencion->paciente->distritoDomicilio->Nombre }}</td>
-                    <td>{{ $atencion->paciente->centroPobladoProcedencia->Nombre }}</td>
-                    <td>{{ $atencion->fuenteFinanciamiento->Descripcion }}</td>
-                    <td>{{ Carbon::parse($atencion->FechaIngreso)->format('d-m-Y') }}</td>
-                    <td>{{ Carbon::parse($atencion->HoraIngreso)->format('H:i:s') }}</td>
-                    <td>{{ $atencion->FechaEgreso ? Carbon::parse($atencion->FechaEgreso)->format('d-m-Y') : '' }}</td>
-                    <td>{{ $atencion->FechaEgreso ? Carbon::parse($atencion->HoraEgreso)->format('H:i:s') : '' }}</td>
-                    <td>{{ $atencion->CondicionAlta->Descripcion }}</td>
-                    <td>{{ $atencion->servicioIngreso->Nombre }}</td>
-                    <td>{{ $atencion->FechaEgreso ? $atencion->servicioEgreso->Nombre : '' }}</td>
-                    <td>{{ $atencion->tipoAlta->Descripcion }}</td>
-                    <td>{{ $atencion->cuenta->usuarioCrea->ApellidoPaterno }} {{ $atencion->cuenta->usuarioCrea->ApellidoMaterno }} {{ $atencion->cuenta->usuarioCrea->Nombres }}</td>
-                    <td>{{ Carbon::parse($atencion->cuenta->FechaCreacion)->format('d-m-Y H:i:s') }}</td>
-                    <td>{{ $atencion->gravedad->Descripcion }}</td>
-                    @if ($tipoServicio == 'H')
-                        <td>{{ $atencion->atencionCe->TriajePresion }}</td>
-                        <td>{{ $atencion->atencionCe->TriajeTemperatura }}</td>
-                        <td>{{ $atencion->atencionCe->TriajeSaturacion }}</td>
-                        <td>{{ $atencion->atencionCe->TriajeFrecRespiratoria }}</td>
-                        <td>{{ $atencion->atencionCe->TriajeFrecCardiaca }}</td>
-                    @else
-                        @if ($filtro == 'I')
-                            <td>{{ $atencion->triajeIngreso->signosVitales->Presion }}</td>
-                            <td>{{ $atencion->triajeIngreso->signosVitales->Temp }}</td>
-                            <td>{{ $atencion->triajeIngreso->signosVitales->Sato2 }}</td>
-                            <td>{{ $atencion->triajeIngreso->signosVitales->Fr }}</td>
-                            <td>{{ $atencion->triajeIngreso->signosVitales->Fc }}</td>
-                        @else
-                            <td>{{ $atencion->ultimosSignosVitalesEnf->Presion }}</td>
-                            <td>{{ $atencion->ultimosSignosVitalesEnf->Temp }}</td>
-                            <td>{{ $atencion->ultimosSignosVitalesEnf->Sato2 }}</td>
-                            <td>{{ $atencion->ultimosSignosVitalesEnf->Fr }}</td>
-                            <td>{{ $atencion->ultimosSignosVitalesEnf->Fc }}</td> 
-                        @endif
-                        
-                    @endif
+                    <td>{{ $atencion['IdCuentaAtencion'] }}</td>
+                    <td>{{ $atencion['NroHistoriaClinica'] }}</td>
+                    <td>{{ $atencion['NroDocumento'] }}</td>
+                    <td>{{ $atencion['ApellidoPaterno'] }}</td>
+                    <td>{{ $atencion['ApellidoMaterno'] }}</td>
+                    <td>{{ $atencion['PrimerNombre'] }}</td>
+                    <td>{{ $atencion['Sexo'] }}</td>
+                    <td>{{ $atencion['Edad'] }}</td>
+                    <td>{{ $atencion['EdadCodigo'] }}</td>
+                    <td>{{ $atencion['Departamento'] }}</td>
+                    <td>{{ $atencion['Provincia'] }}</td>
+                    <td>{{ $atencion['Distrito'] }}</td>
+                    <td>{{ $atencion['CentroPoblado'] }}</td>
+                    <td>{{ $atencion['FuenteFinanciamiento'] }}</td>
+                    <td>{{ Carbon::parse($atencion['FechaIngreso'])->format('d-m-Y') }}</td>
+                    <td>{{ Carbon::parse($atencion['HoraIngreso'])->format('H:i:s') }}</td>
+                    <td>{{ $atencion['FechaEgreso'] ? Carbon::parse($atencion['FechaEgreso'])->format('d-m-Y') : '' }}</td>
+                    <td>{{ $atencion['FechaEgreso'] ? Carbon::parse($atencion['HoraEgreso'])->format('H:i:s') : '' }}</td>
+                    <td>{{ $atencion['CondicionAlta'] }}</td>
+                    <td>{{ $atencion['ServicioIngreso'] }}</td>
+                    <td>{{ $atencion['FechaEgreso'] ? $atencion['ServicioEgreso'] : '' }}</td>
+                    <td>{{ $atencion['TipoAlta'] }}</td>
+                    <td>{{ $atencion['UsuarioApellidoPaterno'] }} {{ $atencion['UsuarioApellidoMaterno'] }} {{ $atencion['UsuarioNombres'] }}</td>
+                    <td>{{ Carbon::parse($atencion['FechaCreacion'])->format('d-m-Y H:i:s') }}</td>
+                    <td>{{ $atencion['Gavedad'] }}</td>
+                    <td>{{ $atencion['Presion'] }}</td>
+                    <td>{{ $atencion['Temperatura'] }}</td>
+                    <td>{{ $atencion['Saturacion'] }}</td>
+                    <td>{{ $atencion['FrecuenciaRespiratoria'] }}</td>
+                    <td>{{ $atencion['FrecuenciaCardiaca'] }}</td>
 
                     <!-- DX INGRESO -->
-                    @foreach (range(0,7) as $index)
+                    @foreach (range(1,8) as $index)
                         <td>    
-                            @if ( isset($atencion->AtencionDiagnosticosIngreso[$index]))
-                                {{$atencion->DiagnosticosIngreso[$index]->diagnostico->CodigoCIE10}}
-                            @endif 
+                           {{ $atencion['DX_INGRESO_'.$index]}}
                         </td>
                     @endforeach
-                    <!-- DX EGRESO -->
-                    @foreach (range(0,7) as $index)
+                    @foreach (range(1,8) as $index)
                         <td>    
-                            @if ( isset($atencion->AtencionDiagnosticosEgreso[$index]))
-                                {{$atencion->DiagnosticosEgreso[$index]->diagnostico->CodigoCIE10}}
-                            @endif 
+                            {{ $atencion['DX_EGRESO_'.$index]}}
                         </td>
                     @endforeach
-                    <!-- TRANSFERENCIA -->
-                    @foreach (range(0,7) as $index)
-                        <td>    
-                            @if ( isset($atencion->Estancias[$index]))
-                                {{$atencion->Estancias[$index]->servicio->Nombre}}
-                            @endif 
+
+                    @foreach (range(1,8) as $index)
+
+                        <td> 
+                            {{$atencion['EST_SERVICIO_'.$index]}}
                         </td>
                         <td>
-                            @if ( isset($atencion->Estancias[$index]))
-                                {{ $atencion->Estancias[$index]->FechaHoraOcupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraOcupacion)->format('d-m-Y H:i:s') : '' }}
-                            @endif 
+                            {{$atencion['EST_FECHA_ING_'.$index] ? Carbon::parse($atencion['EST_FECHA_ING_'.$index])->format('d-m-Y H:i:s') : ''}}
                         </td>
                         <td>
-                            @if ( isset($atencion->Estancias[$index]))
-                                {{ $atencion->Estancias[$index]->FechaHoraDesocupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraDesocupacion)->format('d-m-Y H:i:s') : '' }}
-                            @endif 
+                            {{$atencion['EST_FECHA_EGR_'.$index] ? Carbon::parse($atencion['EST_FECHA_EGR_'.$index])->format('d-m-Y H:i:s') : ''}}
                         </td>
                         <td>
-                            @if ( isset($atencion->Estancias[$index]))
-                                @php
-                                    $medicoDeriva = $atencion->Estancias[$index]->medicoEnvia->empleado
-                                @endphp
-                                {{$medicoDeriva->ApellidoPaterno. ' '.$medicoDeriva->ApellidoMaterno.' '.$medicoDeriva->Nombres}}
-                            @endif 
+                            {{$atencion['EST_MEDICO_DERIVA_'.$index] }}
                         </td>
                         <td>
-                            @if ( isset($atencion->Estancias[$index]))
-                                @php
-                                    $medicoRecibe = $atencion->Estancias[$index]->medicoRecibe->empleado
-                                @endphp
-                                {{$medicoRecibe->ApellidoPaterno. ' '.$medicoRecibe->ApellidoMaterno.' '.$medicoRecibe->Nombres}}
-                            @endif 
+                            {{$atencion['EST_MEDICO_RECIBE_'.$index] }}
                         </td>
                     @endforeach
-                    <!-- DX TRANSFERENCIA -->
-                    @foreach (range(0,7) as $index)
-                        <td>    
-                            @if (isset($atencion->Estancias[$index]))
-                                {{$atencion->Estancias[$index]->diagnostico->CodigoCIE10}}
-                            @endif  
+
+                    @foreach (range(1,8) as $index)
+                        <td>
+                            {{$atencion['DX_'.$index] }}
                         </td>
                     @endforeach
+                    
 
                 </tr>
 
