@@ -64,12 +64,6 @@ class NotaEnfermeriaController extends Controller
         return new NotaEnfermeriaResource($notaEnefermeria);
     }
 
-    // public function obtenerultimafecha_apertura(NotaEnfermeria $notaEnefermeria)
-    // {
-    //     // dd($notaEnefermeria->all());
-    //     $notaDiag = NotaEnfermeria::orderBy('FechaCierre', 'desc')->first();
-    //     return response()->json($notaDiag);
-    // }
     public function obtenerultimafecha_apertura($idAtencion)
     {
         // Verifica si se pasó el IdAtencion
@@ -84,7 +78,8 @@ class NotaEnfermeriaController extends Controller
 
         // Verifica si se encontraron resultados
         if (!$notaDiag) {
-            return response()->json(['message' => 'No se encontraron notas de enfermería para esta atención.'], 404);
+            // Retorna un mensaje que permita al frontend entender que puede crear una nueva nota
+            return response()->json(['message' => 'No hay notas de enfermería previas. Puede crear una nueva nota.'], 200);
         }
 
         return response()->json($notaDiag);
@@ -138,30 +133,70 @@ class NotaEnfermeriaController extends Controller
         }
     }
 
-    public function cerrarestadonota(NotaEnfermeria $NotaEnfermeria, $id, $fecha, $hora, $idmedico)
+    // public function cerrarestadonota(NotaEnfermeria $NotaEnfermeria, $id, $fecha, $hora, $idmedico)
+    // {
+    //     // Obtén la nota de enfermería por su ID
+    //     $NotaEnfermeria = NotaEnfermeria::where('IdNota', $id)->first();
+
+    //     // Verifica si la nota ya está cerrada
+    //     if ($NotaEnfermeria->Estado == 1) {
+    //         return response()->json(['success' => false, 'message' => "Esta nota ya ha sido cerrada y no se puede editar."]);
+    //     }
+
+    //     // Concatenar fecha y hora de cierre
+    //     $fechacierre = $fecha . ' ' . $hora;
+
+    //     // Actualizar el estado de la nota a cerrado
+    //     $NotaEnfermeria->Estado = 1;
+
+    //     // Formatear la fecha de cierre
+    //     $NotaEnfermeria->FechaCierre = $fechacierre ? Carbon::create($fechacierre): null;
+
+    //     // $NotaEnfermeria->FechaCierre = $fechacierre;
+
+    //     // Asignar el ID del médico que cierra la nota
+    //     $NotaEnfermeria->IdMedico = $idmedico;
+
+    //     // Guardar los cambios en la base de datos
+    //     $NotaEnfermeria->save();
+
+    //     // Retornar respuesta de éxito
+    //     return response()->json(['success' => true, 'message' => "Nota cerrada correctamente"]);
+    // }
+    public function cerrarestadonota(Request $request)
     {
+        // Obtener los parámetros del cuerpo de la solicitud
+        $id = $request->input('idnota');
+        $fecha = $request->input('FechaApertura');
+        $hora = $request->input('HoraApertura');
+        $idmedico = $request->input('IdMedico');
+
         // Obtén la nota de enfermería por su ID
-        $NotaEnfermeria = NotaEnfermeria::where('IdNota', $id)->first();
+        $notaEnfermeria = NotaEnfermeria::find($id);
+
+        // Verifica si la nota existe
+        if (!$notaEnfermeria) {
+            return response()->json(['success' => false, 'message' => "Nota no encontrada."]);
+        }
 
         // Verifica si la nota ya está cerrada
-        if ($NotaEnfermeria->Estado == 1) {
+        if ($notaEnfermeria->Estado == 1) {
             return response()->json(['success' => false, 'message' => "Esta nota ya ha sido cerrada y no se puede editar."]);
         }
-   
+
         // Concatenar fecha y hora de cierre
         $fechacierre = $fecha . ' ' . $hora;
 
+        // Verificar si la fecha y hora de cierre son válidas
+        $fechaCierre = Carbon::parse($fechacierre);
+
         // Actualizar el estado de la nota a cerrado
-        $NotaEnfermeria->Estado = 1;
-
-        // Formatear la fecha de cierre
-        $NotaEnfermeria->FechaCierre = $fechacierre ? Carbon::create($fechacierre)->format('d/m/Y H:i:s') : null;
-
-        // Asignar el ID del médico que cierra la nota
-        $NotaEnfermeria->IdMedico = $idmedico;
+        $notaEnfermeria->Estado = 1;
+        $notaEnfermeria->FechaCierre = $fechaCierre;
+        $notaEnfermeria->IdMedico = $idmedico;
 
         // Guardar los cambios en la base de datos
-        $NotaEnfermeria->save();
+        $notaEnfermeria->save();
 
         // Retornar respuesta de éxito
         return response()->json(['success' => true, 'message' => "Nota cerrada correctamente"]);

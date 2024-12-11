@@ -1,5 +1,10 @@
 <?php
 
+Route::prefix('emergencia')->middleware('multi_auth:web,sanctum,api')->group(function() {
+    Route::get('/triajes/{triaje}/test', 'TriajeController@test');
+    Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
+});
+
 Route::prefix('emergencia')->middleware('auth')->group(function() {
 
     Route::get('/common', 'CommonController@index');
@@ -14,7 +19,6 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     // TRIAJES
     Route::apiResource('/triajes', 'TriajeController');
     Route::get('/triajes/{triaje}/admision', 'TriajeController@admision');
-    Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
     Route::get('/triajes/valores/normales', 'TriajeController@valoresNormales');
     Route::get('/triajes/reporte/general', 'TriajeController@reporteGeneral');
 

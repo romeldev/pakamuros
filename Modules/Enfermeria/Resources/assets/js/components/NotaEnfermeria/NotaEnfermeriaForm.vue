@@ -16,12 +16,12 @@
                 <v-row>
                     <v-col cols="12" sm="6">
                         <v-text-field label="Fecha" type="date" v-model="form.FechaApertura"
-                        style="background-color: white; margin-right: 20px;"   :disabled="action !='create'">
+                        style="background-color: white; margin-right: 20px;"   >
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
                         <v-text-field label="Hora" type="time" v-model="form.HoraApertura" 
-                            style="background-color: white;" :disabled="action !='create'"  >
+                            style="background-color: white;"   >
                         </v-text-field>
                     </v-col>
                     <v-row>
@@ -318,10 +318,16 @@ export default {
                     }
                     this.saving = true;
                     try {
-                        const response = await axios.get(`/enfermeria/notas-enfermeria/cerrar-nota/${this.idnota}/${this.form.FechaApertura}/${this.form.HoraApertura}/${this.form.IdMedico}`);
+                        const response = await axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
+                            idnota: this.idnota,
+                            FechaApertura: this.form.FechaApertura,
+                            HoraApertura: this.form.HoraApertura,
+                            IdMedico: this.form.IdMedico
+                        });
+
+                        // Mostrar mensaje de éxito y emitir evento si la solicitud es exitosa
                         this.$toast('success', response.data.message);
                         this.$emit('submited', { action: this.action, item: response.data, index: this.index });
-                        // Solo cierra el formulario si la llamada a la API es exitosa
                         this.close();
                     } catch (error) {
                         this.$toast('error', error.message);
