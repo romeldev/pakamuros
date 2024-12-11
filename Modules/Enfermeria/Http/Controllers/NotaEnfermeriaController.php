@@ -124,64 +124,6 @@ class NotaEnfermeriaController extends Controller
         }
     }
 
-
-    // public function cerrarestadonota(Request $request)
-    // {
-    //     // Obtener los parámetros del cuerpo de la solicitud
-    //     $id = $request->input('idnota');
-    //     $fecha = $request->input('FechaApertura');
-    //     $hora = $request->input('HoraApertura');
-    //     $idmedico = $request->input('IdMedico');
-
-    //     // Obtén la nota de enfermería por su ID
-    //     $notaEnfermeria = NotaEnfermeria::find($id);
-
-    //     // Verifica si la nota existe
-    //     if (!$notaEnfermeria) {
-    //         return response()->json(['success' => false, 'message' => "Nota no encontrada."]);
-    //     }
-
-    //     // Verifica si la nota ya está cerrada
-    //     if ($notaEnfermeria->Estado == 1) {
-    //         return response()->json(['success' => false, 'message' => "Esta nota ya ha sido cerrada y no se puede editar."]);
-    //     }
-
-    //     // Concatenar fecha y hora de cierre
-    //     $fechacierre = $fecha . ' ' . $hora;
-
-    //     // Verificar si la fecha y hora de cierre son válidas
-    //     $fechaCierre = Carbon::parse($fechacierre);
-
-    //     // Actualizar el estado de la nota a cerrado
-    //     $notaEnfermeria->Estado = 1;
-    //     $notaEnfermeria->FechaCierre = $fechaCierre;
-    //     $notaEnfermeria->IdMedico = $idmedico;
-
-    //     // Guardar los cambios en la base de datos
-    //     $notaEnfermeria->save();
-
-    //     // Retornar respuesta de éxito
-    //     return response()->json(['success' => true, 'message' => "Nota cerrada correctamente"]);
-    // }
-    // public function obtenerFechaApertura($idAtencion)
-    // {
-
-    //     // Realiza la consulta para obtener la última nota de enfermería asociada a IdAtencion
-    //     $nota = NotaEnfermeria::where('IdAtencion', $idAtencion)
-    //         ->orderBy('FechaApertura', 'desc') // Ordenamos por FechaApertura para obtener la más reciente
-    //         ->first();
-    //     $fechaApertura = $nota->FechaApertura ? $nota->FechaApertura . ' ' . $nota->HoraApertura : null;
-
-    //     $fechacierre = $nota->FechaApertura ? $nota->FechaApertura . ' ' . $nota->HoraApertura : null;
-
-    //     // Devuelve la respuesta en formato JSON con los campos que necesitamos
-    //     return response()->json([
-    //         'FechaApertura' => $fechaApertura, // No formateamos, devolvemos tal cual como está
-    //         'HoraApertura' => $nota->HoraApertura, // Solo la hora de apertura
-    //         'FechaCierre' => $fechacierre,  // Fecha completa de cierre sin formatear
-    //         'OtrosDatos' => $nota->DatosObjetivos,
-    //     ]);
-    // }
     public function obtenerNotaEnfermeria($idAtencion)
     {
         if (is_null($idAtencion)) {
@@ -196,6 +138,73 @@ class NotaEnfermeriaController extends Controller
         }
         return response()->json($nota);
     }
+    public function obtenerfechainter($idAtencion)
+    {
+        
+        if (is_null($idAtencion)) {
+            return response()->json(['error' => 'El idNota no está definido.'], 400);
+        }
+    
+        // Obtener el IdAtencion desde la tabla EnfNotas
+        $notaEnfermeria = NotaEnfermeria::where('IdNota', $idAtencion)->first();
+    
+        if (!$notaEnfermeria) {
+            return response()->json(['message' => 'No se encontró la atención en la tabla EnfNotas.'], 404);
+        }
+    
+        $idNota = $notaEnfermeria->IdNota;
+    
+        // Obtener la última FechaRegistro desde la tabla EnfNotaIntervencion usando el IdAtencion
+        $ultimaIntervencion = NotaIntervencion::where('IdNota', $idNota)
+            ->orderBy('FechaRegistro', 'desc')
+            ->first();
+    
+        if (!$ultimaIntervencion) {
+            return response()->json([
+                'message' => 'No se encontró ninguna intervención asociada a esta atención.',
+            ], 404);
+        }
+    
+        // Construir la respuesta con la fecha de registro
+        return response()->json([
+            'IdNota' => $idAtencion,
+            'FechaRegistro' => $ultimaIntervencion->FechaRegistro,
+        ]);
+    }
+    public function obtenerfechaEvol($idAtencion)
+    {
+        
+        if (is_null($idAtencion)) {
+            return response()->json(['error' => 'El idNota no está definido.'], 400);
+        }
+    
+        // Obtener el IdAtencion desde la tabla EnfNotas
+        $notaEnfermeria = NotaEnfermeria::where('IdNota', $idAtencion)->first();
+    
+        if (!$notaEnfermeria) {
+            return response()->json(['message' => 'No se encontró la atención en la tabla EnfNotas.'], 404);
+        }
+    
+        $idNota = $notaEnfermeria->IdNota;
+    
+        // Obtener la última FechaRegistro desde la tabla EnfNotaIntervencion usando el IdAtencion
+        $ultimaIntervencion = NotaEvaluacion::where('IdNota', $idNota)
+            ->orderBy('FechaRegistro', 'desc')
+            ->first();
+    
+        if (!$ultimaIntervencion) {
+            return response()->json([
+                'message' => 'No se encontró ninguna intervención asociada a esta atención.',
+            ], 404);
+        }
+    
+        // Construir la respuesta con la fecha de registro
+        return response()->json([
+            'IdNota' => $idAtencion,
+            'FechaRegistro' => $ultimaIntervencion->FechaRegistro,
+        ]);
+    }
+
 
 
     public function cerrarestadonota(Request $request)

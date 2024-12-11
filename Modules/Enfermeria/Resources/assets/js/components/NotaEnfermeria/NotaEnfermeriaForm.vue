@@ -40,7 +40,7 @@
                      </v-row>
               
                   <v-card outlined class="my-custom-card"  v-if="action == 'cerrarnota'"> 
-                    <v-card-title class="text-h6" style="background-color: #f8b4c3; color: #ffffff; padding: 10px;">
+                    <v-card-title class="text-h6" style="background-color: #19c3d5; color: #ffffff; padding: 10px;">
                         ¿Confirma el cierre de esta nota de enfermería?
                     </v-card-title>
                     <v-divider></v-divider>
@@ -61,21 +61,9 @@
                               label="Es nota de enfermería final"
                               :true-value="true"
                               :false-value="false"
+                              @change="onCierreFinalChange"
                             />
                           </v-col>
-                          <!-- <v-col cols="12">
-                            <v-select
-                              dense
-                              outlined
-                              label="Licenciado(a) que releva"
-                              hide-details="auto"
-                              :items="meta.enfermeros"
-                              v-model="form.IdMedico"
-                              :error="form.errors.has('IdMedico')"
-                              :error-messages="form.errors.get('IdMedico')"
-                              :disabled="form.CierreFinal"
-                            />
-                          </v-col> -->
                           <v-col cols="12">
                             <v-autocomplete
                               dense
@@ -147,7 +135,7 @@ export default {
                 IdNota: null,
                 IdAtencion: null,
                 IdMedico: null,
-                CierreFinal: null,
+                CierreFinal: false,
                 IdServicio: null,
                 // HoraApertura: null,
                 HoraApertura: this.obtenghoraactual(),
@@ -201,27 +189,23 @@ export default {
  
     },
     methods: {
-        clickCrud(action='create', item=null, index=null){
-            if(action=='create') {
-                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion }
-                // item = {
-                //     IdAtencion: this.IdAtencion,
-                //     Sato2: this.IdAtencion,
-                //     Talla: this.IdAtencion,
-                // }
+        onCierreFinalChange() {
+            if (this.form.CierreFinal) {
+                this.form.IdMedico = null; 
             }
-
+        },
+        clickCrud(action = 'create', item = null, index = null) {
+            if (action == 'create') {
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort((a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion }
+            }
             const ingreso = {
                 IdTipoEdad: this.Atencion.IdTipoEdad,
                 Edad: this.Atencion.Edad,
                 IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
             }
-
-            this.$emit('click:crud', {action, item, index, ingreso})
+            this.$emit('click:crud', { action, item, index, ingreso })
         },
-  
-     
-  
+
         getTodayDate() {
             const today = new Date();
             const day = String(today.getDate()).padStart(2, '0');
@@ -230,10 +214,6 @@ export default {
             return `${year}-${month}-${day}`;
         },
 
-     
-        // getData() {
-        //     this.$refs.dataTable.getRecords();
-        // },
         async getData() {
             try {
                 this.loading = true
@@ -291,22 +271,19 @@ export default {
         },
 
         async open({ action = 'create', item = null, index = null, mensaje = null }) {
-            // console.log('Acciooooon:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
             this.contenido = mensaje
-            let horaActual = this.obtenghoraactual();  // Obtiene la hora actual
-
+            let horaActual = this.obtenghoraactual();  
 
             if (action === 'create') {
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
                 this.form.IdServicio = item.IdServicio;
                 this.form.IdResponsablee = item.IdResponsablee;
-
-              console.log('item',item)
+                console.log('item',item)
             }
             else if (action === 'cerrarnota') {     
                 this.form.HoraApertura = horaActual;
@@ -322,7 +299,6 @@ export default {
                 this.FechaApertura = item.FechaApertura
                 this.form.IdServicio = item.IdServicio
                 this.form.IdResponsablee = item.IdResponsablee;
-                // this.HoraApertura = item.HoraApertura
                 this.title = 'NOTA DE ENFERMERIA - ' + this.paciente
                 console.log('item',item)
             }
@@ -348,7 +324,6 @@ export default {
                 //     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
                 // }
             }
-
         },
 
         // async obtengonombrepaciente(id) {
@@ -368,17 +343,14 @@ export default {
         async obtengonombrepaciente(id) {
             axios.get(`/enfermeria/get_nombre_paciente/${id}`).then(response => {
                 let rpta = response.data[0].paciente;
-
-                // Obtenemos el Primer Nombre y el Apellido Materno
-                let primerNombre = rpta.PrimerNombre || ''; // Manejo de valores nulos
-                let apellidoMaterno = rpta.ApellidoMaterno || ''; // Manejo de valores nulos
+                let primerNombre = rpta.PrimerNombre || ''; 
+                let apellidoMaterno = rpta.ApellidoMaterno || ''; 
 
                 let nombrepaciente = primerNombre + ' ' + apellidoMaterno;
-                console.log('nombrepaciente===>', nombrepaciente); // Imprimir en consola
+                console.log('nombrepaciente===>', nombrepaciente); 
                 this.paciente = nombrepaciente;
             })
                 .catch(error => {
-                    // Manejar errores en la solicitud
                     console.error('Error al obtener el nombre del paciente:', error);
                 });
         },
@@ -386,13 +358,12 @@ export default {
         async obtengoNombreServicio(id) {
             try {
                 console.log('Solicitando nombre del servicio para ID:', id);
-
                 const response = await axios.get(`/enfermeria/get_nombre_servicio/${id}`);
-                console.log('Respuesta del servidor:', response.data); // Inspecciona lo que devuelve el servidor
+                console.log('Respuesta del servidor:', response.data);
 
                 if (response.data && response.data.Nombre) {
                     console.log('Nombre del servicio obtenido:', response.data.Nombre);
-                    this.servicio = response.data.Nombre; // Asigna el nombre del servicio
+                    this.servicio = response.data.Nombre;
                 } else {
                     console.warn('No se encontró el nombre del servicio.');
                     this.servicio = 'Servicio desconocido';
@@ -405,15 +376,9 @@ export default {
     
         async obtenerNombreUsuario() {
             try {
-                // Realizar la solicitud al backend para obtener los datos del usuario
                 const response = await axios.get('/enfermeria/get_nombre_usuario');
-
                 if (response.data && response.data.nombreCompleto) {
-                    // Asignar el nombre completo recibido del backend a la variable 'empleado'
                     this.empleado = response.data.nombreCompleto;
-                    // this.empleado = {
-                    //     nombreCompleto: response.data.nombreCompleto
-                    // };
                 } else {
                     console.warn('No se encontró la información del usuario.');
                     this.empleado = null;
@@ -439,48 +404,41 @@ export default {
                 this.form.clear()
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
-
                 if (this.action == 'create') {
-                    const idAtencion = this.form.IdAtencion; 
+                    const idAtencion = this.form.IdAtencion;
                     const response = await axios.get(`/enfermeria/obtenerultimafecha_apertura/${idAtencion}`);
-
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
                     const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
-                    const fechaActual = moment();  
+                    const fechaActual = moment();
                     console.log("response:", response.data);
                     console.log("Fecha ultima:", fechaUltima ? fechaUltima.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                     console.log("Fecha actual:", fechaActual ? fechaActual.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                     console.log("Fecha formulario:", fechaFormulario ? fechaFormulario.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-
-
-
                     if ((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual)) {
                         const { data } = await this.form.submit(method, url);
                         this.$toast('success', 'Nota del paciente registrada!');
                         this.$emit('submited', { action: this.action, item: data.data, index: this.index });
-                        this.close(); 
+                        this.close();
                     } else {
                         this.$toast('error', 'La fecha y hora apertura debe ser mayor o posterior a la última fecha de cierre registrada y no mayor a la fecha actual.');
-                        return; 
+                        return;
                     }
 
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
-                    // if (!this.form.IdMedico) {
-                    //     this.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
-                    //     return; 
-                    // }
                     if (!this.form.CierreFinal && !this.form.IdMedico) {
                         this.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
-                        return; 
+                        return;
                     }
                     this.saving = true;
                     try {
-                        const idAtencion = this.form.IdNota; 
+                        const idAtencion = this.form.IdNota;
+                        // Obtener la fecha de apertura
                         const fechaAperturaResponse = await axios.get(`/enfermeria/fechaapertura/${this.idnota}`);
-                        const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura) : null;
+                        const fechaApertura = fechaAperturaResponse.data.FechaApertura
+                            ? moment(fechaAperturaResponse.data.FechaApertura)
+                            : null;
                         console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-
                         if (!fechaApertura) {
                             this.$toast('error', 'No se pudo obtener la fecha de apertura.');
                             return;
@@ -489,11 +447,33 @@ export default {
                         const fechaActual = moment();
                         if (!fechaCierre.isAfter(fechaApertura)) {
                             this.$toast('error', 'La fecha de cierre debe ser posterior a la fecha de apertura.');
-                            return; 
+                            return;
                         }
                         if (fechaCierre.isAfter(fechaActual)) {
                             this.$toast('error', 'La fecha de cierre no puede ser posterior a la fecha y hora actuales.');
-                            return; 
+                            return;
+                        }
+                        // Obtener la fecha de intervención
+                        const fechaIntervencionResponse = await axios.get(`/enfermeria/obtenerfechaintervencion/${this.idnota}`);
+                        console.log("fehca inter", fechaIntervencionResponse)
+                        const fechaIntervencion = fechaIntervencionResponse.data.FechaRegistro
+                            ? moment(fechaIntervencionResponse.data.FechaRegistro)
+                            : null;
+                        console.log("Fecha de intervencion obtenida:", fechaIntervencion ? fechaIntervencion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                        if (!fechaCierre.isSameOrAfter(fechaIntervencion)) {
+                            this.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
+                            return;
+                        }
+                        // Obtener la fecha de evaluacion
+                        const fechaEvaluacionResponse = await axios.get(`/enfermeria/obtenerfechaevaluacion/${this.idnota}`);
+                        console.log("fehca inter", fechaEvaluacionResponse)
+                        const fechaEvaluacion = fechaEvaluacionResponse.data.FechaRegistro
+                            ? moment(fechaEvaluacionResponse.data.FechaRegistro)
+                            : null;
+                        console.log("Fecha de intervencion obtenida:", fechaEvaluacion ? fechaEvaluacion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                        if (!fechaCierre.isSameOrAfter(fechaEvaluacion)) {
+                            this.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
+                            return;
                         }
                         const response = await axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
                             idnota: this.idnota,
@@ -531,28 +511,20 @@ export default {
         },
 
         validofechaApertura() {
-            // Usar Moment.js para manejar fechas
             if (this.form.HoraApertura !== "") {
                 this.form.HoraApertura = '';
             }
-
-
             let fechaCierre = moment(this.form.FechaCierre, "YYYY-MM-DD");
             let fechaApertura = moment(this.form.FechaApertura, "YYYY-MM-DD");
-            let fechaSistema = moment().startOf('day'); // Compara solo la fecha sin la hora
-
+            let fechaSistema = moment().startOf('day');
             console.log("Fecha de cierre:", fechaCierre.format("YYYY-MM-DD"));
             console.log("Fecha de apertura:", fechaApertura.format("YYYY-MM-DD"));
             console.log("Fecha del sistema:", fechaSistema.format("YYYY-MM-DD"));
-
-            // Verificar si las fechas son válidas
             if (!fechaCierre.isValid() || !fechaApertura.isValid()) {
                 console.error("Las fechas no son válidas.");
                 this.$toast('error', 'Las fechas ingresadas no son válidas.');
                 return;
             }
-
-            // Comparar fechas sin preocuparse por la hora o la zona horaria
             if (fechaApertura.isBefore(fechaCierre, 'day')) {
                 this.form.FechaApertura = '';
                 console.log("La fecha de apertura es menor a la fecha de cierre.");
@@ -565,7 +537,6 @@ export default {
                 console.log("Las fechas son válidas.");
             }
         },
-
 
         obtenghoraactual() {
             let ahora = new Date();
@@ -581,16 +552,15 @@ export default {
             return horaActual;
         },
  
-
         validohora() {
-            let horaval = this.form.HoraApertura; //obtengo lo que escribo de la hora
-            if (horaval != this.obtenghoraactual()) { //valido que no se ingrese la fecha diferente a la del sistema
+            let horaval = this.form.HoraApertura;
+            if (horaval != this.obtenghoraactual()) {
                 this.form.HoraApertura = this.obtenghoraactual();
             };
         },
         validohoracierre() {
-            let horaval = this.form.HoraCierre; //obtengo lo que escribo de la hora
-            if (horaval != this.obtenghoraactual()) { //valido que no se ingrese la fecha diferente a la del sistema
+            let horaval = this.form.HoraCierre;
+            if (horaval != this.obtenghoraactual()) {
                 this.form.HoraCierre = this.obtenghoraactual();
             };
         },
