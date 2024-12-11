@@ -4,13 +4,8 @@ namespace Modules\His\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\Maestra\CondicionTrabajo;
-use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Pais;
-use App\SIGH\Models\Maestra\TipoEmpleado;
-use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Modules\Common\Models\HisProfesion;
 use Modules\ConsultaExterna\Models\HisLab;
@@ -41,17 +36,15 @@ class CommonController extends Controller
     }
 
     public function getMetaHisForm(){
-        //$data['servicios'] = Servicio::where('idEstado','1')->DisplaySelect();
+
         $data['tiposDocumento'] = HisTipoDocumento::DisplaySelect();
         $data['etnias'] = Etnia::where('IdEtniaSis','<>', null)->DisplaySelectHis();
-        $data['condiciones'] = Atencion::tiposCondicion(); // ok
+        $data['condiciones'] = Atencion::tiposCondicion();
         $data['tiposEdad'] = TipoEdad::whereIn('Codigo',['A','M','D'])->DisplaySelect();
         $data['financiadores'] = HisFinanciador::DisplaySelect();
         $data['tiposSexo'] = TipoSexo::DisplaySelect();
         $data['paises'] = Pais::DisplaySelect();
-        //$data['condicionesTrabajo'] = CondicionTrabajo::DisplaySelect();
         $data['profesiones'] = HisProfesion::DisplaySelect();
-        #$data['tiposEmpleado'] = TipoEmpleado::DisplaySelect();
         $data['condicionesEmpleado'] = HisCondicion::where('Estado','1')->DisplaySelect();
         $data['hisEstados'] = HisEstado::DisplaySelect();
         return response()->json($data);
