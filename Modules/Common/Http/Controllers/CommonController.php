@@ -119,6 +119,7 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RptIndicador;
 use Modules\Common\Models\TiposDocHIS;
+use Modules\Common\Models\TiposDocSIS;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\His\Models\HisDiagnostico;
 use Modules\Refcon\Models\CondicionPacienteCon;
@@ -157,7 +158,7 @@ class CommonController extends Controller
     {
         // Obtener y formatear los tipos de comprobante, ordenados por descripción            Falta tabla
         $data['CodHIS'] = TiposDocHIS::displaySelect();
-        $data['CodSIS'] = TiposDocHIS::displaySelect();
+        $data['CodSIS'] = TiposDocSIS::displaySelect();
         $data['CodRef'] = ModelsTipoDocumento::displaySelect();
 
         // Devolver los datos en formato JSON
