@@ -108,11 +108,17 @@
                 <template #actions="{ item }">
                     <v-menu bottom offset-y v-if="haveGestion">
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small :loading="form.busy">
+                            <!-- <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small :loading="form.busy">
                                 ACCIONES
                                 <v-icon right>
                                     mdi-arrow-down-drop-circle-outline
-                                </v-icon></v-btn>
+                                </v-icon></v-btn> -->
+                                <v-btn icon small :loading="form.busy"
+                                    v-bind="attrs"
+                                    v-on="on"
+                                >
+                                    <v-icon small>mdi-cog</v-icon>
+                                </v-btn>
                         </template>
                         <v-list dense>
                             <template v-for="(row, index) in meta['estados']">

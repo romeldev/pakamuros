@@ -113,7 +113,7 @@
         <v-card-actions>
             <v-spacer></v-spacer>
             <v-btn color="primary" @click="onSave" :loading="busy" :disabled="readonly || isNull(idCuenta)">
-                Crear
+                Guardar
             </v-btn>
         </v-card-actions>
     </v-card>

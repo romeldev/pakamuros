@@ -83,7 +83,7 @@
                         </v-col>
                         <v-col cols="12" md="3" sm="12">
                             <v-row>
-                                <v-col cols="12">
+                                <v-col cols="12" sm="6">
                                     <v-select dense outlined
                                         :items="meta.lugaresAtencion"
                                         label="Lugar de atencion"
@@ -94,7 +94,7 @@
                                         :readonly="readonly"
                                     ></v-select>
                                 </v-col>
-                                <v-col cols="12">
+                                <v-col cols="12" sm="6">
                                     <v-select dense outlined
                                         :items="meta.tiposAtencion"
                                         label="Tipo de Atencion"

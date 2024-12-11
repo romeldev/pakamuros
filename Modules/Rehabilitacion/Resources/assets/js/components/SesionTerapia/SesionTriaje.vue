@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="480" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="520" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading || loadingTriajeCE">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>

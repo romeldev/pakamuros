@@ -42,7 +42,7 @@
                             <v-col cols="12">
                                 <v-text-field dense outlined
                                     type="datetime-local"
-                                    label="Fecha Ejecucion"
+                                    label="Fecha Ejecución"
                                     v-model="form.FechaEjecucion"
                                     hide-details="auto"
                                     :error="form.errors.has('FechaEjecucion')"

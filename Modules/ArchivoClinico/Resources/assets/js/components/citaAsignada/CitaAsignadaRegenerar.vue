@@ -4,12 +4,12 @@
         <template v-slot:body>
             <v-row>
                 <v-col cols="12">
-                    <v-text-field dense hide-details="auto" label="F.INICIAL" v-model="form.fecha_inicial"
+                    <v-text-field dense hide-details="auto" label="Fecha Inicial" v-model="form.fecha_inicial"
                         :error-messages="form.errors.get('fecha_inicial')" outlined type="date">
                     </v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-text-field dense hide-details="auto" label="F.FINAL" v-model="form.fecha_final"
+                    <v-text-field dense hide-details="auto" label="Fecha Final" v-model="form.fecha_final"
                         :error-messages="form.errors.get('fecha_final')" outlined type="date">
                     </v-text-field>
                 </v-col>

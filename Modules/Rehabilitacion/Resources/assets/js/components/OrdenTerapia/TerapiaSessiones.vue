@@ -13,8 +13,8 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="12" md="5">
-                        <v-row>
-                            <v-col cols="12">
+                        <v-row dense>
+                            <v-col cols="12" class="mb-2">
                                 <v-alert text color="info" style="margin-bottom: 0px;">
                                     <b>{{ form.Terapia }}</b> ({{ form.IdOrdenTerapia }})
                                 </v-alert>

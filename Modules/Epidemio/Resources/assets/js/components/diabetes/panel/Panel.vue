@@ -72,9 +72,9 @@
         </v-card-subtitle>
         <v-bottom-navigation dense v-model="btnNav" color="purple">
             <template v-for="(menu, key ) in menus">
-                <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`" @click="navigateTo(menu.path)"
+                <v-btn v-if="!$vuetify.breakpoint.xsOnly" :key="`btn-${key}`" @click="navigateTo(menu.path)"
                     :disabled="altered">
-                    <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
+                    <span v-if="!$vuetify.breakpoint.xsOnly">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn>
 
@@ -88,7 +88,7 @@
                 </v-tooltip>
             </template>
         </v-bottom-navigation>
-        <v-card-text class="pt-3 px-3">
+        <v-card-text>
             <router-view />
         </v-card-text>
     </v-card>

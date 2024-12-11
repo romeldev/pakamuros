@@ -68,7 +68,7 @@
                             v-if="form.IdMotivo == '7'"
                             v-model="origen"
                             label="Consultorio Origen"
-                            dense
+                            dense hide-details
                             readonly
                             outlined
                           >
@@ -76,7 +76,7 @@
 
                       </v-col>
                       <v-col cols="2" sm="2" md="2">
-                        <v-btn fab small color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
+                        <v-btn fab small hide-details color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
                             <v-icon dark >
                                 mdi-magnify
                             </v-icon>
@@ -133,7 +133,7 @@
                     <v-col cols="6" sm="6" v-if="filtroFecha">
                       <v-text-field dense outlined clearable
                         v-model="form.fecha"
-                        label="Fecha"
+                        label="Fecha" hide-details
                         :error="form.errors.has('fecha')"
                         @keyup.enter="getDataCitasAsignadas()"
                         type="date">
@@ -143,7 +143,7 @@
                     <v-col cols="12" sm="6" v-if="form.operadorFiltro == 'entre'">
                       <v-text-field dense outlined clearable
                         v-model="form.fecha_hasta"
-                        label="Hasta"
+                        label="Hasta" hide-details
                         @keyup.enter="getDataCitasAsignadas()"
                         type="date">
                       </v-text-field>

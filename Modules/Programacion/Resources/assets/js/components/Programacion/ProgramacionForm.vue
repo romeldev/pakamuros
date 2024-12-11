@@ -31,16 +31,16 @@
               :error-messages="form.errors.get('IdServicio')" @change="AsignaTiempoPromedio">
             </v-select>
           </v-col>
-          <v-col cols="12" sm="6" md="6">
-            <v-row>
-              <v-col cols="12" sm="12">
-                <v-date-picker v-model="dates" :readonly="isReadonly" multiple v-show="isMultiple">
+          <!-- <v-col cols="12" sm="6" md="6">
+            <v-row class="mx-auto"> -->
+              <v-col cols="12" sm="6" md="6" class="d-flex justify-center">
+                <v-date-picker v-model="dates" :readonly="isReadonly" multiple v-show="isMultiple" class="mx-auto">
                 </v-date-picker>
-                <v-date-picker v-model="date" :readonly="isReadonly" v-show="!isMultiple">
+                <v-date-picker v-model="date" :readonly="isReadonly" v-show="!isMultiple" class="mx-auto">
                 </v-date-picker>
               </v-col>
-            </v-row>
-          </v-col>
+            <!-- </v-row>
+          </v-col> -->
           <v-col cols="12" sm="6" md="6">
             <v-row>
                 <v-col cols="6" sm="12" md="6">

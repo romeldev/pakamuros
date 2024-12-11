@@ -20,20 +20,20 @@
               <v-list-item-content class="pt-0">
                 <v-list-item-title class="pb-1"> <strong>Diagnósticos de Ingreso</strong></v-list-item-title>
                     <v-list-item-subtitle v-for="(dx, index) in item.DiagnosticoIngreso" :key="index">
-                    {{ dx.CIE10 }}. {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
+                    {{ dx.CIE10 }}: {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
                     </v-list-item-subtitle><br>
 
                 <v-list-item-content class="pt-0" v-for="(evo, index) in item.Evoluciones" :key="evo.IdEvolucion">
                   <v-list-item-title class="pb-1"> <strong>Evolución {{ index }} </strong></v-list-item-title>
                     <v-list-item-subtitle v-for="(dx, index) in evo.Diagnosticos" :key="index" >
-                        {{ dx.CIE10 }}. {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
+                        {{ dx.CIE10 }}: {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
                     </v-list-item-subtitle>
                 </v-list-item-content>
 
                 <v-list-item-content class="pt-0" v-if="item.IdTipoServicio != 1">
                   <v-list-item-title class="pb-1"> <strong>Diagnósticos de Egreso </strong></v-list-item-title>
                     <v-list-item-subtitle v-for="(dx, index2) in item.DiagnosticoEgreso" :key="index2" >
-                        {{ dx.CIE10 }}. {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
+                        {{ dx.CIE10 }}: {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
                     </v-list-item-subtitle>
                 </v-list-item-content>
 
