@@ -28,7 +28,7 @@
         <v-card-text class="px-0 py-0">
             <v-row class="px-3">
                 <!-- Desde -->
-                <v-col cols="12" sm="6" md="2">
+                <v-col cols="12" sm="12" md="2">
                     <v-text-field dense outlined clearable
                         type="date"
                         label="Desde"
@@ -40,7 +40,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="2">
+                <v-col cols="12" sm="12" md="2">
                     <v-text-field dense outlined clearable
                         type="date"
                         label="Hasta"
@@ -53,7 +53,7 @@
                 </v-col>
 
                 <!-- Estado -->
-                <v-col cols="12" sm="6" md="2">
+                <v-col cols="12" sm="12" md="2">
                     <v-select dense outlined multiple
                         :items="meta.hisEstados"
                         label="Estado"
@@ -65,7 +65,7 @@
                     ></v-select>
                 </v-col>
 
-                <v-col cols="12" sm="6" md="5">
+                <v-col cols="12" sm="12" md="5">
                     <v-text-field dense outlined
                         type="search"
                         placeholder="Buscar filtro"
@@ -91,19 +91,41 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
-                    <v-select dense outlined clearable
-                        :items="meta.servicios"
+                <v-col cols="12" sm="12" md="2" class="pt-0 mb-1">
+                    <v-autocomplete dense outlined clearable
+                        :items="meta.tiposServicio"
+                        label="Tipo Servicio"
+                        v-model="form.IdTipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('ServicioId')"
+                        :error-messages="form.errors.get('ServicioId')"
+                        @change="changeTipoServicio()"
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="12" md="3" class="pt-0 mb-1">
+                    <v-autocomplete dense outlined clearable
+                        :items="_especialidades"
+                        label="Especialidades"
+                        v-model="form.IdEspecialidad"
+                        hide-details="auto"
+                        :error="form.errors.has('ServicioId')"
+                        :error-messages="form.errors.get('ServicioId')"
+                        @change="changeEspecialidades()"
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="12" md="3" class="pt-0 mb-1">
+                    <v-autocomplete dense outlined clearable
+                        :items="_servicios"
                         label="Consultorio"
                         v-model="form.IdServicio"
                         hide-details="auto"
                         :error="form.errors.has('ServicioId')"
                         :error-messages="form.errors.get('ServicioId')"
                         @change="getData()"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
 
-                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
+                <v-col cols="12" sm="12" md="4" class="pt-0 mb-1">
                     <!--CBuscadorEmpleado @selected="selected" :label="'Digitador'" /-->
                     <CBuscadorMedico @selected="selected" />
 
@@ -209,6 +231,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import ConsultarPeriodoHis from '../Common/ConsultarPeriodoHis.vue';
 import ListarPeriodosHis from '../Common/ListarPeriodosHis.vue';
 
@@ -236,7 +259,10 @@ export default {
                 IdEstado: null,
                 FormatoManual: 0,
                 IdServicio: null,
-                IdDigitador: null
+                IdMedico: null,
+                IdTipoServicio: null,
+                IdEspecialidad: null,
+
             }),
 
             headers: [
@@ -245,7 +271,8 @@ export default {
                 { text: 'Consultorio', value: 'Servicio' },
                 { text: 'Asegurado', value: 'Paciente' },
                 { text: 'F.Creación', value: 'FechaCrea' },
-                { text: 'Digitador', value: 'UsuarioCrea' },
+                //{ text: 'Digitador', value: 'UsuarioCrea' },
+                { text: 'Atiende', value: 'Atiende' },
                 { text: 'Cuenta', value: 'Cuenta' },
                 { text: 'IdCita Minsa', value: 'IdCitaMinsa'},
                 { text: 'Estado', value: 'Estado' },
@@ -280,6 +307,8 @@ export default {
                 condicionesEmpleado: [],
                 profesiones: [],
                 hisEstados: [],
+                tiposServicio: [],
+                especialidades: [],
             },
             isSending: false,
 
@@ -288,14 +317,35 @@ export default {
 
     mounted() {
 
-        if(this.$route.query.IdCuenta) {
+        /*if(this.$route.query.IdCuenta) {
             this.form.IdCuenta = this.$route.query.IdCuenta
-        }
+        }*/
         this.getData()
         this.getMeta()
+        //console.log('tipos::'+JSON.stringify(this.especialidades))
+        
     },
 
     computed:{
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios,
+            tiposServicio: state => state.repo.maestras.tiposServicios,
+            especialidades: state => state.repo.maestras.especialidades,
+        }),
+
+        _especialidades(){
+            return this.form.IdTipoServicio ? this.especialidades.filter(especialidad => especialidad.IdTipoServicio === this.form.IdTipoServicio) : this.especialidades
+        },
+
+        _servicios(){
+            return this.servicios.filter(servicio => {
+                return (
+                    (!this.form.IdTipoServicio || servicio.IdTipoServicio == this.form.IdTipoServicio) &&
+                    (!this.form.IdEspecialidad || servicio.IdEspecialidad == this.form.IdEspecialidad)
+                );
+            })
+        },
+
         auditorConsultar(){
             return this.$canItem('HisAuditor', 'Consultar')
         },
@@ -313,6 +363,17 @@ export default {
 
         clickCrud(action='create', item=null, index=null, meta=null) {
             this.$emit('click:crud', { action, item, index, meta })
+        },
+
+        changeTipoServicio(){
+            this.form.IdEspecialidad = null
+            this.form.IdServicio = null
+            this.getData()
+        },
+
+        changeEspecialidades(){
+            this.form.IdServicio = null
+            this.getData()
         },
 
         updateItem({ action, item }){
@@ -339,6 +400,7 @@ export default {
                 }
                 const {data} = await this.form.get(`${this.apiResource}`, {params})
                 this.items = data.data
+                
                 this.pageCount = data.data.length==0? 0: data.meta.last_page
                 this.loading = true
             } catch (error) {
@@ -357,6 +419,9 @@ export default {
                 }
                 const {data} = await axios.get(`/his/common`, {params})
                 this.meta = data
+                this.meta.servicios = this.servicios
+                this.meta.especialidades = this.especialidades
+                this.meta.tiposServicio = this.tiposServicio
                 
                 this.loadedMeta = true
             } catch (error) {
@@ -367,8 +432,8 @@ export default {
             }
         },
 
-        selected(IdEmpleado){
-            this.form.IdDigitador = IdEmpleado
+        selected(IdMedico){
+            this.form.IdMedico = IdMedico
             this.getData()
         },
 

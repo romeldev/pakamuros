@@ -35,10 +35,20 @@ class HisController extends Controller
         if($fechaInicio->format('H:i') === '00:00') $fechaInicio->setTime(00, 01);
         if($fechaFin->format('H:i') === '00:00') $fechaFin->setTime(23, 59); 
         $his = HisAtencion::with(['usuarioCrea'])
+                                ->when($request->IdTipoServicio, function($q, $value){
+                                    $q->whereHas('Servicio', function($query) use($value){
+                                        $query->where('IdTipoServicio', $value);
+                                    });
+                                })
+                                ->when($request->IdEspecialidad, function($q, $value){
+                                    $q->whereHas('Servicio', function($query) use($value){
+                                        $query->where('IdEspecialidad', $value);
+                                    });
+                                })
                                 ->when($request->IdServicio, function($q, $value){
                                     $q->where('IdServicio', $value);
                                 })
-                                ->when($request->IdDigitador, function($q, $value){
+                                ->when($request->IdMedico, function($q, $value){
                                     $q->where('IdMedico', $value);
                                 })
                                 ->when($request->IdEstado, function($q, $value){
@@ -60,6 +70,8 @@ class HisController extends Controller
                                     $query->where('IdCitaMinsa', request()->BuscarTexto);
                                 })
                                 ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
+                                ->orderBy('FechaIngreso','desc')
+                                ->orderBy('HoraIngreso','desc')
                                 ->paginate($request->itemsPerPage);
 
         return HisResource::collection($his);
