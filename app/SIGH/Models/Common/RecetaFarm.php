@@ -2,14 +2,13 @@
 
 namespace App\SIGH\Models\Common;
 
-use App\Services\TicketGenerator;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
-use Modules\Firma\Models\Doc;
+use Modules\Reporte\Traits\ReporteRecetaIndicaciones;
 use Modules\Reporte\Traits\ReporteRecetaMedicamentos;
 
 class RecetaFarm extends Receta
 {
-    use ReporteRecetaMedicamentos;
+    use ReporteRecetaMedicamentos, ReporteRecetaIndicaciones;
 
     public function getTituloAttribute()
     {
@@ -55,8 +54,6 @@ class RecetaFarm extends Receta
             // ])
         ;
     }
-
-    
 
     public function generarPdf($output='inline', $format='pdf')
     {
@@ -150,15 +147,10 @@ class RecetaFarm extends Receta
         // dd($x, $this->items->toArray());
         // dd('RecetaFarm', $this->toArray());
 
-
-        $this->saveReporteRecetaFarmacia($request);
+        $this->saveReporteRecetaMedicamentos($request);
 
         return $this;
     }
-
-    
-
-
 
     public function saveDetalles($detalles)
     {
@@ -188,7 +180,7 @@ class RecetaFarm extends Receta
 
     public function removeData()
     {
-        $this->deleteReporteRecetaFarmacia();
+        $this->deleteReporteRecetaMedicamentos();
         $this->detalles()->delete();
         return $this->delete();
     }
@@ -227,104 +219,5 @@ class RecetaFarm extends Receta
         $receta->detallesItem()->delete();
         $receta->detalles()->update(['CantidadDespachada' => 0]);
         return $receta;
-    }
-
-
-    // FIRMA DIGITAL
-
-    public function reporteRecetaFarmacia()
-    {
-        return $this->hasOne(Doc::class, 'IdReporte', 'idReceta')
-            ->where('TipoReporte', Doc::RECETA_FARMACIA)
-            ->withDefault(['TipoReporte' => Doc::RECETA_FARMACIA]);
-    }
-
-    public function reporteRecetaIndicaciones()
-    {
-        return $this->hasOne(Doc::class, 'IdReporte', 'idReceta')
-            ->where('TipoReporte', Doc::RECETA_INDICACIONES)
-            ->withDefault(['TipoReporte' => Doc::RECETA_INDICACIONES]);
-    }
-
-    public function saveReporteRecetaFarmacia()
-    {
-        if($this->reporteRecetaFarmacia->exists()) {
-            $this->reporteRecetaFarmacia->delete();
-        }
-
-        $this->reporteRecetaFarmacia->Original = base64_encode($this->generaReporteRecetaFarmacia('output'));
-        $this->reporteRecetaFarmacia->save();
-    }
-
-    public function deleteReporteRecetaFarmacia()
-    {
-        if($this->reporteRecetaFarmacia->exists()) {
-            $this->reporteRecetaFarmacia->delete();
-        }
-    }
-
-    public function generaReporteRecetaFarmacia($output='inline')
-    {
-        $receta = $this;
-
-        $receta->load([
-            'Atencion.AtencionDiagnosticos.Diagnostico',
-            'Atencion.AtencionDiagnosticos.SubClasificacionDx',
-            'Detalles.Diagnostico',
-            'Detalles.Item',
-        ]);
-
-        $view = view('common::reports.receta-unica.index', compact('receta'))->render();
-        $header = view('common::reports.receta-unica.header', compact('receta'))->render();
-        $footer = view('common::reports.receta-unica.footer', compact('receta'))->render();
-
-        if(request()->format=='html') return $view;
-
-        if(request()->format=='html-header') return $header;
-        
-        if(request()->format=='html-footer') return $footer;
-
-        $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '10mm');
-        $pdf->setOption('margin-right', '10mm');
-        $pdf->setOption('footer-line', false);
-        $pdf->setOption('margin-bottom', '40mm');
-        $pdf->setOption('header-html', $header);
-        $pdf->setOption('footer-html', $footer);
-        $pdf->loadHTML($view);
-
-
-        if($output=='inline'){
-            return $pdf->inline("RECETA-{$this->idReceta}.pdf");
-        }
-
-        if($output=='output') {
-            return $pdf->output();
-        }
-    }
-
-    public function generaReporteRecetaIndicaciones($output='inline')
-    {
-        $receta = $this;
-
-        $receta  = $this;
-        $receta->load([
-            'Detalles.Item',
-        ]);
-        $view = view('common::reports.receta-unica.indicaciones', compact('receta'))->render();
-
-        if(request()->format=='html'){
-            return $view;
-        }
-        return TicketGenerator::make($view, 80, 90);
-
-        if($output=='inline'){
-            return $pdf->inline("RECETA-{$this->idReceta}.pdf");
-        }
-
-        if($output=='output') {
-            return $pdf->output();
-        }
     }
 }

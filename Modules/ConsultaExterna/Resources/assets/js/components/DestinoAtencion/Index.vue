@@ -52,6 +52,18 @@
         </v-card-text>
         <v-card-actions>
 
+            <BtnFormatoCe />
+            <!-- <div>
+                <v-btn small title="Firmar historia">
+                    <v-icon left color="red">mdi-draw</v-icon>
+                    FIRMAR HISTORIA
+                </v-btn>
+                <v-btn small>
+                    <v-icon left color="orange">mdi-file-lock-open</v-icon>
+                    VER HISTORIA
+                </v-btn>
+            </div> -->
+
             <!-- Genera Referencia -->
             <!-- <div v-if="form.TieneEgreso && esSis && enableReferencia">
                 <v-btn small color="#339DBF" dark
@@ -85,20 +97,31 @@
             </div> -->
 
             <v-spacer></v-spacer>
-            <v-btn text small @click="onDelete()" :loading="deleting" :disabled="readonly" v-if="form.TieneEgreso"
+            <v-btn small
+                @click="onDelete()"
+                :loading="deleting"
+                v-if="form.TieneEgreso"
                 color="error">
                 Anular
             </v-btn>
 
-            <v-btn text small @click="onSave()" :loading="saving" :disabled="readonly"
+            <v-btn small
+                @click="onSave()" 
+                :loading="saving"
+                v-if="!form.TieneEgreso"
+                color="primary">
+                Guardar
+            </v-btn>
+
+            <!-- <v-btn text small @click="onSave()" :loading="saving" :disabled="readonly"
                 :color="form.TieneEgreso ? 'success' : 'primary'">
                 {{ form.TieneEgreso ? 'Actualizar' : 'Guardar' }}
-            </v-btn>
+            </v-btn> -->
         </v-card-actions>
 
-        <v-card-actions>
-            <v-spacer />
-            <v-btn text color="primary" @click="openHospForm()" :loading="saving" v-if="form.IdDestinoAtencion == 11">
+        <v-card-actions v-if="form.IdDestinoAtencion == 11">
+            <!-- <v-spacer /> -->
+            <v-btn text color="primary" @click="openHospForm()" :loading="saving" >
                 HOSPITALIZAR
             </v-btn>
         </v-card-actions>
@@ -124,12 +147,15 @@ import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
 import ReferenciaForm from '@moduleRefcon/components/Referencia/ReferenciaForm'
 import SolicitudHospForm from "@moduleCommon/components/SolicitudHosp/SolicitudHospForm.vue";
 
+import BtnFormatoCe from './BtnFormatoCe.vue';
+
 export default {
     components: {
         SelectEstablecimiento,
         FuaForm,
         ReferenciaForm,
-        SolicitudHospForm
+        SolicitudHospForm,
+        BtnFormatoCe
     },
 
     props: {
@@ -305,6 +331,14 @@ export default {
                 const { data } = await this.form.delete(`/externa/atenciones/${this.Atencion.IdAtencion}/egreso`)
                 this.$store.commit('externa/atencion/SET_EGRESO', data.data)
                 this.$toast('info', 'Egreso Revertido!')
+
+
+                // quitar el Id de reporte de consulta Externa
+                this.$store.commit('externa/atencion/SET_ATENCION_PROP', {
+                    prop: 'IdReporteHistoriaCe',
+                    value: null
+                })
+
             } catch (error) {
                 if (error.response?.status != 422) {
                     console.error(error.message)

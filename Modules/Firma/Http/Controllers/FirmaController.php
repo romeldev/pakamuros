@@ -130,13 +130,18 @@ class FirmaController extends Controller
         $filename = $file->getClientOriginalName();
 
 
+
+        $fileExt = pathinfo($filename, PATHINFO_EXTENSION);
+
         // \Log::info('Save pdf', [
         //     'ext' => $ext,
         //     'filename' => $filename,
         //     'metaDocs' => $metaDocs->first()->IdDoc,
+        //     'fileExt' => $fileExt,
         // ]);
 
-        if($ext === 'pdf') {
+        if( strtoupper($fileExt) === 'PDF') {
+
             $metaDoc = $metaDocs->first();
             $IdDoc = $metaDoc->IdDoc;
 
@@ -207,9 +212,7 @@ class FirmaController extends Controller
         $dataDocs = [];
         $metaDocs = $request['meta.docs']?? [];
         foreach($metaDocs as $row) {
-
             $doc = null;
-
             $IdDoc = $row['IdDoc']?? null;
 
             if($IdDoc) {
@@ -321,6 +324,8 @@ class FirmaController extends Controller
         \Log::info("processCancel", $request->all());
     }
 
+
+    // TODO: only demo
     public function atenciones(Request $request)
     {
         // IdAtenciones: 780077,778005,778771

@@ -112,7 +112,7 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="$showReport(`receta-farmacia/${item.IdReceta}`)">
+                            <v-list-item @click="$showReport(`receta-medicamentos/${item.IdReceta}`)">
                                 <v-list-item-title>
                                     <v-icon left color="red darken-3">mdi-file-pdf-box</v-icon>
                                     Receta

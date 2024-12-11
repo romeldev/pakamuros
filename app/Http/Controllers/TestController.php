@@ -35,15 +35,41 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        
+        $this->devAtencionCeFull();
 
-        $recetaFarm = RecetaFarm::find(206906);
+        dd('test');
+        // $this->recetaUnicaMedicamentos();
+    }
 
-        return $recetaFarm->reporteRecetaMedicamentosPdf();
+    public function devAtencionCeFull()
+    {
+        $solLab = [2, 3];
+        $solImg = [4, 20, 21, 22, 23];
+        $solOtros = [2, 3, 4, 20, 21, 22, 23];
 
-        dd($recetaFarm);
 
-        $reporte = new ReporteRecetaFarmacia(206906);
-        return $reporte->inline();
+        $data = Atencion::query()
+            ->has('AtencionDiagnosticos')
+            // ->has('SolicitudesEspecialidades')
+            // ->has('SolicitudesProcedimientos', '>', 2)
+            // ->whereHas('RecetasServ', function($query)  use ($solLab) {
+            //     $query->whereNotIn('IdPuntoCarga', [2, 3, 4, 20, 21, 22, 23]);
+            // })
+            
+            ->has('RecetasFarm')
+            // ->whereHas('RecetasServ', function($query)  use ($solLab) {
+            //     $query->whereIn('IdPuntoCarga', $solLab);
+            // })
+            // ->whereHas('RecetasServ', function($query)  use ($solImg) {
+            //     $query->whereIn('IdPuntoCarga', $solImg);
+            // })
+            // ->whereHas('RecetasServ', function($query)  use ($solOtros) {
+            //     $query->whereIn('IdPuntoCarga', $solOtros);
+            // })
+            ->limit(5);
+
+        dd($data->pluck('IdAtencion')->toArray());
     }
 
     public function recetaUnicaMedicamentos()

@@ -12,9 +12,9 @@ class Doc extends BaseModel
 
     protected $primaryKey = 'IdDoc';
 
-    const FORMATO_CE = 'FORMATO_CE';
+    const HISTORIA_CE = 'HISTORIA_CE';
 
-    const RECETA_FARMACIA = 'RECETA_FARMACIA';
+    const RECETA_MEDICAMENTOS = 'RECETA_MEDICAMENTOS';
     const RECETA_INDICACIONES = 'RECETA_INDICACIONES';
 
     protected $fillable = [

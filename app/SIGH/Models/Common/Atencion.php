@@ -55,13 +55,13 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\EvolucionActual;
-use Modules\Firma\Models\Doc;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
+use Modules\Reporte\Traits\ReporteHistoriaCe;
 
 class Atencion extends ModelSIGH
 {
-    use \Awobaz\Compoships\Compoships;
+    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe;
 
     protected $table = 'SIGH.dbo.Atenciones';
 
@@ -229,11 +229,6 @@ class Atencion extends ModelSIGH
             (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
             (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
         ]);
-    }
-
-    public function formatoCe()
-    {
-        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')->where('TipoReporte', 'FORMATO_CE')->withDefault();
     }
 
     public function programacionCqx()
@@ -1132,6 +1127,9 @@ class Atencion extends ModelSIGH
 
         // Guardar condicion el paciente
         $this->saveCondicionPaciente();
+
+        // Generar reporte de historia clinica de consulta externa
+        $this->saveReporteHistoriaCe();
     }
 
     public function saveCondicionPaciente()
@@ -1173,6 +1171,10 @@ class Atencion extends ModelSIGH
 
         $this->AtencionCe->CitaObservaciones = null;
         $this->AtencionCe->save();
+
+
+        // anular reporte de historia clinica de consulta externa
+        $this->ReporteHistoriaCe()->delete();
     }
 
 
