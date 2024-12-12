@@ -64,10 +64,10 @@ trait ReporteHistoriaCe
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-left', '10mm');
         $pdf->setOption('margin-right', '10mm');
-        $pdf->setOption('footer-line', false);
-        $pdf->setOption('margin-bottom', '25mm');
+        $pdf->setOption('header-line', true);
+        $pdf->setOption('footer-line', true);
+        $pdf->setOption('margin-bottom', '20mm');
         $pdf->setOption('footer-left', '');
-        $pdf->setOption('dpi', '96');
         $pdf->loadHTML($html);
         return $pdf->inline("HISTORIA - CE.pdf");
     }

@@ -1,162 +1,132 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Receta</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>HISTORIA - CE</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            /* font-family: "Arial"; */
-            /* font-family: sans-serif; */
-
-            margin: 0;
-            padding: 0;
-            font-size: 12px !important;
-            /* letter-spacing: 0.7px !important; */
-            /* line-height: 1.5;   */
-            letter-spacing: 0.4mm !important;
-
-
-        }
-
-        /* SNIPPETBUCKET.COM, CSS CODE WITH LETTER SPACING */
-        /* p {
-            letter-spacing: 0.4mm !important;
-            text-align: justify;
-            font-kerning: normal;
-            text-rendering: optimize-speed;
-        } */
-
-        .clearfix::after {
-            content: "";
-            display: table;
-            clear: both;
-        }
-
-        .text-start {
-            text-align: left;
-        }
-
-        .text-end {
-            text-align: right;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .text-bold {
-            font-weight: bold;
-        }
-
-        .line {
-            border-bottom: 1px solid black;
-            margin: 4px 0;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
 </head>
 
 <body>
-
     @php
-        $consulta = $atencion->AtencionCe;
-        $paciente = $atencion->Paciente;
+        $filiacion = $atencion->DatosAdicionales->SisFiliacion;
+        $paciente = $atencion->paciente;
         $datosAdicionales = $atencion->DatosAdicionales;
+
+        $consulta = $atencion->AtencionCe;
+        $ef = $atencion->AtencionCe;
+
+        $medicamentos = $atencion->RecetasFarm->pluck('Detalles')->flatten()->where('Item.TipoProducto', 0);
+        $procedimientos = $atencion->Procedimientos;
+
+        $interconsultas = $atencion->AtencionInterconsultas;
+        $interconsultasOld = $atencion->SolicitudesEspecialidades->where('IdEstado', 1)->unique('IdEspecialidad');
     @endphp
 
-
-    <div class="text-bold">I. DATOS GENERALES</div>
-    <div style="margin-left: 20px">
-        <div class="clearfix">
-            <div style="width: 25%; float: left;">
-                <span class="text-bold">Fecha:</span>
-                {{ $atencion->FechaHoraIngreso->format('d/m/Y H:i') }}
-            </div>
-            <div style="width: 25%; float: left;">
-                <span class="text-bold">N° Historia:</span>
-                {{ $atencion->Paciente->NumeroHistoria }}
-            </div>
-            <div style="width: 50%; float: left;">
-                <span class="text-bold">Financiamiento:</span>
-                {{ $atencion->FuenteFinanciamiento->Descripcion }}
-            </div>
-        </div>
-        <div class="clearfix">
-            <div style="width: 25%; float: left;">
-                <span class="text-bold">Cuenta:</span>
-                {{ $atencion->IdCuenta }}
-            </div>
-            <div style="width: 25%; float: left;">
-                <span class="text-bold">N° Archivo:</span>
-                {{ $atencion->Paciente->NumeroArchivo }}
-            </div>
-            <div style="width: 50%; float: left;">
-                <span class="text-bold">Paciente:</span>
-                {{ $atencion->Paciente->ApellidosNombres }}
-            </div>
-        </div>
-        <div class="clearfix">
-            <div style="width: 25%; float: left;">
-                <label style="margin-right: 10px">
-                    <strong>Edad:</strong>
-                    <span>{{ $atencion->EdadText }}</span>
-                </label>
-            </div>
-            <div style="width: 25%; float: left;">
-                <label style="margin-right: 10px">
-                    <strong>Peso:</strong>
-                    @if ($atencion->AtencionCe->TriajePeso)
-                        <span>{{ $atencion->AtencionCe->TriajePeso }} kg</span>
-                    @endif
-                </label>
-                <label style="margin-right: 10px">
-                    <strong>Talla:</strong>
-                    @if ($atencion->AtencionCe->TriajeTalla)
-                        <span>{{ $atencion->AtencionCe->TriajeTalla }} cm</span>
-                    @endif
-                </label>
-            </div>
-    
-            <div style="width: 50%; float: left;">
-                <strong>Especialidad:</strong>
-                <span>{{ $atencion->ServicioIngreso->Especialidad->Nombre }}</span>
-            </div>
-        </div>
-        @if ($atencion->Origen->Codigo==='R')
-            <div class="clearfix">
-                <div style="width: 25%; float: left;">
-                    <strong>N° de referencia:</strong>
-                    <span>{{ $datosAdicionales->NroReferenciaOrigen }}</span>
-                </div>
-                <div style="width: 75%; float: left;">
-                    <strong>Establecimiento de referencia:</strong>
-                    <span>{{ $datosAdicionales->EstablecimientoOrigen->Nombre }}</span>
-                </div>
-            </div>
-        @endif
+    {{-- TITULO --}}
+    <div class="text-center">
+        <div style="font-size: 22px;" class="text-bold">HISTORIA DE CONSULTA EXTERNA</div>
     </div>
 
-    <br>
-    <div class="text-bold">II. ANAMNESIS</div>
-    <div style="margin-left: 20px;">
-        <strong>ENFERMEDAD ACTUAL</strong>
-        <div style="margin-left: 20px;">
+    <ol class="list list-bold-marker">
+        {{-- FILIACION --}}
+        <li>
+            <div class="text-bold">FILIACIÓN</div>
             <div>
-                <strong>Tiempo de enfermedad: </strong>
-                <span>{!! nl2br(e($consulta->CitaMotivoJson->TiempoEnfermedad ?? '')) !!}</span>
+                <table border="0" width="100%">
+                    <tr>
+                        <td width="50%">
+                            <table class="table table-condensed">
+                                <tr>
+                                    <td class="text-bold" width="100px;">Cuenta:</td>
+                                    <td>{{ $atencion->IdCuenta }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Fecha:</td>
+                                    <td>{{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Consultorio:</td>
+                                    <td>{{ $atencion->ServicioIngreso->Nombre }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Financ:</td>
+                                    <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td width="50%">
+                            <table class="table table-condensed">
+                                <tr>
+                                    <td class="text-bold" width="100px;">Paciente</td>
+                                    <td>{{ $paciente->ApellidosNombres }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">N° Historia</td>
+                                    <td>
+                                        {{ $paciente->NumeroHistoria }}
+                                        <span style="padding-left: 20px">
+                                            <b>N° Archivo</b>
+                                            {{ $paciente->NumeroArchivo }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Sexo</td>
+                                    <td>
+                                        {{ $paciente->Sexo->Descripcion }}
+                                        <span style="padding-left: 20px">
+                                            <b>Edad</b>
+                                            {{ $atencion->EdadText }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Filiación</td>
+                                    <td>{{ $filiacion->CodigoAsegurado }}</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+            
+                    @if ($atencion->Origen->Codigo==='R')
+                        <tr>
+                            <td colspan="2">
+                                <label>
+                                    <strong>Establecimiento de referencia:</strong>
+                                    <span>{{ $datosAdicionales->EstablecimientoOrigen->Nombre }}</span>
+                                </label>
+                                <label style="margin-left: 20px;">
+                                    <strong>N° de referencia:</strong>
+                                    <span>{{ $datosAdicionales->NroReferenciaOrigen }}</span>
+                                </label>
+                            </td>
+                        </tr>
+                    @endif
+                </table>
             </div>
+        </li>
+        {{-- ANAMNESIS --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">ANAMNESIS</div>
             <div>
-                <strong>Motivo de consulta: </strong>
-                <span>{!! nl2br(e($consulta->CitaMotivoJson->MotivoConsulta ?? '')) !!}</span>
-            </div>
-            @if ($atencion->paciente->IdTipoSexo == 2)
                 <div>
-                    <strong>Condicion gestante: </strong>
-                    <span>
+                    <b>Motivo de consulta:</b> {{ $consulta->CitaMotivoJson->MotivoConsulta }}
+                </div>
+                <div>
+                    <b>Tiempo de efermedad:</b> {{ $consulta->CitaMotivoJson->TiempoEnfermedad }}
+                </div>
+                <div>
+                    <b>Enfermedad actual:</b> {{ $consulta->CitaMotivoJson->Relato }}
+                </div>
+
+                @if ($atencion->paciente->IdTipoSexo == 2)
+                    <div>
+                        <strong>Condición gestante:</strong>
                         {{ implode(' ', [
                             '(',
                             $atencion->condicionMaterna->Descripcion,
@@ -170,263 +140,288 @@
                             $atencion->EdadGestacionalDias ?? 0,
                             'días',
                         ]) }}
-                    </span>
-                </div>
-            @endif
-            <div>
-                <strong>Sintomas y signos principales: </strong>
-                <span>{!! nl2br(e(optional($consulta->CitaMotivoJson)->Relato)) !!}</span>
-            </div>
-            <div>
-                <strong>Funciones fisiológicas: </strong>
-                <span>{!! nl2br(e($consulta->CitaMotivoJson->MotivoConsulta ?? '')) !!}</span>
-            </div>
-        </div>
-        <div class="text-bold">ANTECEDENTES</div>
-        <div style="margin-left: 20px;">
-            @php
-                $antecedentes = $paciente->DatosAdicionales->AntecedentesArray;
-                $antFamiliares = $antecedentes['familiares'] ?? '';
-                $antPersonales = $antecedentes;
-                unset($antPersonales['familiares']);
-            @endphp
-
-            <div class="text-bold">Personales:</div>
-            <div style="margin-left: 20px;">
-                @if (isset($antPersonales['quirurgicos']))
-                    <div>
-                        <strong>Quirúrgicos:</strong>
-                        <span>{{ $antPersonales['quirurgicos'] }}</span>
-                    </div>
-                @endif
-                @if (isset($antPersonales['patologicos']))
-                    <div>
-                        <strong>Patológicos:</strong>
-                        <span>{{ $antPersonales['patologicos'] }}</span>
-                    </div>
-                @endif
-                @if (isset($antPersonales['alergicos']))
-                    <div>
-                        <strong>Alérgicos:</strong>
-                        <span>{{ $antPersonales['alergicos'] }}</span>
-                    </div>
-                @endif
-                @if (isset($antPersonales['obstetricos']))
-                    <div>
-                        <strong>Obstétricos:</strong>
-                        <span>{{ $antPersonales['obstetricos'] }}</span>
-                    </div>
-                @endif
-                @if (isset($antPersonales['otros']))
-                    <div>
-                        <strong>Otros:</strong>
-                        <span>{{ $antPersonales['otros'] }}</span>
                     </div>
                 @endif
             </div>
+        </li>
+        {{-- ANTECEDENTES --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">ANTECEDENTES</div>
             <div>
-                <strong>Familiares:</strong>
-                <span>{{ $antFamiliares }}</span>
+                @php
+                    $antecedentes = $paciente->DatosAdicionales->AntecedentesArray;
+                    $antFamiliares = $antecedentes['familiares'] ?? '';
+                    $antPersonales = $antecedentes;
+                    unset($antPersonales['familiares']);
+
+                @endphp
+                <ul class="list-none">
+                    @if (count($antPersonales) > 0)
+                        <li>
+                            <div class="text-bold">Personales:</div>
+                            <ul class="list">
+                                @if (isset($antPersonales['quirurgicos']))
+                                    <li>
+                                        <label>Quirúrgicos:</label>
+                                        <span>{{ $antPersonales['quirurgicos'] }}</span>
+                                    </li>
+                                @endif
+                                @if (isset($antPersonales['patologicos']))
+                                    <li>
+                                        <label>Patológicos:</label>
+                                        <span>{{ $antPersonales['patologicos'] }}</span>
+                                    </li>
+                                @endif
+                                @if (isset($antPersonales['alergicos']))
+                                    <li>
+                                        <label>Alérgicos:</label>
+                                        <span>{{ $antPersonales['alergicos'] }}</span>
+                                    </li>
+                                @endif
+                                @if (isset($antPersonales['obstetricos']))
+                                    <li>
+                                        <label>Obstétricos:</label>
+                                        <span>{{ $antPersonales['obstetricos'] }}</span>
+                                    </li>
+                                @endif
+                                @if (isset($antPersonales['otros']))
+                                    <li>
+                                        <label>Otros:</label>
+                                        <span>{{ $antPersonales['otros'] }}</span>
+                                    </li>
+                                @endif
+                            </ul>
+                        </li>
+                    @endif
+
+                    @if ($antFamiliares)
+                        <li>
+                            <b>Familiares:</b> {{ $antFamiliares }}
+                        </li>
+                    @endif
+                </ul>
             </div>
-        </div>
-    </div>
-
-    <br>
-    <div class="text-bold">III. EXAMEN FÍSICO</div>
-    <div style="margin-left: 20px;">
-        <div>
-            <strong>Funciones vitales:</strong>
-            <span>
-                @if ($atencion->AtencionCe->TriajeTemperatura)
-                    <label style="margin-right: 16px">T: {{ $atencion->AtencionCe->TriajeTemperatura }}°C</label>
-                @endif
-                @if ($atencion->AtencionCe->TriajePulso)
-                    <label style="margin-right: 16px">P: {{ $atencion->AtencionCe->TriajePulso }} lpm</label>
-                @endif
-                @if ($atencion->AtencionCe->TriajeFrecRespiratoria)
-                    <label style="margin-right: 16px">FR: {{ $atencion->AtencionCe->TriajeFrecRespiratoria }}
-                        rpm</label>
-                @endif
-                @if ($atencion->AtencionCe->TriajePresion)
-                    <label style="margin-right: 16px">PA: {{ $atencion->AtencionCe->TriajePresion }} mmHg</label>
-                @endif
-                @if ($atencion->AtencionCe->TriajeSaturacion)
-                    <label style="margin-right: 16px">SatO2: {{ $atencion->AtencionCe->TriajeSaturacion }} %</label>
-                @endif
-            </span>
-        </div>
-
-        @php
-            $examen = (array) $consulta->CitaExamenClinicoJson;
-            $examenGeneral = trim($examen['General'] ?? '');
-            $examenRegional = $examen;
-            unset($examenRegional['General']);
-        @endphp
-        <div>
-            <strong>Examen general:</strong>
-            @if ($examenGeneral)
-                <div>{{ $examenGeneral }}</div>
-            @endif
-        </div>
-        <div>
-            <strong>Examen regional:</strong>
-            @foreach ($examenRegional as $key => $value)
-                <div>{{ $key }}: {{ $value }}</div>
-            @endforeach
-        </div>
-    </div>
-
-    <br>
-    <div class="text-bold">IV. DIAGNÓSTICO</div>
-    <div style="margin-left: 20px;">
-        @foreach ($atencion->AtencionDiagnosticos as $detalle)
+        </li>
+        {{-- EXAMEN FÍSICO --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">EXAMEN FÍSICO</div>
             <div>
-                {{ $detalle->Diagnostico->Codigo }} - {{ $detalle->Diagnostico->Descripcion }}
-                (<i>{{ $detalle->SubClasificacionDx->Descripcion }}</i>)
+                @php
+                    $triaje = $atencion->AtencionCe;
+                    $examen = (array) $consulta->CitaExamenClinicoJson;
+                    $examenGeneral = trim($examen['General'] ?? '');
+                    $examenRegional = $examen;
+                    unset($examenRegional['General']);
+
+                    // dd($examenRegional);
+                @endphp
+                <ul class="list-none">
+                    @if ($examenGeneral)
+                        <li>
+                            <span class="text-bold">General:</span>
+                            {{ $examenGeneral }}
+                        </li>
+                    @endif
+
+                    @if ($triaje->TriajeFecha)
+                        <li>
+                            <b>Signos vitales:</b>
+                            <span>
+                                @if ($triaje->TriajeTemperatura)
+                                    <label style="margin-right: 16px">T: {{ $triaje->TriajeTemperatura }}°C</label>
+                                @endif
+                                @if ($triaje->TriajePulso)
+                                    <label style="margin-right: 16px">P: {{ $triaje->TriajePulso }} lpm</label>
+                                @endif
+                                @if ($triaje->TriajeFrecRespiratoria)
+                                    <label style="margin-right: 16px">FR: {{ $triaje->TriajeFrecRespiratoria }} rpm</label>
+                                @endif
+                                @if ($triaje->TriajePresion)
+                                    <label style="margin-right: 16px">PA: {{ $triaje->TriajePresion }} mmHg</label>
+                                @endif
+                                @if ($triaje->TriajeSaturacion)
+                                    <label style="margin-right: 16px">SatO2: {{ $triaje->TriajeSaturacion }} %</label>
+                                @endif
+                            </span>
+                        </li>
+                    @endif
+        
+                    @if (count($examenRegional) > 0)
+                        <li>
+                            <div class="text-bold">Regional:</div>
+                            <ul class="list">
+                                @if ($value = trim($examenRegional['Cardiovascular']?? ''))
+                                    <li>Cardiovascular: {{ $value}}</li>
+                                @endif
+                                @if ($value = trim($examenRegional['Respiratorio']?? ''))
+                                    <li>Respiratorio: {{ $value}}</li>
+                                @endif
+                                @if ($value = trim($examenRegional['Abdomen']?? ''))
+                                    <li>Gastrointestinal: {{ $value}}</li>
+                                @endif
+                                @if ($value = trim($examenRegional['Neurologico']?? ''))
+                                    <li>Neurológico: {{ $value}}</li>
+                                @endif
+                                @if ($value = trim($examenRegional['Genitourinario']?? ''))
+                                    <li>Genitourinario: {{ $value}}</li>
+                                @endif
+                                @if ($value = trim($examenRegional['Locomotor']?? ''))
+                                    <li>Locomotor: {{ $value}}</li>
+                                @endif
+                                @if ($value = trim($examenRegional['Otros']?? ''))
+                                    <li>Otros: {{ $value}}</li>
+                                @endif
+                            </ul>
+
+
+
+
+                            {{-- @foreach ($examenRegional as $key => $value)
+                                <div>{{ $key }}: {{ $value }}</div>
+                            @endforeach --}}
+                        </li>
+                    @endif
+                </ul>
             </div>
-        @endforeach
-    </div>
-
-    <br>
-    <div class="text-bold">V. PLAN DE TRABAJO</div>
-    <div>
-        @php
-            $recetasServ = $atencion->RecetasServ;
-
-            $labDetalles = $recetasServ
-                ->whereIn('IdPuntoCarga', [2, 3])
-                ->pluck('Detalles')
-                ->flatten();
-            $imgDetalles = $recetasServ
-                ->whereIn('IdPuntoCarga', [4, 20, 21, 22, 23])
-                ->pluck('Detalles')
-                ->flatten();
-
-            $interconsultas = $atencion->AtencionInterconsultas;
-            $interconsultasOld = $atencion->SolicitudesEspecialidades->where('IdEstado', 1)->unique('IdEspecialidad');
-
-            $procedimientos = $atencion->Procedimientos;
-
-            $solicitudesOtrosProcedimientos = $recetasServ
-                ->whereNotIn('IdPuntoCarga', [2, 3, 4, 20, 21, 22, 23])
-                ->pluck('Detalles')
-                ->flatten();
-
-            $solicitudesProcedimientos = $atencion->SolicitudesProcedimientos; // deprecated sisgalen
-
-            $labDetallesText = $labDetalles
-                ->map(function ($detalle) {
-                    return '[ <b>' . $detalle->Producto->Codigo . '</b> - ' . $detalle->Producto->Nombre . ']';
-                })
-                ->implode(', ');
-
-            $imgDetallesText = $imgDetalles
-                ->map(function ($detalle) {
-                    return '[ <b>' . $detalle->Producto->Codigo . '</b> - ' . $detalle->Producto->Nombre . ']';
-                })
-                ->implode(', ');
-
-
-            $medicamentos = $atencion->RecetasFarm->pluck('Detalles')->flatten()->where('Item.TipoProducto', 0);
-        @endphp
-        <div style="margin-left: 20px;">
-            {{-- EXAMENES DE AYUDA DIAGNÓSTICA --}}
+        </li>
+        {{-- DIAGNOSTICOS --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">DIAGNÓSTICOS</div>
             <div>
-                <strong>EXAMENES DE AYUDA DIAGNÓSTICA:</strong>
-                <div>
-                    <strong>Laboratorio (especifique): </strong>
-                    <span>{!! $labDetallesText !!}</span>
-                </div>
-                <div>
-                    <strong>Imágenes (especifique): </strong>
-                    <span>{!! $imgDetallesText !!}</span>
-                </div>
-                <div>
-                    <strong>Resultados RX: </strong>
-                </div>
+                <ul class="list">
+                    @foreach ($atencion->AtencionDiagnosticos as $item)
+                        <li>{{ "{$item->Diagnostico->Codigo} - {$item->Diagnostico->Descripcion} ({$item->SubClasificacionDx->Descripcion})" }}
+                        </li>
+                    @endforeach
+                </ul>
             </div>
+        </li>
+        {{-- TRATAMIENTO --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">TRATAMIENTO</div>
+            <div>
+                @php
+                    $recetasServ = $atencion->RecetasServ;
+                    $labDetalles = $recetasServ
+                        ->whereIn('IdPuntoCarga', [2, 3])
+                        ->pluck('Detalles')
+                        ->flatten();
 
-            {{-- PROCEDIMIENTOS --}}
-            @if ($procedimientos->count())
-                <br>
-                <div>
-                    <strong>PROCEDIMIENTOS DE CONSULTA AMBULATORIA:</strong>
+                    $imgDetalles = $recetasServ
+                        ->whereIn('IdPuntoCarga', [4, 20, 21, 22, 23])
+                        ->pluck('Detalles')
+                        ->flatten();
+
+                    $otrDetalles = $recetasServ
+                        ->whereNotIn('IdPuntoCarga', [2, 3, 4, 20, 21, 22, 23])
+                        ->pluck('Detalles')
+                        ->flatten();
+                @endphp
+
+                <ul class="list-none">
+                    @if ($medicamentos->count())
+                        <li>
+                            <div class="text-bold">Medicamentos</div>
+                            <ol class="list">
+                                @foreach ($medicamentos as $key => $detalle)
+                                    <li>{{ $detalle->Indicacion2 }}</li>
+                                @endforeach
+                            </ol>
+                        </li>
+                    @endif
+                    @if ($labDetalles->count())
+                        <li>
+                            <div class="text-bold">Laboratorio</div>
+                            <ol class="list-none">
+                                @foreach ($labDetalles as $key => $detalle)
+                                    <li>{{ $detalle->Producto->Codigo }} - {{ $detalle->Producto->Nombre }}</li>
+                                @endforeach
+                            </ol>
+                        </li>
+                    @endif
+                    @if ($imgDetalles->count())
+                        <li>
+                            <div class="text-bold">Imagenología</div>
+                            <ol class="list-none">
+                                @foreach ($imgDetalles as $key => $detalle)
+                                    <li>{{ $detalle->Producto->Codigo }} - {{ $detalle->Producto->Nombre }}</li>
+                                @endforeach
+                            </ol>
+                        </li>
+                    @endif
+                    @if ($medicamentos->count())
+                        <li>
+                            <div class="text-bold">Otros procedimientos</div>
+                            <ol class="list-none">
+                                @foreach ($otrDetalles as $key => $detalle)
+                                    <li>{{ $detalle->Producto->Codigo }} - {{ $detalle->Producto->Nombre }}</li>
+                                @endforeach
+                            </ol>
+                        </li>
+                    @endif
+                </ul>
+            </div>
+        </li>
+        {{-- PROCEDIMIENTOS --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">PROCEDIMIENTOS OPERATIVOS</div>
+            <div>
+                <ul class="list-none">
                     @foreach ($procedimientos as $detalle)
-                        <div>{{ $detalle->Producto->Codigo }} - {{ $detalle->Producto->Nombre }}</div>
+                        <li>{{ $detalle->Producto->Codigo }} - {{ $detalle->Producto->Nombre }}</li>
                     @endforeach
-                </div>
-            @endif
-
-            {{-- INTERCONSULTA --}}
-            @if ($interconsultas->count() || $interconsultasOld->count())
-                <br>
-                <div>
-                    <strong>INTERCONSULTA:</strong>
-                    @foreach ($interconsultas as $interconsulta)
-                        @php
-                            $dxCodigo = $interconsulta->InterconsultaDiagnosticos
-                                ->pluck('Diagnostico.Codigo')
-                                ->implode(', ');
-                        @endphp
-                        <div>
-                            (Dx. {{ $dxCodigo }})
-                            {{ $interconsulta->EspecialidadSolicitada->Nombre }}
-                            - {{ $interconsulta->EspecialidadSolicitada->Nombre }}
-                            - {{ $interconsulta->MotivoInterconsulta->Descripcion }}
-                            - {{ $interconsulta->Resumen }}
-                        </div>
-                    @endforeach
-                    {{-- TODO deprecated --}}
-                    @foreach ($interconsultasOld as $interconsulta)
-                        <div>
-                            (Dx. {{ $interconsulta->Diagnostico->Codigo }})
-                            {{ $interconsulta->Especialidad->Nombre }}
-                            - {{ $interconsulta->motivo }}
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-
-            {{-- SOLICITUDES DE OTROS PROCEDIMIENTOS --}}
-            @if ($solicitudesOtrosProcedimientos->count() || $solicitudesOtrosProcedimientos->count())
-                <br>
-                <div>
-                    <strong>SOLICITUDES DE OTROS PROCEDIMIENTOS:</strong>
-                    @foreach ($solicitudesOtrosProcedimientos as $detalle)
-                        <div>{{ $detalle->Item->Codigo }} - {{ $detalle->Item->Nombre }} ({{ $detalle->CantidadPedida }})
-                        </div>
-                    @endforeach
-                    {{-- TODO deprecated --}}
-                    @foreach ($solicitudesProcedimientos as $detalle)
-                        <div>{{ $detalle->Producto->Codigo }} - {{ $detalle->Producto->Nombre }}
-                            ({{ $detalle->Cantidad }})</div>
-                    @endforeach
-                </div>
-            @endif
-
-            {{-- MEDICAMENTOS --}}
-            @if ($medicamentos->count())
-                <br>
-                <div>
-                    <strong>MEDICAMENTOS:</strong>
-                    @foreach ($medicamentos as $key => $detalle)
-                        <div>
-                            {{$key+1}}. {{ $detalle->Indicacion2 }} 
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-
-
-            {{-- DESTINO --}}
-            <br>
+                </ul>
+            </div>
+        </li>
+        {{-- INTERCONSULTAS --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">INTERCONSULTAS</div>
             <div>
-                <strong>DESTINO:</strong>
-                <span>{{ $atencion->DestinoAtencion->Descripcion }}</span>
-
-
-                <div style="margin-left: 20px;">
-                    @if ($atencion->DestinoAtencion->Codigo === 'C' )
+                @if ($interconsultas->count() || $interconsultasOld->count())
+                    <div>
+                        @if ($interconsultas->count())
+                            <ul class="list-none">
+                                @foreach ($interconsultas as $interconsulta)
+                                    @php
+                                        $dxCodigo = $interconsulta->InterconsultaDiagnosticos
+                                            ->pluck('Diagnostico.Codigo')
+                                            ->implode(', ');
+                                    @endphp
+                                    <li>
+                                        {{ $interconsulta->EspecialidadSolicitada->Nombre }}
+                                        - {{ $interconsulta->EspecialidadSolicitada->Nombre }}
+                                        - {{ $interconsulta->MotivoInterconsulta->Descripcion }}
+                                        - {{ $interconsulta->Resumen }}
+                                        <span class="text-cursive">(Dx. {{ $dxCodigo }})</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                        {{-- TODO deprecated --}}
+                        @if ($interconsultasOld->count())
+                            <ul style="margin: 0; padding-left: 0px; list-style: none;">
+                                @foreach ($interconsultasOld as $interconsulta)
+                                    <li>
+                                        (Dx. {{ $interconsulta->Diagnostico->Codigo }})
+                                        {{ $interconsulta->Especialidad->Nombre }}
+                                        - {{ $interconsulta->motivo }}
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </div>
+                @endif
+            </div>
+        </li>
+        {{-- PRÓXIMA CITA --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">PRÓXIMA CITA</div>
+            <div>
+                <div>
+                    <b>Destino: </b> {{ $atencion->DestinoAtencion->Descripcion }}
+                </div>
+                <div>
+                    @if ($atencion->DestinoAtencion->Codigo === 'C')
                         <div>
                             <strong>Contrareferencia al establecimiento: </strong>
                             <span>{{ $datosAdicionales->EstablecimientoDestino->Nombre }}</span>
@@ -438,7 +433,7 @@
                             </div>
                         @endif
                     @endif
-                    @if ($atencion->DestinoAtencion->Codigo === 'R' )
+                    @if ($atencion->DestinoAtencion->Codigo === 'R')
                         <div>
                             <strong>Referencia al establecimiento: </strong>
                             <span>{{ $datosAdicionales->EstablecimientoDestino->Nombre }}</span>
@@ -450,59 +445,59 @@
                             </div>
                         @endif
                     @endif
-                    @if ($atencion->DestinoAtencion->Codigo === 'I' )
+                    @if ($atencion->DestinoAtencion->Codigo === 'I')
                         @if ($datosAdicionales->ProximaCita)
                             <div>
-                                <strong>Proxima cita: </strong>
+                                <strong>Fecha proxima cita: </strong>
                                 <span>{{ $datosAdicionales->ProximaCita->format('d/m/Y') }}</span>
                             </div>
                         @endif
                     @endif
-                    @if ($atencion->DestinoAtencion->Codigo === 'H' )
+                    @if ($atencion->DestinoAtencion->Codigo === 'H')
                         <div>
                             <strong>Servicio de hospitalización: </strong>
                         </div>
                     @endif
                 </div>
             </div>
+        </li>
+    </ol>
 
-            {{-- OBSERVACIONES --}}
-            @if ($atencion->AtencionCe->CitaObservaciones )
-                <br>
-                <div>
-                    <strong>OBSERVACIONES: </strong>
-                    <span>{{ $atencion->AtencionCe->CitaObservaciones }}</span>
-                </div>
-            @endif
+    {{-- OBSERVACIONES --}}
+    @if ($atencion->AtencionCe->CitaObservaciones)
+        <div style="margin-top: 12px;">
+            <strong>OBSERVACIONES: </strong>
+            <span>{{ $atencion->AtencionCe->CitaObservaciones }}</span>
         </div>
-    </div>
+    @endif
 
+    {{-- RESPONSABLE --}}
+    <div style="margin-top: 12px;">
+        <div class="text-bold">RESPONSABLE DE LA ATENCIÓN</div>
+        <div>
+            <div>
+                <b>Apellidos y nombres:</b> {{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}
+            </div>
+            <div>
+                <label>
+                    <b>{{ $atencion->MedicoIngreso->Empleado->TipoDocumento->Descripcion }}:</b>
+                    {{ $atencion->MedicoIngreso->Empleado->NroDocumento }}
+                </label>
 
-    <br>
-    <div class="text-bold">
-        RESPONSABLE DE LA ATENCIÓN
-    </div>
-    <div style="margin-left: 20px;">
-        <div> <b>Apellidos y nombres:</b> {{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}</div>
-
-        <label>
-            <b>{{ $atencion->MedicoIngreso->Empleado->TipoDocumento->Descripcion }}:</b>
-            {{ $atencion->MedicoIngreso->Empleado->NroDocumento }}
-        </label>
-
-
-        @if ($atencion->MedicoIngreso->Colegiatura)
-            <label style="margin-left: 20px;">
-                <b>Colegiatura:</b>
-                {{ $atencion->MedicoIngreso->Colegiatura }}
-            </label>
-        @endif
-        @if ($atencion->MedicoIngreso->rne)
-            <label style="margin-left: 20px;">
-                <b>RNE:</b>
-                {{ $atencion->MedicoIngreso->rne }}
-            </label>
-        @endif
+                @if ($atencion->MedicoIngreso->Colegiatura)
+                    <label style="margin-left: 20px;">
+                        <b>Colegiatura:</b>
+                        {{ $atencion->MedicoIngreso->Colegiatura }}
+                    </label>
+                @endif
+                @if ($atencion->MedicoIngreso->rne)
+                    <label style="margin-left: 20px;">
+                        <b>RNE:</b>
+                        {{ $atencion->MedicoIngreso->rne }}
+                    </label>
+                @endif
+            </div>
+        </div>
     </div>
 </body>
 

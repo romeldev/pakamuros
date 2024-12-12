@@ -1134,7 +1134,7 @@ class Atencion extends ModelSIGH
         $this->saveCondicionPaciente();
 
         // Generar reporte de historia clinica de consulta externa
-        $this->saveReporteHistoriaCe();
+        // $this->saveReporteHistoriaCe();
     }
 
     public function saveCondicionPaciente()

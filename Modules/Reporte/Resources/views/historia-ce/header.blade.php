@@ -1,32 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Formato - Header</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        .clearfix::after {
-            content: "";
-            display: table;
-            clear: both;
-        }
-        
-        .numero-receta {
-            display: block;
-            text-align: center;
-            font-size: 22px;
-            font-weight: bold;
-            color: rgb(228, 44, 44);
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>REPORT - HEADER</title>
+    {!! cssInline('css/oficio.css') !!}
 </head>
 <body>
     @php
@@ -39,28 +18,25 @@
         $logoHospital = logoHospital('base64');
         $logoRegion = logoRegion('base64');
     @endphp
-    <div class="clearfix">
-        <div style="width: 20%; float: left;">
-            <img src="{{ $logoHospital }}" height="80px"/>
-        </div>
-        <div style="width: 60%; float: left; text-align: center;">
-            <b style="font-size: 20px;">{{ $nombre }}</b>
+    
+    <table width="100%">
+        <tr>
+            <td width="100px" class="text-center">
+                <img src="{{ $logoHospital }}" alt="logo" height="80px">
+            </td>
+            <td class="text-center">
+                <div style="font-size: 18px; font-weight: bold;">{{$nombre}}</div>
+                <div>{{$direccion}}</div>
+                <div>TEL: {{$telefono}}</div>
+                <div>RUC: {{ $ruc }}</div>
+            </td>
+            <td width="100px" class="text-center">
+                <img src="{{ $logoRegion }}" alt="logo" height="80px">
+            </td>
+        </tr>
+    </table>
 
-            <div style="font-size: 14px;">
-                <div>
-                    <label for="">RUC: {{ $ruc }}</label>
-                    <label for="">TEL: {{ $telefono }}</label>
-                </div>
-                <div>{{ $direccion }}</div>
-            </div>
+    <div class="line"></div>
 
-            <div style="font-size: 22px; font-weight: bold; padding-top: 10px;">
-                HISTORIA CLÍNICA DE CONSULTA EXTERNA
-            </div>
-        </div>
-        <div style="width: 20%; float: left; text-align: right">
-            <img src="{{ $logoRegion }}" height="80px"/>
-        </div>
-    </div>
 </body>
 </html>
